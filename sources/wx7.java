@@ -1,33 +1,16 @@
 // default package
 
-import android.util.Pair;
-import java.util.HashMap;
+import android.app.Notification;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wx7 {
-    public final long a;
-    public String b;
-    public final HashMap c;
-    public boolean d;
-    public long e;
-
-    public wx7(String str, long j, int i, long j2, long j3) {
-        HashMap hashMap = new HashMap();
-        this.c = hashMap;
-        this.a = j;
-        this.b = str;
-        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
-        this.e = j2;
+public abstract class wx7 {
+    public static Notification.MessagingStyle.Message a(CharSequence charSequence, long j, CharSequence charSequence2) {
+        return new Notification.MessagingStyle.Message(charSequence, j, charSequence2);
     }
 
-    public final long a() {
-        long j = -1;
-        for (Pair pair : this.c.values()) {
-            if (j == -1 || j > ((Long) pair.first).longValue()) {
-                j = ((Long) pair.first).longValue();
-            }
-        }
-        return j;
+    public static Notification.MessagingStyle.Message b(Notification.MessagingStyle.Message message, String str, Uri uri) {
+        return message.setData(str, uri);
     }
 }

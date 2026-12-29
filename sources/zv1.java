@@ -10,38 +10,38 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class zv1 extends LinearLayout {
-    public final wie a;
+    public final ule a;
     public final qq b;
     public final qq c;
     public Boolean d;
     public boolean e;
     public float f;
 
-    public zv1(kn0 kn0Var, sr1 sr1Var, wie wieVar, Context context) {
+    public zv1(kn0 kn0Var, ur1 ur1Var, ule uleVar, Context context) {
         super(context);
         qq qqVar = new qq(this);
         this.b = qqVar;
         qq qqVar2 = new qq(this);
         this.c = qqVar2;
-        this.a = wieVar;
-        bw1 c = bw1.c(kn0Var, sr1Var, wieVar, context);
+        this.a = uleVar;
+        bw1 c = bw1.c(kn0Var, ur1Var, uleVar, context);
         qqVar.a = c;
         byte b = 1;
         c.setOnClickListener(new z20(b));
-        cxh.b((bw1) qqVar.a, 0.065f, 2.0f);
-        bw1 c2 = bw1.c(kn0Var, sr1Var, wieVar, context);
+        u0i.b((bw1) qqVar.a, 0.065f, 2.0f);
+        bw1 c2 = bw1.c(kn0Var, ur1Var, uleVar, context);
         qqVar2.a = c2;
         c2.setOnClickListener(new z20(b));
-        cxh.b((bw1) qqVar2.a, 0.065f, 2.0f);
-        a(qqVar, ki6.M0(2131745825, null), R.drawable.input_reply, false);
-        a(qqVar2, ki6.M0(2131750505, null), R.drawable.input_forward, true);
+        u0i.b((bw1) qqVar2.a, 0.065f, 2.0f);
+        a(qqVar, fj6.M0(2131745792, null), R.drawable.input_reply, false);
+        a(qqVar2, fj6.M0(2131750505, null), R.drawable.input_forward, true);
         setOrientation(0);
         setClipChildren(false);
-        addView((bw1) qqVar.a, nqh.m(1.0f, 0, 56, 1, -1, 0));
-        addView((bw1) qqVar2.a, nqh.m(1.0f, 0, 56, -1, 1, 0));
+        addView((bw1) qqVar.a, euh.m(1.0f, 0, 56, 1, -1, 0));
+        addView((bw1) qqVar2.a, euh.m(1.0f, 0, 56, -1, 1, 0));
     }
 
     public final void a(qq qqVar, String str, int i, boolean z) {
@@ -66,14 +66,14 @@ public final class zv1 extends LinearLayout {
         qqVar.b = textView;
         qqVar.c = mutate;
         b(qqVar);
-        ((bw1) qqVar.a).addView(textView, nqh.e(-2, -2, 17));
+        ((bw1) qqVar.a).addView(textView, euh.e(-2, -2, 17));
     }
 
     public final void b(qq qqVar) {
-        wie wieVar = this.a;
-        boolean h1 = aje.h1(wieVar);
-        int u0 = aje.u0(h1 ? aje.A6 : aje.Gl, wieVar);
-        int u02 = aje.u0(h1 ? aje.A6 : aje.Fl, wieVar);
+        ule uleVar = this.a;
+        boolean h1 = yle.h1(uleVar);
+        int u0 = yle.u0(h1 ? yle.A6 : yle.Gl, uleVar);
+        int u02 = yle.u0(h1 ? yle.A6 : yle.Fl, uleVar);
         ((TextView) qqVar.b).setTextColor(u0);
         ((Drawable) qqVar.c).setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.MULTIPLY));
     }
@@ -93,11 +93,11 @@ public final class zv1 extends LinearLayout {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        wie wieVar = this.a;
-        boolean a = wieVar != null ? wieVar.a() : aje.I.o();
+        ule uleVar = this.a;
+        boolean a = uleVar != null ? uleVar.a() : yle.I.o();
         Boolean bool = this.d;
-        if (bool == null || a != bool.booleanValue() || aje.h1(wieVar) != this.e) {
-            this.e = aje.h1(wieVar);
+        if (bool == null || a != bool.booleanValue() || yle.h1(uleVar) != this.e) {
+            this.e = yle.h1(uleVar);
             this.d = Boolean.valueOf(a);
             b(this.b);
             b(this.c);

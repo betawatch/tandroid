@@ -1,58 +1,21 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ht9 {
-    public final ft9 a;
-    public final ArrayList b;
-    public final int c;
-    public final int d;
-    public final it9 e;
-    public int f;
-    public int g;
-    public it9 h;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public interface ht9 {
+    void a();
 
-    public ht9(ft9 ft9Var, ArrayList arrayList, int i, int i2, it9 it9Var, int i3, int i4, it9 it9Var2) {
-        this.a = ft9Var;
-        this.b = arrayList;
-        this.c = i;
-        this.d = i2;
-        this.e = it9Var;
-        this.f = i3;
-        this.g = i4;
-        this.h = it9Var2;
-    }
+    void b(int i, int i2);
 
-    public final TL_iv.RichText a(int i) {
-        int i2 = i == this.c ? this.d : 0;
-        int i3 = i == this.f ? this.g : Integer.MAX_VALUE;
-        return (i2 == 0 && i3 == Integer.MAX_VALUE) ? (TL_iv.RichText) this.b.get(i) : b(i).b(i2, i3);
-    }
+    void c(TLRPC.Photo photo);
 
-    public final it9 b(int i) {
-        if (i == this.c) {
-            return this.e;
-        }
-        int i2 = this.f;
-        ArrayList arrayList = this.b;
-        ft9 ft9Var = this.a;
-        if (i != i2) {
-            TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
-            IdentityHashMap identityHashMap = new IdentityHashMap();
-            return new it9(richText, identityHashMap, ft9Var.o(richText, 0, identityHashMap).length(), 0);
-        }
-        it9 it9Var = this.h;
-        if (it9Var != null) {
-            return it9Var;
-        }
-        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
-        IdentityHashMap identityHashMap2 = new IdentityHashMap();
-        it9 it9Var2 = new it9(richText2, identityHashMap2, ft9Var.o(richText2, 0, identityHashMap2).length(), 0);
-        this.h = it9Var2;
-        return it9Var2;
-    }
+    void d(TLRPC.Document document);
+
+    void e(TLRPC.Document document);
+
+    void f(TLRPC.Document document);
+
+    void g(float f);
 }

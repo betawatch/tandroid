@@ -1,7 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class h6i {
-    public abstract void a(Exception exc);
+    public static void a(Window window) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 35) {
+            tta.u(window);
+        } else if (i >= 30) {
+            tta.t(window);
+        } else {
+            View decorView = window.getDecorView();
+            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
+        }
+    }
 }

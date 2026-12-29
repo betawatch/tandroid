@@ -1,29 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jv2 {
-    public final float a;
-    public final double b;
-    public final int c;
-    public final long d;
-    public int e;
+public final class jv2 extends iv2 implements g9a {
+    public final long i;
+    public final long j;
 
-    public jv2(float f, int i, long j) {
-        evh.f(j > 0);
-        evh.f(f > 0.0f);
-        evh.f(0 < j);
-        this.d = j;
-        this.a = f;
-        this.c = Math.max(Math.round((j / 1000000.0f) * f), 1);
-        this.b = 1000000.0f / f;
+    public jv2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
+        super(j, j2, i, i2, z, z2);
+        this.i = j3;
+        this.j = j == -1 ? -1L : j;
     }
 
-    public final jv2 a() {
-        return new jv2(this.a, 0, this.d);
+    @Override // g9a
+    public final long a() {
+        return this.j;
     }
 
-    public final boolean b() {
-        return this.e < this.c;
+    @Override // g9a
+    public final long b(long j) {
+        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    }
+
+    @Override // g9a
+    public final long c() {
+        return this.b;
+    }
+
+    @Override // iv2, b9a
+    public final a9a f(long j) {
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long j3 = this.j;
+            if (j3 != -1) {
+                long j4 = this.c;
+                long j5 = this.b;
+                d9a d9aVar = new d9a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new a9a(d9aVar, d9aVar);
+            }
+        }
+        return super.f(j);
+    }
+
+    @Override // g9a
+    public final int g() {
+        return this.e;
+    }
+
+    @Override // iv2, b9a
+    public final long h() {
+        long j = this.i;
+        return j != -9223372036854775807L ? j : this.f;
     }
 }

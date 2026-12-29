@@ -1,20 +1,33 @@
 // default package
 
 import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class zh1 extends zl5 {
-    public final kd6 r;
+public final class zh1 extends u6f {
+    public static final /* synthetic */ int b = 0;
 
-    public zh1(Context context, wie wieVar) {
-        super(context, wieVar);
-        kd6 kd6Var = new kd6(context, wieVar);
-        this.r = kd6Var;
-        kd6Var.setTextSize(1, 14.0f);
-        cke.X(kd6Var, aje.t6, wieVar);
-        cke.G(kd6Var, aje.F6, wieVar);
-        kd6Var.setPadding(nm.M(4.0f), 0, nm.M(4.0f), 0);
-        addView(kd6Var, nqh.d(-2, -2.0f, (ki6.a0 ? 3 : 5) | 48, 10.0f, 14.0f, 10.0f, 0.0f));
+    static {
+        u6f.h(new zh1());
+    }
+
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        ai1 ai1Var = (ai1) view;
+        CharSequence charSequence = v6fVar.m;
+        CharSequence charSequence2 = v6fVar.n;
+        ai1Var.setText(charSequence);
+        ai1Var.r.setText(charSequence2);
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new ai1(context, uleVar);
+    }
+
+    @Override // u6f
+    public final boolean f() {
+        return false;
     }
 }

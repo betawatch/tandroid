@@ -1,207 +1,87 @@
 // default package
 
-import java.io.File;
-import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class aa3 extends dob implements kx4 {
+public final class aa3 implements gr4 {
     public final /* synthetic */ byte a;
-    public byte b;
-    public /* synthetic */ Object c;
-    public Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ aa3(Object obj, uy2 uy2Var, byte b) {
-        super(2, uy2Var);
+    public /* synthetic */ aa3(Object obj, byte b) {
         this.a = b;
-        this.e = obj;
+        this.b = obj;
     }
 
-    @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        byte b = this.a;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                aa3 aa3Var = new aa3((oa3) obj2, uy2Var, (byte) 0);
-                aa3Var.c = obj;
-                return aa3Var;
-            default:
-                aa3 aa3Var2 = new aa3((File) obj2, uy2Var, (byte) 1);
-                aa3Var2.c = obj;
-                return aa3Var2;
-        }
-    }
-
-    @Override // kx4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        j4f j4fVar = j4f.a;
-        switch (b) {
-            case 0:
-                return ((aa3) create((fr4) obj, (uy2) obj2)).invokeSuspend(j4fVar);
-            default:
-                return ((aa3) create((ex8) obj, (uy2) obj2)).invokeSuspend(j4fVar);
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x009b, code lost:
-    
-        if (lvh.a(r5, r13, r12) == r0) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x0167, code lost:
-    
-        if (r12 == r6) goto L61;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x010e, code lost:
-    
-        if (r7.c(r9, r12) == r6) goto L61;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x011b, code lost:
-    
-        if ((r3 instanceof nm4) == false) goto L55;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0160  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x016b  */
-    @Override // oh0
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x006f  */
+    @Override // gr4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object invokeSuspend(Object obj) {
-        fr4 fr4Var;
-        Object obj2;
-        ex8 ex8Var;
-        yk5 yk5Var;
-        byte b = 0;
-        byte b2 = 1;
-        uy2 uy2Var = null;
-        switch (this.a) {
+    public final Object c(Object obj, wy2 wy2Var) {
+        z93 z93Var;
+        int i;
+        Object g;
+        byte b = this.a;
+        a8f a8fVar = a8f.a;
+        sz2 sz2Var = sz2.a;
+        Object obj2 = this.b;
+        switch (b) {
             case 0:
-                j4f j4fVar = j4f.a;
-                oa3 oa3Var = (oa3) this.e;
-                qz2 qz2Var = qz2.a;
-                byte b3 = this.b;
-                if (b3 == 0) {
-                    gwh.b(obj);
-                    fr4 fr4Var2 = (fr4) this.c;
-                    this.c = fr4Var2;
-                    this.b = (byte) 1;
-                    Object c = atg.c(oa3Var.c.c(), new ea3(oa3Var, uy2Var, b2), this);
-                    if (c != qz2Var) {
-                        fr4Var = fr4Var2;
-                        obj = c;
-                    }
-                    return qz2Var;
-                }
-                if (b3 == 1) {
-                    fr4 fr4Var3 = (fr4) this.c;
-                    gwh.b(obj);
-                    fr4Var = fr4Var3;
-                } else {
-                    if (b3 != 2) {
-                        if (b3 == 3) {
-                            gwh.b(obj);
-                            return j4fVar;
+                if (wy2Var instanceof z93) {
+                    z93Var = (z93) wy2Var;
+                    int i2 = z93Var.b;
+                    if ((i2 & TLObject.FLAG_31) != 0) {
+                        z93Var.b = i2 - TLObject.FLAG_31;
+                        Object obj3 = z93Var.a;
+                        i = z93Var.b;
+                        if (i != 0) {
+                            wzh.b(obj3);
+                            gr4 gr4Var = (gr4) obj2;
+                            gab gabVar = (gab) obj;
+                            if (gabVar instanceof ef9) {
+                                throw ((ef9) gabVar).b;
+                            }
+                            if (gabVar instanceof l83) {
+                                Object obj4 = ((l83) gabVar).b;
+                                z93Var.b = 1;
+                                return gr4Var.c(obj4, z93Var) == sz2Var ? sz2Var : a8fVar;
+                            }
+                            if (!(gabVar instanceof om4 ? true : gabVar instanceof h7f)) {
+                                throw new wr2();
+                            }
+                            rfe.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
+                        } else {
+                            if (i == 1) {
+                                wzh.b(obj3);
+                                return a8fVar;
+                            }
+                            rfe.b("call to 'resume' before 'invoke' with coroutine");
                         }
-                        vce.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    obj2 = (k83) this.d;
-                    fr4Var = (fr4) this.c;
-                    gwh.b(obj);
-                    jr4 jr4Var = new jr4(new i75((Object) new dy3((Object) new jf4((Object) new dy3((Object) new u93(oa3Var, uy2Var, b), oa3Var.h.b, (byte) 7), (Object) new v93(2, null, (byte) 0), (byte) 4), (Object) new w93(obj2, uy2Var, b), (byte) 8), (byte) 29), new x93(oa3Var, (uy2) null));
-                    this.c = null;
-                    this.d = null;
-                    this.b = (byte) 3;
-                    if (!(fr4Var instanceof jme)) {
-                        throw ((jme) fr4Var).a;
-                    }
-                    Object f = jr4Var.f(fr4Var, this);
-                    if (f != qz2Var) {
-                        f = j4fVar;
-                        break;
-                    }
                 }
-                obj2 = (n8b) obj;
-                if (obj2 instanceof k83) {
-                    k83 k83Var = (k83) obj2;
-                    Object obj3 = k83Var.b;
-                    this.c = fr4Var;
-                    this.d = k83Var;
-                    this.b = (byte) 2;
-                    break;
-                } else {
-                    if (obj2 instanceof p3f) {
-                        vce.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
-                        return null;
-                    }
-                    if (!(obj2 instanceof md9)) {
-                        break;
-                    } else {
-                        throw ((md9) obj2).b;
-                    }
+                z93Var = new z93(this, wy2Var);
+                Object obj32 = z93Var.a;
+                i = z93Var.b;
+                if (i != 0) {
                 }
-                jr4 jr4Var2 = new jr4(new i75((Object) new dy3((Object) new jf4((Object) new dy3((Object) new u93(oa3Var, uy2Var, b), oa3Var.h.b, (byte) 7), (Object) new v93(2, null, (byte) 0), (byte) 4), (Object) new w93(obj2, uy2Var, b), (byte) 8), (byte) 29), new x93(oa3Var, (uy2) null));
-                this.c = null;
-                this.d = null;
-                this.b = (byte) 3;
-                if (!(fr4Var instanceof jme)) {
-                }
-                break;
+                return null;
+            case 1:
+                pa3 pa3Var = (pa3) obj2;
+                return ((pa3Var.h.j() instanceof om4) || (g = pa3Var.g(true, wy2Var)) != sz2Var) ? a8fVar : g;
             default:
-                qz2 qz2Var2 = qz2.a;
-                byte b4 = this.b;
-                if (b4 == 0) {
-                    gwh.b(obj);
-                    ex8Var = (ex8) this.c;
-                    File file = (File) this.e;
-                    pp7 pp7Var = new pp7(file, ex8Var, (byte) 0);
-                    Object obj4 = qp7.b;
-                    File parentFile = file.getParentFile();
-                    parentFile.getClass();
-                    String path = parentFile.getCanonicalFile().getPath();
-                    synchronized (qp7.b) {
-                        LinkedHashMap linkedHashMap = qp7.c;
-                        path.getClass();
-                        Object obj5 = linkedHashMap.get(path);
-                        if (obj5 == null) {
-                            obj5 = new qp7(path);
-                            linkedHashMap.put(path, obj5);
-                        }
-                        qp7 qp7Var = (qp7) obj5;
-                        qp7Var.a.add(pp7Var);
-                        if (qp7Var.a.size() == 1) {
-                            qp7Var.startWatching();
-                        }
-                    }
-                    yk5 yk5Var2 = new yk5(path, pp7Var, (byte) 1);
-                    j4f j4fVar2 = j4f.a;
-                    this.c = ex8Var;
-                    this.d = yk5Var2;
-                    this.b = (byte) 1;
-                    if (ex8Var.e.a(this, j4fVar2) != qz2Var2) {
-                        yk5Var = yk5Var2;
-                    }
-                    return qz2Var2;
+                oja ojaVar = (oja) obj;
+                fta ftaVar = (fta) obj2;
+                ojaVar.getClass();
+                ftaVar.h = ojaVar;
+                if (ftaVar.j) {
+                    ftaVar.j = false;
+                    ftaVar.b();
                 }
-                if (b4 != 1) {
-                    if (b4 == 2) {
-                        gwh.b(obj);
-                        return j4f.a;
-                    }
-                    vce.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                yk5Var = (yk5) this.d;
-                ex8Var = (ex8) this.c;
-                gwh.b(obj);
-                uh4 uh4Var = new uh4(yk5Var, (byte) 1);
-                this.c = null;
-                this.d = null;
-                this.b = (byte) 2;
-                break;
+                Object e = ftaVar.e(ojaVar.a.a, cta.a, wy2Var);
+                return e == sz2Var ? e : a8fVar;
         }
     }
 }

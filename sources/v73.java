@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class v73 extends ze {
-    @Override // ze
-    public final int f(int i) {
-        if (i == aje.b5) {
-            return -14277082;
-        }
-        if (i == aje.d5 || i == aje.B5 || i == aje.u5) {
-            return -1;
-        }
-        return aje.u0(i, this.S0);
+import java.io.Closeable;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class v73 implements Closeable {
+    public e79 a;
+    public t9 b;
+    public e79 c;
+    public x33 d;
+    public e79 e;
+    public e79 f;
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        ((a2a) this.e.get()).close();
     }
 }

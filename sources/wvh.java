@@ -1,7 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public abstract class wvh {
-    public static final int a = 56;
+    public static dq8 a(dq8 dq8Var, dq8 dq8Var2) {
+        if (dq8Var != null) {
+            dp4 dp4Var = dq8Var.a;
+            if (dq8Var2 != null) {
+                cq8 cq8Var = new cq8();
+                for (int i = 0; i < dp4Var.a.size(); i++) {
+                    if (dq8Var2.a(dp4Var.a(i))) {
+                        cq8Var.a.c(dp4Var.a(i));
+                    }
+                }
+                return cq8Var.b();
+            }
+        }
+        return dq8.b;
+    }
+
+    public static void b(hq8 hq8Var, k47 k47Var) {
+        int i = k47Var.b;
+        long j = k47Var.c;
+        fv5 fv5Var = k47Var.a;
+        if (i == -1) {
+            if (hq8Var.m0(20)) {
+                hq8Var.N0(fv5Var);
+                return;
+            } else {
+                if (fv5Var.isEmpty()) {
+                    return;
+                }
+                hq8Var.D0((u07) fv5Var.get(0));
+                return;
+            }
+        }
+        if (hq8Var.m0(20)) {
+            hq8Var.T(fv5Var, k47Var.b, j);
+        } else {
+            if (fv5Var.isEmpty()) {
+                return;
+            }
+            hq8Var.r((u07) fv5Var.get(0), j);
+        }
+    }
 }

@@ -2,41 +2,41 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class cu0 extends xa7 {
-    public ylc C3;
-    public final /* synthetic */ boolean D3;
-    public final /* synthetic */ frb E3;
+public final class cu0 extends dc7 {
+    public qoc D3;
+    public final /* synthetic */ boolean E3;
+    public final /* synthetic */ ntb F3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cu0(int i, TLRPC.TL_message tL_message, boolean z, frb frbVar) {
+    public cu0(int i, TLRPC.TL_message tL_message, boolean z, ntb ntbVar) {
         super(i, tL_message, true, true);
-        this.D3 = z;
-        this.E3 = frbVar;
+        this.E3 = z;
+        this.F3 = ntbVar;
     }
 
-    @Override // xa7
-    public final ylc H0() {
-        if (!this.D3) {
+    @Override // dc7
+    public final qoc H0() {
+        if (!this.E3) {
             return super.H0();
         }
-        ylc ylcVar = this.C3;
-        if (ylcVar != null) {
-            return ylcVar;
+        qoc qocVar = this.D3;
+        if (qocVar != null) {
+            return qocVar;
         }
-        ylc n = fyf.n(fyf.w(this.K1, this.E3));
-        this.C3 = n;
+        qoc n = z1g.n(z1g.w(this.K1, this.F3));
+        this.D3 = n;
         return n;
     }
 
-    @Override // xa7
-    public final boolean a4() {
+    @Override // dc7
+    public final boolean b4() {
         return false;
     }
 
-    @Override // xa7
-    public final boolean b4() {
+    @Override // dc7
+    public final boolean c4() {
         return false;
     }
 }

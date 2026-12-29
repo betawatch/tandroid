@@ -6,7 +6,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ce implements Runnable {
     public final /* synthetic */ byte a;
@@ -44,7 +44,7 @@ public final /* synthetic */ class ce implements Runnable {
                     zeVar.dismiss();
                     break;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             case 4:
@@ -59,14 +59,14 @@ public final /* synthetic */ class ce implements Runnable {
                     zeVar.dismiss();
                     break;
                 } catch (Exception e2) {
-                    tg4.g(e2, true);
+                    ug4.g(e2, true);
                     return;
                 }
             default:
                 zeVar.dismiss();
                 e T = LaunchActivity.T();
                 if (T != null) {
-                    n41 Q = u41.b0(T).Q(R.raw.error, 36, ki6.M0(2131748191, null));
+                    o41 Q = v41.b0(T).Q(R.raw.error, 36, fj6.M0(2131748158, null));
                     Q.u = true;
                     Q.j();
                     break;

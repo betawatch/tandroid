@@ -3,34 +3,15 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public abstract class h2c extends TLObject {
-    public long access_hash;
-    public long channel_id;
+    public byte[] bytes;
+    public int chat_id;
+    public int date;
+    public d2c file;
 
     public static h2c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject m2cVar;
-        switch (i) {
-            case -1343524562:
-                m2cVar = new m2c();
-                break;
-            case -292807034:
-                m2cVar = new j2c();
-                break;
-            case -212145112:
-                m2cVar = new i2c();
-                break;
-            case 707290417:
-                m2cVar = new l2c();
-                break;
-            case 1536380829:
-                m2cVar = new k2c();
-                break;
-            default:
-                m2cVar = null;
-                break;
-        }
-        return (h2c) TLObject.TLdeserialize("InputChannel", m2cVar, inputSerializedData, i, z);
+        return (h2c) TLObject.TLdeserialize("EncryptedMessage", i != -317144808 ? i != 594758406 ? null : new j2c() : new i2c(), inputSerializedData, i, z);
     }
 }

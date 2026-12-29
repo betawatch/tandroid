@@ -1,54 +1,41 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class i81 extends dz0 {
-    public static final /* synthetic */ int l1 = 0;
-    public final /* synthetic */ byte k1;
+public final /* synthetic */ class i81 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ p8a c;
+    public final /* synthetic */ long[] d;
+    public final /* synthetic */ j81 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ i81(int i, wie wieVar, Context context, boolean z) {
-        super(i, wieVar, context, z);
-        this.k1 = (byte) 2;
+    public /* synthetic */ i81(boolean[] zArr, p8a p8aVar, long[] jArr, j81 j81Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = p8aVar;
+        this.d = jArr;
+        this.e = j81Var;
     }
 
-    @Override // dz0
-    public final boolean A() {
-        switch (this.k1) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                return false;
+                nm.h3(new i81(this.b, this.c, this.d, this.e, (byte) 1));
+                break;
             default:
-                return super.A();
-        }
-    }
-
-    @Override // dz0
-    public final void m0() {
-        switch (this.k1) {
-            case 2:
-                super.m0();
-                try {
-                    int u0 = aje.u0(aje.b5, this.K0);
-                    if (this.I0 != u0) {
-                        E(u0);
-                        break;
-                    }
-                } catch (Exception e) {
-                    tg4.g(e, true);
-                    return;
+                this.b[0] = true;
+                this.c.f(1.0f);
+                long[] jArr = this.d;
+                long j = jArr[0];
+                j81 j81Var = this.e;
+                if (j <= 0) {
+                    j81Var.dismiss();
+                    break;
+                } else {
+                    nm.i3(new nt0(j81Var, (byte) 17), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
+                    break;
                 }
-                break;
-            default:
-                super.m0();
-                break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ i81(byte b, Context context, boolean z) {
-        super(context, z);
-        this.k1 = b;
     }
 }

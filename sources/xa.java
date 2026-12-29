@@ -4,50 +4,50 @@ import android.app.Activity;
 import android.content.Context;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class xa extends t4f {
+public final class xa extends l8f {
     public final /* synthetic */ byte q3;
     public final /* synthetic */ Object r3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xa(Context context, int i, xq8 xq8Var, k29 k29Var, k29 k29Var2, wie wieVar, loa loaVar) {
-        super(context, i, 0, false, xq8Var, k29Var, k29Var2, wieVar, 3, 1);
+    public xa(Context context, int i, ps8 ps8Var, b49 b49Var, b49 b49Var2, ule uleVar, eqa eqaVar) {
+        super(context, i, 0, false, ps8Var, b49Var, b49Var2, uleVar, 3, 1);
         this.q3 = (byte) 3;
-        this.r3 = loaVar;
+        this.r3 = eqaVar;
     }
 
-    @Override // kf9
+    @Override // ch9
     public final boolean L0(float f) {
         switch (this.q3) {
             case 1:
-                v22 v22Var = ((f32) this.r3).d;
-                return f >= ((float) ((nm.M(30.0f) + v22Var.i3.b[0]) + (!v22Var.o1 ? v22Var.W.c : 0)));
+                w22 w22Var = ((g32) this.r3).d;
+                return f >= ((float) ((nm.M(30.0f) + w22Var.i3.b[0]) + (!w22Var.o1 ? w22Var.W.c : 0)));
             default:
                 return super.L0(f);
         }
     }
 
-    @Override // t4f
+    @Override // l8f
     public final void O1() {
         switch (this.q3) {
             case 1:
-                f32 f32Var = (f32) this.r3;
-                f32Var.d.q1(f32Var, 0);
+                g32 g32Var = (g32) this.r3;
+                g32Var.d.q1(g32Var, 0);
                 break;
         }
     }
 
-    @Override // t4f
+    @Override // l8f
     public final void T1() {
         switch (this.q3) {
             case 2:
-                nm.e0(((tib) this.r3).b, new gb7(this, (byte) 4));
+                nm.e0(((okb) this.r3).b, new mc7(this, (byte) 4));
                 break;
         }
     }
 
-    @Override // kf9
+    @Override // ch9
     public final Integer d1(int i) {
         switch (this.q3) {
             case 2:
@@ -60,15 +60,15 @@ public final class xa extends t4f {
         }
     }
 
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.q3;
         Object obj = this.r3;
         switch (b) {
             case 1:
                 super.onLayout(z, i, i2, i3, i4);
-                f32 f32Var = (f32) obj;
-                f32Var.d.q1(f32Var, 0);
+                g32 g32Var = (g32) obj;
+                g32Var.d.q1(g32Var, 0);
                 break;
             case 2:
             default:
@@ -76,15 +76,15 @@ public final class xa extends t4f {
                 break;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                ((loa) obj).s();
+                ((eqa) obj).s();
                 break;
             case 4:
                 super.onLayout(z, i, i2, i3, i4);
-                ((ol9) obj).F0();
+                ((hn9) obj).C0();
                 break;
             case 5:
                 super.onLayout(z, i, i2, i3, i4);
-                ((q4f) obj).c = -1;
+                ((i8f) obj).c = -1;
                 break;
         }
     }
@@ -103,29 +103,29 @@ public final class xa extends t4f {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xa(tib tibVar, Activity activity, int i, yp7 yp7Var, vl6 vl6Var, x73 x73Var) {
-        super(activity, i, 0, false, yp7Var, vl6Var, null, x73Var, -1, 0);
+    public xa(okb okbVar, Activity activity, int i, dr7 dr7Var, b96 b96Var, y73 y73Var) {
+        super(activity, i, 0, false, dr7Var, b96Var, null, y73Var, -1, 0);
         this.q3 = (byte) 2;
-        this.r3 = tibVar;
+        this.r3 = okbVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xa(gb gbVar, Activity activity, int i, d dVar, va vaVar, hr5 hr5Var) {
-        super(activity, i, 0, false, dVar, vaVar, null, hr5Var);
+    public xa(gb gbVar, Activity activity, int i, d dVar, va vaVar, jr5 jr5Var) {
+        super(activity, i, 0, false, dVar, vaVar, null, jr5Var);
         this.q3 = (byte) 0;
         this.r3 = gbVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xa(f32 f32Var, Context context, int i, d dVar, z22 z22Var, z22 z22Var2, wie wieVar) {
-        super(context, i, 0, false, dVar, z22Var, z22Var2, wieVar);
+    public xa(g32 g32Var, Context context, int i, d dVar, a32 a32Var, a32 a32Var2, ule uleVar) {
+        super(context, i, 0, false, dVar, a32Var, a32Var2, uleVar);
         this.q3 = (byte) 1;
-        this.r3 = f32Var;
+        this.r3 = g32Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xa(e eVar, e eVar2, w7f w7fVar, b8f b8fVar, c8f c8fVar, byte b) {
-        super(eVar2, w7fVar, b8fVar, c8fVar);
+    public /* synthetic */ xa(e eVar, e eVar2, nbf nbfVar, sbf sbfVar, tbf tbfVar, byte b) {
+        super(eVar2, nbfVar, sbfVar, tbfVar);
         this.q3 = b;
         this.r3 = eVar;
     }

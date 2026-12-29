@@ -1,28 +1,34 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class my9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ py9 b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class my9 implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ ny9 a;
-
-    public my9(ny9 ny9Var) {
-        this.a = ny9Var;
+    public /* synthetic */ my9(py9 py9Var, byte b) {
+        this.a = b;
+        this.b = py9Var;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        tg4.b("[LivePlayer] connectionState = " + i);
-        ny9 ny9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        py9 py9Var = this.b;
+        switch (b) {
+            case 0:
+                py9Var.c();
+                break;
+            default:
+                py9Var.a.animate().scaleX(1.0f).scaleY(1.0f).setInterpolator(i63.h).setDuration(280L).start();
+                py9Var.c = System.currentTimeMillis();
+                py9Var.invalidate();
+                try {
+                    py9Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+                nm.i3(py9Var.h, 59500L);
+                break;
         }
-        if (ny9Var.J == z2) {
-            return;
-        }
-        ny9Var.J = z2;
-        nm.h3(new qg6(ny9Var, (byte) 3));
     }
 }

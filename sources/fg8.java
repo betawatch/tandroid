@@ -1,20 +1,46 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fg8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ og8 b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class fg8 extends View {
-    public int a;
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getMode(i) == 1073741824 ? View.MeasureSpec.getSize(i) : this.a;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    public /* synthetic */ fg8(og8 og8Var, byte b) {
+        this.a = b;
+        this.b = og8Var;
     }
 
-    public void setItemSize(int i) {
-        this.a = i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        og8 og8Var = this.b;
+        switch (b) {
+            case 0:
+                tg8 tg8Var = og8Var.x;
+                pg8 pg8Var = tg8Var.u1;
+                if (pg8Var != null) {
+                    lmb lmbVar = ((cmb) pg8Var).d;
+                    lmbVar.c1 = false;
+                    lmbVar.U();
+                }
+                tg8Var.W0(false);
+                tg8Var.L2 = true;
+                tg8Var.o0.E(true);
+                break;
+            case 1:
+                tg8 tg8Var2 = og8Var.x;
+                tg8Var2.x3 = true;
+                tg8Var2.setActive(false);
+                break;
+            case 2:
+                tg8 tg8Var3 = og8Var.x;
+                tg8Var3.x3 = true;
+                tg8Var3.setActive(false);
+                break;
+            default:
+                ((cmb) og8Var.x.u1).g(false);
+                break;
+        }
     }
 }

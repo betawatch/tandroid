@@ -1,66 +1,112 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class zy8 extends qm {
-    public final /* synthetic */ ProfileActivity Z0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class zy8 {
+    public final String a;
+    public final JSONObject b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final ArrayList h;
+    public final ArrayList i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zy8(ProfileActivity profileActivity, Context context) {
-        super(context);
-        this.Z0 = profileActivity;
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        super.setAlpha(f);
-        RectF rectF = ProfileActivity.o7;
-        this.Z0.V1();
-    }
-
-    @Override // hua
-    public final void setTextColor(int i) {
-        int q1;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.V5 = i;
-        int f = ro2.f(profileActivity.R5, i, aje.u0(aje.s6, profileActivity.D0));
-        super.setTextColor(f);
-        t09 t09Var = profileActivity.U6;
-        if (t09Var == null || t09Var.c == (q1 = aje.q1(1.4f, aje.a(-0.02f, 0.15f, f)))) {
+    public zy8(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject;
+        String optString = jSONObject.optString("productId");
+        this.c = optString;
+        String optString2 = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.d = optString2;
+        if (TextUtils.isEmpty(optString)) {
+            ej6.j("Product id cannot be empty.");
+            throw null;
+        }
+        if (TextUtils.isEmpty(optString2)) {
+            ej6.j("Product type cannot be empty.");
+            throw null;
+        }
+        this.e = jSONObject.optString("title");
+        jSONObject.optString("name");
+        jSONObject.optString("description");
+        jSONObject.optString("packageDisplayName");
+        jSONObject.optString("iconUrl");
+        this.f = jSONObject.optString("skuDetailsToken");
+        this.g = jSONObject.optString("serializedDocid");
+        JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+        if (optJSONArray != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                arrayList.add(new yy8(optJSONArray.getJSONObject(i)));
+            }
+            this.h = arrayList;
+        } else {
+            this.h = (optString2.equals("subs") || optString2.equals("play_pass_subs")) ? new ArrayList() : null;
+        }
+        JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+        JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+        ArrayList arrayList2 = new ArrayList();
+        if (optJSONArray2 != null) {
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                arrayList2.add(new wy8(optJSONArray2.getJSONObject(i2)));
+            }
+            this.i = arrayList2;
             return;
         }
-        t09Var.c = q1;
-        t09Var.invalidateSelf();
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        super.setTranslationX(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        profileActivity.B2();
-        o3b o3bVar = profileActivity.W;
-        if (o3bVar != null) {
-            o3bVar.setTranslationX(f - profileActivity.B2());
+        if (optJSONObject == null) {
+            this.i = null;
+        } else {
+            arrayList2.add(new wy8(optJSONObject));
+            this.i = arrayList2;
         }
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.Z0;
-        if (profileActivity.W != null) {
-            nm.M(3.0f);
-            profileActivity.W.getVisibilityFactor();
+    public final wy8 a() {
+        ArrayList arrayList = this.i;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return null;
         }
-        o3b o3bVar = profileActivity.W;
-        if (o3bVar != null) {
-            o3bVar.setTranslationY(f - nm.M(7.0f));
+        return (wy8) arrayList.get(0);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof zy8) {
+            return TextUtils.equals(this.a, ((zy8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String obj = this.b.toString();
+        String valueOf = String.valueOf(this.h);
+        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
+        zt6.x(sb, this.a, "', parsedJson=", obj, ", productId='");
+        sb.append(this.c);
+        sb.append("', productType='");
+        sb.append(this.d);
+        sb.append("', title='");
+        sb.append(this.e);
+        sb.append("', productDetailsToken='");
+        sb.append(this.f);
+        sb.append("', subscriptionOfferDetails=");
+        sb.append(valueOf);
+        sb.append("}");
+        return sb.toString();
     }
 }

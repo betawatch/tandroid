@@ -1,35 +1,65 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import android.graphics.Canvas;
+import android.graphics.Outline;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Looper;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uif implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ ezc c;
-    public final /* synthetic */ long d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public abstract class uif {
+    public static final hk a = new hk(23);
+    public static final hk b = new hk(24);
+    private static Path c;
+    public static Outline d;
+    public static Rect e;
 
-    public /* synthetic */ uif(VoIPService voIPService, ezc ezcVar, long j, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = ezcVar;
-        this.d = j;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        ezc ezcVar = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startConferenceGroupCall$49(ezcVar, j);
-                break;
-            default:
-                voIPService.lambda$startConferenceGroupCall$41(ezcVar, j);
-                break;
+    public static void a(Canvas canvas, ae8 ae8Var, mc7 mc7Var) {
+        Path path;
+        Outline outline;
+        Rect rect;
+        ViewOutlineProvider outlineProvider = ae8Var.getOutlineProvider();
+        if (canvas.isHardwareAccelerated() || Build.VERSION.SDK_INT < 24 || !ae8Var.getClipToOutline() || outlineProvider == null) {
+            mc7Var.a(canvas);
+            return;
         }
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            if (c == null) {
+                c = new Path();
+                d = new Outline();
+                e = new Rect();
+            }
+            path = c;
+            outline = d;
+            rect = e;
+            outline.setEmpty();
+            rect.setEmpty();
+        } else {
+            path = new Path();
+            outline = new Outline();
+            rect = new Rect();
+        }
+        Path path2 = path;
+        outlineProvider.getOutline(ae8Var, outline);
+        path2.rewind();
+        if (outline.isEmpty() || !outline.getRect(rect)) {
+            mc7Var.a(canvas);
+            return;
+        }
+        float radius = outline.getRadius();
+        float f = rect.left;
+        float f2 = rect.top;
+        if (radius > 0.0f) {
+            path2.addRoundRect(f, f2, rect.right, rect.bottom, radius, radius, Path.Direction.CW);
+        } else {
+            path2.addRect(f, f2, rect.right, rect.bottom, Path.Direction.CW);
+        }
+        int save = canvas.save();
+        canvas.clipPath(path2);
+        mc7Var.a(canvas);
+        canvas.restoreToCount(save);
     }
 }

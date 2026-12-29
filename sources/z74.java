@@ -1,51 +1,42 @@
 // default package
 
-import java.util.UUID;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.DialogFragment;
+import android.content.DialogInterface;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class z74 implements yu3 {
-    public final xu3 a;
+public class z74 extends DialogFragment {
+    public AlertDialog a;
+    public DialogInterface.OnCancelListener b;
+    public AlertDialog c;
 
-    public z74(xu3 xu3Var) {
-        this.a = xu3Var;
+    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.b;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
     }
 
-    @Override // yu3
-    public final UUID a() {
-        return h71.b;
-    }
-
-    @Override // yu3
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // yu3
-    public final int e() {
-        return 1;
-    }
-
-    @Override // yu3
-    public final boolean f(String str) {
-        return false;
-    }
-
-    @Override // yu3
-    public final xu3 g() {
-        return this.a;
-    }
-
-    @Override // yu3
-    public final pw4 h() {
-        return null;
-    }
-
-    @Override // yu3
-    public final void c(bv3 bv3Var) {
-    }
-
-    @Override // yu3
-    public final void d(bv3 bv3Var) {
+    @Override // android.app.DialogFragment
+    public final Dialog onCreateDialog(Bundle bundle) {
+        AlertDialog alertDialog = this.a;
+        if (alertDialog != null) {
+            return alertDialog;
+        }
+        setShowsDialog(false);
+        AlertDialog alertDialog2 = this.c;
+        if (alertDialog2 != null) {
+            return alertDialog2;
+        }
+        Activity activity = getActivity();
+        ryh.h(activity);
+        AlertDialog create = new AlertDialog.Builder(activity).create();
+        this.c = create;
+        return create;
     }
 }

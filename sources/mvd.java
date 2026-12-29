@@ -1,60 +1,41 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class mvd extends TLMethod {
-    public int button_id;
-    public int flags;
-    public String match_code;
-    public int msg_id;
-    public p5c peer;
-    public boolean share_phone_number;
-    public a9c tonconnect_session;
-    public String url;
-    public boolean write_allowed;
+    public y4c community;
+    public g8c participant;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return mzc.a(inputSerializedData, i, z);
+        t9d t9dVar;
+        if (-1921494742 != i) {
+            t9dVar = null;
+        } else {
+            t9dVar = new t9d();
+            t9dVar.creator_chat_ids = new ArrayList<>();
+            t9dVar.joined_chat_ids = new ArrayList<>();
+            t9dVar.chats = new ArrayList<>();
+            t9dVar.users = new ArrayList<>();
+        }
+        return (t9d) TLObject.TLdeserialize("communities.participantJoinedChats", t9dVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.acceptUrlAuth";
+        return "communities.getParticipantJoinedChats";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(417156754);
-        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.share_phone_number);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.url != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 16, this.match_code != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 32, this.tonconnect_session != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.peer.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.msg_id);
-            outputSerializedData.writeInt32(this.button_id);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.url);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeString(this.match_code);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.tonconnect_session.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-125916245);
+        this.community.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

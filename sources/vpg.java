@@ -1,69 +1,132 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import j$.util.SortedSet;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.NavigableSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vpg extends p75 {
-    public final wta F;
-    public final wta G;
-    public final wta H;
+public abstract class vpg extends mog implements NavigableSet, Iterable, SortedSet {
+    public final transient Comparator s;
+    public transient vpg w;
 
-    public vpg(ai4 ai4Var, w75 w75Var, x75 x75Var, Context context, Looper looper) {
-        super(23, ai4Var, w75Var, x75Var, context, looper);
-        this.F = new wta(0);
-        this.G = new wta(0);
-        this.H = new wta(0);
+    public vpg(Comparator comparator) {
+        super((byte) 4);
+        this.s = comparator;
     }
 
-    @Override // hi0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+    public static zrg E(Comparator comparator) {
+        if (crg.b == comparator) {
+            return zrg.y;
+        }
+        dmg dmgVar = xng.n;
+        return new zrg(org.w, comparator);
+    }
+
+    @Override // java.util.NavigableSet
+    /* renamed from: C, reason: merged with bridge method [inline-methods] */
+    public final vpg descendingSet() {
+        vpg vpgVar = this.w;
+        if (vpgVar == null) {
+            zrg zrgVar = (zrg) this;
+            Comparator reverseOrder = Collections.reverseOrder(zrgVar.s);
+            vpgVar = zrgVar.isEmpty() ? E(reverseOrder) : new zrg(zrgVar.x.y(), reverseOrder);
+            this.w = vpgVar;
+            vpgVar.w = this;
+        }
+        return vpgVar;
+    }
+
+    @Override // java.util.NavigableSet
+    /* renamed from: D, reason: merged with bridge method [inline-methods] */
+    public final zrg subSet(Object obj, boolean z, Object obj2, boolean z2) {
+        obj.getClass();
+        obj2.getClass();
+        if (this.s.compare(obj, obj2) > 0) {
+            s98.d();
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
-        return queryLocalInterface instanceof b5i ? (b5i) queryLocalInterface : new b5i(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
+        zrg zrgVar = (zrg) this;
+        zrg H = zrgVar.H(zrgVar.G(obj, z), zrgVar.x.size());
+        return H.H(0, H.F(obj2, z2));
     }
 
-    @Override // hi0
-    public final sc4[] f() {
-        return ong.a;
+    public final void addFirst(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // hi0
-    public final int i() {
-        return 11717000;
+    public final void addLast(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // hi0
-    public final String l() {
-        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
+    @Override // java.util.SortedSet
+    public final Comparator comparator() {
+        return this.s;
     }
 
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.location.internal.GoogleLocationManagerService.START";
+    @Override // java.util.SortedSet
+    public abstract Object first();
+
+    public final Object getFirst() {
+        return first();
     }
 
-    @Override // hi0
-    public final void t(int i) {
-        super.t(i);
-        synchronized (this.F) {
-            this.F.clear();
-        }
-        synchronized (this.G) {
-            this.G.clear();
-        }
-        synchronized (this.H) {
-            this.H.clear();
-        }
+    public final Object getLast() {
+        return last();
     }
 
-    @Override // hi0
-    public final boolean x() {
-        return true;
+    @Override // java.util.NavigableSet, java.util.SortedSet
+    public final java.util.SortedSet headSet(Object obj) {
+        obj.getClass();
+        zrg zrgVar = (zrg) this;
+        return zrgVar.H(0, zrgVar.F(obj, false));
+    }
+
+    @Override // java.util.SortedSet
+    public abstract Object last();
+
+    @Override // java.util.NavigableSet
+    public final Object pollFirst() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.NavigableSet
+    public final Object pollLast() {
+        throw new UnsupportedOperationException();
+    }
+
+    public final Object removeFirst() {
+        throw new UnsupportedOperationException();
+    }
+
+    public final Object removeLast() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.NavigableSet, java.util.SortedSet
+    public final /* bridge */ /* synthetic */ java.util.SortedSet subSet(Object obj, Object obj2) {
+        return subSet(obj, true, obj2, false);
+    }
+
+    @Override // java.util.NavigableSet, java.util.SortedSet
+    public final java.util.SortedSet tailSet(Object obj) {
+        obj.getClass();
+        zrg zrgVar = (zrg) this;
+        return zrgVar.H(zrgVar.G(obj, true), zrgVar.x.size());
+    }
+
+    @Override // java.util.NavigableSet
+    public final NavigableSet headSet(Object obj, boolean z) {
+        obj.getClass();
+        zrg zrgVar = (zrg) this;
+        return zrgVar.H(0, zrgVar.F(obj, z));
+    }
+
+    @Override // java.util.NavigableSet
+    public final NavigableSet tailSet(Object obj, boolean z) {
+        obj.getClass();
+        zrg zrgVar = (zrg) this;
+        return zrgVar.H(zrgVar.G(obj, z), zrgVar.x.size());
     }
 }

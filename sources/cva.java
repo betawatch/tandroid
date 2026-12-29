@@ -2,340 +2,295 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.DashPathEffect;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.text.TextPaint;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class cva extends View {
-    public float H;
-    public int I;
-    public String[] J;
-    public int[] K;
-    public Drawable[] L;
-    public int M;
-    public int N;
-    public float O;
-    public final sn P;
-    public final sn Q;
-    public bva R;
-    public final wie S;
-    public final gf6 a;
-    public final Paint b;
-    public final Paint c;
-    public final TextPaint d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public boolean w;
-    public boolean x;
-    public float y;
+public final class cva extends View implements lc4 {
+    public final /* synthetic */ byte a = 1;
+    public Object b;
+    public Object c;
+    public final Object d;
+    public Object e;
+    public Object f;
+    public final /* synthetic */ Object h;
 
-    public cva(Context context, wie wieVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cva(Context context, ule uleVar) {
         super(context);
-        this.s = -1;
-        this.N = TLObject.FLAG_31;
-        h63 h63Var = h63.f;
-        this.P = new sn(120L, this, h63Var);
-        this.Q = new sn(150L, this, h63Var);
-        this.S = wieVar;
-        this.b = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStrokeWidth(nm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        textPaint.setTextSize(nm.M(13.0f));
-        this.a = new gf6(this, (byte) 2);
+        this.h = uleVar;
+        this.b = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{-1135603, -404714}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.c = new Matrix();
+        this.d = new Paint(1);
+        this.e = new Paint(1);
+        this.f = new mie(fj6.M0(2131744456, null), 14.16f, nm.o());
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setOption(int i) {
-        if (this.M != i) {
-            nm.c4(this);
+    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3, float f4) {
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        if (intrinsicWidth <= 0 || intrinsicHeight <= 0) {
+            intrinsicWidth = nm.M(24.0f);
+            intrinsicHeight = intrinsicWidth;
         }
-        this.M = i;
-        bva bvaVar = this.R;
-        if (bvaVar != null) {
-            bvaVar.m(i);
-        }
+        drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
+        drawable.setAlpha((int) (255.0f * f3));
+        canvas.save();
+        canvas.rotate(f4, f, f2);
+        float V1 = nm.V1(0.6f, 1.0f, f3);
+        canvas.scale(V1, V1, f, f2);
+        y69.m(intrinsicHeight, 2.0f, f2, f - (intrinsicWidth / 2.0f), canvas);
+        drawable.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // lc4
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
         invalidate();
     }
 
-    public final void b(int i, Drawable[] drawableArr, String... strArr) {
-        this.J = strArr;
-        this.L = drawableArr;
-        this.M = i;
-        this.K = new int[strArr.length];
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.J.length) {
-                break;
-            }
-            this.K[i2] = (int) Math.ceil(this.d.measureText(r7[i2]));
-            i2++;
+    @Override // lc4
+    public final void V(float f, int i) {
+        if (i == 1 && f == 1.0f) {
+            this.c = null;
         }
-        Drawable[] drawableArr2 = this.L;
-        if (drawableArr2 != null) {
-            for (Drawable drawable : drawableArr2) {
-                drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-            }
-        }
-        requestLayout();
     }
 
-    public int getSelectedIndex() {
-        return this.M;
+    public final void b(boolean z, boolean z2) {
+        fo0 fo0Var = (fo0) this.e;
+        Drawable drawable = (Drawable) this.b;
+        if (drawable == null) {
+            if (z) {
+                fo0Var.a(true, false);
+            }
+        } else if (drawable instanceof ff0) {
+            ((ff0) drawable).c(z2, z ? 1.0f : 0.0f);
+        } else {
+            fo0Var.a(z, z2);
+        }
+    }
+
+    public final void c(Drawable drawable) {
+        mc4 mc4Var = (mc4) this.f;
+        mc4Var.b();
+        mc4Var.c(1.0f);
+        this.c = null;
+        Drawable drawable2 = (Drawable) this.b;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.b = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+            if (!((gva) this.h).R) {
+                ((fo0) this.e).a(false, false);
+            }
+        }
+        d();
+        invalidate();
+    }
+
+    public final void d() {
+        gva gvaVar = (gva) this.h;
+        setBackground(yle.d0(gvaVar.w0, 1, -1));
+        Drawable drawable = (Drawable) this.b;
+        if (drawable instanceof ff0) {
+            ((ff0) drawable).a(gvaVar.u0);
+            ((ff0) ((Drawable) this.b)).b(gvaVar.v0);
+        } else if (drawable instanceof r97) {
+            ((r97) drawable).j = gvaVar.u0;
+        } else if (drawable != null) {
+            drawable.setColorFilter(new PorterDuffColorFilter(gvaVar.u0, PorterDuff.Mode.SRC_IN));
+        }
+        ((Drawable) this.d).setColorFilter(new PorterDuffColorFilter(gvaVar.v0, PorterDuff.Mode.SRC_IN));
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                Matrix matrix = (Matrix) this.c;
+                matrix.reset();
+                matrix.postTranslate(nm.M(14.0f), 0.0f);
+                matrix.postScale((getWidth() - nm.M(28.0f)) / 255.0f, 1.0f);
+                LinearGradient linearGradient = (LinearGradient) this.b;
+                linearGradient.setLocalMatrix(matrix);
+                Paint paint = (Paint) this.d;
+                paint.setShader(linearGradient);
+                mie mieVar = (mie) this.f;
+                float M = mieVar.c + nm.M(30.0f);
+                Paint paint2 = (Paint) this.e;
+                paint2.setColor(yle.u0(yle.X6, (ule) this.h));
+                canvas.drawRect(nm.M(24.0f), (getHeight() / 2.0f) - 1.0f, ((getWidth() - M) / 2.0f) - nm.M(8.0f), getHeight() / 2.0f, paint2);
+                canvas.drawRect(nm.M(8.0f) + ((getWidth() + M) / 2.0f), (getHeight() / 2.0f) - 1.0f, getWidth() - nm.M(24.0f), getHeight() / 2.0f, paint2);
+                RectF rectF = nm.P;
+                rectF.set((getWidth() - M) / 2.0f, 0.0f, (getWidth() + M) / 2.0f, getHeight());
+                canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, paint);
+                ((mie) this.f).c((getWidth() - mieVar.c) / 2.0f, getHeight() / 2.0f, 1.0f, -1, canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        int i;
         float f;
-        float f2;
-        int i2;
-        Canvas canvas2 = canvas;
-        boolean z = false;
-        float f3 = this.P.f(false, this.M);
-        float f4 = 0.0f;
-        float f5 = 1.0f;
-        float f6 = this.Q.f(false, this.w ? 1.0f : 0.0f);
-        int i3 = 2;
-        int M = nm.M(11.0f) + (getMeasuredHeight() / 2);
-        int i4 = 0;
-        while (true) {
-            int length = this.J.length;
-            int i5 = this.n;
-            int i6 = this.r;
-            wie wieVar = this.S;
-            Paint paint = this.b;
-            if (i4 >= length) {
-                int i7 = i6 + (this.h << 1);
-                int i8 = this.f;
-                float f7 = ((i7 + i8) * f3) + i5 + (i8 / 2);
-                int i9 = aje.H6;
-                paint.setColor(ro2.p(aje.u0(i9, wieVar), 80));
-                float f8 = M;
-                canvas2.drawCircle(f7, f8, nm.M(f6 * 12.0f), paint);
-                paint.setColor(aje.u0(i9, wieVar));
-                canvas2.drawCircle(f7, f8, nm.M(6.0f), paint);
-                return;
-            }
-            int i10 = i6 + (this.h << 1);
-            int i11 = this.f;
-            int i12 = (i11 / i3) + ((i10 + i11) * i4) + i5;
-            float f9 = i4;
-            float f10 = f9 - f3;
-            boolean z2 = z;
-            float max = Math.max(f4, f5 - Math.abs(f10));
-            float a = trh.a((f3 - f9) + f5, f4, f5);
-            int u0 = aje.u0(aje.G6, wieVar);
-            float f11 = f5;
-            int u02 = aje.u0(aje.H6, wieVar);
-            int i13 = this.N;
-            int i14 = i3;
-            int f12 = ro2.f(a, u0, aje.q1((i13 == Integer.MIN_VALUE || i4 > i13) ? f11 : 0.5f, u02));
-            paint.setColor(f12);
-            Paint paint2 = this.c;
-            paint2.setColor(f12);
-            float f13 = M;
-            canvas2.drawCircle(i12, f13, nm.Y1(max, this.f / 2, nm.M(6.0f)), paint);
-            if (i4 != 0) {
-                int i15 = (i12 - (this.f / 2)) - this.h;
-                int i16 = this.r;
-                int i17 = i15 - i16;
-                f = 3.0f;
-                int i18 = this.s;
-                if (i18 == -1 || i4 - 1 < i18) {
-                    i = i12;
-                    float f14 = f10 - f11;
-                    float a2 = trh.a(f11 - Math.abs(f14), 0.0f, f11);
-                    int M2 = (int) (i16 - (nm.M(3.0f) * trh.a(f11 - Math.min(Math.abs(f10), Math.abs(f14)), 0.0f, f11)));
-                    f11 = 1.0f;
-                    canvas2 = canvas;
-                    canvas2.drawRect((int) ((nm.M(3.0f) * a2) + i17), M - nm.M(1.0f), M2 + r2, nm.M(1.0f) + M, paint);
-                } else {
-                    int M3 = nm.M(3.0f) + i17;
-                    int M4 = (i16 - nm.M(3.0f)) / nm.M(13.0f);
-                    if (this.e != M4) {
-                        i2 = M3;
-                        i = i12;
-                        float[] fArr = new float[i14];
-                        fArr[z2 ? 1 : 0] = nm.M(6.0f);
-                        fArr[1] = (r15 - (nm.M(8.0f) * M4)) / (M4 - 1);
-                        paint2.setPathEffect(new DashPathEffect(fArr, 0.0f));
-                        this.e = M4;
+        int c;
+        int[] iArr;
+        byte b = this.a;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                float width = getWidth() / 2.0f;
+                float height = getHeight() / 2.0f;
+                float f2 = ((fo0) this.e).e;
+                float f3 = ((mc4) this.f).f;
+                Drawable drawable = (Drawable) this.c;
+                if (drawable == null || f3 >= 0.5f) {
+                    Drawable drawable2 = (Drawable) this.b;
+                    if (drawable2 == null || f2 >= 1.0f) {
+                        f = width;
                     } else {
-                        i2 = M3;
-                        i = i12;
+                        f = width;
+                        a(canvas, drawable2, f, height, Math.min(1.0f, ((f3 - 0.5f) * 2.0f) + (drawable == null ? 1.0f : 0.0f)) * (1.0f - f2), f2 * (-90.0f));
                     }
-                    canvas2 = canvas;
-                    canvas2.drawLine(nm.M(f11) + i2, f13, (i2 + r15) - nm.M(f11), f13, paint2);
-                }
-            } else {
-                i = i12;
-                f = 3.0f;
-            }
-            int i19 = this.K[i4];
-            String str = this.J[i4];
-            int f15 = ro2.f(max, aje.u0(aje.s6, wieVar), aje.u0(aje.h6, wieVar));
-            TextPaint textPaint = this.d;
-            textPaint.setColor(f15);
-            if (this.L != null) {
-                canvas2.save();
-                if (i4 == 0) {
-                    canvas2.translate(nm.M(12.0f), nm.M(15.5f));
-                } else if (i4 == this.J.length - 1) {
-                    canvas2.translate(((getMeasuredWidth() - i19) - nm.M(22.0f)) - nm.M(10.0f), nm.M(28.0f) - nm.M(12.5f));
                 } else {
-                    canvas2.translate((i - (i19 / 2)) - nm.M(10.0f), nm.M(28.0f) - nm.M(12.5f));
+                    f = width;
+                    a(canvas, drawable, f, height, mob.B(f3, 2.0f, 1.0f, 1.0f - f2), 0.0f);
                 }
-                this.L[i4].setColorFilter(textPaint.getColor(), PorterDuff.Mode.MULTIPLY);
-                this.L[i4].draw(canvas2);
-                canvas2.restore();
-                canvas2.save();
-                f2 = 0.0f;
-                canvas2.translate((this.L[i4].getIntrinsicWidth() / 2.0f) - nm.M(i4 == 0 ? f : 2.0f), 0.0f);
-            } else {
-                f2 = 0.0f;
-            }
-            if (i4 == 0) {
-                canvas2.drawText(str, nm.M(22.0f), nm.M(28.0f), textPaint);
-            } else if (i4 == this.J.length - 1) {
-                canvas2.drawText(str, (getMeasuredWidth() - i19) - nm.M(22.0f), nm.M(28.0f), textPaint);
-            } else {
-                canvas2.drawText(str, i - (i19 / 2), nm.M(28.0f), textPaint);
-            }
-            if (this.L != null) {
-                canvas2.restore();
-            }
-            i4++;
-            f4 = f2;
-            z = z2 ? 1 : 0;
-            f5 = f11;
-            i3 = 2;
+                if (f2 > 0.0f) {
+                    a(canvas, (Drawable) obj, f, height, f2, (1.0f - f2) * 90.0f);
+                    break;
+                }
+                break;
+            case 1:
+            default:
+                super.onDraw(canvas);
+                break;
+            case 2:
+                Paint paint = (Paint) this.c;
+                RectF rectF = (RectF) obj;
+                Drawable drawable3 = (Drawable) this.b;
+                isf isfVar = (isf) this.h;
+                if (((mie) this.e) != null) {
+                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                    csf csfVar = isfVar.H;
+                    yrf yrfVar = csfVar.b;
+                    float[] fArr = (float[]) csfVar.h.b;
+                    if (yrfVar != null) {
+                        int[][] iArr2 = yrfVar.H;
+                        int[] iArr3 = iArr2[0];
+                        c = iArr3 == null ? yrf.o0[3] : (fArr == null || (iArr = iArr2[1]) == null) ? iArr3[3] : so2.f(yrf.c(fArr[8]), iArr3[3], iArr[3]);
+                    } else {
+                        c = ptf.c(-16745754, fArr);
+                    }
+                    paint.setColor(so2.p(so2.f(0.28235292f, c, ptf.c(-16767562, isfVar.f0)), ex7.t3));
+                    canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, paint);
+                    float height2 = getHeight() / 2.0f;
+                    int M = nm.M(12.0f);
+                    float M2 = nm.M(7.0f);
+                    int i = (int) M2;
+                    int i2 = (int) (height2 - (M / 2.0f));
+                    drawable3.setBounds(i, i2, i + M, i2 + M);
+                    drawable3.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                    drawable3.draw(canvas);
+                    float M3 = nm.M(4.0f) + M + M2;
+                    ((mie) this.e).c(M3, height2, 1.0f, -1, canvas);
+                    if (((mie) this.f) != null) {
+                        float M4 = ((mie) this.e).c + nm.M(4.0f) + M3;
+                        mie mieVar = (mie) this.f;
+                        float[] fArr2 = isfVar.f0;
+                        mieVar.c(M4, height2, 1.0f, so2.f(0.3f, fArr2 != null ? so2.f(fArr2[8], ptf.q(-7868417, 0, fArr2), ptf.q(-7868417, 3, fArr2)) : -7868417, -1), canvas);
+                        break;
+                    }
+                }
+                break;
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.a.e(this, accessibilityNodeInfo);
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(74.0f), TLObject.FLAG_30));
-        this.f = nm.M(6.0f);
-        this.h = nm.M(2.0f);
-        this.n = nm.M(22.0f);
-        int measuredWidth = getMeasuredWidth();
-        int i3 = this.f;
-        String[] strArr = this.J;
-        this.r = (((measuredWidth - (i3 * strArr.length)) - ((strArr.length - 1) * (this.h << 1))) - (this.n << 1)) / Math.max(1, strArr.length - 1);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        float a = trh.a(((this.f / 2.0f) + (x - this.n)) / ((this.r + (this.h << 1)) + r3), 0.0f, this.J.length - 1);
-        boolean z = Math.abs(a - ((float) Math.round(a))) < 0.35f;
-        if (z) {
-            a = Math.round(a);
-        }
-        int i = this.N;
-        if (i != Integer.MIN_VALUE) {
-            a = Math.max(a, i);
-        }
-        if (motionEvent.getAction() == 0) {
-            this.y = x;
-            this.H = y;
-            this.O = a;
-            this.I = this.M;
-            this.x = true;
-            invalidate();
-            return true;
-        }
-        if (motionEvent.getAction() == 2) {
-            if (!this.w && Math.abs(this.y - x) > Math.abs(this.H - y)) {
-                getParent().requestDisallowInterceptTouchEvent(true);
-            }
-            if (this.x && Math.abs(this.y - x) >= nm.e) {
-                this.w = true;
-                this.x = false;
-            }
-            if (this.w) {
-                this.O = a;
-                invalidate();
-                if (Math.round(this.O) != this.M && z) {
-                    setOption(Math.round(this.O));
+        switch (this.a) {
+            case 2:
+                float M = nm.M(23.0f);
+                mie mieVar = (mie) this.e;
+                float M2 = M + (mieVar == null ? 0.0f : mieVar.c) + nm.M(8.0f);
+                if (((mie) this.f) != null) {
+                    M2 += nm.M(4.0f) + ((mie) this.f).c;
                 }
-            }
-            invalidate();
-            return true;
+                setMeasuredDimension((int) Math.ceil(M2), nm.M(18.0f));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
-            return true;
-        }
-        if (this.w) {
-            int i2 = this.M;
-            if (i2 != this.I) {
-                setOption(i2);
-            }
-        } else {
-            this.O = a;
-            if (motionEvent.getAction() == 1 && Math.round(this.O) != this.M) {
-                setOption(Math.round(this.O));
-            }
-        }
-        bva bvaVar = this.R;
-        if (bvaVar != null) {
-            bvaVar.o();
-        }
-        this.x = false;
-        this.w = false;
-        invalidate();
-        getParent().requestDisallowInterceptTouchEvent(false);
-        return true;
     }
 
     @Override // android.view.View
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return super.performAccessibilityAction(i, bundle) || this.a.g(this, i, bundle);
-    }
-
-    public void setCallback(bva bvaVar) {
-        this.R = bvaVar;
-    }
-
-    public void setDashedFrom(int i) {
-        this.s = i;
-    }
-
-    public void setMinAllowedIndex(int i) {
-        String[] strArr;
-        if (i != -1 && (strArr = this.J) != null) {
-            i = Math.min(i, strArr.length - 1);
+    public final void setAlpha(float f) {
+        switch (this.a) {
+            case 0:
+                super.setAlpha(f);
+                ((gva) this.h).invalidate();
+                break;
+            default:
+                super.setAlpha(f);
+                break;
         }
-        if (this.N != i) {
-            this.N = i;
-            if (this.M < i) {
-                this.M = i;
-            }
-            invalidate();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        switch (this.a) {
+            case 0:
+                super.setTranslationX(f);
+                ((gva) this.h).invalidate();
+                break;
+            default:
+                super.setTranslationX(f);
+                break;
         }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.a) {
+            case 0:
+                return drawable == ((Drawable) this.b) || drawable == ((Drawable) this.c) || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cva(isf isfVar, Context context) {
+        super(context);
+        this.h = isfVar;
+        this.c = new Paint(1);
+        this.d = new RectF();
+        this.b = h50.e(context, R.drawable.filled_gram_earnings);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cva(gva gvaVar, Context context) {
+        super(context);
+        this.h = gvaVar;
+        i63 i63Var = i63.h;
+        this.e = new fo0(0, this, i63Var, 380L, false);
+        this.f = new mc4(1, this, i63Var, 380L, 1.0f);
+        this.d = context.getDrawable(R.drawable.ic_ab_close).mutate();
+        d();
     }
 }

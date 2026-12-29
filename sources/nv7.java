@@ -1,16 +1,9 @@
 // default package
 
-import android.content.AsyncQueryHandler;
-import android.os.Message;
+import android.text.style.ClickableSpan;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class nv7 extends AsyncQueryHandler {
-    @Override // android.content.AsyncQueryHandler, android.os.Handler
-    public final void handleMessage(Message message) {
-        try {
-            super.handleMessage(message);
-        } catch (Throwable unused) {
-        }
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public interface nv7 {
+    boolean l(dc7 dc7Var, ClickableSpan clickableSpan);
 }

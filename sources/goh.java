@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class goh {
-    public final qyh a;
-    public final vnh b;
-    public final ymh c;
+public final class goh implements s08 {
+    public static final goh a = new goh();
 
-    public /* synthetic */ goh(y7g y7gVar) {
-        this.a = (qyh) y7gVar.b;
-        this.b = (vnh) y7gVar.c;
-        this.c = (ymh) y7gVar.d;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

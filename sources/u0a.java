@@ -1,37 +1,38 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class u0a implements c96, Serializable {
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(u0a.class, Object.class, "b");
-    public volatile uw4 a;
-    public volatile Object b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u0a implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ze b;
 
-    @Override // c96
-    public final Object getValue() {
-        Object obj = this.b;
-        g8h g8hVar = g8h.c;
-        if (obj != g8hVar) {
-            return obj;
-        }
-        uw4 uw4Var = this.a;
-        if (uw4Var != null) {
-            Object invoke = uw4Var.invoke();
-            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
-            while (!atomicReferenceFieldUpdater.compareAndSet(this, g8hVar, invoke)) {
-                if (atomicReferenceFieldUpdater.get(this) != g8hVar) {
-                }
-            }
-            this.a = null;
-            return invoke;
-        }
-        return this.b;
+    public /* synthetic */ u0a(ze zeVar, byte b) {
+        this.a = b;
+        this.b = zeVar;
     }
 
-    public final String toString() {
-        return this.b != g8h.c ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        ze zeVar = this.b;
+        switch (b) {
+            case 0:
+                nm.x1(textView);
+                View d = zeVar.d(-1);
+                if (d != null) {
+                    d.callOnClick();
+                }
+                return false;
+            default:
+                if (i != 6) {
+                    return false;
+                }
+                zeVar.d(-1).callOnClick();
+                return true;
+        }
     }
 }

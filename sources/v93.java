@@ -1,70 +1,84 @@
 // default package
 
-import android.util.Log;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class v93 extends dob implements kx4 {
+public final class v93 extends lqb implements lx4 {
     public final /* synthetic */ byte a;
-    public /* synthetic */ Object b;
+    public boolean b;
+    public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v93(rha rhaVar, uy2 uy2Var) {
-        super(2, uy2Var);
-        this.a = (byte) 2;
-        this.b = rhaVar;
+    public /* synthetic */ v93(Object obj, wy2 wy2Var, byte b) {
+        super(2, wy2Var);
+        this.a = b;
+        this.c = obj;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        switch (this.a) {
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        switch (b) {
             case 0:
-                v93 v93Var = new v93(2, uy2Var, (byte) 0);
-                v93Var.b = obj;
-                return v93Var;
-            case 1:
-                v93 v93Var2 = new v93(2, uy2Var, (byte) 1);
-                v93Var2.b = obj;
-                return v93Var2;
+                return new v93((pa3) obj2, wy2Var, (byte) 0);
             default:
-                return new v93((rha) this.b, uy2Var);
+                return new v93((e26) obj2, wy2Var, (byte) 1);
         }
     }
 
-    @Override // kx4
+    @Override // lx4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        j4f j4fVar = j4f.a;
+        a8f a8fVar = a8f.a;
         switch (b) {
             case 0:
-                return ((v93) create((n8b) obj, (uy2) obj2)).invokeSuspend(j4fVar);
-            case 1:
-                ((v93) create((String) obj, (uy2) obj2)).invokeSuspend(j4fVar);
-                return j4fVar;
+                return ((v93) create((gr4) obj, (wy2) obj2)).invokeSuspend(a8fVar);
             default:
-                return ((v93) create((rha) obj, (uy2) obj2)).invokeSuspend(j4fVar);
+                return ((v93) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8fVar);
         }
     }
 
     @Override // oh0
     public final Object invokeSuspend(Object obj) {
-        switch (this.a) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        sz2 sz2Var = sz2.a;
+        switch (b) {
             case 0:
-                gwh.b(obj);
-                return Boolean.valueOf(!(((n8b) this.b) instanceof nm4));
-            case 1:
-                gwh.b(obj);
-                Log.e("FirebaseSessions", "Error failed to fetch the remote configs: " + ((String) this.b));
-                return j4f.a;
+                boolean z = this.b;
+                if (!z) {
+                    wzh.b(obj);
+                    this.b = true;
+                    if (((pa3) obj2).e(this) == sz2Var) {
+                        return sz2Var;
+                    }
+                } else {
+                    if (!z) {
+                        rfe.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    wzh.b(obj);
+                }
+                return a8f.a;
             default:
-                gwh.b(obj);
-                return (rha) this.b;
+                boolean z2 = this.b;
+                if (!z2) {
+                    wzh.b(obj);
+                    fr4 data = ((e26) obj2).c.a.getData();
+                    this.b = true;
+                    obj = lph.b(data, this);
+                    if (obj == sz2Var) {
+                        return sz2Var;
+                    }
+                } else {
+                    if (!z2) {
+                        rfe.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    wzh.b(obj);
+                }
+                nr7 nr7Var = (nr7) obj;
+                return nr7Var != null ? nr7Var.a() : e64.a;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ v93(int i, uy2 uy2Var, byte b) {
-        super(i, uy2Var);
-        this.a = b;
     }
 }

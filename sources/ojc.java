@@ -1,58 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ojc extends TLObject {
-    public int close_date;
-    public int close_period;
-    public boolean closed;
-    public boolean creator;
-    public int flags;
-    public long hash;
-    public boolean hide_results_until_close;
-    public long id;
-    public boolean multiple_choice;
-    public boolean open_answers;
-    public boolean public_voters;
-    public boolean quiz;
-    public boolean revoting_disabled;
-    public boolean shuffle_answers;
-    public ArrayList<TLRPC.PollAnswer> shuffled_answers;
-    public boolean subscribers_only;
-    public TLRPC.TL_textWithEntities question = new TLRPC.TL_textWithEntities();
-    public ArrayList<TLRPC.PollAnswer> answers = new ArrayList<>();
-    public ArrayList<String> countries_iso2 = new ArrayList<>();
+public final class ojc extends mjc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "notifyChats";
+    }
 
-    public static ojc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_poll_layer178;
-        switch (i) {
-            case TLRPC.TL_poll_layer178.constructor /* -2032041631 */:
-                tL_poll_layer178 = new TLRPC.TL_poll_layer178();
-                break;
-            case vjc.constructor /* -1771164225 */:
-                tL_poll_layer178 = new vjc();
-                break;
-            case TLRPC.TL_poll_toDelete.constructor /* -1351325818 */:
-                tL_poll_layer178 = new TLRPC.TL_poll_toDelete();
-                break;
-            case -1203610647:
-                tL_poll_layer178 = new wjc();
-                break;
-            case TLRPC.TL_poll_layer111.constructor /* -716006138 */:
-                tL_poll_layer178 = new TLRPC.TL_poll_layer111();
-                break;
-            case TLRPC.TL_poll_layer223.constructor /* 1484026161 */:
-                tL_poll_layer178 = new TLRPC.TL_poll_layer223();
-                break;
-            default:
-                tL_poll_layer178 = null;
-                break;
-        }
-        return (ojc) TLObject.TLdeserialize("Poll", tL_poll_layer178, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1073230141);
     }
 }

@@ -1,25 +1,11 @@
 // default package
 
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.LatLngBounds;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class h85 implements hq5 {
-    public LatLngBounds a;
+    public final oag a;
 
-    public final nq5 a() {
-        LatLngBounds latLngBounds = this.a;
-        LatLng latLng = latLngBounds.a;
-        double d = latLng.a;
-        LatLng latLng2 = latLngBounds.b;
-        double d2 = (d + latLng2.a) / 2.0d;
-        double d3 = latLng2.b;
-        double d4 = latLng.b;
-        if (d4 > d3) {
-            d3 += 360.0d;
-        }
-        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
-        return new nq5(latLng3.a, latLng3.b);
+    public h85(oag oagVar) {
+        this.a = oagVar;
     }
 }

@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class lmh implements mz7 {
-    public static final lmh a = new lmh();
+import android.os.Build;
+import android.widget.EdgeEffect;
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class lmh {
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return vw3.b(edgeEffect);
+        }
+        return 0.0f;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return vw3.c(edgeEffect, f, f2);
         }
-        throw null;
+        uw3.a(edgeEffect, f, f2);
+        return f;
     }
 }

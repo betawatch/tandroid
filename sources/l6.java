@@ -4,7 +4,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.b;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class l6 implements Runnable {
     public final /* synthetic */ boolean a;
@@ -67,7 +67,7 @@ public final class l6 implements Runnable {
             valueOf2 = valueOf;
         }
         if (actionBarLayout.L != null && valueOf != null && valueOf2 != null) {
-            int f2 = ro2.f(trh.a(actionBarLayout.O0 * 4.0f, 0.0f, 1.0f), valueOf.intValue(), valueOf2.intValue());
+            int f2 = so2.f(mvh.a(actionBarLayout.O0 * 4.0f, 0.0f, 1.0f), valueOf.intValue(), valueOf2.intValue());
             k6 k6Var = actionBarLayout.K;
             if (k6Var != null && k6Var.sheetsStack != null) {
                 for (int i = 0; i < actionBarLayout.K.sheetsStack.size(); i++) {
@@ -79,9 +79,9 @@ public final class l6 implements Runnable {
             }
             actionBarLayout.L.setNavigationBarColor(f2);
         }
-        float interpolation = z3 ? z2 ? actionBarLayout.Q.getInterpolation(actionBarLayout.O0) : h63.h.getInterpolation(actionBarLayout.O0) : actionBarLayout.P.getInterpolation(actionBarLayout.O0);
+        float interpolation = z3 ? z2 ? actionBarLayout.Q.getInterpolation(actionBarLayout.O0) : i63.h.getInterpolation(actionBarLayout.O0) : actionBarLayout.P.getInterpolation(actionBarLayout.O0);
         if (z2) {
-            float a = trh.a(interpolation, 0.0f, 1.0f);
+            float a = mvh.a(interpolation, 0.0f, 1.0f);
             actionBarLayout.s.setAlpha(a);
             b bVar = actionBarLayout.s;
             if (z3) {
@@ -97,7 +97,7 @@ public final class l6 implements Runnable {
                     actionBarLayout.N.setScaleY(f5);
                 }
                 actionBarLayout.r.setAlpha((int) (46.0f * a));
-                aje.p0.setAlpha((int) (a * 255.0f));
+                yle.p0.setAlpha((int) (a * 255.0f));
                 actionBarLayout.s.invalidate();
                 actionBarLayout.invalidate();
             } else {
@@ -105,7 +105,7 @@ public final class l6 implements Runnable {
             }
         } else {
             float f6 = 1.0f - interpolation;
-            float a2 = trh.a(f6, 0.0f, 1.0f);
+            float a2 = mvh.a(f6, 0.0f, 1.0f);
             actionBarLayout.w.setAlpha(a2);
             b bVar2 = actionBarLayout.w;
             if (z3) {
@@ -114,7 +114,7 @@ public final class l6 implements Runnable {
                 actionBarLayout.w.setScaleY(f7);
                 actionBarLayout.r.setAlpha((int) (46.0f * a2));
                 if (actionBarLayout.N == null) {
-                    aje.p0.setAlpha((int) (a2 * 255.0f));
+                    yle.p0.setAlpha((int) (a2 * 255.0f));
                 }
                 actionBarLayout.s.invalidate();
                 actionBarLayout.invalidate();

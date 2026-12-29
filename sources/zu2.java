@@ -1,41 +1,42 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zu2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ nbf b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ TLRPC.TL_error d;
 
-    public /* synthetic */ zu2(boolean z, int i, int i2) {
-        this.a = (byte) 2;
-        this.c = z;
-        this.b = i;
-        this.d = i2;
+    public /* synthetic */ zu2(nbf nbfVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = nbfVar;
+        this.c = tLObject;
+        this.d = tL_error;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.d;
+        TLObject tLObject = this.c;
+        nbf nbfVar = this.b;
+        switch (b) {
             case 0:
-                ConnectionsManager.lambda$onPremiumFloodWait$21(this.b, this.c, this.d);
+                nbfVar.a(tLObject, tL_error);
                 break;
             case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$16(this.b, this.c, this.d);
+                nbfVar.a(tLObject instanceof yid ? ((yid) tLObject).status : null, tL_error);
+                break;
+            case 2:
+                nbfVar.a(tLObject instanceof dbd ? (dbd) tLObject : null, tL_error);
                 break;
             default:
-                ConnectionsManager.lambda$onPremiumFloodWait$20(this.c, this.b, this.d);
+                nbfVar.a(tLObject, tL_error);
                 break;
         }
-    }
-
-    public /* synthetic */ zu2(int i, boolean z, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
     }
 }

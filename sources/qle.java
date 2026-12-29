@@ -1,318 +1,99 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.util.SparseIntArray;
-import java.io.File;
-import java.io.FileInputStream;
-import javax.xml.parsers.SAXParserFactory;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.xml.sax.InputSource;
-import org.xml.sax.XMLReader;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
+import android.graphics.drawable.shapes.RoundRectShape;
+import android.util.StateSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class qle extends BitmapDrawable {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0232  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x02b3 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x02e2  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0302  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x0392  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x03b5  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public qle(File file, zs3 zs3Var) {
-        super(r9);
-        int i;
-        int i2;
-        int i3;
-        BitmapDrawable bitmapDrawable;
-        int i4;
-        x97[] x97VarArr;
-        wn7 wn7Var;
-        Bitmap bitmap;
-        int i5;
-        float f;
-        Bitmap decodeFile;
-        int i6;
-        Paint paint = new Paint();
-        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-        Bitmap a = d13.a(560, 678);
-        Canvas canvas = new Canvas(a);
-        SparseIntArray T0 = aje.T0(null, zs3Var.c.d, null);
-        SparseIntArray clone = T0.clone();
-        zs3Var.d.d(T0, clone);
-        int G0 = aje.G0(clone, aje.m8);
-        int G02 = aje.G0(clone, aje.p8);
-        int G03 = aje.G0(clone, aje.De);
-        int G04 = aje.G0(clone, aje.Ie);
-        int G05 = aje.G0(clone, aje.la);
-        int G06 = aje.G0(clone, aje.lb);
-        int i7 = clone.get(aje.ye);
-        int i8 = clone.get(aje.ze);
-        int i9 = clone.get(aje.Ae);
-        int i10 = clone.get(aje.Be);
-        int i11 = clone.get(aje.Ce);
-        Drawable mutate = a.b.getResources().getDrawable(R.drawable.preview_back).mutate();
-        aje.B1(G02, mutate);
-        Drawable mutate2 = a.b.getResources().getDrawable(R.drawable.preview_dots).mutate();
-        aje.B1(G02, mutate2);
-        Drawable mutate3 = a.b.getResources().getDrawable(R.drawable.preview_smile).mutate();
-        aje.B1(G04, mutate3);
-        Drawable mutate4 = a.b.getResources().getDrawable(R.drawable.preview_mic).mutate();
-        aje.B1(G04, mutate4);
-        int i12 = 2;
-        x97[] x97VarArr2 = new x97[2];
-        int i13 = 0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public abstract class qle {
+    public static final int a = yle.X5;
+    public static float[] b;
+
+    public static float[] a(float... fArr) {
+        return fArr.length == 0 ? new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f} : fArr.length == 1 ? new float[]{nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[0])} : fArr.length == 2 ? new float[]{nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[1]), nm.M(fArr[1]), nm.M(fArr[1]), nm.M(fArr[1])} : fArr.length == 3 ? new float[]{nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[1]), nm.M(fArr[1]), nm.M(fArr[2]), nm.M(fArr[2]), nm.M(fArr[2]), nm.M(fArr[2])} : fArr.length < 8 ? new float[]{nm.M(fArr[0]), nm.M(fArr[0]), nm.M(fArr[1]), nm.M(fArr[1]), nm.M(fArr[2]), nm.M(fArr[2]), nm.M(fArr[3]), nm.M(fArr[3])} : new float[]{nm.M(fArr[0]), nm.M(fArr[1]), nm.M(fArr[2]), nm.M(fArr[3]), nm.M(fArr[4]), nm.M(fArr[5]), nm.M(fArr[6]), nm.M(fArr[7])};
+    }
+
+    public static int b(int i) {
+        float[] fArr = b;
+        if (fArr == null) {
+            fArr = new float[3];
+            b = fArr;
+        }
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = b;
+        float f = fArr2[1];
+        if (f > 0.01f) {
+            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f + (yle.I.o() ? 0.25f : -0.25f)));
+            float[] fArr3 = b;
+            fArr3[2] = Math.min(1.0f, Math.max(0.0f, fArr3[2] + (yle.I.o() ? 0.05f : -0.05f)));
+        } else {
+            fArr2[2] = Math.min(1.0f, Math.max(0.0f, fArr2[2] + (yle.I.o() ? 0.1f : -0.1f)));
+        }
+        return Color.HSVToColor(ex7.K1, b);
+    }
+
+    public static qw9 c(zm5 zm5Var, int i) {
+        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
+        zm5 zm5Var2 = new zm5();
+        if (zm5.c == null) {
+            Paint paint = new Paint(1);
+            zm5.c = paint;
+            paint.setColor(-1);
+        }
+        zm5Var2.b = zm5.c;
+        return new qw9(colorStateList, zm5Var, zm5Var2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static qw9 d(int i, int i2, float... fArr) {
+        ColorDrawable colorDrawable;
+        ShapeDrawable shapeDrawable;
+        if (i != 0) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= Math.min(8, fArr.length)) {
+                    colorDrawable = new ColorDrawable(i);
+                    break;
+                }
+                if (fArr[i3] > 0.0f) {
+                    ShapeDrawable shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                    shapeDrawable2.getPaint().setColor(i);
+                    colorDrawable = shapeDrawable2;
+                    break;
+                }
+                i3++;
+            }
+        } else {
+            colorDrawable = null;
+        }
+        int i4 = 0;
         while (true) {
-            byte b = 1;
-            i = i12;
-            if (i13 >= i12) {
+            if (i4 >= Math.min(8, fArr.length)) {
+                shapeDrawable = new ShapeDrawable(new RectShape());
+                shapeDrawable.getPaint().setColor(-1);
                 break;
             }
-            int i14 = G05;
-            oie oieVar = new oie(i13 == 1, clone, b);
-            x97VarArr2[i13] = oieVar;
-            aje.B1(i13 == 1 ? G06 : i14, oieVar);
-            i13++;
-            G05 = i14;
-            i12 = i;
-        }
-        if (i9 != 0) {
-            wn7Var = new wn7(false, i7, i8, i9, i10);
-            i2 = i7;
-            i3 = i8;
-            i4 = 120;
-            x97VarArr = x97VarArr2;
-            bitmapDrawable = null;
-        } else {
-            i2 = i7;
-            i3 = i8;
-            int width = a.getWidth();
-            int height = a.getHeight() - yv7.E1;
-            GradientDrawable.Orientation c = wf0.c(i11);
-            i4 = 120;
-            Resources resources = a.b.getResources();
-            Rect d = wf0.d(c, width, height);
-            x97VarArr = x97VarArr2;
-            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            Utilities.drawDitheredGradient(createBitmap, new int[]{i2, i3}, d.left, d.top, d.right, d.bottom);
-            bitmapDrawable = new BitmapDrawable(resources, createBitmap);
-            wn7Var = null;
-        }
-        int X0 = nm.X0(nm.y0(i2, i3), false);
-        if (bitmapDrawable != null) {
-            bitmapDrawable.setBounds(0, i4, a.getWidth(), a.getHeight() - 120);
-            bitmapDrawable.draw(canvas);
-        }
-        if (file != null) {
-            if ("application/x-tgwallpattern".equals(zs3Var.mime_type)) {
-                double[] dArr = mob.a;
-                Bitmap bitmap2 = null;
-                try {
-                    try {
-                        FileInputStream fileInputStream = new FileInputStream(file);
-                        try {
-                            XMLReader xMLReader = SAXParserFactory.newInstance().newSAXParser().getXMLReader();
-                            job jobVar = new job(560, 678, null, false, 1.0f, 1);
-                            i9 = 1143570432;
-                            try {
-                                jobVar.I = true;
-                                xMLReader.setContentHandler(jobVar);
-                                xMLReader.parse(new InputSource(fileInputStream));
-                                Bitmap bitmap3 = jobVar.b;
-                                fileInputStream.close();
-                                bitmap2 = bitmap3;
-                            } catch (Throwable th) {
-                                th = th;
-                                Throwable th2 = th;
-                                try {
-                                    fileInputStream.close();
-                                    throw th2;
-                                } catch (Throwable th3) {
-                                    th2.addSuppressed(th3);
-                                    throw th2;
-                                }
-                            }
-                        } catch (Throwable th4) {
-                            th = th4;
-                            i9 = 1143570432;
-                        }
-                    } catch (Exception e) {
-                        e = e;
-                        i9 = 1143570432;
-                        tg4.g(e, true);
-                        decodeFile = bitmap2;
-                        f = 560.0f;
-                        if (decodeFile != null) {
-                        }
-                        bitmap = decodeFile;
-                        if (bitmap == null) {
-                        }
-                        i5 = 0;
-                        paint.setColor(G0);
-                        canvas.drawRect(0.0f, 0.0f, a.getWidth(), 120.0f, paint);
-                        if (mutate != null) {
-                        }
-                        if (mutate2 != null) {
-                        }
-                        x97VarArr[1].setBounds(yv7.q2, yv7.s3, a.getWidth() - 20, yv7.e5);
-                        x97VarArr[1].o(i5, 560, 522);
-                        x97VarArr[1].draw(canvas);
-                        x97VarArr[1].setBounds(yv7.q2, 430, a.getWidth() - 20, 522);
-                        x97VarArr[1].o(430, 560, 522);
-                        x97VarArr[1].draw(canvas);
-                        x97VarArr[i5].setBounds(20, yv7.t5, 399, 415);
-                        x97VarArr[i5].o(yv7.t5, 560, 522);
-                        x97VarArr[i5].draw(canvas);
-                        paint.setColor(G03);
-                        canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
-                        if (mutate3 != null) {
-                        }
-                        if (mutate4 != null) {
-                        }
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    tg4.g(e, true);
-                    decodeFile = bitmap2;
-                    f = 560.0f;
-                    if (decodeFile != null) {
-                    }
-                    bitmap = decodeFile;
-                    if (bitmap == null) {
-                    }
-                    i5 = 0;
-                    paint.setColor(G0);
-                    canvas.drawRect(0.0f, 0.0f, a.getWidth(), 120.0f, paint);
-                    if (mutate != null) {
-                    }
-                    if (mutate2 != null) {
-                    }
-                    x97VarArr[1].setBounds(yv7.q2, yv7.s3, a.getWidth() - 20, yv7.e5);
-                    x97VarArr[1].o(i5, 560, 522);
-                    x97VarArr[1].draw(canvas);
-                    x97VarArr[1].setBounds(yv7.q2, 430, a.getWidth() - 20, 522);
-                    x97VarArr[1].o(430, 560, 522);
-                    x97VarArr[1].draw(canvas);
-                    x97VarArr[i5].setBounds(20, yv7.t5, 399, 415);
-                    x97VarArr[i5].o(yv7.t5, 560, 522);
-                    x97VarArr[i5].draw(canvas);
-                    paint.setColor(G03);
-                    canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
-                    if (mutate3 != null) {
-                    }
-                    if (mutate4 != null) {
-                    }
-                }
-                decodeFile = bitmap2;
-                f = 560.0f;
-            } else {
-                i9 = 1143570432;
-                BitmapFactory.Options options = new BitmapFactory.Options();
-                options.inSampleSize = 1;
-                options.inJustDecodeBounds = true;
-                BitmapFactory.decodeFile(file.getAbsolutePath(), options);
-                float f2 = options.outWidth;
-                float f3 = options.outHeight;
-                f = 560.0f;
-                float min = Math.min(f2 / 560.0f, f3 / 678.0f);
-                min = min < 1.2f ? 1.0f : min;
-                options.inJustDecodeBounds = false;
-                if (min <= 1.0f || (f2 <= 560.0f && f3 <= 678.0f)) {
-                    options.inSampleSize = (int) min;
-                } else {
-                    int i15 = 1;
-                    while (true) {
-                        i6 = i15 << 1;
-                        if ((i15 << 2) >= min) {
-                            break;
-                        } else {
-                            i15 = i6;
-                        }
-                    }
-                    options.inSampleSize = i6;
-                }
-                decodeFile = BitmapFactory.decodeFile(file.getAbsolutePath(), options);
+            if (fArr[i4] > 0.0f) {
+                shapeDrawable = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
+                shapeDrawable.getPaint().setColor(-1);
+                break;
             }
-            if (decodeFile != null) {
-                if (wn7Var != null) {
-                    wn7Var.v((int) (zs3Var.d.p * 100.0f), decodeFile);
-                    wn7Var.setBounds(0, yv7.E1, a.getWidth(), a.getHeight() - yv7.E1);
-                    wn7Var.draw(canvas);
-                } else {
-                    Paint paint2 = new Paint(i);
-                    if (zs3Var.d.p >= 0.0f) {
-                        paint2.setColorFilter(new PorterDuffColorFilter(X0, PorterDuff.Mode.SRC_IN));
-                    }
-                    paint2.setAlpha(yv7.d4);
-                    float max = Math.max(f / decodeFile.getWidth(), i9 / decodeFile.getHeight());
-                    int width2 = (int) (decodeFile.getWidth() * max);
-                    canvas.save();
-                    canvas.translate((560 - width2) / 2, (678 - ((int) (decodeFile.getHeight() * max))) / 2);
-                    canvas.scale(max, max);
-                    canvas.drawBitmap(decodeFile, 0.0f, 0.0f, paint2);
-                    canvas.restore();
-                }
-            }
-            bitmap = decodeFile;
-        } else {
-            bitmap = null;
+            i4++;
         }
-        if (bitmap == null || wn7Var == null) {
-            i5 = 0;
-        } else {
-            i5 = 0;
-            wn7Var.setBounds(0, yv7.E1, a.getWidth(), a.getHeight() - yv7.E1);
-            wn7Var.draw(canvas);
-        }
-        paint.setColor(G0);
-        canvas.drawRect(0.0f, 0.0f, a.getWidth(), 120.0f, paint);
-        if (mutate != null) {
-            int intrinsicHeight = (120 - mutate.getIntrinsicHeight()) / 2;
-            mutate.setBounds(13, intrinsicHeight, mutate.getIntrinsicWidth() + 13, mutate.getIntrinsicHeight() + intrinsicHeight);
-            mutate.draw(canvas);
-        }
-        if (mutate2 != null) {
-            int width3 = (a.getWidth() - mutate2.getIntrinsicWidth()) - 10;
-            int intrinsicHeight2 = (120 - mutate2.getIntrinsicHeight()) / 2;
-            mutate2.setBounds(width3, intrinsicHeight2, mutate2.getIntrinsicWidth() + width3, mutate2.getIntrinsicHeight() + intrinsicHeight2);
-            mutate2.draw(canvas);
-        }
-        x97VarArr[1].setBounds(yv7.q2, yv7.s3, a.getWidth() - 20, yv7.e5);
-        x97VarArr[1].o(i5, 560, 522);
-        x97VarArr[1].draw(canvas);
-        x97VarArr[1].setBounds(yv7.q2, 430, a.getWidth() - 20, 522);
-        x97VarArr[1].o(430, 560, 522);
-        x97VarArr[1].draw(canvas);
-        x97VarArr[i5].setBounds(20, yv7.t5, 399, 415);
-        x97VarArr[i5].o(yv7.t5, 560, 522);
-        x97VarArr[i5].draw(canvas);
-        paint.setColor(G03);
-        canvas.drawRect(0.0f, a.getHeight() - 120, a.getWidth(), a.getHeight(), paint);
-        if (mutate3 != null) {
-            int intrinsicHeight3 = ((120 - mutate3.getIntrinsicHeight()) / 2) + (a.getHeight() - 120);
-            mutate3.setBounds(22, intrinsicHeight3, mutate3.getIntrinsicWidth() + 22, mutate3.getIntrinsicHeight() + intrinsicHeight3);
-            mutate3.draw(canvas);
-        }
-        if (mutate4 != null) {
-            int width4 = (a.getWidth() - mutate4.getIntrinsicWidth()) - 22;
-            int intrinsicHeight4 = ((120 - mutate4.getIntrinsicHeight()) / 2) + (a.getHeight() - 120);
-            mutate4.setBounds(width4, intrinsicHeight4, mutate4.getIntrinsicWidth() + width4, mutate4.getIntrinsicHeight() + intrinsicHeight4);
-            mutate4.draw(canvas);
-        }
+        return new qw9(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), colorDrawable, shapeDrawable);
+    }
+
+    public static qw9 e(int i, float... fArr) {
+        return d(i, b(i), fArr);
+    }
+
+    public static qw9 f(int i, float... fArr) {
+        return e(yle.v0(null, i, false), fArr);
     }
 }

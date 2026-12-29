@@ -1,14 +1,29 @@
 // default package
 
-import java.io.IOException;
+import android.os.BadParcelableException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class bng extends IOException {
-    public static bng a() {
-        return new bng("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+public abstract class bng {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        bng.class.getClassLoader();
     }
 
-    public static bng b() {
-        return new bng("Failed to parse the message.");
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(mob.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        }
     }
 }

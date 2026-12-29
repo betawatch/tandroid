@@ -1,36 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class u5i extends vgi {
-    private static final u5i zzb;
-    private int zzd;
-    private int zze;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        u5i u5iVar = new u5i();
-        zzb = u5iVar;
-        vgi.e(u5i.class, u5iVar);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class u5i extends c4 {
+    public static final Parcelable.Creator<u5i> CREATOR = new w5i((byte) 4);
+    public final byte[] a;
+
+    public u5i(byte[] bArr) {
+        this.a = bArr;
     }
 
-    @Override // vgi
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new sii(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", dm5.n});
-        }
-        if (i2 == 3) {
-            return new u5i();
-        }
-        if (i2 == 4) {
-            return new xah(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.c(parcel, 1, this.a);
+        n0i.s(parcel, r);
     }
 }

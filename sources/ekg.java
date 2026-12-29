@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ekg implements mz7 {
-    public static final ekg a = new ekg();
+public abstract class ekg {
+    public static final tc4 a;
+    public static final tc4[] b;
 
     static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
-    }
-
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        tc4 tc4Var = new tc4("moduleinstall", 7L);
+        a = tc4Var;
+        b = new tc4[]{tc4Var};
     }
 }

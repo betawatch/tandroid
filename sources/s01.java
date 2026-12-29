@@ -1,55 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class s01 extends a7a {
-    public final /* synthetic */ byte q0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class s01 {
+    public final boolean a;
+    public final int b;
+    public boolean c;
+    public boolean d;
+    public final Object e;
+    public final Object f;
+    public final Object g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s01(Context context, wke wkeVar) {
-        super(wkeVar, context, false);
-        this.q0 = (byte) 3;
+    public s01(nie nieVar, int i, s01 s01Var, ai3 ai3Var, boolean z) {
+        this.c = true;
+        this.d = false;
+        this.e = nieVar;
+        this.b = i;
+        this.a = z;
+        this.f = s01Var;
+        this.g = ai3Var;
     }
 
-    @Override // a7a, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.q0) {
-            case 0:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-            case 1:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-            case 2:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-            default:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-        }
-        return d(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ s01(Context context, boolean z, wie wieVar, byte b) {
-        super(wieVar, context, z);
-        this.q0 = b;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ s01(Context context) {
-        super(context);
-        this.q0 = (byte) 1;
+    public s01(boolean z, int i, String str, String str2, MediaSessionCompat$Token mediaSessionCompat$Token, boolean z2, boolean z3) {
+        this.a = z;
+        this.b = i;
+        this.f = str;
+        this.g = str2;
+        this.e = mediaSessionCompat$Token;
+        this.c = z2;
+        this.d = z3;
     }
 }

@@ -1,22 +1,24 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class x0c extends TLObject {
-    public boolean archive_and_mute_new_noncontact_peers;
-    public lyb disallowed_stargifts;
-    public boolean display_gifts_button;
-    public int flags;
-    public boolean hide_read_marks;
-    public boolean keep_archived_folders;
-    public boolean keep_archived_unmuted;
-    public boolean new_noncontact_peers_require_premium;
-    public long noncontact_peers_paid_stars;
+public final class x0c extends u0c {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "documentAttributeFilename";
+    }
 
-    public static x0c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (x0c) TLObject.TLdeserialize("GlobalPrivacySettings", i != -908533988 ? i != -29248689 ? null : new y0c() : new z0c(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.file_name = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(358154344);
+        outputSerializedData.writeString(this.file_name);
     }
 }

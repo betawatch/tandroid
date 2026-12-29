@@ -1,31 +1,7 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class kef {
-    public final lef a = new lef();
-
-    public final void a() {
-        lef lefVar = this.a;
-        if (!lefVar.d) {
-            lefVar.d = true;
-            synchronized (lefVar.a) {
-                Iterator it = lefVar.b.values().iterator();
-                while (it.hasNext()) {
-                    lef.a((AutoCloseable) it.next());
-                }
-                Iterator it2 = lefVar.c.iterator();
-                while (it2.hasNext()) {
-                    lef.a((AutoCloseable) it2.next());
-                }
-                lefVar.c.clear();
-            }
-        }
-        b();
-    }
-
-    public void b() {
-    }
+public interface kef {
+    void d(hef hefVar);
 }

@@ -1,87 +1,56 @@
 // default package
 
-import android.os.SystemClock;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qfa {
-    public String e;
-    public String f;
-    public String g;
-    public long h;
-    public long i;
-    public int j;
-    public double k;
-    public long l;
-    public long m;
-    public final /* synthetic */ vfa o;
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final ArrayList d = new ArrayList();
-    public int n = ConnectionsManager.DEFAULT_DATACENTER_ID;
+public final /* synthetic */ class qfa implements Runnable {
+    public final /* synthetic */ ne7 H;
+    public final /* synthetic */ os8 I;
+    public final /* synthetic */ ArrayList J;
+    public final /* synthetic */ ArrayList K;
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ j5 c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ dc7 f;
+    public final /* synthetic */ dc7 h;
+    public final /* synthetic */ pv1 n;
+    public final /* synthetic */ boolean r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ zea w;
+    public final /* synthetic */ long x;
+    public final /* synthetic */ long y;
 
-    public qfa(vfa vfaVar) {
-        this.o = vfaVar;
+    public /* synthetic */ qfa(ArrayList arrayList, ArrayList arrayList2, j5 j5Var, ArrayList arrayList3, long j, dc7 dc7Var, dc7 dc7Var2, pv1 pv1Var, boolean z, int i, zea zeaVar, long j2, long j3, ne7 ne7Var, os8 os8Var, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = arrayList;
+        this.b = arrayList2;
+        this.c = j5Var;
+        this.d = arrayList3;
+        this.e = j;
+        this.f = dc7Var;
+        this.h = dc7Var2;
+        this.n = pv1Var;
+        this.r = z;
+        this.s = i;
+        this.w = zeaVar;
+        this.x = j2;
+        this.y = j3;
+        this.H = ne7Var;
+        this.I = os8Var;
+        this.J = arrayList4;
+        this.K = arrayList5;
     }
 
-    public final void a(String str, long j, float f) {
-        this.b.put(str, Float.valueOf(f));
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.c;
-        hashMap.put(str, valueOf);
-        this.i = 0L;
-        Iterator it = hashMap.entrySet().iterator();
-        while (it.hasNext()) {
-            this.i = ((Long) ((Map.Entry) it.next()).getValue()).longValue() + this.i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = this.a;
+        boolean isEmpty = arrayList.isEmpty();
+        ArrayList arrayList2 = this.b;
+        if (isEmpty && arrayList2.isEmpty()) {
+            return;
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = this.i;
-        if (j2 != this.m) {
-            if (elapsedRealtime != this.l) {
-                double d = (j2 - r0) / ((elapsedRealtime - r2) / 1000.0d);
-                double d2 = this.k;
-                if (d2 == 0.0d) {
-                    this.k = d;
-                } else {
-                    d = (d * 0.01d) + (0.99d * d2);
-                    this.k = d;
-                }
-                this.n = (int) (((this.h - j2) * 1000) / d);
-                this.m = j2;
-                this.l = elapsedRealtime;
-            }
-        }
-        int i = (int) ((j2 / this.h) * 100.0f);
-        if (this.j != i) {
-            this.j = i;
-            this.o.getNotificationCenter().k(yv7.y1, this.e);
-        }
-    }
-
-    public final void b() {
-        t9e t9eVar = new t9e();
-        t9eVar.user_id = new g9c();
-        t9eVar.title = this.f;
-        t9eVar.short_name = this.e;
-        String str = this.g;
-        if (str != null) {
-            t9eVar.software = str;
-        }
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.TL_inputStickerSetItem tL_inputStickerSetItem = ((ofa) arrayList.get(i)).f;
-            if (tL_inputStickerSetItem != null) {
-                t9eVar.stickers.add(tL_inputStickerSetItem);
-            }
-        }
-        this.o.getConnectionsManager().sendRequest(t9eVar, new pfa(this, t9eVar));
+        oha.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.H, this.I, this.w, null, null, arrayList, this.d, arrayList2, null, this.J, this.K, null, this.r, false);
     }
 }

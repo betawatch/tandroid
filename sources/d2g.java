@@ -1,31 +1,13 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class d2g {
+    public final q1g a;
+    public final int b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class d2g extends Binder implements IInterface {
-    public d2g(String str) {
-        attachInterface(this, str);
-    }
-
-    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i <= 16777215) {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        } else if (super.onTransact(i, parcel, parcel2, i2)) {
-            return true;
-        }
-        return a(i, parcel, parcel2, i2);
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    public d2g(q1g q1gVar, int i) {
+        this.a = q1gVar;
+        this.b = i;
     }
 }

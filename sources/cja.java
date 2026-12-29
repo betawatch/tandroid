@@ -1,64 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class cja implements ac1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final /* synthetic */ SessionsActivity c;
+public final class cja implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ isb b;
+    public final /* synthetic */ fja c;
 
-    public cja(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    public /* synthetic */ cja(fja fjaVar, isb isbVar, byte b) {
+        this.a = b;
+        this.c = fjaVar;
+        this.b = isbVar;
     }
 
-    @Override // ac1
-    public final String B0() {
-        return null;
-    }
-
-    @Override // ac1
-    public final void D(String str) {
-        TLObject tLObject = this.a;
-        byte b = 0;
-        if (!(tLObject instanceof aqb)) {
-            if (this.b != null) {
-                nm.h3(new bja(this, b));
-                return;
-            }
-            return;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        isb isbVar = this.b;
+        fja fjaVar = this.c;
+        switch (b) {
+            case 0:
+                fjaVar.z0(isbVar.country);
+                break;
+            default:
+                fjaVar.z0(isbVar.ip);
+                break;
         }
-        aqb aqbVar = (aqb) tLObject;
-        boolean z = aqbVar.password_pending;
-        SessionsActivity sessionsActivity = this.c;
-        if (z) {
-            sessionsActivity.e.add(0, aqbVar);
-            sessionsActivity.Y = 4;
-            sessionsActivity.x0(false);
-        } else {
-            sessionsActivity.d.add(0, aqbVar);
-        }
-        sessionsActivity.z0();
-        sessionsActivity.a.f();
-        sessionsActivity.r.m(0L, this.a, 11);
-    }
-
-    @Override // ac1
-    public final boolean U(String str, tb1 tb1Var) {
-        this.a = null;
-        this.b = null;
-        nm.i3(new d89((Object) this, (Object) str, (Object) tb1Var, (byte) 29), 750L);
-        return true;
-    }
-
-    @Override // ac1
-    public final void onDismiss() {
-    }
-
-    @Override // ac1
-    public final void N0(to7 to7Var) {
     }
 }

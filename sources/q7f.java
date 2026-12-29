@@ -1,262 +1,127 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class q7f {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class q7f extends FrameLayout implements rle {
+    public final LinearLayout a;
+    public final TextView b;
+    public final TextView c;
+    public final p7f d;
+    public final p7f e;
+    public int f;
+    public int h;
 
-    public /* synthetic */ q7f(byte b) {
-        this.a = b;
+    public q7f(Activity activity) {
+        super(activity);
+        setClickable(true);
+        LinearLayout linearLayout = new LinearLayout(activity);
+        this.a = linearLayout;
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(activity);
+        this.b = textView;
+        textView.setGravity(17);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(nm.o());
+        textView.setText(fj6.M0(2131743306, null));
+        linearLayout.addView(textView, euh.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
+        TextView textView2 = new TextView(activity);
+        this.c = textView2;
+        textView2.setGravity(17);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setLineSpacing(nm.O(2.0f), 1.0f);
+        linearLayout.addView(textView2, euh.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(17);
+        linearLayout2.addView(new Space(activity), euh.p(-2, 1, 17.0f, 1));
+        p7f p7fVar = new p7f(activity);
+        this.d = p7fVar;
+        p7fVar.setPadding(nm.M(10.0f), nm.M(5.0f), nm.M(10.0f), nm.M(7.0f));
+        p7fVar.setTypeface(nm.o());
+        p7fVar.setTextSize(1, 14.22f);
+        p7fVar.setText(fj6.M0(2131743325, null));
+        linearLayout2.addView(p7fVar, euh.o(-2, 30));
+        linearLayout2.addView(new Space(activity), euh.p(-2, 1, 17.0f, 1));
+        p7f p7fVar2 = new p7f(activity);
+        this.e = p7fVar2;
+        p7fVar2.setPadding(nm.M(10.0f), nm.M(5.0f), nm.M(10.0f), nm.M(7.0f));
+        p7fVar2.setTypeface(nm.o());
+        p7fVar2.setTextSize(1, 14.22f);
+        p7fVar2.setText(fj6.M0(2131743315, null));
+        linearLayout2.addView(p7fVar2, euh.o(-2, 30));
+        linearLayout2.addView(new Space(activity), euh.p(-2, 1, 17.0f, 1));
+        linearLayout.addView(linearLayout2, euh.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
+        addView(linearLayout, euh.e(-1, -1, ex7.D1));
+        updateColors();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0049  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String a(int i, int i2, byte[] bArr) {
-        switch (this.a) {
-            case 0:
-                if ((i | i2 | ((bArr.length - i) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(i), Integer.valueOf(i2)));
-                }
-                int i3 = i + i2;
-                char[] cArr = new char[i2];
-                int i4 = 0;
-                while (i < i3) {
-                    byte b = bArr[i];
-                    if (b < 0) {
-                        while (i < i3) {
-                            int i5 = i + 1;
-                            byte b2 = bArr[i];
-                            if (b2 >= 0) {
-                                int i6 = i4 + 1;
-                                cArr[i4] = (char) b2;
-                                while (i5 < i3) {
-                                    byte b3 = bArr[i5];
-                                    if (b3 >= 0) {
-                                        i5++;
-                                        cArr[i6] = (char) b3;
-                                        i6++;
-                                    } else {
-                                        i4 = i6;
-                                        i = i5;
-                                    }
-                                }
-                                i4 = i6;
-                                i = i5;
-                            } else if (b2 < -32) {
-                                if (i5 >= i3) {
-                                    throw dz5.a();
-                                }
-                                i += 2;
-                                byte b4 = bArr[i5];
-                                int i7 = i4 + 1;
-                                if (b2 < -62 || p1i.a(b4)) {
-                                    throw dz5.a();
-                                }
-                                cArr[i4] = (char) (((b2 & 31) << 6) | (b4 & 63));
-                                i4 = i7;
-                            } else if (b2 < -16) {
-                                if (i5 >= i3 - 1) {
-                                    throw dz5.a();
-                                }
-                                int i8 = i + 2;
-                                byte b5 = bArr[i5];
-                                i += 3;
-                                byte b6 = bArr[i8];
-                                int i9 = i4 + 1;
-                                if (p1i.a(b5) || ((b2 == -32 && b5 < -96) || ((b2 == -19 && b5 >= -96) || p1i.a(b6)))) {
-                                    throw dz5.a();
-                                }
-                                cArr[i4] = (char) (((b2 & 15) << 12) | ((b5 & 63) << 6) | (b6 & 63));
-                                i4 = i9;
-                            } else {
-                                if (i5 >= i3 - 2) {
-                                    throw dz5.a();
-                                }
-                                byte b7 = bArr[i5];
-                                int i10 = i + 3;
-                                byte b8 = bArr[i + 2];
-                                i += 4;
-                                byte b9 = bArr[i10];
-                                int i11 = i4 + 1;
-                                if (p1i.a(b7) || (((b7 + 112) + (b2 << 28)) >> 30) != 0 || p1i.a(b8) || p1i.a(b9)) {
-                                    throw dz5.a();
-                                }
-                                int i12 = ((b2 & 7) << 18) | ((b7 & 63) << 12) | ((b8 & 63) << 6) | (b9 & 63);
-                                cArr[i4] = (char) ((i12 >>> 10) + 55232);
-                                cArr[i11] = (char) ((i12 & 1023) + 56320);
-                                i4 += 2;
-                            }
-                        }
-                        return new String(cArr, 0, i4);
-                    }
-                    i++;
-                    cArr[i4] = (char) b;
-                    i4++;
-                }
-                while (i < i3) {
-                }
-                return new String(cArr, 0, i4);
-            default:
-                Charset charset = py5.a;
-                String str = new String(bArr, i, i2, charset);
-                if (str.indexOf(65533) < 0 || Arrays.equals(str.getBytes(charset), Arrays.copyOfRange(bArr, i, i2 + i))) {
-                    return str;
-                }
-                throw dz5.a();
+    public static String a(n7f n7fVar) {
+        if (n7fVar == null) {
+            return "";
         }
+        String str = n7fVar.f;
+        String valueOf = String.valueOf(n7fVar.e);
+        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
+            valueOf = valueOf.concat(", ");
+        }
+        return h50.i(valueOf, str);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:79:0x017f  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0183  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        char charAt;
-        int i4;
-        int i5;
-        char charAt2;
-        char c = 2048;
-        char c2 = 128;
-        char c3 = 55296;
-        switch (this.a) {
-            case 0:
-                int length = str.length();
-                int i6 = i2 + i;
-                int i7 = 0;
-                while (i7 < length) {
-                    int i8 = i7 + i;
-                    if (i8 < i6 && (charAt = str.charAt(i7)) < 128) {
-                        bArr[i8] = (byte) charAt;
-                        i7++;
-                    }
-                    if (i7 != length) {
-                        return i + length;
-                    }
-                    int i9 = i + i7;
-                    while (i7 < length) {
-                        char charAt3 = str.charAt(i7);
-                        if (charAt3 < 128 && i9 < i6) {
-                            bArr[i9] = (byte) charAt3;
-                            i9++;
-                        } else if (charAt3 < 2048 && i9 <= i6 - 2) {
-                            int i10 = i9 + 1;
-                            bArr[i9] = (byte) ((charAt3 >>> 6) | 960);
-                            i9 += 2;
-                            bArr[i10] = (byte) ((charAt3 & '?') | 128);
-                        } else {
-                            if ((charAt3 >= 55296 && 57343 >= charAt3) || i9 > i6 - 3) {
-                                if (i9 > i6 - 4) {
-                                    if (55296 <= charAt3 && charAt3 <= 57343 && ((i3 = i7 + 1) == str.length() || !Character.isSurrogatePair(charAt3, str.charAt(i3)))) {
-                                        throw new r7f(i7, length);
-                                    }
-                                    i1g.k(charAt3, i9);
-                                    return 0;
-                                }
-                                int i11 = i7 + 1;
-                                if (i11 != str.length()) {
-                                    char charAt4 = str.charAt(i11);
-                                    if (Character.isSurrogatePair(charAt3, charAt4)) {
-                                        int codePoint = Character.toCodePoint(charAt3, charAt4);
-                                        bArr[i9] = (byte) ((codePoint >>> 18) | yv7.P3);
-                                        bArr[i9 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                                        int i12 = i9 + 3;
-                                        bArr[i9 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                                        i9 += 4;
-                                        bArr[i12] = (byte) ((codePoint & 63) | 128);
-                                        i7 = i11;
-                                    } else {
-                                        i7 = i11;
-                                    }
-                                }
-                                throw new r7f(i7 - 1, length);
-                            }
-                            bArr[i9] = (byte) ((charAt3 >>> '\f') | 480);
-                            int i13 = i9 + 2;
-                            bArr[i9 + 1] = (byte) (((charAt3 >>> 6) & 63) | 128);
-                            i9 += 3;
-                            bArr[i13] = (byte) ((charAt3 & '?') | 128);
-                        }
-                        i7++;
-                    }
-                    return i9;
-                }
-                if (i7 != length) {
-                }
-                break;
-            default:
-                long j = i;
-                long j2 = i2 + j;
-                int length2 = str.length();
-                if (length2 > i2 || bArr.length - i2 < i) {
-                    throw new ArrayIndexOutOfBoundsException("Failed writing " + str.charAt(length2 - 1) + " at index " + (i + i2));
-                }
-                int i14 = 0;
-                while (i14 < length2 && (charAt2 = str.charAt(i14)) < 128) {
-                    j5f.j(bArr, j, (byte) charAt2);
-                    i14++;
-                    j++;
-                }
-                if (i14 != length2) {
-                    while (i14 < length2) {
-                        char charAt5 = str.charAt(i14);
-                        if (charAt5 >= c2 || j >= j2) {
-                            if (charAt5 >= c || j > j2 - 2) {
-                                i4 = i14;
-                                if ((charAt5 >= c3 && 57343 >= charAt5) || j > j2 - 3) {
-                                    if (j > j2 - 4) {
-                                        if (55296 <= charAt5 && charAt5 <= 57343 && ((i5 = i4 + 1) == length2 || !Character.isSurrogatePair(charAt5, str.charAt(i5)))) {
-                                            throw new r7f(i4, length2);
-                                        }
-                                        throw new ArrayIndexOutOfBoundsException("Failed writing " + charAt5 + " at index " + j);
-                                    }
-                                    i14 = i4 + 1;
-                                    if (i14 != length2) {
-                                        char charAt6 = str.charAt(i14);
-                                        if (Character.isSurrogatePair(charAt5, charAt6)) {
-                                            int codePoint2 = Character.toCodePoint(charAt5, charAt6);
-                                            j5f.j(bArr, j, (byte) ((codePoint2 >>> 18) | yv7.P3));
-                                            j5f.j(bArr, j + 1, (byte) (((codePoint2 >>> 12) & 63) | 128));
-                                            long j3 = j + 3;
-                                            j5f.j(bArr, j + 2, (byte) (((codePoint2 >>> 6) & 63) | 128));
-                                            j += 4;
-                                            j5f.j(bArr, j3, (byte) ((codePoint2 & 63) | 128));
-                                        }
-                                    } else {
-                                        i14 = i4;
-                                    }
-                                    throw new r7f(i14 - 1, length2);
-                                }
-                                j5f.j(bArr, j, (byte) ((charAt5 >>> '\f') | 480));
-                                long j4 = j + 2;
-                                j5f.j(bArr, j + 1, (byte) (((charAt5 >>> 6) & 63) | c2));
-                                j += 3;
-                                j5f.j(bArr, j4, (byte) ((charAt5 & '?') | 128));
-                            } else {
-                                i4 = i14;
-                                long j5 = j + 1;
-                                j5f.j(bArr, j, (byte) ((charAt5 >>> 6) | 960));
-                                j += 2;
-                                j5f.j(bArr, j5, (byte) ((charAt5 & '?') | c2));
-                            }
-                            i14 = i4;
-                        } else {
-                            j5f.j(bArr, j, (byte) charAt5);
-                            j++;
-                        }
-                        i14++;
-                        c = 2048;
-                        c2 = 128;
-                        c3 = 55296;
-                    }
-                }
-                return (int) j;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (size <= 0) {
+            size = nm.q.x;
         }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(nm.q.y, TLObject.FLAG_31);
+        LinearLayout linearLayout = this.a;
+        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, TLObject.FLAG_30));
+    }
+
+    @Override // rle
+    public final void updateColors() {
+        TextView textView;
+        p7f p7fVar;
+        p7f p7fVar2;
+        TextView textView2 = this.b;
+        if (textView2 == null || (textView = this.c) == null || (p7fVar = this.d) == null || (p7fVar2 = this.e) == null) {
+            return;
+        }
+        textView2.setTextColor(yle.v0(null, yle.A6, false));
+        textView.setTextColor(yle.v0(null, yle.s6, false));
+        int i = yle.C6;
+        p7fVar.setTextColor(yle.v0(null, i, false));
+        int q1 = yle.q1(yle.I.o() ? 0.3f : 0.15f, yle.v0(null, i, false));
+        if (p7fVar.getBackground() == null) {
+            p7fVar.setBackground(yle.d0(q1, 7, nm.M(8.0f)));
+        } else if (q1 != this.f) {
+            yle.G1(p7fVar.getBackground(), q1, true);
+        }
+        int i2 = yle.k7;
+        p7fVar2.setTextColor(yle.v0(null, i2, false));
+        int q12 = yle.q1(yle.I.o() ? 0.3f : 0.15f, yle.v0(null, i2, false));
+        if (p7fVar2.getBackground() == null) {
+            p7fVar2.setBackground(yle.d0(q12, 7, nm.M(8.0f)));
+        } else if (q12 != this.h) {
+            yle.G1(p7fVar2.getBackground(), q12, true);
+        }
+        this.f = q1;
+        this.h = q12;
+    }
+
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

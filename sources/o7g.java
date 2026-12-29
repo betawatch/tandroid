@@ -1,80 +1,74 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class o7g extends lja {
-    public final hr2 b;
-    public final /* synthetic */ s9g c;
+public final class o7g extends yi9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o7g(s9g s9gVar, hr2 hr2Var) {
-        super((byte) 3);
-        this.c = s9gVar;
-        hr2Var.getClass();
-        this.b = hr2Var;
+    public /* synthetic */ o7g(Object obj, Looper looper, byte b) {
+        super(looper, (byte) 1);
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // lja, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        Iterator it = iterator();
-        while (true) {
-            d3 d3Var = (d3) it;
-            if (!d3Var.hasNext()) {
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        switch (this.a) {
+            case 0:
+                q7g q7gVar = (q7g) this.b;
+                int i = message.what;
+                if (i == 1) {
+                    ReentrantLock reentrantLock = q7gVar.b;
+                    reentrantLock.lock();
+                    try {
+                        if (q7gVar.e()) {
+                            q7gVar.j();
+                        }
+                        return;
+                    } finally {
+                        reentrantLock.unlock();
+                    }
+                }
+                if (i == 2) {
+                    q7gVar.g();
+                    return;
+                }
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                sb.append("Unknown message id: ");
+                sb.append(i);
+                Log.w("GoogleApiClientImpl", sb.toString());
                 return;
-            }
-            d3Var.next();
-            d3Var.remove();
+            default:
+                int i2 = message.what;
+                if (i2 != 1) {
+                    if (i2 == 2) {
+                        throw ((RuntimeException) message.obj);
+                    }
+                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
+                    sb2.append("Unknown message id: ");
+                    sb2.append(i2);
+                    Log.w("GACStateManager", sb2.toString());
+                    return;
+                }
+                u7g u7gVar = (u7g) message.obj;
+                v7g v7gVar = (v7g) this.b;
+                u7gVar.getClass();
+                v7gVar.a.lock();
+                try {
+                    if (v7gVar.m == u7gVar.a) {
+                        u7gVar.a();
+                    }
+                    return;
+                } finally {
+                    v7gVar.a.unlock();
+                }
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.b.containsKey(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        return this.b.keySet().containsAll(collection);
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        return this == obj || this.b.keySet().equals(obj);
-    }
-
-    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.b.keySet().hashCode();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return this.b.isEmpty();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
-    }
-
-    @Override // lja, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        Collection collection = (Collection) this.b.remove(obj);
-        if (collection == null) {
-            return false;
-        }
-        int size = collection.size();
-        collection.clear();
-        this.c.d -= size;
-        return size > 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.b.size();
     }
 }

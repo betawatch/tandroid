@@ -1,17 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class tfg {
-    public static final Object a = new Object();
-
-    public static final Object a(mwa mwaVar, int i) {
-        Object obj;
-        mwaVar.getClass();
-        int b = uy5.b(mwaVar.c, i, mwaVar.a);
-        if (b < 0 || (obj = mwaVar.b[b]) == a) {
-            return null;
-        }
-        return obj;
-    }
+    public static final fm5 a = new fm5(21);
 }

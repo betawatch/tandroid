@@ -11,7 +11,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class ft implements Application.ActivityLifecycleCallbacks {
     public static ft f;
@@ -33,15 +33,15 @@ public final class ft implements Application.ActivityLifecycleCallbacks {
             if (SystemClock.elapsedRealtime() - this.c < 200) {
                 this.b = false;
             }
-            if (y21.a) {
-                tg4.b("switch to foreground");
+            if (z21.a) {
+                ug4.b("switch to foreground");
             }
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
                 try {
-                    ((bt4) it.next()).b();
+                    ((ct4) it.next()).b();
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
             }
         }
@@ -53,15 +53,15 @@ public final class ft implements Application.ActivityLifecycleCallbacks {
         if (i == 0) {
             this.c = SystemClock.elapsedRealtime();
             this.b = true;
-            if (y21.a) {
-                tg4.b("switch to background");
+            if (z21.a) {
+                ug4.b("switch to background");
             }
             Iterator it = this.d.iterator();
             while (it.hasNext()) {
                 try {
-                    ((bt4) it.next()).a();
+                    ((ct4) it.next()).a();
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
             }
         }
@@ -99,11 +99,11 @@ public final class ft implements Application.ActivityLifecycleCallbacks {
         a(activity);
         if (z) {
             a.c(true);
-            long j = eta.b0;
+            long j = yua.b0;
             int max = j == 0 ? -1 : (int) Math.max(0L, (SystemClock.elapsedRealtime() - j) / 1000);
             for (int i = 0; i < 4; i++) {
-                if (b6f.h(i).o()) {
-                    Utilities.d.b(new sk7((Object) eta.n(i), max, (byte) 22));
+                if (t9f.h(i).o()) {
+                    Utilities.d.b(new yl7((Object) yua.n(i), max, (byte) 22));
                 }
             }
         }
@@ -116,10 +116,10 @@ public final class ft implements Application.ActivityLifecycleCallbacks {
         if (z || this.a != 0) {
             return;
         }
-        eta.b0 = SystemClock.elapsedRealtime();
+        yua.b0 = SystemClock.elapsedRealtime();
         for (int i = 0; i < 4; i++) {
-            if (b6f.h(i).o()) {
-                Utilities.d.b(new zsa(eta.n(i), (byte) 9));
+            if (t9f.h(i).o()) {
+                Utilities.d.b(new tua(yua.n(i), (byte) 9));
             }
         }
     }

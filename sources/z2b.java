@@ -1,82 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class z2b extends nr2 {
-    public final v61 c;
-    public final Paint d;
-    private final Path e;
-    public final long f;
-    public float h;
+public final class z2b extends ClickableSpan {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ v4b b;
 
-    public z2b(v61 v61Var, int i) {
-        super(v61Var);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.e = path;
-        this.f = System.currentTimeMillis();
-        this.h = 1.0f;
-        this.c = v61Var;
-        ((Paint) this.b).setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(i);
-        path.rewind();
-        path.moveTo(-nm.O(2.91f), nm.O(1.08f));
-        path.lineTo(0.0f, -nm.O(1.08f));
-        path.lineTo(nm.O(2.91f), nm.O(1.08f));
+    public z2b(v4b v4bVar, long j) {
+        this.b = v4bVar;
+        this.a = j;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = (Paint) this.b;
-        paint.setAlpha((int) (this.h * 255.0f));
-        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
-        Paint paint2 = this.d;
-        int alpha = paint2.getAlpha();
-        paint2.setAlpha((int) (alpha * this.h));
-        paint2.setStrokeWidth(nm.O(1.33f));
-        canvas.save();
-        g59.m(mq1.e(1.166f, 2.0f, nm.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
-        int i = 0;
-        while (i < 4) {
-            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
-            paint2.setAlpha((int) (f * 255.0f * this.h));
-            canvas.save();
-            float V1 = nm.V1(0.5f, 1.0f, f);
-            canvas.scale(V1, V1);
-            canvas.drawPath(this.e, paint2);
-            canvas.restore();
-            canvas.translate(0.0f, nm.O(3.3260002f) * f);
-            i++;
-        }
-        canvas.restore();
-        paint2.setAlpha(alpha);
-        v61 v61Var = this.c;
-        if (v61Var != null) {
-            v61Var.invalidate();
-        }
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.b.Y1(this.a);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return nm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return nm.M(18.0f);
-    }
-
-    @Override // nr2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i / 255.0f;
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

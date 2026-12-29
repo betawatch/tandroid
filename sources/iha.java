@@ -1,32 +1,22 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class iha implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ aqb b;
-    public final /* synthetic */ lha c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class iha implements RequestDelegate {
+    public final /* synthetic */ qce a;
+    public final /* synthetic */ jha b;
 
-    public /* synthetic */ iha(lha lhaVar, aqb aqbVar, byte b) {
-        this.a = b;
-        this.c = lhaVar;
-        this.b = aqbVar;
+    public iha(jha jhaVar, qce qceVar) {
+        this.b = jhaVar;
+        this.a = qceVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        aqb aqbVar = this.b;
-        lha lhaVar = this.c;
-        switch (b) {
-            case 0:
-                lhaVar.z0(aqbVar.country);
-                break;
-            default:
-                lhaVar.z0(aqbVar.ip);
-                break;
-        }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        nm.h3(new pz8(this, tL_error, this.a, tLObject));
     }
 }

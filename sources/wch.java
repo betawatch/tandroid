@@ -1,44 +1,104 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wch {
-    public final vtg a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public final class wch extends idg {
+    public static final wch n = new wch(null, new Object[0], 0);
+    public final transient Object e;
+    public final transient Object[] f;
+    public final transient int h;
 
-    public wch(vtg vtgVar, String str, Object[] objArr) {
-        this.a = vtgVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i3);
-                return;
+    public wch(Object obj, Object[] objArr, int i) {
+        super((byte) 4);
+        this.e = obj;
+        this.f = objArr;
+        this.h = i;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0096 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0095 A[RETURN] */
+    @Override // idg, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            int i = this.h;
+            Object[] objArr = this.f;
+            if (i == 1) {
+                Object obj3 = objArr[0];
+                obj3.getClass();
+                if (obj3.equals(obj)) {
+                    obj2 = objArr[1];
+                    obj2.getClass();
+                }
             } else {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
+                Object obj4 = this.e;
+                if (obj4 != null) {
+                    if (obj4 instanceof byte[]) {
+                        byte[] bArr = (byte[]) obj4;
+                        int length = bArr.length - 1;
+                        int a = dai.a(obj.hashCode());
+                        while (true) {
+                            int i2 = a & length;
+                            int i3 = bArr[i2] & 255;
+                            if (i3 == 255) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i3])) {
+                                obj2 = objArr[i3 ^ 1];
+                                break;
+                            }
+                            a = i2 + 1;
+                        }
+                    } else if (obj4 instanceof short[]) {
+                        short[] sArr = (short[]) obj4;
+                        int length2 = sArr.length - 1;
+                        int a2 = dai.a(obj.hashCode());
+                        while (true) {
+                            int i4 = a2 & length2;
+                            char c = (char) sArr[i4];
+                            if (c == 65535) {
+                                break;
+                            }
+                            if (obj.equals(objArr[c])) {
+                                obj2 = objArr[c ^ 1];
+                                break;
+                            }
+                            a2 = i4 + 1;
+                        }
+                    } else {
+                        int[] iArr = (int[]) obj4;
+                        int length3 = iArr.length - 1;
+                        int a3 = dai.a(obj.hashCode());
+                        while (true) {
+                            int i5 = a3 & length3;
+                            int i6 = iArr[i5];
+                            if (i6 == -1) {
+                                break;
+                            }
+                            if (obj.equals(objArr[i6])) {
+                                obj2 = objArr[i6 ^ 1];
+                                break;
+                            }
+                            a3 = i5 + 1;
+                        }
+                    }
+                }
             }
+            if (obj2 != null) {
+                return null;
+            }
+            return obj2;
+        }
+        obj2 = null;
+        if (obj2 != null) {
         }
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
-        }
-        return (i & 4) == 4 ? 3 : 2;
+    @Override // java.util.Map
+    public final int size() {
+        return this.h;
     }
 }

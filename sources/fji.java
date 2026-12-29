@@ -1,122 +1,107 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.AbstractList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class fji extends i5f {
-    public final /* synthetic */ byte b;
+public abstract class fji extends AbstractList implements xki {
+    public boolean a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fji(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public fji(boolean z) {
+        this.a = z;
     }
 
-    @Override // i5f
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean add(Object obj) {
+        c();
+        return super.add(obj);
     }
 
-    @Override // i5f
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
+    @Override // java.util.AbstractList, java.util.List
+    public boolean addAll(int i, Collection collection) {
+        c();
+        return super.addAll(i, collection);
     }
 
-    @Override // i5f
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!gji.g) {
-                    gji.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    gji.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!gji.g) {
-                    gji.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    gji.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        i3g.b();
     }
 
-    @Override // i5f
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!gji.g) {
-                    gji.d(obj, j, b);
-                    break;
-                } else {
-                    gji.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!gji.g) {
-                    gji.d(obj, j, b);
-                    break;
-                } else {
-                    gji.c(obj, j, b);
-                    break;
-                }
-        }
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public void clear() {
+        c();
+        super.clear();
     }
 
-    @Override // i5f
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof List)) {
+            return false;
+        }
+        if (!(obj instanceof RandomAccess)) {
+            return super.equals(obj);
+        }
+        List list = (List) obj;
+        int size = size();
+        if (size != list.size()) {
+            return false;
+        }
+        for (int i = 0; i < size; i++) {
+            if (!get(i).equals(list.get(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    @Override // i5f
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
+    @Override // java.util.AbstractList, java.util.Collection, java.util.List
+    public int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
         }
+        return i;
     }
 
-    @Override // i5f
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!gji.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!gji.g) {
-                    break;
-                } else {
-                    break;
-                }
+    @Override // java.util.AbstractList, java.util.List
+    public abstract Object remove(int i);
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        c();
+        int indexOf = indexOf(obj);
+        if (indexOf == -1) {
+            return false;
         }
-        return gji.k(obj, j);
+        remove(indexOf);
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        c();
+        return super.removeAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean retainAll(Collection collection) {
+        c();
+        return super.retainAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public boolean addAll(Collection collection) {
+        c();
+        return super.addAll(collection);
     }
 }

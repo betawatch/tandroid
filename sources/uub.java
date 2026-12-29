@@ -2,33 +2,28 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class uub extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public long admin_id;
-    public int invites_count;
-    public int revoked_invites_count;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class uub extends mub {
+    public long new_value;
+    public long prev_value;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "chatAdminWithInvites";
+        return "channelAdminLogEventActionChangeLinkedChat";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.admin_id = inputSerializedData.readInt64(z);
-        this.invites_count = inputSerializedData.readInt32(z);
-        this.revoked_invites_count = inputSerializedData.readInt32(z);
+        this.prev_value = inputSerializedData.readInt64(z);
+        this.new_value = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-219353309);
-        outputSerializedData.writeInt64(this.admin_id);
-        outputSerializedData.writeInt32(this.invites_count);
-        outputSerializedData.writeInt32(this.revoked_invites_count);
+        outputSerializedData.writeInt32(84703944);
+        outputSerializedData.writeInt64(this.prev_value);
+        outputSerializedData.writeInt64(this.new_value);
     }
 }

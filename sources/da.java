@@ -3,7 +3,7 @@
 import android.net.Uri;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class da {
     public static final String h;
@@ -20,14 +20,14 @@ public final class da {
     public static final String s;
     public final int a;
     public final Uri[] b;
-    public final nz6[] c;
+    public final u07[] c;
     public final int[] d;
     public final long[] e;
     public final String[] f;
     public final ea[] g;
 
     static {
-        String str = t7f.a;
+        String str = lbf.a;
         h = "0";
         i = "1";
         j = "2";
@@ -42,16 +42,16 @@ public final class da {
         s = "b";
     }
 
-    public da(int i2, int[] iArr, nz6[] nz6VarArr, long[] jArr, String[] strArr, ea[] eaVarArr) {
+    public da(int i2, int[] iArr, u07[] u07VarArr, long[] jArr, String[] strArr, ea[] eaVarArr) {
         Uri uri;
         int i3 = 0;
-        evh.f(iArr.length == nz6VarArr.length);
-        evh.f(iArr.length == eaVarArr.length);
+        wyh.f(iArr.length == u07VarArr.length);
+        wyh.f(iArr.length == eaVarArr.length);
         this.a = i2;
         this.d = iArr;
-        this.c = nz6VarArr;
+        this.c = u07VarArr;
         this.e = jArr;
-        this.b = new Uri[nz6VarArr.length];
+        this.b = new Uri[u07VarArr.length];
         while (true) {
             Uri[] uriArr = this.b;
             if (i3 >= uriArr.length) {
@@ -59,13 +59,13 @@ public final class da {
                 this.g = eaVarArr;
                 return;
             }
-            nz6 nz6Var = nz6VarArr[i3];
-            if (nz6Var == null) {
+            u07 u07Var = u07VarArr[i3];
+            if (u07Var == null) {
                 uri = null;
             } else {
-                iz6 iz6Var = nz6Var.b;
-                iz6Var.getClass();
-                uri = iz6Var.a;
+                p07 p07Var = u07Var.b;
+                p07Var.getClass();
+                uri = p07Var.a;
             }
             uriArr[i3] = uri;
             i3++;

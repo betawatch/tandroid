@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public interface c97 {
-    boolean A0(j87 j87Var);
+import org.telegram.tgnet.TLRPC;
 
-    void e(j87 j87Var, boolean z);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class c97 {
+    public final TLRPC.Document a;
+    public final Object b;
+
+    public c97(Object obj, TLRPC.Document document) {
+        this.a = document;
+        this.b = obj;
+    }
 }

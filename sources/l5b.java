@@ -1,29 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l5b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m5b b;
-    public final /* synthetic */ long c;
+public final /* synthetic */ class l5b implements nbf {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ nbf c;
+    public final /* synthetic */ ubf d;
 
-    public /* synthetic */ l5b(m5b m5bVar, long j, byte b) {
-        this.a = b;
-        this.b = m5bVar;
-        this.c = j;
+    public /* synthetic */ l5b(ubf ubfVar, boolean[] zArr, nbf nbfVar) {
+        this.d = ubfVar;
+        this.b = zArr;
+        this.c = nbfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // nbf
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        m5b m5bVar = this.b;
+        ubf ubfVar = this.d;
+        nbf nbfVar = this.c;
+        boolean[] zArr = this.b;
+        Long l = (Long) obj;
+        Boolean bool = (Boolean) obj2;
         switch (b) {
             case 0:
-                m5bVar.q.c0(m5bVar.b, m5bVar.c, this.c, true, true, m5bVar.n);
+                if (ubfVar != null) {
+                    ubfVar.a(Boolean.TRUE);
+                }
+                zArr[0] = true;
+                nbfVar.a(bool.booleanValue() ? "paid" : "failed", l);
                 break;
             default:
-                m5bVar.q.c0(m5bVar.b, m5bVar.c, this.c, true, true, m5bVar.n);
+                zArr[0] = true;
+                nbfVar.a(bool.booleanValue() ? "paid" : "failed", l);
+                if (ubfVar != null) {
+                    ubfVar.a(Boolean.TRUE);
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ l5b(boolean[] zArr, nbf nbfVar, ubf ubfVar) {
+        this.b = zArr;
+        this.c = nbfVar;
+        this.d = ubfVar;
     }
 }

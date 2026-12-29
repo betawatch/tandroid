@@ -2,19 +2,19 @@
 
 import android.graphics.Paint;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class lg0 extends jb6 {
-    public final wie q;
+public final class lg0 extends nb6 {
+    public final ule q;
     public final Paint r;
     public int s;
 
-    public lg0(cm1 cm1Var, wie wieVar) {
-        super(cm1Var, false, null);
+    public lg0(dm1 dm1Var, ule uleVar) {
+        super(dm1Var, false, null);
         Paint paint = new Paint();
         this.r = paint;
         this.s = 0;
-        this.q = wieVar;
+        this.q = uleVar;
         Paint paint2 = this.c;
         Paint.Style style = Paint.Style.STROKE;
         paint2.setStyle(style);
@@ -22,9 +22,9 @@ public final class lg0 extends jb6 {
         this.c.setAntiAlias(false);
     }
 
-    @Override // jb6
+    @Override // nb6
     public final void a() {
         super.a();
-        this.s = ro2.f(0.3f, aje.u0(aje.X5, this.q), this.m);
+        this.s = so2.f(0.3f, yle.u0(yle.X5, this.q), this.m);
     }
 }

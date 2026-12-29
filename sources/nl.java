@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class nl implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,30 +23,30 @@ public final /* synthetic */ class nl implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = b6f.w0;
+                    int i = t9f.w0;
                     a.v();
                     byte b2 = 0;
-                    if (!nm.r2(false) && !fna.A) {
+                    if (!nm.r2(false) && !apa.A) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
                             long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            qzc b22 = gj7.w1(i).b2(Long.valueOf(parseLong));
-                            if (b22 == null && (b22 = xl7.b0(i).k0(parseLong)) != null) {
-                                gj7.w1(i).p4(b22, true, false);
+                            k2d b22 = mk7.w1(i).b2(Long.valueOf(parseLong));
+                            if (b22 == null && (b22 = cn7.c0(i).l0(parseLong)) != null) {
+                                mk7.w1(i).n4(b22, true, false);
                             }
                             if (b22 != null) {
-                                hx2.r(i);
+                                jx2.r(i);
                                 if (stringExtra2 != null) {
-                                    Utilities.h.b(new nw2(stringExtra2, b2));
+                                    Utilities.h.b(new ow2(stringExtra2, b2));
                                 }
-                                vfa.B(i).q0(tfa.c(stringExtra, b22.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                oha.B(i).q0(mha.c(stringExtra, b22.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 break;
                             }
                         }
                     }
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
                 break;

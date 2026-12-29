@@ -1,117 +1,323 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import java.security.cert.CertificateParsingException;
+import java.security.cert.X509Certificate;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.regex.Pattern;
+import javax.net.ssl.HostnameVerifier;
+import javax.net.ssl.SSLException;
+import javax.net.ssl.SSLSession;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s18 implements w7f {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ wie f;
-    public final /* synthetic */ String g;
-    public final /* synthetic */ Runnable h;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class s18 implements HostnameVerifier {
+    public static final s18 a = new s18();
+    public static final Pattern b = Pattern.compile("([0-9a-fA-F]*:[0-9a-fA-F:.]*)|([\\d.]+)");
 
-    public /* synthetic */ s18(long j, TL_stars.TL_starGiftUnique tL_starGiftUnique, Context context, int i, wie wieVar, String str, lza lzaVar) {
-        this.b = j;
-        this.c = tL_starGiftUnique;
-        this.d = context;
-        this.e = i;
-        this.f = wieVar;
-        this.g = str;
-        this.h = lzaVar;
-    }
-
-    @Override // w7f
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        Runnable runnable = this.h;
-        switch (b) {
-            case 0:
-                lza lzaVar = (lza) runnable;
-                ma5 ma5Var = (ma5) obj;
-                Boolean bool = (Boolean) obj2;
-                TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = new TL_wallet.walletOnchainGiftActionChangePrice();
-                vk vkVar = vk.b;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-                long j = tL_starGiftUnique.getResellAmount(vkVar).b;
-                if (j > 0) {
-                    walletonchaingiftactionchangeprice.flags |= 1;
-                    walletonchaingiftactionchangeprice.old_price = j;
+    public static List a(X509Certificate x509Certificate, int i) {
+        Integer num;
+        String str;
+        ArrayList arrayList = new ArrayList();
+        try {
+            Collection<List<?>> subjectAlternativeNames = x509Certificate.getSubjectAlternativeNames();
+            if (subjectAlternativeNames == null) {
+                return Collections.EMPTY_LIST;
+            }
+            for (List<?> list : subjectAlternativeNames) {
+                if (list != null && list.size() >= 2 && (num = (Integer) list.get(0)) != null && num.intValue() == i && (str = (String) list.get(1)) != null) {
+                    arrayList.add(str);
                 }
-                long j2 = this.b;
-                walletonchaingiftactionchangeprice.new_price = j2;
-                ma5Var.h = walletonchaingiftactionchangeprice;
-                ma5Var.i = tL_starGiftUnique;
-                Context context = this.d;
-                int i = this.e;
-                wie wieVar = this.f;
-                c18 c18Var = new c18(context, i, tL_starGiftUnique, wieVar);
-                String M0 = ki6.M0(2131750142, null);
-                String n = d28.n(j2);
-                String str = this.g;
-                c18Var.c1(nm.X2(ki6.a0(null, null, 2131749517, str, n)), M0);
-                String M02 = ki6.M0(2131749396, null);
-                SpannableStringBuilder o = d28.o(j2);
-                nee neeVar = c18Var.X1;
-                neeVar.g(M02, o, null, null);
-                d28.c(c18Var, j2, d28.h(tL_starGiftUnique), wieVar);
-                neeVar.g(ki6.M0(2131749401, null), d28.l(ma5Var.b), null, null);
-                c18Var.Z0(ki6.M0(2131750142, null));
-                c18Var.o2 = 2131749476;
-                c18Var.a1(ma5Var);
-                c18Var.Y0(new v00((Object) lzaVar, (Object) tL_starGiftUnique, (Serializable) str, i, j2, (byte) 9), new wze((Object) tL_starGiftUnique, (Object) str, j2, (byte) 6), new q18(context, i, wieVar, c18Var, bool, (byte) 3));
-                c18Var.show();
-                break;
-            default:
-                lza lzaVar2 = (lza) runnable;
-                ma5 ma5Var2 = (ma5) obj;
-                Boolean bool2 = (Boolean) obj2;
-                TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice2 = new TL_wallet.walletOnchainGiftActionChangePrice();
-                long j3 = this.b;
-                walletonchaingiftactionchangeprice2.new_price = j3;
-                ma5Var2.h = walletonchaingiftactionchangeprice2;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.c;
-                ma5Var2.i = tL_starGiftUnique2;
-                Context context2 = this.d;
-                int i2 = this.e;
-                wie wieVar2 = this.f;
-                c18 c18Var2 = new c18(context2, i2, tL_starGiftUnique2, wieVar2);
-                String M03 = ki6.M0(bool2.booleanValue() ? 2131749390 : 2131749377, null);
-                int i3 = bool2.booleanValue() ? 2131749389 : 2131749391;
-                String n2 = d28.n(j3);
-                String str2 = this.g;
-                c18Var2.c1(nm.X2(ki6.a0(null, null, i3, str2, n2)), M03);
-                String M04 = ki6.M0(2131749396, null);
-                SpannableStringBuilder o2 = d28.o(j3);
-                nee neeVar2 = c18Var2.X1;
-                neeVar2.g(M04, o2, null, null);
-                d28.c(c18Var2, j3, d28.h(tL_starGiftUnique2), wieVar2);
-                neeVar2.g(ki6.M0(2131749401, null), d28.l(ma5Var2.b), null, null);
-                d28.b(c18Var2, tL_starGiftUnique2);
-                c18Var2.b1(ki6.M0(bool2.booleanValue() ? 2131749385 : 2131749388, null));
-                c18Var2.Z0(ki6.M0(2131749392, null));
-                c18Var2.o2 = 2131749476;
-                c18Var2.a1(ma5Var2);
-                c18Var2.Y0(new tf(lzaVar2, tL_starGiftUnique2, bool2, str2, i2, j3, (byte) 4), new bg7((Object) tL_starGiftUnique2, (Object) bool2, (Object) str2, (byte) 2), new q18(context2, i2, wieVar2, c18Var2, bool2, (byte) 2));
-                c18Var2.show();
-                break;
+            }
+            return arrayList;
+        } catch (CertificateParsingException unused) {
+            return Collections.EMPTY_LIST;
         }
     }
 
-    public /* synthetic */ s18(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Context context, int i, wie wieVar, String str, lza lzaVar) {
-        this.c = tL_starGiftUnique;
-        this.b = j;
-        this.d = context;
-        this.e = i;
-        this.f = wieVar;
-        this.g = str;
-        this.h = lzaVar;
+    /* JADX WARN: Code restructure failed: missing block: B:134:0x01af, code lost:
+    
+        rfe.b("Unexpected end of DN: ".concat(r1));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:135:0x01b6, code lost:
+    
+        return r16;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x0202  */
+    /* JADX WARN: Removed duplicated region for block: B:68:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean b(String str, X509Certificate x509Certificate) {
+        boolean z;
+        boolean z2;
+        String str2;
+        char[] cArr;
+        char c;
+        char[] cArr2;
+        int i;
+        char c2;
+        boolean z3 = false;
+        boolean z4 = true;
+        if (b.matcher(str).matches()) {
+            List a2 = a(x509Certificate, 7);
+            int size = a2.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                if (str.equalsIgnoreCase((String) a2.get(i2))) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        String lowerCase = str.toLowerCase(Locale.US);
+        char c3 = 2;
+        List a3 = a(x509Certificate, 2);
+        int size2 = a3.size();
+        int i3 = 0;
+        Object[] objArr = false;
+        while (i3 < size2) {
+            if (c(lowerCase, (String) a3.get(i3))) {
+                return true;
+            }
+            i3++;
+            objArr = true;
+        }
+        if (objArr == false) {
+            ws3 ws3Var = new ws3(x509Certificate.getSubjectX500Principal());
+            ws3Var.c = 0;
+            ws3Var.d = 0;
+            ws3Var.e = 0;
+            ws3Var.f = 0;
+            String str3 = ws3Var.a;
+            ws3Var.g = str3.toCharArray();
+            String c4 = ws3Var.c();
+            String str4 = null;
+            if (c4 != null) {
+                while (true) {
+                    int i4 = ws3Var.c;
+                    int i5 = ws3Var.b;
+                    if (i4 == i5) {
+                        break;
+                    }
+                    char c5 = ws3Var.g[i4];
+                    char c6 = c3;
+                    z = z3;
+                    if (c5 == '\"') {
+                        z2 = z4;
+                        int i6 = i4 + 1;
+                        ws3Var.c = i6;
+                        ws3Var.d = i6;
+                        ws3Var.e = i6;
+                        while (true) {
+                            int i7 = ws3Var.c;
+                            if (i7 == i5) {
+                                rfe.b("Unexpected end of DN: ".concat(str3));
+                                return z;
+                            }
+                            char[] cArr3 = ws3Var.g;
+                            char c7 = cArr3[i7];
+                            if (c7 == '\"') {
+                                ws3Var.c = i7 + 1;
+                                while (true) {
+                                    int i8 = ws3Var.c;
+                                    if (i8 >= i5 || ws3Var.g[i8] != ' ') {
+                                        break;
+                                    }
+                                    ws3Var.c = i8 + 1;
+                                }
+                                char[] cArr4 = ws3Var.g;
+                                int i9 = ws3Var.d;
+                                str2 = new String(cArr4, i9, ws3Var.e - i9);
+                            } else {
+                                int i10 = ws3Var.e;
+                                if (c7 == '\\') {
+                                    cArr3[i10] = ws3Var.b();
+                                } else {
+                                    cArr3[i10] = c7;
+                                }
+                                ws3Var.c++;
+                                ws3Var.e++;
+                            }
+                        }
+                    } else if (c5 == '#') {
+                        z2 = z4;
+                        if (i4 + 4 >= i5) {
+                            rfe.b("Unexpected end of DN: ".concat(str3));
+                            return z;
+                        }
+                        ws3Var.d = i4;
+                        ws3Var.c = i4 + 1;
+                        while (true) {
+                            int i11 = ws3Var.c;
+                            if (i11 == i5 || (c = (cArr = ws3Var.g)[i11]) == '+' || c == ',' || c == ';') {
+                                break;
+                            }
+                            if (c == ' ') {
+                                ws3Var.e = i11;
+                                ws3Var.c = i11 + 1;
+                                while (true) {
+                                    int i12 = ws3Var.c;
+                                    if (i12 >= i5 || ws3Var.g[i12] != ' ') {
+                                        break;
+                                    }
+                                    ws3Var.c = i12 + 1;
+                                }
+                            } else {
+                                if (c >= 'A' && c <= 'F') {
+                                    cArr[i11] = (char) (c + ' ');
+                                }
+                                ws3Var.c = i11 + 1;
+                            }
+                        }
+                        int i13 = ws3Var.e;
+                        int i14 = ws3Var.d;
+                        int i15 = i13 - i14;
+                        if (i15 < 5 || (i15 & 1) == 0) {
+                            break;
+                        }
+                        int i16 = i15 / 2;
+                        byte[] bArr = new byte[i16];
+                        int i17 = i14 + 1;
+                        for (int i18 = z ? 1 : 0; i18 < i16; i18++) {
+                            bArr[i18] = (byte) ws3Var.a(i17);
+                            i17 += 2;
+                        }
+                        str2 = new String(ws3Var.g, ws3Var.d, i15);
+                    } else if (c5 == '+' || c5 == ',' || c5 == ';') {
+                        z2 = z4;
+                        str2 = "";
+                    } else {
+                        ws3Var.d = i4;
+                        ws3Var.e = i4;
+                        while (true) {
+                            int i19 = ws3Var.c;
+                            cArr2 = ws3Var.g;
+                            if (i19 >= i5) {
+                                int i20 = ws3Var.d;
+                                str2 = new String(cArr2, i20, ws3Var.e - i20);
+                                z2 = z4;
+                                break;
+                            }
+                            char c8 = cArr2[i19];
+                            if (c8 == ' ') {
+                                z2 = z4;
+                                int i21 = ws3Var.e;
+                                ws3Var.f = i21;
+                                ws3Var.c = i19 + 1;
+                                ws3Var.e = i21 + 1;
+                                cArr2[i21] = ' ';
+                                while (true) {
+                                    i = ws3Var.c;
+                                    if (i >= i5) {
+                                        break;
+                                    }
+                                    char[] cArr5 = ws3Var.g;
+                                    if (cArr5[i] != ' ') {
+                                        break;
+                                    }
+                                    int i22 = ws3Var.e;
+                                    ws3Var.e = i22 + 1;
+                                    cArr5[i22] = ' ';
+                                    ws3Var.c = i + 1;
+                                }
+                                if (i == i5 || (c2 = ws3Var.g[i]) == ',' || c2 == '+' || c2 == ';') {
+                                    break;
+                                }
+                                z4 = z2;
+                            } else {
+                                if (c8 == ';') {
+                                    break;
+                                }
+                                if (c8 == '\\') {
+                                    z2 = z4;
+                                    int i23 = ws3Var.e;
+                                    ws3Var.e = i23 + 1;
+                                    cArr2[i23] = ws3Var.b();
+                                    ws3Var.c++;
+                                } else {
+                                    if (c8 == '+' || c8 == ',') {
+                                        break;
+                                    }
+                                    int i24 = ws3Var.e;
+                                    z2 = z4;
+                                    ws3Var.e = i24 + 1;
+                                    cArr2[i24] = c8;
+                                    ws3Var.c = i19 + 1;
+                                }
+                                z4 = z2;
+                            }
+                        }
+                        z2 = z4;
+                        int i25 = ws3Var.d;
+                        str2 = new String(cArr2, i25, ws3Var.e - i25);
+                    }
+                    if ("cn".equalsIgnoreCase(c4)) {
+                        str4 = str2;
+                        break;
+                    }
+                    int i26 = ws3Var.c;
+                    if (i26 >= i5) {
+                        break;
+                    }
+                    char c9 = ws3Var.g[i26];
+                    if (c9 != ',' && c9 != ';' && c9 != '+') {
+                        rfe.b("Malformed DN: ".concat(str3));
+                        return z;
+                    }
+                    ws3Var.c = i26 + 1;
+                    c4 = ws3Var.c();
+                    if (c4 == null) {
+                        rfe.b("Malformed DN: ".concat(str3));
+                        return z;
+                    }
+                    c3 = c6;
+                    z3 = z ? 1 : 0;
+                    z4 = z2;
+                }
+                return str4 == null ? c(lowerCase, str4) : z;
+            }
+            z = z3;
+            if (str4 == null) {
+            }
+        }
+        return false;
+    }
+
+    public static boolean c(String str, String str2) {
+        if (str == null || str.length() == 0 || str.startsWith(".") || str.endsWith("..") || str2 == null || str2.length() == 0 || str2.startsWith(".") || str2.endsWith("..")) {
+            return false;
+        }
+        if (!str.endsWith(".")) {
+            str = str.concat(".");
+        }
+        if (!str2.endsWith(".")) {
+            str2 = str2.concat(".");
+        }
+        String lowerCase = str2.toLowerCase(Locale.US);
+        if (!lowerCase.contains("*")) {
+            return str.equals(lowerCase);
+        }
+        if (!lowerCase.startsWith("*.") || lowerCase.indexOf(42, 1) != -1 || str.length() < lowerCase.length() || "*.".equals(lowerCase)) {
+            return false;
+        }
+        String substring = lowerCase.substring(1);
+        if (!str.endsWith(substring)) {
+            return false;
+        }
+        int length = str.length() - substring.length();
+        return length <= 0 || str.lastIndexOf(46, length - 1) == -1;
+    }
+
+    @Override // javax.net.ssl.HostnameVerifier
+    public final boolean verify(String str, SSLSession sSLSession) {
+        try {
+            return b(str, (X509Certificate) sSLSession.getPeerCertificates()[0]);
+        } catch (SSLException unused) {
+            return false;
+        }
     }
 }

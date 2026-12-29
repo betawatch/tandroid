@@ -1,83 +1,120 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
+import java.io.DataInputStream;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class rq6 extends uhh {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final /* synthetic */ xq6 l;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class rq6 {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
 
-    public rq6(xq6 xq6Var) {
-        this.l = xq6Var;
+    public rq6(c71 c71Var, rq6 rq6Var, String str) {
+        this.a = (byte) 0;
+        this.b = c71Var;
+        this.c = rq6Var;
+        this.d = str;
+        this.e = new DataInputStream(c71Var);
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    public void a(xrg xrgVar) {
+        xrgVar.v(this);
+    }
+
+    public final void b(rq6 rq6Var) {
+        rq6Var.g();
+        rq6Var.e(this);
+        rq6 rq6Var2 = (rq6) this.d;
+        if (rq6Var2 == null) {
+            this.c = rq6Var;
+            this.d = rq6Var;
+        } else {
+            rq6Var2.f = rq6Var;
+            rq6Var.e = rq6Var2;
+            this.d = rq6Var;
         }
     }
 
-    @Override // uhh
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // uhh
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5 = this.b;
-        xq6 xq6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = xq6Var.H) && i2 < xq6Var.I) || (i2 >= xq6Var.L && i2 < xq6Var.M))) {
-            xzb xzbVar = (i2 < i4 || i2 >= xq6Var.I) ? (xzb) xq6Var.n0.get(i2 - xq6Var.L) : (xzb) xq6Var.m0.get(i2 - i4);
-            int i6 = this.b;
-            return ((i < i6 || i >= this.c) ? (xzb) this.k.get(i - this.d) : (xzb) this.j.get(i - i6)).link.equals(xzbVar.link);
+    public final qq6 c() {
+        c71 c71Var = (c71) this.b;
+        DataInputStream dataInputStream = (DataInputStream) this.e;
+        qq6 qq6Var = (qq6) this.f;
+        if (qq6Var != null) {
+            while (qq6Var.i() > 0) {
+                if (((uc9) ((c71) qq6Var.b)).skip(qq6Var.i()) == 0) {
+                    throw new EOFException("Cannot skip atom");
+                }
+            }
         }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = xq6Var.Y) && i2 < xq6Var.Z) {
-            return i - i7 == i2 - i3;
+        int readInt = dataInputStream.readInt();
+        byte[] bArr = new byte[4];
+        dataInputStream.readFully(bArr);
+        qq6 qq6Var2 = new qq6(readInt == 1 ? new uc9(c71Var, 16L, dataInputStream.readLong() - 16) : new uc9(c71Var, 8L, readInt - 8), this, new String(bArr, "ISO8859_1"), (byte) 0);
+        this.f = qq6Var2;
+        return qq6Var2;
+    }
+
+    public final qq6 d(String str) {
+        qq6 c = c();
+        String str2 = (String) c.d;
+        if (str2.matches(str)) {
+            return c;
         }
-        int i8 = this.h.get(i, -1);
-        return i8 >= 0 && i8 == this.i.get(i2, -1);
+        ej6.n(zt6.p("atom type mismatch, expected ", str, ", got ", str2));
+        return null;
     }
 
-    @Override // uhh
-    public final int c() {
-        return this.l.b0;
+    public void e(rq6 rq6Var) {
+        this.b = rq6Var;
     }
 
-    @Override // uhh
-    public final int d() {
-        return this.a;
+    public String f() {
+        return "";
     }
 
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        xq6 xq6Var = this.l;
-        f(1, xq6Var.r, sparseIntArray);
-        f(2, xq6Var.s, sparseIntArray);
-        f(3, xq6Var.w, sparseIntArray);
-        f(4, xq6Var.x, sparseIntArray);
-        f(5, xq6Var.y, sparseIntArray);
-        f(6, xq6Var.P, sparseIntArray);
-        f(7, xq6Var.R, sparseIntArray);
-        f(8, xq6Var.S, sparseIntArray);
-        f(9, xq6Var.U, sparseIntArray);
-        f(10, xq6Var.V, sparseIntArray);
-        f(11, xq6Var.W, sparseIntArray);
-        f(12, xq6Var.T, sparseIntArray);
-        f(13, xq6Var.J, sparseIntArray);
+    public final void g() {
+        rq6 rq6Var = (rq6) this.e;
+        if (rq6Var != null) {
+            rq6Var.f = (rq6) this.f;
+        } else {
+            rq6 rq6Var2 = (rq6) this.b;
+            if (rq6Var2 != null) {
+                rq6Var2.c = (rq6) this.f;
+            }
+        }
+        rq6 rq6Var3 = (rq6) this.f;
+        if (rq6Var3 != null) {
+            rq6Var3.e = rq6Var;
+        } else {
+            rq6 rq6Var4 = (rq6) this.b;
+            if (rq6Var4 != null) {
+                rq6Var4.d = rq6Var;
+            }
+        }
+        this.b = null;
+        this.f = null;
+        this.e = null;
+    }
+
+    public String toString() {
+        switch (this.a) {
+            case 1:
+                return getClass().getSimpleName() + "{" + f() + "}";
+            default:
+                return super.toString();
+        }
+    }
+
+    public rq6() {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = null;
     }
 }

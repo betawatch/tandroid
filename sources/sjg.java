@@ -1,19 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class sjg implements mz7 {
-    public static final sjg a = new sjg();
+public final class sjg extends dgg {
+    public static final sjg r = new sjg(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+    public sjg(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // dgg, afg
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // afg
+    public final int g() {
+        return this.n;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        bci.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // afg
+    public final int h() {
+        return 0;
+    }
+
+    @Override // afg
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

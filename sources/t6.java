@@ -5,7 +5,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class t6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -30,8 +30,8 @@ public final /* synthetic */ class t6 implements View.OnClickListener {
                 } else if (r7Var.s()) {
                     r7Var.e.m();
                     for (int i = 0; i < arrayList.size(); i++) {
-                        if (r7Var.L != null && ((km4) arrayList.get(i)).h) {
-                            r7Var.L.j((km4) arrayList.get(i));
+                        if (r7Var.L != null && ((lm4) arrayList.get(i)).h) {
+                            r7Var.L.j((lm4) arrayList.get(i));
                         }
                     }
                     r7Var.n();
@@ -49,7 +49,7 @@ public final /* synthetic */ class t6 implements View.OnClickListener {
                 nm.J3(r7Var.e);
                 break;
             case 1:
-                if (r7Var.y()) {
+                if (r7Var.z()) {
                     if (!r7Var.a0) {
                         r7Var.a0 = true;
                         r7Var.r();
@@ -68,7 +68,7 @@ public final /* synthetic */ class t6 implements View.OnClickListener {
                 }
                 break;
             case 2:
-                if (r7Var.y()) {
+                if (r7Var.z()) {
                     if (!r7Var.a0) {
                         r7Var.a0 = true;
                         if (!r7Var.V && (m8Var = r7Var.d) != null) {

@@ -1,31 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fv8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kv8 b;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 
-    public /* synthetic */ fv8(kv8 kv8Var, byte b) {
-        this.a = b;
-        this.b = kv8Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class fv8 extends BitmapDrawable {
+    public int[] a;
+    public Drawable b;
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(int i, PorterDuff.Mode mode) {
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kv8 kv8Var = this.b;
-        switch (b) {
-            case 0:
-                wl2 wl2Var = kv8Var.h;
-                if (wl2Var != null) {
-                    wl2Var.close();
-                    break;
-                }
-                break;
-            default:
-                kv8Var.a();
-                break;
-        }
+    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

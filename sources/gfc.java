@@ -3,51 +3,46 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class gfc extends efc {
-    public int flags;
-    public int h;
-    public TLRPC.PhotoSize thumb;
-    public int video_duration;
-    public int w;
+public final class gfc extends aec {
+    public long stars;
+    public String transaction_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messageExtendedMediaPreview";
+        return "messageActionGiftStars";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.w = inputSerializedData.readInt32(z);
-            this.h = inputSerializedData.readInt32(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        this.stars = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.cryptoCurrency = inputSerializedData.readString(z);
+            this.cryptoAmount = inputSerializedData.readInt64(z);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.thumb = TLRPC.PhotoSize.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.video_duration = inputSerializedData.readInt32(z);
+            this.transaction_id = inputSerializedData.readString(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1386050360);
+        outputSerializedData.writeInt32(1171632161);
         outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
+        outputSerializedData.writeInt64(this.stars);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.w);
-            outputSerializedData.writeInt32(this.h);
+            outputSerializedData.writeString(this.cryptoCurrency);
+            outputSerializedData.writeInt64(this.cryptoAmount);
         }
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.thumb.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.video_duration);
+            outputSerializedData.writeString(this.transaction_id);
         }
     }
 }

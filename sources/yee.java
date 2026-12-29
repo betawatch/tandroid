@@ -1,31 +1,30 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class yee {
-    public final sc4[] a;
-    public final boolean b;
-    public final char c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class yee extends TLMethod {
+    public ArrayList<String> msg_hash;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yee(sc4[] sc4VarArr, boolean z, int i) {
-        this.a = sc4VarArr;
-        boolean z2 = false;
-        if (sc4VarArr != null && z) {
-            z2 = true;
-        }
-        this.b = z2;
-        this.c = i;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return fmd.a(inputSerializedData, i, z);
     }
 
-    public static xee b() {
-        xee xeeVar = new xee();
-        xeeVar.b = true;
-        xeeVar.d = (char) 0;
-        return xeeVar;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.getTransactionsByMsgHash";
     }
 
-    public abstract void c(p75 p75Var, TaskCompletionSource taskCompletionSource);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1497663139);
+        Vector.serializeString(outputSerializedData, this.msg_hash);
+    }
 }

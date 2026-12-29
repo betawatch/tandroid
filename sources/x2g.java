@@ -1,23 +1,15 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class x2g extends d2g {
-    @Override // d2g
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            return false;
-        }
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) i2g.a(parcel);
-        i2g.b(parcel);
-        b(bundle);
-        return true;
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public interface x2g {
+    void X();
 
-    public abstract void b(Bundle bundle);
+    View Z();
+
+    void r(b4g b4gVar);
+
+    void z();
 }

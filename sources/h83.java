@@ -1,43 +1,135 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-import j$.util.DesugarTimeZone;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class h83 implements d78 {
-    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
+public final class h83 extends dqe {
+    public final long e;
+    public final long f;
+    public final long g;
+    public final int h;
+    public final long i;
+    public final long j;
+    public final long k;
+    public final a83 l;
+    public final u07 m;
+    public final o07 n;
 
-    @Override // d78
-    public final Object q(Uri uri, l93 l93Var) {
-        String readLine = new BufferedReader(new InputStreamReader(l93Var, StandardCharsets.UTF_8)).readLine();
-        try {
-            Matcher matcher = a.matcher(readLine);
-            if (!matcher.matches()) {
-                throw c78.b("Couldn't parse timestamp: " + readLine, null);
-            }
-            String group = matcher.group(1);
-            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
-            simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
-            long time = simpleDateFormat.parse(group).getTime();
-            if (!"Z".equals(matcher.group(2))) {
-                long j = "+".equals(matcher.group(4)) ? 1L : -1L;
-                long parseLong = Long.parseLong(matcher.group(5));
-                String group2 = matcher.group(7);
-                time -= (((parseLong * 60) + (TextUtils.isEmpty(group2) ? 0L : Long.parseLong(group2))) * 60000) * j;
-            }
-            return Long.valueOf(time);
-        } catch (ParseException e) {
-            throw c78.b(null, e);
+    public h83(long j, long j2, long j3, int i, long j4, long j5, long j6, a83 a83Var, u07 u07Var, o07 o07Var) {
+        wyh.q(a83Var.d == (o07Var != null));
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = i;
+        this.i = j4;
+        this.j = j5;
+        this.k = j6;
+        this.l = a83Var;
+        this.m = u07Var;
+        this.n = o07Var;
+    }
+
+    @Override // dqe
+    public final int b(Object obj) {
+        int intValue;
+        if ((obj instanceof Integer) && (intValue = ((Integer) obj).intValue() - this.h) >= 0 && intValue < h()) {
+            return intValue;
         }
+        return -1;
+    }
+
+    @Override // dqe
+    public final aqe f(int i, aqe aqeVar, boolean z) {
+        String str;
+        Integer num;
+        wyh.j(i, h());
+        a83 a83Var = this.l;
+        if (z) {
+            str = a83Var.b(i).a;
+            num = Integer.valueOf(this.h + i);
+        } else {
+            str = null;
+            num = null;
+        }
+        long d = a83Var.d(i);
+        long X = lbf.X(a83Var.b(i).b - a83Var.b(0).b) - this.i;
+        fa faVar = fa.c;
+        aqeVar.h(str, num, 0, d, X, false);
+        return aqeVar;
+    }
+
+    @Override // dqe
+    public final int h() {
+        return this.l.l.size();
+    }
+
+    @Override // dqe
+    public final Object l(int i) {
+        wyh.j(i, h());
+        return Integer.valueOf(this.h + i);
+    }
+
+    @Override // dqe
+    public final cqe m(int i, cqe cqeVar, long j) {
+        boolean z;
+        long j2;
+        boolean z2;
+        long j3;
+        k83 c;
+        wyh.j(i, 1);
+        a83 a83Var = this.l;
+        boolean z3 = a83Var.d;
+        long j4 = this.k;
+        if (z3 && a83Var.e != -9223372036854775807L && a83Var.b == -9223372036854775807L) {
+            long j5 = 0;
+            if (j > 0) {
+                j4 += j;
+                if (j4 > this.j) {
+                    z = true;
+                    z2 = false;
+                    j4 = -9223372036854775807L;
+                    j2 = -9223372036854775807L;
+                    cqeVar.b(cqe.p, this.m, a83Var, this.e, this.f, this.g, true, (a83Var.d || a83Var.e == j2 || a83Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
+                    return cqeVar;
+                }
+            }
+            long j6 = this.i + j4;
+            long d = a83Var.d(0);
+            int i2 = 0;
+            while (i2 < a83Var.l.size() - 1 && j6 >= d) {
+                j6 -= d;
+                i2++;
+                d = a83Var.d(i2);
+            }
+            ah8 b = a83Var.b(i2);
+            List list = b.c;
+            z = true;
+            int size = list.size();
+            j2 = -9223372036854775807L;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= size) {
+                    j3 = j5;
+                    i3 = -1;
+                    break;
+                }
+                j3 = j5;
+                if (((ga) list.get(i3)).b == 2) {
+                    break;
+                }
+                i3++;
+                j5 = j3;
+            }
+            if (i3 != -1 && (c = ((tl9) ((ga) b.c.get(i3)).c.get(0)).c()) != null && c.N0(d) != j3) {
+                j4 = (c.b(c.p0(j6, d)) + j4) - j6;
+            }
+        } else {
+            z = true;
+            j2 = -9223372036854775807L;
+        }
+        z2 = false;
+        cqeVar.b(cqe.p, this.m, a83Var, this.e, this.f, this.g, true, (a83Var.d || a83Var.e == j2 || a83Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
+        return cqeVar;
     }
 }

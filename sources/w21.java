@@ -1,15 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class w21 {
-    public final String a;
-    public final String b;
-    public final String c;
+import android.os.Build;
+import java.util.Locale;
 
-    public w21(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class w21 {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        if (Build.VERSION.SDK_INT >= 30) {
+            tta.g(30);
+            tta.g(31);
+            tta.g(33);
+            tta.g(1000000);
+        }
+    }
+
+    public static final boolean a() {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            return true;
+        }
+        if (i >= 32) {
+            String str = Build.VERSION.CODENAME;
+            str.getClass();
+            if (!"REL".equals(str)) {
+                Locale locale = Locale.ROOT;
+                String upperCase = str.toUpperCase(locale);
+                upperCase.getClass();
+                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
+                String upperCase2 = "Tiramisu".toUpperCase(locale);
+                upperCase2.getClass();
+                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
+                if (num != null) {
+                    if (r1 == null || num.intValue() >= r1.intValue()) {
+                        return true;
+                    }
+                } else if (r1 == null) {
+                    String upperCase3 = str.toUpperCase(locale);
+                    upperCase3.getClass();
+                    String upperCase4 = "Tiramisu".toUpperCase(locale);
+                    upperCase4.getClass();
+                    if (upperCase3.compareTo(upperCase4) >= 0) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class c extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 1;
@@ -27,9 +27,9 @@ public final class c extends AnimatorListenerAdapter {
                 lVar.y0[1].a();
                 lVar.y0[1].setVisibility(8);
                 lVar.T0.Q(lVar.y0[0].b);
-                che cheVar = lVar.T0;
+                yje yjeVar = lVar.T0;
                 k[] kVarArr = lVar.y0;
-                cheVar.z0 = kVarArr[0].d;
+                yjeVar.z0 = kVarArr[0].d;
                 kVarArr[z ? 1 : 0].setBackgroundDrawable(null);
                 lVar.y0[z ? 1 : 0].setLayerType(0, null);
                 lVar.z0 = null;
@@ -52,11 +52,11 @@ public final class c extends AnimatorListenerAdapter {
                         if (ayVar != null) {
                             ayVar.z();
                         }
-                        obj2 = rh4.n(1, lVar2.h0);
+                        obj2 = sh4.n(1, lVar2.h0);
                         lVar2.T0.Q(lVar2.y0[0].b);
-                        che cheVar2 = lVar2.T0;
-                        cheVar2.z0 = lVar2.y0[0].d;
-                        cheVar2.e(true);
+                        yje yjeVar2 = lVar2.T0;
+                        yjeVar2.z0 = lVar2.y0[0].d;
+                        yjeVar2.e(true);
                         lVar2.g0(false);
                         lVar2.d0();
                     }
@@ -65,8 +65,8 @@ public final class c extends AnimatorListenerAdapter {
                     if (obj2 instanceof ix) {
                         ((ix) obj2).a();
                     }
-                    if (obj2 instanceof j2d) {
-                        jvf.o((j2d) obj2);
+                    if (obj2 instanceof d5d) {
+                        fzf.o((d5d) obj2);
                     }
                 } else if (!z) {
                     ay ayVar2 = lVar2.O;

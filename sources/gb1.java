@@ -1,125 +1,162 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class gb1 extends FrameLayout {
-    public final jjf a;
-    public final bb1 b;
-    public final TextView c;
-    public final TextView d;
-    public final ImageView e;
-    public final eb1 f;
-    public qzc h;
-    public boolean n;
-    public long r;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public abstract class gb1 extends View {
+    public static final /* synthetic */ int a = 0;
+    public static final /* synthetic */ int b = 0;
 
-    public gb1(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n = false;
-        this.r = SystemClock.elapsedRealtime();
-        setBackgroundColor(-14999773);
-        jjf jjfVar = new jjf(launchActivity, false, true, false, false);
-        this.a = jjfVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
-        ijf ijfVar = jjfVar.d;
-        ijfVar.setScalingType(scalingType);
-        ijfVar.setEnableHardwareScaler(true);
-        ijfVar.setRotateTextureWithScreen(true);
-        jjfVar.e0 = (byte) 1;
-        ijfVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        View view = jjfVar.h;
-        if (view != null) {
-            view.setVisibility(8);
+    public static void a(int i, fib fibVar) {
+        vjb vjbVar;
+        if (fibVar != null) {
+            try {
+                String string = mk7.w1(i).d4.getString("story_privacy2", null);
+                if (string == null) {
+                    vjbVar = new vjb();
+                } else {
+                    SerializedData serializedData = new SerializedData(Utilities.w(string));
+                    vjbVar = b(serializedData);
+                    serializedData.cleanup();
+                    if (vjbVar.f.isEmpty() && vjbVar.b.isEmpty()) {
+                        vjbVar = new vjb();
+                    } else {
+                        HashSet hashSet = new HashSet();
+                        hashSet.addAll(vjbVar.c);
+                        Iterator it = vjbVar.d.values().iterator();
+                        while (it.hasNext()) {
+                            hashSet.addAll((ArrayList) it.next());
+                        }
+                        if (!hashSet.isEmpty()) {
+                            cn7 c0 = cn7.c0(i);
+                            c0.a.b(new n19((Object) c0, (Object) hashSet, i, (byte) 23));
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                ug4.g(e, true);
+                vjbVar = new vjb();
+            }
+            fibVar.E0 = vjbVar;
+            fibVar.F0.clear();
+            fibVar.F0.addAll(fibVar.E0.b);
+            if (t9f.h(i).p()) {
+                fibVar.I0 = mk7.w1(i).d4.getInt("story_period", 86400);
+            } else {
+                fibVar.I0 = 86400;
+            }
         }
-        addView(jjfVar, nqh.c(-1.0f, -1));
-        bb1 bb1Var = new bb1(launchActivity);
-        this.b = bb1Var;
-        addView(bb1Var, nqh.c(-1.0f, -1));
-        TextView textView = new TextView(launchActivity);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 13.0f);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(1);
-        textView.setShadowLayer(nm.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
-        addView(textView, nqh.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
-        TextView textView2 = new TextView(launchActivity);
-        this.d = textView2;
-        textView2.setTextColor(-1275068417);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setSingleLine();
-        textView2.setGravity(1);
-        textView2.setShadowLayer(nm.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
-        textView2.setVisibility(8);
-        addView(textView2, nqh.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
-        eb1 eb1Var = new eb1(launchActivity);
-        this.f = eb1Var;
-        addView(eb1Var, nqh.c(-1.0f, -1));
-        eb1Var.a();
-        ImageView imageView = new ImageView(launchActivity);
-        this.e = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(-1);
-        imageView.setBackground(aje.I(nm.M(28.0f), 1711276032));
-        addView(imageView, nqh.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
     }
 
-    public static boolean a(VoIPService voIPService) {
-        return voIPService != null && voIPService.getRemoteVideoState() == 2;
-    }
-
-    public final void b() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
-        }
-        qzc user = sharedInstance.getUser();
-        TextView textView = this.c;
-        bb1 bb1Var = this.b;
-        if (user != null && user != this.h) {
-            this.h = user;
-            sharedInstance.getAccount();
-            bb1Var.a(user);
-            textView.setText(n6f.r(user));
-        }
-        boolean a = a(sharedInstance);
+    public static vjb b(SerializedData serializedData) {
         boolean z = true;
-        jjf jjfVar = this.a;
-        boolean z2 = a && !jjfVar.d.c.S && SystemClock.elapsedRealtime() - this.r < 1200;
-        if (!a || (!jjfVar.d.c.S && !z2)) {
-            z = false;
+        int readInt32 = serializedData.readInt32(true);
+        if (serializedData.readInt32(true) != 481674261) {
+            gn4.h("wrong Vector magic in TL_StoryPrivacy");
+            return null;
         }
-        if (this.n != z) {
-            this.n = z;
-            bb1Var.setVisibility(z ? 8 : 0);
-            textView.setVisibility(z ? 8 : 0);
+        int readInt322 = serializedData.readInt32(true);
+        ArrayList arrayList = new ArrayList(readInt322);
+        for (int i = 0; i < readInt322; i++) {
+            arrayList.add(sbc.a(serializedData, serializedData.readInt32(true), true));
         }
-        this.e.setImageResource(sharedInstance.isMicMute() ? R.drawable.msg_voice_muted : R.drawable.msg_voice_unmuted);
-        this.f.c();
-        int callState = sharedInstance.getCallState();
-        TextView textView2 = this.d;
-        if (callState == 5) {
-            textView2.setText(ki6.M0(2131742698, null));
-            textView2.setVisibility(0);
-        } else if (callState == 3) {
-            textView2.setVisibility(8);
-        } else {
-            textView2.setText(ki6.M0(2131742864, null));
-            textView2.setVisibility(0);
+        if (serializedData.readInt32(true) != 481674261) {
+            gn4.h("wrong Vector magic in TL_StoryPrivacy (2)");
+            return null;
+        }
+        int readInt323 = serializedData.readInt32(true);
+        ArrayList arrayList2 = new ArrayList(readInt323);
+        for (int i2 = 0; i2 < readInt323; i2++) {
+            arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
+        }
+        if (serializedData.readInt32(true) != 481674261) {
+            gn4.h("wrong Vector magic in TL_StoryPrivacy (3)");
+            return null;
+        }
+        int readInt324 = serializedData.readInt32(true);
+        HashMap hashMap = new HashMap();
+        int i3 = 0;
+        while (i3 < readInt324) {
+            long readInt64 = serializedData.readInt64(z);
+            if (serializedData.readInt32(z) != 481674261) {
+                gn4.h("wrong Vector magic in TL_StoryPrivacy (4)");
+                return null;
+            }
+            int readInt325 = serializedData.readInt32(z);
+            ArrayList arrayList3 = new ArrayList(readInt325);
+            int i4 = 0;
+            while (i4 < readInt325) {
+                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
+                i4++;
+                z = true;
+            }
+            hashMap.put(Long.valueOf(readInt64), arrayList3);
+            i3++;
+            z = true;
+        }
+        HashSet hashSet = new HashSet();
+        hashSet.addAll(arrayList2);
+        Iterator it = hashMap.values().iterator();
+        while (it.hasNext()) {
+            hashSet.addAll((ArrayList) it.next());
+        }
+        vjb vjbVar = new vjb(readInt32, arrayList, 0);
+        ArrayList arrayList4 = vjbVar.c;
+        arrayList4.clear();
+        arrayList4.addAll(arrayList2);
+        HashMap hashMap2 = vjbVar.d;
+        hashMap2.clear();
+        hashMap2.putAll(hashMap);
+        return vjbVar;
+    }
+
+    public static void c(SerializedData serializedData, vjb vjbVar) {
+        int i = vjbVar.a;
+        HashMap hashMap = vjbVar.d;
+        ArrayList arrayList = vjbVar.c;
+        serializedData.writeInt32(i);
+        serializedData.writeInt32(Vector.constructor);
+        ArrayList arrayList2 = vjbVar.e;
+        serializedData.writeInt32(arrayList2.size());
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            ((sbc) obj).serializeToStream(serializedData);
+        }
+        serializedData.writeInt32(Vector.constructor);
+        serializedData.writeInt32(arrayList.size());
+        int size2 = arrayList.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            serializedData.writeInt64(((Long) obj2).longValue());
+        }
+        serializedData.writeInt32(Vector.constructor);
+        serializedData.writeInt32(hashMap.size());
+        for (Map.Entry entry : hashMap.entrySet()) {
+            serializedData.writeInt64(((Long) entry.getKey()).longValue());
+            serializedData.writeInt32(Vector.constructor);
+            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
+            ArrayList arrayList3 = (ArrayList) entry.getValue();
+            int size3 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList3.get(i4);
+                i4++;
+                serializedData.writeInt64(((Long) obj3).longValue());
+            }
         }
     }
 }

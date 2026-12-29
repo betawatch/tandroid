@@ -1,24 +1,201 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class r97 extends nn {
-    public final /* synthetic */ t97 a;
+public class r97 extends Drawable {
+    public final Paint a;
+    public final Paint b;
+    public boolean c;
+    public long d;
+    public float e;
+    public float f;
+    public int g;
+    public boolean h;
+    public final DecelerateInterpolator i;
+    public int j;
+    public int k;
+    public boolean l;
+    public float m;
+    public boolean n;
+    public int o;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r97(t97 t97Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = t97Var;
+    public r97() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.h = true;
+        this.i = new DecelerateInterpolator();
+        this.o = ex7.d4;
+        paint.setStrokeWidth(nm.M(2.0f));
+        paint2.setStrokeWidth(nm.p * 1.66f);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStyle(Paint.Style.STROKE);
+        this.m = 1.0f;
     }
 
-    @Override // nn, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = i5 + i3;
-        int i7 = this.measuredSize;
-        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
+    public final void a(boolean z, float f) {
+        this.d = 0L;
+        float f2 = this.f;
+        if (f2 == 1.0f) {
+            this.c = true;
+        } else if (f2 == 0.0f) {
+            this.c = false;
+        }
+        this.d = 0L;
+        if (z) {
+            if (f2 < f) {
+                this.g = (int) (f2 * 200.0f);
+            } else {
+                this.g = (int) ((1.0f - f2) * 200.0f);
+            }
+            this.d = SystemClock.elapsedRealtime();
+            this.e = f;
+        } else {
+            this.f = f;
+            this.e = f;
+        }
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float abs;
+        float M;
+        float abs2;
+        float abs3;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = this.d;
+        long j2 = elapsedRealtime - j;
+        float f = this.f;
+        float f2 = this.e;
+        if (f != f2) {
+            if (j != 0) {
+                int i = (int) (this.g + j2);
+                this.g = i;
+                if (i >= 200) {
+                    this.f = f2;
+                } else {
+                    DecelerateInterpolator decelerateInterpolator = this.i;
+                    float f3 = i / 200.0f;
+                    if (f < f2) {
+                        this.f = decelerateInterpolator.getInterpolation(f3) * this.e;
+                    } else {
+                        this.f = 1.0f - decelerateInterpolator.getInterpolation(f3);
+                    }
+                }
+            }
+            invalidateSelf();
+        }
+        float f4 = this.m;
+        if (f4 < 1.0f) {
+            float f5 = (j2 / 200.0f) + f4;
+            this.m = f5;
+            if (f5 > 1.0f) {
+                this.m = 1.0f;
+            }
+            invalidateSelf();
+        }
+        this.d = elapsedRealtime;
+        canvas.save();
+        canvas.translate(((nm.M(24.0f) / 2) - nm.M(9.0f)) - (nm.M(1.0f) * this.f), nm.M(24.0f) / 2);
+        int i2 = this.j;
+        if (i2 == 0) {
+            i2 = yle.v0(null, yle.p8, false);
+        }
+        int i3 = this.k;
+        if (i3 == 0) {
+            i3 = yle.v0(null, yle.m8, false);
+        }
+        boolean z = this.h;
+        float f6 = this.f;
+        boolean z2 = this.c;
+        Paint paint = this.a;
+        if (z) {
+            canvas.rotate(f6 * (z2 ? -180 : ex7.J2), nm.M(9.0f), 0.0f);
+            paint.setColor(i2);
+            paint.setAlpha(this.o);
+            canvas.drawLine(this.l ? sh4.z(1.0f, this.f, paint.getStrokeWidth() / 2.0f, nm.M(0.5f) * this.f) : 0.0f, 0.0f, ((nm.M(18.0f) - (nm.M(3.0f) * this.f)) - 0.0f) - (this.l ? (1.0f - this.f) * (paint.getStrokeWidth() / 2.0f) : 0.0f), 0.0f, paint);
+            abs = ((1.0f - Math.abs(this.f)) * nm.M(5.0f)) - (Math.abs(this.f) * nm.M(0.5f));
+            M = nm.M(18.0f) - (Math.abs(this.f) * nm.M(2.5f));
+            abs2 = (Math.abs(this.f) * nm.M(2.0f)) + nm.M(5.0f);
+            abs3 = Math.abs(this.f) * nm.M(7.5f);
+            if (this.l) {
+                abs3 = sh4.z(1.0f, this.f, paint.getStrokeWidth() / 2.0f, abs3);
+                float M2 = (nm.M(0.5f) * this.f) + abs;
+                M -= ((1.0f - this.f) * (paint.getStrokeWidth() / 2.0f)) + (nm.M(0.5f) * this.f);
+                abs2 -= nm.M(0.25f) * this.f;
+                abs = (nm.M(0.25f) * this.f) + M2;
+            }
+        } else {
+            canvas.rotate(f6 * (z2 ? -225 : ex7.S1), nm.M(9.0f), 0.0f);
+            if (this.n) {
+                paint.setColor(i2);
+                paint.setAlpha(this.o);
+                canvas.drawLine((nm.M(1.0f) * this.f) + ((1.0f - Math.abs(this.f)) * nm.O(2.0f)), 0.0f, ((nm.M(17.0f) * this.f) + ((1.0f - this.f) * nm.O(16.0f))) - 0.0f, 0.0f, paint);
+                abs = ((1.0f - Math.abs(this.f)) * nm.O(5.0f)) - (Math.abs(this.f) * nm.O(0.5f));
+                M = (Math.abs(this.f) * nm.O(9.0f)) + ((1.0f - Math.abs(this.f)) * nm.O(16.0f));
+                abs2 = (Math.abs(this.f) * nm.O(3.0f)) + nm.O(5.0f);
+                abs3 = (Math.abs(this.f) * nm.O(7.0f)) + nm.O(2.0f);
+            } else {
+                int v0 = yle.v0(null, yle.s8, false);
+                nm.U0(this.f, 1.0f, i3, yle.v0(null, yle.q8, false));
+                paint.setColor(nm.U0(this.f, 1.0f, i2, v0));
+                paint.setAlpha(this.o);
+                canvas.drawLine(this.f * nm.M(1.0f), 0.0f, (nm.M(18.0f) - (nm.M(1.0f) * this.f)) - 0.0f, 0.0f, paint);
+                abs = ((1.0f - Math.abs(this.f)) * nm.M(5.0f)) - (Math.abs(this.f) * nm.M(0.5f));
+                M = nm.M(18.0f) - (Math.abs(this.f) * nm.M(9.0f));
+                abs2 = (Math.abs(this.f) * nm.M(3.0f)) + nm.M(5.0f);
+                abs3 = Math.abs(this.f) * nm.M(9.0f);
+            }
+        }
+        float f7 = abs3;
+        float f8 = abs2;
+        float f9 = abs;
+        float f10 = M;
+        if (this.n) {
+            canvas.drawLine(f7, -f8, f10, -f9, paint);
+            canvas.drawLine(f7, f8, f10, f9, paint);
+        } else {
+            canvas.drawLine(f7, -f8, f10 - 0.0f, -f9, paint);
+            canvas.drawLine(f7, f8, f10, f9, paint);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return nm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return nm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.o != i) {
+            this.o = i;
+            this.a.setAlpha(i);
+            this.b.setAlpha(i);
+            invalidateSelf();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

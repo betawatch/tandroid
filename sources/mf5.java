@@ -1,35 +1,38 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mf5 implements DialogInterface.OnShowListener {
+public final class mf5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ze b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ nh5 b;
+    public final /* synthetic */ og5 c;
 
-    public /* synthetic */ mf5(Object obj, ze zeVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public /* synthetic */ mf5(og5 og5Var, nh5 nh5Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = zeVar;
-        this.c = editTextBoldCursor;
+        this.c = og5Var;
+        this.b = nh5Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        ze zeVar = this.b;
-        Object obj = this.d;
+        og5 og5Var = this.c;
+        nh5 nh5Var = this.b;
         switch (b) {
             case 0:
-                ((rf5) obj).b.g1(null, zeVar, editTextBoldCursor, true);
+                if (nh5Var.getParent() != null) {
+                    og5Var.b.removeView(nh5Var);
+                    break;
+                }
                 break;
             default:
-                ((nf5) obj).q1.b.g1(null, zeVar, editTextBoldCursor, true);
+                if (nh5Var.getParent() != null) {
+                    og5Var.b.removeView(nh5Var);
+                    break;
+                }
                 break;
         }
     }

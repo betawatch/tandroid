@@ -1,27 +1,84 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class vb9 extends kf9 {
-    public final /* synthetic */ dc9 i3;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class vb9 extends Drawable {
+    public final View a;
+    public final Paint b;
+    private final Path c;
+    public int d;
+    public boolean e;
+    public final sn f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vb9(dc9 dc9Var, Context context, wie wieVar) {
-        super(context, wieVar);
-        this.i3 = dc9Var;
+    public vb9(View view) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Path path = new Path();
+        this.c = path;
+        this.d = ex7.d4;
+        this.a = view;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(nm.M(1.0f));
+        this.f = new sn(view, 0L, 350L, i63.h);
+        float O = nm.O(4.66f);
+        float O2 = nm.O(2.16f);
+        path.rewind();
+        path.moveTo(O / 2.0f, 0.0f);
+        float f = (-O) / 2.0f;
+        path.lineTo(f, 0.0f);
+        float f2 = f + O2;
+        path.lineTo(f2, -O2);
+        path.moveTo(f, 0.0f);
+        path.lineTo(f2, O2);
     }
 
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        dc9 dc9Var = this.i3;
-        t97 t97Var = dc9Var.N;
-        if (t97Var != null) {
-            t97Var.measure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0));
-        }
-        super.onMeasure(i, i2);
-        dc9Var.f();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        float e = this.f.e(this.e);
+        float O = nm.O(2.51f);
+        canvas.save();
+        canvas.translate(centerX, centerY);
+        canvas.save();
+        canvas.translate(O, O);
+        canvas.rotate(45.0f);
+        canvas.scale(nm.V1(-1.0f, 1.0f, e), 1.0f);
+        Path path = this.c;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.restore();
+        canvas.save();
+        float f = -O;
+        canvas.translate(f, f);
+        canvas.rotate(225.0f);
+        canvas.scale(nm.V1(-1.0f, 1.0f, e), 1.0f);
+        canvas.drawPath(this.c, paint);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+        this.b.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

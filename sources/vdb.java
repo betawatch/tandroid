@@ -1,24 +1,32 @@
 // default package
 
-import java.util.List;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vdb implements e8f {
-    public final /* synthetic */ wdb a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ List d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vdb implements sbf, tbf {
+    public final /* synthetic */ StickersActivity a;
 
-    public /* synthetic */ vdb(wdb wdbVar, boolean z, int i, List list) {
-        this.a = wdbVar;
-        this.b = z;
-        this.c = i;
-        this.d = list;
+    public /* synthetic */ vdb(StickersActivity stickersActivity) {
+        this.a = stickersActivity;
     }
 
-    @Override // e8f
-    public final Object a(Object obj) {
-        return Boolean.valueOf(this.a.q(this.c, this.d, this.b));
+    @Override // tbf
+    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (v6fVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.z0((kdb) view);
+            z = true;
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // sbf
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.t0((v6f) obj, (View) obj2);
     }
 }

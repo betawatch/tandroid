@@ -1,23 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class nl1 extends ul1 {
-    public final ul1 a;
-    public final ul1 b;
+public final class nl1 {
+    public static final char[] a = new char[ex7.B1];
+    public static final byte[] b = new byte[ex7.J1];
 
-    public nl1(ul1 ul1Var, ul1 ul1Var2) {
-        this.a = ul1Var;
-        ul1Var2.getClass();
-        this.b = ul1Var2;
+    static {
+        int i = 0;
+        for (int i2 = 0; i2 < 32; i2++) {
+        }
+        a('b', 8);
+        a('t', 9);
+        a('n', 10);
+        a('f', 12);
+        a('r', 13);
+        a('/', 47);
+        a('\"', 34);
+        a('\\', 92);
+        while (true) {
+            byte[] bArr = b;
+            if (i >= 33) {
+                bArr[9] = 3;
+                bArr[10] = 3;
+                bArr[13] = 3;
+                bArr[32] = 3;
+                bArr[44] = 4;
+                bArr[58] = 5;
+                bArr[123] = 6;
+                bArr[125] = 7;
+                bArr[91] = 8;
+                bArr[93] = 9;
+                bArr[34] = 1;
+                bArr[92] = 2;
+                return;
+            }
+            bArr[i] = Byte.MAX_VALUE;
+            i++;
+        }
     }
 
-    @Override // ul1
-    public final boolean b(char c) {
-        return this.a.b(c) && this.b.b(c);
-    }
-
-    public final String toString() {
-        return "CharMatcher.and(" + this.a + ", " + this.b + ")";
+    public static void a(char c, int i) {
+        if (c != 'u') {
+            a[c] = (char) i;
+        }
     }
 }

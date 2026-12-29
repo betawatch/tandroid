@@ -1,82 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class juh {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return false;
+    public static final void a(hif hifVar, aq aqVar, z96 z96Var) {
+        AutoCloseable autoCloseable;
+        aqVar.getClass();
+        z96Var.getClass();
+        iif iifVar = hifVar.a;
+        synchronized (iifVar.a) {
+            autoCloseable = (AutoCloseable) iifVar.b.get("androidx.lifecycle.savedstate.vm.tag");
         }
-        char charAt = charSequence.charAt(i);
-        switch (charAt) {
-            case '!':
-            case '\"':
-            case '#':
-            case '$':
-            case '%':
-            case '&':
-            case '\'':
-            case '(':
-            case ')':
-            case '*':
-            case '+':
-            case ',':
-            case '-':
-            case '.':
-            case '/':
-                return true;
-            default:
-                switch (charAt) {
-                    case yv7.u0 /* 58 */:
-                    case yv7.v0 /* 59 */:
-                    case yv7.w0 /* 60 */:
-                    case yv7.x0 /* 61 */:
-                    case yv7.y0 /* 62 */:
-                    case yv7.z0 /* 63 */:
-                    case '@':
-                        return true;
-                    default:
-                        switch (charAt) {
-                            case yv7.b1 /* 91 */:
-                            case yv7.c1 /* 92 */:
-                            case yv7.d1 /* 93 */:
-                            case yv7.e1 /* 94 */:
-                            case yv7.f1 /* 95 */:
-                            case '`':
-                                return true;
-                            default:
-                                switch (charAt) {
-                                    case '{':
-                                    case yv7.H1 /* 124 */:
-                                    case yv7.I1 /* 125 */:
-                                    case yv7.J1 /* 126 */:
-                                        return true;
-                                    default:
-                                        return false;
-                                }
-                        }
-                }
+        p3a p3aVar = (p3a) autoCloseable;
+        if (p3aVar == null || p3aVar.c) {
+            return;
         }
-    }
-
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
-            }
-            i++;
+        p3aVar.a(aqVar, z96Var);
+        y96 y96Var = ((ja6) z96Var).b;
+        if (y96Var == y96.b || y96Var.compareTo(y96.d) >= 0) {
+            aqVar.g();
+        } else {
+            z96Var.a(new te3(z96Var, aqVar, (byte) 1));
         }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
-            }
-            i++;
-        }
-        return i2;
     }
 }

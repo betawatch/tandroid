@@ -1,44 +1,24 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class nf9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ RecyclerView b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class nf9 extends l8f {
+    public final /* synthetic */ int q3;
 
-    public /* synthetic */ nf9(RecyclerView recyclerView, byte b) {
-        this.a = b;
-        this.b = recyclerView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nf9(e eVar, mf9 mf9Var, int i) {
+        super(eVar, mf9Var, null, null);
+        this.q3 = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        RecyclerView recyclerView = this.b;
-        switch (b) {
-            case 0:
-                if (recyclerView.M && !recyclerView.isLayoutRequested()) {
-                    if (!recyclerView.K) {
-                        recyclerView.requestLayout();
-                        break;
-                    } else if (!recyclerView.P) {
-                        recyclerView.s();
-                        break;
-                    } else {
-                        recyclerView.O = true;
-                        break;
-                    }
-                }
-                break;
-            default:
-                tf9 tf9Var = recyclerView.g0;
-                if (tf9Var != null) {
-                    tf9Var.m();
-                }
-                recyclerView.E0 = false;
-                break;
-        }
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(nm.M(220.0f), View.MeasureSpec.getSize(i));
+        View.MeasureSpec.getSize(i2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(mvh.b(this.q3, 1, 5) * 48), TLObject.FLAG_30));
     }
 }

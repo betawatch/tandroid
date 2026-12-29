@@ -1,52 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
+import android.text.TextUtils;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q35 implements d8f {
+public final /* synthetic */ class q35 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ z35 b;
+    public final /* synthetic */ a45 b;
 
-    public /* synthetic */ q35(z35 z35Var, byte b) {
+    public /* synthetic */ q35(a45 a45Var, byte b) {
         this.a = b;
-        this.b = z35Var;
+        this.b = a45Var;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        gqb gqbVar;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        z35 z35Var = this.b;
+        a45 a45Var = this.b;
         switch (b) {
             case 0:
-                gqb gqbVar2 = (gqb) obj;
-                ymd ymdVar = new ymd();
-                ymdVar.birthday = gqbVar2;
-                rzc c2 = gj7.w1(z35Var.a).c2(b6f.h(z35Var.a).e());
-                if (c2 != null) {
-                    gqbVar = c2.birthday;
-                    c2.flags2 |= 32;
-                    c2.birthday = gqbVar2;
-                } else {
-                    gqbVar = null;
+                String str = a45Var.j2;
+                if (!TextUtils.isEmpty(str)) {
+                    mwd mwdVar = new mwd();
+                    mwdVar.q = str;
+                    mwdVar.limit = 50;
+                    a45Var.k2 = ConnectionsManager.getInstance(a45Var.a).sendRequest(mwdVar, new j04(a45Var, str, (byte) 9));
+                    break;
                 }
-                ConnectionsManager.getInstance(z35Var.a).sendRequest(ymdVar, new dp0((Object) z35Var, (Object) c2, (Object) gqbVar, (byte) 27), 1024);
-                gj7.w1(z35Var.a).n2();
-                gj7.w1(z35Var.a).C4(0L, "BIRTHDAY_SETUP");
-                yv7.f(z35Var.a).k(yv7.u1, new Object[0]);
-                z35Var.h2.O(true);
                 break;
             case 1:
-                ArrayList arrayList = z35Var.g2;
-                arrayList.clear();
-                arrayList.addAll((List) obj);
+                e eVar = a45Var.q1;
+                if (eVar != null) {
+                    ai0 ai0Var = new ai0();
+                    ai0Var.a = true;
+                    eVar.showAsSheet(new PrivacyControlActivity(11, false), ai0Var);
+                    break;
+                }
+                break;
+            case 2:
+                a45Var.dismiss();
                 break;
             default:
-                ((Boolean) obj).getClass();
-                z35Var.dismiss();
+                a45Var.h2.O(false);
                 break;
         }
     }

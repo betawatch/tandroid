@@ -7,17 +7,17 @@ import android.view.View;
 import android.widget.HorizontalScrollView;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class cx extends HorizontalScrollView {
-    public final /* synthetic */ kp5 a;
+    public final /* synthetic */ mp5 a;
     public final /* synthetic */ dx b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cx(dx dxVar, Activity activity, kp5 kp5Var) {
+    public cx(dx dxVar, Activity activity, mp5 mp5Var) {
         super(activity);
         this.b = dxVar;
-        this.a = kp5Var;
+        this.a = mp5Var;
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
@@ -31,25 +31,25 @@ public final class cx extends HorizontalScrollView {
 
     @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        gee geeVar = this.b.e;
-        geeVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), geeVar.getMeasuredHeight());
+        che cheVar = this.b.e;
+        cheVar.measure(View.MeasureSpec.makeMeasureSpec((View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight(), 0), i2);
+        setMeasuredDimension(View.MeasureSpec.getSize(i), cheVar.getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onScrollChanged(int i, int i2, int i3, int i4) {
         super.onScrollChanged(i, i2, i3, i4);
-        kp5 kp5Var = this.a;
-        if (kp5Var.d != null) {
-            kp5Var.d = null;
-            kp5Var.f = null;
+        mp5 mp5Var = this.a;
+        if (mp5Var.d != null) {
+            mp5Var.d = null;
+            mp5Var.f = null;
         }
         this.b.a();
-        che cheVar = ((l) kp5Var).T0;
-        if (cheVar == null || !cheVar.w()) {
+        yje yjeVar = ((l) mp5Var).T0;
+        if (yjeVar == null || !yjeVar.w()) {
             return;
         }
-        cheVar.v();
+        yjeVar.v();
     }
 
     @Override // android.widget.HorizontalScrollView, android.view.View

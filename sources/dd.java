@@ -13,10 +13,10 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class dd extends FrameLayout {
-    public final wie a;
+    public final ule a;
     public final cg0 b;
     public final sd0 c;
     public final an d;
@@ -26,57 +26,57 @@ public final class dd extends FrameLayout {
     public final ImageView n;
     public boolean r;
 
-    public dd(int i, wie wieVar, Context context) {
+    public dd(int i, ule uleVar, Context context) {
         super(context);
-        sd0 sd0Var = new sd0((wie) null);
+        sd0 sd0Var = new sd0((ule) null);
         this.c = sd0Var;
-        this.a = wieVar;
+        this.a = uleVar;
         cg0 cg0Var = new cg0(context);
         this.b = cg0Var;
         cg0Var.setRoundRadius(nm.M(8.0f));
         sd0Var.r = nm.M(8.0f);
-        addView(cg0Var, nqh.d(28, 28.0f, (ki6.a0 ? 5 : 3) | 16, 15.0f, 0.0f, 15.0f, 0.0f));
+        addView(cg0Var, euh.d(28, 28.0f, (fj6.a0 ? 5 : 3) | 16, 15.0f, 0.0f, 15.0f, 0.0f));
         an anVar = new an(nm.M(28.0f), 7, cg0Var, false);
         this.d = anVar;
         anVar.y = Integer.valueOf(i);
-        LinearLayout j = g59.j(context, 1);
+        LinearLayout j = y69.j(context, 1);
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setTextSize(1, 16.0f);
-        textView.setTextColor(aje.u0(aje.A6, wieVar));
+        textView.setTextColor(yle.u0(yle.A6, uleVar));
         textView.setSingleLine();
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        textView.setGravity(ki6.a0 ? 5 : 3);
-        j.addView(textView, nqh.o(-1, -2));
+        textView.setGravity(fj6.a0 ? 5 : 3);
+        j.addView(textView, euh.o(-1, -2));
         TextView textView2 = new TextView(context);
         this.f = textView2;
         textView2.setTextSize(1, 13.0f);
-        textView2.setTextColor(aje.u0(aje.s6, wieVar));
+        textView2.setTextColor(yle.u0(yle.s6, uleVar));
         textView2.setSingleLine();
         textView2.setEllipsize(truncateAt);
-        textView2.setGravity(ki6.a0 ? 5 : 3);
-        j.addView(textView2, nqh.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        boolean z = ki6.a0;
-        addView(j, nqh.d(-1, -2.0f, 23, z ? 56.0f : 61.0f, 0.0f, z ? 61.0f : 56.0f, 0.0f));
+        textView2.setGravity(fj6.a0 ? 5 : 3);
+        j.addView(textView2, euh.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        boolean z = fj6.a0;
+        addView(j, euh.d(-1, -2.0f, 23, z ? 56.0f : 61.0f, 0.0f, z ? 61.0f : 56.0f, 0.0f));
         ImageView imageView = new ImageView(context);
         this.h = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
         imageView.setImageResource(R.drawable.checkbig);
-        int u0 = aje.u0(aje.vi, wieVar);
+        int u0 = yle.u0(yle.vi, uleVar);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         imageView.setColorFilter(new PorterDuffColorFilter(u0, mode));
-        addView(imageView, nqh.d(24, 24.0f, (ki6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
+        addView(imageView, euh.d(24, 24.0f, (fj6.a0 ? 3 : 5) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.n = imageView2;
         imageView2.setScaleType(scaleType);
         imageView2.setImageResource(R.drawable.msg_arrowright);
-        imageView2.setColorFilter(new PorterDuffColorFilter(aje.u0(aje.g6, wieVar), mode));
-        if (ki6.a0) {
+        imageView2.setColorFilter(new PorterDuffColorFilter(yle.u0(yle.g6, uleVar), mode));
+        if (fj6.a0) {
             imageView2.setScaleX(-1.0f);
         }
-        addView(imageView2, nqh.d(24, 24.0f, (ki6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
+        addView(imageView2, euh.d(24, 24.0f, (fj6.a0 ? 3 : 5) | 16, 14.0f, 0.0f, 14.0f, 0.0f));
         setWillNotDraw(false);
     }
 
@@ -86,24 +86,24 @@ public final class dd extends FrameLayout {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(z4d z4dVar, String str, boolean z, boolean z2, boolean z3, boolean z4) {
-        if (z4dVar != null) {
-            str = z4dVar.title;
+    public final void a(t7d t7dVar, String str, boolean z, boolean z2, boolean z3, boolean z4) {
+        if (t7dVar != null) {
+            str = t7dVar.title;
         }
         String str2 = str;
         this.e.setText(str2);
         TextView textView = this.f;
-        if (z4dVar == null) {
+        if (t7dVar == null) {
             textView.setText("");
-        } else if (z || !z4dVar.models_searchable) {
-            textView.setText(z4dVar.vendor);
+        } else if (z || !t7dVar.models_searchable) {
+            textView.setText(t7dVar.vendor);
         } else {
-            textView.setText(ki6.M0(2131754274, null));
+            textView.setText(fj6.M0(2131754274, null));
         }
         cg0 cg0Var = this.b;
         an anVar = this.d;
-        if (z4dVar != null) {
-            long j = z4dVar.icon_emoji_id;
+        if (t7dVar != null) {
+            long j = t7dVar.icon_emoji_id;
             if (j != 0) {
                 anVar.j(j, false);
                 cg0Var.setImageDrawable(anVar);
@@ -140,7 +140,7 @@ public final class dd extends FrameLayout {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.r) {
-            canvas.drawLine(ki6.a0 ? 0.0f : nm.M(61.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? nm.M(61.0f) : 0), getMeasuredHeight() - 1, aje.V0(this.a));
+            canvas.drawLine(fj6.a0 ? 0.0f : nm.M(61.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fj6.a0 ? nm.M(61.0f) : 0), getMeasuredHeight() - 1, yle.V0(this.a));
         }
     }
 

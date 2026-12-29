@@ -1,94 +1,86 @@
 // default package
 
-import java.nio.ShortBuffer;
-import org.telegram.messenger.video.AudioBufferConverter;
-import org.telegram.messenger.video.AudioConversions;
-import org.telegram.messenger.video.AudioDecoder;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wz4 extends i20 {
-    public final AudioDecoder b;
-    public final AudioBufferConverter c = new AudioBufferConverter();
-    public long d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public ShortBuffer i;
-    public boolean j;
+public final class wz4 {
+    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
+    public int a = -1;
+    public int b = -1;
 
-    public wz4(String str) {
-        this.b = new AudioDecoder(str);
-    }
-
-    @Override // i20
-    public final short a() {
-        if (!this.j) {
-            fn4.g("Audio input has no remaining value.");
-            return (short) 0;
+    public final boolean a(String str) {
+        Matcher matcher = c.matcher(str);
+        if (!matcher.find()) {
+            return false;
         }
-        int i = this.f;
-        if (i < this.e) {
-            this.f = i + 1;
-            return (short) 0;
+        try {
+            String group = matcher.group(1);
+            String str2 = lbf.a;
+            int parseInt = Integer.parseInt(group, 16);
+            int parseInt2 = Integer.parseInt(matcher.group(2), 16);
+            if (parseInt <= 0 && parseInt2 <= 0) {
+                return false;
+            }
+            this.a = parseInt;
+            this.b = parseInt2;
+            return true;
+        } catch (NumberFormatException unused) {
+            return false;
         }
-        f();
-        ShortBuffer shortBuffer = this.i;
-        short s = (shortBuffer == null || shortBuffer.remaining() <= 0) ? (short) 0 : this.i.get();
-        f();
-        ShortBuffer shortBuffer2 = this.i;
-        if (shortBuffer2 != null && shortBuffer2.remaining() >= 1) {
-            return s;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
+    
+        if (r0.apply(r6) == false) goto L25;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(on7 on7Var) {
+        mn7 mn7Var;
+        on7Var.getClass();
+        dv5 p = fv5.p();
+        mn7[] mn7VarArr = on7Var.a;
+        int length = mn7VarArr.length;
+        int i = 0;
+        while (true) {
+            mn7 mn7Var2 = null;
+            if (i >= length) {
+                break;
+            }
+            mn7 mn7Var3 = mn7VarArr[i];
+            if (ap2.class.isAssignableFrom(mn7Var3.getClass())) {
+                mn7 mn7Var4 = (mn7) ap2.class.cast(mn7Var3);
+                if (((ap2) mn7Var4).c.equals("iTunSMPB")) {
+                    mn7Var2 = mn7Var4;
+                }
+            }
+            if (mn7Var2 != null) {
+                p.c(mn7Var2);
+            }
+            i++;
         }
-        this.j = false;
-        return s;
-    }
-
-    @Override // i20
-    public final int b() {
-        return this.b.getSampleRate();
-    }
-
-    @Override // i20
-    public final boolean c() {
-        return this.j;
-    }
-
-    @Override // i20
-    public final void d() {
-        this.i = null;
-        this.j = false;
-        AudioDecoder audioDecoder = this.b;
-        audioDecoder.stop();
-        audioDecoder.release();
-    }
-
-    @Override // i20
-    public final void e(int i, int i2) {
-        this.g = i;
-        this.h = i2;
-        this.j = true;
-        this.b.start();
-        this.e = AudioConversions.usToShorts(this.d, this.g, this.h);
-        this.f = 0;
-    }
-
-    public final void f() {
-        ShortBuffer shortBuffer = this.i;
-        if (shortBuffer == null || shortBuffer.remaining() <= 0) {
-            AudioDecoder audioDecoder = this.b;
-            AudioDecoder.DecodedBufferData decode = audioDecoder.decode();
-            if (decode.index < 0) {
-                this.i = null;
+        yr4 listIterator = p.g().listIterator(0);
+        while (listIterator.hasNext()) {
+            if (a(((ap2) listIterator.next()).d)) {
                 return;
             }
-            this.i = this.c.convert(decode.byteBuffer.asShortBuffer(), audioDecoder.getSampleRate(), audioDecoder.getChannelCount(), this.g, this.h);
-            audioDecoder.releaseOutputBuffer(decode.index);
         }
-    }
-
-    public wz4(String str, int i) {
-        this.b = new AudioDecoder(str, i);
+        c20 c20Var = new c20((byte) 5);
+        dv5 p2 = fv5.p();
+        for (mn7 mn7Var5 : on7Var.a) {
+            if (ry5.class.isAssignableFrom(mn7Var5.getClass())) {
+                mn7Var = (mn7) ry5.class.cast(mn7Var5);
+            }
+            mn7Var = null;
+            if (mn7Var != null) {
+                p2.c(mn7Var);
+            }
+        }
+        yr4 listIterator2 = p2.g().listIterator(0);
+        while (listIterator2.hasNext() && !a(((ry5) listIterator2.next()).d)) {
+        }
     }
 }

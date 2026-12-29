@@ -14,9 +14,9 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class NotificationImageProvider extends ContentProvider implements uv7 {
+public class NotificationImageProvider extends ContentProvider implements ax7 {
     public static String d;
     public static UriMatcher e;
     public final HashSet a = new HashSet();
@@ -28,9 +28,9 @@ public class NotificationImageProvider extends ContentProvider implements uv7 {
         return 0;
     }
 
-    @Override // uv7
+    @Override // ax7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.a2) {
+        if (i == ex7.a2) {
             synchronized (this.b) {
                 String str = (String) objArr[0];
                 if (this.a.remove(str)) {
@@ -61,8 +61,8 @@ public class NotificationImageProvider extends ContentProvider implements uv7 {
 
     @Override // android.content.ContentProvider
     public final boolean onCreate() {
-        for (int i = 0; i < b6f.c(); i++) {
-            yv7.f(i).a(this, yv7.a2);
+        for (int i = 0; i < t9f.c(); i++) {
+            ex7.f(i).a(this, ex7.a2);
         }
         return true;
     }
@@ -104,8 +104,8 @@ public class NotificationImageProvider extends ContentProvider implements uv7 {
             }
             while (!file.exists()) {
                 if (System.currentTimeMillis() - longValue >= 3000) {
-                    if (y21.a) {
-                        tg4.l("Waiting for " + str3 + " to download timed out");
+                    if (z21.a) {
+                        ug4.l("Waiting for " + str3 + " to download timed out");
                     }
                     if (TextUtils.isEmpty(queryParameter2)) {
                         throw new FileNotFoundException("Download timed out");
@@ -138,8 +138,8 @@ public class NotificationImageProvider extends ContentProvider implements uv7 {
 
     @Override // android.content.ContentProvider
     public final void shutdown() {
-        for (int i = 0; i < b6f.c(); i++) {
-            yv7.f(i).n(this, yv7.a2);
+        for (int i = 0; i < t9f.c(); i++) {
+            ex7.f(i).n(this, ex7.a2);
         }
     }
 

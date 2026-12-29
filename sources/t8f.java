@@ -1,32 +1,12 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
+import android.text.PrecomputedText;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class t8f implements e8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ InputSerializedData b;
-
-    public /* synthetic */ t8f(InputSerializedData inputSerializedData, byte b) {
-        this.a = b;
-        this.b = inputSerializedData;
-    }
-
-    @Override // e8f
-    public final Object a(Object obj) {
-        byte b = this.a;
-        InputSerializedData inputSerializedData = this.b;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
-        switch (b) {
-            case 0:
-                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
-            case 1:
-                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
-            case 2:
-                return inputSerializedData.readString(booleanValue);
-            default:
-                return inputSerializedData.readByteArray(booleanValue);
-        }
+public final class t8f extends d5i {
+    @Override // d5i
+    public final boolean i(CharSequence charSequence) {
+        return charSequence instanceof PrecomputedText;
     }
 }

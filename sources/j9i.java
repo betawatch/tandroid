@@ -1,20 +1,29 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class j9i implements km9 {
-    public final Status a;
-    public final e7g b;
+public final class j9i implements t9i {
+    public final ArrayList a;
 
-    public j9i(Status status, e7g e7gVar) {
-        this.a = status;
-        this.b = e7gVar;
+    public j9i(Context context, c9i c9iVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        c9iVar.getClass();
+        arrayList.add(new lai(context, c9iVar));
     }
 
-    @Override // km9
-    public final Status a() {
-        return this.a;
+    @Override // t9i
+    public final void a(cz czVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((t9i) obj).a(czVar);
+        }
     }
 }

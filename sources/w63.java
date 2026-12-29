@@ -1,29 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w63 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class w63 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b73 b;
+    public final /* synthetic */ c73 b;
 
-    public /* synthetic */ w63(b73 b73Var, byte b) {
+    public /* synthetic */ w63(c73 c73Var, byte b) {
         this.a = b;
-        this.b = b73Var;
+        this.b = c73Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        b73 b73Var = this.b;
+        c73 c73Var = this.b;
         switch (b) {
             case 0:
-                b73Var.getClass();
-                b73Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                c73Var.a.invalidate();
                 break;
             default:
-                b73Var.a.invalidate();
+                p8a p8aVar = c73Var.c;
+                if (p8aVar.getParent() != null) {
+                    if (c73Var.d) {
+                        nm.F2(p8aVar);
+                    } else {
+                        try {
+                            c73Var.b.removeView(p8aVar);
+                        } catch (Exception unused) {
+                        }
+                    }
+                    gz8 gz8Var = c73Var.q;
+                    if (gz8Var != null) {
+                        gz8Var.run();
+                        break;
+                    }
+                }
                 break;
         }
     }

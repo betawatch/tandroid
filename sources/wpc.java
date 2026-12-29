@@ -1,29 +1,33 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class wpc extends vpc {
-    @Override // vpc, org.telegram.tgnet.TLObject
+public final class wpc extends TLObject {
+    public mpc secure_algo;
+    public byte[] secure_secret;
+    public long secure_secret_id;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "secureSecretSettings";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            long readInt64 = inputSerializedData.readInt64(z);
-            tic ticVar = new tic();
-            ticVar.user_id = readInt64;
-            this.sender_id = ticVar;
-        }
-        long readInt642 = inputSerializedData.readInt64(z);
-        tic ticVar2 = new tic();
-        ticVar2.user_id = readInt642;
-        this.recipient_id = ticVar2;
-        this.date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.secure_algo = mpc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.secure_secret = inputSerializedData.readByteArray(z);
+        this.secure_secret_id = inputSerializedData.readInt64(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(354925740);
+        this.secure_algo.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.secure_secret);
+        outputSerializedData.writeInt64(this.secure_secret_id);
     }
 }

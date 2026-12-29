@@ -1,76 +1,57 @@
 // default package
 
-import android.os.SystemClock;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class be9 implements Runnable {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class be9 extends mh9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ de9 b;
+    public final /* synthetic */ ne9 b;
 
-    public /* synthetic */ be9(de9 de9Var, byte b) {
+    public /* synthetic */ be9(ne9 ne9Var, byte b) {
         this.a = b;
-        this.b = de9Var;
+        this.b = ne9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // mh9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, zh9 zh9Var) {
         byte b = this.a;
-        de9 de9Var = this.b;
+        ne9 ne9Var = this.b;
         switch (b) {
             case 0:
-                de9Var.v0 = false;
-                de9Var.D0 = false;
-                de9Var.z0 = SystemClock.elapsedRealtime();
-                de9Var.y0 = true;
-                de9Var.A0 = false;
-                de9Var.N.c(false);
-                de9Var.O.c(false);
-                de9Var.P.c(false);
-                ((xib) de9Var.a).e(true);
-                break;
-            case 1:
-                de9Var.U = System.currentTimeMillis();
-                de9Var.V = 0L;
-                de9Var.v0 = true;
-                ((xib) de9Var.a).a.N0.a(0L, true);
-                break;
-            case 2:
-                if (!de9Var.v0 && !de9Var.b()) {
-                    if (!((xib) de9Var.a).a.Z()) {
-                        de9Var.A0 = false;
-                        de9Var.N.c(false);
-                        de9Var.O.c(false);
-                        de9Var.P.c(false);
-                        break;
-                    } else {
-                        de9Var.D0 = true;
-                        de9Var.E0 = true;
-                        ((xib) de9Var.a).f(new be9(de9Var, (byte) 4), true);
-                        break;
+                super.d(rect, view, recyclerView, zh9Var);
+                if (!ne9Var.n()) {
+                    int U = RecyclerView.U(view);
+                    if (U == 0) {
+                        rect.left = nm.M(6.0f);
                     }
-                }
-                break;
-            case 3:
-                if (!de9Var.v0 && !de9Var.b()) {
-                    cjb cjbVar = ((xib) de9Var.a).a.F0;
-                    if (cjbVar != null) {
-                        cjbVar.toggleDual();
+                    rect.right = nm.M(4.0f);
+                    if (U == ne9Var.e0.b() - 1) {
+                        if ((!ne9Var.b0.isEmpty() && !mk7.w1(ne9Var.N).R3()) || ne9Var.n()) {
+                            rect.right = nm.M(2.0f);
+                            break;
+                        } else {
+                            rect.right = nm.M(6.0f);
+                            break;
+                        }
                     }
-                    de9Var.d(360.0f);
-                    de9Var.A0 = false;
-                    de9Var.N.c(false);
-                    de9Var.O.c(false);
-                    de9Var.P.c(false);
+                } else {
+                    rect.left = 0;
+                    rect.right = 0;
                     break;
                 }
                 break;
             default:
-                de9Var.U = System.currentTimeMillis();
-                de9Var.v0 = true;
-                ce9 ce9Var = de9Var.a;
-                de9Var.V = 0L;
-                ((xib) ce9Var).a.N0.a(0L, true);
+                int U2 = RecyclerView.U(view);
+                if (U2 == 0) {
+                    rect.left = nm.M(8.0f);
+                }
+                if (U2 == ne9Var.e0.b() - 1) {
+                    rect.right = nm.M(8.0f);
+                    break;
+                }
                 break;
         }
     }

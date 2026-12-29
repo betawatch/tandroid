@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class vhg implements mz7 {
-    public static final vhg a = new vhg();
+import java.io.Serializable;
 
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class vhg extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
+
+    public vhg(Object obj, m3 m3Var) {
+        super((byte) 1, false);
+        this.b = obj;
+        this.c = m3Var;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.c;
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

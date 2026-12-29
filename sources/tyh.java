@@ -1,36 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class tyh {
-    public final rfh a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public final class tyh implements s08 {
+    public static final tyh a = new tyh();
 
-    public tyh(rfh rfhVar, String str, Object[] objArr) {
-        this.a = rfhVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i2);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            }
-        }
+        throw null;
     }
 }

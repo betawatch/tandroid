@@ -1,34 +1,44 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class zpb extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public long amount;
-    public int date;
-    public int pos;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class zpb implements ypb, Serializable {
+    public final transient Object a = new Object();
+    public final ypb b;
+    public volatile transient boolean c;
+    public transient Object d;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "auctionBidLevel";
+    public zpb(ypb ypbVar) {
+        this.b = ypbVar;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.pos = inputSerializedData.readInt32(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.date = inputSerializedData.readInt32(z);
+    @Override // ypb
+    public final Object get() {
+        if (!this.c) {
+            synchronized (this.a) {
+                if (!this.c) {
+                    Object obj = this.b.get();
+                    this.d = obj;
+                    this.c = true;
+                    return obj;
+                }
+            }
+        }
+        return this.d;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(822231244);
-        outputSerializedData.writeInt32(this.pos);
-        outputSerializedData.writeInt64(this.amount);
-        outputSerializedData.writeInt32(this.date);
+    public final String toString() {
+        Object obj;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

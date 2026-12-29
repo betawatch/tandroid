@@ -1,43 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uca implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dda b;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ uca(dda ddaVar, byte b) {
-        this.a = b;
-        this.b = ddaVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class uca extends FrameLayout {
+    public final ule a;
+    public final TextView b;
+
+    public uca(Context context, ule uleVar) {
+        super(context);
+        this.a = uleVar;
+        ane.h(yle.Y6, uleVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        eu2.t(textView, 1, 14.0f);
+        ane.X(textView, yle.Z6, uleVar);
+        textView.setGravity((fj6.a0 ? 5 : 3) | 16);
+        addView(textView, euh.d(-1, -1.0f, (fj6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dda ddaVar = this.b;
-        switch (b) {
-            case 0:
-                ddaVar.W0(false);
-                break;
-            case 1:
-                ddaVar.W0(true);
-                break;
-            case 2:
-                c3b c3bVar = new c3b(ddaVar.getContext(), ddaVar.S1, ddaVar.T1, ddaVar.K0, null);
-                long j = ddaVar.W1.id;
-                String str = ddaVar.Z1;
-                c3bVar.r3 = true;
-                o5b.v(c3bVar.a, false).H(j, new jl9(c3bVar, str, (byte) 15));
-                break;
-            case 3:
-                e10.X0(ddaVar.K0, ddaVar.getContext(), ddaVar.W1);
-                break;
-            case 4:
-                new i7b(ddaVar.getContext(), ddaVar.K0).show();
-                break;
-            default:
-                ddaVar.dismiss();
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(32.0f), TLObject.FLAG_30));
+    }
+
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        ane.X(this.b, i, this.a);
     }
 }

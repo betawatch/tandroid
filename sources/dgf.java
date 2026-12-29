@@ -1,34 +1,35 @@
 // default package
 
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Log;
-import android.view.View;
-import java.lang.reflect.Method;
-import java.util.WeakHashMap;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class dgf {
-    public static final Method a;
-    public static final boolean b;
+public final /* synthetic */ class dgf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoPlayerHolderBase b;
+    public final /* synthetic */ float c;
 
-    static {
-        b = Build.VERSION.SDK_INT >= 27;
-        try {
-            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
-            a = declaredMethod;
-            if (declaredMethod.isAccessible()) {
-                return;
-            }
-            declaredMethod.setAccessible(true);
-        } catch (NoSuchMethodException unused) {
-            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
-        }
+    public /* synthetic */ dgf(VideoPlayerHolderBase videoPlayerHolderBase, float f, byte b) {
+        this.a = b;
+        this.b = videoPlayerHolderBase;
+        this.c = f;
     }
 
-    public static boolean a(View view) {
-        WeakHashMap weakHashMap = fef.a;
-        return view.getLayoutDirection() == 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        float f = this.c;
+        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
+        switch (b) {
+            case 0:
+                videoPlayerHolderBase.lambda$setSpeed$5(f);
+                break;
+            case 1:
+                videoPlayerHolderBase.lambda$play$7(f);
+                break;
+            default:
+                videoPlayerHolderBase.lambda$setVolume$10(f);
+                break;
+        }
     }
 }

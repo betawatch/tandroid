@@ -1,43 +1,47 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class pt3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ut3 b;
-    public final /* synthetic */ File c;
+    public final /* synthetic */ vt3 b;
 
-    public /* synthetic */ pt3(ut3 ut3Var, File file, byte b) {
+    public /* synthetic */ pt3(vt3 vt3Var, byte b) {
         this.a = b;
-        this.b = ut3Var;
-        this.c = file;
+        this.b = vt3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 2;
-        File file = this.c;
-        ut3 ut3Var = this.b;
+        vt3 vt3Var = this.b;
         switch (b) {
             case 0:
-                if (ut3Var.c && ut3Var.r != null) {
-                    MediaController.b0(file.getAbsolutePath(), ut3Var.getContext(), 1, null, null, new qt3(ut3Var, (byte) 1));
-                    break;
-                }
+                vt3Var.b();
                 break;
             case 1:
-                ut3Var.r.c(file);
-                if (ut3Var.c && ut3Var.r != null) {
-                    nm.h3(new pt3(ut3Var, file, b2));
-                    break;
+                vt3Var.e = false;
+                st3 st3Var = vt3Var.s;
+                if (st3Var != null) {
+                    st3Var.a(true);
+                    vt3Var.s = null;
                 }
+                ut3 ut3Var = vt3Var.n;
+                if (ut3Var != null) {
+                    ut3Var.a();
+                }
+                vt3Var.c = false;
+                vt3Var.d();
                 break;
             default:
-                MediaController.b0(file.getAbsolutePath(), ut3Var.getContext(), 0, null, null, new qt3(ut3Var, (byte) 2));
+                if (vt3Var.c && vt3Var.r != null) {
+                    vt3Var.n.b(R.raw.error, 3500, fj6.N0("VideoConvertFail"));
+                    vt3Var.c = false;
+                    vt3Var.d();
+                    break;
+                }
                 break;
         }
     }

@@ -1,51 +1,92 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.os.Process;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ny8 implements o7, b90 {
-    public final /* synthetic */ ProfileActivity a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ny8 {
+    public final Context a;
+    public final grb b;
+    public final int c;
+    public final grb d;
+    public final grb e;
+    public boolean f;
 
-    public /* synthetic */ ny8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public ny8(Context context, acf acfVar) {
+        context.getClass();
+        acfVar.getClass();
+        this.a = context;
+        final byte b = 0;
+        this.b = new grb(new vw4(this) { // from class: my8
+            public final /* synthetic */ ny8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // vw4
+            public final Object invoke() {
+                byte b2 = b;
+                ny8 ny8Var = this.b;
+                switch (b2) {
+                    case 0:
+                        return ((py8) ny8Var.e.getValue()).a;
+                    default:
+                        return t4.g(ny8Var.a);
+                }
+            }
+        });
+        this.c = Process.myPid();
+        this.d = new grb(new ds2(acfVar, (byte) 2));
+        final byte b2 = 1;
+        this.e = new grb(new vw4(this) { // from class: my8
+            public final /* synthetic */ ny8 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // vw4
+            public final Object invoke() {
+                byte b22 = b2;
+                ny8 ny8Var = this.b;
+                switch (b22) {
+                    case 0:
+                        return ((py8) ny8Var.e.getValue()).a;
+                    default:
+                        return t4.g(ny8Var.a);
+                }
+            }
+        });
     }
 
-    @Override // o7
-    public final void O() {
-        RectF rectF = ProfileActivity.o7;
-        q2a.d(new xq8(this.a, (byte) 5));
+    public final String a() {
+        return (String) this.b.getValue();
     }
 
-    @Override // b90
-    public final void dismiss() {
-        this.a.W0.U(null, null);
-    }
-
-    @Override // b90
-    public final void x(int i, int i2) {
-        RectF rectF = ProfileActivity.o7;
-        ProfileActivity profileActivity = this.a;
-        long a = profileActivity.a();
-        profileActivity.getMessagesController().c5(i, a);
-        if (profileActivity.z2 == null && profileActivity.y2 == null) {
-            return;
+    public final Map b(Map map) {
+        grb grbVar = this.d;
+        if (map == null) {
+            Map singletonMap = Collections.singletonMap(a(), new ly8(Process.myPid(), (String) grbVar.getValue()));
+            singletonMap.getClass();
+            return singletonMap;
         }
-        UndoView undoView = profileActivity.P;
-        qzc b2 = profileActivity.getMessagesController().b2(Long.valueOf(a));
-        rzc rzcVar = profileActivity.z2;
-        undoView.k(a, i2, b2, Integer.valueOf(rzcVar != null ? rzcVar.ttl_period : profileActivity.y2.ttl_period), null, null);
-    }
-
-    @Override // b90
-    public final void z() {
-        this.a.presentFragment(new y80());
-        dismiss();
-    }
-
-    @Override // o7
-    public final void m() {
+        LinkedHashMap linkedHashMap = new LinkedHashMap(map);
+        linkedHashMap.put(a(), new ly8(Process.myPid(), (String) grbVar.getValue()));
+        int size = linkedHashMap.size();
+        if (size == 0) {
+            return e64.a;
+        }
+        if (size != 1) {
+            return new LinkedHashMap(linkedHashMap);
+        }
+        Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+        Map singletonMap2 = Collections.singletonMap(entry.getKey(), entry.getValue());
+        singletonMap2.getClass();
+        return singletonMap2;
     }
 }

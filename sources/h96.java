@@ -1,20 +1,32 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class h96 {
-    public static final /* synthetic */ h96[] a = {new h96("SYNCHRONIZED", 0), new h96("PUBLICATION", 1), new h96("NONE", 2)};
+public final class h96 implements f79 {
+    public static final Object c = new Object();
+    public volatile Object a = c;
+    public volatile f79 b;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    h96 EF5;
-
-    public static h96 valueOf(String str) {
-        return (h96) Enum.valueOf(h96.class, str);
+    public h96(f79 f79Var) {
+        this.b = f79Var;
     }
 
-    public static h96[] values() {
-        return (h96[]) a.clone();
+    @Override // f79
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.a;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.a;
+            if (obj == obj3) {
+                obj = this.b.get();
+                this.a = obj;
+                this.b = null;
+            }
+        }
+        return obj;
     }
 }

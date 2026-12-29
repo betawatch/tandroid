@@ -1,72 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class t69 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class t69 {
+    public static final b79 a;
 
-    public t69() {
-        a();
-    }
-
-    public final void a() {
-        int M = nm.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, nm.O(4.98f));
-        this.a.lineTo(nm.O(4.95f), nm.O(9.0f));
-        this.a.lineTo(M - nm.O(4.95f), nm.O(9.0f));
-        this.a.lineTo(f, nm.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(nm.O(1.0f));
-        this.c = nm.p;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c != nm.p) {
-            a();
-        }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(nm.O(7.56f), nm.O(8.0f), nm.M(18.0f) - nm.O(7.56f), nm.O(11.1f), paint);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return nm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return nm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(t69.class, m90.a);
+        hashMap2.remove(t69.class);
+        hashMap.put(bl2.class, f90.a);
+        hashMap2.remove(bl2.class);
+        hashMap.put(xpe.class, o90.a);
+        hashMap2.remove(xpe.class);
+        hashMap.put(wl6.class, i90.a);
+        hashMap2.remove(wl6.class);
+        hashMap.put(ul6.class, h90.a);
+        hashMap2.remove(ul6.class);
+        hashMap.put(o75.class, g90.a);
+        hashMap2.remove(o75.class);
+        hashMap.put(web.class, n90.a);
+        hashMap2.remove(web.class);
+        a = new b79(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

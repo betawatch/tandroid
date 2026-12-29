@@ -1,82 +1,77 @@
 // default package
 
-import android.view.MotionEvent;
+import android.location.Location;
 import android.view.View;
-import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class p52 implements m7, mq5, oq5, re, ni0 {
-    public final /* synthetic */ a62 a;
+public final /* synthetic */ class p52 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b62 b;
 
-    public /* synthetic */ p52(a62 a62Var) {
-        this.a = a62Var;
+    public /* synthetic */ p52(b62 b62Var, byte b) {
+        this.a = b;
+        this.b = b62Var;
     }
 
-    @Override // mq5
-    public final boolean a(MotionEvent motionEvent, m85 m85Var) {
-        MotionEvent motionEvent2;
-        a62 a62Var = this.a;
-        if (a62Var.e0 != 0.0f) {
-            motionEvent = MotionEvent.obtain(motionEvent);
-            motionEvent.offsetLocation(0.0f, (-a62Var.e0) / 2.0f);
-            motionEvent2 = motionEvent;
-        } else {
-            motionEvent2 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        Location location;
+        byte b = this.a;
+        b62 b62Var = this.b;
+        switch (b) {
+            case 0:
+            case 3:
+                b62Var.e0();
+                break;
+            case 1:
+                b62Var.r0();
+                break;
+            case 2:
+                double[] dArr = b62Var.d.C4;
+                b62Var.w0(dArr[0], dArr[1]);
+                break;
+            case 4:
+                b62Var.getClass();
+                nm.h3(new p52(b62Var, (byte) 7));
+                break;
+            case 5:
+                mk6 mk6Var = b62Var.i0;
+                b62Var.s0();
+                if (!b62Var.F0) {
+                    k85 k85Var = b62Var.b0;
+                    if (k85Var != null && (location = b62Var.D0) != null) {
+                        location.setLatitude(((pq5) k85Var.d().b).a);
+                        b62Var.D0.setLongitude(((pq5) b62Var.b0.d().b).b);
+                    }
+                    mk6Var.L(b62Var.D0);
+                    mk6Var.H();
+                    break;
+                } else {
+                    b62Var.F0 = false;
+                    break;
+                }
+                break;
+            case 6:
+                View view = b62Var.g0;
+                if (view.getTag() == null) {
+                    view.animate().alpha(0.0f).setDuration(180L).start();
+                    break;
+                }
+                break;
+            case 7:
+                View view2 = b62Var.g0;
+                view2.setTag(1);
+                view2.animate().alpha(0.0f).setDuration(180L).start();
+                b62Var.s0();
+                break;
+            case 8:
+                b62Var.w0(0.0d, 0.0d);
+                break;
+            default:
+                b62Var.o();
+                b62Var.invalidate();
+                break;
         }
-        boolean booleanValue = m85Var.a(motionEvent).booleanValue();
-        if (motionEvent2 != null) {
-            motionEvent2.recycle();
-        }
-        return booleanValue;
-    }
-
-    @Override // ni0
-    public final void b() {
-        a62 a62Var = this.a;
-        a62Var.z0 = false;
-        a62Var.y0();
-    }
-
-    @Override // oq5
-    public final void c(int i) {
-        View childAt;
-        a62 a62Var = this.a;
-        ov ovVar = a62Var.j0;
-        a62Var.s0();
-        if (i != 1 || a62Var.f0 || ovVar.getChildCount() <= 0 || (childAt = ovVar.getChildAt(0)) == null) {
-            return;
-        }
-        View I = ovVar.I(childAt);
-        kg9 W = I == null ? null : ovVar.W(I);
-        if (W == null || W.b() != 0) {
-            return;
-        }
-        int M = a62Var.J0 == 0 ? 0 : nm.M(66.0f);
-        int top = childAt.getTop();
-        if (top < (-M)) {
-            l25 d = a62Var.b0.d();
-            a62Var.d0 = ((q7i) a.j()).newCameraUpdateLatLngZoom((nq5) d.b, d.a);
-            ovVar.C0(0, top + M, null);
-        }
-    }
-
-    @Override // m7
-    public final void h(int i) {
-        j85 j85Var = this.a.b0;
-        if (j85Var != null) {
-            if (i == 2) {
-                j85Var.j(0);
-            } else if (i == 3) {
-                j85Var.j(1);
-            } else if (i == 4) {
-                j85Var.j(2);
-            }
-        }
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        this.a.q0();
     }
 }

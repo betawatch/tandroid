@@ -6,9 +6,9 @@ import androidx.car.app.model.ItemList;
 import androidx.car.app.model.Pane;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class MapTemplate implements jfe {
+public final class MapTemplate implements fie {
     private final ActionStrip mActionStrip;
     private final Header mHeader;
     private final ItemList mItemList;
@@ -58,7 +58,7 @@ public final class MapTemplate implements jfe {
         return Objects.hash(this.mMapController, this.mPane, this.mItemList, this.mHeader, this.mActionStrip);
     }
 
-    public MapTemplate(gr6 gr6Var) {
+    public MapTemplate(ns6 ns6Var) {
         throw null;
     }
 }

@@ -1,41 +1,49 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class za2 extends ClickableSpan {
-    public final /* synthetic */ byte a;
+public final class za2 implements TextWatcher {
+    public final /* synthetic */ byte a = 0;
 
-    public /* synthetic */ za2(byte b) {
-        this.a = b;
+    public /* synthetic */ za2() {
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        switch (this.a) {
-            case 0:
-                e21.u(view.getContext(), "https://t.me/BotFather");
-                break;
-        }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        byte b = this.a;
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
-            case 0:
-                super.updateDrawState(textPaint);
-                textPaint.setUnderlineText(false);
-                break;
-            default:
-                textPaint.setUnderlineText(false);
-                textPaint.setColor(-1);
-                break;
-        }
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    private final void a(View view) {
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    public za2(i6f i6fVar) {
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

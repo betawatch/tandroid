@@ -1,13 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public interface xmb {
-    void l0(byte[] bArr, int i, int i2, wmb wmbVar, nv2 nv2Var);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class xmb {
+    public final int a;
+    public final CharSequence b;
+    public final int c;
 
-    nmb q(int i, int i2, byte[] bArr);
-
-    int r0();
-
-    void reset();
+    public xmb(int i, int i2, CharSequence charSequence) {
+        this.a = i;
+        this.b = charSequence;
+        this.c = i2;
+    }
 }

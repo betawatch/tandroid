@@ -1,7 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public interface mn9 {
-    g16 b(do9 do9Var);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class mn9 extends b4 {
+    public final boolean m(we6 we6Var) {
+        v3 v3Var;
+        Object obj = this.a;
+        if (obj == null) {
+            if (we6Var.isDone()) {
+                if (b4.f.b(this, null, b4.h(we6Var))) {
+                    b4.e(this);
+                    return true;
+                }
+                return false;
+            }
+            y3 y3Var = new y3(this, we6Var);
+            if (b4.f.b(this, null, y3Var)) {
+                try {
+                    we6Var.b(y3Var, es3.a);
+                    return true;
+                } catch (Throwable th) {
+                    try {
+                        v3Var = new v3(th);
+                    } catch (Throwable unused) {
+                        v3Var = v3.b;
+                    }
+                    b4.f.b(this, y3Var, v3Var);
+                    return true;
+                }
+            }
+            obj = this.a;
+        }
+        if (obj instanceof u3) {
+            we6Var.cancel(((u3) obj).a);
+        }
+        return false;
+    }
 }

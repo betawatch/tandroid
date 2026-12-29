@@ -1,36 +1,36 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class of5 implements ViewTreeObserver.OnPreDrawListener {
+public final /* synthetic */ class of5 implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mg5 b;
+    public final /* synthetic */ ze b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ of5(mg5 mg5Var, byte b) {
+    public /* synthetic */ of5(Object obj, ze zeVar, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = mg5Var;
+        this.d = obj;
+        this.b = zeVar;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        mg5 mg5Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        ze zeVar = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                mg5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
-                mg5Var.S3.h(null);
-                nm.a4(mg5Var.d4);
-                mg5Var.b.requestLayout();
+                ((tf5) obj).b.g1(null, zeVar, editTextBoldCursor, true);
                 break;
             default:
-                mg5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
-                mg5Var.S3.h(null);
-                nm.a4(mg5Var.d4);
-                mg5Var.b.requestLayout();
+                ((pf5) obj).q1.b.g1(null, zeVar, editTextBoldCursor, true);
                 break;
         }
-        return false;
     }
 }

@@ -1,9 +1,20 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public interface e35 {
-    void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z);
+public final class e35 extends f02 {
+    @Override // f02
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // f02
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // f02
+    public final boolean j() {
+        return true;
+    }
 }

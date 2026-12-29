@@ -1,24 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public abstract class bnc extends TLObject {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static bnc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        cnc cncVar;
-        if (i == -2103600678) {
-            cncVar = new cnc();
-        } else if (i != 41187252) {
-            cncVar = null;
-        } else {
-            dnc dncVar = new dnc();
-            dncVar.types = new ArrayList<>();
-            cncVar = dncVar;
-        }
-        return (bnc) TLObject.TLdeserialize("SecureRequiredType", cncVar, inputSerializedData, i, z);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum bnc implements TLEnum {
+    a(-1534675103),
+    b(1124062251),
+    c(536913176),
+    d(1343122938),
+    e(1777096355),
+    f(399722706),
+    h(1030105979),
+    n(-778378131),
+    r(961092808),
+    s(-1777000467),
+    w(-8759525),
+    x(749010424),
+    y(-1137792208),
+    H(110621716);
+
+    private final int constructor;
+
+    bnc(int i) {
+        this.constructor = i;
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return mob.d(this, tLObject);
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

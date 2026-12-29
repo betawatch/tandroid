@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class rrh {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
+public final class rrh implements s08 {
+    public static final rrh a = new rrh();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public static void b(boolean z) {
-        if (!z) {
-            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

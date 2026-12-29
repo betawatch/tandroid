@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.UUID;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zu3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bv3 b;
-    public final /* synthetic */ cv3 c;
+public interface zu3 {
+    UUID a();
 
-    public /* synthetic */ zu3(bv3 bv3Var, cv3 cv3Var, byte b) {
-        this.a = b;
-        this.b = bv3Var;
-        this.c = cv3Var;
-    }
+    boolean b();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cv3 cv3Var = this.c;
-        bv3 bv3Var = this.b;
-        switch (b) {
-            case 0:
-                cv3Var.J(bv3Var.a, bv3Var.b);
-                break;
-            default:
-                cv3Var.z(bv3Var.a, bv3Var.b);
-                break;
-        }
-    }
+    void c(cv3 cv3Var);
+
+    void d(cv3 cv3Var);
+
+    int e();
+
+    boolean f(String str);
+
+    yu3 g();
+
+    qw4 h();
 }

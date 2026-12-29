@@ -1,218 +1,111 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.VelocityTracker;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.text.Editable;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class gr9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jr9 b;
+public final /* synthetic */ class gr9 implements lv9, up9 {
+    public final /* synthetic */ fs9 a;
 
-    public /* synthetic */ gr9(jr9 jr9Var, byte b) {
-        this.a = b;
-        this.b = jr9Var;
+    public /* synthetic */ gr9(fs9 fs9Var) {
+        this.a = fs9Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0056  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:46:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0051  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(wp9 wp9Var, ts9 ts9Var, boolean z) {
+        int spanEnd;
         int i;
-        int i2;
-        nm0 nm0Var;
-        nm0 nm0Var2;
-        TL_iv.pageBlockSlideshow pageblockslideshow;
-        byte b = this.a;
-        final byte b2 = 1;
-        final jr9 jr9Var = this.b;
-        final byte b3 = 0;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = jr9Var.I;
-                int indexOf = arrayList.indexOf(view);
-                if (jr9Var.R != null && jr9Var.a != null) {
-                    List o = jr9Var.o();
-                    if (indexOf >= 0 && indexOf < o.size() && indexOf < arrayList.size()) {
-                        final v67 v67Var = (v67) o.get(indexOf);
-                        g16 b0 = jr9Var.R.a.s3.b0((View) arrayList.get(indexOf));
-                        if (v67Var.n) {
-                            i = R.drawable.msg_spoiler_off;
-                            i2 = 2131751353;
-                        } else {
-                            i = R.drawable.msg_spoiler;
-                            i2 = 2131751077;
-                        }
-                        b0.b(i, ki6.M0(i2, null), new Runnable() { // from class: hr9
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                nm0 nm0Var3;
-                                nm0 nm0Var4;
-                                byte b4 = b3;
-                                v67 v67Var2 = v67Var;
-                                jr9 jr9Var2 = jr9Var;
-                                switch (b4) {
-                                    case 0:
-                                        fq9 fq9Var = jr9Var2.R;
-                                        if (fq9Var != null && (nm0Var3 = jr9Var2.a) != null) {
-                                            mq9 mq9Var = fq9Var.a;
-                                            bp9 bp9Var = mq9Var.U3;
-                                            if (bp9Var != null) {
-                                                bp9Var.d();
-                                            }
-                                            v67Var2.n = !v67Var2.n;
-                                            TL_iv.PageBlock S3 = mq9.S3(nm0Var3, v67Var2);
-                                            if (S3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) S3).spoiler = v67Var2.n;
-                                            } else if (S3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) S3).spoiler = v67Var2.n;
-                                            }
-                                            mq9Var.x4(nm0Var3);
-                                            bp9 bp9Var2 = mq9Var.U3;
-                                            if (bp9Var2 != null) {
-                                                bp9Var2.h();
-                                            }
-                                            mq9Var.s3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        fq9 fq9Var2 = jr9Var2.R;
-                                        if (fq9Var2 != null && (nm0Var4 = jr9Var2.a) != null) {
-                                            fq9Var2.a.w2(nm0Var4, v67Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        }, false);
-                        b0.b(R.drawable.msg_delete, ki6.M0(2131751521, null), new Runnable() { // from class: hr9
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                nm0 nm0Var3;
-                                nm0 nm0Var4;
-                                byte b4 = b2;
-                                v67 v67Var2 = v67Var;
-                                jr9 jr9Var2 = jr9Var;
-                                switch (b4) {
-                                    case 0:
-                                        fq9 fq9Var = jr9Var2.R;
-                                        if (fq9Var != null && (nm0Var3 = jr9Var2.a) != null) {
-                                            mq9 mq9Var = fq9Var.a;
-                                            bp9 bp9Var = mq9Var.U3;
-                                            if (bp9Var != null) {
-                                                bp9Var.d();
-                                            }
-                                            v67Var2.n = !v67Var2.n;
-                                            TL_iv.PageBlock S3 = mq9.S3(nm0Var3, v67Var2);
-                                            if (S3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) S3).spoiler = v67Var2.n;
-                                            } else if (S3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) S3).spoiler = v67Var2.n;
-                                            }
-                                            mq9Var.x4(nm0Var3);
-                                            bp9 bp9Var2 = mq9Var.U3;
-                                            if (bp9Var2 != null) {
-                                                bp9Var2.h();
-                                            }
-                                            mq9Var.s3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        fq9 fq9Var2 = jr9Var2.R;
-                                        if (fq9Var2 != null && (nm0Var4 = jr9Var2.a) != null) {
-                                            fq9Var2.a.w2(nm0Var4, v67Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
-                            }
-                        }, true);
-                        b0.d0(0.0f, -nm.M(38.0f));
-                        if (jr9Var.L) {
-                            b0.u = false;
-                            b0.v = true;
-                            b0.s = (short) 0;
-                        }
-                        b0.c0();
-                        break;
-                    }
+        char c;
+        Editable text;
+        fs9 fs9Var = this.a;
+        ds9 ds9Var = fs9Var.s3;
+        Editable text2 = wp9Var.getText();
+        if (text2 == null) {
+            i = -1;
+            spanEnd = -1;
+        } else {
+            int spanStart = text2.getSpanStart(ts9Var);
+            spanEnd = text2.getSpanEnd(ts9Var);
+            i = spanStart;
+        }
+        if (i < 0 || spanEnd <= i) {
+            return;
+        }
+        if (z) {
+            fs9Var.t3(false);
+            ds9Var.V(new es9(fs9Var, wp9Var, i, spanEnd, ts9Var), wp9Var);
+            return;
+        }
+        TL_iv.textButton textbutton = ts9Var.a;
+        if (textbutton != null) {
+            uq9 uq9Var = fs9Var.U3;
+            if (uq9Var != null) {
+                uq9Var.d();
+            }
+            poc pocVar = textbutton.style;
+            if (pocVar != null) {
+                if (pocVar.bg_primary) {
+                    c = 2;
+                } else if (pocVar.bg_danger) {
+                    c = 3;
+                } else if (pocVar.bg_success) {
+                    c = 0;
                 }
-                break;
-            case 1:
-                fq9 fq9Var = jr9Var.R;
-                if (fq9Var != null && (nm0Var = jr9Var.a) != null) {
-                    mq9 mq9Var = fq9Var.a;
-                    mq9Var.m4 = nm0Var;
-                    mq9Var.s3.t(0);
-                    break;
+                if (pocVar == null) {
+                    pocVar = new poc();
                 }
-                break;
-            default:
-                fq9 fq9Var2 = jr9Var.R;
-                if (fq9Var2 != null && (nm0Var2 = jr9Var.a) != null) {
-                    mq9 mq9Var2 = fq9Var2.a;
-                    if (mq9.G3(nm0Var2.b)) {
-                        bp9 bp9Var = mq9Var2.U3;
-                        if (bp9Var != null) {
-                            bp9Var.d();
-                        }
-                        ArrayList<TL_iv.PageBlock> l3 = mq9.l3(nm0Var2.b);
-                        TL_iv.PageBlock pageBlock = nm0Var2.b;
-                        ghc ghcVar = pageBlock.caption;
-                        if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                            TL_iv.pageBlockCollage pageblockcollage = new TL_iv.pageBlockCollage();
-                            if (l3 == null) {
-                                l3 = new ArrayList<>();
-                            }
-                            pageblockcollage.items = l3;
-                            pageblockcollage.caption = ghcVar;
-                            pageblockslideshow = pageblockcollage;
-                        } else {
-                            TL_iv.pageBlockSlideshow pageblockslideshow2 = new TL_iv.pageBlockSlideshow();
-                            if (l3 == null) {
-                                l3 = new ArrayList<>();
-                            }
-                            pageblockslideshow2.items = l3;
-                            pageblockslideshow2.caption = ghcVar;
-                            pageblockslideshow = pageblockslideshow2;
-                        }
-                        nm0Var2.b = pageblockslideshow;
-                        bp9 bp9Var2 = mq9Var2.U3;
-                        if (bp9Var2 != null) {
-                            bp9Var2.h();
-                        }
-                        View L1 = mq9Var2.L1(nm0Var2);
-                        if (L1 instanceof jr9) {
-                            jr9 jr9Var2 = (jr9) L1;
-                            ValueAnimator valueAnimator = jr9Var2.m0;
-                            if (valueAnimator != null) {
-                                valueAnimator.cancel();
-                                jr9Var2.m0 = null;
-                            }
-                            if (jr9Var2.getParent() != null) {
-                                jr9Var2.getParent().requestDisallowInterceptTouchEvent(false);
-                            }
-                            VelocityTracker velocityTracker = jr9Var2.l0;
-                            if (velocityTracker != null) {
-                                velocityTracker.recycle();
-                                jr9Var2.l0 = null;
-                            }
-                            jr9Var2.d0 = 0;
-                            jr9Var2.e0 = 0.0f;
-                            jr9Var2.q(true);
-                            jr9Var2.requestLayout();
-                            jr9Var2.invalidate();
-                            break;
-                        }
-                    }
+                pocVar.flags = 0;
+                pocVar.bg_primary = c != 1;
+                pocVar.bg_danger = c != 2;
+                pocVar.bg_success = c != 3;
+                pocVar.link = false;
+                textbutton.style = pocVar;
+                text = wp9Var.getText();
+                if (text != null || text.getSpanStart(ts9Var) < 0) {
                 }
-                break;
+                wt9 wt9Var = ts9Var.b;
+                if (wt9Var != null && ts9Var.c == wp9Var) {
+                    wt9Var.h = null;
+                    wt9Var.a.a.h(wp9Var);
+                    ts9Var.c = null;
+                }
+                text.removeSpan(ts9Var);
+                ts9 ts9Var2 = new ts9(textbutton);
+                ts9Var2.a(fs9Var.q3, fs9Var.r3, wp9Var);
+                text.setSpan(ts9Var2, i, spanEnd, 33);
+                mx3 mx3Var = wp9Var.X1;
+                if (mx3Var != null) {
+                    mx3Var.l();
+                }
+                wp9Var.z2 = true;
+                wp9Var.invalidate();
+                wp9Var.requestLayout();
+                wp9Var.f();
+                ds9Var.onContentChanged();
+                return;
+            }
+            c = 1;
+            if (pocVar == null) {
+            }
+            pocVar.flags = 0;
+            pocVar.bg_primary = c != 1;
+            pocVar.bg_danger = c != 2;
+            pocVar.bg_success = c != 3;
+            pocVar.link = false;
+            textbutton.style = pocVar;
+            text = wp9Var.getText();
+            if (text != null) {
+            }
         }
     }
 }

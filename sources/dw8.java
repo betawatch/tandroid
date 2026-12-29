@@ -1,121 +1,87 @@
 // default package
 
-import android.app.Dialog;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.PrivacySettingsActivity;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dw8 implements re {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacySettingsActivity b;
+public final class dw8 extends pv8 {
+    public static dw8 M2;
+    public final n8 K2;
+    public final String L2;
 
-    public /* synthetic */ dw8(PrivacySettingsActivity privacySettingsActivity, byte b) {
-        this.a = b;
-        this.b = privacySettingsActivity;
+    public dw8(e eVar, int i, k2d k2dVar, p35 p35Var, String str, boolean z, ule uleVar) {
+        super(eVar, i, k2dVar, p35Var, null, uleVar);
+        this.L2 = str;
+        o41.a((FrameLayout) this.b, new o00((byte) 11));
+        if (!z) {
+            ch9 ch9Var = this.m1;
+            int i2 = this.v0;
+            ch9Var.setPadding(i2, 0, i2, nm.M(68.0f));
+            n8 n8Var = new n8(getContext(), this.K0);
+            this.K2 = n8Var;
+            n8Var.setOnClickListener(new xs8(this, (byte) 3));
+            n8 n8Var2 = this.K2;
+            n8Var2.e = true;
+            w61 w61Var = n8Var2.a;
+            w61Var.setEnabled(true);
+            w61Var.i(fj6.M0(2131749364, null), false, true);
+            ane.h(yle.b5, n8Var2.c, n8Var2.b);
+            this.b.addView(this.K2, euh.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        }
+        D();
     }
 
-    public final void a() {
-        int i;
-        byte b = this.a;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        switch (b) {
-            case 2:
-                m82 m82Var = privacySettingsActivity.a;
-                if (m82Var != null && (i = privacySettingsActivity.s) >= 0) {
-                    m82Var.g(i);
-                    break;
-                }
-                break;
-            default:
-                privacySettingsActivity.L0();
-                break;
-        }
+    @Override // dz0
+    public final void C() {
+        super.C();
+        M2 = null;
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        String M0;
-        byte b = this.a;
-        byte b2 = 2;
-        PrivacySettingsActivity privacySettingsActivity = this.b;
-        byte b3 = 1;
-        switch (b) {
-            case 0:
-                privacySettingsActivity.getClass();
-                try {
-                    Dialog dialog = privacySettingsActivity.visibleDialog;
-                    if (dialog != null) {
-                        dialog.dismiss();
-                    }
-                } catch (Exception e) {
-                    tg4.g(e, true);
-                }
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(privacySettingsActivity.getParentActivity());
-                String M02 = ki6.M0(2131746360, "PrivacyPaymentsClearAlertTitle");
-                ze zeVar2 = alertDialog$Builder.a;
-                zeVar2.V = M02;
-                zeVar2.X = ki6.M0(2131746362, "PrivacyPaymentsClearAlert");
-                alertDialog$Builder.j(ki6.M0(2131752022, "ClearButton"), new dw8(privacySettingsActivity, b3));
-                alertDialog$Builder.g(ki6.M0(2131752532, "Cancel"), null);
-                privacySettingsActivity.showDialog(zeVar2);
-                privacySettingsActivity.showDialog(zeVar2);
-                TextView textView = (TextView) zeVar2.d(-1);
-                if (textView != null) {
-                    cke.X(textView, aje.k7, null);
-                    break;
-                }
-                break;
-            case 1:
-                privacySettingsActivity.getClass();
-                x4e x4eVar = new x4e();
-                boolean[] zArr = privacySettingsActivity.d0;
-                x4eVar.credentials = zArr[1];
-                x4eVar.info = zArr[0];
-                privacySettingsActivity.getUserConfig().y = null;
-                privacySettingsActivity.getUserConfig().u(false);
-                privacySettingsActivity.getConnectionsManager().sendRequest(x4eVar, new ag1(b2));
-                if (zArr[0]) {
-                    M0 = zArr[1] ? ki6.M0(2131746358, "PrivacyPaymentsPaymentShippingCleared") : ki6.M0(2131746357, "PrivacyPaymentsShippingInfoCleared");
-                } else if (zArr[1]) {
-                    M0 = ki6.M0(2131746359, "PrivacyPaymentsPaymentInfoCleared");
-                }
-                u41.b0(privacySettingsActivity).Q(R.raw.chats_infotip, 36, M0).j();
-                break;
-            case 2:
-            case 3:
-            default:
-                ze o = new AlertDialog$Builder(3, null, privacySettingsActivity.getParentActivity()).o();
-                privacySettingsActivity.c = o;
-                o.m0 = false;
-                if (privacySettingsActivity.W != privacySettingsActivity.X) {
-                    b6f userConfig = privacySettingsActivity.getUserConfig();
-                    boolean z = privacySettingsActivity.X;
-                    userConfig.Y = z;
-                    privacySettingsActivity.W = z;
-                    privacySettingsActivity.getUserConfig().u(false);
-                }
-                hx2 contactsController = privacySettingsActivity.getContactsController();
-                cw8 cw8Var = new cw8(privacySettingsActivity, b3);
-                contactsController.K();
-                ctd ctdVar = new ctd();
-                int size = contactsController.i0.size();
-                for (int i2 = 0; i2 < size; i2++) {
-                    ctdVar.id.add(contactsController.getMessagesController().s1(((rxb) contactsController.i0.get(i2)).user_id));
-                }
-                contactsController.getConnectionsManager().sendRequest(ctdVar, new wm(contactsController, cw8Var, (byte) 26));
-                break;
-            case 4:
-                privacySettingsActivity.getClass();
-                po6 po6Var = new po6();
-                cw8 cw8Var2 = new cw8(privacySettingsActivity, b2);
-                po6Var.J = (byte) 3;
-                po6Var.a = 12;
-                po6Var.j0 = cw8Var2;
-                privacySettingsActivity.presentFragment(po6Var);
-                break;
+    @Override // pv8
+    public final int W0() {
+        return 6;
+    }
+
+    @Override // pv8
+    public final void X0(View view) {
+        ((lc6) view).setSlug(this.L2);
+    }
+
+    @Override // pv8
+    public final View Y0(Context context, int i) {
+        if (i != 6) {
+            return null;
         }
+        lc6 lc6Var = new lc6(context, this.K0);
+        lc6Var.setPadding(0, 0, 0, nm.M(8.0f));
+        return lc6Var;
+    }
+
+    @Override // pv8
+    public final void a1(boolean z) {
+        super.a1(z);
+        this.J2.setLineSpacing(nm.M(2.0f), 1.0f);
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).bottomMargin = nm.M(14.0f);
+        ((ViewGroup.MarginLayoutParams) this.J2.getLayoutParams()).topMargin = nm.M(12.0f);
+        this.J2.setText(nm.L2(nm.S2(fj6.M0(2131749368, "GiftPremiumAboutThisLink"), yle.Rc, 0, new bw8(this, (byte) 0), null), nm.X2(fj6.M0(2131749367, "GiftPremiumAboutThisLinkEnd")), "%1$s"));
+    }
+
+    @Override // pv8
+    public final void b1() {
+        int i = this.Z1;
+        this.a2 = i;
+        this.b2 = i + 1;
+        int i2 = i + 2;
+        this.Z1 = i2;
+        this.c2 = i2;
+        this.d2 = i2;
+        int size = this.R1.size() + i2;
+        this.e2 = size;
+        this.Z1 = size + 1;
+        this.f2 = size;
     }
 }

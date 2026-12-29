@@ -7,34 +7,31 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class oae extends TLMethod {
-    public ArrayList<Integer> id;
-    public p5c peer;
+    public y6c call;
+    private int flags;
+    public ArrayList<Integer> messages = new ArrayList<>();
+    public boolean report_spam;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        whd whdVar;
-        if (-560009955 != i) {
-            whdVar = null;
-        } else {
-            whdVar = new whd();
-            whdVar.views = new ArrayList<>();
-            whdVar.users = new ArrayList<>();
-        }
-        return (whd) TLObject.TLdeserialize("stories.storyViews", whdVar, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.getStoriesViews";
+        return "phone.deleteGroupCallMessages";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(685862088);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-162573065);
+        int flag = TLObject.setFlag(this.flags, 1, this.report_spam);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.messages);
     }
 }

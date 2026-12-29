@@ -1,32 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class rib implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xjb b;
+public final class rib extends re3 {
+    public final /* synthetic */ uib F;
 
-    public /* synthetic */ rib(xjb xjbVar, byte b) {
-        this.a = b;
-        this.b = xjbVar;
+    public rib(uib uibVar) {
+        this.F = uibVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xjb xjbVar = this.b;
-        switch (b) {
-            case 0:
-                xjbVar.j0(false);
-                xjbVar.i2 = null;
-                break;
-            case 1:
-                xjbVar.j0(false);
-                xjbVar.i2 = null;
-                break;
-            default:
-                xjbVar.T();
-                break;
-        }
+    @Override // re3
+    public final void P(ci9 ci9Var) {
+        this.F.b.invalidate();
     }
 }

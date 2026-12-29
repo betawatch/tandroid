@@ -1,21 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qvh {
-    public final f3i a;
-    public final fvh b;
-    public final uuh c;
-    public final dzh d;
-    public final ryh e;
-    public final rrg f;
-
-    public /* synthetic */ qvh(qq qqVar) {
-        this.a = (f3i) qqVar.a;
-        this.b = (fvh) qqVar.b;
-        this.c = (uuh) qqVar.c;
-        this.d = (dzh) qqVar.d;
-        this.e = (ryh) qqVar.e;
-        this.f = (rrg) qqVar.f;
-    }
+public final class qvh extends bvh {
 }

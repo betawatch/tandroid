@@ -1,56 +1,57 @@
 // default package
 
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class xda implements Runnable {
-    public final /* synthetic */ hd7 H;
-    public final /* synthetic */ wq8 I;
-    public final /* synthetic */ ArrayList J;
-    public final /* synthetic */ ArrayList K;
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ j5 c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ xa7 f;
-    public final /* synthetic */ xa7 h;
-    public final /* synthetic */ pv1 n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ fda w;
-    public final /* synthetic */ long x;
-    public final /* synthetic */ long y;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class xda extends eda {
+    public final /* synthetic */ lmb R;
+    public final /* synthetic */ dea S;
 
-    public /* synthetic */ xda(ArrayList arrayList, ArrayList arrayList2, j5 j5Var, ArrayList arrayList3, long j, xa7 xa7Var, xa7 xa7Var2, pv1 pv1Var, boolean z, int i, fda fdaVar, long j2, long j3, hd7 hd7Var, wq8 wq8Var, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = arrayList;
-        this.b = arrayList2;
-        this.c = j5Var;
-        this.d = arrayList3;
-        this.e = j;
-        this.f = xa7Var;
-        this.h = xa7Var2;
-        this.n = pv1Var;
-        this.r = z;
-        this.s = i;
-        this.w = fdaVar;
-        this.x = j2;
-        this.y = j3;
-        this.H = hd7Var;
-        this.I = wq8Var;
-        this.J = arrayList4;
-        this.K = arrayList5;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xda(dea deaVar, lmb lmbVar, Context context) {
+        super(context);
+        this.S = deaVar;
+        this.R = lmbVar;
+        this.x = -1;
+        this.I = new ArrayList();
+        this.J = new ArrayList();
+        this.K = new ArrayList();
+        this.M = new GestureDetector(new cda(this));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.L = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, so2.p(-16777216, ex7.p2)});
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        ArrayList arrayList2 = this.b;
-        if (isEmpty && arrayList2.isEmpty()) {
+    @Override // eda
+    public final void b(int i) {
+        hmb hmbVar;
+        dea deaVar = this.S;
+        yda ydaVar = deaVar.I;
+        if (deaVar.x) {
             return;
         }
-        vfa.U(this.s, this.e, 0L, this.x, this.y, this.c, this.n, null, this.f, this.h, null, this.H, this.I, this.w, null, null, arrayList, this.d, arrayList2, null, this.J, this.K, null, this.r, false);
+        if (ydaVar.getCurrentItem() != i) {
+            try {
+                ydaVar.x(i, false);
+            } catch (Throwable th) {
+                ug4.g(th, true);
+                ydaVar.getAdapter().g();
+                ydaVar.x(i, false);
+            }
+        }
+        lmb lmbVar = this.R;
+        if (lmbVar.R0 == null || (hmbVar = lmbVar.x0) == null) {
+            return;
+        }
+        if (i < 10) {
+            hmbVar.c(false);
+        } else if (i >= this.I.size() - 10) {
+            lmbVar.x0.c(true);
+        }
     }
 }

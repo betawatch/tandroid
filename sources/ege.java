@@ -1,139 +1,126 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public class ege extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public boolean d;
-    public boolean e;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ege extends x1 {
+    public final ArrayList c;
+    public final ArrayList d;
+    public final dge a = new dge();
+    public final ArrayList b = new ArrayList();
+    public boolean e = true;
 
-    public ege(Context context) {
-        super(context);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        cke.X(textView, aje.A6, null);
-        vs8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((ki6.a0 ? 5 : 3) | 16);
-        addView(textView, nqh.d(-2, -2.0f, (ki6.a0 ? 5 : 3) | 48, 21.0f, 10.0f, 21.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        cke.X(textView2, aje.t6, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(ki6.a0 ? 5 : 3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        addView(textView2, nqh.d(-2, -2.0f, (ki6.a0 ? 5 : 3) | 48, 21.0f, 35.0f, 21.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        cke.s(imageView, aje.g6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setVisibility(8);
-        addView(imageView, nqh.d(52, 52.0f, (ki6.a0 ? 5 : 3) | 48, 8.0f, 6.0f, 8.0f, 0.0f));
+    public ege(ArrayList arrayList, ArrayList arrayList2) {
+        this.c = arrayList;
+        this.d = arrayList2;
     }
 
-    public final void a(String str, String str2, boolean z) {
-        this.a.setText(str);
-        this.b.setText(str2);
-        this.d = z;
-        this.c.setVisibility(8);
-        setWillNotDraw(!z);
+    public static ArrayList i(CharSequence charSequence) {
+        String trim = charSequence.toString().trim();
+        if (trim.startsWith("|")) {
+            trim = trim.substring(1);
+        }
+        ArrayList arrayList = new ArrayList();
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+        while (i < trim.length()) {
+            char charAt = trim.charAt(i);
+            if (charAt == '\\') {
+                int i2 = i + 1;
+                if (i2 >= trim.length() || trim.charAt(i2) != '|') {
+                    sb.append('\\');
+                } else {
+                    sb.append('|');
+                    i = i2;
+                }
+            } else if (charAt != '|') {
+                sb.append(charAt);
+            } else {
+                arrayList.add(sb.toString());
+                sb.setLength(0);
+            }
+            i++;
+        }
+        if (sb.length() > 0) {
+            arrayList.add(sb.toString());
+        }
+        return arrayList;
     }
 
-    public final void b(int i, String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        textView.setPadding(ki6.a0 ? 0 : nm.M(50.0f), 0, ki6.a0 ? nm.M(50.0f) : 0, 0);
-        textView2.setPadding(ki6.a0 ? 0 : nm.M(50.0f), 0, ki6.a0 ? nm.M(50.0f) : 0, this.e ? nm.M(12.0f) : 0);
-        this.d = z;
-        setWillNotDraw(!z);
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        if (this.e) {
+            this.e = false;
+        } else {
+            this.b.add(charSequence);
+        }
     }
 
-    public TextView getTextView() {
+    @Override // x1
+    public final im0 e() {
         return this.a;
     }
 
-    public TextView getValueTextView() {
-        return this.b;
+    @Override // x1
+    public final void g(lw5 lw5Var) {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.d;
+        int size = arrayList2.size();
+        oge ogeVar = new oge();
+        dge dgeVar = this.a;
+        dgeVar.b(ogeVar);
+        rq6 eheVar = new ehe();
+        ogeVar.b(eheVar);
+        int i = 0;
+        while (true) {
+            arrayList = this.c;
+            if (i >= size) {
+                break;
+            }
+            String str = (String) arrayList2.get(i);
+            mge mgeVar = new mge();
+            if (i < arrayList.size()) {
+                mgeVar.h = (kge) arrayList.get(i);
+            }
+            lw5Var.a(str.trim(), mgeVar);
+            mgeVar.g = true;
+            eheVar.b(mgeVar);
+            i++;
+        }
+        ArrayList arrayList3 = this.b;
+        int size2 = arrayList3.size();
+        rq6 rq6Var = null;
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj = arrayList3.get(i2);
+            i2++;
+            ArrayList i3 = i((CharSequence) obj);
+            rq6 eheVar2 = new ehe();
+            int i4 = 0;
+            while (i4 < size) {
+                String str2 = i4 < i3.size() ? (String) i3.get(i4) : "";
+                mge mgeVar2 = new mge();
+                if (i4 < arrayList.size()) {
+                    mgeVar2.h = (kge) arrayList.get(i4);
+                }
+                lw5Var.a(str2.trim(), mgeVar2);
+                eheVar2.b(mgeVar2);
+                i4++;
+            }
+            if (rq6Var == null) {
+                rq6Var = new fge();
+                dgeVar.b(rq6Var);
+            }
+            rq6Var.b(eheVar2);
+        }
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float M;
-        int i;
-        if (!this.d || aje.h0 == null) {
-            return;
+    @Override // x1
+    public final lm2 h(ct3 ct3Var) {
+        if (ct3Var.a.toString().contains("|")) {
+            return lm2.a(ct3Var.b);
         }
-        boolean z = ki6.a0;
-        ImageView imageView = this.c;
-        if (z) {
-            M = 0.0f;
-        } else {
-            M = nm.M(imageView.getVisibility() == 0 ? 71.0f : 20.0f);
-        }
-        float f = M;
-        float measuredHeight = getMeasuredHeight() - 1;
-        int measuredWidth = getMeasuredWidth();
-        if (ki6.a0) {
-            i = nm.M(imageView.getVisibility() == 0 ? 71.0f : 20.0f);
-        } else {
-            i = 0;
-        }
-        canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, aje.h0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.e) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), 0);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
-        }
-    }
-
-    public void setMultilineDetail(boolean z) {
-        this.e = z;
-        TextView textView = this.b;
-        if (z) {
-            textView.setLines(0);
-            textView.setMaxLines(0);
-            textView.setSingleLine(false);
-            textView.setPadding(0, 0, 0, nm.M(12.0f));
-            return;
-        }
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        textView.setPadding(0, 0, 0, 0);
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+        return null;
     }
 }

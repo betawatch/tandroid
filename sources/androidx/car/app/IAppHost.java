@@ -8,7 +8,7 @@ import android.os.Parcel;
 import android.text.TextUtils;
 import androidx.car.app.ISurfaceCallback;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public interface IAppHost extends IInterface {
     public static final String DESCRIPTOR = "androidx$car$app$IAppHost".replace('$', '.');
@@ -17,17 +17,17 @@ public interface IAppHost extends IInterface {
 
     void invalidate();
 
-    y41 openMicrophone(y41 y41Var);
+    z41 openMicrophone(z41 z41Var);
 
     void sendLocation(Location location);
 
     void setSurfaceCallback(ISurfaceCallback iSurfaceCallback);
 
-    void showAlert(y41 y41Var);
+    void showAlert(z41 z41Var);
 
     void showToast(CharSequence charSequence, int i);
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static class Default implements IAppHost {
         @Override // android.os.IInterface
         public IBinder asBinder() {
@@ -35,7 +35,7 @@ public interface IAppHost extends IInterface {
         }
 
         @Override // androidx.car.app.IAppHost
-        public y41 openMicrophone(y41 y41Var) {
+        public z41 openMicrophone(z41 z41Var) {
             return null;
         }
 
@@ -56,7 +56,7 @@ public interface IAppHost extends IInterface {
         }
 
         @Override // androidx.car.app.IAppHost
-        public void showAlert(y41 y41Var) {
+        public void showAlert(z41 z41Var) {
         }
 
         @Override // androidx.car.app.IAppHost
@@ -64,7 +64,7 @@ public interface IAppHost extends IInterface {
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static abstract class Stub extends Binder implements IAppHost {
         static final int TRANSACTION_dismissAlert = 7;
         static final int TRANSACTION_invalidate = 2;
@@ -74,7 +74,7 @@ public interface IAppHost extends IInterface {
         static final int TRANSACTION_showAlert = 6;
         static final int TRANSACTION_showToast = 3;
 
-        /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+        /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
         private static class Proxy implements IAppHost {
             private IBinder mRemote;
 
@@ -121,15 +121,15 @@ public interface IAppHost extends IInterface {
             }
 
             @Override // androidx.car.app.IAppHost
-            public y41 openMicrophone(y41 y41Var) {
+            public z41 openMicrophone(z41 z41Var) {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(IAppHost.DESCRIPTOR);
-                    inh.b(obtain, y41Var, 0);
+                    brh.b(obtain, z41Var, 0);
                     this.mRemote.transact(8, obtain, obtain2, 0);
                     obtain2.readException();
-                    return (y41) inh.a(obtain2, y41.CREATOR);
+                    return (z41) brh.a(obtain2, z41.CREATOR);
                 } finally {
                     obtain2.recycle();
                     obtain.recycle();
@@ -142,7 +142,7 @@ public interface IAppHost extends IInterface {
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(IAppHost.DESCRIPTOR);
-                    inh.b(obtain, location, 0);
+                    brh.b(obtain, location, 0);
                     this.mRemote.transact(5, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
@@ -167,12 +167,12 @@ public interface IAppHost extends IInterface {
             }
 
             @Override // androidx.car.app.IAppHost
-            public void showAlert(y41 y41Var) {
+            public void showAlert(z41 z41Var) {
                 Parcel obtain = Parcel.obtain();
                 Parcel obtain2 = Parcel.obtain();
                 try {
                     obtain.writeInterfaceToken(IAppHost.DESCRIPTOR);
-                    inh.b(obtain, y41Var, 0);
+                    brh.b(obtain, z41Var, 0);
                     this.mRemote.transact(6, obtain, obtain2, 0);
                     obtain2.readException();
                 } finally {
@@ -231,7 +231,7 @@ public interface IAppHost extends IInterface {
                     parcel2.writeNoException();
                     return true;
                 case 3:
-                    showToast((CharSequence) inh.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR), parcel.readInt());
+                    showToast((CharSequence) brh.a(parcel, TextUtils.CHAR_SEQUENCE_CREATOR), parcel.readInt());
                     parcel2.writeNoException();
                     return true;
                 case 4:
@@ -239,11 +239,11 @@ public interface IAppHost extends IInterface {
                     parcel2.writeNoException();
                     return true;
                 case 5:
-                    sendLocation((Location) inh.a(parcel, Location.CREATOR));
+                    sendLocation((Location) brh.a(parcel, Location.CREATOR));
                     parcel2.writeNoException();
                     return true;
                 case 6:
-                    showAlert((y41) inh.a(parcel, y41.CREATOR));
+                    showAlert((z41) brh.a(parcel, z41.CREATOR));
                     parcel2.writeNoException();
                     return true;
                 case 7:
@@ -251,9 +251,9 @@ public interface IAppHost extends IInterface {
                     parcel2.writeNoException();
                     return true;
                 case 8:
-                    y41 openMicrophone = openMicrophone((y41) inh.a(parcel, y41.CREATOR));
+                    z41 openMicrophone = openMicrophone((z41) brh.a(parcel, z41.CREATOR));
                     parcel2.writeNoException();
-                    inh.b(parcel2, openMicrophone, 1);
+                    brh.b(parcel2, openMicrophone, 1);
                     return true;
                 default:
                     return super.onTransact(i, parcel, parcel2, i2);

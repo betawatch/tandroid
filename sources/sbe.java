@@ -5,42 +5,33 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class sbe extends TLMethod {
+    public String comment;
     private int flags;
-    public byte[] new_public_key;
-    public w2c password;
-    public y1d proof;
+    public u8c peer;
+    public int rating;
+    public boolean user_initiative;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return a2d.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "wallet.disableBackup";
+        return "phone.setCallRating";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(185331930);
-        int flag = TLObject.setFlag(this.flags, 1, this.password != null);
+        outputSerializedData.writeInt32(1508562471);
+        int flag = TLObject.setFlag(this.flags, 1, this.user_initiative);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.new_public_key != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.proof != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.password.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeByteArray(this.new_public_key);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.proof.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.rating);
+        outputSerializedData.writeString(this.comment);
     }
 }

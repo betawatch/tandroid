@@ -1,75 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class zj5 extends LinearLayout implements tie {
-    public final nx3 a;
-    public boolean b;
-    public int c;
-    public va5 d;
-    public String e;
-    public final yj5 f;
-    public final /* synthetic */ ck5 h;
+public final class zj5 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ TLRPC.TL_messages_stickerSet b;
+    public final /* synthetic */ ek5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zj5(ck5 ck5Var, Context context) {
-        super(context);
-        this.h = ck5Var;
-        this.f = new yj5(this);
-        TextView k = g59.k(context, 1, 16.0f);
-        cke.X(k, aje.d5, null);
-        k.setText("t.me/addemoji/");
-        nx3 nx3Var = new nx3(context, null);
-        this.a = nx3Var;
-        nx3Var.setLines(1);
-        nx3Var.setSingleLine(true);
-        nx3Var.setInputType(TLObject.FLAG_14);
-        nx3Var.setTextSize(1, 16.0f);
-        cke.X(nx3Var, aje.Fe, null);
-        cke.G(nx3Var, aje.Sc, null);
-        cke.C(nx3Var, aje.fg, null);
-        int i = aje.Ge;
-        cke.l(nx3Var, 34, i, null);
-        cke.D(nx3Var, i, null);
-        cke.l(nx3Var, 30, aje.He, null);
-        cke.l(nx3Var, 36, aje.gg, null);
-        nx3Var.setBackground(null);
-        nx3Var.setHint(ki6.M0(2131754426, null));
-        addView(k, nqh.t(-2, -2, 16, 20, 0, 0, 0));
-        addView(nx3Var, nqh.t(-1, -2, 16, -4, 0, 0, 0));
-        cke.h(aje.X5, null, this);
-        setPadding(0, nm.M(5.0f), 0, nm.M(5.0f));
-        setWillNotDraw(false);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.b) {
-            canvas.drawLine(nm.M(20.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, aje.h0);
-        }
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        nx3 nx3Var = this.a;
-        try {
-            nx3Var.setHintColor(aje.v0(null, aje.Ge, false));
-            nx3Var.setCursorColor(aje.v0(null, aje.He, false));
-            nx3Var.setHandlesColor(aje.v0(null, aje.gg, false));
-            invalidate();
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
+    public zj5(ek5 ek5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.c = ek5Var;
+        this.a = z;
+        this.b = tL_messages_stickerSet;
     }
 }

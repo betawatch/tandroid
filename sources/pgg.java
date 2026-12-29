@@ -1,8 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.SystemClock;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class pgg {
-    public static final sc4 a = new sc4("is_user_verifying_platform_authenticator_available_for_credential", 1);
-    public static final sc4 b = new sc4("is_user_verifying_platform_authenticator_available", 1);
+public final class pgg {
+    public final /* synthetic */ byte a;
+
+    public final long a() {
+        switch (this.a) {
+            case 0:
+                return SystemClock.elapsedRealtimeNanos();
+            default:
+                return SystemClock.elapsedRealtime() * 1000000;
+        }
+    }
 }

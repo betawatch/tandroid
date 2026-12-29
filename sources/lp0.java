@@ -21,7 +21,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.UserInfoActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lp0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -34,23 +34,23 @@ public final /* synthetic */ class lp0 implements Runnable {
     public final /* synthetic */ Object n;
     public final /* synthetic */ Object r;
 
-    public /* synthetic */ lp0(UserInfoActivity userInfoActivity, TLRPC.TL_error tL_error, TLMethod tLMethod, gqb gqbVar, rzc rzcVar, TLObject tLObject, int[] iArr, ArrayList arrayList) {
+    public /* synthetic */ lp0(UserInfoActivity userInfoActivity, TLRPC.TL_error tL_error, TLMethod tLMethod, osb osbVar, l2d l2dVar, TLObject tLObject, int[] iArr, ArrayList arrayList) {
         this.a = (byte) 12;
         this.h = userInfoActivity;
         this.b = tL_error;
         this.n = tLMethod;
-        this.d = gqbVar;
-        this.e = rzcVar;
+        this.d = osbVar;
+        this.e = l2dVar;
         this.c = tLObject;
         this.f = iArr;
         this.r = arrayList;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x038e  */
-    /* JADX WARN: Type inference failed for: r7v6 */
-    /* JADX WARN: Type inference failed for: r7v8, types: [java.lang.String, re] */
-    /* JADX WARN: Type inference failed for: r7v9 */
+    /* JADX WARN: Removed duplicated region for block: B:118:0x038f  */
+    /* JADX WARN: Type inference failed for: r6v11 */
+    /* JADX WARN: Type inference failed for: r6v13, types: [java.lang.String, re] */
+    /* JADX WARN: Type inference failed for: r6v14 */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -59,13 +59,13 @@ public final /* synthetic */ class lp0 implements Runnable {
         String str;
         int i;
         String f;
-        ?? r7;
+        ?? r6;
         int i2;
         int i3;
         byte b = this.a;
-        hqb hqbVar = hqb.a;
-        hqb hqbVar2 = hqb.b;
+        psb psbVar = psb.a;
         byte b2 = 3;
+        psb psbVar2 = psb.b;
         Object obj = this.r;
         Object obj2 = this.f;
         Object obj3 = this.c;
@@ -78,27 +78,27 @@ public final /* synthetic */ class lp0 implements Runnable {
         switch (b) {
             case 0:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj7;
-                d8f d8fVar = (d8f) obj8;
+                ubf ubfVar = (ubf) obj8;
                 TLObject tLObject = (TLObject) obj3;
                 List list = (List) obj5;
                 fk0 fk0Var = (fk0) obj4;
-                d8f d8fVar2 = (d8f) obj6;
+                ubf ubfVar2 = (ubf) obj6;
                 e eVar = (e) obj2;
-                p8c p8cVar = (p8c) obj;
+                gbc gbcVar = (gbc) obj;
                 if (tL_error == null) {
                     if (tLObject != null) {
-                        ck0.h().c(((ix8) list.get(0)).c, new ce0(fk0Var, d8fVar2, (byte) 1));
-                        ck0.h().h = new gp0(d8fVar, (byte) 2);
+                        ck0.h().c(((zy8) list.get(0)).c, new ce0(fk0Var, ubfVar2, (byte) 1));
+                        ck0.h().h = new gp0(ubfVar, (byte) 2);
                         ck0 h = ck0.h();
                         Activity parentActivity = eVar.getParentActivity();
-                        j5 a = j5.a(b6f.w0);
-                        fj2 fj2Var = new fj2((byte) 9, false);
-                        fj2Var.m0((ix8) list.get(0));
-                        h.k(parentActivity, a, p8cVar, Collections.singletonList(fj2Var.r()));
+                        j5 a = j5.a(t9f.w0);
+                        gj2 gj2Var = new gj2((byte) 9, false);
+                        gj2Var.l0((zy8) list.get(0));
+                        h.k(parentActivity, a, gbcVar, Collections.singletonList(gj2Var.r()));
                         break;
                     }
                 } else {
-                    d8fVar.a(tL_error);
+                    ubfVar.a(tL_error);
                     break;
                 }
                 break;
@@ -110,17 +110,17 @@ public final /* synthetic */ class lp0 implements Runnable {
                 fk0 fk0Var2 = (fk0) obj4;
                 rp0 rp0Var2 = (rp0) obj6;
                 e eVar2 = (e) obj2;
-                q8c q8cVar = (q8c) obj;
+                hbc hbcVar = (hbc) obj;
                 if (tL_error2 == null) {
                     if (tLObject2 != null) {
-                        ck0.h().c(((ix8) list2.get(0)).c, new ce0(fk0Var2, rp0Var2, (byte) 2));
+                        ck0.h().c(((zy8) list2.get(0)).c, new ce0(fk0Var2, rp0Var2, (byte) 2));
                         ck0.h().h = new cp0(rp0Var, (byte) 1);
                         ck0 h2 = ck0.h();
                         Activity parentActivity2 = eVar2.getParentActivity();
-                        j5 a2 = j5.a(b6f.w0);
-                        fj2 fj2Var2 = new fj2((byte) 9, false);
-                        fj2Var2.m0((ix8) list2.get(0));
-                        h2.k(parentActivity2, a2, q8cVar, Collections.singletonList(fj2Var2.r()));
+                        j5 a2 = j5.a(t9f.w0);
+                        gj2 gj2Var2 = new gj2((byte) 9, false);
+                        gj2Var2.l0((zy8) list2.get(0));
+                        h2.k(parentActivity2, a2, hbcVar, Collections.singletonList(gj2Var2.r()));
                         break;
                     }
                 } else {
@@ -131,290 +131,290 @@ public final /* synthetic */ class lp0 implements Runnable {
             case 2:
                 String[] strArr = (String[]) obj7;
                 HorizontalScrollView horizontalScrollView = (HorizontalScrollView) obj8;
-                v61 v61Var = (v61) obj6;
+                w61 w61Var = (w61) obj6;
                 boolean[] zArr = (boolean[]) obj3;
                 d dVar = (d) obj5;
                 ImageView imageView = (ImageView) obj4;
-                wie wieVar = (wie) obj2;
+                ule uleVar = (ule) obj2;
                 int[] iArr = (int[]) obj;
                 if (!TextUtils.isEmpty(strArr[0].trim())) {
                     boolean z2 = zArr[0];
                     String str2 = strArr[0];
-                    dVar.a(str2, new y82(str2, strArr, imageView, wieVar, z2, iArr, v61Var, horizontalScrollView, zArr));
+                    dVar.a(str2, new z82(str2, strArr, imageView, uleVar, z2, iArr, w61Var, horizontalScrollView, zArr));
                     break;
                 } else {
                     horizontalScrollView.setVisibility(8);
-                    v61Var.setEnabled(false);
+                    w61Var.setEnabled(false);
                     break;
                 }
             case 3:
-                sc5 sc5Var = (sc5) obj7;
-                oc5 oc5Var = (oc5) obj8;
-                ssc sscVar = (ssc) obj6;
+                uc5 uc5Var = (uc5) obj7;
+                qc5 qc5Var = (qc5) obj8;
+                lvc lvcVar = (lvc) obj6;
                 String str3 = (String) obj3;
                 byte[] bArr = (byte[]) obj5;
-                String str4 = (String) ((ewf) obj4).b;
-                aa5 aa5Var = (aa5) obj2;
-                oa5 oa5Var = (oa5) obj;
-                if (!sc5Var.c(oc5Var, sscVar, str3, bArr) || ((str = oc5Var.e.client_id) != null && !str4.equalsIgnoreCase(str))) {
-                    aa5Var.a("Wallet or TON Connect session changed. Open the request again.");
+                String str4 = (String) ((zzf) obj4).b;
+                ca5 ca5Var = (ca5) obj2;
+                pa5 pa5Var = (pa5) obj;
+                if (!uc5Var.c(qc5Var, lvcVar, str3, bArr) || ((str = qc5Var.e.client_id) != null && !str4.equalsIgnoreCase(str))) {
+                    ca5Var.a("Wallet or TON Connect session changed. Open the request again.");
                     break;
                 } else {
-                    nce nceVar = new nce();
-                    nceVar.session_id = sscVar.id;
-                    nceVar.client_id = str4;
-                    sc5Var.f.sendRequestTyped(nceVar, new lc((byte) 0), new sb5(sc5Var, aa5Var, oa5Var, sscVar, str3, bArr, oc5Var));
+                    jfe jfeVar = new jfe();
+                    jfeVar.session_id = lvcVar.id;
+                    jfeVar.client_id = str4;
+                    uc5Var.f.sendRequestTyped(jfeVar, new lc((byte) 0), new ub5(uc5Var, ca5Var, pa5Var, lvcVar, str3, bArr, qc5Var));
                     break;
                 }
                 break;
             case 4:
-                sc5 sc5Var2 = (sc5) obj7;
-                oa5 oa5Var2 = (oa5) obj8;
-                ssc sscVar2 = (ssc) obj6;
+                uc5 uc5Var2 = (uc5) obj7;
+                pa5 pa5Var2 = (pa5) obj8;
+                lvc lvcVar2 = (lvc) obj6;
                 String str5 = (String) obj3;
                 byte[] bArr2 = (byte[]) obj5;
-                oc5 oc5Var2 = (oc5) obj4;
-                ijd ijdVar = (ijd) obj2;
-                aa5 aa5Var2 = (aa5) obj;
-                sc5Var2.getClass();
+                qc5 qc5Var2 = (qc5) obj4;
+                cmd cmdVar = (cmd) obj2;
+                ca5 ca5Var2 = (ca5) obj;
+                uc5Var2.getClass();
                 try {
-                    nm.h3(new xg7((Object) sc5Var2, (Object) oc5Var2, (Object) sscVar2, (Object) str5, (Object) bArr2, (Object) sc5.r(oa5Var2, sscVar2, str5, bArr2, oc5Var2.a, oc5Var2.b, oc5Var2.d, ijdVar, sc5Var2.f.getCurrentTime()), (Object) aa5Var2, (byte) 9));
+                    nm.h3(new di7((Object) uc5Var2, (Object) qc5Var2, (Object) lvcVar2, (Object) str5, (Object) bArr2, (Object) uc5.r(pa5Var2, lvcVar2, str5, bArr2, qc5Var2.a, qc5Var2.b, qc5Var2.d, cmdVar, uc5Var2.f.getCurrentTime()), (Object) ca5Var2, (byte) 9));
                     break;
                 } catch (Exception e) {
-                    nm.h3(new rb5(aa5Var2, sc5.h("prepare connect challenge", e), (byte) 1));
+                    nm.h3(new tb5(ca5Var2, uc5.h("prepare connect challenge", e), (byte) 1));
                     return;
                 }
             case 5:
-                sc5 sc5Var3 = (sc5) obj7;
-                oa5 oa5Var3 = (oa5) obj8;
-                ssc sscVar3 = (ssc) obj6;
+                uc5 uc5Var3 = (uc5) obj7;
+                pa5 pa5Var3 = (pa5) obj8;
+                lvc lvcVar3 = (lvc) obj6;
                 String str6 = (String) obj3;
                 byte[] bArr3 = (byte[]) obj5;
                 JSONArray jSONArray = (JSONArray) obj4;
-                pzc pzcVar = (pzc) obj2;
-                jg2 jg2Var = (jg2) obj;
-                sc5Var3.getClass();
+                j2d j2dVar = (j2d) obj2;
+                kg2 kg2Var = (kg2) obj;
+                uc5Var3.getClass();
                 try {
-                    nm.h3(new qb5(sc5Var3, str6, bArr3, sscVar3, sc5.s(oa5Var3, sscVar3, str6, bArr3, jSONArray, pzcVar.domain, null, null, sc5Var3.f.getCurrentTime()), jg2Var, oa5Var3, jSONArray, pzcVar));
+                    nm.h3(new sb5(uc5Var3, str6, bArr3, lvcVar3, uc5.s(pa5Var3, lvcVar3, str6, bArr3, jSONArray, j2dVar.domain, null, null, uc5Var3.f.getCurrentTime()), kg2Var, pa5Var3, jSONArray, j2dVar));
                     break;
                 } catch (Exception e2) {
-                    jg2Var.a(null, sc5.h("prepare OAuth identity", e2));
+                    kg2Var.a(null, uc5.h("prepare OAuth identity", e2));
                     return;
                 }
             case 6:
                 String str7 = (String) obj3;
-                sc5 sc5Var4 = ((c) obj8).g;
-                uc6 uc6Var = new uc6((zc6) obj7, (String) obj, (byte) 1);
-                sc5Var4.getClass();
-                kce kceVar = new kce();
-                kceVar.dapp_client_id = (String) obj6;
-                kceVar.manifest_url = str7;
-                sc5Var4.f.sendRequestTyped(kceVar, new lc((byte) 0), new pb5(sc5Var4, uc6Var, (String) obj5, str7, (String) obj4, (String) obj2));
+                uc5 uc5Var4 = ((c) obj8).g;
+                yc6 yc6Var = new yc6((dd6) obj7, (String) obj, (byte) 1);
+                uc5Var4.getClass();
+                gfe gfeVar = new gfe();
+                gfeVar.dapp_client_id = (String) obj6;
+                gfeVar.manifest_url = str7;
+                uc5Var4.f.sendRequestTyped(gfeVar, new lc((byte) 0), new rb5(uc5Var4, yc6Var, (String) obj5, str7, (String) obj4, (String) obj2));
                 break;
             case 7:
-                oo6 oo6Var = (oo6) obj8;
+                jp6 jp6Var = (jp6) obj8;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj7;
                 TLObject tLObject3 = (TLObject) obj3;
                 Bundle bundle = (Bundle) obj6;
                 String str8 = (String) obj5;
-                bl2 bl2Var = (bl2) obj4;
-                lxb lxbVar = (lxb) obj2;
+                cl2 cl2Var = (cl2) obj4;
+                tzb tzbVar = (tzb) obj2;
                 TLMethod tLMethod = (TLMethod) obj;
-                po6 po6Var = oo6Var.m0;
-                oo6Var.Q = false;
+                kp6 kp6Var = jp6Var.m0;
+                jp6Var.Q = false;
                 if (tL_error3 != null) {
                     String str9 = tL_error3.text;
                     if (str9 != null) {
                         if (str9.contains("SESSION_PASSWORD_NEEDED")) {
-                            wkd wkdVar = new wkd();
-                            i3 = ((e) po6Var).currentAccount;
-                            ConnectionsManager.getInstance(i3).sendRequest(wkdVar, new i04(oo6Var, str8, (byte) 24), 10);
+                            rnd rndVar = new rnd();
+                            i3 = ((e) kp6Var).currentAccount;
+                            ConnectionsManager.getInstance(i3).sendRequest(rndVar, new j04(jp6Var, str8, (byte) 24), 10);
                         } else if (tL_error3.text.contains("PHONE_NUMBER_INVALID")) {
-                            po6.Q1(po6Var, str8, bl2Var, false);
+                            kp6.Q1(kp6Var, str8, cl2Var, false);
                         } else if (tL_error3.text.contains("PHONE_PASSWORD_FLOOD")) {
-                            po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131750605, "FloodWait"));
+                            kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131750605, "FloodWait"));
                         } else if (tL_error3.text.contains("PHONE_NUMBER_FLOOD")) {
-                            po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131746851, "PhoneNumberFlood"));
+                            kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131746818, "PhoneNumberFlood"));
                         } else if (tL_error3.text.contains("PHONE_NUMBER_BANNED")) {
-                            po6.Q1(po6Var, str8, bl2Var, true);
+                            kp6.Q1(kp6Var, str8, cl2Var, true);
                         } else if (tL_error3.text.contains("PHONE_CODE_EMPTY") || tL_error3.text.contains("PHONE_CODE_INVALID")) {
-                            po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131748825, null));
+                            kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131748825, null));
                         } else if (tL_error3.text.contains("PHONE_CODE_EXPIRED")) {
-                            po6Var.a2(0, true, null, true);
-                            po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131751944, "CodeExpired"));
+                            kp6Var.a2(0, true, null, true);
+                            kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131751944, "CodeExpired"));
                         } else if (tL_error3.text.startsWith("FLOOD_WAIT")) {
-                            po6Var.P1(ki6.M0(2131745632, null), ki6.M0(2131750605, "FloodWait"));
-                        } else if ("SIM_STATUS_REQUIRED".equals(tL_error3.text) && lxbVar.sim_status == null && po6Var.J == 0) {
-                            oo6Var.a0 = str8;
-                            nm.h3(new fo6(oo6Var, (byte) 4));
+                            kp6Var.P1(fj6.M0(2131745599, null), fj6.M0(2131750605, "FloodWait"));
+                        } else if ("SIM_STATUS_REQUIRED".equals(tL_error3.text) && tzbVar.sim_status == null && kp6Var.J == 0) {
+                            jp6Var.a0 = str8;
+                            nm.h3(new ap6(jp6Var, (byte) 4));
                         } else {
                             if (tL_error3.text.startsWith("SIM_")) {
                                 String str10 = tL_error3.text;
-                                f = sf8.g().f("+" + str8);
+                                f = kh8.g().f("+" + str8);
                                 str10.getClass();
                                 switch (str10) {
                                     case "SIM_UNSUPPORTED":
-                                        r7 = 0;
-                                        i2 = 2131744847;
-                                        if (po6Var.getParentActivity() != null) {
-                                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(po6Var.getParentActivity());
-                                            String M0 = ki6.M0(2131744865, r7);
+                                        r6 = 0;
+                                        i2 = 2131744814;
+                                        if (kp6Var.getParentActivity() != null) {
+                                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(kp6Var.getParentActivity());
+                                            String M0 = fj6.M0(2131744832, r6);
                                             ze zeVar = alertDialog$Builder.a;
                                             zeVar.V = M0;
-                                            zeVar.X = nm.X2(ki6.a0(r7, r7, i2, f));
-                                            alertDialog$Builder.j(ki6.M0(2131747396, r7), r7);
-                                            po6Var.showDialog(zeVar);
+                                            zeVar.X = nm.X2(fj6.a0(r6, r6, i2, f));
+                                            alertDialog$Builder.j(fj6.M0(2131747363, r6), r6);
+                                            kp6Var.showDialog(zeVar);
                                         }
-                                        g59.r(tL_error3.text, new StringBuilder("sendCode refused by the SIM: "));
+                                        y69.r(tL_error3.text, new StringBuilder("sendCode refused by the SIM: "));
                                         break;
                                     case "SIM_PERMISSION_REQUIRED":
-                                        Activity parentActivity3 = po6Var.getParentActivity();
+                                        Activity parentActivity3 = kp6Var.getParentActivity();
                                         if (parentActivity3 != null) {
                                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(parentActivity3);
-                                            String M02 = ki6.M0(2131744865, null);
+                                            String M02 = fj6.M0(2131744832, null);
                                             ze zeVar2 = alertDialog$Builder2.a;
                                             zeVar2.V = M02;
-                                            zeVar2.X = nm.X2(ki6.a0(null, null, 2131744848, f));
-                                            alertDialog$Builder2.j(ki6.M0(2131744867, null), new ln6(oo6Var, parentActivity3, b2));
-                                            alertDialog$Builder2.g(ki6.M0(2131752532, null), null);
-                                            po6Var.showDialog(zeVar2);
+                                            zeVar2.X = nm.X2(fj6.a0(null, null, 2131744815, f));
+                                            alertDialog$Builder2.j(fj6.M0(2131744834, null), new ao6(jp6Var, parentActivity3, (byte) 4));
+                                            alertDialog$Builder2.g(fj6.M0(2131752532, null), null);
+                                            kp6Var.showDialog(zeVar2);
                                         }
-                                        g59.r(tL_error3.text, new StringBuilder("sendCode refused by the SIM: "));
+                                        y69.r(tL_error3.text, new StringBuilder("sendCode refused by the SIM: "));
                                         break;
                                     case "SIM_NUMBER_MISMATCH":
-                                        i2 = 2131744849;
-                                        r7 = 0;
-                                        if (po6Var.getParentActivity() != null) {
+                                        i2 = 2131744816;
+                                        r6 = 0;
+                                        if (kp6Var.getParentActivity() != null) {
                                         }
-                                        g59.r(tL_error3.text, new StringBuilder("sendCode refused by the SIM: "));
+                                        y69.r(tL_error3.text, new StringBuilder("sendCode refused by the SIM: "));
                                         break;
                                     case "SIM_NOT_PRESENT":
-                                        i2 = 2131744850;
-                                        r7 = 0;
-                                        if (po6Var.getParentActivity() != null) {
+                                        i2 = 2131744817;
+                                        r6 = 0;
+                                        if (kp6Var.getParentActivity() != null) {
                                         }
-                                        g59.r(tL_error3.text, new StringBuilder("sendCode refused by the SIM: "));
+                                        y69.r(tL_error3.text, new StringBuilder("sendCode refused by the SIM: "));
                                         break;
                                 }
                             }
                             if (tL_error3.code != -1000) {
-                                i = ((e) po6Var).currentAccount;
-                                qk.c0(i, tL_error3, po6Var, tLMethod, (String) bl2Var.c);
+                                i = ((e) kp6Var).currentAccount;
+                                qk.c0(i, tL_error3, kp6Var, tLMethod, (String) cl2Var.c);
                             }
                         }
                     }
-                } else if (tLObject3 instanceof g6d) {
-                    i5d i5dVar = ((g6d) tLObject3).authorization;
-                    if (i5dVar instanceof k5d) {
-                        k5d k5dVar = (k5d) i5dVar;
-                        po6Var.v0 = k5dVar.sim_check_required;
-                        o9d o9dVar = k5dVar.terms_of_service;
-                        if (o9dVar != null) {
-                            po6Var.y0 = o9dVar;
+                } else if (tLObject3 instanceof a9d) {
+                    c8d c8dVar = ((a9d) tLObject3).authorization;
+                    if (c8dVar instanceof e8d) {
+                        e8d e8dVar = (e8d) c8dVar;
+                        kp6Var.v0 = e8dVar.sim_check_required;
+                        icd icdVar = e8dVar.terms_of_service;
+                        if (icdVar != null) {
+                            kp6Var.y0 = icdVar;
                         }
-                        po6Var.a2(5, true, bundle, false);
+                        kp6Var.a2(5, true, bundle, false);
                     } else {
-                        po6Var.S1((j5d) i5dVar, false);
+                        kp6Var.S1((d8d) c8dVar, false);
                     }
                 } else {
-                    po6Var.F1(bundle, (r5d) tLObject3, true);
+                    kp6Var.F1(bundle, (l8d) tLObject3, true);
                 }
-                if (!po6Var.x0) {
-                    po6Var.O1(false, true);
+                if (!kp6Var.x0) {
+                    kp6Var.O1(false, true);
                     break;
                 }
                 break;
             case 8:
-                xx7 notificationsController = ((xl7) obj7).getNotificationsController();
+                dz7 notificationsController = ((cn7) obj7).getNotificationsController();
                 Collection values = ((HashMap) obj).values();
-                notificationsController.getMessagesController().q4((ArrayList) obj5, true);
-                notificationsController.getMessagesController().j4((ArrayList) obj4, true);
-                notificationsController.getMessagesController().n4((ArrayList) obj2);
-                xx7.o0.b(new ml7(notificationsController, (ArrayList) obj6, (xo6) obj8, (ArrayList) obj3, values));
+                notificationsController.getMessagesController().o4((ArrayList) obj5, true);
+                notificationsController.getMessagesController().h4((ArrayList) obj4, true);
+                notificationsController.getMessagesController().l4((ArrayList) obj2);
+                dz7.o0.b(new rm7(notificationsController, (ArrayList) obj6, (sp6) obj8, (ArrayList) obj3, values));
                 break;
             case 9:
-                gu7 gu7Var = (gu7) obj8;
+                ov7 ov7Var = (ov7) obj8;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj7;
                 TLObject tLObject4 = (TLObject) obj3;
                 TLObject tLObject5 = (TLObject) obj6;
-                zn1 zn1Var = (zn1) obj5;
+                ao1 ao1Var = (ao1) obj5;
                 String str11 = (String) obj4;
                 ConnectionsManager connectionsManager = (ConnectionsManager) obj2;
-                bu1 bu1Var = (bu1) obj;
-                gu7Var.getClass();
+                ev evVar = (ev) obj;
+                ov7Var.getClass();
                 if (tL_error4 != null && "USERNAME_PURCHASE_AVAILABLE".equals(tL_error4.text)) {
                     z = true;
                 }
-                if (tLObject4 == null && (tL_error4 != null || !emb.d(hqbVar2, tLObject5))) {
-                    qtd qtdVar = new qtd();
-                    qtdVar.username = str11;
-                    bu1Var.b = new fv2(connectionsManager, connectionsManager.sendRequest(qtdVar, new lk1((Object) gu7Var, (Object) zn1Var, z, (byte) 12)), (byte) 3);
-                    bu1Var.d();
+                if (tLObject4 == null && (tL_error4 != null || !mob.d(psbVar2, tLObject5))) {
+                    lwd lwdVar = new lwd();
+                    lwdVar.username = str11;
+                    evVar.b = new gv2(connectionsManager, connectionsManager.sendRequest(lwdVar, new mk1((Object) ov7Var, (Object) ao1Var, z, (byte) 12)), (byte) 5);
+                    evVar.d();
                     break;
                 } else {
-                    zn1Var.a(tLObject4, Boolean.valueOf(z));
+                    ao1Var.a(tLObject4, Boolean.valueOf(z));
                     break;
                 }
             case 10:
                 TLObject tLObject6 = (TLObject) obj3;
-                ix8 ix8Var = (ix8) obj8;
+                zy8 zy8Var = (zy8) obj8;
                 fk0 fk0Var3 = (fk0) obj4;
-                a15 a15Var = (a15) obj6;
+                b15 b15Var = (b15) obj6;
                 Activity activity = (Activity) obj2;
-                s8c s8cVar = (s8c) obj;
+                jbc jbcVar = (jbc) obj;
                 List list3 = (List) obj5;
                 TLRPC.TL_error tL_error5 = (TLRPC.TL_error) obj7;
-                if (!emb.d(hqbVar2, tLObject6)) {
-                    boolean d = emb.d(hqbVar, tLObject6);
+                if (!mob.d(psbVar2, tLObject6)) {
+                    boolean d = mob.d(psbVar, tLObject6);
                     Boolean bool = Boolean.FALSE;
                     if (!d) {
-                        a15Var.a(bool, tL_error5 != null ? tL_error5.text : "SERVER_ERROR");
+                        b15Var.a(bool, tL_error5 != null ? tL_error5.text : "SERVER_ERROR");
                         break;
                     } else {
-                        a15Var.a(bool, "PURCHASE_FORBIDDEN");
+                        b15Var.a(bool, "PURCHASE_FORBIDDEN");
                         break;
                     }
                 } else {
-                    ck0.h().c(ix8Var.c, new ce0(fk0Var3, a15Var, (byte) 4));
-                    ck0.h().h = new f4b(a15Var, (byte) 3);
+                    ck0.h().c(zy8Var.c, new ce0(fk0Var3, b15Var, (byte) 4));
+                    ck0.h().h = new y5b(b15Var, (byte) 3);
                     ck0 h3 = ck0.h();
-                    j5 a3 = j5.a(b6f.w0);
-                    fj2 fj2Var3 = new fj2((byte) 9, false);
-                    fj2Var3.m0((ix8) list3.get(0));
-                    h3.k(activity, a3, s8cVar, Collections.singletonList(fj2Var3.r()));
+                    j5 a3 = j5.a(t9f.w0);
+                    gj2 gj2Var3 = new gj2((byte) 9, false);
+                    gj2Var3.l0((zy8) list3.get(0));
+                    h3.k(activity, a3, jbcVar, Collections.singletonList(gj2Var3.r()));
                     break;
                 }
             case 11:
                 TLObject tLObject7 = (TLObject) obj3;
-                ix8 ix8Var2 = (ix8) obj8;
+                zy8 zy8Var2 = (zy8) obj8;
                 fk0 fk0Var4 = (fk0) obj4;
-                jg2 jg2Var2 = (jg2) obj6;
+                kg2 kg2Var2 = (kg2) obj6;
                 Activity activity2 = (Activity) obj2;
-                t8c t8cVar = (t8c) obj;
+                kbc kbcVar = (kbc) obj;
                 List list4 = (List) obj5;
                 TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj7;
-                if (!emb.d(hqbVar2, tLObject7)) {
-                    boolean d2 = emb.d(hqbVar, tLObject7);
+                if (!mob.d(psbVar2, tLObject7)) {
+                    boolean d2 = mob.d(psbVar, tLObject7);
                     Boolean bool2 = Boolean.FALSE;
                     if (!d2) {
-                        jg2Var2.a(bool2, tL_error6 != null ? tL_error6.text : "SERVER_ERROR");
+                        kg2Var2.a(bool2, tL_error6 != null ? tL_error6.text : "SERVER_ERROR");
                         break;
                     } else {
-                        jg2Var2.a(bool2, "PURCHASE_FORBIDDEN");
+                        kg2Var2.a(bool2, "PURCHASE_FORBIDDEN");
                         break;
                     }
                 } else {
-                    ck0.h().c(ix8Var2.c, new ce0(fk0Var4, jg2Var2, (byte) 5));
-                    ck0.h().h = new e4b(jg2Var2, b2);
+                    ck0.h().c(zy8Var2.c, new ce0(fk0Var4, kg2Var2, (byte) 5));
+                    ck0.h().h = new x5b(kg2Var2, b2);
                     ck0 h4 = ck0.h();
-                    j5 a4 = j5.a(b6f.w0);
-                    fj2 fj2Var4 = new fj2((byte) 9, false);
-                    fj2Var4.m0((ix8) list4.get(0));
-                    h4.k(activity2, a4, t8cVar, Collections.singletonList(fj2Var4.r()));
+                    j5 a4 = j5.a(t9f.w0);
+                    gj2 gj2Var4 = new gj2((byte) 9, false);
+                    gj2Var4.l0((zy8) list4.get(0));
+                    h4.k(activity2, a4, kbcVar, Collections.singletonList(gj2Var4.r()));
                     break;
                 }
             default:
-                ((UserInfoActivity) obj8).o0((TLRPC.TL_error) obj7, (TLMethod) obj6, (gqb) obj5, (rzc) obj4, (TLObject) obj3, (int[]) obj2, (ArrayList) obj);
+                ((UserInfoActivity) obj8).o0((TLRPC.TL_error) obj7, (TLMethod) obj6, (osb) obj5, (l2d) obj4, (TLObject) obj3, (int[]) obj2, (ArrayList) obj);
                 break;
         }
     }
@@ -431,28 +431,28 @@ public final /* synthetic */ class lp0 implements Runnable {
         this.r = obj6;
     }
 
-    public /* synthetic */ lp0(TLObject tLObject, ix8 ix8Var, fk0 fk0Var, w7f w7fVar, Activity activity, m8c m8cVar, List list, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ lp0(TLObject tLObject, zy8 zy8Var, fk0 fk0Var, nbf nbfVar, Activity activity, dbc dbcVar, List list, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
         this.c = tLObject;
-        this.h = ix8Var;
+        this.h = zy8Var;
         this.e = fk0Var;
-        this.n = w7fVar;
+        this.n = nbfVar;
         this.f = activity;
-        this.r = m8cVar;
+        this.r = dbcVar;
         this.d = list;
         this.b = tL_error;
     }
 
-    public /* synthetic */ lp0(TLRPC.TL_error tL_error, d8f d8fVar, TLObject tLObject, List list, fk0 fk0Var, d8f d8fVar2, e eVar, m8c m8cVar, byte b) {
+    public /* synthetic */ lp0(TLRPC.TL_error tL_error, ubf ubfVar, TLObject tLObject, List list, fk0 fk0Var, ubf ubfVar2, e eVar, dbc dbcVar, byte b) {
         this.a = b;
         this.b = tL_error;
-        this.h = d8fVar;
+        this.h = ubfVar;
         this.c = tLObject;
         this.d = list;
         this.e = fk0Var;
-        this.n = d8fVar2;
+        this.n = ubfVar2;
         this.f = eVar;
-        this.r = m8cVar;
+        this.r = dbcVar;
     }
 
     public /* synthetic */ lp0(Object obj, Object obj2, Object obj3, Serializable serializable, Object obj4, Object obj5, Object obj6, Object obj7, byte b) {

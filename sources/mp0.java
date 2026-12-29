@@ -13,42 +13,42 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public abstract class mp0 {
     public static HashMap a;
 
-    public static void a(long j, List list, d8f d8fVar, d8f d8fVar2) {
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(b6f.w0);
-        gj7 w1 = gj7.w1(b6f.w0);
-        f9e f9eVar = new f9e();
-        f9eVar.slots = new ArrayList<>();
-        f9eVar.peer = w1.n1(-j);
-        f9eVar.flags |= 1;
-        f9eVar.slots.addAll(list);
-        connectionsManager.sendRequest(f9eVar, new dp0(d8fVar2, w1, d8fVar, (byte) 0), 66);
+    public static void a(long j, List list, ubf ubfVar, ubf ubfVar2) {
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(t9f.w0);
+        mk7 w1 = mk7.w1(t9f.w0);
+        cce cceVar = new cce();
+        cceVar.slots = new ArrayList<>();
+        cceVar.peer = w1.n1(-j);
+        cceVar.flags |= 1;
+        cceVar.slots.addAll(list);
+        connectionsManager.sendRequest(cceVar, new dp0(ubfVar2, w1, ubfVar, (byte) 0), 66);
     }
 
     public static int b() {
-        return (int) gj7.w1(b6f.w0).r4.M0.f();
+        return (int) mk7.w1(t9f.w0).r4.O0.f();
     }
 
     public static ArrayList c(int i, List list) {
         ArrayList arrayList = new ArrayList();
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            ckc ckcVar = (ckc) it.next();
-            String str = ckcVar.store_product;
-            if (ckcVar.users == i) {
-                arrayList.add(ckcVar);
+            umc umcVar = (umc) it.next();
+            String str = umcVar.store_product;
+            if (umcVar.users == i) {
+                arrayList.add(umcVar);
             }
         }
         if (arrayList.isEmpty()) {
             Iterator it2 = list.iterator();
             while (it2.hasNext()) {
-                ckc ckcVar2 = (ckc) it2.next();
-                if (ckcVar2.users == 1) {
-                    arrayList.add(ckcVar2);
+                umc umcVar2 = (umc) it2.next();
+                if (umcVar2.users == 1) {
+                    arrayList.add(umcVar2);
                 }
             }
         }
@@ -65,31 +65,31 @@ public abstract class mp0 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ckc ckcVar = (ckc) obj;
-            if (ckcVar.store_product != null) {
-                arrayList2.add(ckcVar);
+            umc umcVar = (umc) obj;
+            if (umcVar.store_product != null) {
+                arrayList2.add(umcVar);
             }
         }
         return arrayList2;
     }
 
-    public static void e(xa7 xa7Var, d8f d8fVar, d8f d8fVar2) {
-        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(b6f.w0);
-        gj7 w1 = gj7.w1(b6f.w0);
-        o5e o5eVar = new o5e();
-        o5eVar.msg_id = xa7Var.j1();
-        o5eVar.peer = w1.n1(xa7.G1(xa7Var.k.peer_id));
-        connectionsManager.sendRequest(o5eVar, new ep0(d8fVar2, d8fVar, (byte) 1));
+    public static void e(dc7 dc7Var, ubf ubfVar, ubf ubfVar2) {
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(t9f.w0);
+        mk7 w1 = mk7.w1(t9f.w0);
+        l8e l8eVar = new l8e();
+        l8eVar.msg_id = dc7Var.j1();
+        l8eVar.peer = w1.n1(dc7.G1(dc7Var.k.peer_id));
+        connectionsManager.sendRequest(l8eVar, new ep0(ubfVar2, ubfVar, (byte) 1));
     }
 
     public static ArrayList f(long j) {
         ArrayList arrayList = new ArrayList();
-        gj7 w1 = gj7.w1(b6f.w0);
+        mk7 w1 = mk7.w1(t9f.w0);
         ArrayList arrayList2 = w1.y;
         for (int i = 0; i < arrayList2.size(); i++) {
-            yxb yxbVar = (yxb) arrayList2.get(i);
-            if (fj3.y(yxbVar.id) && pe2.R(w1.O0(Long.valueOf(-yxbVar.id)))) {
-                long j2 = yxbVar.id;
+            g0c g0cVar = (g0c) arrayList2.get(i);
+            if (gj3.y(g0cVar.id) && qe2.R(w1.O0(Long.valueOf(-g0cVar.id)))) {
+                long j2 = g0cVar.id;
                 if ((-j2) != j) {
                     arrayList.add(w1.n1(j2));
                 }
@@ -99,123 +99,123 @@ public abstract class mp0 {
     }
 
     public static long g() {
-        return gj7.w1(b6f.w0).r4.P0.f();
+        return mk7.w1(t9f.w0).r4.R0.f();
     }
 
     public static int h() {
-        return (int) gj7.w1(b6f.w0).r4.N0.f();
+        return (int) mk7.w1(t9f.w0).r4.P0.f();
     }
 
     public static long i() {
-        return gj7.w1(b6f.w0).r4.Q0.f();
+        return mk7.w1(t9f.w0).r4.S0.f();
     }
 
     public static boolean j() {
-        if (y21.b()) {
+        if (z21.b()) {
             return false;
         }
         return ck0.h().j();
     }
 
     public static boolean k() {
-        return gj7.w1(b6f.w0).r4.M0.f() > 0;
+        return mk7.w1(t9f.w0).r4.O0.f() > 0;
     }
 
-    public static int l(int i, tub tubVar, d8f d8fVar) {
+    public static int l(int i, bxb bxbVar, ubf ubfVar) {
         Pair pair;
-        if (tubVar == null) {
+        if (bxbVar == null) {
             HashMap hashMap = a;
             List list = null;
             if (hashMap != null && (pair = (Pair) hashMap.get(Integer.valueOf(i))) != null && System.currentTimeMillis() - ((Long) pair.first).longValue() < 1800000) {
                 list = (List) pair.second;
             }
             if (list != null) {
-                d8fVar.a(list);
+                ubfVar.a(list);
                 return -1;
             }
         }
-        gj7 w1 = gj7.w1(i);
+        mk7 w1 = mk7.w1(i);
         ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-        s5e s5eVar = new s5e();
-        if (tubVar != null) {
-            s5eVar.boost_peer = w1.n1(-tubVar.id);
+        p8e p8eVar = new p8e();
+        if (bxbVar != null) {
+            p8eVar.boost_peer = w1.n1(-bxbVar.id);
         }
-        return connectionsManager.sendRequest(s5eVar, new uh7((Object) tubVar, i, (Object) d8fVar, (byte) 1));
+        return connectionsManager.sendRequest(p8eVar, new zi7((Object) bxbVar, i, (Object) ubfVar, (byte) 1));
     }
 
-    public static void m(ArrayList arrayList, ckc ckcVar, tub tubVar, TLRPC.TL_textWithEntities tL_textWithEntities, e eVar, d8f d8fVar, d8f d8fVar2) {
-        int i = b6f.w0;
+    public static void m(ArrayList arrayList, umc umcVar, bxb bxbVar, TLRPC.TL_textWithEntities tL_textWithEntities, e eVar, ubf ubfVar, ubf ubfVar2) {
+        int i = t9f.w0;
         HashMap hashMap = a;
         if (hashMap != null) {
             hashMap.remove(Integer.valueOf(i));
         }
         boolean j = j();
-        int i2 = b6f.w0;
+        int i2 = t9f.w0;
         if (j) {
-            gj7 w1 = gj7.w1(i2);
-            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(b6f.w0);
-            p8c p8cVar = new p8c();
-            p8cVar.users = new ArrayList<>();
+            mk7 w1 = mk7.w1(i2);
+            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(t9f.w0);
+            gbc gbcVar = new gbc();
+            gbcVar.users = new ArrayList<>();
             int size = arrayList.size();
             int i3 = 0;
             while (i3 < size) {
                 Object obj = arrayList.get(i3);
                 i3++;
                 TLObject tLObject = (TLObject) obj;
-                if (tLObject instanceof qzc) {
-                    p8cVar.users.add(w1.u1((qzc) tLObject));
+                if (tLObject instanceof k2d) {
+                    gbcVar.users.add(w1.u1((k2d) tLObject));
                 }
             }
-            if (tubVar != null) {
-                p8cVar.flags = 1;
-                p8cVar.boost_peer = w1.n1(-tubVar.id);
+            if (bxbVar != null) {
+                gbcVar.flags = 1;
+                gbcVar.boost_peer = w1.n1(-bxbVar.id);
             }
             if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-                p8cVar.flags |= 2;
-                p8cVar.message = tL_textWithEntities;
+                gbcVar.flags |= 2;
+                gbcVar.message = tL_textWithEntities;
             }
-            q75 q75Var = new q75();
-            q75Var.b = "inapp";
-            q75Var.a = ckcVar.store_product;
-            ck0.h().o(Arrays.asList(q75Var.a()), new ui((Object) p8cVar, (Object) ckcVar, (Object) connectionsManager, (Object) d8fVar2, (Object) d8fVar, (Object) eVar, (byte) 3));
+            r75 r75Var = new r75();
+            r75Var.b = "inapp";
+            r75Var.a = umcVar.store_product;
+            ck0.h().o(Arrays.asList(r75Var.a()), new ui((Object) gbcVar, (Object) umcVar, (Object) connectionsManager, (Object) ubfVar2, (Object) ubfVar, (Object) eVar, (byte) 3));
             return;
         }
-        gj7 w12 = gj7.w1(i2);
-        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(b6f.w0);
-        q5e q5eVar = new q5e();
-        p4c p4cVar = new p4c();
-        p8c p8cVar2 = new p8c();
-        p8cVar2.users = new ArrayList<>();
+        mk7 w12 = mk7.w1(i2);
+        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(t9f.w0);
+        n8e n8eVar = new n8e();
+        g7c g7cVar = new g7c();
+        gbc gbcVar2 = new gbc();
+        gbcVar2.users = new ArrayList<>();
         int size2 = arrayList.size();
         int i4 = 0;
         while (i4 < size2) {
             Object obj2 = arrayList.get(i4);
             i4++;
             TLObject tLObject2 = (TLObject) obj2;
-            if (tLObject2 instanceof qzc) {
-                p8cVar2.users.add(w12.u1((qzc) tLObject2));
+            if (tLObject2 instanceof k2d) {
+                gbcVar2.users.add(w12.u1((k2d) tLObject2));
             }
         }
         if (tL_textWithEntities != null && !TextUtils.isEmpty(tL_textWithEntities.text)) {
-            p8cVar2.flags |= 2;
-            p8cVar2.message = tL_textWithEntities;
+            gbcVar2.flags |= 2;
+            gbcVar2.message = tL_textWithEntities;
         }
-        if (tubVar != null) {
-            p8cVar2.flags |= 1;
-            p8cVar2.boost_peer = w12.n1(-tubVar.id);
+        if (bxbVar != null) {
+            gbcVar2.flags |= 1;
+            gbcVar2.boost_peer = w12.n1(-bxbVar.id);
         }
-        p8cVar2.currency = ckcVar.currency;
-        p8cVar2.amount = ckcVar.amount;
-        p4cVar.purpose = p8cVar2;
-        p4cVar.option = ckcVar;
+        gbcVar2.currency = umcVar.currency;
+        gbcVar2.amount = umcVar.amount;
+        g7cVar.purpose = gbcVar2;
+        g7cVar.option = umcVar;
         JSONObject u = ny0.u(eVar.getResourceProvider(), false);
         if (u != null) {
-            vxb vxbVar = new vxb();
-            q5eVar.theme_params = vxbVar;
-            vxbVar.data = u.toString();
+            d0c d0cVar = new d0c();
+            n8eVar.theme_params = d0cVar;
+            d0cVar.data = u.toString();
         }
-        q5eVar.invoice = p4cVar;
-        connectionsManager2.sendRequest(q5eVar, new hp0((Object) d8fVar2, (Object) w12, (Object) p4cVar, (Object) eVar, (Object) d8fVar, (byte) 1));
+        n8eVar.invoice = g7cVar;
+        connectionsManager2.sendRequest(n8eVar, new hp0((Object) ubfVar2, (Object) w12, (Object) g7cVar, (Object) eVar, (Object) ubfVar, (byte) 1));
     }
 
     public static int n(long j) {

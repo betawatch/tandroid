@@ -1,41 +1,52 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class y4d extends TLObject {
-    private int flags;
-    public ArrayList<x4d> models;
-    public String next_offset;
+    public static final /* synthetic */ int a = 0;
+    public long bot_id;
+    public String browser;
+    public int date_active;
+    public int date_created;
+    public String domain;
+    public long hash;
+    public String ip;
+    public String platform;
+    public String region;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "agent.models";
+        return "webAuthorization";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.models = Vector.deserialize(inputSerializedData, new vsc((byte) 21), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.next_offset = inputSerializedData.readString(z);
-        }
+        this.hash = inputSerializedData.readInt64(z);
+        this.bot_id = inputSerializedData.readInt64(z);
+        this.domain = inputSerializedData.readString(z);
+        this.browser = inputSerializedData.readString(z);
+        this.platform = inputSerializedData.readString(z);
+        this.date_created = inputSerializedData.readInt32(z);
+        this.date_active = inputSerializedData.readInt32(z);
+        this.ip = inputSerializedData.readString(z);
+        this.region = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(852822840);
-        int flag = TLObject.setFlag(this.flags, 1, this.next_offset != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        Vector.serialize(outputSerializedData, this.models);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.next_offset);
-        }
+        outputSerializedData.writeInt32(-1493633966);
+        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt64(this.bot_id);
+        outputSerializedData.writeString(this.domain);
+        outputSerializedData.writeString(this.browser);
+        outputSerializedData.writeString(this.platform);
+        outputSerializedData.writeInt32(this.date_created);
+        outputSerializedData.writeInt32(this.date_active);
+        outputSerializedData.writeString(this.ip);
+        outputSerializedData.writeString(this.region);
     }
 }

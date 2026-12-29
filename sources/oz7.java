@@ -1,58 +1,33 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.lang.reflect.Field;
+import android.view.View;
+import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class oz7 extends n1g implements nr5 {
-    public final Object b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oz7 implements rg9, re {
+    public final /* synthetic */ NotificationsSettingsActivity a;
 
-    public oz7(Object obj) {
-        super("com.google.android.gms.dynamic.IObjectWrapper", (byte) 6);
-        this.b = obj;
+    public /* synthetic */ oz7(NotificationsSettingsActivity notificationsSettingsActivity) {
+        this.a = notificationsSettingsActivity;
     }
 
-    public static nr5 T(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.dynamic.IObjectWrapper");
-        return queryLocalInterface instanceof nr5 ? (nr5) queryLocalInterface : new ydg(iBinder, "com.google.android.gms.dynamic.IObjectWrapper", (byte) 4);
+    @Override // rg9
+    public final void e(float f, float f2, int i, View view) {
+        this.a.H0(f, i, view);
     }
 
-    public static Object U(nr5 nr5Var) {
-        if (nr5Var instanceof oz7) {
-            return ((oz7) nr5Var).b;
-        }
-        IBinder asBinder = nr5Var.asBinder();
-        Field[] declaredFields = asBinder.getClass().getDeclaredFields();
-        Field field = null;
-        int i = 0;
-        for (Field field2 : declaredFields) {
-            if (!field2.isSynthetic()) {
-                i++;
-                field = field2;
-            }
-        }
-        if (i != 1) {
-            int length = declaredFields.length;
-            i1g.c(String.valueOf(length).length() + 53, length, "Unexpected number of IObjectWrapper declared fields: ");
-            return null;
-        }
-        dvh.h(field);
-        if (field.isAccessible()) {
-            ji6.l("IObjectWrapper declared field not private!");
-            return null;
-        }
-        field.setAccessible(true);
-        try {
-            return field.get(asBinder);
-        } catch (IllegalAccessException e) {
-            throw new IllegalArgumentException("Could not access the field in remoteBinder.", e);
-        } catch (NullPointerException e2) {
-            throw new IllegalArgumentException("Binder object is null.", e2);
-        }
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        this.a.J0();
+    }
+
+    @Override // rg9
+    public final boolean z(View view) {
+        return false;
+    }
+
+    @Override // rg9
+    public final void r(View view, float f, float f2) {
     }
 }

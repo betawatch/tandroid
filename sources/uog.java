@@ -1,10 +1,16 @@
 // default package
 
-import java.util.List;
-
 /* loaded from: classes.dex */
-public interface uog extends List {
-    List d();
-
-    uog j();
+public final class uog {
+    static {
+        int i = blg.a;
+        Class cls = tkg.a;
+        if (cls != null) {
+            try {
+                return;
+            } catch (Exception unused) {
+            }
+        }
+        int i2 = blg.a;
+    }
 }

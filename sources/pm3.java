@@ -1,101 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class pm3 extends Drawable {
-    public final /* synthetic */ byte a;
-    public Paint b;
-    public RectF c;
+public final /* synthetic */ class pm3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ rm3 b;
+    public final /* synthetic */ sj7 c;
+    public final /* synthetic */ boolean d;
 
-    public pm3(byte b) {
-        this.a = b;
+    public /* synthetic */ pm3(rm3 rm3Var, sj7 sj7Var, boolean z) {
+        this.b = rm3Var;
+        this.c = sj7Var;
+        this.d = z;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        sj7 sj7Var = this.c;
+        rm3 rm3Var = this.b;
         switch (b) {
-            case 2:
-                this.c = new RectF();
-                this.b = new Paint(1);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
             case 0:
-                RectF rectF = this.c;
-                rectF.set(getBounds());
-                rectF.inset(0.0f, (rectF.height() - nm.M(28.0f)) / 2.0f);
-                canvas.drawRoundRect(rectF, nm.M(14.0f), nm.M(14.0f), this.b);
-                break;
-            case 1:
-                RectF rectF2 = this.c;
-                rectF2.set(0.0f, 0.0f, nm.M(30.0f), nm.M(30.0f));
-                canvas.drawRoundRect(rectF2, nm.O(8.0f), nm.O(8.0f), this.b);
+                rm3Var.b.presentFragment(z ? new FiltersSetupActivity() : new ik4(sj7Var, null));
                 break;
             default:
-                RectF rectF3 = this.c;
-                rectF3.set(getBounds());
-                float height = rectF3.height() * 0.2f;
-                canvas.drawRoundRect(rectF3, height, height, this.b);
+                rm3Var.b.getMessagesController().b5(sj7Var, !z);
                 break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-            default:
-                return -3;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                break;
-            case 1:
-                this.b.setAlpha(i);
-                break;
-            default:
-                this.b.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            default:
-                this.b.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public pm3(int i) {
-        this.a = (byte) 1;
-        Paint paint = new Paint();
-        this.b = paint;
-        this.c = new RectF();
-        paint.setAlpha(45);
-        paint.setColor(i);
+    public /* synthetic */ pm3(rm3 rm3Var, boolean z, sj7 sj7Var) {
+        this.b = rm3Var;
+        this.d = z;
+        this.c = sj7Var;
     }
 }

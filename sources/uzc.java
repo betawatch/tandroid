@@ -1,55 +1,84 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class uzc extends szc {
-    @Override // szc, org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class uzc extends rvc {
+    public bnc key;
+    public ArrayList<cnc> rules;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updatePrivacy";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-2146435073);
-        this.flags = readInt32;
-        this.blocked = TLObject.hasFlag(readInt32, 1);
-        this.phone_calls_available = TLObject.hasFlag(this.flags, 16);
-        this.phone_calls_private = TLObject.hasFlag(this.flags, 32);
-        this.can_pin_message = TLObject.hasFlag(this.flags, 128);
-        this.has_scheduled = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
-        this.video_calls_available = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
-        this.id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.about = inputSerializedData.readString(z);
+        bnc bncVar;
+        int readInt32 = inputSerializedData.readInt32(z);
+        switch (readInt32) {
+            case -1777000467:
+                bncVar = bnc.s;
+                break;
+            case -1534675103:
+                bncVar = bnc.a;
+                break;
+            case -1137792208:
+                bncVar = bnc.y;
+                break;
+            case -778378131:
+                bncVar = bnc.n;
+                break;
+            case -8759525:
+                bncVar = bnc.w;
+                break;
+            case 110621716:
+                bncVar = bnc.H;
+                break;
+            case 399722706:
+                bncVar = bnc.f;
+                break;
+            case 536913176:
+                bncVar = bnc.c;
+                break;
+            case 749010424:
+                bncVar = bnc.x;
+                break;
+            case 961092808:
+                bncVar = bnc.r;
+                break;
+            case 1030105979:
+                bncVar = bnc.h;
+                break;
+            case 1124062251:
+                bncVar = bnc.b;
+                break;
+            case 1343122938:
+                bncVar = bnc.d;
+                break;
+            case 1777096355:
+                bncVar = bnc.e;
+                break;
+            default:
+                bncVar = null;
+                break;
         }
-        this.settings = kic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.profile_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (bncVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "PrivacyKey", readInt32, z);
         }
-        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.bot_info = oqb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.pinned_msg_id = inputSerializedData.readInt32(z);
-        }
-        this.common_chats_count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 2048)) {
-            this.folder_id = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
-            this.ttl_period = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 32768)) {
-            this.theme = lzh.a(inputSerializedData.readString(z));
-        }
-        if (TLObject.hasFlag(this.flags, 65536)) {
-            this.private_forward_name = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 131072)) {
-            this.bot_group_admin_rights = TLRPC.TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 262144)) {
-            this.bot_broadcast_admin_rights = TLRPC.TL_chatAdminRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        this.key = bncVar;
+        this.rules = Vector.deserialize(inputSerializedData, new rfe((byte) 20), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-298113238);
+        this.key.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.rules);
     }
 }

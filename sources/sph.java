@@ -1,19 +1,19 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class sph {
-    public static final Object a(iq7 iq7Var, ms8 ms8Var, Serializable serializable) {
-        iq7Var.getClass();
-        ms8Var.getClass();
-        Object obj = iq7Var.a.get(ms8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
+public final class sph implements s08 {
+    public static final sph a = new sph();
+
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return obj == null ? serializable : obj;
+        throw null;
     }
 }

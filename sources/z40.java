@@ -6,7 +6,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.utils.twidget.WidgetEngineService;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class z40 implements ThreadFactory {
     public final /* synthetic */ byte a;
@@ -29,21 +29,23 @@ public final /* synthetic */ class z40 implements ThreadFactory {
             case 3:
                 return new Thread(runnable, "GramWalletStorage");
             case 4:
+                return new Thread(runnable, "LocalTranslateDownload");
+            case 5:
                 Thread thread = new Thread(runnable, "PrismaHighlight");
                 thread.setDaemon(true);
                 return thread;
-            case 5:
-                return new Thread(runnable, "Lottie-" + pa9.R0.getAndIncrement());
             case 6:
-                return new Thread(runnable, "LottieLow-" + pa9.S0.getAndIncrement());
+                return new Thread(runnable, "Lottie-" + ic9.R0.getAndIncrement());
             case 7:
-                return new Thread(runnable, "RoundVideoFiles");
+                return new Thread(runnable, "LottieLow-" + ic9.S0.getAndIncrement());
             case 8:
-                return new Thread(runnable, "RoundVideoOutput");
+                return new Thread(runnable, "RoundVideoFiles");
             case 9:
+                return new Thread(runnable, "RoundVideoOutput");
+            case 10:
                 lambda$new$0 = WalletEngine2.lambda$new$0(runnable);
                 return lambda$new$0;
-            case 10:
+            case 11:
                 String str = WidgetEngineService.b;
                 Thread thread2 = new Thread(runnable, "widget-engine-destroy");
                 thread2.setDaemon(true);

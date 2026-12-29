@@ -1,35 +1,115 @@
 // default package
 
 import android.content.Context;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
+import android.view.WindowManager;
+import java.util.Iterator;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class ksf extends c3f {
-    public static final /* synthetic */ int b = 0;
+public final class ksf implements SensorEventListener {
+    public static ksf K;
+    public float H;
+    public float I;
+    public final SensorManager a;
+    public final Sensor b;
+    public final WindowManager c;
+    public boolean r;
+    public boolean s;
+    public float w;
+    public float x;
+    public final Handler d = new Handler(Looper.getMainLooper());
+    public final WeakHashMap e = new WeakHashMap();
+    public final float[] f = new float[9];
+    public final float[] h = new float[9];
+    public final float[] n = new float[3];
+    public int y = -1;
+    public final jsf J = new jsf(this);
 
-    static {
-        c3f.h(new ksf());
+    public ksf(Context context) {
+        SensorManager sensorManager = (SensorManager) context.getSystemService("sensor");
+        this.a = sensorManager;
+        this.c = (WindowManager) context.getSystemService("window");
+        Sensor defaultSensor = sensorManager == null ? null : sensorManager.getDefaultSensor(15);
+        if (defaultSensor == null && sensorManager != null) {
+            defaultSensor = sensorManager.getDefaultSensor(11);
+        }
+        this.b = defaultSensor;
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        lsf lsfVar = (lsf) view;
-        ssc sscVar = (ssc) d3fVar.H;
-        lsfVar.getClass();
-        psc pscVar = sscVar.manifest;
-        if (pscVar != null) {
-            f2d f2dVar = pscVar.icon;
-            if (f2dVar != null) {
-                lsfVar.b.q(yt5.p(zuf.c(f2dVar)), "28_28", null, sscVar.manifest);
+    public final void a() {
+        if (this.r) {
+            this.a.unregisterListener(this);
+        }
+        this.s = false;
+        this.r = false;
+        this.d.removeCallbacks(this.J);
+        this.I = 0.0f;
+        this.H = 0.0f;
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        float[] fArr = sensorEvent.values;
+        float[] fArr2 = this.f;
+        SensorManager.getRotationMatrixFromVector(fArr2, fArr);
+        int rotation = this.c.getDefaultDisplay().getRotation();
+        int i2 = this.y;
+        if (i2 != rotation) {
+            this.s = false;
+            this.y = rotation;
+        } else {
+            rotation = i2;
+        }
+        int i3 = ex7.M1;
+        if (rotation == 1) {
+            i = 129;
+            i3 = 2;
+        } else {
+            i = ex7.N1;
+            if (rotation != 2) {
+                if (rotation == 3) {
+                    i3 = 130;
+                    i = 1;
+                } else {
+                    i = 2;
+                    i3 = 1;
+                }
             }
-            lsfVar.c.setText(sscVar.manifest.name);
-            lsfVar.d.setText(nm.L0(sscVar.manifest.url, false));
+        }
+        float[] fArr3 = this.h;
+        SensorManager.remapCoordinateSystem(fArr2, i3, i, fArr3);
+        float[] fArr4 = this.n;
+        SensorManager.getOrientation(fArr3, fArr4);
+        if (Float.isNaN(fArr4[1]) || Float.isNaN(fArr4[2])) {
+            return;
+        }
+        if (!this.s) {
+            this.w = fArr4[1];
+            this.x = fArr4[2];
+            this.s = true;
+        }
+        float z = zt6.z((float) Math.IEEEremainder(fArr4[2] - this.x, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+        float z2 = zt6.z((float) Math.IEEEremainder(fArr4[1] - this.w, 6.283185307179586d), 0.45f, 1.0f, -1.0f);
+        float f = this.H;
+        this.H = sh4.z(z, f, 0.12f, f);
+        float f2 = this.I;
+        this.I = sh4.z(z2, f2, 0.12f, f2);
+        Iterator it = this.e.keySet().iterator();
+        while (it.hasNext()) {
+            ((View) it.next()).invalidate();
         }
     }
 
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new lsf(context, wieVar);
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

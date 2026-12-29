@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.util.Log;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xth implements mz7 {
-    public static final xth a = new xth();
-
-    static {
-        fhg.l(fhg.h(mkg.class, new hig(1)));
-    }
-
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class xth {
+    public static void a(Exception exc, String str, Object... objArr) {
+        if (Log.isLoggable("Vision", 6)) {
+            if (Log.isLoggable("Vision", 3)) {
+                Log.e("Vision", String.format(str, objArr), exc);
+                return;
+            }
+            String format = String.format(str, objArr);
+            String valueOf = String.valueOf(exc);
+            StringBuilder sb = new StringBuilder(valueOf.length() + format.length() + 2);
+            sb.append(format);
+            sb.append(": ");
+            sb.append(valueOf);
+            Log.e("Vision", sb.toString());
         }
-        throw null;
     }
 }

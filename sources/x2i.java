@@ -1,38 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class x2i {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = z2i.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ji6.l(emb.j(i2, "negative size: "));
-                    return;
-                }
-                a = z2i.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class x2i implements s08 {
+    public static final x2i a = new x2i();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : z2i.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return z2i.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return z2i.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ji6.l(emb.j(i2, "negative size: "));
-        return null;
+        throw null;
     }
 }

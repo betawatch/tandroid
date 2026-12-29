@@ -1,27 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nze implements b66, a66 {
-    public final /* synthetic */ i0f a;
-    public final /* synthetic */ xa7 b;
-    public final /* synthetic */ o31 c;
-    public final /* synthetic */ vq2 d;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class nze {
+    public static final nze a;
+    public static final nze b;
+    public static final nze c;
+    public static final /* synthetic */ nze[] d;
 
-    public /* synthetic */ nze(i0f i0fVar, xa7 xa7Var, o31 o31Var, vq2 vq2Var) {
-        this.a = i0fVar;
-        this.b = xa7Var;
-        this.c = o31Var;
-        this.d = vq2Var;
+    static {
+        nze nzeVar = new nze("TOP", 0);
+        a = nzeVar;
+        nze nzeVar2 = new nze("LEFT", 1);
+        b = nzeVar2;
+        nze nzeVar3 = new nze("BOTTOM", 2);
+        c = nzeVar3;
+        d = new nze[]{nzeVar, nzeVar2, nzeVar3};
     }
 
-    @Override // b66
-    public final void a(String str) {
-        nm.h3(new n4b(this.a, this.b, str, this.c, this.d, (byte) 11));
+    public static nze valueOf(String str) {
+        return (nze) Enum.valueOf(nze.class, str);
     }
 
-    @Override // a66
-    public final void o(Exception exc) {
-        nm.h3(new k0b((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 18));
+    public static nze[] values() {
+        return (nze[]) d.clone();
     }
 }

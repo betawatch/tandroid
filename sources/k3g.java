@@ -1,37 +1,47 @@
 // default package
 
-import android.content.Intent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class k3g extends c4 implements km9 {
-    public static final Parcelable.Creator<k3g> CREATOR = new l3g((byte) 2);
-    public final int a;
-    public final int b;
-    public final Intent c;
+public final class k3g extends l3g {
+    public final WindowInsetsAnimation e;
 
-    public k3g(int i, int i2, Intent intent) {
-        this.a = i;
-        this.b = i2;
-        this.c = intent;
+    public k3g(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    @Override // km9
-    public final Status a() {
-        return this.b == 0 ? Status.e : Status.r;
+    public static ex5 e(WindowInsetsAnimation.Bounds bounds) {
+        return ex5.c(bounds.getUpperBound());
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        wwh.k(parcel, 3, this.c, i);
-        wwh.s(parcel, r);
+    public static ex5 f(WindowInsetsAnimation.Bounds bounds) {
+        return ex5.c(bounds.getLowerBound());
+    }
+
+    public static void g(FrameLayout frameLayout, y2g y2gVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new j3g(y2gVar));
+    }
+
+    @Override // l3g
+    public final long a() {
+        return this.e.getDurationMillis();
+    }
+
+    @Override // l3g
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override // l3g
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override // l3g
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

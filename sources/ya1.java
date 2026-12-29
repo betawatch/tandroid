@@ -1,59 +1,31 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ya1 extends FrameLayout implements tie {
-    public final t39 a;
-    public final l49 b;
-    public tub c;
+public final class ya1 extends u6f {
+    public static final /* synthetic */ int b = 0;
 
-    public ya1(Context context) {
-        super(context);
-        String M0 = ki6.M0(2131742887, null);
-        l49 l49Var = new l49(context);
-        this.b = l49Var;
-        int ceil = (int) Math.ceil(l49Var.getPaint().measureText(M0));
-        t39 t39Var = new t39(context, null);
-        this.a = t39Var;
-        t39Var.Q0 = true;
-        t39Var.I0 = true;
-        t39Var.setPadding(ki6.a0 ? nm.M(44.0f) + ceil : 0, 0, ki6.a0 ? 0 : nm.M(44.0f) + ceil, 0);
-        int i = -nm.M(4.0f);
-        t39Var.e0 = 0;
-        t39Var.f0 = i;
-        addView(t39Var, nqh.c(-1.0f, -1));
-        l49Var.setText(M0);
-        l49Var.setTextSize(1, 14.0f);
-        cke.X(l49Var, aje.Bi, null);
-        l49Var.setProgressColor(aje.v0(null, aje.wi, false));
-        int i2 = aje.Ql;
-        int v0 = aje.v0(null, i2, false);
-        aje.v0(null, aje.zi, false);
-        l49Var.setBackground(sie.e(v0, 16.0f));
-        Drawable background = l49Var.getBackground();
-        yje M = cke.M(i2);
-        l49Var.setBackground(background);
-        cke.j(l49Var, background, M, null, null);
-        l49Var.setPadding(nm.M(14.0f), 0, nm.M(14.0f), 0);
-        addView(l49Var, nqh.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+    static {
+        u6f.h(new ya1());
     }
 
-    @Override // tie
-    public final void updateColors() {
-        try {
-            this.b.setProgressColor(aje.v0(null, aje.wi, false));
-            invalidate();
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        za1 za1Var = (za1) view;
+        bxb bxbVar = (bxb) v6fVar.H;
+        View.OnClickListener onClickListener = v6fVar.E;
+        za1Var.c = bxbVar;
+        d69 d69Var = za1Var.b;
+        d69Var.setTag(Long.valueOf(bxbVar.id));
+        za1Var.a.w(bxbVar, null, null, (!qe2.T(bxbVar) || bxbVar.megagroup) ? bxbVar.has_geo ? fj6.M0(2131748248, null) : !qe2.t0(bxbVar) ? fj6.M0(2131748247, null).toLowerCase() : fj6.M0(2131748244, null).toLowerCase() : !qe2.t0(bxbVar) ? fj6.M0(2131752258, null).toLowerCase() : fj6.M0(2131752247, null).toLowerCase(), false, false);
+        d69Var.setOnClickListener(onClickListener);
     }
 
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new za1(context);
     }
 }

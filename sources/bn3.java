@@ -2,43 +2,73 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Shader;
+import android.graphics.RectF;
 import android.view.View;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class bn3 extends View {
-    public final Paint a;
-    public final Matrix b;
-    public LinearGradient c;
-    public int d;
-    public float e;
-    public float f;
+public final class bn3 extends View implements rle {
+    public final fo0 a;
+    public final Paint b;
+    public final RectF c;
+    public final RectF d;
+    public final RectF e;
+    public final fd3 f;
 
     public bn3(Context context) {
         super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
+        this.a = new fo0(380L, this, i63.h);
+        this.b = new Paint(1);
+        this.c = new RectF();
+        this.d = new RectF();
+        this.e = new RectF();
+        this.f = new fd3(this, (byte) 15);
+        updateColors();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        nm.i3(this.f, 3000L);
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nm.r(this.f);
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
+        float f = this.a.e;
+        RectF rectF = this.d;
+        RectF rectF2 = this.c;
+        RectF rectF3 = this.e;
+        nm.Z1(f, rectF, rectF2, rectF3);
+        float Y1 = nm.Y1(f, nm.M(15.0f), 0);
+        canvas.drawRoundRect(rectF3, Y1, Y1, this.b);
     }
 
-    public void setColor(int i) {
-        if (this.d != i) {
-            this.d = i;
-            int alpha = Color.alpha(i);
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{ro2.p(i, (alpha * yv7.I3) / yv7.d4), ro2.p(i, (alpha * yv7.V2) / yv7.d4), ro2.p(i, (alpha * yv7.Z1) / yv7.d4), ro2.p(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
-            this.c = linearGradient;
-            this.a.setShader(linearGradient);
-            this.c.setLocalMatrix(this.b);
-            invalidate();
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int currentActionBarHeight = a.getCurrentActionBarHeight();
+        int paddingTop = getPaddingTop();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, TLObject.FLAG_30));
+        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
+        this.d.set(nm.M(12.0f), ((currentActionBarHeight / 2) + paddingTop) - nm.M(15.0f), nm.M(30.0f) + nm.M(12.0f), nm.M(30.0f) + r6);
+    }
+
+    @Override // rle
+    public final void updateColors() {
+        this.b.setColor(yle.v0(null, yle.Ql, false));
+        invalidate();
+    }
+
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

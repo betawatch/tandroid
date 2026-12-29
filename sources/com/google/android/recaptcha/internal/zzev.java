@@ -1,32 +1,32 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzev extends dob implements ww4 {
+final class zzev extends lqb implements xw4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzgr zzc;
     final /* synthetic */ zzfp zzd;
     final /* synthetic */ zzye zze;
-    final /* synthetic */ ug9 zzf;
+    final /* synthetic */ mi9 zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzev(zzgr zzgrVar, zzfp zzfpVar, zzye zzyeVar, ug9 ug9Var, uy2 uy2Var) {
-        super(1, uy2Var);
+    public zzev(zzgr zzgrVar, zzfp zzfpVar, zzye zzyeVar, mi9 mi9Var, wy2 wy2Var) {
+        super(1, wy2Var);
         this.zzc = zzgrVar;
         this.zzd = zzfpVar;
         this.zze = zzyeVar;
-        this.zzf = ug9Var;
+        this.zzf = mi9Var;
     }
 
     @Override // oh0
-    public final uy2 create(uy2 uy2Var) {
-        return new zzev(this.zzc, this.zzd, this.zze, this.zzf, uy2Var);
+    public final wy2 create(wy2 wy2Var) {
+        return new zzev(this.zzc, this.zzd, this.zze, this.zzf, wy2Var);
     }
 
-    @Override // ww4
+    @Override // xw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj) {
-        return ((zzev) create((uy2) obj)).invokeSuspend(j4f.a);
+        return ((zzev) create((wy2) obj)).invokeSuspend(a8f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0040, code lost:
@@ -48,10 +48,10 @@ final class zzev extends dob implements ww4 {
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zzb;
-        qz2 qz2Var = qz2.a;
+        sz2 sz2Var = sz2.a;
         try {
             if (i == 0) {
-                gwh.b(obj);
+                wzh.b(obj);
                 zzgrVar = this.zzc;
                 zzfp zzfpVar = this.zzd;
                 zzye zzyeVar = this.zze;
@@ -60,11 +60,11 @@ final class zzev extends dob implements ww4 {
                 obj = new zzhf(48, new zzes(zzfpVar, zzyeVar, null), null);
             } else {
                 if (i != 1) {
-                    gwh.b(obj);
+                    wzh.b(obj);
                     return (zzyg) obj;
                 }
                 zzgrVar = (zzgr) this.zza;
-                gwh.b(obj);
+                wzh.b(obj);
             }
             this.zza = null;
             this.zzb = 2;

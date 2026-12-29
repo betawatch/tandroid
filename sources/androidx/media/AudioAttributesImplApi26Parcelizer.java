@@ -2,19 +2,19 @@ package androidx.media;
 
 import android.media.AudioAttributes;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class AudioAttributesImplApi26Parcelizer {
-    public static AudioAttributesImplApi26 read(m9f m9fVar) {
+    public static AudioAttributesImplApi26 read(gdf gdfVar) {
         AudioAttributesImplApi26 audioAttributesImplApi26 = new AudioAttributesImplApi26();
-        audioAttributesImplApi26.a = (AudioAttributes) m9fVar.g(audioAttributesImplApi26.a, 1);
-        audioAttributesImplApi26.b = m9fVar.f(audioAttributesImplApi26.b, 2);
+        audioAttributesImplApi26.a = (AudioAttributes) gdfVar.g(audioAttributesImplApi26.a, 1);
+        audioAttributesImplApi26.b = gdfVar.f(audioAttributesImplApi26.b, 2);
         return audioAttributesImplApi26;
     }
 
-    public static void write(AudioAttributesImplApi26 audioAttributesImplApi26, m9f m9fVar) {
-        m9fVar.getClass();
-        m9fVar.k(audioAttributesImplApi26.a, 1);
-        m9fVar.j(audioAttributesImplApi26.b, 2);
+    public static void write(AudioAttributesImplApi26 audioAttributesImplApi26, gdf gdfVar) {
+        gdfVar.getClass();
+        gdfVar.k(audioAttributesImplApi26.a, 1);
+        gdfVar.j(audioAttributesImplApi26.b, 2);
     }
 }

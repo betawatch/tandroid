@@ -5,7 +5,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class su0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -34,26 +34,26 @@ public final /* synthetic */ class su0 implements RequestDelegate {
                         bv0 bv0Var2 = bv0Var;
                         switch (b2) {
                             case 0:
-                                boolean z = tLObject2 instanceof egd;
+                                boolean z = tLObject2 instanceof yid;
                                 HashMap hashMap = bv0Var2.e;
                                 if (z) {
-                                    hashMap.put(Long.valueOf(j2), (egd) tLObject2);
+                                    hashMap.put(Long.valueOf(j2), (yid) tLObject2);
                                 } else {
                                     hashMap.put(Long.valueOf(j2), null);
                                 }
                                 bv0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                yv7.f(bv0Var2.a).k(yv7.I3, Long.valueOf(j2));
+                                ex7.f(bv0Var2.a).k(ex7.I3, Long.valueOf(j2));
                                 break;
                             default:
-                                boolean z2 = tLObject2 instanceof egd;
+                                boolean z2 = tLObject2 instanceof yid;
                                 HashMap hashMap2 = bv0Var2.c;
                                 if (z2) {
-                                    hashMap2.put(Long.valueOf(j2), (egd) tLObject2);
+                                    hashMap2.put(Long.valueOf(j2), (yid) tLObject2);
                                 } else {
                                     hashMap2.put(Long.valueOf(j2), null);
                                 }
                                 bv0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                yv7.f(bv0Var2.a).k(yv7.I3, Long.valueOf(j2));
+                                ex7.f(bv0Var2.a).k(ex7.I3, Long.valueOf(j2));
                                 break;
                         }
                     }
@@ -72,26 +72,26 @@ public final /* synthetic */ class su0 implements RequestDelegate {
                         bv0 bv0Var22 = bv0Var2;
                         switch (b22) {
                             case 0:
-                                boolean z = tLObject2 instanceof egd;
+                                boolean z = tLObject2 instanceof yid;
                                 HashMap hashMap = bv0Var22.e;
                                 if (z) {
-                                    hashMap.put(Long.valueOf(j22), (egd) tLObject2);
+                                    hashMap.put(Long.valueOf(j22), (yid) tLObject2);
                                 } else {
                                     hashMap.put(Long.valueOf(j22), null);
                                 }
                                 bv0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                yv7.f(bv0Var22.a).k(yv7.I3, Long.valueOf(j22));
+                                ex7.f(bv0Var22.a).k(ex7.I3, Long.valueOf(j22));
                                 break;
                             default:
-                                boolean z2 = tLObject2 instanceof egd;
+                                boolean z2 = tLObject2 instanceof yid;
                                 HashMap hashMap2 = bv0Var22.c;
                                 if (z2) {
-                                    hashMap2.put(Long.valueOf(j22), (egd) tLObject2);
+                                    hashMap2.put(Long.valueOf(j22), (yid) tLObject2);
                                 } else {
                                     hashMap2.put(Long.valueOf(j22), null);
                                 }
                                 bv0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                yv7.f(bv0Var22.a).k(yv7.I3, Long.valueOf(j22));
+                                ex7.f(bv0Var22.a).k(ex7.I3, Long.valueOf(j22));
                                 break;
                         }
                     }

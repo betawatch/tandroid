@@ -1,61 +1,73 @@
 // default package
 
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class hke {
-    public final String a;
-    public final String b;
+public class hke extends kke {
+    public final ygb p0;
 
-    public hke(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public hke(ygb ygbVar, y73 y73Var) {
+        this.p0 = ygbVar;
+        this.g0 = y73Var;
     }
 
-    public static boolean a(hke hkeVar, hke hkeVar2) {
-        if (hkeVar == hkeVar2) {
-            return true;
+    public final void V(Canvas canvas) {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        int u0 = yle.u0(yle.xe, this.g0);
+        this.o.setColor(u0);
+        this.p.setColor(u0);
+        g(canvas, staticTextLayout, this.u, this.v, true, true, 0.0f);
+    }
+
+    @Override // kke
+    public final void h(int i, wk2 wk2Var, boolean z) {
+        wk2Var.d = this.p0.getStaticTextLayout();
+        wk2Var.b = 0.0f;
+        wk2Var.c = 0.0f;
+        wk2Var.a = 0;
+    }
+
+    @Override // kke
+    public final int j(int i, int i2, int i3, int i4, fke fkeVar, boolean z) {
+        gke gkeVar = (gke) fkeVar;
+        if (i2 < 0) {
+            i2 = 1;
         }
-        if (hkeVar == null || hkeVar2 == null) {
-            return false;
+        Layout staticTextLayout = gkeVar.getStaticTextLayout();
+        if (i2 > staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) {
+            i2 = (int) ((staticTextLayout.getLineBottom(staticTextLayout.getLineCount() - 1) + 0.0f) - 1.0f);
         }
-        return hkeVar.equals(hkeVar2);
-    }
-
-    public static hke c(uwb uwbVar) {
-        if (uwbVar instanceof vwb) {
-            return new hke(((vwb) uwbVar).emoticon, null);
+        wk2 wk2Var = this.a0;
+        Layout layout = (Layout) wk2Var.d;
+        if (layout != null) {
+            int i5 = (int) (i - wk2Var.c);
+            int i6 = 0;
+            while (true) {
+                if (i6 >= layout.getLineCount()) {
+                    i6 = -1;
+                    break;
+                }
+                if (i2 > layout.getLineTop(i6) + i4 && i2 < layout.getLineBottom(i6) + i4) {
+                    break;
+                }
+                i6++;
+            }
+            if (i6 >= 0) {
+                try {
+                    return wk2Var.a + layout.getOffsetForHorizontal(i6, i5);
+                } catch (Exception e) {
+                    ug4.g(e, true);
+                }
+            }
         }
-        if (uwbVar instanceof wwb) {
-            return new hke(null, ((wwb) uwbVar).gift.slug);
-        }
-        return null;
+        return -1;
     }
 
-    public static hke d(String str) {
-        return new hke(str, null);
-    }
-
-    public final boolean b() {
-        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof hke)) {
-            return false;
-        }
-        hke hkeVar = (hke) obj;
-        String str = this.a;
-        String replace = str == null ? null : str.replace("️", "");
-        String str2 = hkeVar.a;
-        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, hkeVar.b);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
-        String str2 = this.b;
-        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
+    @Override // kke
+    public final int l() {
+        Layout staticTextLayout = this.p0.getStaticTextLayout();
+        return staticTextLayout.getLineBottom(0) - staticTextLayout.getLineTop(0);
     }
 }

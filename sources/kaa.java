@@ -1,26 +1,56 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class kaa extends z31 {
-    public int c;
+public final class kaa extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ qba c;
 
-    @Override // s31, tie
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            int themedColor = getThemedColor(aje.qj);
-            cg0 cg0Var = this.a;
-            if (cg0Var != null && themedColor != this.c) {
-                this.c = themedColor;
-                cg0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-            }
-            invalidate();
-        } catch (Exception e) {
-            tg4.g(e, true);
+    public /* synthetic */ kaa(qba qbaVar, boolean z, byte b) {
+        this.a = b;
+        this.c = qbaVar;
+        this.b = z;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        byte b = this.a;
+        boolean z = this.b;
+        qba qbaVar = this.c;
+        switch (b) {
+            case 0:
+                qbaVar.m0.setVisibility(z ? 0 : 8);
+                qbaVar.l0.setVisibility(z ? 8 : 0);
+                qbaVar.J1 = null;
+                if (!z && (arrayList2 = qbaVar.F1) != null) {
+                    arrayList2.clear();
+                    ArrayList arrayList3 = qbaVar.I1;
+                    if (arrayList3 != null) {
+                        arrayList3.clear();
+                    }
+                    qbaVar.u0.E(false);
+                }
+                if (!z && (arrayList = qbaVar.G1) != null) {
+                    arrayList.clear();
+                    break;
+                }
+                break;
+            default:
+                FrameLayout frameLayout = qbaVar.n0;
+                if (z && qbaVar.m0.getVisibility() == 0) {
+                    r1 = 0;
+                }
+                frameLayout.setVisibility(r1);
+                qbaVar.M1 = null;
+                break;
         }
     }
 }

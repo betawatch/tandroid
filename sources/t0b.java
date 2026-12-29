@@ -1,29 +1,27 @@
 // default package
 
-import android.content.DialogInterface;
+import android.os.Build;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class t0b implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c3b b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class t0b implements z55, a65 {
+    public final /* synthetic */ a1b a;
 
-    public /* synthetic */ t0b(c3b c3bVar, byte b) {
-        this.a = b;
-        this.b = c3bVar;
+    @Override // a65
+    public final int k() {
+        return this.a.U0();
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        c3b c3bVar = this.b;
-        switch (b) {
-            case 0:
-                c3bVar.e2.setLoading(false);
-                break;
-            default:
-                c3bVar.e2.setLoading(false);
-                break;
+    @Override // z55
+    public final void l(int i) {
+        a1b a1bVar = this.a;
+        ju3 ju3Var = a1bVar.l2;
+        if (Build.VERSION.SDK_INT < 31 || ju3Var == null) {
+            return;
         }
+        if (uvg.a(i, 4)) {
+            ju3Var.h(a1bVar.Y0.e());
+        }
+        ju3Var.e(a1bVar.q2, a1bVar.b.getWidth(), a1bVar.b.getHeight());
     }
 }

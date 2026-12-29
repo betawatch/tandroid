@@ -1,7 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface o08 {
-    void onClick();
+public final class o08 {
+    public final Object a;
+    public int b;
+    public final /* synthetic */ p08 c;
+
+    public o08(p08 p08Var, int i) {
+        this.c = p08Var;
+        this.a = p08Var.a[i];
+        this.b = i;
+    }
+
+    public final int a() {
+        int i = this.b;
+        Object obj = this.a;
+        p08 p08Var = this.c;
+        if (i == -1 || i >= p08Var.c || !jxh.a(obj, p08Var.a[i])) {
+            this.b = p08Var.c(obj);
+        }
+        int i2 = this.b;
+        if (i2 == -1) {
+            return 0;
+        }
+        return p08Var.b[i2];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof o08) {
+            o08 o08Var = (o08) obj;
+            if (a() == o08Var.a() && jxh.a(this.a, o08Var.a)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        return (obj == null ? 0 : obj.hashCode()) ^ a();
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int a = a();
+        if (a == 1) {
+            return valueOf;
+        }
+        return valueOf + " x " + a;
+    }
 }

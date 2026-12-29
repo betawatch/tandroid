@@ -1,43 +1,60 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v18 implements d8f {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLRPC.TL_textWithEntities d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ wie f;
-    public final /* synthetic */ d8f g;
-    public final /* synthetic */ u41 h;
-    public final /* synthetic */ Runnable i;
-    public final /* synthetic */ Runnable j;
-    public final /* synthetic */ qy8 k;
-    public final /* synthetic */ sza l;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class v18 extends y56 implements vw4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ b28 c;
 
-    public /* synthetic */ v18(Context context, int i, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, wie wieVar, d8f d8fVar, u41 u41Var, Runnable runnable, Runnable runnable2, qy8 qy8Var, sza szaVar) {
-        this.a = context;
-        this.b = i;
-        this.c = j;
-        this.d = tL_textWithEntities;
-        this.e = z;
-        this.f = wieVar;
-        this.g = d8fVar;
-        this.h = u41Var;
-        this.i = runnable;
-        this.j = runnable2;
-        this.k = qy8Var;
-        this.l = szaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ v18(b28 b28Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = b28Var;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        sza szaVar = this.l;
-        d28.d(this.a, this.b, (TL_stars.TL_starGiftUnique) obj, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, this.k, szaVar);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v3 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.lang.Object] */
+    @Override // vw4
+    public final Object invoke() {
+        uu4 uu4Var;
+        byte b = this.b;
+        a8f a8fVar = a8f.a;
+        b28 b28Var = this.c;
+        switch (b) {
+            case 0:
+                b28Var.a();
+                break;
+            case 1:
+                uu4 uu4Var2 = b28Var.c;
+                if (uu4Var2 == null) {
+                    vt vtVar = b28Var.b;
+                    ListIterator listIterator = vtVar.listIterator(vtVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            uu4Var = listIterator.previous();
+                            if (((uu4) uu4Var).a) {
+                            }
+                        } else {
+                            uu4Var = 0;
+                        }
+                    }
+                    uu4Var2 = uu4Var;
+                }
+                b28Var.c = null;
+                if (uu4Var2 != null) {
+                    uu4Var2.a();
+                    break;
+                }
+                break;
+            default:
+                b28Var.a();
+                break;
+        }
+        return a8fVar;
     }
 }

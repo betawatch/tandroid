@@ -1,103 +1,137 @@
 // default package
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-import java.util.Map;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class cra {
-    public final w93 a;
-    public final dra b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class cra extends bh9 {
     public final Context c;
-    public final String d;
-    public final yob e;
-    public final LinkedHashSet f;
+    public dxb d;
+    public ArrayList e;
+    public final /* synthetic */ nsa f;
 
-    public cra(Context context, String str, Set set, w93 w93Var, dra draVar) {
-        set.getClass();
-        ls8 ls8Var = new ls8((byte) 1, context, str);
-        this.a = w93Var;
-        this.b = draVar;
+    public cra(nsa nsaVar, Context context) {
+        this.f = nsaVar;
         this.c = context;
-        this.d = str;
-        this.e = new yob(ls8Var);
-        this.f = set == fra.a ? null : new LinkedHashSet(set);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0063, code lost:
-    
-        if (r4.isEmpty() == false) goto L35;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0048  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x004b  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(Object obj, vy2 vy2Var) {
-        bra braVar;
-        Object obj2;
-        int i;
-        if (vy2Var instanceof bra) {
-            braVar = (bra) vy2Var;
-            int i2 = braVar.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                braVar.d = i2 - TLObject.FLAG_31;
-                obj2 = braVar.b;
-                i = braVar.d;
-                boolean z = true;
-                if (i != 0) {
-                    gwh.b(obj2);
-                    braVar.a = this;
-                    braVar.d = 1;
-                    obj2 = this.a.invoke(obj, braVar);
-                    qz2 qz2Var = qz2.a;
-                    if (obj2 == qz2Var) {
-                        return qz2Var;
-                    }
-                } else {
-                    if (i != 1) {
-                        vce.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    this = braVar.a;
-                    gwh.b(obj2);
-                }
-                if (((Boolean) obj2).booleanValue()) {
-                    return Boolean.FALSE;
-                }
-                LinkedHashSet linkedHashSet = this.f;
-                yob yobVar = this.e;
-                if (linkedHashSet != null) {
-                    SharedPreferences sharedPreferences = (SharedPreferences) yobVar.getValue();
-                    if (!linkedHashSet.isEmpty()) {
-                        Iterator it = linkedHashSet.iterator();
-                        while (it.hasNext()) {
-                            if (sharedPreferences.contains((String) it.next())) {
-                                break;
-                            }
+    @Override // bh9
+    public final boolean D(ci9 ci9Var) {
+        return true;
+    }
+
+    @Override // gh9
+    public final int b() {
+        dxb dxbVar = this.d;
+        if (dxbVar != null && dxbVar.participants.participants.isEmpty()) {
+            return 1;
+        }
+        dxb dxbVar2 = this.d;
+        if (dxbVar2 != null) {
+            return dxbVar2.participants.participants.size();
+        }
+        return 0;
+    }
+
+    @Override // gh9
+    public final int d(int i) {
+        dxb dxbVar = this.d;
+        return (dxbVar == null || !dxbVar.participants.participants.isEmpty()) ? 21 : 20;
+    }
+
+    @Override // gh9
+    public final void t(ci9 ci9Var, int i) {
+        String str;
+        boolean z;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        boolean z5;
+        boolean z6;
+        nsa nsaVar = this.f;
+        e eVar = nsaVar.k1;
+        View view = ci9Var.a;
+        if (view instanceof q9f) {
+            q9f q9fVar = (q9f) view;
+            boolean isEmpty = this.e.isEmpty();
+            dxb dxbVar = this.d;
+            TLRPC.ChatParticipant chatParticipant = !isEmpty ? dxbVar.participants.participants.get(((Integer) this.e.get(i)).intValue()) : dxbVar.participants.participants.get(i);
+            if (chatParticipant != null) {
+                if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
+                    TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
+                    String str2 = channelParticipant.rank;
+                    if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
+                        if (TextUtils.isEmpty(str2)) {
+                            str2 = fj6.M0(2131752356, "ChannelCreator");
                         }
+                        z5 = true;
+                        z6 = true;
+                        z4 = false;
+                    } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
+                        if (TextUtils.isEmpty(str2)) {
+                            str2 = fj6.M0(2131752457, "ChannelAdmin");
+                        }
+                        z4 = channelParticipant.promoted_by == eVar.getUserConfig().e();
+                        z5 = true;
+                        z6 = false;
+                    } else {
+                        z4 = false;
+                        z5 = false;
+                        z6 = false;
                     }
-                    z = false;
-                    return Boolean.valueOf(z);
+                    boolean z7 = z6;
+                    z3 = z4;
+                    z = z5;
+                    z2 = z7;
+                    str = str2;
+                } else {
+                    String str3 = chatParticipant.rank;
+                    if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
+                        if (TextUtils.isEmpty(str3)) {
+                            str3 = fj6.M0(2131752356, "ChannelCreator");
+                        }
+                        str = str3;
+                        z = true;
+                        z2 = true;
+                        z3 = false;
+                    } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
+                        if (TextUtils.isEmpty(str3)) {
+                            str3 = fj6.M0(2131752457, "ChannelAdmin");
+                        }
+                        z3 = chatParticipant.inviter_id == eVar.getUserConfig().e();
+                        str = str3;
+                        z = true;
+                        z2 = false;
+                    } else {
+                        str = str3;
+                        z = false;
+                        z2 = false;
+                        z3 = false;
+                    }
                 }
-                Map<String, ?> all = ((SharedPreferences) yobVar.getValue()).getAll();
-                all.getClass();
+                k2d b2 = eVar.getMessagesController().b2(Long.valueOf(chatParticipant.user_id));
+                q9fVar.a(str, z, z2, faf.D(b2) && qe2.h(eVar.getMessagesController().O0(Long.valueOf(-nsaVar.c1))), new tz5(this, b2, str, z, z2, z3, (byte) 2));
+                q9fVar.e(b2, null, null, i != this.d.participants.participants.size() - 1);
             }
         }
-        braVar = new bra(this, vy2Var);
-        obj2 = braVar.b;
-        i = braVar.d;
-        boolean z2 = true;
-        if (i != 0) {
+    }
+
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        nsa nsaVar = this.f;
+        if (i == 20) {
+            nj G = nsa.G(7, nsaVar.c1, nsaVar.u1, this.c);
+            G.setLayoutParams(new oh9(-1, -1));
+            return new mg9(G);
         }
-        if (((Boolean) obj2).booleanValue()) {
-        }
+        q9f q9fVar = new q9f(9, 0, nsaVar.u1, this.c, true, false);
+        q9fVar.setLayoutParams(new oh9(-1, -2));
+        return new mg9(q9fVar);
     }
 }

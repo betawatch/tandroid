@@ -1,82 +1,93 @@
 // default package
 
-import android.view.Window;
-import java.lang.ref.WeakReference;
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class z86 {
-    public final /* synthetic */ byte a = 0;
+public final class z86 implements OnBackAnimationCallback {
     public boolean b;
-    public boolean c;
-    public final Object d;
+    public boolean e;
+    public final /* synthetic */ LaunchActivity f;
+    public final cp a = new cp((int[]) null);
+    public boolean c = false;
+    public boolean d = false;
 
-    public z86(LaunchActivity launchActivity, boolean z) {
-        this.d = new WeakReference(launchActivity);
+    public z86(LaunchActivity launchActivity) {
+        this.f = launchActivity;
     }
 
-    public final void a() {
-        switch (this.a) {
-            case 0:
-                b(false);
-                this.c = true;
-                break;
-            default:
-                b(false);
-                this.c = true;
-                break;
+    public final void onBackCancelled() {
+        ActionBarLayout actionBarLayout;
+        this.c = false;
+        this.d = false;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
+        }
+        if (nm.S1() || (actionBarLayout = this.f.s0) == null || !actionBarLayout.m1) {
+            return;
+        }
+        actionBarLayout.m1 = false;
+        actionBarLayout.d(true);
+    }
+
+    public final void onBackInvoked() {
+        this.d = true;
+        if (this.b) {
+            this.a.e();
+            this.b = false;
+        }
+        boolean S1 = nm.S1();
+        LaunchActivity launchActivity = this.f;
+        if (S1) {
+            launchActivity.onBackPressed();
+            return;
+        }
+        if (launchActivity.e0(true)) {
+            ActionBarLayout actionBarLayout = launchActivity.s0;
+            if (actionBarLayout == null) {
+                launchActivity.onBackPressed();
+            } else if (!actionBarLayout.m1) {
+                actionBarLayout.F();
+            } else {
+                actionBarLayout.m1 = false;
+                actionBarLayout.d(false);
+            }
         }
     }
 
-    public final void b(boolean z) {
-        int i;
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
-                    if (launchActivity != null) {
-                        String str = LaunchActivity.I1;
-                        int i2 = launchActivity.H1 + (z ? 1 : -1);
-                        launchActivity.H1 = i2;
-                        sx5 sx5Var = launchActivity.y0;
-                        if (sx5Var != null) {
-                            sx5Var.setVisibility(i2 <= 0 ? 0 : 8);
-                        }
-                        launchActivity.getWindow();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    q8f q8fVar = (q8f) obj;
-                    if (z) {
-                        i = q8fVar.b + 1;
-                        q8fVar.b = i;
-                    } else {
-                        i = q8fVar.b - 1;
-                        q8fVar.b = i;
-                    }
-                    boolean z2 = i > 0;
-                    if (q8fVar.a != z2) {
-                        q8fVar.a = z2;
-                        Window window = (Window) ((WeakReference) ((fqf) q8fVar.c).b).get();
-                        if (window != null) {
-                            window.getDecorView().setVisibility(z2 ? 8 : 0);
-                            break;
-                        }
-                    }
-                }
-                break;
+    public final void onBackProgressed(BackEvent backEvent) {
+        ActionBarLayout actionBarLayout;
+        ActionBarLayout actionBarLayout2;
+        if (this.c && this.d) {
+            return;
         }
+        float progress = backEvent.getProgress();
+        boolean z = this.e;
+        LaunchActivity launchActivity = this.f;
+        if (!z && progress > 0.015f) {
+            this.e = true;
+            if (!nm.S1() && launchActivity.e0(false) && (actionBarLayout2 = launchActivity.s0) != null && actionBarLayout2.G(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
+                this.a.d();
+                this.b = true;
+            }
+        }
+        float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
+        if (nm.S1() || (actionBarLayout = launchActivity.s0) == null || !actionBarLayout.m1) {
+            return;
+        }
+        float interpolation = i63.l.getInterpolation(max) * nm.M(56.0f);
+        actionBarLayout.o1 = max > 0.0f;
+        actionBarLayout.s.setTranslationX(interpolation);
+        actionBarLayout.setInnerTranslationX(interpolation);
     }
 
-    public z86(q8f q8fVar) {
-        this.d = q8fVar;
+    public final void onBackStarted(BackEvent backEvent) {
+        this.c = true;
+        this.d = false;
+        this.e = false;
     }
 }

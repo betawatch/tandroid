@@ -1,26 +1,13 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ezg extends c4 {
-    public static final Parcelable.Creator<ezg> CREATOR = new urg((byte) 28);
-    public final int a;
-    public final String b;
+public abstract class ezg {
+    public static final /* synthetic */ int a = 0;
 
-    public ezg(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.l(parcel, 3, this.b);
-        wwh.s(parcel, r);
+    static {
+        Logger.getLogger(ezg.class.getName());
     }
 }

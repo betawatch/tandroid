@@ -1,13 +1,13 @@
 // default package
 
-import java.io.Serializable;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class rg9 implements Serializable {
-    public boolean a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public interface rg9 {
+    void e(float f, float f2, int i, View view);
 
-    public final String toString() {
-        return String.valueOf(this.a);
-    }
+    void r(View view, float f, float f2);
+
+    boolean z(View view);
 }

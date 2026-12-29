@@ -4,36 +4,43 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ouc extends zsc {
-    public zxb filter;
-    private int flags;
-    public int id;
+public final class ouc extends TLObject {
+    public int active_until_date;
+    public int cooldown_until_date;
+    public int flags;
+
+    public static ouc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (ouc) TLObject.TLdeserialize("storiesStealthMode", 1898850301 != i ? null : new ouc(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateDialogFilter";
+        return "storiesStealthMode";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.id = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.filter = zxb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.active_until_date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.cooldown_until_date = inputSerializedData.readInt32(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(654302845);
-        int flag = TLObject.setFlag(this.flags, 1, this.filter != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(1898850301);
+        outputSerializedData.writeInt32(this.flags);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.filter.serializeToStream(outputSerializedData);
+            outputSerializedData.writeInt32(this.active_until_date);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.cooldown_until_date);
         }
     }
 }

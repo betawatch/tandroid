@@ -1,20 +1,15 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class gkg {
-    public static final gkg a;
-    public static final /* synthetic */ gkg[] b;
+public abstract class gkg {
+    public static final tc4 a;
+    public static final tc4[] b;
 
     static {
-        gkg gkgVar = new gkg("DEFAULT", 0);
-        a = gkgVar;
-        b = new gkg[]{gkgVar, new gkg("SIGNED", 1), new gkg("FIXED", 2)};
-    }
-
-    public static gkg[] values() {
-        return (gkg[]) b.clone();
+        tc4 tc4Var = new tc4("auth_api_credentials_begin_sign_in", 9L);
+        tc4 tc4Var2 = new tc4("auth_api_credentials_sign_out", 2L);
+        a = tc4Var2;
+        b = new tc4[]{tc4Var, tc4Var2, new tc4("auth_api_credentials_authorize", 1L), new tc4("auth_api_credentials_revoke_access", 1L), new tc4("auth_api_credentials_save_password", 4L), new tc4("auth_api_credentials_get_sign_in_intent", 6L), new tc4("auth_api_credentials_save_account_linking_token", 3L), new tc4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

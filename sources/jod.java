@@ -2,27 +2,32 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class jod extends TLMethod {
-    public byte[] token;
+    public String message;
+    public g8c peer;
+    public foc reason;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (aqb) TLObject.TLdeserialize("authorization", -1392388579 != i ? null : new aqb(), inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "auth.acceptLoginToken";
+        return "account.reportPeer";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-392909491);
-        outputSerializedData.writeByteArray(this.token);
+        outputSerializedData.writeInt32(-977650298);
+        this.peer.serializeToStream(outputSerializedData);
+        this.reason.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.message);
     }
 }

@@ -1,27 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class pxg implements mz7 {
-    public static final pxg a = new pxg();
-    public static final kf4 b = new kf4("durationMs", h50.o(emb.p(p9g.class, new o8g(1))));
-    public static final kf4 c = new kf4("imageSource", h50.o(emb.p(p9g.class, new o8g(2))));
-    public static final kf4 d = new kf4("imageFormat", h50.o(emb.p(p9g.class, new o8g(3))));
-    public static final kf4 e = new kf4("imageByteSize", h50.o(emb.p(p9g.class, new o8g(4))));
-    public static final kf4 f = new kf4("imageWidth", h50.o(emb.p(p9g.class, new o8g(5))));
-    public static final kf4 g = new kf4("imageHeight", h50.o(emb.p(p9g.class, new o8g(6))));
-    public static final kf4 h = new kf4("rotationDegrees", h50.o(emb.p(p9g.class, new o8g(7))));
+import sun.misc.Unsafe;
 
-    @Override // r64
-    public final void a(Object obj, Object obj2) {
-        ymh ymhVar = (ymh) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, ymhVar.a);
-        nz7Var.a(c, ymhVar.b);
-        nz7Var.a(d, ymhVar.c);
-        nz7Var.a(e, ymhVar.d);
-        nz7Var.a(f, ymhVar.e);
-        nz7Var.a(g, ymhVar.f);
-        nz7Var.a(h, ymhVar.g);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class pxg {
+    public static final mc1 a(wy2 wy2Var) {
+        Unsafe unsafe;
+        mc1 mc1Var;
+        mc1 mc1Var2;
+        if (!(wy2Var instanceof os3)) {
+            return new mc1(1, wy2Var);
+        }
+        os3 os3Var = (os3) wy2Var;
+        long j = os3.n;
+        loop0: while (true) {
+            unsafe = ny.a;
+            Object objectVolatile = unsafe.getObjectVolatile(os3Var, j);
+            mc1Var = null;
+            mv2 mv2Var = k6f.b;
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(os3Var, j, mv2Var);
+                mc1Var2 = null;
+                break;
+            }
+            if (objectVolatile instanceof mc1) {
+                do {
+                    unsafe = ny.a;
+                    if (unsafe.compareAndSwapObject(os3Var, os3.n, objectVolatile, mv2Var)) {
+                        mc1Var2 = (mc1) objectVolatile;
+                        break loop0;
+                    }
+                } while (unsafe.getObjectVolatile(os3Var, j) == objectVolatile);
+            } else if (objectVolatile != mv2Var && !(objectVolatile instanceof Throwable)) {
+                wa5.j(objectVolatile, "Inconsistent state ");
+                return null;
+            }
+        }
+        if (mc1Var2 != null) {
+            long j2 = mc1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(mc1Var2, j2);
+            if (!(objectVolatile2 instanceof tr2) || ((tr2) objectVolatile2).d == null) {
+                unsafe.putIntVolatile(mc1Var2, mc1.f, 536870911);
+                unsafe.putObjectVolatile(mc1Var2, j2, i9.a);
+                mc1Var = mc1Var2;
+            } else {
+                mc1Var2.n();
+            }
+            if (mc1Var != null) {
+                return mc1Var;
+            }
+        }
+        return new mc1(2, wy2Var);
     }
 }

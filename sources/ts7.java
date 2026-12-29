@@ -1,89 +1,110 @@
 // default package
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ts7 implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ st7 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class ts7 extends dz0 {
+    public final os1 k1;
+    public final ArrayList l1;
+    public boolean m1;
+    public FrameLayout n1;
+    public Integer o1;
 
-    public /* synthetic */ ts7(st7 st7Var, byte b) {
-        this.a = b;
-        this.b = st7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ts7(Context context, ule uleVar, View... viewArr) {
+        super(1, uleVar, context, true);
+        List asList = Arrays.asList(viewArr);
+        ArrayList arrayList = new ArrayList();
+        this.l1 = arrayList;
+        if (asList != null) {
+            arrayList.addAll(asList);
+        }
+        rs7 rs7Var = new rs7(this, context);
+        this.b = rs7Var;
+        os1 os1Var = new os1((byte) 4, context, this);
+        this.k1 = os1Var;
+        int i = this.v0;
+        os1Var.setPadding(i, 0, i, nm.n);
+        rs7Var.addView(os1Var, euh.e(-1, -1, ex7.D1));
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        nt7 nt7Var;
-        byte b = this.a;
-        byte b2 = 4;
-        st7 st7Var = this.b;
-        switch (b) {
-            case 0:
-                if (((Boolean) obj).booleanValue() && !st7Var.h) {
-                    nm.i3(new ss7(st7Var, b2), 420L);
-                    break;
-                }
-                break;
-            case 1:
-                if (((Boolean) obj).booleanValue() && !st7Var.h) {
-                    nm.i3(new ss7(st7Var, b2), 420L);
-                    st7Var.y1(1, true);
-                    break;
-                }
-                break;
-            case 2:
-                Integer num = (Integer) obj;
-                num.getClass();
-                HashSet hashSet = st7Var.d;
-                if (!st7Var.f) {
-                    if (!hashSet.remove(num)) {
-                        hashSet.add(num);
-                    }
-                    st7Var.g2(st7Var.b[0]);
-                    st7Var.h2(true);
-                    break;
-                }
-                break;
-            case 3:
-                st7Var.u1((String) obj);
-                break;
-            case 4:
-                st7Var.getClass();
-                Integer A = Utilities.A((String) obj);
-                HashSet hashSet2 = st7Var.o0;
-                if (!hashSet2.remove(A)) {
-                    hashSet2.add(A);
-                }
-                st7Var.g2(st7Var.b[1]);
-                st7Var.h2(true);
-                break;
-            case 5:
-                TLRPC.Message message = (TLRPC.Message) obj;
-                if (!st7Var.h && (nt7Var = st7Var.b[0].h) != null) {
-                    for (int i = 0; i < nt7Var.getChildCount(); i++) {
-                        View childAt = nt7Var.getChildAt(i);
-                        if (childAt instanceof xd4) {
-                            xd4 xd4Var = (xd4) childAt;
-                            if (xd4Var.getMessage() != null && xd4Var.getMessage().k == message) {
-                                xd4Var.D(true);
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
-            default:
-                HashSet hashSet3 = st7Var.x0;
-                hashSet3.clear();
-                hashSet3.addAll((HashSet) obj);
-                st7Var.g2(st7Var.b[0]);
-                st7Var.h2(true);
-                break;
+    public final void A0(int i) {
+        this.o1 = Integer.valueOf(i);
+        p0(i);
+        E(i);
+        ((rs7) this.b).invalidate();
+    }
+
+    @Override // dz0
+    public final boolean B(MotionEvent motionEvent) {
+        return this.k1.getCurrentPosition() == 0;
+    }
+
+    public final void B0(LinearLayout linearLayout) {
+        FrameLayout frameLayout = this.n1;
+        if (frameLayout == null) {
+            FrameLayout frameLayout2 = new FrameLayout(getContext());
+            this.n1 = frameLayout2;
+            frameLayout2.setClipChildren(false);
+            this.n1.setClipToPadding(false);
+            this.b.addView(this.n1, euh.e(-1, -2, 80));
+        } else {
+            frameLayout.removeAllViews();
+        }
+        this.n1.addView(linearLayout, euh.e(-1, -2, 80));
+        os1 os1Var = this.k1;
+        int i = this.v0;
+        os1Var.setPadding(i, 0, i, 0);
+        ((rs7) this.b).requestLayout();
+    }
+
+    @Override // dz0, android.app.Dialog
+    public final void onBackPressed() {
+        os1 os1Var = this.k1;
+        if (os1Var.getCurrentPosition() <= 0) {
+            super.onBackPressed();
+            return;
+        }
+        for (View view : os1Var.getViewPages()) {
+            if (view != null) {
+                nm.x1(view);
+            }
+        }
+        os1Var.E(os1Var.getCurrentPosition() - 1);
+    }
+
+    @Override // dz0, android.app.Dialog
+    public final void show() {
+        if (!this.m1) {
+            this.m1 = true;
+            this.k1.setAdapter(new jo2(this, (byte) 3));
+        }
+        super.show();
+        Integer num = this.o1;
+        if (num != null) {
+            u0(num.intValue());
+        }
+    }
+
+    @Override // dz0
+    public final boolean z() {
+        return this.k1.getCurrentPosition() == 0;
+    }
+
+    public final void z0(ss7 ss7Var) {
+        this.l1.add(ss7Var);
+        if (this.m1) {
+            os1 os1Var = this.k1;
+            os1Var.D(false);
+            os1Var.n(false);
         }
     }
 }

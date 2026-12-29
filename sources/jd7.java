@@ -1,173 +1,163 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jd7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gj7 b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class jd7 extends FrameLayout implements ax7, rle {
+    public static final gd7 n;
+    public static final gd7 r;
+    public final int a;
+    public final cg0 b;
+    public final bwa c;
+    public final TextView d;
+    public final sd0 e;
+    public final wbb f;
+    public TLObject h;
 
-    public /* synthetic */ jd7(gj7 gj7Var, long j, byte b) {
-        this.a = b;
-        this.b = gj7Var;
-        this.c = j;
+    static {
+        int i = yle.s6;
+        n = new gd7(R.drawable.msg_mini_checks, i);
+        r = new gd7(R.drawable.mini_checklist_done_outline, i);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        long j = this.c;
-        gj7 gj7Var = this.b;
-        switch (b) {
-            case 0:
-                if (tLObject instanceof m6d) {
-                    gj7Var.Z3(j, (m6d) tLObject);
-                    break;
-                }
-                break;
-            case 1:
-                if (tL_error == null) {
-                    gj7Var.f4((ezc) tLObject, false);
-                }
-                if (j != 0) {
-                    gj7Var.getMessagesStorage().v1(j);
-                    break;
-                }
-                break;
-            case 2:
-                if (tL_error == null) {
-                    gj7Var.f4((ezc) tLObject, false);
-                }
-                if (j != 0) {
-                    gj7Var.getMessagesStorage().v1(j);
-                    break;
-                }
-                break;
-            case 3:
-                if (tL_error == null) {
-                    x9d x9dVar = (x9d) tLObject;
-                    gj7Var.d4(x9dVar.pts, -1, x9dVar.pts_count);
-                }
-                if (j != 0) {
-                    gj7Var.getMessagesStorage().v1(j);
-                    break;
-                }
-                break;
-            case 4:
-                if (tL_error == null) {
-                    nm.h3(new af7(gj7Var, tLObject, j));
-                    break;
-                }
-                break;
-            case 5:
-                if (j != 0) {
-                    gj7Var.getMessagesStorage().v1(j);
-                    break;
-                }
-                break;
-            case 6:
-                if (tL_error == null) {
-                    x9d x9dVar2 = (x9d) tLObject;
-                    gj7Var.d4(x9dVar2.pts, -1, x9dVar2.pts_count);
-                }
-                if (j != 0) {
-                    gj7Var.getMessagesStorage().v1(j);
-                    break;
-                }
-                break;
-            case 7:
-                if (j == 0) {
-                    gj7Var.getClass();
-                    break;
-                } else {
-                    gj7Var.getMessagesStorage().v1(j);
-                    break;
-                }
-            case 8:
-                if (j == 0) {
-                    gj7Var.getClass();
-                    break;
-                } else {
-                    gj7Var.getMessagesStorage().v1(j);
-                    break;
-                }
-            case 9:
-                gj7Var.getMessagesStorage().v1(j);
-                break;
-            case 10:
-                if (j != 0) {
-                    gj7Var.getMessagesStorage().v1(j);
-                    break;
-                }
-                break;
-            case 11:
-                if (tL_error == null) {
-                    gj7Var.f4((ezc) tLObject, false);
-                }
-                if (j != 0) {
-                    gj7Var.getMessagesStorage().v1(j);
-                    break;
-                }
-                break;
-            case 12:
-                if (tLObject != null) {
-                    kwb kwbVar = (kwb) tLObject;
-                    gj7 gj7Var2 = this.b;
-                    xl7 messagesStorage = gj7Var2.getMessagesStorage();
-                    int i = kwbVar.onlines;
-                    is3 is3Var = messagesStorage.a;
-                    long j2 = this.c;
-                    is3Var.b(new wj7(messagesStorage, i, j2, (byte) 7));
-                    nm.h3(new ti6((Object) gj7Var2, j2, (Object) kwbVar, (byte) 9));
-                    break;
-                }
-                break;
-            case 13:
-                if (j != 0) {
-                    gj7Var.getMessagesStorage().v1(j);
-                }
-                if (tLObject != null) {
-                    gj7Var.f4((ezc) tLObject, false);
-                    break;
-                }
-                break;
-            case 14:
-                if (tL_error == null) {
-                    gj7Var.getMessagesController().f4((ezc) tLObject, false);
-                    nm.i3(new fh7(gj7Var, j, (byte) 21), 1000L);
-                    break;
-                }
-                break;
-            case 15:
-                if (tL_error != null) {
-                    gj7Var.getClass();
-                    break;
-                } else {
-                    gj7Var.getMessagesController().f4((ezc) tLObject, false);
-                    nm.i3(new fh7(gj7Var, j, (byte) 19), 1000L);
-                    break;
-                }
-            case 16:
-                if (!emb.d(hqb.b, tLObject)) {
-                    if (tL_error != null && tL_error.code == 400) {
-                        gj7Var.j3(0, -j, true);
-                        break;
+    public jd7(Context context) {
+        super(context);
+        this.a = t9f.w0;
+        this.e = new sd0((ule) null);
+        cg0 cg0Var = new cg0(context);
+        this.b = cg0Var;
+        cg0Var.setRoundRadius(nm.M(18.0f));
+        bwa bwaVar = new bwa(context);
+        this.c = bwaVar;
+        bwaVar.setTextSize(16);
+        bwaVar.setEllipsizeByGradient(!fj6.a0);
+        bwaVar.setImportantForAccessibility(2);
+        ane.W(bwaVar, yle.y8, null);
+        bwaVar.setGravity(fj6.a0 ? 5 : 3);
+        this.f = new wbb(this);
+        bwaVar.setDrawablePadding(nm.M(3.0f));
+        TextView textView = new TextView(context);
+        this.d = textView;
+        textView.setTextSize(1, 13.0f);
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        ane.X(textView, yle.s6, null);
+        textView.setGravity(fj6.a0 ? 5 : 3);
+        if (fj6.a0) {
+            addView(cg0Var, euh.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
+            addView(bwaVar, euh.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
+            addView(textView, euh.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
+        } else {
+            addView(cg0Var, euh.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
+            addView(bwaVar, euh.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
+            addView(textView, euh.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
+        }
+    }
+
+    public final void a(TLObject tLObject, int i, boolean z) {
+        this.h = tLObject;
+        an b = this.f.b(tLObject, yle.v0(null, yle.t9, false), false);
+        bwa bwaVar = this.c;
+        bwaVar.i(b);
+        if (tLObject != null) {
+            sd0 sd0Var = this.e;
+            sd0Var.q(tLObject);
+            this.b.m(au5.m(this.a, 1, tLObject), "50_50", sd0Var, tLObject);
+            bwaVar.l(jx2.p(tLObject), false);
+        }
+        TextView textView = this.d;
+        if (i <= 0) {
+            textView.setVisibility(8);
+            bwaVar.setTranslationY(nm.M(9.0f));
+        } else {
+            textView.setText(TextUtils.concat((z ? r : n).a(getContext(), null), fj6.O(i)));
+            textView.setVisibility(0);
+            bwaVar.setTranslationY(0.0f);
+        }
+    }
+
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(yle.t9));
+    }
+
+    @Override // ax7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ex7.v5) {
+            k2d k2dVar = (k2d) objArr[0];
+            TLObject tLObject = this.h;
+            k2d k2dVar2 = tLObject instanceof k2d ? (k2d) tLObject : null;
+            if (k2dVar2 == null || k2dVar == null || k2dVar2.id != k2dVar.id) {
+                return;
+            }
+            this.h = k2dVar;
+            this.c.i(this.f.b(k2dVar, yle.v0(null, yle.t9, false), true));
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.a.a();
+        ex7.f(this.a).b(this, ex7.v5);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.a.b();
+        ex7.f(this.a).n(this, ex7.v5);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        String a0 = fj6.a0("AccDescrPersonHasSeen", null, 2131754807, this.c.getText());
+        TextView textView = this.d;
+        if (textView.getVisibility() == 0) {
+            StringBuilder l = h50.l(a0, " ");
+            l.append((Object) textView.getText());
+            a0 = l.toString();
+        }
+        accessibilityNodeInfo.setText(a0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(48.0f), TLObject.FLAG_30));
+    }
+
+    @Override // rle
+    public final void updateColors() {
+        wbb wbbVar = this.f;
+        if (wbbVar != null) {
+            try {
+                an anVar = wbbVar.a;
+                if (anVar != null) {
+                    int v0 = yle.v0(null, yle.t9, false);
+                    Integer num = anVar.J;
+                    if (num == null || num.intValue() == v0) {
+                        return;
                     }
-                } else {
-                    long j3 = -j;
-                    if (gj7Var.P0(j3) == null) {
-                        gj7Var.j3(0, j3, true);
-                        break;
+                    anVar.k(Integer.valueOf(v0));
+                    bwa bwaVar = this.c;
+                    if (bwaVar != null) {
+                        bwaVar.invalidate();
                     }
                 }
-                break;
-            default:
-                nm.h3(new af7(gj7Var, j, tLObject));
-                break;
+            } catch (Exception e) {
+                ug4.g(e, true);
+            }
         }
     }
 }

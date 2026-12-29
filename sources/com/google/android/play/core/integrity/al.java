@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class al implements b2g {
-    private final f2g a;
-    private final f2g b;
-    private final f2g c;
+public final class al implements v5g {
+    private final z5g a;
+    private final z5g b;
+    private final z5g c;
 
-    public al(f2g f2gVar, f2g f2gVar2, f2g f2gVar3, f2g f2gVar4) {
-        this.a = f2gVar;
-        this.b = f2gVar2;
-        this.c = f2gVar3;
+    public al(z5g z5gVar, z5g z5gVar2, z5g z5gVar3, z5g z5gVar4) {
+        this.a = z5gVar;
+        this.b = z5gVar2;
+        this.c = z5gVar3;
     }
 
-    @Override // f2g
+    @Override // z5g
     public final /* bridge */ /* synthetic */ Object a() {
-        return new aj((Context) this.a.a(), (a3g) this.b.a(), ((au) this.c).a(), new i());
+        return new aj((Context) this.a.a(), (u6g) this.b.a(), ((au) this.c).a(), new i());
     }
 }

@@ -2,57 +2,25 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class esc extends dsc {
-    int flags;
+public final class esc extends dsc {
+    public int permille;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "storyViews";
+        return "starGiftAttributeRarity";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.has_viewers = TLObject.hasFlag(readInt32, 2);
-        this.views_count = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.forwards_count = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.reactions = Vector.deserialize(inputSerializedData, new wbe((byte) 20), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.reactions_count = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.recent_viewers = Vector.deserializeLong(inputSerializedData, z);
-        }
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.permille = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1923523370);
-        int flag = TLObject.setFlag(this.flags, 2, this.has_viewers);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.views_count);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt32(this.forwards_count);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serialize(outputSerializedData, this.reactions);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.reactions_count);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serializeLong(outputSerializedData, this.recent_viewers);
-        }
+        outputSerializedData.writeInt32(910391095);
+        outputSerializedData.writeInt32(this.permille);
     }
 }

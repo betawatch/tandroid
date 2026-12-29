@@ -1,44 +1,83 @@
 // default package
 
-import android.content.Context;
+import android.os.SystemClock;
 import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class y0f extends g4a {
-    public final /* synthetic */ g1f f;
+public final class y0f implements xp3 {
+    public final /* synthetic */ Integer a;
+    public final /* synthetic */ dc7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y0f(g1f g1fVar, Context context, wie wieVar) {
-        super(context, 14.0f, wieVar);
-        this.f = g1fVar;
+    public y0f(Integer num, dc7 dc7Var, int i, long j, long j2) {
+        this.a = num;
+        this.b = dc7Var;
+        this.c = i;
+        this.d = j;
+        this.e = j2;
     }
 
-    @Override // g4a
-    public final void a(String str) {
-        zcb zcbVar = this.f.w;
-        ycb ycbVar = zcbVar.W;
-        int i = zcbVar.c;
-        if (zcbVar.R != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(zcbVar.R, true);
-            zcbVar.R = 0;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // xp3
+    public final void a(String str, int[] iArr, boolean z) {
+        if (z) {
+            HashMap hashMap = a1f.V;
+            Integer num = this.a;
+            hashMap.remove(num);
+            a1f.U.remove(num);
         }
-        if (zcbVar.S != 0) {
-            ConnectionsManager.getInstance(i).cancelRequest(zcbVar.S, true);
-            zcbVar.S = 0;
+        dc7 dc7Var = this.b;
+        if (str == null) {
+            a1f.r(dc7Var);
+            return;
+        }
+        TLRPC.Message message = dc7Var.k;
+        if (z) {
+            nm.i3(new tf(dc7Var, message, str, iArr, this.c, this.d, (byte) 7), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
+            return;
         }
         if (TextUtils.isEmpty(str)) {
-            zcbVar.V = null;
-            zcbVar.J.clear();
-            zcbVar.M.clear();
-            zcbVar.I.clear();
-            zcbVar.e.p(false);
-            zcbVar.f();
-        } else {
-            zcbVar.V = str.toLowerCase();
+            return;
         }
-        nm.r(ycbVar);
-        nm.i3(ycbVar, 300L);
+        message.voiceTranscription = str;
+        message.voiceTranscriptionWords = iArr;
+        message.voiceTranscriptionLocal = true;
+        message.voiceTranscriptionFinal = false;
+        message.voiceTranscriptionOpen = true;
+        a1f.u(dc7Var);
+        ex7.f(this.c).k(ex7.C1, dc7Var, null, null, Boolean.TRUE, Boolean.FALSE);
+    }
+
+    public final void b(boolean z, String str, long j, long j2) {
+        xd1 xd1Var;
+        dc7 dc7Var = this.b;
+        Integer valueOf = Integer.valueOf(a1f.v(dc7Var));
+        if (!z) {
+            a1f.q(valueOf);
+            return;
+        }
+        if (a1f.U.containsKey(valueOf)) {
+            a1f.W.put(valueOf, dc7Var);
+            xd1 xd1Var2 = a1f.X;
+            if (xd1Var2 == null) {
+                e T = LaunchActivity.T();
+                if (T == null || T.getContext() == null) {
+                    return;
+                }
+                xd1 xd1Var3 = new xd1(T, str, new uua((byte) 13));
+                a1f.X = xd1Var3;
+                xd1Var = xd1Var3;
+            } else {
+                xd1Var = xd1Var2;
+            }
+            xd1Var.f(j, j2, true);
+        }
     }
 }

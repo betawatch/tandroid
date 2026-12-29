@@ -1,46 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class pme {
-    public static final ome Companion = new ome();
-    public final long a;
-    public final long b;
-    public final long c;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-    public /* synthetic */ pme(int i, long j, long j2, long j3) {
-        if (1 != (i & 1)) {
-            xuh.a(i, 1, nme.a.d());
-            throw null;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class pme extends fje {
+    public int H;
+    public float I;
+    public ValueAnimator J;
+    public Layout x;
+    public float y;
+
+    public final void d(String str, boolean z) {
+        ValueAnimator valueAnimator = this.J;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.J = null;
         }
-        this.a = j;
-        this.b = (i & 2) == 0 ? j * 1000 : j2;
-        if ((i & 4) == 0) {
-            this.c = j / 1000;
-        } else {
-            this.c = j3;
+        if (!z || getHeight() <= 0 || getTextView().getLayout() == null || TextUtils.equals(str, getText())) {
+            this.x = null;
+            this.H = -1;
+            this.I = 1.0f;
+            getTextView().setAlpha(1.0f);
+            setText(str);
+            return;
         }
+        this.x = getTextView().getLayout();
+        this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
+        this.H = getHeight();
+        this.I = 0.0f;
+        setText(str);
+        getTextView().setAlpha(0.0f);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.J = ofFloat;
+        ofFloat.setDuration(420L);
+        this.J.setInterpolator(le7.O);
+        this.J.addUpdateListener(new jib(this, (byte) 6));
+        this.J.addListener(new eza(this, (byte) 14));
+        this.J.start();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Layout layout = this.x;
+        if (layout == null || this.I >= 1.0f) {
+            return;
         }
-        return (obj instanceof pme) && this.a == ((pme) obj).a;
+        TextPaint paint = layout.getPaint();
+        int alpha = paint.getAlpha();
+        paint.setAlpha((int) ((1.0f - this.I) * alpha));
+        canvas.save();
+        canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
+        this.x.draw(canvas);
+        canvas.restore();
+        paint.setAlpha(alpha);
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public pme(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
+    @Override // fje, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.H >= 0) {
+            setMeasuredDimension(getMeasuredWidth(), Math.round(nm.Y1(this.I, this.H, getMeasuredHeight())));
+        }
     }
 }

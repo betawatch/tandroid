@@ -1,40 +1,39 @@
 // default package
 
-import org.telegram.ui.FiltersSetupActivity;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class om3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ qm3 b;
-    public final /* synthetic */ ni7 c;
-    public final /* synthetic */ boolean d;
+public final class om3 extends cl4 {
+    public final /* synthetic */ an3 L0;
 
-    public /* synthetic */ om3(qm3 qm3Var, ni7 ni7Var, boolean z) {
-        this.b = qm3Var;
-        this.c = ni7Var;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public om3(an3 an3Var, Context context, ule uleVar) {
+        super(context, uleVar);
+        this.L0 = an3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        ni7 ni7Var = this.c;
-        qm3 qm3Var = this.b;
-        switch (b) {
-            case 0:
-                qm3Var.b.presentFragment(z ? new FiltersSetupActivity() : new hk4(ni7Var, null));
-                break;
-            default:
-                qm3Var.b.getMessagesController().d5(ni7Var, !z);
-                break;
+    @Override // cl4
+    public final void g() {
+        an3 an3Var = this.L0;
+        if (an3Var.getMessagesController().R3()) {
+            return;
         }
+        try {
+            performHapticFeedback(3, 1);
+        } catch (Exception unused) {
+        }
+        o41 J = v41.b0(an3Var).J(R.raw.filter_reorder, nm.X2(fj6.a0(null, null, 2131748580, fj6.M0(2131750730, null))), fj6.M0(2131746566, null), 5000, false, new fd3(this, (byte) 13));
+        J.k(true);
+        an3Var.t3 = J;
     }
 
-    public /* synthetic */ om3(qm3 qm3Var, boolean z, ni7 ni7Var) {
-        this.b = qm3Var;
-        this.d = z;
-        this.c = ni7Var;
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        this.L0.s3 = false;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

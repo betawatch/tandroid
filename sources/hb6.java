@@ -1,79 +1,24 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import sun.misc.Unsafe;
+import android.content.Context;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class hb6 extends kz2 implements gh3 {
-    public static final /* synthetic */ AtomicIntegerFieldUpdater n = AtomicIntegerFieldUpdater.newUpdater(hb6.class, "runningWorkers$volatile");
-    public static final /* synthetic */ long r = ny.a.objectFieldOffset(hb6.class.getDeclaredField("runningWorkers$volatile"));
-    public final /* synthetic */ gh3 c;
-    public final kz2 d;
-    public final int e;
-    public final sk6 f;
-    public final Object h;
-    private volatile /* synthetic */ int runningWorkers$volatile;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class hb6 extends LimitPreviewView {
+    public final /* synthetic */ ib6 t0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hb6(kz2 kz2Var, int i) {
-        gh3 gh3Var = kz2Var instanceof gh3 ? (gh3) kz2Var : null;
-        this.c = gh3Var == null ? qd3.a : gh3Var;
-        this.d = kz2Var;
-        this.e = i;
-        this.f = new sk6();
-        this.h = new Object();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hb6(ib6 ib6Var, Context context, int i, int i2, int i3, float f, ule uleVar) {
+        super(context, i, i2, i3, f, uleVar);
+        this.t0 = ib6Var;
     }
 
-    @Override // gh3
-    public final ts3 a(long j, tne tneVar, hz2 hz2Var) {
-        return this.c.a(j, tneVar, hz2Var);
-    }
-
-    @Override // gh3
-    public final void b(long j, lc1 lc1Var) {
-        this.c.b(j, lc1Var);
-    }
-
-    @Override // kz2
-    public final void d(hz2 hz2Var, Runnable runnable) {
-        this.f.a(runnable);
-        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-        Unsafe unsafe = ny.a;
-        long j = r;
-        if (unsafe.getIntVolatile(this, j) < this.e) {
-            synchronized (this.h) {
-                if (unsafe.getIntVolatile(this, j) >= this.e) {
-                    return;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-                Runnable i = i();
-                if (i != null) {
-                    this.d.d(this, new zng(this, i, false, (byte) 6));
-                }
-            }
+    @Override // android.view.View
+    public final void invalidate() {
+        if (this.t0.e.Z1) {
+            return;
         }
-    }
-
-    public final Runnable i() {
-        while (true) {
-            Runnable runnable = (Runnable) this.f.d();
-            if (runnable != null) {
-                return runnable;
-            }
-            synchronized (this.h) {
-                AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = n;
-                atomicIntegerFieldUpdater.decrementAndGet(this);
-                if (this.f.c() == 0) {
-                    return null;
-                }
-                atomicIntegerFieldUpdater.incrementAndGet(this);
-            }
-        }
-    }
-
-    @Override // kz2
-    public final String toString() {
-        return this.d + ".limitedParallelism(" + this.e + ')';
+        super.invalidate();
     }
 }

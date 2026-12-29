@@ -1,151 +1,128 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class jz8 extends hl8 {
-    public final /* synthetic */ ProfileActivity a;
+public final /* synthetic */ class jz8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public jz8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    public /* synthetic */ jz8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // hl8, nl8
-    public final void F() {
-        this.a.i0.getImageReceiver().t0(true, true);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00a2  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00f3  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0115  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x012c  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x012e  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0118  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x00f6  */
-    /* JADX WARN: Type inference failed for: r12v8, types: [cg0] */
-    @Override // hl8, nl8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        boolean z3;
-        ye5 ye5Var;
-        int i2;
-        boolean z4;
-        long j;
-        ye5 ye5Var2;
-        ye5 ye5Var3;
-        r19 r19Var;
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
-        if (fileLocation != null) {
-            ProfileActivity profileActivity = this.a;
-            if (profileActivity.b0.getScaleX() <= 0.96f || !z2) {
-                if (profileActivity.h1 != 0) {
-                    TLRPC.FileLocation fileLocation2 = null;
-                    boolean z5 = false;
-                    z3 = fileLocation2 == null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id;
-                    ye5Var = profileActivity.r0;
-                    if (ye5Var != null) {
-                        int realCount = ye5Var.getRealCount();
-                        i2 = 0;
-                        while (i2 < realCount) {
-                            yt5 G = profileActivity.r0.G(i2);
-                            if (G != null && (tL_fileLocationToBeDeprecated = G.f) != null && tL_fileLocationToBeDeprecated.local_id == fileLocation.local_id && tL_fileLocationToBeDeprecated.volume_id == fileLocation.volume_id && G.a == fileLocation.dc_id) {
-                                z3 = true;
-                                break;
-                            }
-                            i2++;
-                        }
-                    }
-                    i2 = -1;
-                    if (z3) {
-                        yy8 yy8Var = profileActivity.i0;
-                        if (i2 >= 0 && (ye5Var2 = profileActivity.r0) != null && ye5Var2.getVisibility() == 0) {
-                            if (i2 != profileActivity.r0.getRealPosition() && (r19Var = (ye5Var3 = profileActivity.r0).H0) != null) {
-                                ye5Var3.x(r19Var.j() + i2, false);
-                            }
-                            ?? currentItemView = profileActivity.r0.getCurrentItemView();
-                            if (currentItemView != 0) {
-                                yy8Var = currentItemView;
-                                z4 = true;
-                                int[] iArr = new int[2];
-                                yy8Var.getLocationInWindow(iArr);
-                                ol8 ol8Var = new ol8();
-                                ol8Var.b = iArr[0];
-                                ol8Var.c = iArr[1];
-                                ol8Var.d = yy8Var;
-                                ImageReceiver imageReceiver = yy8Var.getImageReceiver();
-                                ol8Var.a = imageReceiver;
-                                j = profileActivity.h1;
-                                if (j == 0) {
-                                    ol8Var.f = j;
-                                } else {
-                                    long j2 = profileActivity.i1;
-                                    if (j2 != 0) {
-                                        ol8Var.f = -j2;
-                                    }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                if (profileActivity.s.getTag() == null) {
+                    profileActivity.u3();
+                    break;
+                }
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.o7;
+                profileActivity.finishPreviewFragment();
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.o7;
+                profileActivity.c4();
+                break;
+            case 3:
+                RectF rectF4 = ProfileActivity.o7;
+                l2d l2dVar = profileActivity.z2;
+                if (l2dVar != null && l2dVar.wallet_card != null && profileActivity.getParentActivity() != null) {
+                    profileActivity.showDialog(new b69(profileActivity, profileActivity.g0, profileActivity.getMessagesController().b2(Long.valueOf(profileActivity.h1)), profileActivity.z2.wallet_card));
+                    break;
+                }
+                break;
+            case 4:
+                RectF rectF5 = ProfileActivity.o7;
+                profileActivity.P2();
+                break;
+            case 5:
+                RectF rectF6 = ProfileActivity.o7;
+                Bundle bundle = new Bundle();
+                bundle.putLong("chat_id", profileActivity.i1);
+                bundle.putLong("user_id", profileActivity.h1);
+                profileActivity.presentFragment(new ba9(bundle));
+                break;
+            case 6:
+                RectF rectF7 = ProfileActivity.o7;
+                profileActivity.f3();
+                break;
+            case 7:
+                RectF rectF8 = ProfileActivity.o7;
+                profileActivity.b4();
+                break;
+            case 8:
+                RectF rectF9 = ProfileActivity.o7;
+                profileActivity.b4();
+                break;
+            case 9:
+                RectF rectF10 = ProfileActivity.o7;
+                if (profileActivity.getParentLayout() != null && profileActivity.getParentLayout().getFragmentStack() != null) {
+                    int i = 0;
+                    while (i < profileActivity.getParentLayout().getFragmentStack().size()) {
+                        e eVar = (e) profileActivity.getParentLayout().getFragmentStack().get(i);
+                        if (eVar instanceof an3) {
+                            an3 an3Var = (an3) eVar;
+                            ul3 ul3Var = an3Var.K3;
+                            if (ul3Var != null) {
+                                e fragment = ul3Var.getFragment();
+                                if ((fragment instanceof xxe) && (-((xxe) fragment).a) == profileActivity.a()) {
+                                    an3Var.K3.a();
                                 }
-                                ol8Var.e = imageReceiver.o();
-                                ol8Var.g = -1L;
-                                ol8Var.h = yy8Var.getImageReceiver().y();
-                                ol8Var.k = !z4 ? 1.0f : profileActivity.b0.getScaleX();
-                                ol8Var.p = profileActivity.h1 != profileActivity.getUserConfig().n;
-                                if (!z4 && profileActivity.b0.getScaleX() > 0.96f) {
-                                    z5 = true;
-                                }
-                                ol8Var.r = z5;
-                                ol8Var.s = z4;
-                                return ol8Var;
+                            }
+                        } else if (eVar instanceof yv1) {
+                            if (((yv1) eVar).a() == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if (eVar instanceof xxe) {
+                            if ((-((xxe) eVar).a) == profileActivity.a()) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
+                            }
+                        } else if ((eVar instanceof ProfileActivity) && eVar != profileActivity) {
+                            ProfileActivity profileActivity2 = (ProfileActivity) eVar;
+                            if (profileActivity2.a() == profileActivity.a() && profileActivity2.t1) {
+                                ((ActionBarLayout) profileActivity.getParentLayout()).c0(eVar, false);
+                                i--;
                             }
                         }
-                        z4 = false;
-                        int[] iArr2 = new int[2];
-                        yy8Var.getLocationInWindow(iArr2);
-                        ol8 ol8Var2 = new ol8();
-                        ol8Var2.b = iArr2[0];
-                        ol8Var2.c = iArr2[1];
-                        ol8Var2.d = yy8Var;
-                        ImageReceiver imageReceiver2 = yy8Var.getImageReceiver();
-                        ol8Var2.a = imageReceiver2;
-                        j = profileActivity.h1;
-                        if (j == 0) {
-                        }
-                        ol8Var2.e = imageReceiver2.o();
-                        ol8Var2.g = -1L;
-                        ol8Var2.h = yy8Var.getImageReceiver().y();
-                        ol8Var2.k = !z4 ? 1.0f : profileActivity.b0.getScaleX();
-                        ol8Var2.p = profileActivity.h1 != profileActivity.getUserConfig().n;
-                        if (!z4) {
-                            z5 = true;
-                        }
-                        ol8Var2.r = z5;
-                        ol8Var2.s = z4;
-                        return ol8Var2;
-                    }
-                } else {
-                    TLRPC.FileLocation fileLocation22 = null;
-                    boolean z52 = false;
-                    if (fileLocation22 == null) {
-                    }
-                    ye5Var = profileActivity.r0;
-                    if (ye5Var != null) {
-                    }
-                    i2 = -1;
-                    if (z3) {
+                        i++;
                     }
                 }
-            }
+                profileActivity.M1 = (byte) 0;
+                Bundle bundle2 = new Bundle();
+                bundle2.putLong("chat_id", profileActivity.i1);
+                HashSet hashSet = xxe.v1;
+                profileActivity.presentFragment(xxe.N0(profileActivity.getMessagesController(), profileActivity.getMessagesStorage(), bundle2));
+                break;
+            case 10:
+                RectF rectF11 = ProfileActivity.o7;
+                profileActivity.W2();
+                break;
+            case 11:
+                RectF rectF12 = ProfileActivity.o7;
+                profileActivity.a4();
+                break;
+            default:
+                RectF rectF13 = ProfileActivity.o7;
+                profileActivity.t3(view);
+                break;
         }
-        return null;
-    }
-
-    @Override // hl8, nl8
-    public final void g(String str, String str2, boolean z) {
-        this.a.u0.p(str, str2, z);
     }
 }

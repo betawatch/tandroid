@@ -1,35 +1,25 @@
 // default package
 
-import android.animation.ValueAnimator;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xj3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yj3 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class xj3 extends la {
+    public final long c;
 
-    public /* synthetic */ xj3(yj3 yj3Var, byte b) {
-        this.a = b;
-        this.b = yj3Var;
+    public xj3(long j) {
+        super(0, false);
+        this.c = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        yj3 yj3Var = this.b;
-        switch (b) {
-            case 0:
-                ql3 ql3Var = yj3Var.f0;
-                ValueAnimator valueAnimator = ql3Var.n0;
-                if (valueAnimator != null) {
-                    valueAnimator.start();
-                }
-                ql3Var.o0 = null;
-                break;
-            default:
-                yj3Var.x = false;
-                yj3Var.invalidate();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return (obj instanceof xj3) && this.c == ((xj3) obj).c;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.c));
     }
 }

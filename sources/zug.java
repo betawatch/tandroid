@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class zug {
-    public static final sug a;
-    public static final sug b;
+public final class zug implements s08 {
+    public static final zug a = new zug();
 
     static {
-        sug sugVar = null;
-        try {
-            sugVar = (sug) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = sugVar;
-        b = new sug();
+        throw null;
     }
 }

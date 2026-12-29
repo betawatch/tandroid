@@ -1,74 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.media.MediaDescription;
-import android.net.Uri;
-import android.os.Bundle;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ty6 {
-    public static MediaDescription a(MediaDescription.Builder builder) {
-        return builder.build();
+public final /* synthetic */ class ty6 implements Runnable {
+    public final /* synthetic */ zz6 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ byte c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ ty6(zz6 zz6Var, long j, int i) {
+        this.a = zz6Var;
+        this.b = j;
+        this.c = i;
     }
 
-    public static MediaDescription.Builder b() {
-        return new MediaDescription.Builder();
-    }
-
-    public static CharSequence c(MediaDescription mediaDescription) {
-        return mediaDescription.getDescription();
-    }
-
-    public static Bundle d(MediaDescription mediaDescription) {
-        return mediaDescription.getExtras();
-    }
-
-    public static Bitmap e(MediaDescription mediaDescription) {
-        return mediaDescription.getIconBitmap();
-    }
-
-    public static Uri f(MediaDescription mediaDescription) {
-        return mediaDescription.getIconUri();
-    }
-
-    public static String g(MediaDescription mediaDescription) {
-        return mediaDescription.getMediaId();
-    }
-
-    public static CharSequence h(MediaDescription mediaDescription) {
-        return mediaDescription.getSubtitle();
-    }
-
-    public static CharSequence i(MediaDescription mediaDescription) {
-        return mediaDescription.getTitle();
-    }
-
-    public static void j(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
-    }
-
-    public static void k(MediaDescription.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
-
-    public static void l(MediaDescription.Builder builder, Bitmap bitmap) {
-        builder.setIconBitmap(bitmap);
-    }
-
-    public static void m(MediaDescription.Builder builder, Uri uri) {
-        builder.setIconUri(uri);
-    }
-
-    public static void n(MediaDescription.Builder builder, String str) {
-        builder.setMediaId(str);
-    }
-
-    public static void o(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setSubtitle(charSequence);
-    }
-
-    public static void p(MediaDescription.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
+    @Override // java.lang.Runnable
+    public final void run() {
+        zz6 zz6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        try {
+            SQLiteDatabase sQLiteDatabase = zz6Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
     }
 }

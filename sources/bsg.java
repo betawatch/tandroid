@@ -1,25 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class bsg {
-    public static org a(Object obj, Object obj2) {
-        org orgVar = (org) obj;
-        org orgVar2 = (org) obj2;
-        if (!orgVar2.isEmpty()) {
-            if (!orgVar.a) {
-                if (orgVar.isEmpty()) {
-                    orgVar = new org();
-                } else {
-                    org orgVar3 = new org(orgVar);
-                    orgVar3.a = true;
-                    orgVar = orgVar3;
-                }
-            }
-            orgVar.b();
-            if (!orgVar2.isEmpty()) {
-                orgVar.putAll(orgVar2);
-            }
+public final class bsg implements s08 {
+    public static final bsg a = new bsg();
+
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return orgVar;
+        throw null;
     }
 }

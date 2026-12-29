@@ -1,108 +1,94 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import j$.util.Objects;
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.graphics.Color;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class no2 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public Object c;
-    public final /* synthetic */ ViewGroup d;
+public final class no2 extends FrameLayout {
+    public final TextView a;
+    public final ko2 b;
+    public final EditTextBoldCursor c;
+    public byte d;
+    public boolean e;
+    public final /* synthetic */ qo2 f;
 
-    public no2(oo2 oo2Var) {
-        this.a = (byte) 0;
-        this.d = oo2Var;
-        this.b = Pattern.compile("^[0-9a-fA-F]*$");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public no2(qo2 qo2Var, Context context) {
+        super(context);
+        this.f = qo2Var;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-1711276033);
+        textView.setTextSize(1, 14.0f);
+        textView.setTypeface(nm.o());
+        addView(textView, euh.d(-2, -2.0f, 3, 8.0f, 0.0f, 8.0f, 0.0f));
+        ko2 ko2Var = new ko2(qo2Var, context);
+        this.b = ko2Var;
+        addView(ko2Var, euh.d(-1, -1.0f, 3, 0.0f, 16.0f, 78.0f, 0.0f));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.c = editTextBoldCursor;
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setBackground(yle.Z(nm.M(10.0f), 436207615));
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setTextColor(-1);
+        editTextBoldCursor.setGravity(17);
+        editTextBoldCursor.setSingleLine();
+        editTextBoldCursor.setImeOptions(6);
+        editTextBoldCursor.setImeActionLabel(fj6.M0(2131751277, null), 6);
+        byte b = 2;
+        editTextBoldCursor.setInputType(2);
+        editTextBoldCursor.setTypeface(nm.o());
+        editTextBoldCursor.addTextChangedListener(new q00(this));
+        editTextBoldCursor.setOnFocusChangeListener(new lu0(this, b));
+        editTextBoldCursor.setOnEditorActionListener(new xi(b));
+        addView(editTextBoldCursor, euh.e(72, 36, 85));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00d4  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        long parseLong;
-        int i;
-        byte b = this.a;
-        ViewGroup viewGroup = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                oo2 oo2Var = (oo2) viewGroup;
-                po2 po2Var = oo2Var.f;
-                EditTextBoldCursor editTextBoldCursor = oo2Var.d;
-                if (!oo2Var.e && ((String) this.c) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.c).toString(), editable.toString())) {
-                    String obj2 = editable.toString();
-                    if (obj2.length() > 8) {
-                        editTextBoldCursor.setText(obj2.substring(2, 8).toUpperCase());
-                        editTextBoldCursor.setSelection(8);
-                        break;
-                    } else if (((Pattern) obj).matcher(editable).find()) {
-                        int length = obj2.length();
-                        if (length != 3) {
-                            if (length == 6) {
-                                i = ((int) Long.parseLong(obj2, 16)) - 16777216;
-                            } else if (length != 8) {
-                                i = po2Var.o1;
-                            } else {
-                                parseLong = Long.parseLong(obj2, 16);
-                            }
-                            if (i == po2Var.o1) {
-                                po2Var.A0(i, 5);
-                                break;
-                            }
-                        } else {
-                            parseLong = Long.parseLong("FF" + obj2.charAt(0) + obj2.charAt(0) + obj2.charAt(1) + obj2.charAt(1) + obj2.charAt(2) + obj2.charAt(2), 16);
-                        }
-                        i = (int) parseLong;
-                        if (i == po2Var.o1) {
-                        }
-                    }
-                }
-                break;
-            default:
-                ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
-                ((uw6) this.c).run();
-                ((bm3) viewGroup).scrollTo(0, 0);
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(int i) {
+        this.d = i;
+        this.b.c = i;
+        TextView textView = this.a;
+        if (i == 0) {
+            textView.setText(fj6.M0(2131747196, null).toUpperCase());
+        } else if (i == 1) {
+            textView.setText(fj6.M0(2131747198, null).toUpperCase());
+        } else if (i == 2) {
+            textView.setText(fj6.M0(2131747199, null).toUpperCase());
         }
+        b();
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                this.c = charSequence.toString();
-                break;
+    public final void b() {
+        this.e = true;
+        ko2 ko2Var = this.b;
+        ko2Var.d = so2.p(ko2Var.e.o1, ex7.d4);
+        ko2Var.a();
+        ko2Var.invalidate();
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        int selectionStart = editTextBoldCursor.getSelectionStart();
+        int selectionEnd = editTextBoldCursor.getSelectionEnd();
+        byte b = this.d;
+        qo2 qo2Var = this.f;
+        if (b == 0) {
+            editTextBoldCursor.setText(String.valueOf(Color.red(qo2Var.o1)));
+        } else if (b == 1) {
+            editTextBoldCursor.setText(String.valueOf(Color.green(qo2Var.o1)));
+        } else if (b == 2) {
+            editTextBoldCursor.setText(String.valueOf(Color.blue(qo2Var.o1)));
         }
+        editTextBoldCursor.setSelection(selectionStart, selectionEnd);
+        this.e = false;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public no2(ImageView imageView, uw6 uw6Var, bm3 bm3Var) {
-        this.a = (byte) 1;
-        this.b = imageView;
-        this.c = uw6Var;
-        this.d = bm3Var;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(52.0f), TLObject.FLAG_30));
     }
 }

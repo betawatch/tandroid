@@ -5,9 +5,9 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.util.Log;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class FlagProviderImpl extends upg {
+public class FlagProviderImpl extends ptg {
     public boolean a;
     public SharedPreferences b;
 
@@ -16,7 +16,7 @@ public class FlagProviderImpl extends upg {
         this.a = false;
     }
 
-    @Override // fvg
+    @Override // azg
     public boolean getBooleanFlagValue(String str, boolean z, int i) {
         if (!this.a) {
             return z;
@@ -24,7 +24,7 @@ public class FlagProviderImpl extends upg {
         SharedPreferences sharedPreferences = this.b;
         Boolean valueOf = Boolean.valueOf(z);
         try {
-            valueOf = (Boolean) o4i.a(new b7g(sharedPreferences, str, valueOf, (byte) 0));
+            valueOf = (Boolean) g8i.a(new vag(sharedPreferences, str, valueOf, (byte) 0));
         } catch (Exception e) {
             String valueOf2 = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf2.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf2) : new String("Flag value not available, returning default: "));
@@ -32,7 +32,7 @@ public class FlagProviderImpl extends upg {
         return valueOf.booleanValue();
     }
 
-    @Override // fvg
+    @Override // azg
     public int getIntFlagValue(String str, int i, int i2) {
         if (!this.a) {
             return i;
@@ -40,7 +40,7 @@ public class FlagProviderImpl extends upg {
         SharedPreferences sharedPreferences = this.b;
         Integer valueOf = Integer.valueOf(i);
         try {
-            valueOf = (Integer) o4i.a(new b7g(sharedPreferences, str, valueOf, (byte) 4));
+            valueOf = (Integer) g8i.a(new vag(sharedPreferences, str, valueOf, (byte) 4));
         } catch (Exception e) {
             String valueOf2 = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf2.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf2) : new String("Flag value not available, returning default: "));
@@ -48,7 +48,7 @@ public class FlagProviderImpl extends upg {
         return valueOf.intValue();
     }
 
-    @Override // fvg
+    @Override // azg
     public long getLongFlagValue(String str, long j, int i) {
         if (!this.a) {
             return j;
@@ -56,7 +56,7 @@ public class FlagProviderImpl extends upg {
         SharedPreferences sharedPreferences = this.b;
         Long valueOf = Long.valueOf(j);
         try {
-            valueOf = (Long) o4i.a(new b7g(sharedPreferences, str, valueOf, (byte) 5));
+            valueOf = (Long) g8i.a(new vag(sharedPreferences, str, valueOf, (byte) 5));
         } catch (Exception e) {
             String valueOf2 = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf2.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf2) : new String("Flag value not available, returning default: "));
@@ -64,13 +64,13 @@ public class FlagProviderImpl extends upg {
         return valueOf.longValue();
     }
 
-    @Override // fvg
+    @Override // azg
     public String getStringFlagValue(String str, String str2, int i) {
         if (!this.a) {
             return str2;
         }
         try {
-            return (String) o4i.a(new b7g(this.b, str, str2, (byte) 6));
+            return (String) g8i.a(new vag(this.b, str, str2, (byte) 6));
         } catch (Exception e) {
             String valueOf = String.valueOf(e.getMessage());
             Log.w("FlagDataUtils", valueOf.length() != 0 ? "Flag value not available, returning default: ".concat(valueOf) : new String("Flag value not available, returning default: "));
@@ -78,14 +78,14 @@ public class FlagProviderImpl extends upg {
         }
     }
 
-    @Override // fvg
-    public void init(nr5 nr5Var) {
-        Context context = (Context) oz7.U(nr5Var);
+    @Override // azg
+    public void init(pr5 pr5Var) {
+        Context context = (Context) u08.U(pr5Var);
         if (this.a) {
             return;
         }
         try {
-            this.b = x5i.a(context.createPackageContext("com.google.android.gms", 0));
+            this.b = o9i.a(context.createPackageContext("com.google.android.gms", 0));
             this.a = true;
         } catch (PackageManager.NameNotFoundException unused) {
         } catch (Exception e) {

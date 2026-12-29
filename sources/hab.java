@@ -1,32 +1,30 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class hab {
-    public final String a;
-    public final String b;
-    public final iab c;
+public final class hab extends xy2 {
+    public iab a;
+    public gr4 b;
+    public jab c;
+    public i26 d;
+    public Object e;
+    public /* synthetic */ Object f;
+    public final /* synthetic */ iab h;
+    public int n;
 
-    public hab(String str, String str2, iab iabVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = iabVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hab(iab iabVar, wy2 wy2Var) {
+        super(wy2Var);
+        this.h = iabVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof hab)) {
-            return false;
-        }
-        hab habVar = (hab) obj;
-        return this.a.equals(habVar.a) && this.b.equals(habVar.b) && this.c.equals(habVar.c);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= TLObject.FLAG_31;
+        this.h.f(null, this);
+        return sz2.a;
     }
 }

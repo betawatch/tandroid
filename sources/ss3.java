@@ -1,22 +1,31 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
+import android.view.DisplayCutout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ss3 implements ts3 {
-    public final ScheduledFuture a;
+public final class ss3 {
+    public final DisplayCutout a;
 
-    public ss3(ScheduledFuture scheduledFuture) {
-        this.a = scheduledFuture;
+    public ss3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
     }
 
-    @Override // ts3
-    public final void dispose() {
-        this.a.cancel(false);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ss3.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((ss3) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
     public final String toString() {
-        return "DisposableFutureHandle[" + this.a + ']';
+        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

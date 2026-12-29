@@ -1,34 +1,18 @@
 // default package
 
-import android.view.WindowInsets;
+import java.net.Socket;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class c0g extends b0g {
-    public static final g0g s;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class c0g {
+    public final int a;
+    public final Socket b;
+    public long c = 4194304;
+    public long d = 4194304;
+    public boolean e;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = g0g.h(null, windowInsets);
-    }
-
-    public c0g(g0g g0gVar, WindowInsets windowInsets) {
-        super(g0gVar, windowInsets);
-    }
-
-    @Override // b0g, xzf, d0g
-    public dx5 f(int i) {
-        return dx5.c(this.c.getInsets(f0g.a(i)));
-    }
-
-    @Override // b0g, xzf, d0g
-    public dx5 g(int i) {
-        return dx5.c(this.c.getInsetsIgnoringVisibility(f0g.a(i)));
-    }
-
-    @Override // b0g, xzf, d0g
-    public boolean p(int i) {
-        return this.c.isVisible(f0g.a(i));
+    public c0g(int i, Socket socket) {
+        this.a = i;
+        this.b = socket;
     }
 }

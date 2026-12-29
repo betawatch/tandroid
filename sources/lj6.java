@@ -1,17 +1,34 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
+import j$.util.Comparator$-CC;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class lj6 {
-    public long a;
-    public TLRPC.Message b;
-    public qzc c;
-    public tub d;
-    public i85 e;
-    public i85 f;
-    public boolean g;
-    public ImageReceiver h;
+    public SparseArray a;
+
+    public final void a(HashMap hashMap) {
+        if (this.a != null) {
+            for (Map.Entry entry : hashMap.entrySet()) {
+                this.a.put(((String) entry.getKey()).hashCode(), (String) entry.getValue());
+            }
+            return;
+        }
+        this.a = new SparseArray(hashMap.size());
+        ArrayList arrayList = new ArrayList(hashMap.entrySet());
+        Collections.sort(arrayList, Comparator$-CC.comparingInt(new tn((byte) 6)));
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Map.Entry entry2 = (Map.Entry) obj;
+            this.a.append(((String) entry2.getKey()).hashCode(), (String) entry2.getValue());
+        }
+    }
 }

@@ -1,39 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public enum jre extends vre {
-    public jre() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jre implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pre b;
+
+    public /* synthetic */ jre(pre preVar, byte b) {
+        this.a = b;
+        this.b = preVar;
     }
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        char d = xl1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        if (d == '\"') {
-            fpeVar.m(this);
-            fpeVar.c = vre.D0;
-            return;
-        }
-        if (d == '\'') {
-            fpeVar.m(this);
-            fpeVar.c = vre.E0;
-            return;
-        }
-        qpe qpeVar = vre.a;
-        if (d == '>') {
-            fpeVar.j();
-            fpeVar.c = qpeVar;
-        } else if (d != 65535) {
-            fpeVar.m(this);
-            fpeVar.c = vre.G0;
-        } else {
-            fpeVar.l(this);
-            fpeVar.j();
-            fpeVar.c = qpeVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pre preVar = this.b;
+        switch (b) {
+            case 0:
+                preVar.b(false);
+                break;
+            case 1:
+                preVar.c();
+                break;
+            default:
+                preVar.b(false);
+                break;
         }
     }
 }

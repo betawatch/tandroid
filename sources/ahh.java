@@ -1,122 +1,94 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class ahh extends i5f {
-    public final /* synthetic */ byte b;
+public final class ahh extends vog {
+    private static volatile zyg zzbg;
+    private static final ahh zzbiv;
+    private int zzbb;
+    private String zzbis = "";
+    private long zzbit;
+    private long zzbiu;
+    private int zzya;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ahh(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        ahh ahhVar = new ahh();
+        zzbiv = ahhVar;
+        vog.c(ahh.class, ahhVar);
     }
 
-    @Override // i5f
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+    public static zgh j() {
+        return (zgh) ((tog) zzbiv.a(5));
     }
 
-    @Override // i5f
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-        }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
-    }
-
-    @Override // i5f
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!ohh.g) {
-                    ohh.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ohh.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, zyg] */
+    @Override // vog
+    public final Object a(int i) {
+        zyg zygVar;
+        switch (lhh.a[i - 1]) {
+            case 1:
+                return new ahh();
+            case 2:
+                return new zgh(zzbiv);
+            case 3:
+                return new d0h(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
+            case 4:
+                return zzbiv;
+            case 5:
+                zyg zygVar2 = zzbg;
+                if (zygVar2 != null) {
+                    return zygVar2;
                 }
+                synchronized (ahh.class) {
+                    zyg zygVar3 = zzbg;
+                    zygVar = zygVar3;
+                    if (zygVar3 == null) {
+                        ?? uogVar = new uog();
+                        zzbg = uogVar;
+                        zygVar = uogVar;
+                    }
+                }
+                return zygVar;
+            case 6:
+                return (byte) 1;
             default:
-                if (!ohh.g) {
-                    ohh.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    ohh.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+                i3g.b();
+            case 7:
+                return null;
         }
     }
 
-    @Override // i5f
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!ohh.g) {
-                    ohh.d(obj, j, b);
-                    break;
-                } else {
-                    ohh.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!ohh.g) {
-                    ohh.d(obj, j, b);
-                    break;
-                } else {
-                    ohh.c(obj, j, b);
-                    break;
-                }
-        }
+    public final int e() {
+        return this.zzya;
     }
 
-    @Override // i5f
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
+    public final boolean f() {
+        return (this.zzbb & 1) == 1;
     }
 
-    @Override // i5f
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
+    public final String g() {
+        return this.zzbis;
     }
 
-    @Override // i5f
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!ohh.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!ohh.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return ohh.k(obj, j);
+    public final long h() {
+        return this.zzbit;
+    }
+
+    public final long i() {
+        return this.zzbiu;
+    }
+
+    public final void k(String str) {
+        this.zzbb |= 2;
+        this.zzbis = str;
+    }
+
+    public final void l(long j) {
+        this.zzbb |= 4;
+        this.zzbit = j;
+    }
+
+    public final void m(long j) {
+        this.zzbb |= 8;
+        this.zzbiu = j;
     }
 }

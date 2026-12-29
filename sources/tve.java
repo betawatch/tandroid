@@ -1,63 +1,81 @@
 // default package
 
+import android.app.Activity;
 import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tve implements kc4, b8f, c8f {
-    public final /* synthetic */ nwe a;
+public final /* synthetic */ class tve implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ tve(nwe nweVar) {
-        this.a = nweVar;
+    public /* synthetic */ tve(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // kc4
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
-        this.a.e();
-    }
-
-    @Override // c8f
-    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
-        nwe nweVar = this.a;
-        boolean z = false;
-        if (!nweVar.N.n3 && !nweVar.y.n3) {
-            Object obj = d3fVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = nweVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        int i;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((uve) obj).b.getImageReceiver().u0(false);
+                break;
+            case 1:
+                ((h2f) obj).dismiss();
+                break;
+            case 2:
+                yv1 yv1Var = ((et1) obj).H;
+                if (yv1Var.getMessagesController().o4.s(yv1Var.a())) {
+                    yv1Var.getMessagesController().o4.U(yv1Var.a(), !r6.F(r2));
+                } else {
+                    i = ((e) yv1Var).currentAccount;
+                    mk7.w1(i).c4.edit().putInt("dialog_show_translate_count" + yv1Var.a(), 14).commit();
+                    yv1Var.showDialog(new dv8((e) yv1Var, 13, false));
+                }
+                yv1Var.Ud(true);
+                break;
+            case 3:
+                ((r8f) obj).dismiss();
+                break;
+            case 4:
+                ((fk8) ((odf) obj).g).a(null);
+                break;
+            case 5:
+                f21.w((Activity) obj, "https://fragment.com/", false);
+                break;
+            case 6:
+                ((tqf) obj).dismiss();
+                break;
+            case 7:
+                btf btfVar = (btf) obj;
+                if (!btfVar.y && btfVar.r && !btfVar.h.b()) {
+                    btfVar.h.setProgress(0.0f);
+                    btfVar.h.d();
+                    break;
+                }
+                break;
+            case 8:
+                ((quf) obj).b(!r5.H);
+                break;
+            case 9:
+                bvf bvfVar = ((fvf) obj).c;
+                bvfVar.requestFocus();
+                nm.J3(bvfVar);
+                break;
+            case 10:
+                ((eqf) obj).run();
+                break;
+            default:
+                cc7 cc7Var = (cc7) obj;
+                ((oi2) cc7Var.b).c(!r6.b(), true);
+                ((TextView) cc7Var.d).setEnabled(((oi2) cc7Var.b).b());
+                ((TextView) cc7Var.d).animate().alpha(((oi2) cc7Var.b).b() ? 1.0f : 0.5f).start();
+                break;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // b8f
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        d3f d3fVar = (d3f) obj;
-        nwe nweVar = this.a;
-        if (nweVar.n) {
-            w7f w7fVar = nweVar.m0;
-            if (w7fVar != null) {
-                w7fVar.a(Long.valueOf(d3fVar.C), Boolean.FALSE);
-                return;
-            }
-            return;
-        }
-        if (d3fVar.C == -2) {
-            Runnable runnable = nweVar.l0;
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        w7f w7fVar2 = nweVar.k0;
-        if (w7fVar2 != null) {
-            w7fVar2.a(Integer.valueOf(d3fVar.d), Boolean.FALSE);
-        }
-    }
-
-    @Override // kc4
-    public final void a0(float f, int i) {
     }
 }

@@ -4,40 +4,42 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class r3d extends TLObject {
-    public String email;
+    public String address;
+    public long balance;
     private int flags;
-    public enc secure_settings;
+    public byte[] public_key;
+    public byte[] state_init;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.passwordSettings";
+        return "userWallet";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        if (TLObject.hasFlag(readInt32, 1)) {
-            this.email = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            this.secure_settings = (enc) TLObject.TLdeserialize("secureSecretSettings", 354925740 != readInt322 ? null : new enc(), inputSerializedData, readInt322, z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.address = inputSerializedData.readString(z);
+        this.balance = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.public_key = inputSerializedData.readByteArray(z);
+            this.state_init = inputSerializedData.readByteArray(z);
         }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1705233435);
-        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(1162684215);
+        int flag = TLObject.setFlag(this.flags, 1, this.public_key != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.address);
+        outputSerializedData.writeInt64(this.balance);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.email);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.secure_settings.serializeToStream(outputSerializedData);
+            outputSerializedData.writeByteArray(this.public_key);
+            outputSerializedData.writeByteArray(this.state_init);
         }
     }
 }

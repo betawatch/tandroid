@@ -1,7 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface mgi {
-    void a(cz czVar);
+public final class mgi extends pki {
+    private static final mgi zzb;
+    private int zzd;
+    private int zze;
+    private xki zzf;
+    private xki zzg;
+    private int zzh;
+
+    static {
+        mgi mgiVar = new mgi();
+        zzb = mgiVar;
+        pki.e(mgi.class, mgiVar);
+    }
+
+    public mgi() {
+        lmi lmiVar = lmi.d;
+        this.zzf = lmiVar;
+        this.zzg = lmiVar;
+    }
+
+    @Override // pki
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new mmi(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001᠌\u0000\u0002\u001b\u0003\u001b\u0004င\u0001", new Object[]{"zzd", "zze", ll2.y, "zzf", rei.class, "zzg", rei.class, "zzh"});
+        }
+        if (i2 == 3) {
+            return new mgi();
+        }
+        if (i2 == 4) {
+            return new pei(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
+    }
 }

@@ -1,57 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class t19 {
-    public double A;
-    public double B;
-    public double C;
-    public double D;
-    public double E;
-    public boolean F;
-    public double G;
-    public double H;
-    public double I;
-    public boolean K;
-    public double L;
-    public double M;
-    public boolean N;
-    public final long a;
-    public int b;
-    public final n66 c;
-    public final byte d;
-    public double e;
-    public double f;
-    public double g;
-    public double h;
-    public double i;
-    public double j;
-    public double k;
-    public double l;
-    public double m;
-    public double n;
-    public double p;
-    public double q;
-    public double r;
-    public double s;
-    public double t;
-    public double u;
-    public double v;
-    public double w;
-    public boolean x;
-    public double y;
-    public double z;
-    public double o = Double.NaN;
-    public double J = 1.0d;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-    public t19(long j, int i, double d, double d2) {
-        this.a = j;
-        this.b = i;
-        int i2 = i % 3;
-        byte b = i2 != 0 ? i2 == 1 ? (byte) 0 : (byte) 2 : (byte) 1;
-        this.d = b;
-        this.c = u19.y[b];
-        this.e = d;
-        this.f = d2;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class t19 extends s1 {
+    public final /* synthetic */ z19 i0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t19(z19 z19Var, Context context, e eVar, ule uleVar) {
+        super(context, eVar, uleVar);
+        this.i0 = z19Var;
     }
 }

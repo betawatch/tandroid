@@ -1,31 +1,24 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class zu5 extends n3 implements Serializable {
-    public final Object b;
-    public final Object c;
-
-    public zu5(Object obj, Object obj2) {
-        super((byte) 0, false);
-        this.b = obj;
-        this.c = obj2;
+public abstract class zu5 {
+    public static int b(int i, int i2) {
+        if (i2 < 0) {
+            ej6.j("cannot store more than MAX_VALUE elements");
+            return 0;
+        }
+        if (i2 <= i) {
+            return i;
+        }
+        int i3 = i + (i >> 1) + 1;
+        if (i3 < i2) {
+            i3 = Integer.highestOneBit(i2 - 1) << 1;
+        }
+        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
-    }
+    public abstract zu5 a(Object obj);
 }

@@ -1,44 +1,50 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class uj2 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class uj2 extends c4 {
+    public static final Parcelable.Creator<uj2> CREATOR = new img((byte) 2);
+    public LatLng a;
+    public double b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public ArrayList r;
 
-    public /* synthetic */ uj2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yj2 yj2Var = (yj2) obj2;
-                wj2 wj2Var = (wj2) obj;
-                yj2.b(floatValue, wj2Var);
-                yj2Var.a(floatValue, wj2Var, false);
-                yj2Var.invalidateSelf();
-                break;
-            case 1:
-                wbb wbbVar = (wbb) obj2;
-                wbbVar.b = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wbbVar.invalidate();
-                ((b3a) obj).invalidate();
-                break;
-            default:
-                ((tff) obj2).F((View) obj, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.k(parcel, 2, this.a, i);
+        double d = this.b;
+        n0i.q(parcel, 3, 8);
+        parcel.writeDouble(d);
+        float f = this.c;
+        n0i.q(parcel, 4, 4);
+        parcel.writeFloat(f);
+        int i2 = this.d;
+        n0i.q(parcel, 5, 4);
+        parcel.writeInt(i2);
+        int i3 = this.e;
+        n0i.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        float f2 = this.f;
+        n0i.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        n0i.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        n0i.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        n0i.p(parcel, 10, this.r);
+        n0i.s(parcel, r);
     }
 }

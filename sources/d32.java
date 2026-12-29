@@ -1,38 +1,10 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.text.Editable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class d32 extends c3f {
-    static {
-        c3f.h(new d32());
-    }
-
-    public static d3f i(CharSequence charSequence, String str) {
-        d3f M = d3f.M(d32.class);
-        M.m = str;
-        M.n = charSequence;
-        return M;
-    }
-
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        e32 e32Var = (e32) view;
-        CharSequence charSequence = d3fVar.m;
-        CharSequence charSequence2 = d3fVar.n;
-        e32Var.b.setText(charSequence);
-        e32Var.c.setText(charSequence2);
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new e32(context, wieVar);
-    }
-
-    @Override // c3f
-    public final boolean f() {
-        return false;
-    }
+public interface d32 {
+    void d(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
 }

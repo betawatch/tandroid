@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class zzjx implements zzjt {
     public static final zzjx zza = new zzjx();
@@ -11,7 +11,7 @@ public final class zzjx implements zzjt {
     @Override // com.google.android.recaptcha.internal.zzjt
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         if (zzztVarArr.length != 2) {
-            i1g.d(4, 3, null);
+            i3g.e(4, 3, null);
             return;
         }
         Class<?> zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -19,7 +19,7 @@ public final class zzjx implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            i1g.d(4, 5, null);
+            i3g.e(4, 5, null);
             return;
         }
         Class<?> cls = zza2 instanceof Class ? zza2 : zza2.getClass();
@@ -29,13 +29,13 @@ public final class zzjx implements zzjt {
         }
         String str = (String) zza3;
         if (str == null) {
-            i1g.d(4, 5, null);
+            i3g.e(4, 5, null);
             return;
         }
         try {
             zzizVar.zzc().zze(i, cls.getField(zzizVar.zzh().zza(str)));
         } catch (Exception e) {
-            i1g.d(6, 10, e);
+            i3g.e(6, 10, e);
         }
     }
 }

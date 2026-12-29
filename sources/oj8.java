@@ -1,26 +1,49 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class oj8 extends tcb {
-    public final /* synthetic */ pj8 p2;
+public final class oj8 extends FrameLayout {
+    private Path a;
+    public final float[] b;
+    public final RectF c;
+    public final Paint d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oj8(pj8 pj8Var, Context context, Object obj, TLObject tLObject, wie wieVar) {
-        super(context, obj, tLObject, wieVar);
-        this.p2 = pj8Var;
+    public oj8(Context context) {
+        super(context);
+        this.a = new Path();
+        this.b = new float[8];
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
-    @Override // tcb, dz0, android.app.Dialog, android.content.DialogInterface, zh0
-    public final void dismiss() {
-        super.dismiss();
-        PhotoViewer photoViewer = this.p2.b;
-        if (photoViewer.X3 == this) {
-            photoViewer.X3 = null;
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        float[] fArr = this.b;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M = nm.M(4.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[5] = M;
+        fArr[4] = M;
+        this.a.reset();
+        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
+        this.a.close();
+        Paint paint = this.d;
+        paint.setColor(2130706432);
+        canvas.drawPath(this.a, paint);
     }
 }

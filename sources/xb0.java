@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xb0 extends sb4 {
+public final class xb0 extends tb4 {
     public final wb0 a;
 
     public xb0(wb0 wb0Var) {
@@ -13,10 +13,10 @@ public final class xb0 extends sb4 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof sb4)) {
+        if (!(obj instanceof tb4)) {
             return false;
         }
-        return this.a.equals(((xb0) ((sb4) obj)).a);
+        return this.a.equals(((xb0) ((tb4) obj)).a);
     }
 
     public final int hashCode() {

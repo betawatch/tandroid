@@ -1,41 +1,43 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fcf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoPlayerHolderBase b;
+public final class fcf {
+    public float a;
+    public float b;
+    public float c;
 
-    public /* synthetic */ fcf(VideoPlayerHolderBase videoPlayerHolderBase, byte b) {
-        this.a = b;
-        this.b = videoPlayerHolderBase;
+    public fcf(float f) {
+        d(f);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerHolderBase videoPlayerHolderBase = this.b;
-        switch (b) {
-            case 0:
-                videoPlayerHolderBase.lambda$new$13();
-                break;
-            case 1:
-                videoPlayerHolderBase.lambda$start$1();
-                break;
-            case 2:
-                videoPlayerHolderBase.lambda$new$14();
-                break;
-            case 3:
-                videoPlayerHolderBase.lambda$play$6();
-                break;
-            case 4:
-                videoPlayerHolderBase.lambda$pause$4();
-                break;
-            default:
-                videoPlayerHolderBase.lambda$loopBack$9();
-                break;
+    public final boolean a(float f) {
+        float f2 = this.b;
+        float z = sh4.z(this.c, f2, f, f2);
+        if (this.a == z) {
+            return false;
         }
+        this.a = z;
+        return true;
+    }
+
+    public final boolean b(float f) {
+        return this.c != f;
+    }
+
+    public final void c(boolean z) {
+        if (!z) {
+            this.b = this.a;
+            return;
+        }
+        float f = this.c;
+        this.a = f;
+        this.b = f;
+    }
+
+    public final void d(float f) {
+        this.b = f;
+        this.c = f;
+        this.a = f;
     }
 }

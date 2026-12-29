@@ -1,37 +1,27 @@
 // default package
 
-import android.os.Handler;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class cx8 {
+    public final String a;
+    public final String b;
+    public final int c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class cx8 implements da6 {
-    public static final cx8 r = new cx8();
-    public int a;
-    public int b;
-    public Handler e;
-    public boolean c = true;
-    public boolean d = true;
-    public final fa6 f = new fa6(this);
-    public final hh8 h = new hh8(this, 27);
-    public final mk4 n = new mk4(this);
-
-    public final void a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == 1) {
-            if (this.c) {
-                this.f.e(t96.ON_RESUME);
-                this.c = false;
-            } else {
-                Handler handler = this.e;
-                handler.getClass();
-                handler.removeCallbacks(this.h);
-            }
-        }
+    public cx8(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = str2.hashCode() + (str.hashCode() * 31);
     }
 
-    @Override // da6
-    public final fa6 m() {
-        return this.f;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof cx8)) {
+            return false;
+        }
+        cx8 cx8Var = (cx8) obj;
+        return this.a.equals(cx8Var.a) && this.b.equals(cx8Var.b);
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

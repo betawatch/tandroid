@@ -1,193 +1,22 @@
 // default package
 
-import java.math.RoundingMode;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class utf implements vtf {
-    public static final int[] m = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
-    public static final int[] n = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, yv7.r1, yv7.C1, yv7.N1, yv7.Y1, yv7.m2, yv7.C2, yv7.T2, yv7.m3, yv7.G3, yv7.b4, yv7.B4, yv7.d5, yv7.H5, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
-    public final yb4 a;
-    public final axe b;
-    public final vn2 c;
-    public final int d;
-    public final byte[] e;
-    public final z68 f;
-    public final int g;
-    public final dt4 h;
-    public int i;
-    public long j;
-    public int k;
-    public long l;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class utf extends View {
+    public final /* synthetic */ auf a;
 
-    public utf(yb4 yb4Var, axe axeVar, vn2 vn2Var) {
-        this.a = yb4Var;
-        this.b = axeVar;
-        this.c = vn2Var;
-        int i = vn2Var.b;
-        int max = Math.max(1, i / 10);
-        this.g = max;
-        z68 z68Var = new z68((byte[]) vn2Var.e);
-        z68Var.t();
-        int t = z68Var.t();
-        this.d = t;
-        int i2 = vn2Var.a;
-        int i3 = vn2Var.c;
-        int i4 = (((i3 - (i2 << 2)) << 3) / (vn2Var.d * i2)) + 1;
-        if (t != i4) {
-            throw c78.a("Expected frames per block: " + i4 + "; got: " + t, null);
-        }
-        int g = t7f.g(max, t);
-        this.e = new byte[g * i3];
-        this.f = new z68((t << 1) * i2 * g);
-        int i5 = ((i3 * i) << 3) / t;
-        ct4 ct4Var = new ct4();
-        ct4Var.s = sm7.n("audio/raw");
-        ct4Var.i = i5;
-        ct4Var.j = i5;
-        ct4Var.t = (max << 1) * i2;
-        ct4Var.M = i2;
-        int i6 = vn2Var.f;
-        ct4Var.N = i6 == 0 ? -1 : i6 << 2;
-        ct4Var.O = i;
-        ct4Var.P = 2;
-        this.h = new dt4(ct4Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public utf(auf aufVar, Context context) {
+        super(context);
+        this.a = aufVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x0021, code lost:
-    
-        r9 = true;
-     */
-    @Override // vtf
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean a(sd3 sd3Var, long j) {
-        boolean z;
-        byte[] bArr;
-        int i;
-        z68 z68Var;
-        int i2;
-        int i3 = this.k;
-        vn2 vn2Var = this.c;
-        boolean z2 = true;
-        int i4 = i3 / (vn2Var.a << 1);
-        int i5 = this.g;
-        int i6 = this.d;
-        int g = t7f.g(i5 - i4, i6);
-        int i7 = vn2Var.c;
-        int i8 = g * i7;
-        if (j != 0) {
-            z = false;
-            while (true) {
-                bArr = this.e;
-                if (z || (i2 = this.i) >= i8) {
-                    break;
-                }
-                int read = sd3Var.read(bArr, this.i, (int) Math.min(i8 - i2, j));
-                if (read != -1) {
-                    this.i += read;
-                }
-            }
-            int i9 = this.i / i7;
-            if (i9 > 0) {
-                int i10 = 0;
-                while (true) {
-                    z68Var = this.f;
-                    if (i10 >= i9) {
-                        break;
-                    }
-                    int i11 = 0;
-                    while (true) {
-                        int i12 = vn2Var.a;
-                        if (i11 < i12) {
-                            byte[] bArr2 = z68Var.a;
-                            int i13 = (i10 * i7) + (i11 << 2);
-                            int i14 = i13 + (i12 << 2);
-                            int i15 = (i7 / i12) - 4;
-                            boolean z3 = z2;
-                            int i16 = (short) (((bArr[i13 + 1] & 255) << 8) | (bArr[i13] & 255));
-                            int min = Math.min(bArr[i13 + 2] & 255, 88);
-                            int[] iArr = n;
-                            int i17 = iArr[min];
-                            int i18 = (((i10 * i6) * i12) + i11) << 1;
-                            bArr2[i18] = (byte) (i16 & yv7.d4);
-                            int i19 = i9;
-                            bArr2[i18 + 1] = (byte) (i16 >> 8);
-                            int i20 = 0;
-                            while (i20 < (i15 << 1)) {
-                                byte b = bArr[i14 + (((i20 / 8) * i12) << 2) + ((i20 / 2) % 4)];
-                                int i21 = i20;
-                                int i22 = i21 % 2 == 0 ? b & 15 : (b & 255) >> 4;
-                                int i23 = ((((i22 & 7) << 1) + 1) * i17) >> 3;
-                                if ((i22 & 8) != 0) {
-                                    i23 = -i23;
-                                }
-                                i16 = t7f.j(i16 + i23, -32768, 32767);
-                                i18 += i12 << 1;
-                                bArr2[i18] = (byte) (i16 & yv7.d4);
-                                bArr2[i18 + 1] = (byte) (i16 >> 8);
-                                min = t7f.j(min + m[i22], 0, 88);
-                                i10 = i10;
-                                i17 = iArr[min];
-                                i20 = i21 + 1;
-                            }
-                            i11++;
-                            i9 = i19;
-                            z2 = z3;
-                        }
-                    }
-                    i10++;
-                }
-                int i24 = i9;
-                int i25 = ((i6 * i24) << 1) * vn2Var.a;
-                z68Var.N(0);
-                z68Var.M(i25);
-                this.i -= i24 * i7;
-                int i26 = z68Var.c;
-                this.b.e(i26, z68Var);
-                int i27 = this.k + i26;
-                this.k = i27;
-                if (i27 / (vn2Var.a << 1) >= i5) {
-                    d(i5);
-                }
-            }
-            if (z && (i = this.k / (vn2Var.a << 1)) > 0) {
-                d(i);
-            }
-            return z;
-        }
-        z = true;
-    }
-
-    @Override // vtf
-    public final void b(long j) {
-        this.i = 0;
-        this.j = j;
-        this.k = 0;
-        this.l = 0L;
-    }
-
-    @Override // vtf
-    public final void c(int i, long j) {
-        ztf ztfVar = new ztf(this.c, this.d, i, j);
-        this.a.Z0(ztfVar);
-        dt4 dt4Var = this.h;
-        axe axeVar = this.b;
-        axeVar.g(dt4Var);
-        axeVar.d(ztfVar.e);
-    }
-
-    public final void d(int i) {
-        long j = this.j;
-        long j2 = this.l;
-        vn2 vn2Var = this.c;
-        long j3 = vn2Var.b;
-        String str = t7f.a;
-        long g0 = j + t7f.g0(j2, 1000000L, j3, RoundingMode.DOWN);
-        int i2 = (i << 1) * vn2Var.a;
-        this.b.a(g0, 1, i2, this.k - i2, null);
-        this.l += i;
-        this.k -= i2;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.a.s(canvas);
     }
 }

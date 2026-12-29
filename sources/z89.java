@@ -1,44 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class z89 {
-    public final Class a;
-    public final Class b;
-
-    public z89(Class cls, Class cls2) {
-        this.a = cls;
-        this.b = cls2;
-    }
-
-    public static z89 a(Class cls) {
-        return new z89(y89.class, cls);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || z89.class != obj.getClass()) {
-            return false;
-        }
-        z89 z89Var = (z89) obj;
-        if (this.b.equals(z89Var.b)) {
-            return this.a.equals(z89Var.a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + (this.b.hashCode() * 31);
-    }
-
-    public final String toString() {
-        Class cls = this.b;
-        Class cls2 = this.a;
-        if (cls2 == y89.class) {
-            return cls.getName();
-        }
-        return "@" + cls2.getName() + " " + cls.getName();
-    }
+    public Bitmap a;
+    public int b;
+    public final Rect c = new Rect();
+    public int d;
+    public int e;
+    public float f;
+    public boolean[] g;
+    public float[] h;
+    public int i;
+    public int j;
+    public int k;
+    public int l;
+    public float[] m;
+    public float[] n;
+    public float[] o;
+    public boolean[] p;
+    public int[] q;
 }

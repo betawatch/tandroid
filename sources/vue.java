@@ -1,24 +1,29 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vue implements re {
-    public final /* synthetic */ xue a;
-
-    public /* synthetic */ vue(xue xueVar) {
-        this.a = xueVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum vue extends wue {
+    public vue() {
+        super("EndTagOpen", 8);
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        ave aveVar = this.a.a;
-        Iterator it = aveVar.e.iterator();
-        while (it.hasNext()) {
-            aveVar.h0(((Integer) it.next()).intValue());
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        boolean j = yl1Var.j();
+        rse rseVar = wue.a;
+        if (j) {
+            gseVar.l(this);
+            gseVar.h("</");
+            gseVar.c = rseVar;
+        } else if (yl1Var.o()) {
+            gseVar.d(false);
+            gseVar.c = wue.r;
+        } else if (yl1Var.m('>')) {
+            gseVar.m(this);
+            gseVar.a(rseVar);
+        } else {
+            gseVar.m(this);
+            gseVar.a(wue.j0);
         }
-        aveVar.e.clear();
-        aveVar.i0();
     }
 }

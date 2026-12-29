@@ -1,142 +1,77 @@
 // default package
 
-import android.view.View;
-import android.view.animation.Interpolator;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.List;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class tf9 {
-    public ph8 a;
-    public ArrayList b;
-    public short c;
-    public short d;
-    public short e;
-    public short f;
-    public short g;
-    public Interpolator h;
-    public Interpolator i;
-    public Interpolator j;
-    public Interpolator k;
-    public short l;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tf9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vf9 b;
 
-    public static int b(kg9 kg9Var) {
-        int i = kg9Var.l;
-        int i2 = i & 14;
-        if (kg9Var.h()) {
-            return 4;
-        }
-        if ((i & 4) != 0) {
-            return i2;
-        }
-        int i3 = kg9Var.d;
-        int b = kg9Var.b();
-        return (i3 == -1 || b == -1 || i3 == b) ? i2 : i2 | 2048;
+    public /* synthetic */ tf9(vf9 vf9Var, byte b) {
+        this.a = b;
+        this.b = vf9Var;
     }
 
-    public abstract boolean a(kg9 kg9Var, b99 b99Var, b99 b99Var2);
-
-    public boolean c(kg9 kg9Var, List list) {
-        return kg9Var.a instanceof xn3;
-    }
-
-    public final void d(kg9 kg9Var) {
-        ph8 ph8Var = this.a;
-        if (ph8Var != null) {
-            RecyclerView recyclerView = (RecyclerView) ph8Var.b;
-            boolean z = true;
-            kg9Var.q(true);
-            View view = kg9Var.a;
-            if (kg9Var.j != null && kg9Var.k == null) {
-                kg9Var.j = null;
-            }
-            kg9Var.k = null;
-            if ((kg9Var.l & 16) == 0) {
-                ij2 ij2Var = recyclerView.b;
-                recyclerView.F0();
-                w37 w37Var = recyclerView.e;
-                ti2 ti2Var = (ti2) w37Var.c;
-                f98 f98Var = (f98) w37Var.b;
-                int indexOfChild = ((RecyclerView) f98Var.b).indexOfChild(view);
-                if (indexOfChild == -1) {
-                    w37Var.s0(view);
-                } else if (ti2Var.G(indexOfChild)) {
-                    ti2Var.I(indexOfChild);
-                    w37Var.s0(view);
-                    f98Var.B(indexOfChild);
-                } else {
-                    z = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vf9 vf9Var = this.b;
+        switch (b) {
+            case 0:
+                vf9Var.v0 = false;
+                vf9Var.D0 = false;
+                vf9Var.z0 = SystemClock.elapsedRealtime();
+                vf9Var.y0 = true;
+                vf9Var.A0 = false;
+                vf9Var.N.c(false);
+                vf9Var.O.c(false);
+                vf9Var.P.c(false);
+                ((skb) vf9Var.a).e(true);
+                break;
+            case 1:
+                vf9Var.U = System.currentTimeMillis();
+                vf9Var.V = 0L;
+                vf9Var.v0 = true;
+                ((skb) vf9Var.a).a.N0.a(0L, true);
+                break;
+            case 2:
+                if (!vf9Var.v0 && !vf9Var.b()) {
+                    if (!((skb) vf9Var.a).a.Z()) {
+                        vf9Var.A0 = false;
+                        vf9Var.N.c(false);
+                        vf9Var.O.c(false);
+                        vf9Var.P.c(false);
+                        break;
+                    } else {
+                        vf9Var.D0 = true;
+                        vf9Var.E0 = true;
+                        ((skb) vf9Var.a).f(new tf9(vf9Var, (byte) 4), true);
+                        break;
+                    }
                 }
-                if (z) {
-                    kg9 X = RecyclerView.X(view);
-                    ij2Var.l(X);
-                    ij2Var.i(X);
+                break;
+            case 3:
+                if (!vf9Var.v0 && !vf9Var.b()) {
+                    xkb xkbVar = ((skb) vf9Var.a).a.F0;
+                    if (xkbVar != null) {
+                        xkbVar.toggleDual();
+                    }
+                    vf9Var.d(360.0f);
+                    vf9Var.A0 = false;
+                    vf9Var.N.c(false);
+                    vf9Var.O.c(false);
+                    vf9Var.P.c(false);
+                    break;
                 }
-                recyclerView.G0(!z);
-                if (z || !kg9Var.l()) {
-                    return;
-                }
-                recyclerView.removeDetachedView(view, false);
-            }
+                break;
+            default:
+                vf9Var.U = System.currentTimeMillis();
+                vf9Var.v0 = true;
+                uf9 uf9Var = vf9Var.a;
+                vf9Var.V = 0L;
+                ((skb) uf9Var).a.N0.a(0L, true);
+                break;
         }
-    }
-
-    public final void e() {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            le9 le9Var = (le9) arrayList.get(i);
-            le9Var.a.d(le9Var.b, le9Var.c, le9Var.d, false);
-        }
-        arrayList.clear();
-    }
-
-    public abstract void f(kg9 kg9Var);
-
-    public abstract void g();
-
-    public long h() {
-        return this.c;
-    }
-
-    public long i() {
-        return Math.max(this.f, this.g);
-    }
-
-    public long j() {
-        return this.e;
-    }
-
-    public abstract boolean k();
-
-    public b99 l(hg9 hg9Var, kg9 kg9Var, int i, List list) {
-        b99 b99Var = new b99((byte) 4);
-        View view = kg9Var.a;
-        b99Var.b = view.getLeft();
-        b99Var.c = view.getTop();
-        view.getRight();
-        view.getBottom();
-        return b99Var;
-    }
-
-    public abstract void m();
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public final void n(long j) {
-        ?? r1 = (int) j;
-        this.c = r1;
-        this.e = r1;
-        this.d = r1;
-        this.f = r1;
-        this.g = r1;
-    }
-
-    public final void o(Interpolator interpolator) {
-        this.h = interpolator;
-        this.i = interpolator;
-        this.j = interpolator;
-        this.k = interpolator;
     }
 }

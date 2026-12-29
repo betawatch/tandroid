@@ -1,161 +1,49 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.animation.LinearInterpolator;
-import android.widget.FrameLayout;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public class ahb extends View {
-    public final boolean H;
-    public boolean I;
-    public long J;
-    private final Path K;
-    public final zya L;
-    public final sn a;
-    public final uac b;
-    public final Paint c;
-    public final Paint d;
-    public LinearGradient e;
-    public LinearGradient f;
-    public final Matrix h;
-    public final wu9 n;
-    public final l61 r;
-    public final boolean s;
-    public final boolean w;
-    public final boolean x;
-    public final boolean y;
+public final /* synthetic */ class ahb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uhb b;
+    public final /* synthetic */ cl2 c;
 
-    public ahb(Context context, FrameLayout frameLayout, uac uacVar) {
-        super(context);
-        boolean z = true;
-        this.c = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.h = new Matrix();
-        wu9 d0 = aje.d0(1174405119, 2, -1);
-        this.n = d0;
-        this.r = new l61(this);
-        this.s = false;
-        this.w = false;
-        this.I = false;
-        this.K = new Path();
-        this.L = new zya((Object) this, (byte) 29);
-        this.b = uacVar;
-        boolean z2 = uacVar instanceof bbc;
-        this.s = z2 || (uacVar instanceof gbc) || (uacVar instanceof fbc);
-        this.w = z2 || (uacVar instanceof gbc);
-        if (!z2 && !(uacVar instanceof gbc) && (uacVar.coordinates.flags & 1) == 0) {
-            z = false;
+    public /* synthetic */ ahb(uhb uhbVar, cl2 cl2Var, byte b) {
+        this.a = b;
+        this.b = uhbVar;
+        this.c = cl2Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        Runnable runnable;
+        byte b = this.a;
+        cl2 cl2Var = this.c;
+        uhb uhbVar = this.b;
+        switch (b) {
+            case 0:
+                if (!uhbVar.i) {
+                    uhbVar.f = cl2Var;
+                    uhbVar.a();
+                    Runnable runnable2 = uhbVar.e;
+                    if (runnable2 != null) {
+                        runnable2.run();
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (cl2Var != null) {
+                    uhb.T = uhbVar.b;
+                    uhb.U = cl2Var;
+                }
+                if (!uhbVar.i) {
+                    uhbVar.f = cl2Var;
+                    if (cl2Var != null && (runnable = uhbVar.e) != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
+                break;
         }
-        this.x = z;
-        this.H = z;
-        this.y = z;
-        this.a = new sn(frameLayout, 0L, 120L, new LinearInterpolator());
-        paint.setStyle(Paint.Style.STROKE);
-        d0.setCallback(this);
-    }
-
-    public final void b(Canvas canvas) {
-        if (this.H) {
-            float innerRadius = getInnerRadius();
-            RectF rectF = nm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            this.K.rewind();
-            this.K.addRoundRect(rectF, innerRadius, innerRadius, Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.K);
-            int width = getWidth();
-            int height = getHeight();
-            wu9 wu9Var = this.n;
-            wu9Var.setBounds(0, 0, width, height);
-            wu9Var.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        wu9 wu9Var = this.n;
-        l61 l61Var = this.r;
-        if (action == 0) {
-            if (getParent() instanceof View) {
-                View view = (View) getParent();
-                Objects.requireNonNull(view);
-                l61Var.f = new de(view, (byte) 5);
-            }
-            l61Var.c(true);
-            wu9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
-            wu9Var.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            l61Var.c(false);
-            wu9Var.setState(new int[0]);
-        }
-        super.dispatchTouchEvent(motionEvent);
-        return true;
-    }
-
-    public float getInnerRadius() {
-        uac uacVar;
-        vac vacVar;
-        return (!(getParent() instanceof View) || (uacVar = this.b) == null || (vacVar = uacVar.coordinates) == null) ? getMeasuredHeight() * 0.2f : (vacVar.flags & 1) != 0 ? (float) (((vacVar.radius / 100.0d) * getWidth()) / getScaleX()) : getMeasuredHeight() * 0.2f;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float innerRadius = getInnerRadius();
-        b(canvas);
-        if (this.w && this.I && this.e != null) {
-            float measuredWidth = getMeasuredWidth() * 0.7f;
-            float currentTimeMillis = (System.currentTimeMillis() - this.J) / 600.0f;
-            float measuredWidth2 = ((getMeasuredWidth() + measuredWidth) * currentTimeMillis) - measuredWidth;
-            if (currentTimeMillis >= 1.0f) {
-                this.I = false;
-                return;
-            }
-            Matrix matrix = this.h;
-            matrix.reset();
-            matrix.postScale(measuredWidth / 40.0f, 1.0f);
-            matrix.postTranslate(measuredWidth2, 0.0f);
-            this.e.setLocalMatrix(matrix);
-            LinearGradient linearGradient = this.e;
-            Paint paint = this.c;
-            paint.setShader(linearGradient);
-            RectF rectF = nm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, innerRadius, innerRadius, paint);
-            this.f.setLocalMatrix(matrix);
-            LinearGradient linearGradient2 = this.f;
-            Paint paint2 = this.d;
-            paint2.setShader(linearGradient2);
-            float O = nm.O(1.5f);
-            paint2.setStrokeWidth(O);
-            float f = O / 2.0f;
-            rectF.inset(f, f);
-            float f2 = innerRadius - f;
-            canvas.drawRoundRect(rectF, f2, f2, paint2);
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.n || super.verifyDrawable(drawable);
-    }
-
-    public void a(Canvas canvas) {
     }
 }

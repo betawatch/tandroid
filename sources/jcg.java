@@ -1,149 +1,140 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import android.content.ContentResolver;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Binder;
+import android.os.Build;
+import android.os.Process;
+import android.util.Log;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class jcg extends gbg implements List, RandomAccess {
-    public static final tbg f = new tbg(yfg.r, 0);
+public abstract class jcg {
+    public static final Object f = new Object();
+    public static Context g;
+    public static volatile Boolean h;
+    public final sbg a;
+    public final String b;
+    public final String c;
+    public final Object d;
+    public volatile vbg e = null;
 
-    public static yfg m(int i, Object[] objArr) {
-        return i == 0 ? yfg.r : new yfg(i, objArr);
-    }
-
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // gbg
-    public int c(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
+    public jcg(sbg sbgVar, String str, Object obj) {
+        if (((Uri) sbgVar.b) == null) {
+            ej6.j("Must pass a valid SharedPreferences file name or ContentProvider URI");
+            throw null;
         }
-        return size;
+        this.a = sbgVar;
+        String valueOf = String.valueOf((String) sbgVar.c);
+        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
+        String valueOf2 = String.valueOf((String) sbgVar.d);
+        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
+        this.d = obj;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static void b(Context context) {
+        Context applicationContext;
+        if (g == null) {
+            synchronized (f) {
+                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
+                    context = applicationContext;
+                }
+                if (g != context) {
+                    h = null;
+                }
+                g = context;
+            }
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (int i = 0; i < size; i++) {
-                        if (h5i.a(get(i), list.get(i))) {
+    }
+
+    public static Object c(jeg jegVar) {
+        try {
+            return jegVar.zzp();
+        } catch (SecurityException unused) {
+            long clearCallingIdentity = Binder.clearCallingIdentity();
+            try {
+                return jegVar.zzp();
+            } finally {
+                Binder.restoreCallingIdentity(clearCallingIdentity);
+            }
+        }
+    }
+
+    public static boolean e() {
+        if (h == null) {
+            Context context = g;
+            if (context == null) {
+                return false;
+            }
+            h = Boolean.valueOf(fyh.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
+        }
+        return h.booleanValue();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0091 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0092  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a() {
+        Object obj;
+        String b;
+        Object obj2 = null;
+        if (g == null) {
+            rfe.b("Must call PhenotypeFlag.init() first");
+            return null;
+        }
+        boolean z = false;
+        if (e() ? ((Boolean) c(new hx5("gms:phenotype:phenotype_flag:debug_bypass_phenotype", z))).booleanValue() : false) {
+            String str = this.b;
+            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
+        } else if (((Uri) this.a.b) != null) {
+            if (this.e == null) {
+                ContentResolver contentResolver = g.getContentResolver();
+                Uri uri = (Uri) this.a.b;
+                ConcurrentHashMap concurrentHashMap = vbg.h;
+                vbg vbgVar = (vbg) concurrentHashMap.get(uri);
+                if (vbgVar == null) {
+                    vbgVar = new vbg(contentResolver, uri);
+                    vbg vbgVar2 = (vbg) concurrentHashMap.putIfAbsent(uri, vbgVar);
+                    if (vbgVar2 == null) {
+                        vbgVar.a.registerContentObserver(vbgVar.b, false, vbgVar.c);
+                    } else {
+                        vbgVar = vbgVar2;
+                    }
+                }
+                this.e = vbgVar;
+            }
+            String str2 = (String) c(new ul9(this, this.e, z, (byte) 20));
+            if (str2 != null) {
+                obj = d(str2);
+                if (obj == null) {
+                    return obj;
+                }
+                String str3 = this.c;
+                if (e()) {
+                    try {
+                        b = kni.b(g.getContentResolver(), str3);
+                    } catch (SecurityException unused) {
+                        long clearCallingIdentity = Binder.clearCallingIdentity();
+                        try {
+                            b = kni.b(g.getContentResolver(), str3);
+                        } finally {
+                            Binder.restoreCallingIdentity(clearCallingIdentity);
                         }
                     }
-                    return true;
-                }
-                tbg listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !h5i.a(listIterator.next(), it.next())) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
+                    if (b != null) {
+                        obj2 = d(b);
                     }
                 }
+                return obj2 != null ? obj2 : this.d;
             }
         }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
+        obj = null;
         if (obj == null) {
-            return -1;
         }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public jcg subList(int i, int i2) {
-        l8i.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? yfg.r : new hcg(this, i, i3);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final tbg listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? f : new tbg(this, i);
-        }
-        as3.f(l8i.c(i, size, "index"));
-        return null;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
+    public abstract Object d(String str);
 }

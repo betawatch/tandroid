@@ -3,18 +3,18 @@
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class l40 {
-    public final dv5 a;
+    public final fv5 a;
     public final ArrayList b = new ArrayList();
     public ByteBuffer[] c = new ByteBuffer[0];
     public m40 d;
     public m40 e;
     public boolean f;
 
-    public l40(dv5 dv5Var) {
-        this.a = dv5Var;
+    public l40(fv5 fv5Var) {
+        this.a = fv5Var;
         m40 m40Var = m40.e;
         this.d = m40Var;
         this.e = m40Var;
@@ -27,15 +27,15 @@ public final class l40 {
         }
         int i = 0;
         while (true) {
-            dv5 dv5Var = this.a;
-            if (i >= dv5Var.size()) {
+            fv5 fv5Var = this.a;
+            if (i >= fv5Var.size()) {
                 this.e = m40Var;
                 return m40Var;
             }
-            q40 q40Var = (q40) dv5Var.get(i);
+            q40 q40Var = (q40) fv5Var.get(i);
             m40 g = q40Var.g(m40Var);
             if (q40Var.isActive()) {
-                evh.q(!g.equals(m40.e));
+                wyh.q(!g.equals(m40.e));
                 m40Var = g;
             }
             i++;
@@ -49,11 +49,11 @@ public final class l40 {
         this.f = false;
         int i = 0;
         while (true) {
-            dv5 dv5Var = this.a;
-            if (i >= dv5Var.size()) {
+            fv5 fv5Var = this.a;
+            if (i >= fv5Var.size()) {
                 break;
             }
-            q40 q40Var = (q40) dv5Var.get(i);
+            q40 q40Var = (q40) fv5Var.get(i);
             q40Var.e(o40Var);
             if (q40Var.isActive()) {
                 n40 n40Var = new n40();
@@ -100,13 +100,13 @@ public final class l40 {
         if (!(obj instanceof l40)) {
             return false;
         }
-        dv5 dv5Var = ((l40) obj).a;
-        dv5 dv5Var2 = this.a;
-        if (dv5Var2.size() != dv5Var.size()) {
+        fv5 fv5Var = ((l40) obj).a;
+        fv5 fv5Var2 = this.a;
+        if (fv5Var2.size() != fv5Var.size()) {
             return false;
         }
-        for (int i = 0; i < dv5Var2.size(); i++) {
-            if (dv5Var2.get(i) != dv5Var.get(i)) {
+        for (int i = 0; i < fv5Var2.size(); i++) {
+            if (fv5Var2.get(i) != fv5Var.get(i)) {
                 return false;
             }
         }
@@ -163,8 +163,8 @@ public final class l40 {
     public final void j() {
         int i = 0;
         while (true) {
-            dv5 dv5Var = this.a;
-            if (i >= dv5Var.size()) {
+            fv5 fv5Var = this.a;
+            if (i >= fv5Var.size()) {
                 this.b.clear();
                 this.c = new ByteBuffer[0];
                 m40 m40Var = m40.e;
@@ -173,7 +173,7 @@ public final class l40 {
                 this.f = false;
                 return;
             }
-            q40 q40Var = (q40) dv5Var.get(i);
+            q40 q40Var = (q40) fv5Var.get(i);
             q40Var.e(o40.d);
             q40Var.reset();
             i++;

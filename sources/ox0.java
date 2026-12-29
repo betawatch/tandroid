@@ -2,9 +2,9 @@
 
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ox0 implements yua {
+public final /* synthetic */ class ox0 implements twa {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,10 +13,10 @@ public final /* synthetic */ class ox0 implements yua {
         this.b = obj;
     }
 
-    @Override // yua
+    @Override // twa
     public final void R(int i, boolean z) {
-        fo6 fo6Var;
-        h78 h78Var;
+        ap6 ap6Var;
+        z88 z88Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -28,31 +28,31 @@ public final /* synthetic */ class ox0 implements yua {
                 }
                 break;
             case 1:
-                po6 po6Var = (po6) obj;
-                if (i > nm.M(20.0f) && po6Var.H1()) {
-                    nm.x1(po6Var.fragmentView);
+                kp6 kp6Var = (kp6) obj;
+                if (i > nm.M(20.0f) && kp6Var.H1()) {
+                    nm.x1(kp6Var.fragmentView);
                 }
-                if (i <= nm.M(20.0f) && (fo6Var = po6Var.X) != null) {
-                    fo6Var.run();
-                    po6Var.X = null;
+                if (i <= nm.M(20.0f) && (ap6Var = kp6Var.X) != null) {
+                    ap6Var.run();
+                    kp6Var.X = null;
                     break;
                 }
                 break;
             case 2:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= nm.M(20.0f) && (h78Var = passcodeActivity.X) != null) {
-                    h78Var.run();
+                if (i >= nm.M(20.0f) && (z88Var = passcodeActivity.X) != null) {
+                    z88Var.run();
                     passcodeActivity.X = null;
                     break;
                 }
                 break;
             default:
-                jsf jsfVar = (jsf) obj;
+                dwf dwfVar = (dwf) obj;
                 if (i <= nm.M(20.0f)) {
                     i = 0;
                 }
-                jsfVar.n = i;
-                jsfVar.onInsets(jsfVar.r, jsfVar.s, jsfVar.w, jsfVar.x);
+                dwfVar.n = i;
+                dwfVar.onInsets(dwfVar.r, dwfVar.s, dwfVar.w, dwfVar.x);
                 break;
         }
     }

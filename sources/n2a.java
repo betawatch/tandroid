@@ -1,36 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class n2a extends b2 implements rz2 {
-    public final uy2 e;
+public final class n2a implements g96, Serializable {
+    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(n2a.class, Object.class, "b");
+    public volatile vw4 a;
+    public volatile Object b;
 
-    public n2a(uy2 uy2Var, hz2 hz2Var) {
-        super(hz2Var, true);
-        this.e = uy2Var;
-    }
-
-    @Override // v26
-    public final boolean A() {
-        return true;
-    }
-
-    @Override // v26
-    public void f(Object obj) {
-        l1g.a(dph.a(this.e), sch.a(obj));
-    }
-
-    @Override // v26
-    public void g(Object obj) {
-        this.e.resumeWith(sch.a(obj));
-    }
-
-    @Override // rz2
-    public final rz2 getCallerFrame() {
-        uy2 uy2Var = this.e;
-        if (uy2Var instanceof rz2) {
-            return (rz2) uy2Var;
+    @Override // g96
+    public final Object getValue() {
+        Object obj = this.b;
+        ach achVar = ach.c;
+        if (obj != achVar) {
+            return obj;
         }
-        return null;
+        vw4 vw4Var = this.a;
+        if (vw4Var != null) {
+            Object invoke = vw4Var.invoke();
+            AtomicReferenceFieldUpdater atomicReferenceFieldUpdater = c;
+            while (!atomicReferenceFieldUpdater.compareAndSet(this, achVar, invoke)) {
+                if (atomicReferenceFieldUpdater.get(this) != achVar) {
+                }
+            }
+            this.a = null;
+            return invoke;
+        }
+        return this.b;
+    }
+
+    public final String toString() {
+        return this.b != ach.c ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

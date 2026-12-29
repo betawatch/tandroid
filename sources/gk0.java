@@ -5,12 +5,12 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class gk0 extends TLObject {
     public int a;
     public long b;
-    public m8c c;
+    public dbc c;
 
     public static gk0 a(int i, SerializedData serializedData) {
         return (gk0) TLObject.TLdeserialize((Class<gk0>) gk0.class, i != 495638674 ? null : new gk0(), (InputSerializedData) serializedData, i, true);
@@ -21,7 +21,7 @@ public final class gk0 extends TLObject {
         this.a = inputSerializedData.readInt32(z);
         this.b = inputSerializedData.readInt64(z);
         if ((this.a & 1) != 0) {
-            this.c = m8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.c = dbc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
     }
 

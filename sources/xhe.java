@@ -1,45 +1,37 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public class xhe extends ViewSwitcher {
-    public final void a(CharSequence charSequence, boolean z, boolean z2) {
-        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
-            if (!z) {
-                getCurrentView().setText(charSequence);
-            } else {
-                getNextView().setText(charSequence);
-                showNext();
-            }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class xhe {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final jbi f;
+
+    static {
+        String str;
+        int i = prb.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
         }
-    }
-
-    @Override // android.widget.ViewSwitcher, android.widget.ViewAnimator, android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        if (view instanceof TextView) {
-            super.addView(view, i, layoutParams);
-        } else {
-            q78.d();
+        if (str == null) {
+            str = "DefaultDispatcher";
         }
-    }
-
-    @Override // android.widget.ViewAnimator
-    public TextView getCurrentView() {
-        return (TextView) super.getCurrentView();
-    }
-
-    @Override // android.widget.ViewSwitcher
-    public TextView getNextView() {
-        return (TextView) super.getNextView();
-    }
-
-    public void setText(CharSequence charSequence) {
-        a(charSequence, true, false);
+        a = str;
+        b = y2i.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = prb.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = y2i.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = y2i.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(y2i.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = jbi.d;
     }
 }

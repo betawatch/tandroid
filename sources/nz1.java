@@ -1,31 +1,68 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class nz1 extends yv1 {
-    public boolean je;
-    public final /* synthetic */ qzc ke;
-    public final /* synthetic */ qzc le;
-    public final /* synthetic */ long me;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class nz1 implements Runnable {
+    public final /* synthetic */ dc7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ TL_keyboard.KeyboardButtonProto c;
+    public final /* synthetic */ dc7 d;
+    public final /* synthetic */ k2d e;
+    public final /* synthetic */ ChatActivityEnterView f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nz1(Bundle bundle, qzc qzcVar, qzc qzcVar2, long j) {
-        super(bundle);
-        this.ke = qzcVar;
-        this.le = qzcVar2;
-        this.me = j;
+    public nz1(ChatActivityEnterView chatActivityEnterView, dc7 dc7Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, dc7 dc7Var2, k2d k2dVar) {
+        this.f = chatActivityEnterView;
+        this.a = dc7Var;
+        this.b = j;
+        this.c = keyboardButtonProto;
+        this.d = dc7Var2;
+        this.e = k2dVar;
     }
 
-    @Override // yv1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.je) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        yv1 yv1Var = chatActivityEnterView.H3;
+        if (chatActivityEnterView.e2.J() > nm.M(20.0f) || chatActivityEnterView.Z0()) {
+            chatActivityEnterView.Q0(false);
+            nm.x1(chatActivityEnterView);
+            nm.i3(this, 150L);
             return;
         }
-        this.je = true;
-        u41.b0(this).I(R.raw.contact_check, ki6.a0(null, null, 2131751662, n6f.r(this.ke)), nm.S2(ki6.a0(null, null, 2131751663, n6f.r(this.le)), -1, 0, new tu(this, this.me, (byte) 6), null)).j();
+        if (yv1Var != null) {
+            int i = chatActivityEnterView.U;
+            long j = this.a.k.dialog_id;
+            TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
+            String text = keyboardButtonProto.getText();
+            String url = keyboardButtonProto.getUrl();
+            boolean c = hmd.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+            dc7 dc7Var = this.d;
+            t0g b = t0g.b(i, j, this.b, text, url, c ? 1 : 0, dc7Var != null ? dc7Var.k.id : 0, yv1Var == null ? 0L : yv1Var.t7(), null, false, null, null, 0, false, false);
+            LaunchActivity launchActivity = LaunchActivity.N1;
+            if (launchActivity != null && launchActivity.P() != null && LaunchActivity.N1.P().m(b) != null) {
+                ar0 ar0Var = chatActivityEnterView.p0;
+                if (ar0Var != null) {
+                    ar0Var.setOpened(false);
+                    return;
+                }
+                return;
+            }
+            k2d k2dVar = this.e;
+            String I1 = k2dVar == null ? null : mk7.w1(chatActivityEnterView.U).I1(k2dVar.restriction_reason);
+            if (!TextUtils.isEmpty(I1)) {
+                mk7.w1(chatActivityEnterView.U);
+                mk7.k5(I1, yv1Var);
+            } else {
+                ny0 ny0Var = new ny0(chatActivityEnterView.getContext(), chatActivityEnterView.N4);
+                ny0Var.p0 = chatActivityEnterView.G3;
+                ny0Var.x(yv1Var, b);
+                ny0Var.show();
+            }
+        }
     }
 }

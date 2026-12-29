@@ -1,86 +1,127 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public abstract class lwh {
-    public static void a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float[] fArr) {
-        float f9 = f3 - f;
-        float f10 = f4 - f2;
-        float hypot = (float) Math.hypot(f9, f10);
-        float abs = Math.abs(f5);
-        float f11 = (f9 * f6) + f;
-        float f12 = (f10 * f6) + f2;
-        if (hypot > 1.0E-4f && abs > 1.0E-4f) {
-            float f13 = ((abs * abs) + ((hypot * hypot) / 4.0f)) / (abs * 2.0f);
-            float f14 = f5 > 0.0f ? 1.0f : -1.0f;
-            float f15 = (f9 / hypot) * f14;
-            float f16 = f13 - abs;
-            float f17 = ((f + f3) / 2.0f) - ((((-f10) / hypot) * f14) * f16);
-            float f18 = ((f2 + f4) / 2.0f) - (f15 * f16);
-            float atan2 = (float) Math.atan2(f2 - f18, f - f17);
-            float atan22 = ((float) Math.atan2(f4 - f18, f3 - f17)) - atan2;
-            if (atan22 > 3.141592653589793d) {
-                atan22 -= 6.2831855f;
+    public static long[] a(RandomAccessFile randomAccessFile, long j, long j2, String str) {
+        long[] c;
+        int b = b(str);
+        int i = 0;
+        while (8 + j <= j2) {
+            int i2 = i + 1;
+            if (i >= 4096 || (c = c(randomAccessFile, j, j2)) == null) {
+                return null;
             }
-            if (atan22 < -3.141592653589793d) {
-                atan22 += 6.2831855f;
+            if (c[2] == b) {
+                return c;
             }
-            double d = (atan22 * f6) + atan2;
-            f11 = (((float) Math.cos(d)) * f13) + f17;
-            f12 = (f13 * ((float) Math.sin(d))) + f18;
+            i = i2;
+            j = c[1];
         }
-        float f19 = 1.1f * f7;
-        fArr[0] = ((d(f11, f19, 1.0f - f19) - f11) * f8) + f11;
-        fArr[1] = ((d(f12, 1.04f * f7, 1.0f - (1.16f * f7)) - f12) * f8) + f12;
-        fArr[2] = f7;
+        return null;
     }
 
-    public static float b(float f, int i) {
-        return h50.y((i == 0 || i == 1) ? 1.0f : -1.0f, f, 0.70710677f, 0.5f);
+    public static int b(String str) {
+        return (str.charAt(0) << 24) | (str.charAt(1) << 16) | (str.charAt(2) << '\b') | str.charAt(3);
     }
 
-    public static float c(float f, int i) {
-        return h50.y((i == 1 || i == 2) ? 1.0f : -1.0f, f, 0.70710677f, 0.5f);
-    }
-
-    public static float d(float f, float f2, float f3) {
-        if (f3 < f2) {
-            return (f2 + f3) / 2.0f;
+    public static long[] c(RandomAccessFile randomAccessFile, long j, long j2) {
+        randomAccessFile.seek(j);
+        long readInt = randomAccessFile.readInt() & 4294967295L;
+        int readInt2 = randomAccessFile.readInt();
+        long j3 = 8 + j;
+        if (readInt == 1) {
+            j3 = j + 16;
+            if (j3 > j2) {
+                return null;
+            }
+            readInt = randomAccessFile.readLong();
+        } else if (readInt == 0) {
+            readInt = j2 - j;
         }
-        if (f3 - f2 < 0.12f) {
-            return Math.max(f2, Math.min(f3, f));
+        if (readInt < j3 - j) {
+            return null;
         }
-        float f4 = f3 - 0.06f;
-        if (f > f4) {
-            return (((float) Math.tanh((f - f4) / 0.06f)) * 0.06f) + f4;
+        long j4 = j + readInt;
+        if (j4 <= j2) {
+            return new long[]{j3, j4, readInt2};
         }
-        float f5 = f2 + 0.06f;
-        return f < f5 ? f5 - (((float) Math.tanh((f5 - f) / 0.06f)) * 0.06f) : f;
+        return null;
     }
 
-    public static void e(float f, float f2, float f3, float f4, float[] fArr, float[] fArr2) {
-        float f5 = f2 - 0.5f;
-        float f6 = f3 - 0.5f;
-        float hypot = (float) Math.hypot(f5, f6);
-        float f7 = hypot > 1.0E-4f ? f5 / hypot : 0.70710677f;
-        float f8 = -(hypot > 1.0E-4f ? f6 / hypot : -0.70710677f);
-        float f9 = (((f3 > 0.5f ? 1 : (f3 == 0.5f ? 0 : -1)) < 0 ? 1.0f : -1.0f) * f7) + (((f2 > 0.5f ? 1 : (f2 == 0.5f ? 0 : -1)) >= 0 ? 1.0f : -1.0f) * f8) >= 0.0f ? 1.0f : -1.0f;
-        float f10 = f8 * f9;
-        float f11 = f7 * f9;
-        float f12 = f4 / 0.5f;
-        float max = Math.max(0.04f, Math.min(0.18f, hypot * 0.42f));
-        double d = f;
-        float pow = (float) Math.pow(d, 2.5d);
-        float pow2 = (float) Math.pow(1.0f - f, 2.5d);
-        float pow3 = (float) Math.pow(Math.sin(d * 3.141592653589793d), 2.0d);
-        float f13 = max * ((f6 * f10) - (f5 * f11) >= 0.0f ? 1.0f : -1.0f);
-        float f14 = 1.0f - f12;
-        a(f2, f3, 0.5f, 0.5f, f13, f, h50.A(f14, pow, f12, 2.0f), pow3, fArr);
-        a(0.5f, 0.5f, f2, f3, f13, f, (1.0f - ((1.0f - pow2) * f14)) / 2.0f, pow3, fArr2);
+    public static long[] d(File file) {
+        long[] c;
+        long[] e;
+        if (file != null && file.exists()) {
+            try {
+                RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
+                try {
+                    long[] a = a(randomAccessFile, 0L, randomAccessFile.length(), "moov");
+                    if (a != null) {
+                        long j = a[0];
+                        long j2 = a[1];
+                        int i = 0;
+                        while (8 + j <= j2) {
+                            int i2 = i + 1;
+                            if (i >= 4096 || (c = c(randomAccessFile, j, j2)) == null) {
+                                break;
+                            }
+                            if (c[2] == b("trak") && (e = e(randomAccessFile, c[0], c[1])) != null) {
+                                randomAccessFile.close();
+                                return e;
+                            }
+                            j = c[1];
+                            i = i2;
+                        }
+                    }
+                    randomAccessFile.close();
+                    return null;
+                } finally {
+                }
+            } catch (IOException unused) {
+            }
+        }
+        return null;
     }
 
-    public static float f(float f) {
-        float j = du2.j(f, 0.36f, 0.27999997f, 1.0f, 0.0f);
-        return emb.B(j, 2.0f, 3.0f, j * j);
+    public static long[] e(RandomAccessFile randomAccessFile, long j, long j2) {
+        long[] a = a(randomAccessFile, j, j2, "mdia");
+        if (a == null) {
+            return null;
+        }
+        long[] a2 = a(randomAccessFile, a[0], a[1], "hdlr");
+        long[] a3 = a(randomAccessFile, a[0], a[1], "mdhd");
+        if (a2 == null || a3 == null) {
+            return null;
+        }
+        long j3 = a2[1];
+        long j4 = a2[0];
+        if (j3 - j4 < 12 || a3[1] - a3[0] < 24) {
+            return null;
+        }
+        randomAccessFile.seek(j4 + 8);
+        if (randomAccessFile.readInt() != b("vide")) {
+            return null;
+        }
+        randomAccessFile.seek(a3[0]);
+        int readInt = randomAccessFile.readInt() >>> 24;
+        if (readInt == 1 && a3[1] - a3[0] < 32) {
+            return null;
+        }
+        randomAccessFile.seek(a3[0] + (readInt == 1 ? 20 : 12));
+        int readInt2 = randomAccessFile.readInt();
+        if (readInt2 <= 0) {
+            return null;
+        }
+        long readLong = readInt == 1 ? randomAccessFile.readLong() : randomAccessFile.readInt() & 4294967295L;
+        long j5 = 0;
+        if (readLong > 0 && readLong < 9223372036854775L) {
+            j5 = (readLong * 1000) / readInt2;
+        }
+        return new long[]{readInt2, j5};
     }
 }

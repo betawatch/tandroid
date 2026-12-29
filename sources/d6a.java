@@ -1,64 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
-import org.telegram.ui.SecretMediaViewer;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class d6a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vk8 b;
+public final class d6a extends FrameLayout implements rle {
+    private final Path a;
+    public in0 b;
 
-    public /* synthetic */ d6a(vk8 vk8Var, byte b) {
-        this.a = b;
-        this.b = vk8Var;
+    public d6a(Activity activity) {
+        super(activity);
+        this.a = new Path();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vk8 vk8Var = this.b;
-        switch (b) {
-            case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) vk8Var.b;
-                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
-                sk8 sk8Var = secretMediaViewer.c0;
-                sk8Var.o0 = false;
-                if (sk8Var.p0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) sk8Var.r0.getLayoutParams()).topMargin = sk8Var.p0;
-                    sk8Var.p0 = -1;
-                    sk8Var.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                ((SecretMediaViewer) vk8Var.b).b0.setTranslationY(0.0f);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.rewind();
+        this.a.addRoundRect(nm.M(9.0f), nm.M(9.0f), i - nm.M(9.0f), i2 - nm.M(9.0f), nm.M(16.0f), nm.M(16.0f), Path.Direction.CW);
+    }
+
+    public void setBlurredBackground(in0 in0Var) {
+        this.b = in0Var;
+        setBackground(in0Var);
+    }
+
+    @Override // rle
+    public final void updateColors() {
+        in0 in0Var = this.b;
+        if (in0Var != null) {
+            in0Var.updateColors();
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                sk8 sk8Var = ((SecretMediaViewer) this.b.b).c0;
-                Method method = sk8Var.i0;
-                if (method != null) {
-                    try {
-                        method.invoke(sk8Var, null);
-                        break;
-                    } catch (Exception e) {
-                        tg4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

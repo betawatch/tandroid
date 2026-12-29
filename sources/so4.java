@@ -1,40 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class so4 {
+    public boolean c;
+    public int e;
+    public long h;
+    public final qo4 i;
+    public ro4 a = new ro4();
+    public ro4 b = new ro4();
+    public long d = -9223372036854775807L;
+    public float f = -1.0f;
+    public float g = -1.0f;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class so4 extends View {
-    public final /* synthetic */ byte a;
-    public final byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public so4(Context context, int i, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = i;
-                super(context);
-                break;
-            default:
-                this.b = i;
-                break;
-        }
+    public so4(qo4 qo4Var) {
+        this.i = qo4Var;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(this.b), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(this.b), TLObject.FLAG_30));
-                break;
+    public final long a() {
+        if (!this.a.a()) {
+            return -9223372036854775807L;
+        }
+        ro4 ro4Var = this.a;
+        long j = ro4Var.e;
+        if (j == 0) {
+            return 0L;
+        }
+        return ro4Var.f / j;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0044, code lost:
+    
+        if ((r5 == 0 ? false : r0.g[(int) ((r5 - 1) % 15)]) != false) goto L17;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(long j) {
+        if (j == this.d) {
+            return;
+        }
+        this.h++;
+        this.a.b(j);
+        if (this.a.a()) {
+            this.c = false;
+        } else if (this.d != -9223372036854775807L) {
+            if (this.c) {
+                ro4 ro4Var = this.b;
+                long j2 = ro4Var.d;
+            }
+            this.b.c();
+            this.b.b(this.d);
+            this.c = true;
+            this.b.b(j);
+        }
+        if (this.c && this.b.a()) {
+            ro4 ro4Var2 = this.a;
+            this.a = this.b;
+            this.b = ro4Var2;
+            this.c = false;
+        }
+        this.d = j;
+        this.e = this.a.a() ? 0 : this.e + 1;
+        c();
+    }
+
+    public final void c() {
+        float f;
+        boolean a = this.a.a();
+        if (a) {
+            f = (float) (1.0E9d / (this.a.e != 0 ? r1.f / r2 : 0L));
+        } else {
+            f = this.f;
+        }
+        float f2 = this.g;
+        if (f != f2) {
+            if (f != -1.0f) {
+                if (f2 != -1.0f) {
+                    if (Math.abs(f - f2) < ((!a || this.a.f < 5000000000L) ? 1.0f : 0.1f)) {
+                        return;
+                    }
+                }
+            } else if (this.e < 30) {
+                return;
+            }
+            this.g = f;
+            this.i.i(f);
         }
     }
 }

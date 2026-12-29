@@ -1,63 +1,79 @@
 // default package
 
-import android.text.SpannableString;
+import android.text.TextPaint;
 import android.text.style.CharacterStyle;
-import java.lang.reflect.Array;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public class zl2 extends SpannableString {
-    public static final /* synthetic */ int b = 0;
-    public volatile boolean a;
+public final class zl2 extends CharacterStyle {
+    public final int a;
 
-    public zl2(CharSequence charSequence) {
-        super(charSequence);
-        this.a = false;
+    public zl2(int i) {
+        this.a = i;
     }
 
-    public final int a(CharacterStyle characterStyle) {
-        return super.getSpanEnd(characterStyle);
-    }
-
-    public final int b(CharacterStyle characterStyle) {
-        return super.getSpanStart(characterStyle);
-    }
-
-    public final Object[] c(int i, int i2, Class cls) {
-        return super.getSpans(i, i2, cls);
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanEnd(Object obj) {
-        if (this.a) {
-            return super.getSpanEnd(obj);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = fx8.b;
+        int i2 = this.a & ex7.d4;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
         }
-        return -1;
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanFlags(Object obj) {
-        if (this.a) {
-            return super.getSpanFlags(obj);
+        switch (i2) {
+            case 1:
+                i = yle.rl;
+                break;
+            case 2:
+                i = yle.sl;
+                break;
+            case 3:
+                i = yle.tl;
+                break;
+            case 4:
+                i = yle.ul;
+                break;
+            case 5:
+                i = yle.vl;
+                break;
+            case 6:
+                i = yle.wl;
+                break;
+            case 7:
+                i = yle.xl;
+                break;
+            default:
+                i = -1;
+                break;
         }
-        return 0;
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int getSpanStart(Object obj) {
-        if (this.a) {
-            return super.getSpanStart(obj);
+        if (i >= 0) {
+            textPaint.setColor(yle.v0(null, i, false));
         }
-        return -1;
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public Object[] getSpans(int i, int i2, Class cls) {
-        return !this.a ? (Object[]) Array.newInstance((Class<?>) cls, 0) : super.getSpans(i, i2, cls);
-    }
-
-    @Override // android.text.SpannableString, android.text.Spanned
-    public int nextSpanTransition(int i, int i2, Class cls) {
-        return !this.a ? i2 : super.nextSpanTransition(i, i2, cls);
     }
 }

@@ -1,37 +1,37 @@
 // default package
 
-import android.content.Intent;
-import android.content.IntentSender;
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class my5 {
+    public final int a;
+    public final int b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class my5 implements Parcelable {
-    public static final Parcelable.Creator<my5> CREATOR = new x41((byte) 23);
-    public final IntentSender a;
-    public final Intent b;
-    public final int c;
-    public final int d;
-
-    public my5(IntentSender intentSender, Intent intent, int i, int i2) {
-        this.a = intentSender;
-        this.b = intent;
-        this.c = i;
-        this.d = i2;
+    public my5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && my5.class == obj.getClass()) {
+            my5 my5Var = (my5) obj;
+            if (this.a == my5Var.a && this.b == my5Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        parcel.writeParcelable(this.a, i);
-        parcel.writeParcelable(this.b, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d);
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return mob.k(sb, this.b, ")");
     }
 }

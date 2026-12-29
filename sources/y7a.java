@@ -1,63 +1,63 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.concurrent.CountDownLatch;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
+import java.lang.reflect.Method;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y7a implements Runnable {
+public final class y7a extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v9a b;
+    public final /* synthetic */ nm8 b;
 
-    public /* synthetic */ y7a(v9a v9aVar, byte b) {
+    public /* synthetic */ y7a(nm8 nm8Var, byte b) {
         this.a = b;
-        this.b = v9aVar;
+        this.b = nm8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        v9a v9aVar = this.b;
+        nm8 nm8Var = this.b;
         switch (b) {
             case 0:
-                v9aVar.getClass();
-                HashSet hashSet = ep5.a;
-                ny2 ny2Var = xt5.z().p;
-                if (((CountDownLatch) ny2Var.c) == null) {
-                    ny2Var.c = new CountDownLatch(1);
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) nm8Var.b;
+                secretMediaViewer.b0.getNextView().setText((CharSequence) null);
+                km8 km8Var = secretMediaViewer.c0;
+                km8Var.o0 = false;
+                if (km8Var.p0 >= 0) {
+                    ((ViewGroup.MarginLayoutParams) km8Var.r0.getLayoutParams()).topMargin = km8Var.p0;
+                    km8Var.p0 = -1;
+                    km8Var.requestLayout();
+                    break;
                 }
-                ep5.b = true;
-                ep5.e = false;
-                ep5.g = false;
-                nm.i3(new y7a(v9aVar, (byte) 2), 0L);
-                break;
-            case 1:
-                ArrayList arrayList = v9aVar.F1;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                ArrayList arrayList2 = v9aVar.G1;
-                if (arrayList2 != null) {
-                    arrayList2.clear();
-                }
-                ArrayList arrayList3 = v9aVar.I1;
-                if (arrayList3 != null) {
-                    arrayList3.clear();
-                }
-                v9aVar.u0.E(true);
-                break;
-            case 2:
-                v9aVar.Z1.start();
-                break;
-            case 3:
-                v9aVar.A(true, true, true);
                 break;
             default:
-                yv7 e = yv7.e();
-                y7a y7aVar = v9aVar.W1;
-                e.e.remove(y7aVar);
-                yv7.e().d(y7aVar);
+                ((SecretMediaViewer) nm8Var.b).b0.setTranslationY(0.0f);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                km8 km8Var = ((SecretMediaViewer) this.b.b).c0;
+                Method method = km8Var.i0;
+                if (method != null) {
+                    try {
+                        method.invoke(km8Var, null);
+                        break;
+                    } catch (Exception e) {
+                        ug4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
                 break;
         }
     }

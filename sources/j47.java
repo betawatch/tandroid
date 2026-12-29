@@ -1,60 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class j47 implements u47 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v47 b;
-    public final /* synthetic */ int c;
+import android.os.Bundle;
+import j$.util.Objects;
 
-    public /* synthetic */ j47(v47 v47Var, int i, byte b) {
-        this.a = b;
-        this.b = v47Var;
-        this.c = i;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class j47 {
+    public final e67 a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final i47 e;
+    public final Bundle f;
+
+    public j47(e67 e67Var, int i, int i2, boolean z, i47 i47Var, Bundle bundle) {
+        this.a = e67Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = i47Var;
+        this.f = bundle;
     }
 
-    @Override // u47
-    public final void a(c37 c37Var) {
-        byte b = this.a;
-        int i = 0;
-        r0 = false;
-        boolean z = false;
-        i = 0;
-        i = 0;
-        int i2 = this.c;
-        v47 v47Var = this.b;
-        switch (b) {
-            case 0:
-                d47 d47Var = v47Var.j;
-                d47Var.t();
-                ap8 ap8Var = d47Var.t;
-                int i3 = i96.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 == 1) {
-                        i = 1;
-                    } else if (i2 == 2 || i2 == 3) {
-                        i = 2;
-                    } else {
-                        cdg.g("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
-                    }
-                }
-                ap8Var.n0(i);
-                break;
-            default:
-                d47 d47Var2 = v47Var.j;
-                d47Var2.t();
-                ap8 ap8Var2 = d47Var2.t;
-                int i4 = i96.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1 && i2 != 2) {
-                        ji6.l(emb.j(i2, "Unrecognized ShuffleMode: "));
-                        break;
-                    } else {
-                        z = true;
-                    }
-                }
-                ap8Var2.v(z);
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof j47)) {
+            return false;
         }
+        if (this == obj) {
+            return true;
+        }
+        j47 j47Var = (j47) obj;
+        i47 i47Var = j47Var.e;
+        i47 i47Var2 = this.e;
+        return (i47Var2 == null && i47Var == null) ? this.a.equals(j47Var.a) : Objects.equals(i47Var2, i47Var);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.e, this.a);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
+        e67 e67Var = this.a;
+        sb.append(e67Var.a.a);
+        sb.append(", uid=");
+        return mob.k(sb, e67Var.a.c, "}");
     }
 }

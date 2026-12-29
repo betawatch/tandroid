@@ -1,26 +1,31 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class p3d extends TLObject {
-    public vhc current_algo;
-    public String email_unconfirmed_pattern;
-    public boolean has_password;
-    public boolean has_recovery;
-    public boolean has_secure_values;
-    public String hint;
-    public String login_email_pattern;
-    public vhc new_algo;
-    public umc new_secure_algo;
-    public int pending_reset_date;
-    public byte[] secure_random;
-    public byte[] srp_B;
-    public long srp_id;
+public class p3d extends h3d {
+    int flags;
 
-    public static p3d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (p3d) TLObject.TLdeserialize("account.Password", i != -1787080453 ? i != 408623183 ? null : new t3d() : new s3d(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "userStatusRecently";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.by_me = TLObject.hasFlag(readInt32, 1);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2065268168);
+        int flag = TLObject.setFlag(this.flags, 1, this.by_me);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

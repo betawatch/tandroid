@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class uh0 extends vh0 {
     /* JADX WARN: Illegal instructions before constructor call */
@@ -10,13 +10,13 @@ public final class uh0 extends vh0 {
     public uh0(String str, String str2) {
         super(new sh0(str, r3), (Character) '=');
         char[] charArray = str2.toCharArray();
-        evh.f(charArray.length == 64);
+        wyh.f(charArray.length == 64);
     }
 
     @Override // vh0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
         int i2 = 0;
-        evh.n(0, i, bArr.length);
+        wyh.n(0, i, bArr.length);
         for (int i3 = i; i3 >= 3; i3 -= 3) {
             int i4 = i2 + 2;
             int i5 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8);

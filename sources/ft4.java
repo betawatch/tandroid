@@ -1,59 +1,17 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ft4 {
-    public static final int[][] c = {new int[]{21522, 0}, new int[]{20773, 1}, new int[]{24188, 2}, new int[]{23371, 3}, new int[]{17913, 4}, new int[]{16590, 5}, new int[]{20375, 6}, new int[]{19104, 7}, new int[]{30660, 8}, new int[]{29427, 9}, new int[]{32170, 10}, new int[]{30877, 11}, new int[]{26159, 12}, new int[]{25368, 13}, new int[]{27713, 14}, new int[]{26998, 15}, new int[]{5769, 16}, new int[]{5054, 17}, new int[]{7399, 18}, new int[]{6608, 19}, new int[]{1890, 20}, new int[]{597, 21}, new int[]{3340, 22}, new int[]{2107, 23}, new int[]{13663, 24}, new int[]{12392, 25}, new int[]{16177, 26}, new int[]{14854, 27}, new int[]{9396, 28}, new int[]{8579, 29}, new int[]{11994, 30}, new int[]{11245, 31}};
-    public final x74 a;
-    public final byte b;
+public final class ft4 extends ff9 {
+    public static final ft4 c;
 
-    public ft4(int i) {
-        int i2 = (i >> 3) & 3;
-        if (i2 < 0 || i2 >= 4) {
-            q78.d();
-            throw null;
-        }
-        this.a = x74.e[i2];
-        this.b = (byte) (i & 7);
+    static {
+        ft4 ft4Var = new ft4();
+        c = ft4Var;
+        ft4Var.setStackTrace(ff9.b);
     }
 
-    public static ft4 a(int i, int i2) {
-        int bitCount;
-        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        int i4 = 0;
-        for (int i5 = 0; i5 < 32; i5++) {
-            int[] iArr = c[i5];
-            int i6 = iArr[0];
-            if (i6 == i || i6 == i2) {
-                return new ft4(iArr[1]);
-            }
-            int bitCount2 = Integer.bitCount(i ^ i6);
-            if (bitCount2 < i3) {
-                i4 = iArr[1];
-                i3 = bitCount2;
-            }
-            if (i != i2 && (bitCount = Integer.bitCount(i6 ^ i2)) < i3) {
-                i4 = iArr[1];
-                i3 = bitCount;
-            }
-        }
-        if (i3 <= 3) {
-            return new ft4(i4);
-        }
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ft4)) {
-            return false;
-        }
-        ft4 ft4Var = (ft4) obj;
-        return this.a == ft4Var.a && this.b == ft4Var.b;
-    }
-
-    public final int hashCode() {
-        return (this.a.ordinal() << 3) | this.b;
+    public static ft4 a() {
+        return ff9.a ? new ft4() : c;
     }
 }

@@ -1,32 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class aia {
-    public final gia a;
-    public final dt b;
+public final class aia implements gr4 {
+    public final vy8 a;
 
-    public aia(gia giaVar, dt dtVar) {
-        this.a = giaVar;
-        this.b = dtVar;
+    public aia(vy8 vy8Var) {
+        this.a = vy8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof aia)) {
-            return false;
-        }
-        aia aiaVar = (aia) obj;
-        return this.a.equals(aiaVar.a) && this.b.equals(aiaVar.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + (p84.b.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "SessionEvent(eventType=" + p84.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
+    @Override // gr4
+    public final Object c(Object obj, wy2 wy2Var) {
+        Object a = this.a.e.a(wy2Var, obj);
+        return a == sz2.a ? a : a8f.a;
     }
 }

@@ -1,37 +1,22 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class x05 extends f43 {
-    public final String e;
+public final class x05 extends r05 {
+    public static final /* synthetic */ int b = 0;
+    public static final /* synthetic */ int c = 0;
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public x05(String str) {
-        super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", r2, r3, true, f64.a);
-        str.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
-        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        bundle.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-        Bundle bundle2 = new Bundle();
-        bundle2.putString("androidx.credentials.BUNDLE_KEY_SUBTYPE", "androidx.credentials.BUNDLE_VALUE_SUBTYPE_GET_PUBLIC_KEY_CREDENTIAL_OPTION");
-        bundle2.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        bundle2.putByteArray("androidx.credentials.BUNDLE_KEY_CLIENT_DATA_HASH", null);
-        this.e = str;
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
+    public x05(h1 h1Var, String str) {
+        super(str, r2);
+        String concat = "androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(h1Var.a);
+        if (concat.length() > 0) {
+            return;
         }
-        ji6.l("requestJson must not be empty, and must be a valid JSON");
+        ej6.j("type must not be empty");
         throw null;
     }
 }

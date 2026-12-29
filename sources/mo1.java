@@ -1,45 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.text.style.URLSpan;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mo1 implements ql7 {
+public final /* synthetic */ class mo1 implements ubf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ yv1 b;
+    public final /* synthetic */ dc7 c;
 
-    public /* synthetic */ mo1(yv1 yv1Var, byte b) {
+    public /* synthetic */ mo1(yv1 yv1Var, dc7 dc7Var, byte b) {
         this.a = b;
         this.b = yv1Var;
+        this.c = dc7Var;
     }
 
-    @Override // ql7
-    public final void a(int i) {
+    @Override // ubf
+    public final void a(Object obj) {
         byte b = this.a;
+        dc7 dc7Var = this.c;
         yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                if (yv1Var.getParentActivity() != null && yv1Var.fragmentView != null && i > 0) {
-                    u41.b0(yv1Var).m(t41.r, i, 0, 0, yv1Var.Na).j();
+                zuc c = ((ne7) obj).c();
+                if (dc7Var != null && dc7Var.k != null) {
+                    yv1Var.getMessagesController().e(dc7Var, c);
                     break;
                 }
                 break;
-            case 1:
-                yv1 yv1Var2 = this.b;
-                if (i != 0) {
-                    yv1Var2.l(i, 0, false, 0, true, 0);
-                    break;
-                } else {
-                    yv1Var2.J6 = false;
-                    yv1Var2.ha();
-                    break;
-                }
             default:
-                if (i != 0) {
-                    yv1Var.finishFragment();
-                    break;
-                } else {
-                    yv1Var.Sd(true);
-                    break;
-                }
+                yv1Var.t6((URLSpan) obj, true, dc7Var, null);
+                break;
         }
     }
 }

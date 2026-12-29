@@ -19,15 +19,15 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class Switch extends View implements tie {
+public class Switch extends View implements rle {
     public int H;
     public int I;
     public Drawable J;
     public int K;
     public boolean L;
-    public wu9 M;
+    public qw9 M;
     public final int[] N;
     public byte O;
     public boolean P;
@@ -43,7 +43,7 @@ public class Switch extends View implements tie {
     public final RectF b;
     public Paint b0;
     public float c;
-    public final wie c0;
+    public final ule c0;
     public ObjectAnimator d;
     public int d0;
     public ObjectAnimator e;
@@ -56,17 +56,17 @@ public class Switch extends View implements tie {
     public int x;
     public int y;
 
-    public Switch(Context context, wie wieVar) {
+    public Switch(Context context, ule uleVar) {
         super(context);
-        this.a = new fo0(0, new ag0(this, (byte) 5), h63.h, 380L, true);
+        this.a = new fo0(0, new ag0(this, (byte) 5), i63.h, 380L, true);
         this.w = 1.0f;
-        this.x = aje.l7;
-        this.y = aje.P6;
-        int i = aje.X5;
+        this.x = yle.l7;
+        this.y = yle.P6;
+        int i = yle.X5;
         this.H = i;
         this.I = i;
         this.N = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.c0 = wieVar;
+        this.c0 = uleVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
@@ -84,7 +84,7 @@ public class Switch extends View implements tie {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new rob(this, (byte) 0));
+                this.d.addListener(new zqb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -101,7 +101,7 @@ public class Switch extends View implements tie {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", i == 0 ? 1.0f : 0.0f);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new rob(this, (byte) 1));
+                this.e.addListener(new zqb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -180,7 +180,7 @@ public class Switch extends View implements tie {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onDraw(Canvas canvas) {
-        wie wieVar;
+        ule uleVar;
         Paint paint;
         Paint paint2;
         float f;
@@ -193,7 +193,7 @@ public class Switch extends View implements tie {
         int i2;
         int i3;
         Paint paint5;
-        wu9 wu9Var;
+        qw9 qw9Var;
         Drawable drawable;
         if (getVisibility() == 0) {
             int M = nm.M(31.0f);
@@ -208,7 +208,7 @@ public class Switch extends View implements tie {
             int i5 = 0;
             int i6 = 0;
             while (true) {
-                wieVar = this.c0;
+                uleVar = this.c0;
                 paint = this.r;
                 float f7 = 1.0f;
                 paint2 = this.n;
@@ -241,8 +241,8 @@ public class Switch extends View implements tie {
                         if (i7 != 2) {
                             f7 = this.c;
                         }
-                        int a = a(aje.u0(this.x, wieVar));
-                        int a2 = a(aje.u0(this.y, wieVar));
+                        int a = a(yle.u0(this.x, uleVar));
+                        int a2 = a(yle.u0(this.y, uleVar));
                         if (i6 == 0 && (drawable = this.J) != null) {
                             if (this.K != (this.h ? a2 : a)) {
                                 int i8 = this.h ? a2 : a;
@@ -256,7 +256,7 @@ public class Switch extends View implements tie {
                         int green2 = Color.green(a2);
                         int blue = Color.blue(a);
                         int blue2 = Color.blue(a2);
-                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & yv7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & yv7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & yv7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & yv7.d4);
+                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & ex7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & ex7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & ex7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & ex7.d4);
                         paint5.setColor(alpha);
                         paint.setColor(alpha);
                         float O = nm.O(f8) + measuredHeight;
@@ -264,8 +264,8 @@ public class Switch extends View implements tie {
                         rectF.set(measuredWidth, measuredHeight, measuredWidth + i2, O);
                         canvas3.drawRoundRect(rectF, nm.O(f2), nm.O(f2), paint5);
                         canvas3.drawCircle(M2, measuredHeight2, nm.O(10.0f), paint5);
-                        if (i6 == 0 && (wu9Var = this.M) != null) {
-                            wu9Var.setBounds(M2 - nm.M(18.0f), measuredHeight2 - nm.M(18.0f), nm.M(18.0f) + M2, nm.M(18.0f) + measuredHeight2);
+                        if (i6 == 0 && (qw9Var = this.M) != null) {
+                            qw9Var.setBounds(M2 - nm.M(18.0f), measuredHeight2 - nm.M(18.0f), nm.M(18.0f) + M2, nm.M(18.0f) + measuredHeight2);
                             this.M.draw(canvas3);
                         } else if (i6 == 1) {
                             canvas3.drawBitmap(this.S, 0.0f, 0.0f, this.b0);
@@ -303,8 +303,8 @@ public class Switch extends View implements tie {
                             f3 = this.c;
                         }
                     }
-                    int u0 = aje.u0(this.H, wieVar);
-                    int a3 = a(aje.u0(this.I, wieVar));
+                    int u0 = yle.u0(this.H, uleVar);
+                    int a3 = a(yle.u0(this.I, uleVar));
                     int red3 = Color.red(u0);
                     int red4 = Color.red(a3);
                     int green3 = Color.green(u0);
@@ -312,7 +312,7 @@ public class Switch extends View implements tie {
                     int blue3 = Color.blue(u0);
                     int blue4 = Color.blue(a3);
                     float f9 = f3;
-                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(u0))) & yv7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & yv7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & yv7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & yv7.d4));
+                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(u0))) & ex7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & ex7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & ex7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & ex7.d4));
                     float f10 = M2;
                     float f11 = measuredHeight2;
                     canvas4.drawCircle(f10, f11, nm.M(8.0f), paint6);
@@ -326,7 +326,7 @@ public class Switch extends View implements tie {
                                     canvas.scale(f12, f12, f10, f11);
                                 }
                                 Drawable drawable2 = this.J;
-                                drawable2.setBounds(mq1.z(2, M2, drawable2), mq1.y(2, measuredHeight2, this.J), mq1.w(2, M2, this.J), mq1.j(2, measuredHeight2, this.J));
+                                drawable2.setBounds(oq1.z(2, M2, drawable2), oq1.y(2, measuredHeight2, this.J), oq1.w(2, M2, this.J), oq1.j(2, measuredHeight2, this.J));
                                 this.J.draw(canvas4);
                                 if (z) {
                                     canvas.restore();
@@ -423,17 +423,17 @@ public class Switch extends View implements tie {
         this.L = z;
         if (this.M == null) {
             new Paint(1).setColor(-1);
-            wu9 wu9Var = new wu9(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
-            this.M = wu9Var;
-            wu9Var.setRadius(nm.M(18.0f));
+            qw9 qw9Var = new qw9(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
+            this.M = qw9Var;
+            qw9Var.setRadius(nm.M(18.0f));
             this.M.setCallback(this);
         }
         boolean z2 = this.h;
         byte b = this.O;
         if (!z2) {
             if (b != 1) {
-                i = aje.M6;
-                this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(aje.u0(i, this.c0))}));
+                i = yle.M6;
+                this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(yle.u0(i, this.c0))}));
                 z2 = this.h;
                 this.O = z2 ? (byte) 2 : (byte) 1;
             }
@@ -444,8 +444,8 @@ public class Switch extends View implements tie {
             invalidate();
         }
         if (b != 2) {
-            i = aje.N6;
-            this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(aje.u0(i, this.c0))}));
+            i = yle.N6;
+            this.M.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(yle.u0(i, this.c0))}));
             z2 = this.h;
             this.O = z2 ? (byte) 2 : (byte) 1;
         }
@@ -461,7 +461,7 @@ public class Switch extends View implements tie {
             Drawable mutate = getResources().getDrawable(i).mutate();
             this.J = mutate;
             if (mutate != null) {
-                int u0 = aje.u0(this.h ? this.y : this.x, this.c0);
+                int u0 = yle.u0(this.h ? this.y : this.x, this.c0);
                 this.K = u0;
                 mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
             }
@@ -520,7 +520,7 @@ public class Switch extends View implements tie {
         invalidate();
     }
 
-    @Override // tie
+    @Override // rle
     public final void updateColors() {
         this.O = (byte) 0;
     }
@@ -530,18 +530,18 @@ public class Switch extends View implements tie {
         if (super.verifyDrawable(drawable)) {
             return true;
         }
-        wu9 wu9Var = this.M;
-        return wu9Var != null && drawable == wu9Var;
+        qw9 qw9Var = this.M;
+        return qw9Var != null && drawable == qw9Var;
     }
 
     public int a(int i) {
         return i;
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(sob sobVar) {
+    public void setOnCheckedChangeListener(arb arbVar) {
     }
 }

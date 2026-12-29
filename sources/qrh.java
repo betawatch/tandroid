@@ -1,24 +1,12 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum qrh {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(tkh.class, tkh.c),
-    s(Integer.class, null),
-    w(Object.class, null);
-
-    public final Class a;
-
-    qrh(Class cls, Serializable serializable) {
-        this.a = cls;
+public abstract class qrh {
+    public static w9g a(Context context) {
+        ryh.h(context);
+        return new w9g(context, new qag());
     }
 }

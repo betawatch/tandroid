@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public interface oef {
-    kef L0(Class cls, z33 z33Var);
-
-    kef q1(ek2 ek2Var, z33 z33Var);
+    qef a(Context context, xn2 xn2Var, boolean z, ui2 ui2Var);
 }

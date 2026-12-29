@@ -1,20 +1,33 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ima extends uma {
-    public final /* synthetic */ kma R;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ima implements ubf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pv0 b;
+    public final /* synthetic */ TLRPC.Document c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ima(kma kmaVar, Context context, wie wieVar) {
-        super(0, wieVar, context);
-        this.R = kmaVar;
+    public /* synthetic */ ima(pv0 pv0Var, TLRPC.Document document, byte b) {
+        this.a = b;
+        this.b = pv0Var;
+        this.c = document;
     }
 
-    @Override // uma
-    public final String a() {
-        return this.R.f.U1 ? ki6.M0(2131745746, null) : ki6.M0(2131750368, null);
+    @Override // ubf
+    public final void a(Object obj) {
+        byte b = this.a;
+        TLRPC.Document document = this.c;
+        pv0 pv0Var = this.b;
+        String str = (String) obj;
+        switch (b) {
+            case 0:
+                pv0Var.a(str, document);
+                break;
+            default:
+                pv0Var.a(str, document);
+                break;
+        }
     }
 }

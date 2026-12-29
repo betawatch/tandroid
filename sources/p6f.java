@@ -1,31 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p6f implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u6f b;
+import android.graphics.Typeface;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-    public /* synthetic */ p6f(u6f u6fVar, byte b) {
-        this.a = b;
-        this.b = u6fVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class p6f extends o6f {
+    @Override // o6f
+    public final Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance((Class<?>) this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            cze.i(e);
+            return null;
+        }
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        byte b = this.a;
-        u6f u6fVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                u6fVar.dismiss();
-                break;
-            default:
-                u6fVar.h2 = (String) obj;
-                uaa uaaVar = u6fVar.o2;
-                nm.r(uaaVar);
-                nm.i3(uaaVar, 350L);
-                break;
-        }
+    @Override // o6f
+    public final Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), String.class, cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

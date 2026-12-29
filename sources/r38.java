@@ -1,38 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class r38 extends TextView {
-    public final /* synthetic */ s38 a;
+public final /* synthetic */ class r38 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ ex7 b;
+    public final /* synthetic */ ax7[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r38(s38 s38Var, Context context, int i) {
-        super(context);
-        this.a = s38Var;
+    public /* synthetic */ r38(ex7 ex7Var, ax7[] ax7VarArr) {
+        this.b = ex7Var;
+        this.c = ax7VarArr;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        s38 s38Var = this.a;
-        if (s38Var.e.getAdapter() instanceof o44) {
-            ((o44) s38Var.e.getAdapter()).getClass();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ax7[] ax7VarArr = this.c;
+        ex7 ex7Var = this.b;
+        switch (b) {
+            case 0:
+                ax7 ax7Var = ax7VarArr[0];
+                if (ax7Var != null) {
+                    ex7Var.n(ax7Var, 1);
+                    ax7VarArr[0] = null;
+                    break;
+                }
+                break;
+            default:
+                OpusDred.lambda$loadDocument$12(ex7Var, ax7VarArr);
+                break;
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void setSelected(boolean z) {
-        super.setSelected(z);
-        Drawable background = getBackground();
-        s38 s38Var = this.a;
-        if (background != null) {
-            aje.G1(background, s38Var.b(z ? 0.1f : 0.05f), true);
-        }
-        setTextColor(s38Var.b(z ? 0.8f : 0.6f));
+    public /* synthetic */ r38(ax7[] ax7VarArr, ex7 ex7Var) {
+        this.c = ax7VarArr;
+        this.b = ex7Var;
     }
 }

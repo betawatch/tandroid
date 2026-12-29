@@ -1,33 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class lse extends bgf {
-    public boolean a = false;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ mse c;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public lse(mse mseVar, int i) {
-        this.c = mseVar;
-        this.b = i;
+public enum lse extends wue {
+    public lse() {
+        super("RawtextLessthanSign", 13);
     }
 
-    @Override // bgf, agf
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override // bgf, agf
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override // agf
-    public final void c() {
-        if (this.a) {
-            return;
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        if (yl1Var.m('/')) {
+            gseVar.e();
+            gseVar.a(wue.H);
+        } else {
+            gseVar.f('<');
+            gseVar.c = wue.e;
         }
-        this.c.a.setVisibility(this.b);
     }
 }

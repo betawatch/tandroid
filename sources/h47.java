@@ -1,118 +1,76 @@
 // default package
 
 import android.os.Bundle;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class h47 implements u47 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v47 b;
+public final class h47 {
+    public static final ija f;
+    public static final ija g;
+    public static final dq8 h;
+    public static final dq8 i;
+    public final ija a;
+    public final dq8 b;
+    public final fv5 c;
+    public final fv5 d;
+    public final Bundle e;
 
-    public /* synthetic */ h47(v47 v47Var, hb9 hb9Var) {
-        this.a = (byte) 1;
-        this.b = v47Var;
-    }
-
-    @Override // u47
-    public final void a(c37 c37Var) {
-        byte b = this.a;
-        v47 v47Var = this.b;
-        switch (b) {
-            case 0:
-                v47Var.j.m(c37Var);
+    static {
+        int i2;
+        HashSet hashSet = new HashSet();
+        gj9 gj9Var = hja.d;
+        int i3 = 0;
+        while (true) {
+            int i4 = gj9Var.d;
+            i2 = gj9Var.d;
+            if (i3 >= i4) {
                 break;
-            case 1:
-                d47 d47Var = v47Var.j;
-                d47Var.t();
-                if (d47Var.t.S0() != null) {
-                    dm5 dm5Var = d47Var.e;
-                    d47Var.q(c37Var);
-                    dm5Var.getClass();
-                    bmh.c(new mia(-6));
-                    break;
-                }
-                break;
-            case 2:
-                d47 d47Var2 = v47Var.j;
-                d47Var2.t();
-                d47Var2.t.S();
-                break;
-            case 3:
-                d47 d47Var3 = v47Var.j;
-                d47Var3.t();
-                d47Var3.t.C();
-                break;
-            case 4:
-                d47 d47Var4 = v47Var.j;
-                d47Var4.t();
-                d47Var4.t.L0();
-                break;
-            case 5:
-                d47 d47Var5 = v47Var.j;
-                d47Var5.t();
-                d47Var5.t.K0();
-                break;
-            case 6:
-                d47 d47Var6 = v47Var.j;
-                d47Var6.getClass();
-                su5 c = bmh.c(Boolean.TRUE);
-                z37 z37Var = new z37(d47Var6, c37Var, true);
-                c.b(new zx4((Object) c, (Object) z37Var, (byte) 0), new ig2(d47Var6, (byte) 2));
-                break;
-            case 7:
-                d47 d47Var7 = v47Var.j;
-                d47Var7.t();
-                d47Var7.t.a();
-                break;
-            case 8:
-                d47 d47Var8 = v47Var.j;
-                d47Var8.t();
-                d47Var8.t.stop();
-                break;
-            case 9:
-                d47 d47Var9 = v47Var.j;
-                d47Var9.t();
-                ap8 ap8Var = d47Var9.t;
-                if (!t7f.i0(ap8Var, d47Var9.p)) {
-                    if (ap8Var != null && ap8Var.m0(1)) {
-                        ap8Var.b();
-                        break;
-                    }
-                } else {
-                    t7f.N(ap8Var);
-                    break;
-                }
-                break;
-            case 10:
-                d47 d47Var10 = v47Var.j;
-                d47Var10.t();
-                d47Var10.t.J0();
-                break;
-            case 11:
-                d47 d47Var11 = v47Var.j;
-                d47Var11.t();
-                d47Var11.t.d0();
-                break;
-            default:
-                d47 d47Var12 = v47Var.j;
-                d47Var12.t();
-                ap8 ap8Var2 = d47Var12.t;
-                String str = t7f.a;
-                if (ap8Var2 != null && ap8Var2.m0(1)) {
-                    ap8Var2.b();
-                    break;
-                }
-                break;
+            }
+            hashSet.add(new hja(((Integer) gj9Var.get(i3)).intValue()));
+            i3++;
         }
+        gj9 gj9Var2 = hja.e;
+        for (int i5 = 0; i5 < gj9Var2.d; i5++) {
+            hashSet.add(new hja(((Integer) gj9Var2.get(i5)).intValue()));
+        }
+        f = new ija(hashSet);
+        HashSet hashSet2 = new HashSet();
+        for (int i6 = 0; i6 < i2; i6++) {
+            hashSet2.add(new hja(((Integer) gj9Var.get(i6)).intValue()));
+        }
+        g = new ija(hashSet2);
+        xa8 xa8Var = new xa8((byte) 22);
+        gj9 gj9Var3 = hja.f;
+        xa8Var.r(gj9Var3);
+        xa8Var.r(hja.g);
+        xa8Var.r(hja.d);
+        xa8Var.r(hja.e);
+        new ija((HashSet) xa8Var.b);
+        HashSet hashSet3 = new HashSet();
+        for (int i7 = 0; i7 < gj9Var3.d; i7++) {
+            hashSet3.add(new hja(((Integer) gj9Var3.get(i7)).intValue()));
+        }
+        for (int i8 = 0; i8 < i2; i8++) {
+            hashSet3.add(new hja(((Integer) gj9Var.get(i8)).intValue()));
+        }
+        new ija(hashSet3);
+        cq8 cq8Var = new cq8();
+        dp4 dp4Var = cq8.b;
+        f51 f51Var = cq8Var.a;
+        f51Var.e(dp4Var);
+        f51Var.e(cq8.c);
+        h = cq8Var.b();
+        cq8 cq8Var2 = new cq8();
+        cq8Var2.a.e(dp4Var);
+        i = cq8Var2.b();
     }
 
-    public /* synthetic */ h47(v47 v47Var, byte b) {
-        this.a = b;
-        this.b = v47Var;
-    }
-
-    public /* synthetic */ h47(v47 v47Var, nha nhaVar, Bundle bundle) {
-        this.a = (byte) 0;
-        this.b = v47Var;
+    public h47(ija ijaVar, dq8 dq8Var, fv5 fv5Var, fv5 fv5Var2, Bundle bundle) {
+        this.a = ijaVar;
+        this.b = dq8Var;
+        this.c = fv5Var;
+        this.d = fv5Var2;
+        this.e = bundle;
     }
 }

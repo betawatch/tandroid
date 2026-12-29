@@ -1,15 +1,11 @@
 // default package
 
-import android.graphics.Paint;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public class mya extends jb6 {
-    public mya(cm1 cm1Var) {
-        super(cm1Var, false, null);
-        this.c.setStyle(Paint.Style.FILL);
-        if (nh0.E1) {
-            this.c.setAntiAlias(false);
-        }
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class mya {
+    public abstract void a(ViewGroup viewGroup);
+
+    public abstract void b();
 }

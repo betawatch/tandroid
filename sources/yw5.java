@@ -1,20 +1,9 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public interface yw5 {
-    Uri a();
-
-    void b();
-
-    Uri c();
-
-    Object d();
-
-    void e();
-
-    ClipDescription getDescription();
+    boolean b(nk4 nk4Var, int i, Bundle bundle);
 }

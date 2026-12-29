@@ -1,16 +1,37 @@
 // default package
 
-import java.util.List;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public abstract class eug {
-    public static String a(String str) {
-        List list = null;
-        if (str != null) {
-            return ck9.s(new ck9(str, list));
+    public static void a() {
+        a.b.getSharedPreferences("saved_tokens_login", 0).edit().clear().apply();
+        a.b.getSharedPreferences("saved_tokens", 0).edit().clear().apply();
+    }
+
+    public static ArrayList b() {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("saved_tokens_login", 0);
+        int i = sharedPreferences.getInt("count", 0);
+        if (i == 0) {
+            return null;
         }
-        ji6.l("applicationId cannot be null");
-        return null;
+        ArrayList arrayList = new ArrayList();
+        for (int i2 = 0; i2 < i; i2++) {
+            try {
+                SerializedData serializedData = new SerializedData(Utilities.w(sharedPreferences.getString("log_in_token_" + i2, "")));
+                c8d a = c8d.a(serializedData, serializedData.readInt32(true), true);
+                if (a instanceof d8d) {
+                    arrayList.add((d8d) a);
+                }
+            } catch (Exception e) {
+                ug4.g(e, true);
+            }
+        }
+        return arrayList;
     }
 }

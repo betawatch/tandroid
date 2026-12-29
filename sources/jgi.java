@@ -1,29 +1,38 @@
 // default package
 
-import android.content.Context;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jgi {
-    public static WeakReference b;
-    public final hf4 a;
+public final class jgi extends pki {
+    private static final jgi zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private w8i zzg;
 
-    public jgi(Context context) {
-        this.a = new hf4(context, hvg.a, jp.g, new kl2((byte) 21));
+    static {
+        jgi jgiVar = new jgi();
+        zzb = jgiVar;
+        pki.e(jgi.class, jgiVar);
     }
 
-    public static synchronized jgi a(LaunchActivity launchActivity) {
-        jgi jgiVar;
-        synchronized (jgi.class) {
-            WeakReference weakReference = b;
-            jgiVar = weakReference == null ? null : (jgi) weakReference.get();
-            if (jgiVar == null) {
-                jgiVar = new jgi(launchActivity.getApplicationContext());
-                b = new WeakReference(jgiVar);
-            }
+    @Override // pki
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return jgiVar;
+        if (i2 == 2) {
+            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", ll2.x, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new jgi();
+        }
+        if (i2 == 4) {
+            return new pei(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

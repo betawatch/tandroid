@@ -1,35 +1,32 @@
 // default package
 
-import android.content.Context;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ecg implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ adg b;
+public final class ecg extends c4 {
+    public static final Parcelable.Creator<ecg> CREATOR = new zag((byte) 14);
+    public final boolean a;
 
-    public /* synthetic */ ecg(adg adgVar, byte b) {
-        this.a = b;
-        this.b = adgVar;
+    public ecg(boolean z) {
+        this.a = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        adg adgVar = this.b;
-        switch (b) {
-            case 0:
-                ck9 ck9Var = adgVar.e;
-                q27 q27Var = (q27) ck9Var.c;
-                if (q27Var == null) {
-                    q27Var = q27.d((Context) ck9Var.b);
-                    ck9Var.c = q27Var;
-                }
-                q27Var.h(adgVar);
-                break;
-            default:
-                adgVar.n();
-                break;
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof ecg) && this.a == ((ecg) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

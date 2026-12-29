@@ -7,7 +7,7 @@ import android.text.style.ReplacementSpan;
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class fe0 extends ReplacementSpan {
     public final Paint a;
@@ -25,13 +25,13 @@ public final class fe0 extends ReplacementSpan {
     public fe0(float f, int i, View view) {
         this.h = true;
         this.n = new ge(this, (byte) 2);
-        this.s = yv7.d4;
+        this.s = ex7.d4;
         this.w = true;
         this.e = i;
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.b = imageReceiver;
         imageReceiver.N0 = true;
-        this.c = new sd0((wie) null);
+        this.c = new sd0((ule) null);
         imageReceiver.o0(nm.M(f));
         this.d = f;
         Paint paint = new Paint(1);
@@ -40,28 +40,28 @@ public final class fe0 extends ReplacementSpan {
         d(view);
     }
 
-    public static void a(CharSequence charSequence, xfe xfeVar) {
+    public static void a(CharSequence charSequence, tie tieVar) {
         if (charSequence == null || !(charSequence instanceof Spannable)) {
             return;
         }
         Spannable spannable = (Spannable) charSequence;
         for (fe0 fe0Var : (fe0[]) spannable.getSpans(0, spannable.length(), fe0.class)) {
-            fe0Var.d(xfeVar);
+            fe0Var.d(tieVar);
         }
     }
 
-    public final void b(tub tubVar) {
+    public final void b(bxb bxbVar) {
         sd0 sd0Var = this.c;
-        sd0Var.o(tubVar);
-        this.b.S(tubVar, sd0Var, null);
+        sd0Var.o(bxbVar);
+        this.b.S(bxbVar, sd0Var, null);
     }
 
     public final void c(long j) {
         int i = this.e;
         if (j >= 0) {
-            e(gj7.w1(i).b2(Long.valueOf(j)));
+            e(mk7.w1(i).b2(Long.valueOf(j)));
         } else {
-            b(gj7.w1(i).O0(Long.valueOf(-j)));
+            b(mk7.w1(i).O0(Long.valueOf(-j)));
         }
     }
 
@@ -98,7 +98,7 @@ public final class fe0 extends ReplacementSpan {
                 int alpha2 = paint.getAlpha();
                 this.s = alpha2;
                 paint2.setAlpha(alpha2);
-                paint2.setShadowLayer(nm.M(1.0f), 0.0f, nm.M(0.66f), aje.q1(this.s / 255.0f, 855638016));
+                paint2.setShadowLayer(nm.M(1.0f), 0.0f, nm.M(0.66f), yle.q1(this.s / 255.0f, 855638016));
             }
             canvas.drawCircle((nm.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, nm.M(this.d) / 2.0f, paint2);
         }
@@ -112,10 +112,10 @@ public final class fe0 extends ReplacementSpan {
         imageReceiver.g(canvas);
     }
 
-    public final void e(qzc qzcVar) {
+    public final void e(k2d k2dVar) {
         sd0 sd0Var = this.c;
-        sd0Var.p(qzcVar);
-        this.b.S(qzcVar, sd0Var, null);
+        sd0Var.p(k2dVar);
+        this.b.S(k2dVar, sd0Var, null);
     }
 
     @Override // android.text.style.ReplacementSpan

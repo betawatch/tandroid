@@ -1,45 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public enum mw4 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(0, "unknown delay"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17(1, "input"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27(2, "animation"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF37(3, "layout"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF47(4, "draw"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF57(5, "sync"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF67(6, "cmd issue"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF81(7, "swap buffers"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF96(31, "GPU_DURATION", "gpu"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF115(8, "total");
+import android.os.Trace;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.Iterator;
 
-    public final byte a;
-    public final String b;
-    public final byte c;
-    public long d;
-    public double e;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mw4 implements ViewTreeObserver.OnDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    mw4(int i, String str, String str2) {
-        this.d = Long.MIN_VALUE;
-        this.e = 0.0d;
-        this.a = r4;
-        this.b = str2;
-        this.c = i;
+    public /* synthetic */ mw4(View view, byte b) {
+        this.a = b;
+        this.b = view;
     }
 
-    mw4(int i, String str) {
-        this(24, r7, str);
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                ((ow4) view).e.incrementAndGet();
+                return;
+            default:
+                zc zcVar = (zc) view;
+                Trace.beginSection("OnDraw");
+                try {
+                    Iterator it = ((oi9) zcVar.c).iterator();
+                    while (it.hasNext()) {
+                        ((v55) it.next()).a();
+                    }
+                    return;
+                } finally {
+                    Trace.endSection();
+                    zcVar.forceLayout();
+                }
+        }
     }
 }

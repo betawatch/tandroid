@@ -7,7 +7,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class ty extends qh0 {
     public final AssetManager a;
@@ -21,7 +21,7 @@ public final class ty extends qh0 {
         this.a = context.getAssets();
     }
 
-    @Override // h93
+    @Override // i93
     public final void close() {
         this.b = null;
         try {
@@ -42,16 +42,16 @@ public final class ty extends qh0 {
         }
     }
 
-    @Override // h93
+    @Override // i93
     public final Uri getUri() {
         return this.b;
     }
 
-    @Override // h93
-    public final long open(n93 n93Var) {
+    @Override // i93
+    public final long open(o93 o93Var) {
         try {
-            Uri uri = n93Var.a;
-            long j = n93Var.e;
+            Uri uri = o93Var.a;
+            long j = o93Var.e;
             this.b = uri;
             String path = uri.getPath();
             path.getClass();
@@ -60,13 +60,13 @@ public final class ty extends qh0 {
             } else if (path.startsWith("/")) {
                 path = path.substring(1);
             }
-            transferInitializing(n93Var);
+            transferInitializing(o93Var);
             InputStream open = this.a.open(path, 1);
             this.c = open;
             if (open.skip(j) < j) {
                 throw new sy(null, 2008);
             }
-            long j2 = n93Var.f;
+            long j2 = o93Var.f;
             if (j2 != -1) {
                 this.d = j2;
             } else {
@@ -77,7 +77,7 @@ public final class ty extends qh0 {
                 }
             }
             this.e = true;
-            transferStarted(n93Var);
+            transferStarted(o93Var);
             return this.d;
         } catch (sy e) {
             throw e;
@@ -86,7 +86,7 @@ public final class ty extends qh0 {
         }
     }
 
-    @Override // z83
+    @Override // a93
     public final int read(byte[] bArr, int i, int i2) {
         if (i2 == 0) {
             return 0;
@@ -101,7 +101,7 @@ public final class ty extends qh0 {
                 }
             }
             InputStream inputStream = this.c;
-            String str = t7f.a;
+            String str = lbf.a;
             int read = inputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.d;

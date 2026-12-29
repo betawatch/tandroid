@@ -1,18 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class d4g implements nf0 {
-    public final /* synthetic */ z75 a;
-
-    public d4g(z75 z75Var) {
-        this.a = z75Var;
+public final class d4g extends c4g {
+    @Override // k6i
+    public final boolean b() {
+        return (this.a.getDecorView().getSystemUiVisibility() & 16) != 0;
     }
 
-    @Override // nf0
-    public final void a(boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        gh9 gh9Var = this.a.y;
-        gh9Var.sendMessage(gh9Var.obtainMessage(1, valueOf));
+    @Override // k6i
+    public final void d() {
+        i(16);
     }
 }

@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class fmg {
-    public static final sc4 a;
-    public static final sc4 b;
-    public static final sc4[] c;
+public final class fmg implements s08 {
+    public static final fmg a = new fmg();
 
     static {
-        sc4 sc4Var = new sc4("EXECUTE", 1L);
-        a = sc4Var;
-        sc4 sc4Var2 = new sc4("INIT", 1L);
-        b = sc4Var2;
-        c = new sc4[]{sc4Var, sc4Var2};
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

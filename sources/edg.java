@@ -1,38 +1,49 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class edg extends gbg implements Set {
-    public transient jcg f;
+public final class edg implements leg {
+    public final byte a;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public edg(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return leg.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return i;
+        if (!(obj instanceof leg)) {
+            return false;
+        }
+        leg legVar = (leg) obj;
+        return this.a == legVar.zza() && feg.a.equals(legVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (feg.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + feg.a + ')';
+    }
+
+    @Override // leg
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // leg
+    public final feg zzb() {
+        return feg.a;
     }
 }

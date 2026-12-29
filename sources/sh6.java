@@ -1,32 +1,45 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class sh6 {
-    public final long a;
-    public final float b;
-    public final long c;
+public class sh6 extends hif {
+    public static final ach d = new ach();
+    public final hya b = new hya();
+    public boolean c = false;
 
-    public sh6(rh6 rh6Var) {
-        this.a = rh6Var.a;
-        this.b = rh6Var.b;
-        this.c = rh6Var.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // hif
+    public final void b() {
+        hya hyaVar = this.b;
+        int i = hyaVar.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            rh6 rh6Var = (rh6) hyaVar.b[i2];
+            bag bagVar = rh6Var.l;
+            bagVar.b();
+            bagVar.c = true;
+            f51 f51Var = rh6Var.n;
+            if (f51Var != null) {
+                rh6Var.h(f51Var);
+            }
+            rh6 rh6Var2 = bagVar.a;
+            if (rh6Var2 == null) {
+                rfe.b("No listener register");
+                return;
+            }
+            if (rh6Var2 != rh6Var) {
+                ej6.j("Attempting to unregister the wrong listener");
+                return;
+            }
+            bagVar.a = null;
+            bagVar.d = true;
+            bagVar.b = false;
+            bagVar.c = false;
+            bagVar.e = false;
         }
-        if (!(obj instanceof sh6)) {
-            return false;
+        int i3 = hyaVar.c;
+        Object[] objArr = hyaVar.b;
+        for (int i4 = 0; i4 < i3; i4++) {
+            objArr[i4] = null;
         }
-        sh6 sh6Var = (sh6) obj;
-        return this.a == sh6Var.a && this.b == sh6Var.b && this.c == sh6Var.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
+        hyaVar.c = 0;
     }
 }

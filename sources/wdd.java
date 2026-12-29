@@ -1,20 +1,24 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public abstract class wdd extends TLObject {
-    public int first_after_posts;
-    public int flags;
-    public int posts_between;
-    public ArrayList<bpc> messages = new ArrayList<>();
-    public ArrayList<tub> chats = new ArrayList<>();
-    public ArrayList<qzc> users = new ArrayList<>();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class wdd extends udd {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.dhConfigNotModified";
+    }
 
-    public static wdd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (wdd) TLObject.TLdeserialize("messages.SponsoredMessages", i != -1700475233 ? i != -2464403 ? i != 406407439 ? null : new ydd() : new zdd() : new xdd(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.random = inputSerializedData.readByteArray(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1058912715);
+        outputSerializedData.writeByteArray(this.random);
     }
 }

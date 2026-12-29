@@ -1,13 +1,23 @@
 // default package
 
-import android.media.RouteDiscoveryPreference;
+import android.graphics.Insets;
+import android.view.WindowInsetsAnimation;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class pf3 {
-    static {
-        of3.c();
-        xr4 xr4Var = dv5.b;
-        new RouteDiscoveryPreference.Builder(oh9.e, false).build();
+public abstract /* synthetic */ class pf3 {
+    public static /* synthetic */ WindowInsetsAnimation.Bounds a(Insets insets, Insets insets2) {
+        return new WindowInsetsAnimation.Bounds(insets, insets2);
+    }
+
+    public static /* synthetic */ WindowInsetsAnimation b(int i, Interpolator interpolator, long j) {
+        return new WindowInsetsAnimation(i, interpolator, j);
+    }
+
+    public static /* synthetic */ void c() {
+    }
+
+    public static /* synthetic */ void d() {
     }
 }

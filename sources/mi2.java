@@ -2,110 +2,84 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.q;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class mi2 extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public View d;
+public final class mi2 extends vo {
+    public final /* synthetic */ byte s;
+    public Object w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi2(Context context, wie wieVar, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 7:
-                super(context);
-                setOrientation(1);
-                FrameLayout frameLayout = new FrameLayout(context);
-                frameLayout.setClipChildren(false);
-                frameLayout.setClipToPadding(false);
-                yce yceVar = new yce(context, 70, 0);
-                frameLayout.addView(yceVar, nqh.c(-1.0f, -1));
-                hpf hpfVar = new hpf(yv7.z2, context, false);
-                this.b = hpfVar;
-                hpfVar.setStarParticlesView(yceVar);
-                frameLayout.addView(hpfVar, nqh.d(yv7.z2, 170.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-                hpfVar.setPaused(false);
-                addView(frameLayout, nqh.c(180.0f, -1));
-                TextView textView = new TextView(context);
-                this.c = textView;
-                du2.t(textView, 1, 20.0f);
-                int i = aje.d5;
-                cke.X(textView, i, wieVar);
-                textView.setGravity(17);
-                addView(textView, nqh.t(-2, -2, 1, 0, 2, 0, 0));
-                TextView textView2 = new TextView(context);
-                this.d = textView2;
-                textView2.setTextSize(1, 14.0f);
-                cke.X(textView2, i, wieVar);
-                textView2.setGravity(17);
-                addView(textView2, nqh.t(-2, -2, 1, 0, 9, 0, 18));
+    public /* synthetic */ mi2(FrameLayout frameLayout, Context context, byte b) {
+        super(context, false, false, false);
+        this.s = b;
+        this.w = frameLayout;
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.s) {
+            case 4:
+                int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - nm.M(20.0f));
+                Drawable drawable = (Drawable) this.w;
+                drawable.setBounds(measuredWidth, nu8.E(17.0f, getMeasuredHeight(), 2), nm.M(17.0f) + measuredWidth, (nm.M(17.0f) + getMeasuredHeight()) / 2);
+                drawable.draw(canvas);
+                super.dispatchDraw(canvas);
                 break;
             default:
-                setOrientation(1);
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                frameLayout2.setClipChildren(false);
-                frameLayout2.setClipToPadding(false);
-                frameLayout2.addView(new y6b(context, 70, 0), nqh.c(-1.0f, -1));
-                cg0 cg0Var = new cg0(context);
-                this.b = cg0Var;
-                cg0Var.setRoundRadius(nm.M(50.0f));
-                frameLayout2.addView(cg0Var, nqh.d(100, 100.0f, 17, 0.0f, 32.0f, 0.0f, 24.0f));
-                addView(frameLayout2, nqh.c(150.0f, -1));
-                TextView textView3 = new TextView(context);
-                this.c = textView3;
-                du2.t(textView3, 1, 20.0f);
-                int i2 = aje.d5;
-                cke.X(textView3, i2, wieVar);
-                textView3.setGravity(17);
-                addView(textView3, nqh.t(-2, -2, 1, 0, 2, 0, 0));
-                kd6 kd6Var = new kd6(context, wieVar);
-                this.d = kd6Var;
-                cke.G(kd6Var, aje.Rc, wieVar);
-                kd6Var.setTextSize(1, 14.0f);
-                cke.X(kd6Var, i2, wieVar);
-                kd6Var.setGravity(17);
-                addView(kd6Var, nqh.t(-2, -2, 1, 0, 9, 0, 18));
+                super.dispatchDraw(canvas);
                 break;
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        switch (this.a) {
-            case 1:
-                RectF rectF = (RectF) this.b;
-                Paint paint = (Paint) this.c;
-                q qVar = (q) this.d;
-                paint.setColor(aje.u0(aje.c5, qVar.h0));
-                int left = qVar.I[0].getLeft() - nm.M(13.0f);
-                float M = nm.M(91.0f);
-                c7 c7Var = qVar.J;
-                if (c7Var.getVisibility() == 0) {
-                    f = c7Var.getAlpha() * nm.M(25.0f);
-                } else {
-                    f = 0.0f;
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.s) {
+            case 3:
+                super.invalidate();
+                ys8 ys8Var = (ys8) this.w;
+                at8 at8Var = ys8Var.d;
+                if (ys8Var == at8Var.k1.getPinnedHeader()) {
+                    at8Var.k1.invalidate();
+                    break;
                 }
-                rectF.set(left, nm.M(5.0f), left + ((int) (M + f)), nm.M(37.0f));
-                canvas.drawRoundRect(rectF, nm.M(16.0f), nm.M(16.0f), paint);
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // vo, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int q1;
+        switch (this.s) {
+            case 0:
+                super.onDraw(canvas);
+                ((oi2) this.w).f();
+                break;
+            case 1:
+                ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
+                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (q1 = yle.q1(0.15f, yle.v0(null, yle.F6, false)))) {
+                    shapeDrawable.getPaint().setColor(q1);
+                }
+                shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
+                shapeDrawable.draw(canvas);
+                super.onDraw(canvas);
+                break;
+            case 5:
+                canvas.save();
+                canvas.translate(nm.M(15.0f), 0.0f);
+                super.onDraw(canvas);
+                canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - nm.M(30.0f), nm.M(11.0f));
+                ((h9f) this.w).b.draw(canvas);
+                canvas.restore();
                 break;
             default:
                 super.onDraw(canvas);
@@ -113,32 +87,18 @@ public final class mi2 extends LinearLayout {
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // vo, android.view.View
     public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(32.0f), TLObject.FLAG_30));
-                break;
-            case 4:
-                TextView textView = (TextView) this.c;
-                TextView textView2 = (TextView) this.b;
-                sa9 sa9Var = (sa9) this.d;
-                int size = View.MeasureSpec.getSize(i2);
-                if (View.MeasureSpec.getMode(i2) != 0) {
-                    int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight()), TLObject.FLAG_31);
-                    textView2.measure(makeMeasureSpec, 0);
-                    textView.measure(makeMeasureSpec, 0);
-                    int z = h50.z(24.0f, (((size - getPaddingTop()) - getPaddingBottom()) - textView2.getMeasuredHeight()) - textView.getMeasuredHeight(), nm.M(130.0f));
-                    LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) sa9Var.getLayoutParams();
-                    int i3 = z < nm.M(56.0f) ? 8 : 0;
-                    if (sa9Var.getVisibility() != i3) {
-                        sa9Var.setVisibility(i3);
-                    }
-                    int max = Math.max(0, z);
-                    layoutParams.height = max;
-                    layoutParams.width = max;
+        switch (this.s) {
+            case 2:
+                mf6 mf6Var = (mf6) this.w;
+                TextView textView = mf6Var.f;
+                TextView textView2 = mf6Var.d;
+                int size = View.MeasureSpec.getSize(i);
+                if (size <= 0) {
+                    size = nm.q.x - nm.M(20.0f);
                 }
-                super.onMeasure(i, i2);
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) ((size - nu8.e(textView2, textView2.getPaint())) - nu8.e(textView, textView.getPaint())), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(24.0f), TLObject.FLAG_30));
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -147,138 +107,53 @@ public final class mi2 extends LinearLayout {
     }
 
     @Override // android.view.View
-    public final void setOnClickListener(View.OnClickListener onClickListener) {
-        switch (this.a) {
-            case 5:
-                ((ImageView) this.b).setOnClickListener(onClickListener);
-                break;
-            default:
-                super.setOnClickListener(onClickListener);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi2(q qVar, Context context) {
-        super(context);
-        this.a = (byte) 1;
-        this.d = qVar;
-        this.b = new RectF();
-        this.c = new Paint(1);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi2(ni2 ni2Var, Context context, int i) {
-        super(context);
-        this.a = (byte) 0;
-        int i2 = aje.A6;
-        wie wieVar = ni2Var.b;
-        aje.u0(i2, wieVar);
-        if (i != 0) {
-            ImageView imageView = new ImageView(context);
-            this.b = imageView;
-            cke.s(imageView, i2, wieVar, PorterDuff.Mode.MULTIPLY);
-            imageView.setImageResource(i);
-        }
-        vo voVar = new vo(context, false, true, false);
-        this.c = voVar;
-        voVar.setTextSize(nm.M(13.0f));
-        cke.U(voVar, i2, wieVar);
-        voVar.setIncludeFontPadding(false);
-        voVar.setTypeface(nm.o());
-        View view = new View(context);
-        this.d = view;
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
-        cke.x(this, mutate, i2, wieVar, PorterDuff.Mode.MULTIPLY);
-        view.setBackground(mutate);
-        if (ki6.a0) {
-            addView(view, nqh.t(16, 16, 16, 11, 0, 3, 0));
-            addView(voVar, nqh.t(-2, 16, 16, 0, 0, ((ImageView) this.b) != null ? 3 : 11, 0));
-            View view2 = (ImageView) this.b;
-            if (view2 != null) {
-                addView(view2, nqh.t(16, 16, 16, 0, 0, 11, 0));
-            }
-        } else {
-            View view3 = (ImageView) this.b;
-            if (view3 != null) {
-                addView(view3, nqh.t(16, 16, 16, 11, 0, 3, 0));
-            }
-            addView(voVar, nqh.t(-2, 16, 16, ((ImageView) this.b) == null ? 11 : 0, 0, 3, 0));
-            addView(view, nqh.t(16, 16, 16, 0, 0, 11, 0));
-        }
-        int i3 = aje.c6;
-        Drawable W = aje.W(aje.u0(i3, wieVar), 16, 16);
-        yje M = cke.M(i3);
-        setBackground(W);
-        cke.j(this, W, null, M, wieVar);
-        setClickable(true);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi2(Context context, TextView textView, TextView textView2, sa9 sa9Var) {
-        super(context);
-        this.a = (byte) 4;
-        this.b = textView;
-        this.c = textView2;
-        this.d = sa9Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi2(LaunchActivity launchActivity, int i, dz9 dz9Var, nn0 nn0Var, String str) {
-        super(launchActivity);
-        this.a = (byte) 5;
-        setOrientation(1);
-        setGravity(1);
-        ImageView imageView = new ImageView(launchActivity);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView.setPadding(nm.M(17.0f), nm.M(17.0f), nm.M(17.0f), nm.M(17.0f));
-        in0 c = dz9Var.c(imageView, nn0Var, false);
-        vs8.s(c, nm.M(26.0f), 3.0f);
-        this.c = c;
-        imageView.setBackground(c);
-        imageView.setForeground(new InsetDrawable((Drawable) aje.g0(nm.M(52.0f), 0, ro2.p(-1, 51)), nm.M(3.0f)));
-        imageView.setColorFilter(-1);
-        addView(imageView, nqh.t(58, 58, 1, 0, 3, 0, 0));
-        TextView textView = new TextView(launchActivity);
-        this.d = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 12.0f);
-        textView.setSingleLine(true);
-        textView.setGravity(1);
-        addView(textView, nqh.t(-2, -2, 1, 0, 6, 0, 0));
-        imageView.setImageResource(i);
-        textView.setText(str);
-        setContentDescription(str);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi2(Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
+    public final boolean post(Runnable runnable) {
+        switch (this.s) {
             case 3:
-                super(context);
-                setOrientation(1);
-                cg0 cg0Var = new cg0(context);
-                this.b = cg0Var;
-                cg0Var.setRoundRadius(nm.M(35.0f));
-                addView(cg0Var, nqh.r(70, 70, 1));
-                TextView textView = new TextView(context);
-                this.c = textView;
-                textView.setTypeface(nm.o());
-                textView.setTextSize(1, 20.0f);
-                textView.setGravity(17);
-                addView(textView, nqh.s(-1, -2, 0, 0.0f, 11.33f, 0.0f, 7.0f));
-                TextView textView2 = new TextView(context);
-                this.d = textView2;
-                textView2.setTextSize(1, 14.0f);
-                textView2.setLineSpacing(nm.M(2.0f), 1.0f);
-                textView2.setGravity(17);
-                addView(textView2, nqh.o(-1, -2));
-                break;
+                at8 at8Var = ((ys8) this.w).d;
+                bo boVar = at8.K1;
+                return at8Var.b.post(runnable);
             default:
-                break;
+                return super.post(runnable);
         }
+    }
+
+    @Override // android.view.View
+    public final boolean postDelayed(Runnable runnable, long j) {
+        switch (this.s) {
+            case 3:
+                at8 at8Var = ((ys8) this.w).d;
+                bo boVar = at8.K1;
+                return at8Var.b.postDelayed(runnable, j);
+            default:
+                return super.postDelayed(runnable, j);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mi2(Context context, boolean z, boolean z2, boolean z3) {
+        super(context, z, z2, z3);
+        this.s = (byte) 1;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mi2(h9f h9fVar, Context context) {
+        super(context, true, true, true);
+        this.s = (byte) 5;
+        this.w = h9fVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mi2(mf6 mf6Var, Context context) {
+        super(context, false, true, true);
+        this.s = (byte) 2;
+        this.w = mf6Var;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mi2(z8b z8bVar, Context context, Drawable drawable) {
+        super(context, false, false, false);
+        this.s = (byte) 4;
+        this.w = drawable;
     }
 }

@@ -1,49 +1,34 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.res.Resources;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class c37 {
-    public final w47 a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final b37 e;
-    public final Bundle f;
+public final class c37 extends a37 {
+    public final int A;
+    public final /* synthetic */ g37 B;
+    public final TextView z;
 
-    public c37(w47 w47Var, int i, int i2, boolean z, b37 b37Var, Bundle bundle) {
-        this.a = w47Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = b37Var;
-        this.f = bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof c37)) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        c37 c37Var = (c37) obj;
-        b37 b37Var = c37Var.e;
-        b37 b37Var2 = this.e;
-        return (b37Var2 == null && b37Var == null) ? this.a.equals(c37Var.a) : Objects.equals(b37Var2, b37Var);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.e, this.a);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ControllerInfo {pkg=");
-        w47 w47Var = this.a;
-        sb.append(w47Var.a.a);
-        sb.append(", uid=");
-        return emb.k(sb, w47Var.a.c, "}");
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public c37(g37 g37Var, View view) {
+        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
+        this.B = g37Var;
+        i37 i37Var = g37Var.x;
+        this.z = (TextView) view.findViewById(R.id.mr_group_volume_route_name);
+        Resources resources = i37Var.H.getResources();
+        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
+        TypedValue typedValue = new TypedValue();
+        resources.getValue(R.dimen.mr_dynamic_volume_group_list_item_height, typedValue, true);
+        this.A = (int) typedValue.getDimension(displayMetrics);
     }
 }

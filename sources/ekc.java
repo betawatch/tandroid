@@ -1,54 +1,37 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public class ekc extends dkc {
-    int flags;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class ekc extends TLObject {
+    public boolean checkbox;
+    public boolean checked;
+    public int flags;
+    public String num;
+    public int value;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "premiumSubscriptionOption";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.current = TLObject.hasFlag(readInt32, 2);
-        this.can_purchase_upgrade = TLObject.hasFlag(this.flags, 4);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.transaction = inputSerializedData.readString(z);
+    public static ekc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject fkcVar;
+        switch (i) {
+            case fkc.constructor /* -1879910928 */:
+                fkcVar = new fkc();
+                break;
+            case TL_iv.TL_pageListOrderedItemBlocks_layer226.constructor /* -1730311882 */:
+                fkcVar = new TL_iv.TL_pageListOrderedItemBlocks_layer226();
+                break;
+            case gkc.constructor /* 352522633 */:
+                fkcVar = new gkc();
+                break;
+            case TL_iv.TL_pageListOrderedItemText_layer226.constructor /* 1577484359 */:
+                fkcVar = new TL_iv.TL_pageListOrderedItemText_layer226();
+                break;
+            default:
+                fkcVar = null;
+                break;
         }
-        this.months = inputSerializedData.readInt32(z);
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.bot_url = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.store_product = inputSerializedData.readString(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1596792306);
-        int flag = TLObject.setFlag(this.flags, 2, this.current);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.can_purchase_upgrade);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.transaction);
-        }
-        outputSerializedData.writeInt32(this.months);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.amount);
-        outputSerializedData.writeString(this.bot_url);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.store_product);
-        }
+        return (ekc) TLObject.TLdeserialize("PageListOrderedItem", fkcVar, inputSerializedData, i, z);
     }
 }

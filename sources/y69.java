@@ -1,157 +1,172 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.graphics.Canvas;
+import android.os.Bundle;
 import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class y69 extends FrameLayout {
-    public final /* synthetic */ byte a = 1;
-    public float b;
-    public final ImageView c;
-    public final KeyEvent.Callback d;
-
-    public y69(Context context) {
-        super(context);
-        this.b = 12.0f;
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, nqh.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTypeface(nm.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setTextColor(-1);
-        textView.setGravity(17);
-        addView(textView, nqh.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public abstract /* synthetic */ class y69 {
+    public static /* synthetic */ String A(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "ERROR" : "CANCELLED" : "AUDIO_REMOVED" : "TRIMMED";
     }
 
-    public final void a(int i, CharSequence charSequence, boolean z) {
-        ImageView imageView = this.c;
-        if (z) {
-            nm.Q3(imageView, i);
-        } else {
-            imageView.setImageResource(i);
-        }
-        ((TextView) this.d).setText(charSequence);
-        requestLayout();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00a8  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00bb  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00c1  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00c4  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00aa  */
-    @Override // android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        boolean z;
-        int i4;
-        StaticLayout staticLayout;
-        byte b = this.a;
-        ImageView imageView = this.c;
-        KeyEvent.Callback callback = this.d;
-        switch (b) {
-            case 0:
-                super.onMeasure(i, i2);
-                sa9 sa9Var = ((z69) callback).p1;
-                float measuredHeight = (r3.o1 / 768.0f) * ((u51) imageView).getMeasuredHeight();
-                if (this.b != measuredHeight) {
-                    this.b = measuredHeight;
-                    ViewGroup.LayoutParams layoutParams = sa9Var.getLayoutParams();
-                    int i5 = (int) measuredHeight;
-                    sa9Var.getLayoutParams().width = i5;
-                    layoutParams.height = i5;
-                    super.onMeasure(i, i2);
-                    break;
-                }
-                break;
+    public static /* synthetic */ String B(int i) {
+        switch (i) {
+            case 1:
+                return "IDLE";
+            case 2:
+                return "STARTING";
+            case 3:
+                return "RECORDING";
+            case 4:
+                return "PAUSING";
+            case 5:
+                return "PREVIEWING";
+            case 6:
+                return "RESUMING";
+            case 7:
+                return "FINISHING";
+            case 8:
+                return "COMPLETED";
+            case 9:
+                return "ERROR";
+            case 10:
+                return "RELEASED";
             default:
-                int size = View.MeasureSpec.getSize(i) - nm.M(8.0f);
-                TextView textView = (TextView) callback;
-                CharSequence text = textView.getText();
-                if (size > 0 && !TextUtils.isEmpty(text)) {
-                    FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
-                    TextPaint textPaint = new TextPaint(textView.getPaint());
-                    textPaint.setTextSize(nm.M(this.b));
-                    float measureText = textPaint.measureText(text, 0, text.length());
-                    float f = this.b;
-                    float f2 = size;
-                    if (measureText > f2) {
-                        textPaint.setTextSize(nm.M(f - 1.0f));
-                        String[] split = text.toString().split("\\s+");
-                        int length = split.length;
-                        int i6 = 0;
-                        while (true) {
-                            if (i6 >= length) {
-                                i3 = 2;
-                                staticLayout = new StaticLayout(text, textPaint, size, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-                            } else if (textPaint.measureText(split[i6]) > f2) {
-                                staticLayout = null;
-                                i3 = 2;
-                            } else {
-                                i6++;
-                            }
-                        }
-                        if (staticLayout == null || staticLayout.getLineCount() > i3) {
-                            f = Math.max(8.0f, (this.b * f2) / measureText);
-                        } else {
-                            f = this.b - 1.0f;
-                            i4 = i3;
-                            z = true;
-                            textView.setTextSize(z ? 1 : 0, f);
-                            textView.setMaxLines(i4);
-                            textView.setSingleLine(i4 != z ? z ? 1 : 0 : false);
-                            textView.setLineSpacing(0.0f, i4 == i3 ? 0.85f : 1.0f);
-                            if (i4 == i3) {
-                                z = false;
-                            }
-                            textView.setIncludeFontPadding(z);
-                            layoutParams2.topMargin = nm.M(i4 != i3 ? 29.0f : 35.0f);
-                            ((FrameLayout.LayoutParams) imageView.getLayoutParams()).topMargin = nm.M(i4 == i3 ? 4.0f : 8.0f);
-                        }
-                    } else {
-                        i3 = 2;
-                    }
-                    z = true;
-                    i4 = 1;
-                    textView.setTextSize(z ? 1 : 0, f);
-                    textView.setMaxLines(i4);
-                    textView.setSingleLine(i4 != z ? z ? 1 : 0 : false);
-                    textView.setLineSpacing(0.0f, i4 == i3 ? 0.85f : 1.0f);
-                    if (i4 == i3) {
-                    }
-                    textView.setIncludeFontPadding(z);
-                    layoutParams2.topMargin = nm.M(i4 != i3 ? 29.0f : 35.0f);
-                    ((FrameLayout.LayoutParams) imageView.getLayoutParams()).topMargin = nm.M(i4 == i3 ? 4.0f : 8.0f);
-                }
-                super.onMeasure(i, i2);
-                break;
+                return "null";
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y69(z69 z69Var, Context context, u51 u51Var) {
-        super(context);
-        this.d = z69Var;
-        this.c = u51Var;
+    public static void a(RecyclerView recyclerView) {
+        recyclerView.I0();
+        nh9 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof xb6) {
+            ((xb6) layoutManager).g1(0, 0);
+        } else {
+            recyclerView.B0(0);
+        }
+    }
+
+    public static int b(int i, int i2, int i3, int i4) {
+        return i | i2 | i3 | 128 | i4;
+    }
+
+    public static boolean c(int i, boolean z) {
+        int i2 = i & 7;
+        if (i2 != 4) {
+            return z && i2 == 3;
+        }
+        return true;
+    }
+
+    public static float d(float f, float f2, float f3, float f4) {
+        return f4 - ((f - f2) * f3);
+    }
+
+    public static int e(float f, float f2, int i) {
+        return Math.max(i, Math.round(f / f2));
+    }
+
+    public static int f(float f, int i, int i2) {
+        return i2 - (i - nm.M(f));
+    }
+
+    public static int g(int i, int i2, int i3, int i4) {
+        return ((i * i2) / i3) + i4;
+    }
+
+    public static dz0 h(int i, ule uleVar, Context context, boolean z) {
+        dz0 dz0Var = new dz0(i, uleVar, context, z);
+        dz0Var.D();
+        return dz0Var;
+    }
+
+    public static Bundle i(int i, String str) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(str, i);
+        return bundle;
+    }
+
+    public static LinearLayout j(Context context, int i) {
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(i);
+        return linearLayout;
+    }
+
+    public static TextView k(Context context, int i, float f) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(i, f);
+        return textView;
+    }
+
+    public static TextView l(LinearLayout linearLayout, TextView textView, LinearLayout.LayoutParams layoutParams, Context context) {
+        linearLayout.addView(textView, layoutParams);
+        return new TextView(context);
+    }
+
+    public static void m(float f, float f2, float f3, float f4, Canvas canvas) {
+        canvas.translate(f4, f3 - (f / f2));
+    }
+
+    public static void n(int i, String str, ArrayList arrayList) {
+        arrayList.add(new yl9(i, str));
+    }
+
+    public static void o(TextPaint textPaint, float f) {
+        textPaint.setTextSize(f);
+        textPaint.setTypeface(nm.o());
+    }
+
+    public static void p(TextView textView, int i, String str, int i2) {
+        textView.setGravity(i);
+        textView.setText(fj6.M0(i2, str));
+    }
+
+    public static void q(String str, String str2, int i, Object[] objArr, TextView textView) {
+        textView.setText(nm.X2(fj6.a0(str, str2, i, objArr)));
+    }
+
+    public static void r(String str, StringBuilder sb) {
+        sb.append(str);
+        ug4.b(sb.toString());
+    }
+
+    public static boolean s(String str, String str2, String str3) {
+        return str3.contains(str + str2);
+    }
+
+    public static /* synthetic */ boolean t(TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument) {
+        return tL_inputMediaUploadedDocument != null;
+    }
+
+    public static float u(float f, float f2, float f3, float f4) {
+        return (f3 - (f / f2)) * f4;
+    }
+
+    public static int v(float f, int i, int i2) {
+        return nm.M(f) + i + i2;
+    }
+
+    public static int w(int i, int i2, int i3, int i4) {
+        return Math.max(i4, Math.min(Math.max(i, i2), i3));
+    }
+
+    public static int x(float f, int i, int i2) {
+        return (nm.M(f) * i) + i2;
+    }
+
+    public static int y(int i, int i2, int i3, int i4) {
+        return Math.max(i4, Math.min(Math.min(i, i2), i3));
+    }
+
+    public static /* synthetic */ String z(int i) {
+        return i != 1 ? i != 2 ? i != 3 ? "null" : "SCREEN" : "TORCH" : "NONE";
     }
 }

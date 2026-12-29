@@ -1,133 +1,48 @@
 // default package
 
-import android.app.BroadcastOptions;
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.regex.Pattern;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class gy9 {
-    public static int h;
-    public static PendingIntent i;
-    public static final Pattern j = Pattern.compile("\\|ID\\|([^|]+)\\|:?+(.*)");
-    public final Context b;
-    public final zii c;
-    public final ScheduledThreadPoolExecutor d;
-    public Messenger f;
-    public mpg g;
-    public final wta a = new wta(0);
-    public final Messenger e = new Messenger(new pji(this, Looper.getMainLooper()));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class gy9 extends qe0 {
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public gy9(Context context) {
-        this.b = context;
-        this.c = new zii(context);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new zy7("fcm-rpc-timeout-executor"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(60L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = scheduledThreadPoolExecutor;
-    }
-
-    public static synchronized void a(Context context, Intent intent) {
-        synchronized (gy9.class) {
-            PendingIntent pendingIntent = i;
-            if (pendingIntent == null) {
-                Intent intent2 = new Intent();
-                intent2.setPackage("com.google.example.invalidpackage");
-                pendingIntent = PendingIntent.getBroadcast(context, 0, intent2, gdi.a);
-                i = pendingIntent;
-            }
-            intent.putExtra("app", pendingIntent);
-        }
-    }
-
-    public static synchronized String c() {
-        String num;
-        synchronized (gy9.class) {
-            int i2 = h;
-            h = i2 + 1;
-            num = Integer.toString(i2);
-        }
-        return num;
-    }
-
-    public final void b(String str, Bundle bundle) {
-        wta wtaVar = this.a;
-        synchronized (wtaVar) {
-            TaskCompletionSource taskCompletionSource = (TaskCompletionSource) wtaVar.remove(str);
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setResult(bundle);
-                return;
-            }
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 21);
-            sb.append("Missing callback for ");
-            sb.append(str);
-            Log.w("Rpc", sb.toString());
-        }
-    }
-
-    public final Task d(Bundle bundle) {
-        String c = c();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        wta wtaVar = this.a;
-        synchronized (wtaVar) {
-            wtaVar.put(c, taskCompletionSource);
-        }
-        Intent intent = new Intent();
-        intent.setPackage("com.google.android.gms");
-        byte b = 2;
-        if (this.c.a() == 2) {
-            intent.setAction("com.google.iid.TOKEN_REQUEST");
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public gy9(boolean z, boolean z2) {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", r9);
+        String replace;
+        String str = z ? "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform sampler2D oldBackground;\nuniform sampler2D newBackground;\nuniform sampler2D maskTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    vec3 camera = mix(oldFrame.rgb, newFrame.rgb, mixValue);\n    vec3 background = mix(texture2D(oldBackground, vTextureCoord).rgb,\n            texture2D(newBackground, vTextureCoord).rgb, mixValue) * 0.25;\n    float mask = texture2D(maskTexture, vTextureCoord).a;\n    gl_FragColor = vec4(mix(background, camera, mask), 1.0);\n}\n" : "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    gl_FragColor = mix(oldFrame, newFrame, mixValue);\n}\n";
+        if (z2) {
+            replace = "#extension GL_EXT_shader_texture_lod : require\n" + str.replace("sampleOldMip", "texture2DLodEXT");
         } else {
-            intent.setAction("com.google.android.c2dm.intent.REGISTER");
+            replace = str.replace("sampleOldMip", "texture2D");
         }
-        intent.putExtras(bundle);
-        a(this.b, intent);
-        intent.putExtra("kid", ss6.q("|ID|", c, "|", new StringBuilder(String.valueOf(c).length() + 5)));
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Sending ".concat(String.valueOf(intent.getExtras())));
+        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "omTexture");
+        int glGetUniformLocation2 = GLES20.glGetUniformLocation(this.a, "nTexture");
+        int glGetUniformLocation3 = GLES20.glGetUniformLocation(this.a, "nbTexture");
+        int glGetUniformLocation4 = GLES20.glGetUniformLocation(this.a, "oldBackground");
+        int glGetUniformLocation5 = GLES20.glGetUniformLocation(this.a, "newBackground");
+        int glGetUniformLocation6 = GLES20.glGetUniformLocation(this.a, "maskTexture");
+        this.d = GLES20.glGetUniformLocation(this.a, "oldBlurStep");
+        this.e = GLES20.glGetUniformLocation(this.a, "oldMipBias");
+        this.f = GLES20.glGetUniformLocation(this.a, "oldBlurMix");
+        this.g = GLES20.glGetUniformLocation(this.a, "newBlur");
+        this.h = GLES20.glGetUniformLocation(this.a, "mixValue");
+        GLES20.glUseProgram(this.a);
+        GLES20.glUniform1i(glGetUniformLocation, 1);
+        GLES20.glUniform1i(glGetUniformLocation2, 2);
+        GLES20.glUniform1i(glGetUniformLocation3, 3);
+        if (z) {
+            GLES20.glUniform1i(glGetUniformLocation4, 4);
+            GLES20.glUniform1i(glGetUniformLocation5, 5);
+            GLES20.glUniform1i(glGetUniformLocation6, 6);
         }
-        intent.putExtra("google.messenger", this.e);
-        if (this.f != null || this.g != null) {
-            Message obtain = Message.obtain();
-            obtain.obj = intent;
-            try {
-                Messenger messenger = this.f;
-                if (messenger != null) {
-                    messenger.send(obtain);
-                } else {
-                    this.g.a.send(obtain);
-                }
-            } catch (RemoteException unused) {
-                if (Log.isLoggable("Rpc", 3)) {
-                    Log.d("Rpc", "Messenger failed, fallback to startService");
-                }
-            }
-            taskCompletionSource.getTask().addOnCompleteListener(cs3.d, new y7g((byte) 0, this, this.d.schedule(new u5g(taskCompletionSource, b), 30L, TimeUnit.SECONDS), c));
-            return taskCompletionSource.getTask();
-        }
-        int a = this.c.a();
-        Context context = this.b;
-        if (a != 2) {
-            context.startService(intent);
-        } else if (Build.VERSION.SDK_INT < 34) {
-            context.sendBroadcast(intent);
-        } else {
-            context.sendBroadcast(intent, null, BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
-        }
-        taskCompletionSource.getTask().addOnCompleteListener(cs3.d, new y7g((byte) 0, this, this.d.schedule(new u5g(taskCompletionSource, b), 30L, TimeUnit.SECONDS), c));
-        return taskCompletionSource.getTask();
     }
 }

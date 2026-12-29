@@ -1,30 +1,13 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public abstract class r1c extends TLObject {
-    public static r1c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject t1cVar;
-        switch (i) {
-            case 125026432:
-                t1cVar = new t1c();
-                break;
-            case 235681199:
-                t1cVar = new u1c();
-                break;
-            case 530584407:
-                t1cVar = new v1c();
-                break;
-            case 535407039:
-                t1cVar = new s1c();
-                break;
-            default:
-                t1cVar = null;
-                break;
-        }
-        return (r1c) TLObject.TLdeserialize("InputAiComposeTone", t1cVar, inputSerializedData, i, z);
-    }
+    public static final /* synthetic */ int a = 0;
+    public ArrayList<String> emoticons = new ArrayList<>();
+    public long icon_emoji_id;
+    public String title;
 }

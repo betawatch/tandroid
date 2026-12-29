@@ -1,37 +1,36 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.SuccessContinuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class xlf implements il2, SuccessContinuation, pjh, OnFailureListener {
-    public static final /* synthetic */ xlf a = new xlf();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class xlf implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ amf b;
 
-    @Override // pjh
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public /* synthetic */ xlf(amf amfVar, byte b) {
+        this.a = b;
+        this.b = amfVar;
     }
 
-    @Override // il2
-    public final long f() {
-        return System.currentTimeMillis();
-    }
-
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
-    }
-
-    @Override // com.google.android.gms.tasks.SuccessContinuation
-    public final Task then(Object obj) {
-        Bundle bundle = (Bundle) obj;
-        int i = gy9.h;
-        return (bundle == null || !bundle.containsKey("google.messenger")) ? Tasks.forResult(bundle) : Tasks.forResult(null);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        amf amfVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = amfVar.d;
+                layoutParams.x = (int) floatValue;
+                nm.S3(amfVar.c, amfVar.a, layoutParams);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = amfVar.d;
+                layoutParams2.y = (int) floatValue2;
+                nm.S3(amfVar.c, amfVar.a, layoutParams2);
+                break;
+        }
     }
 }

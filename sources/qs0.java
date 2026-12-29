@@ -10,37 +10,37 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qs0 extends tff {
+public final class qs0 extends qjf {
     public final /* synthetic */ byte c0;
     public Object d0;
     public final /* synthetic */ FrameLayout e0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qs0(FrameLayout frameLayout, Context context, wie wieVar, Object obj, byte b) {
-        super(context, wieVar);
+    public /* synthetic */ qs0(FrameLayout frameLayout, Context context, ule uleVar, Object obj, byte b) {
+        super(context, uleVar);
         this.c0 = b;
         this.e0 = frameLayout;
         this.d0 = obj;
     }
 
-    @Override // tff
+    @Override // qjf
     public final void A(int i) {
         byte b = this.c0;
         FrameLayout frameLayout = this.e0;
         switch (b) {
             case 0:
-                koa koaVar = (koa) frameLayout;
-                String currentLang = koaVar.getCurrentLang();
+                dqa dqaVar = (dqa) frameLayout;
+                String currentLang = dqaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.d0, currentLang)) {
                     this.d0 = currentLang;
-                    koaVar.L.Z0();
+                    dqaVar.L.Z0();
                     break;
                 }
                 break;
             case 1:
-                ((loa) frameLayout).o();
+                ((eqa) frameLayout).o();
                 e eVar = (e) this.d0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).d0();
@@ -48,46 +48,46 @@ public final class qs0 extends tff {
                 }
                 break;
             default:
-                ewf ewfVar = (ewf) this.d0;
-                ((noa) frameLayout).b.f0.get(i, -1);
-                ((uqa) ewfVar.e).W0(1.0f);
+                zzf zzfVar = (zzf) this.d0;
+                ((gqa) frameLayout).b.f0.get(i, -1);
+                ((nsa) zzfVar.e).W0(1.0f);
                 break;
         }
     }
 
-    @Override // tff
+    @Override // qjf
     public final void c() {
         switch (this.c0) {
             case 1:
-                loa loaVar = (loa) this.e0;
-                sff sffVar = loaVar.n;
-                if (loaVar.b() && sffVar != null) {
-                    SpannableStringBuilder spannableStringBuilder = loaVar.O;
+                eqa eqaVar = (eqa) this.e0;
+                pjf pjfVar = eqaVar.n;
+                if (eqaVar.b() && pjfVar != null) {
+                    SpannableStringBuilder spannableStringBuilder = eqaVar.O;
                     if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(ki6.M0(2131749976, null)));
-                        so2 so2Var = new so2(R.drawable.poll_add_plus, 0);
-                        so2Var.K = 0.8f;
-                        spannableStringBuilder.setSpan(so2Var, 0, 1, 33);
-                        loaVar.O = spannableStringBuilder;
+                        spannableStringBuilder = new SpannableStringBuilder("+ ".concat(fj6.M0(2131749976, null)));
+                        to2 to2Var = new to2(R.drawable.poll_add_plus, 0);
+                        to2Var.K = 0.8f;
+                        spannableStringBuilder.setSpan(to2Var, 0, 1, 33);
+                        eqaVar.O = spannableStringBuilder;
                     }
-                    sffVar.a(-1, spannableStringBuilder);
+                    pjfVar.a(-1, spannableStringBuilder);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // tff
+    @Override // qjf
     public final boolean d(MotionEvent motionEvent) {
         boolean z;
         byte b = this.c0;
         FrameLayout frameLayout = this.e0;
         switch (b) {
             case 0:
-                z = ((koa) frameLayout).L.r1;
+                z = ((dqa) frameLayout).L.r1;
                 break;
             case 1:
-                z = ((loa) frameLayout).h();
+                z = ((eqa) frameLayout).h();
                 break;
             default:
                 return super.d(motionEvent);
@@ -95,23 +95,23 @@ public final class qs0 extends tff {
         return !z;
     }
 
-    @Override // tff
+    @Override // qjf
     public final void w(boolean z) {
         byte b = this.c0;
         FrameLayout frameLayout = this.e0;
         switch (b) {
             case 0:
-                koa koaVar = (koa) frameLayout;
-                String currentLang = koaVar.getCurrentLang();
+                dqa dqaVar = (dqa) frameLayout;
+                String currentLang = dqaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.d0, currentLang)) {
                     this.d0 = currentLang;
-                    koaVar.L.Z0();
+                    dqaVar.L.Z0();
                     break;
                 }
                 break;
             case 1:
-                loa loaVar = (loa) frameLayout;
-                loaVar.o();
+                eqa eqaVar = (eqa) frameLayout;
+                eqaVar.o();
                 e eVar = (e) this.d0;
                 if (eVar instanceof ProfileActivity) {
                     ((ProfileActivity) eVar).d0();
@@ -120,42 +120,42 @@ public final class qs0 extends tff {
                         fragmentView.invalidate();
                     }
                 }
-                loaVar.s();
+                eqaVar.s();
                 break;
             default:
-                ewf ewfVar = (ewf) this.d0;
-                ((uqa) ewfVar.e).W0(((noa) frameLayout).b.getAnimatingIndicatorProgress());
+                zzf zzfVar = (zzf) this.d0;
+                ((nsa) zzfVar.e).W0(((gqa) frameLayout).b.getAnimatingIndicatorProgress());
                 break;
         }
     }
 
-    @Override // tff
+    @Override // qjf
     public final void y(int i) {
         switch (this.c0) {
             case 0:
-                koa koaVar = (koa) this.e0;
-                String currentLang = koaVar.getCurrentLang();
+                dqa dqaVar = (dqa) this.e0;
+                String currentLang = dqaVar.getCurrentLang();
                 if (!TextUtils.equals((String) this.d0, currentLang)) {
                     this.d0 = currentLang;
-                    koaVar.L.Z0();
+                    dqaVar.L.Z0();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // tff
+    @Override // qjf
     public final void z(int i, boolean z) {
         switch (this.c0) {
             case 2:
-                ewf ewfVar = (ewf) this.d0;
-                int i2 = ((noa) this.e0).b.f0.get(i, -1);
-                uqa uqaVar = (uqa) ewfVar.e;
+                zzf zzfVar = (zzf) this.d0;
+                int i2 = ((gqa) this.e0).b.f0.get(i, -1);
+                nsa nsaVar = (nsa) zzfVar.e;
                 if (i2 > 0) {
-                    uqaVar.e1(uqaVar.A1(i2).a, z);
+                    nsaVar.e1(nsaVar.A1(i2).a, z);
                     break;
                 } else {
-                    uqaVar.e1(8, z);
+                    nsaVar.e1(8, z);
                     break;
                 }
             default:
@@ -165,9 +165,9 @@ public final class qs0 extends tff {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qs0(koa koaVar, Context context) {
+    public qs0(dqa dqaVar, Context context) {
         super(context, null);
         this.c0 = (byte) 0;
-        this.e0 = koaVar;
+        this.e0 = dqaVar;
     }
 }

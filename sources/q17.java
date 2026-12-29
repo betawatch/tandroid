@@ -1,130 +1,89 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import android.widget.ImageButton;
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import j$.util.DesugarCollections;
 import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.beta.R;
+import java.util.Arrays;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class q17 extends pq {
-    public o27 H;
-    public final long I;
-    public long J;
-    public final c1 K;
-    public final q27 f;
-    public final s07 h;
-    public final Context n;
-    public i27 r;
-    public ArrayList s;
-    public p17 w;
-    public RecyclerView x;
-    public boolean y;
+public final class q17 extends c4 {
+    public static final Parcelable.Creator<q17> CREATOR = new img((byte) 12);
+    public int a;
+    public String b;
+    public ArrayList c;
+    public ArrayList d;
+    public double e;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public q17(Context context) {
-        super(r3, r0 == 0 ? csh.e(r3) : r0);
-        ContextThemeWrapper a = csh.a(context, false);
-        int g = csh.g(a, R.attr.mediaRouteTheme);
-        this.r = i27.c;
-        this.K = new c1(this, (byte) 8);
-        Context context2 = getContext();
-        this.f = q27.d(context2);
-        this.h = new s07(this, (byte) 2);
-        this.n = context2;
-        this.I = context2.getResources().getInteger(R.integer.mr_update_routes_delay_ms);
-    }
-
-    public final void e() {
-        if (this.H == null && this.y) {
-            this.f.getClass();
-            q27.b();
-            ArrayList arrayList = new ArrayList(q27.c().j);
-            int size = arrayList.size();
-            while (true) {
-                int i = size - 1;
-                if (size <= 0) {
-                    break;
-                }
-                o27 o27Var = (o27) arrayList.get(i);
-                if (o27Var.d() || !o27Var.g || !o27Var.h(this.r)) {
-                    arrayList.remove(i);
-                }
-                size = i;
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            int i = this.a;
+            if (i == 0) {
+                jSONObject.put("containerType", "GENERIC_CONTAINER");
+            } else if (i == 1) {
+                jSONObject.put("containerType", "AUDIOBOOK_CONTAINER");
             }
-            Collections.sort(arrayList, u07.c);
-            long uptimeMillis = SystemClock.uptimeMillis() - this.J;
-            long j = this.I;
-            if (uptimeMillis < j) {
-                c1 c1Var = this.K;
-                c1Var.removeMessages(1);
-                c1Var.sendMessageAtTime(c1Var.obtainMessage(1, arrayList), this.J + j);
-            } else {
-                this.J = SystemClock.uptimeMillis();
-                this.s.clear();
-                this.s.addAll(arrayList);
-                this.w.D();
+            if (!TextUtils.isEmpty(this.b)) {
+                jSONObject.put("title", this.b);
             }
+            ArrayList arrayList = this.c;
+            if (arrayList != null && !arrayList.isEmpty()) {
+                JSONArray jSONArray = new JSONArray();
+                ArrayList arrayList2 = this.c;
+                int size = arrayList2.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    jSONArray.put(((b17) obj).e());
+                }
+                jSONObject.put("sections", jSONArray);
+            }
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                jSONObject.put("containerImages", gbg.b(this.d));
+            }
+            jSONObject.put("containerDuration", this.e);
+        } catch (JSONException unused) {
         }
+        return jSONObject;
     }
 
-    public final void f(i27 i27Var) {
-        if (i27Var == null) {
-            ji6.l("selector must not be null");
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (this.r.equals(i27Var)) {
-            return;
+        if (!(obj instanceof q17)) {
+            return false;
         }
-        this.r = i27Var;
-        if (this.y) {
-            q27 q27Var = this.f;
-            s07 s07Var = this.h;
-            q27Var.h(s07Var);
-            q27Var.a(i27Var, s07Var, 1);
-        }
-        e();
+        q17 q17Var = (q17) obj;
+        return this.a == q17Var.a && TextUtils.equals(this.b, q17Var.b) && kxh.a(this.c, q17Var.c) && kxh.a(this.d, q17Var.d) && this.e == q17Var.e;
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y = true;
-        this.f.a(this.r, this.h, 1);
-        e();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b, this.c, this.d, Double.valueOf(this.e)});
     }
 
-    @Override // pq, ns2, android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        setContentView(R.layout.mr_picker_dialog);
-        View decorView = getWindow().getDecorView();
-        Context context = this.n;
-        decorView.setBackgroundColor(context.getColor(csh.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
-        this.s = new ArrayList();
-        ((ImageButton) findViewById(R.id.mr_picker_close_button)).setOnClickListener(new g6(this, (byte) 10));
-        this.w = new p17(this);
-        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_picker_list);
-        this.x = recyclerView;
-        recyclerView.setAdapter(this.w);
-        this.x.setLayoutManager(new tb6());
-        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : bsh.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.y = false;
-        this.f.h(this.h);
-        this.K.removeMessages(1);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        int i2 = this.a;
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        n0i.l(parcel, 3, this.b);
+        ArrayList arrayList = this.c;
+        n0i.p(parcel, 4, arrayList == null ? null : DesugarCollections.unmodifiableList(arrayList));
+        ArrayList arrayList2 = this.d;
+        n0i.p(parcel, 5, arrayList2 != null ? DesugarCollections.unmodifiableList(arrayList2) : null);
+        double d = this.e;
+        n0i.q(parcel, 6, 8);
+        parcel.writeDouble(d);
+        n0i.s(parcel, r);
     }
 }

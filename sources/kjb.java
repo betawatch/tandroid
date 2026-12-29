@@ -1,118 +1,67 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class kjb extends FrameLayout {
-    public final Rect a;
-    public final Rect b;
-    public RenderNode c;
-    public final /* synthetic */ xjb d;
+public final /* synthetic */ class kjb implements ubf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sjb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kjb(xjb xjbVar, Activity activity) {
-        super(activity);
-        this.d = xjbVar;
-        this.a = new Rect();
-        this.b = new Rect();
+    public /* synthetic */ kjb(sjb sjbVar, byte b) {
+        this.a = b;
+        this.b = sjbVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        Canvas canvas2;
-        int i = Build.VERSION.SDK_INT;
-        if (i < 31 || !canvas.isHardwareAccelerated() || nm.n0) {
-            z = false;
-            canvas2 = canvas;
-        } else {
-            RenderNode renderNode = this.c;
-            if (renderNode == null) {
-                renderNode = new RenderNode("StoryRecorder.PreviewView");
-                this.c = renderNode;
-            }
-            renderNode.setPosition(0, 0, getWidth(), getHeight());
-            canvas2 = this.c.beginRecording();
-            z = true;
+    @Override // ubf
+    public final void a(Object obj) {
+        byte b = this.a;
+        byte b2 = 1;
+        sjb sjbVar = this.b;
+        switch (b) {
+            case 0:
+                xjb xjbVar = sjbVar.d0;
+                xjbVar.l1 = (g8c) obj;
+                HashSet hashSet = xjbVar.t1;
+                hashSet.clear();
+                if (xjbVar.D1 && xjbVar.z1) {
+                    xjbVar.z1 = false;
+                }
+                ubf ubfVar = xjbVar.P1;
+                if (ubfVar != null) {
+                    ubfVar.a(xjbVar.l1);
+                }
+                dkb dkbVar = xjbVar.Q1;
+                if (dkbVar != null) {
+                    dkbVar.a(new HashSet(hashSet));
+                }
+                sjbVar.h(true);
+                break;
+            case 1:
+                xjb xjbVar2 = sjbVar.d0;
+                int i = xjb.W1;
+                xjbVar2.C0(new vjb(5, xjbVar2.a, (ArrayList) obj), new hg8(xjbVar2, b2), false);
+                break;
+            case 2:
+                xjb xjbVar3 = sjbVar.d0;
+                HashSet hashSet2 = xjbVar3.t1;
+                hashSet2.add(Integer.valueOf(((qfb) obj).a));
+                sjbVar.h(true);
+                dkb dkbVar2 = xjbVar3.Q1;
+                if (dkbVar2 != null) {
+                    dkbVar2.a(new HashSet(hashSet2));
+                    break;
+                }
+                break;
+            default:
+                String str = (String) obj;
+                if (str != null && str.isEmpty()) {
+                    str = null;
+                }
+                sjbVar.M = str;
+                sjbVar.h(false);
+                break;
         }
-        super.dispatchDraw(canvas2);
-        if (!z || i < 31) {
-            return;
-        }
-        this.c.endRecording();
-        tn0 tn0Var = this.d.v0;
-        if (tn0Var != null) {
-            tn0Var.g(this, this.c);
-        }
-        canvas.drawRenderNode(this.c);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        ValueAnimator valueAnimator = this.d.I;
-        if (valueAnimator == null || !valueAnimator.isRunning()) {
-            super.invalidate();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i5 = i3 - i;
-            int i6 = i4 - i2;
-            int M = i6 - nm.M(120.0f);
-            int M2 = nm.M(40.0f);
-            Rect rect = this.a;
-            rect.set(0, M, M2, i6);
-            int M3 = i5 - nm.M(40.0f);
-            int M4 = i6 - nm.M(120.0f);
-            Rect rect2 = this.b;
-            rect2.set(M3, M4, i5, i6);
-            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        xjb xjbVar = this.d;
-        bh8 bh8Var = xjbVar.J1;
-        if (bh8Var != null) {
-            float measuredWidth = bh8Var.getMeasuredWidth();
-            float measuredHeight = xjbVar.J1.getMeasuredHeight();
-            ie9 ie9Var = bh8Var.e;
-            ie9Var.a = 0.0f;
-            ie9Var.b = 0.0f;
-            ie9Var.c = measuredWidth;
-            ie9Var.d = measuredHeight;
-        }
-        zg8 zg8Var = xjbVar.I1;
-        if (zg8Var != null) {
-            float measuredWidth2 = zg8Var.getMeasuredWidth();
-            float measuredHeight2 = xjbVar.I1.getMeasuredHeight();
-            uua uuaVar = zg8Var.d;
-            uuaVar.a = measuredWidth2;
-            uuaVar.b = measuredHeight2;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        tjb tjbVar = this.d.z2;
-        if (tjbVar == null) {
-            return super.onTouchEvent(motionEvent);
-        }
-        tjbVar.h(motionEvent);
-        return true;
     }
 }

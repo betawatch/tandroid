@@ -1,44 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public interface lm1 {
-    e B();
+public final /* synthetic */ class lm1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pm1 b;
 
-    void B0(ob2 ob2Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+    public /* synthetic */ lm1(pm1 pm1Var, byte b) {
+        this.a = b;
+        this.b = pm1Var;
+    }
 
-    void D(om1 om1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
-
-    void J0(om1 om1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
-
-    boolean K0(om1 om1Var, float f, float f2);
-
-    void M(om1 om1Var, int i);
-
-    void V(long j);
-
-    void W(xzb xzbVar);
-
-    long a();
-
-    long b();
-
-    void g0(om1 om1Var);
-
-    boolean j();
-
-    void k(om1 om1Var);
-
-    void m(om1 om1Var, String str);
-
-    void o(om1 om1Var, int i, int i2);
-
-    void q(om1 om1Var);
-
-    void u0(om1 om1Var);
-
-    void z0(om1 om1Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pm1 pm1Var = this.b;
+        switch (b) {
+            case 0:
+                mm1 mm1Var = pm1Var.o0;
+                if (mm1Var != null) {
+                    mm1Var.A0(pm1Var);
+                    break;
+                }
+                break;
+            default:
+                pm1Var.requestLayout();
+                break;
+        }
+    }
 }

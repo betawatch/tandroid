@@ -1,51 +1,34 @@
 // default package
 
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d31 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ n41 b;
+    public final /* synthetic */ t31 b;
 
-    public /* synthetic */ d31(n41 n41Var, byte b) {
+    public /* synthetic */ d31(t31 t31Var, byte b) {
         this.a = b;
-        this.b = n41Var;
+        this.b = t31Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        n41 n41Var = this.b;
+        t31 t31Var = this.b;
         switch (b) {
             case 0:
-                FrameLayout frameLayout = n41Var.h;
-                s31 s31Var = n41Var.e;
-                k31 k31Var = n41Var.q;
-                if (k31Var != null && !s31Var.top) {
-                    k31Var.b(0.0f);
-                    n41Var.q.c(n41Var);
-                }
-                s31Var.transitionRunningExit = false;
-                s31Var.onExitTransitionEnd();
-                s31Var.onHide();
-                frameLayout.removeView(n41Var.f);
-                frameLayout.removeOnLayoutChangeListener(n41Var.c);
-                s31Var.onDetach();
-                Runnable runnable = n41Var.w;
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
+                t31Var.onExitTransitionStart();
                 break;
             case 1:
-                FrameLayout frameLayout2 = n41Var.h;
-                frameLayout2.removeView(n41Var.f);
-                frameLayout2.removeOnLayoutChangeListener(n41Var.c);
+                t31Var.onEnterTransitionStart();
                 break;
             default:
-                n41Var.b();
-                break;
+                try {
+                    t31Var.performHapticFeedback(3, 2);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
         }
     }
 }

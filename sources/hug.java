@@ -1,13 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public abstract class hug {
-    public static int a(long j) {
-        if (j <= 2147483647L && j >= -2147483648L) {
-            return (int) j;
+public final class hug {
+    public static final sog b = new sog((byte) 1);
+    public final vug a;
+
+    public hug() {
+        nwg nwgVar;
+        try {
+            nwgVar = (nwg) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            nwgVar = b;
         }
-        fn4.g(vs8.n(j, "A cast to int has gone wrong. Please contact the mp4parser discussion group (", ")"));
-        return 0;
+        nwg[] nwgVarArr = {sog.b, nwgVar};
+        vug vugVar = new vug();
+        vugVar.a = nwgVarArr;
+        Charset charset = epg.a;
+        this.a = vugVar;
     }
 }

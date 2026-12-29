@@ -1,81 +1,120 @@
 // default package
 
-import java.math.RoundingMode;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class fih {
-    public static boolean a(double d) {
-        if (jih.b(d)) {
-            return d == 0.0d || 52 - Long.numberOfTrailingZeros(jih.a(d)) <= Math.getExponent(d);
-        }
-        return false;
+public final class fih extends jq6 {
+    public boolean d;
+    public final f3i e;
+    public final phg f;
+    public final v9i h;
+    public final u3i n;
+
+    public fih(dt5 dt5Var, phg phgVar, v9i v9iVar) {
+        super((byte) 1);
+        this.d = true;
+        ryh.i(dt5Var, "ImageLabelerOptions can not be null");
+        this.f = phgVar;
+        this.h = v9iVar;
+        whe wheVar = new whe((byte) 18);
+        wheVar.b = Float.valueOf(dt5Var.a);
+        this.e = new f3i(wheVar);
+        this.n = new u3i(do7.c().b(), (byte) 1);
     }
 
-    public static boolean b(double d) {
-        if (d > 0.0d && jih.b(d)) {
-            long a = jih.a(d);
-            if ((a & (a - 1)) == 0) {
-                return true;
+    @Override // ws2
+    public final synchronized void h() {
+        this.f.zzb();
+        v9i v9iVar = this.h;
+        qq qqVar = new qq();
+        qqVar.c = nyh.b;
+        ul9 ul9Var = new ul9((byte) 27, false);
+        ul9Var.b = this.e;
+        eig eigVar = nig.f;
+        Object[] objArr = {syh.b};
+        u7i.b(1, objArr);
+        ul9Var.c = new hlg(1, objArr);
+        qqVar.d = new w2i(ul9Var);
+        zkg.a(1, new ue1(v9iVar, new cz(qqVar, 0), yyh.e, v9iVar.b(), (byte) 4));
+    }
+
+    @Override // ws2
+    public final synchronized void l() {
+        this.f.zzc();
+        this.d = true;
+        v9i v9iVar = this.h;
+        qq qqVar = new qq();
+        qqVar.c = nyh.b;
+        zkg.a(1, new ue1(v9iVar, new cz(qqVar, 0), yyh.d, v9iVar.b(), (byte) 4));
+    }
+
+    @Override // jq6
+    public final Object u(bx5 bx5Var) {
+        ArrayList e;
+        synchronized (this) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            try {
+                e = this.f.e(bx5Var);
+                v(syh.b, bx5Var, elapsedRealtime);
+                this.d = false;
+            } catch (eo7 e2) {
+                v(e2.a == 14 ? syh.c : syh.d, bx5Var, elapsedRealtime);
+                throw e2;
             }
         }
-        return false;
+        return e;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(double d) {
-        boolean b;
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        evh.e("x must be positive and finite", d > 0.0d && jih.b(d));
-        int exponent = Math.getExponent(d);
-        if (Math.getExponent(d) < -1022) {
-            return c(d * 4.503599627370496E15d) - 52;
+    public final void v(syh syhVar, bx5 bx5Var, long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
+        v9i v9iVar = this.h;
+        yyh yyhVar = yyh.b;
+        v9iVar.getClass();
+        long elapsedRealtime2 = SystemClock.elapsedRealtime();
+        boolean z = false;
+        if (v9iVar.c(yyhVar, elapsedRealtime2)) {
+            v9iVar.i.put(yyhVar, Long.valueOf(elapsedRealtime2));
+            qq qqVar = new qq();
+            qqVar.c = nyh.b;
+            sbg sbgVar = new sbg((byte) 19);
+            vn2 vn2Var = new vn2((byte) 24, z);
+            vn2Var.b = Long.valueOf(Long.MAX_VALUE & elapsedRealtime);
+            vn2Var.c = syhVar;
+            vn2Var.d = Boolean.valueOf(this.d);
+            Boolean bool = Boolean.TRUE;
+            vn2Var.e = bool;
+            vn2Var.f = bool;
+            sbgVar.b = new gxh(vn2Var);
+            Bitmap bitmap = bx5Var.a;
+            ryh.h(bitmap);
+            int allocationByteCount = bitmap.getAllocationByteCount();
+            uk9 uk9Var = new uk9((byte) 29, z);
+            uk9Var.b = ewh.b;
+            uk9Var.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
+            sbgVar.d = new owh(uk9Var);
+            sbgVar.c = this.e;
+            qqVar.e = new l2i(sbgVar);
+            zkg.a(1, new ue1(v9iVar, new cz(qqVar, 0), yyhVar, v9iVar.b(), (byte) 4));
         }
-        switch (jt3.a[roundingMode.ordinal()]) {
-            case 1:
-                rrh.b(b(d));
-                return !r2 ? exponent + 1 : exponent;
-            case 2:
-                if (!r2) {
-                }
-                break;
-            case 3:
-                r2 = !b(d);
-                if (!r2) {
-                }
-                break;
-            case 4:
-                r2 = exponent < 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
-                break;
-            case 5:
-                r2 = exponent >= 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
-                if (longBitsToDouble * longBitsToDouble > 2.0d) {
-                    r2 = true;
-                }
-                if (!r2) {
-                }
-                break;
-            default:
-                ua5.i();
-                return 0;
+        sbg sbgVar2 = new sbg((byte) 13);
+        sbgVar2.d = this.e;
+        sbgVar2.b = syhVar;
+        sbgVar2.c = Boolean.valueOf(this.d);
+        zkg.a(1, new p9i(this.h, new avg(sbgVar2), elapsedRealtime));
+        long currentTimeMillis = System.currentTimeMillis();
+        u3i u3iVar = this.n;
+        short s = syhVar.a;
+        long j2 = currentTimeMillis - elapsedRealtime;
+        synchronized (u3iVar) {
+            long elapsedRealtime3 = SystemClock.elapsedRealtime();
+            if (u3iVar.b.get() == -1 || elapsedRealtime3 - u3iVar.b.get() > 1800000) {
+                u3iVar.a.i(new die(0, Arrays.asList(new vn7(24305, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new ui2((Object) u3iVar, elapsedRealtime3, (byte) 14));
+            }
         }
     }
 }

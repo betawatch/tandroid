@@ -1,14 +1,12 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class b6c extends a6c {
-    @Override // a6c, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-        this.user_id = inputSerializedData.readInt32(z);
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class b6c extends TLObject {
+    public long id;
+    public int key_fingerprint;
+    public String md5_checksum;
+    public int parts;
 }

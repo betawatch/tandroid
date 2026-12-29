@@ -1,18 +1,26 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public abstract class rgh {
-    public static int a(int i) {
-        if (i >= 100 || i < 0) {
-            return i;
-        }
-        if (dm5.I == null) {
-            dm5.I = new dm5((byte) 16);
-        }
-        return Integer.parseInt(String.format(Locale.US, "%s%02d", du2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class rgh extends c4 {
+    public static final Parcelable.Creator<rgh> CREATOR = new o4h((byte) 17);
+    public final int a;
+    public final ivg b;
+
+    public rgh(int i, ivg ivgVar) {
+        this.a = i;
+        this.b = ivgVar;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        n0i.k(parcel, 3, this.b, i);
+        n0i.s(parcel, r);
     }
 }

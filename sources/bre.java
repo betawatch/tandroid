@@ -1,41 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.math.RoundingMode;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum bre extends vre {
-    public bre() {
-        super("DoctypeName", 52);
+public final class bre {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
+
+    public bre(long j) {
+        g(j);
     }
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        woe woeVar = fpeVar.m;
-        if (xl1Var.o()) {
-            woeVar.e.append(xl1Var.e());
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
+        }
+        this.c = j;
+        return j + this.b;
+    }
+
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = lbf.a;
+            long g0 = lbf.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + g0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            j = Math.abs(j4 - g0) < Math.abs(j5 - g0) ? j4 : j5;
+        }
+        long j6 = j;
+        String str2 = lbf.a;
+        return a(lbf.g0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = lbf.a;
+            long g0 = lbf.g0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = g0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            j = j4 >= g0 ? j4 : ((j3 + 1) * 8589934592L) + j;
+        }
+        long j5 = j;
+        String str2 = lbf.a;
+        return a(lbf.g0(j5, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
+            j = -9223372036854775807L;
+        }
+        return j;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        return this.b != -9223372036854775807L;
+    }
+
+    public final synchronized void g(long j) {
+        this.a = j;
+        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        wyh.q(this.a == 9223372036854775806L);
+        if (f()) {
             return;
         }
-        char d = xl1Var.d();
-        if (d == 0) {
-            fpeVar.m(this);
-            woeVar.e.append((char) 65533);
-            return;
-        }
-        if (d != ' ') {
-            qpe qpeVar = vre.a;
-            if (d == '>') {
-                fpeVar.j();
-                fpeVar.c = qpeVar;
-                return;
-            } else if (d == 65535) {
-                fpeVar.l(this);
-                fpeVar.j();
-                fpeVar.c = qpeVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                woeVar.e.append(d);
-                return;
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
             }
         }
-        fpeVar.c = vre.u0;
     }
 }

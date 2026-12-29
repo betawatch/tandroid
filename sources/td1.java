@@ -1,28 +1,19 @@
 // default package
 
-import android.text.TextPaint;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class td1 implements nof {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class td1 implements phb, zd1 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TextPaint b;
+    public final /* synthetic */ vd1 b;
 
-    public /* synthetic */ td1(TextPaint textPaint, byte b) {
+    public /* synthetic */ td1(vd1 vd1Var, byte b) {
         this.a = b;
-        this.b = textPaint;
+        this.b = vd1Var;
     }
 
-    public final float a(CharSequence charSequence) {
+    @Override // phb, zd1
+    public final long get() {
         byte b = this.a;
-        TextPaint textPaint = this.b;
-        switch (b) {
-        }
-        return textPaint.measureText(charSequence, 0, charSequence.length());
-    }
-
-    @Override // nof
-    public final void b(float f, float f2, int i) {
-        this.b.setShadowLayer(f, 0.0f, f2, i);
+        return this.b.U();
     }
 }

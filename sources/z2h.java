@@ -1,33 +1,19 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class z2h extends h6i {
-    public final ck9 a = new ck9((byte) 24);
+public final class z2h implements s08 {
+    public static final z2h a = new z2h();
 
-    @Override // h6i
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        ck9 ck9Var = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) ck9Var.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) ck9Var.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new o2h(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw null;
     }
 }

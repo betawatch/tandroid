@@ -4,15 +4,15 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class TL_phone {
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-    public static class TL_phoneCallProtocol_layer110 extends djc {
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    public static class TL_phoneCallProtocol_layer110 extends vlc {
         public static final int constructor = -1564789301;
 
-        @Override // djc, org.telegram.tgnet.TLObject
+        @Override // vlc, org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
@@ -22,7 +22,7 @@ public class TL_phone {
             this.max_layer = inputSerializedData.readInt32(z);
         }
 
-        @Override // djc, org.telegram.tgnet.TLObject
+        @Override // vlc, org.telegram.tgnet.TLObject
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(constructor);
             int flag = TLObject.setFlag(this.flags, 1, this.udp_p2p);
@@ -35,14 +35,14 @@ public class TL_phone {
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     /* loaded from: classes3.dex */
     public static class groupCallDonor extends TLObject {
         public static final int constructor = -297595771;
         public boolean anonymous;
         public int flags;
         public boolean my;
-        public cic peer_id;
+        public ukc peer_id;
         public long stars;
         public boolean top;
 
@@ -58,7 +58,7 @@ public class TL_phone {
             this.my = TLObject.hasFlag(this.flags, 2);
             this.anonymous = TLObject.hasFlag(this.flags, 4);
             if (TLObject.hasFlag(this.flags, 8)) {
-                this.peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.peer_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             this.stars = inputSerializedData.readInt64(z);
         }

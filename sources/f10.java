@@ -6,7 +6,7 @@ import android.graphics.RectF;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class f10 extends FrameLayout {
     public final RectF a;
@@ -28,10 +28,10 @@ public final class f10 extends FrameLayout {
         g10 g10Var = l10Var.U1;
         FrameLayout frameLayout = g10Var.b;
         RectF rectF = this.a;
-        if (wff.c(frameLayout, this, rectF)) {
+        if (tjf.c(frameLayout, this, rectF)) {
             TextView textView = l10Var.V1;
             RectF rectF2 = this.b;
-            if (wff.c(textView, this, rectF2)) {
+            if (tjf.c(textView, this, rectF2)) {
                 float M = rectF2.right - nm.M(32.0f);
                 float centerY = rectF2.centerY() - nm.M(16.0f);
                 if (rectF.isEmpty()) {

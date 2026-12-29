@@ -9,7 +9,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class jl0 implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -102,16 +102,16 @@ public final class jl0 implements DialogInterface.OnClickListener {
                 }
                 break;
             case 1:
-                ((vm4) obj).G0.e(true);
+                ((wm4) obj).G0.e(true);
                 break;
             default:
                 Integer num7 = 7;
                 Integer num8 = 5;
                 Integer num9 = 4;
                 Integer num10 = 6;
-                zf8 zf8Var = (zf8) obj;
-                ArrayList arrayList3 = zf8Var.F1;
-                ArrayList arrayList4 = zf8Var.E1;
+                rh8 rh8Var = (rh8) obj;
+                ArrayList arrayList3 = rh8Var.F1;
+                ArrayList arrayList4 = rh8Var.E1;
                 Integer num11 = 0;
                 if (i == 0) {
                     intent = new Intent("android.intent.action.INSERT");
@@ -122,13 +122,13 @@ public final class jl0 implements DialogInterface.OnClickListener {
                 } else {
                     intent = null;
                 }
-                TLRPC.TL_userContact_old2 tL_userContact_old2 = zf8Var.G1;
-                intent.putExtra("name", hx2.m(0, tL_userContact_old2.first_name, tL_userContact_old2.last_name));
+                TLRPC.TL_userContact_old2 tL_userContact_old2 = rh8Var.G1;
+                intent.putExtra("name", jx2.m(0, tL_userContact_old2.first_name, tL_userContact_old2.last_name));
                 ArrayList<? extends Parcelable> arrayList5 = new ArrayList<>();
                 int i2 = 0;
                 while (true) {
                     String str4 = "data1";
-                    zf8 zf8Var2 = zf8Var;
+                    rh8 rh8Var2 = rh8Var;
                     String str5 = "mimetype";
                     if (i2 < arrayList3.size()) {
                         mm mmVar = (mm) arrayList3.get(i2);
@@ -139,7 +139,7 @@ public final class jl0 implements DialogInterface.OnClickListener {
                         a(mmVar.a(false), contentValues);
                         arrayList5.add(contentValues);
                         i2 = i3 + 1;
-                        zf8Var = zf8Var2;
+                        rh8Var = rh8Var2;
                         arrayList3 = arrayList3;
                     } else {
                         int i4 = 0;
@@ -419,11 +419,11 @@ public final class jl0 implements DialogInterface.OnClickListener {
                         intent3.putExtra("finishActivityOnSaveCompleted", true);
                         intent3.putParcelableArrayListExtra("data", arrayList5);
                         try {
-                            zf8Var2.r1.getParentActivity().startActivity(intent3);
-                            zf8Var2.dismiss();
+                            rh8Var2.r1.getParentActivity().startActivity(intent3);
+                            rh8Var2.dismiss();
                             break;
                         } catch (Exception e) {
-                            tg4.g(e, true);
+                            ug4.g(e, true);
                         }
                     }
                 }

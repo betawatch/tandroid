@@ -1,201 +1,23 @@
 // default package
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.app.Dialog;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class wx3 implements v44 {
-    public final /* synthetic */ zx3 a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class wx3 extends Dialog {
+    public final /* synthetic */ hw0 a;
 
-    public wx3(zx3 zx3Var) {
-        this.a = zx3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wx3(hw0 hw0Var, Context context) {
+        super(context);
+        this.a = hw0Var;
     }
 
-    @Override // v44
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // v44
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // v44
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // v44
-    public final int d() {
-        return 0;
-    }
-
-    @Override // v44
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // v44
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // v44
-    public final void h(int i) {
-        zx3 zx3Var = this.a;
-        if (zx3Var.b()) {
-            zx3Var.y = i != 0;
-            zx3Var.C();
-            zua zuaVar = zx3Var.f;
-            if (zuaVar != null) {
-                zuaVar.K();
-            }
-        }
-    }
-
-    @Override // v44
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // v44
-    public final boolean j() {
-        tx3 tx3Var = this.a.a;
-        if (tx3Var.length() == 0) {
-            return false;
-        }
-        tx3Var.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // v44
-    public final void k(String str) {
-        tx3 tx3Var = this.a.a;
-        int selectionEnd = tx3Var.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = nz3.m(str, tx3Var.getPaint().getFontMetricsInt(), false, null, 0);
-            tx3Var.setText(tx3Var.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            tx3Var.setSelection(length, length);
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // v44
-    public final void n() {
-        zx3 zx3Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zx3Var.P, zx3Var.getContext());
-        String M0 = ki6.M0(2131751991, null);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M0;
-        zeVar.X = ki6.M0(2131751992, null);
-        alertDialog$Builder.j(ki6.M0(2131752022, null), new tu3(this, (byte) 2));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
-        e eVar = zx3Var.h;
-        if (eVar != null) {
-            eVar.showDialog(zeVar);
-        } else {
-            alertDialog$Builder.o();
-        }
-    }
-
-    @Override // v44
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // v44
-    public final void p() {
-        e eVar = this.a.h;
-        if (eVar == null) {
-            new lt8((e) new hw0(this, (byte) 2), 11, false).show();
-        } else {
-            eVar.showDialog(new lt8(eVar, 11, false));
-        }
-    }
-
-    @Override // v44
-    public final void v(long j, TLRPC.Document document, String str, boolean z) {
-        zx3 zx3Var = this.a;
-        tx3 tx3Var = zx3Var.a;
-        int selectionEnd = tx3Var.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            nn nnVar = document != null ? new nn(document, tx3Var.getPaint().getFontMetricsInt()) : new nn(j, tx3Var.getPaint().getFontMetricsInt());
-            nnVar.cacheType = zx3Var.d.c;
-            spannableString.setSpan(nnVar, 0, spannableString.length(), 33);
-            tx3Var.setText(tx3Var.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            tx3Var.setSelection(length, length);
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // v44
-    public final boolean y() {
-        return this.a.y;
-    }
-
-    @Override // v44
-    public final void s() {
-    }
-
-    @Override // v44
-    public final void u() {
-    }
-
-    @Override // v44
-    public final void f(g1f g1fVar) {
-    }
-
-    @Override // v44
-    public final void m(rrc rrcVar) {
-    }
-
-    @Override // v44
-    public final void q(int i) {
-    }
-
-    @Override // v44
-    public final void r(ArrayList arrayList) {
-    }
-
-    @Override // v44
-    public final void x(long j) {
-    }
-
-    @Override // v44
-    public final void z(rrc rrcVar) {
-    }
-
-    @Override // v44
-    public final void c(Object obj, Object obj2) {
-    }
-
-    @Override // v44
-    public final void l(TLRPC.StickerSet stickerSet, x7c x7cVar, boolean z) {
-    }
-
-    @Override // v44
-    public final void t(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // v44
-    public final void w(View view, TLRPC.Document document, String str, Object obj, sa7 sa7Var, boolean z, int i) {
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        xx3 xx3Var = (xx3) this.a.b;
+        xx3Var.a.m(false);
+        xx3Var.a.f();
     }
 }

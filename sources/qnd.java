@@ -4,38 +4,33 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class qnd extends TLMethod {
-    public p3c file;
-    public String file_name;
     private int flags;
-    public String mime_type;
-    public p3c thumb;
+    public g8c parent_peer;
+    public sbc user_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
+        return (g6d) TLObject.TLdeserialize("account.paidMessagesRevenue", 504403720 != i ? null : new g6d(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.uploadTheme";
+        return "account.getPaidMessagesRevenue";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(473805619);
-        int flag = TLObject.setFlag(this.flags, 1, this.thumb != null);
+        outputSerializedData.writeInt32(431639143);
+        int flag = TLObject.setFlag(this.flags, 1, this.parent_peer != null);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.file.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.thumb.serializeToStream(outputSerializedData);
+            this.parent_peer.serializeToStream(outputSerializedData);
         }
-        outputSerializedData.writeString(this.file_name);
-        outputSerializedData.writeString(this.mime_type);
+        this.user_id.serializeToStream(outputSerializedData);
     }
 }

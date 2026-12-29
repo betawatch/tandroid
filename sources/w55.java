@@ -1,28 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class w55 implements Runnable {
+public final class w55 implements yif {
     public int a;
-    public int b;
-    public final /* synthetic */ q6a c;
-    public final /* synthetic */ c65 d;
+    public final /* synthetic */ q34 b;
+    public final /* synthetic */ d65 c;
 
-    public w55(c65 c65Var, q6a q6aVar) {
-        this.d = c65Var;
-        this.c = q6aVar;
+    public w55(d65 d65Var, q34 q34Var) {
+        this.c = d65Var;
+        this.b = q34Var;
+        this.a = q34Var.getScrollX();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        q6a q6aVar = this.c;
-        int scrollX = q6aVar.getScrollX();
-        int scrollY = q6aVar.getScrollY();
-        c65 c65Var = this.d;
-        c65Var.k = (scrollX - this.a) + c65Var.k;
-        c65Var.l = (scrollY - this.b) + c65Var.l;
+    @Override // yif
+    public final void b(float f, int i, int i2) {
+        int scrollX = this.b.getScrollX();
+        this.c.h(scrollX - this.a, 0);
         this.a = scrollX;
-        this.b = scrollY;
-        c65Var.g++;
+    }
+
+    @Override // yif
+    public final void c(int i) {
+        this.c.g++;
+    }
+
+    @Override // yif
+    public final void a(int i) {
     }
 }

@@ -1,24 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class tkb extends hk6 {
-    public final /* synthetic */ ukb V;
+public final class tkb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ rlb c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tkb(ukb ukbVar, Context context, float f) {
-        super(context, f);
-        this.V = ukbVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public tkb(rlb rlbVar, int i, int i2) {
+        this.c = rlbVar;
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        View view = this.V.c;
-        if (view != null) {
-            view.invalidate();
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.c.M(this.a, this.b);
     }
 }

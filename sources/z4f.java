@@ -1,118 +1,104 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class z4f {
-    public final boolean a;
-    public boolean d;
-    public boolean e;
-    public final /* synthetic */ a5f g;
-    public final ArrayList b = new ArrayList();
-    public String c = "";
-    public int f = -1;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class z4f extends dh0 {
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public byte[] m;
+    public int n;
+    public long o;
 
-    public z4f(a5f a5fVar, boolean z) {
-        this.g = a5fVar;
-        this.a = z;
+    @Override // dh0
+    public final m40 a(m40 m40Var) {
+        if (!lbf.P(m40Var.c)) {
+            throw new p40(m40Var);
+        }
+        this.k = true;
+        return (this.i == 0 && this.j == 0) ? m40.e : m40Var;
     }
 
-    public final void a() {
-        String str;
-        String str2;
-        if (this.d || this.e) {
-            return;
+    @Override // dh0
+    public final void b() {
+        if (this.k) {
+            this.k = false;
+            int i = this.j;
+            int i2 = this.b.d;
+            this.m = new byte[i * i2];
+            this.l = this.i * i2;
         }
-        this.d = true;
-        a5f a5fVar = this.g;
-        dl9 dl9Var = a5fVar.S1;
-        String str3 = this.c;
-        dl9Var.getClass();
-        r6e r6eVar = new r6e();
-        r6eVar.gift_ids = new ArrayList<>();
-        r6eVar.attributes = new ArrayList<>();
-        r6eVar.offerable = this.a;
-        r6eVar.offset = str3;
-        r6eVar.limit = 30;
-        ArrayList<Long> arrayList = r6eVar.gift_ids;
-        ArrayList arrayList2 = dl9Var.b;
-        arrayList.addAll(arrayList2);
-        boolean m = dl9Var.m();
-        dl9Var.l(r6eVar.attributes, !m);
-        if (!TextUtils.isEmpty(dl9Var.c)) {
-            boolean startsWith = dl9Var.c.startsWith("#");
-            String str4 = dl9Var.c;
-            String replace = startsWith ? str4.substring(1).replace(",", "") : str4.replace(",", "");
-            if (replace.matches("\\d{1,9}")) {
-                r6eVar.gift_num = Integer.parseInt(replace);
-            } else {
-                String lowerCase = dl9Var.c.toLowerCase();
-                int i = 0;
-                if (!m && dl9Var.l.isEmpty()) {
-                    ArrayList arrayList3 = dl9Var.h;
-                    int size = arrayList3.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList3.get(i2);
-                        i2++;
-                        tpc tpcVar = (tpc) obj;
-                        if (tpcVar.document != null && (str2 = tpcVar.name) != null && str2.toLowerCase().contains(lowerCase)) {
-                            jpc jpcVar = new jpc();
-                            jpcVar.document_id = tpcVar.document.id;
-                            r6eVar.attributes.add(jpcVar);
-                        }
-                    }
-                }
-                if (dl9Var.m.isEmpty()) {
-                    ArrayList arrayList4 = dl9Var.i;
-                    int size2 = arrayList4.size();
-                    int i3 = 0;
-                    while (i3 < size2) {
-                        Object obj2 = arrayList4.get(i3);
-                        i3++;
-                        rpc rpcVar = (rpc) obj2;
-                        String str5 = rpcVar.name;
-                        if (str5 != null && str5.toLowerCase().contains(lowerCase)) {
-                            ipc ipcVar = new ipc();
-                            ipcVar.backdrop_id = rpcVar.backdrop_id;
-                            r6eVar.attributes.add(ipcVar);
-                        }
-                    }
-                }
-                if (dl9Var.n.isEmpty()) {
-                    ArrayList arrayList5 = dl9Var.j;
-                    int size3 = arrayList5.size();
-                    int i4 = 0;
-                    while (i4 < size3) {
-                        Object obj3 = arrayList5.get(i4);
-                        i4++;
-                        xpc xpcVar = (xpc) obj3;
-                        if (xpcVar.document != null && (str = xpcVar.name) != null && str.toLowerCase().contains(lowerCase)) {
-                            kpc kpcVar = new kpc();
-                            kpcVar.document_id = xpcVar.document.id;
-                            r6eVar.attributes.add(kpcVar);
-                        }
-                    }
-                }
-                if (arrayList2.isEmpty()) {
-                    ArrayList arrayList6 = o5b.v(dl9Var.a, false).H;
-                    int size4 = arrayList6.size();
-                    while (i < size4) {
-                        Object obj4 = arrayList6.get(i);
-                        i++;
-                        TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
-                        String str6 = starGift.title;
-                        if (str6 != null && str6.toLowerCase().contains(lowerCase)) {
-                            r6eVar.gift_ids.add(Long.valueOf(starGift.id));
-                        }
-                    }
-                }
+        this.n = 0;
+    }
+
+    @Override // dh0, q40
+    public final boolean c() {
+        return super.c() && this.n == 0;
+    }
+
+    @Override // dh0, q40
+    public final ByteBuffer d() {
+        int i;
+        if (super.c() && (i = this.n) > 0) {
+            l(i).put(this.m, 0, this.n).flip();
+            this.n = 0;
+        }
+        return super.d();
+    }
+
+    @Override // q40
+    public final void f(ByteBuffer byteBuffer) {
+        int position = byteBuffer.position();
+        int limit = byteBuffer.limit();
+        int i = limit - position;
+        if (i != 0) {
+            int min = Math.min(i, this.l);
+            this.o += min / this.b.d;
+            this.l -= min;
+            byteBuffer.position(position + min);
+            if (this.l > 0) {
+                return;
             }
+            int i2 = i - min;
+            int length = (this.n + i2) - this.m.length;
+            ByteBuffer l = l(length);
+            int j = lbf.j(length, 0, this.n);
+            l.put(this.m, 0, j);
+            int j2 = lbf.j(length - j, 0, i2);
+            byteBuffer.limit(byteBuffer.position() + j2);
+            l.put(byteBuffer);
+            byteBuffer.limit(limit);
+            int i3 = i2 - j2;
+            int i4 = this.n - j;
+            this.n = i4;
+            byte[] bArr = this.m;
+            System.arraycopy(bArr, j, bArr, 0, i4);
+            byteBuffer.get(this.m, this.n, i3);
+            this.n += i3;
+            l.flip();
         }
-        this.f = ConnectionsManager.getInstance(a5fVar.a).sendRequest(r6eVar, new kpa(this, (byte) 18));
+    }
+
+    @Override // dh0, q40
+    public final long i(long j) {
+        return Math.max(0L, j - lbf.e0(this.b.a, this.j + this.i));
+    }
+
+    @Override // dh0
+    public final void j() {
+        if (this.k) {
+            if (this.n > 0) {
+                this.o += r0 / this.b.d;
+            }
+            this.n = 0;
+        }
+    }
+
+    @Override // dh0
+    public final void k() {
+        this.m = lbf.b;
     }
 }

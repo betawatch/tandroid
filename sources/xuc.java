@@ -1,33 +1,40 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class xuc extends zsc {
-    public TLRPC.Message message;
-    public int pts;
-    public int pts_count;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class xuc extends wuc {
+    public final /* synthetic */ byte a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateEditMessage";
+    public /* synthetic */ xuc(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // wuc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.message = TLRPC.Message.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.pts = inputSerializedData.readInt32(z);
-        this.pts_count = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-469536605);
-        this.message.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.pts);
-        outputSerializedData.writeInt32(this.pts_count);
+        switch (this.a) {
+            case 0:
+                this.flags = inputSerializedData.readInt32(z) & (-63);
+                this.views_count = inputSerializedData.readInt32(z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.recent_viewers = Vector.deserializeLong(inputSerializedData, z);
+                    break;
+                }
+                break;
+            default:
+                int readInt32 = (inputSerializedData.readInt32(z) & (-45)) | 16;
+                this.flags = readInt32;
+                this.has_viewers = TLObject.hasFlag(readInt32, 2);
+                this.views_count = inputSerializedData.readInt32(z);
+                this.reactions_count = inputSerializedData.readInt32(z);
+                if (TLObject.hasFlag(this.flags, 1)) {
+                    this.recent_viewers = Vector.deserializeLong(inputSerializedData, z);
+                    break;
+                }
+                break;
+        }
     }
 }

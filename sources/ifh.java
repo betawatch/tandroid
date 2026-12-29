@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ifh implements mz7 {
-    public static final ifh a = new ifh();
-
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)), 5)), 6)), 7)));
-    }
-
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class ifh {
+    public static int a(int i) {
+        if (i == 0) {
+            return 0;
         }
-        throw null;
+        if (i == 90) {
+            return 1;
+        }
+        if (i == 180) {
+            return 2;
+        }
+        if (i == 270) {
+            return 3;
+        }
+        ej6.j(mob.j(i, "Invalid rotation: "));
+        return 0;
     }
 }

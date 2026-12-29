@@ -1,40 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import android.os.ResultReceiver;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class h43 {
-    public static s23 a(String str, String str2) {
-        return uy5.a(str, "CREATE_CANCELED") ? new q23(str2) : uy5.a(str, "CREATE_INTERRUPTED") ? new u23(str2) : new r23(str2, (byte) 2);
-    }
+public interface h43 {
+    boolean isAvailableOnDevice();
 
-    public static q05 b(String str, String str2) {
-        if (str != null) {
-            int hashCode = str.hashCode();
-            if (hashCode != -1567968963) {
-                if (hashCode != -154594663) {
-                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new cv7(str2);
-                    }
-                } else if (str.equals("GET_INTERRUPTED")) {
-                    return new r05(str2);
-                }
-            } else if (str.equals("GET_CANCELED_TAG")) {
-                return new n05(str2);
-            }
-        }
-        return new p05(str2, (byte) 2);
-    }
+    void onCreateCredential(Context context, y23 y23Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
 
-    public static void c(ResultReceiver resultReceiver, String str, String str2) {
-        resultReceiver.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("FAILURE_RESPONSE", true);
-        bundle.putString("EXCEPTION_TYPE", str);
-        bundle.putString("EXCEPTION_MESSAGE", str2);
-        resultReceiver.send(ConnectionsManager.DEFAULT_DATACENTER_ID, bundle);
-    }
+    void onGetCredential(Context context, lw8 lw8Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
+
+    void onGetCredential(Context context, t05 t05Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
+
+    void onPrepareCredential(t05 t05Var, CancellationSignal cancellationSignal, Executor executor, d43 d43Var);
 }

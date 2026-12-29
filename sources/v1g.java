@@ -1,80 +1,78 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class v1g extends b5f implements ListIterator {
-    public final int b;
-    public int c;
-    public final x1g d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class v1g implements Continuation, ye6, qs2, jnh {
+    public static final /* synthetic */ v1g b = new v1g(1);
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v1g(x1g x1gVar, int i) {
-        super((byte) 1);
-        int size = x1gVar.size();
-        if (i < 0 || i > size) {
-            as3.f(x2i.c(i, size, "index"));
-            throw null;
+    public /* synthetic */ v1g(byte b2) {
+        this.a = b2;
+    }
+
+    public static void b(f2g f2gVar, boolean z) {
+        lt0 lt0Var;
+        ew9 ew9Var;
+        w1g g = z1g.g(f2gVar);
+        StringBuilder sb = new StringBuilder("widget ");
+        sb.append(f2gVar.a);
+        sb.append(": engine process died");
+        y69.r(z ? ", restarting" : "", sb);
+        if (z && g != null && (ew9Var = g.y) != null) {
+            if (!ew9Var.k0 || ew9Var.d0 == null) {
+                return;
+            }
+            ew9Var.t0();
+            ew9Var.s0();
+            return;
         }
-        this.b = size;
-        this.c = i;
-        this.d = x1gVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ua5.n();
-            return null;
+        if (!z || g == null || (lt0Var = g.p) == null || !lt0Var.J) {
+            return;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+        lt0Var.i();
+        lt0Var.g();
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
+    @Override // jnh
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ua5.n();
-            return null;
+    @Override // ye6
+    public final void q(Object obj) {
+        ((e85) obj).getClass();
+    }
+
+    @Override // qs2
+    public final Object q0(vn2 vn2Var) {
+        switch (this.a) {
+            case 3:
+                synchronized (tji.class) {
+                    tji.a(new eii());
+                }
+                return new ach();
+            default:
+                return new ssa((Context) vn2Var.b(Context.class));
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // com.google.android.gms.tasks.Continuation
+    public final /* synthetic */ Object then(Task task) {
+        if (task.isSuccessful()) {
+            return (Bundle) task.getResult();
+        }
+        if (Log.isLoggable("Rpc", 3)) {
+            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
+        }
+        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
     }
 }

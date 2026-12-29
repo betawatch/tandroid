@@ -1,43 +1,81 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rt2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
+public final class rt2 {
+    public final irb a;
+    public boolean b;
 
-    public /* synthetic */ rt2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = tL_error;
+    public rt2() {
+        this(irb.a);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
-                break;
-            case 1:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
-                break;
-            default:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
-                break;
+    public final synchronized void a() {
+        while (!this.b) {
+            this.a.getClass();
+            wait();
         }
+    }
+
+    public final synchronized void b() {
+        boolean z = false;
+        while (!this.b) {
+            try {
+                this.a.getClass();
+                wait();
+            } catch (InterruptedException unused) {
+                z = true;
+            }
+        }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public final synchronized boolean c(long j) {
+        if (j <= 0) {
+            return this.b;
+        }
+        this.a.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j2 = j + elapsedRealtime;
+        if (j2 < elapsedRealtime) {
+            b();
+        } else {
+            boolean z = false;
+            while (!this.b && elapsedRealtime < j2) {
+                try {
+                    this.a.getClass();
+                    wait(j2 - elapsedRealtime);
+                } catch (InterruptedException unused) {
+                    z = true;
+                }
+                this.a.getClass();
+                elapsedRealtime = SystemClock.elapsedRealtime();
+            }
+            if (z) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        return this.b;
+    }
+
+    public final synchronized void d() {
+        this.b = false;
+    }
+
+    public final synchronized boolean e() {
+        if (this.b) {
+            return false;
+        }
+        this.b = true;
+        notifyAll();
+        return true;
+    }
+
+    public rt2(irb irbVar) {
+        this.a = irbVar;
     }
 }

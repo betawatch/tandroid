@@ -1,72 +1,48 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class e1a extends g2 {
-    public static final /* synthetic */ ae3 n;
-    public static final /* synthetic */ ae3 r;
-    public static final /* synthetic */ ae3 s;
-    public static final /* synthetic */ ae3 w;
-    public long e;
-    public long[] f;
-    public int h;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class e1a implements VideoSink {
+    public volatile no8 a;
+    public volatile dnf b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final um9 f = new um9(this, 20);
+    public final /* synthetic */ h1a h;
 
-    static {
-        mc4 mc4Var = new mc4(e1a.class, "SampleSizeBox.java");
-        n = mc4Var.e(mc4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        mc4Var.e(mc4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
-        mc4Var.e(mc4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
-        r = mc4Var.e(mc4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
-        mc4Var.e(mc4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
-        s = mc4Var.e(mc4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
-        w = mc4Var.e(mc4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
+    public e1a(h1a h1aVar) {
+        this.h = h1aVar;
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = lph.g(byteBuffer);
-        int a = hug.a(lph.g(byteBuffer));
-        this.h = a;
-        if (this.e == 0) {
-            this.f = new long[a];
-            for (int i = 0; i < this.h; i++) {
-                this.f[i] = lph.g(byteBuffer);
-            }
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
+    }
+
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = elapsedRealtime - this.e > 5000;
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            nm.h3(this.f);
         }
-    }
-
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt((int) this.e);
-        if (this.e != 0) {
-            byteBuffer.putInt(this.h);
-            return;
+        no8 no8Var = this.a;
+        dnf dnfVar = this.b;
+        if (no8Var != null) {
+            no8Var.onFrame(videoFrame);
         }
-        byteBuffer.putInt(this.f.length);
-        long[] jArr = this.f;
-        for (long j : jArr) {
-            byteBuffer.putInt((int) j);
+        if (dnfVar != null) {
+            dnfVar.onFrame(videoFrame);
         }
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        return (this.e == 0 ? this.f.length << 2 : 0) + 12;
-    }
-
-    public final String toString() {
-        fha b = mc4.b(w, this, this);
-        hk9.a().getClass();
-        hk9.b(b);
-        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
-        mq1.q(mc4.b(n, this, this));
-        sb.append(this.e);
-        sb.append(";sampleCount=");
-        mq1.q(mc4.b(r, this, this));
-        return ss6.r(sb, this.e > 0 ? this.h : this.f.length, "]");
     }
 }

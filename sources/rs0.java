@@ -5,95 +5,95 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rs0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v22 b;
+    public final /* synthetic */ w22 b;
 
-    public /* synthetic */ rs0(v22 v22Var, byte b) {
+    public /* synthetic */ rs0(w22 w22Var, byte b) {
         this.a = b;
-        this.b = v22Var;
+        this.b = w22Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        j22 j22Var;
-        o72 o72Var;
+        k22 k22Var;
+        p72 p72Var;
         byte b = this.a;
         boolean z = false;
-        v22 v22Var = this.b;
+        w22 w22Var = this.b;
         switch (b) {
             case 0:
-                v22Var.hide();
+                w22Var.hide();
                 break;
             case 1:
-                zx3 zx3Var = v22Var.k1 ? v22Var.b2 : v22Var.Q1;
-                v22Var.Z0(zx3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(zx3Var.getText().toString().trim()));
+                ay3 ay3Var = w22Var.k1 ? w22Var.b2 : w22Var.Q1;
+                w22Var.Z0(ay3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(ay3Var.getText().toString().trim()));
                 break;
             case 2:
-                v22Var.s1(false);
+                w22Var.s1(false);
                 break;
             case 3:
-                v22Var.s1(true);
+                w22Var.s1(true);
                 break;
             case 4:
-                v22Var.v3 = false;
-                v22Var.i1();
+                w22Var.v3 = false;
+                w22Var.i1();
                 break;
             case 5:
-                v22Var.y = null;
-                v22Var.H = (byte) 0;
-                v22Var.d();
+                w22Var.y = null;
+                w22Var.H = (byte) 0;
+                w22Var.d();
                 break;
             case 6:
-                v22 v22Var2 = this.b;
-                ry1 ry1Var = v22Var2.p1;
-                long i = ry1Var != null ? ry1Var.i() : 0L;
-                z12 z12Var = v22Var2.U1;
-                v22Var2.Z1 = i;
-                z12Var.setEffect(i);
-                j22 j22Var2 = v22Var2.K1;
-                if (j22Var2 == v22Var2.s1 || j22Var2 == v22Var2.z1) {
-                    z = v22Var2.R0(false, 0, 0, i, v22Var2.w0());
-                } else if (!j22Var2.W(false, 0, 0, i, v22Var2.w0())) {
-                    v22Var2.dismiss();
+                w22 w22Var2 = this.b;
+                sy1 sy1Var = w22Var2.p1;
+                long i = sy1Var != null ? sy1Var.i() : 0L;
+                a22 a22Var = w22Var2.U1;
+                w22Var2.Z1 = i;
+                a22Var.setEffect(i);
+                k22 k22Var2 = w22Var2.K1;
+                if (k22Var2 == w22Var2.s1 || k22Var2 == w22Var2.z1) {
+                    z = w22Var2.R0(false, 0, 0, i, w22Var2.w0());
+                } else if (!k22Var2.X(false, 0, 0, i, w22Var2.w0())) {
+                    w22Var2.dismiss();
                 }
-                ry1 ry1Var2 = v22Var2.p1;
-                if (ry1Var2 != null) {
-                    ry1Var2.f(!z);
-                    v22Var2.p1 = null;
+                sy1 sy1Var2 = w22Var2.p1;
+                if (sy1Var2 != null) {
+                    sy1Var2.f(!z);
+                    w22Var2.p1 = null;
                     break;
                 }
                 break;
             case 7:
-                v22Var.C2 = null;
-                j22 j22Var3 = v22Var.K1;
-                if (j22Var3 != v22Var.s1 && (j22Var = v22Var.L1) != (o72Var = v22Var.z1) && j22Var3 != j22Var && j22Var3 != o72Var) {
-                    v22Var.d.removeView(j22Var3);
+                w22Var.C2 = null;
+                k22 k22Var3 = w22Var.K1;
+                if (k22Var3 != w22Var.s1 && (k22Var = w22Var.L1) != (p72Var = w22Var.z1) && k22Var3 != k22Var && k22Var3 != p72Var) {
+                    w22Var.d.removeView(k22Var3);
                 }
-                v22Var.K1.setVisibility(8);
-                v22Var.K1.B();
-                v22Var.L1.U();
-                j22 j22Var4 = v22Var.L1;
-                v22Var.K1 = j22Var4;
-                v22Var.L1 = null;
-                int[] iArr = v22Var.i3.b;
+                w22Var.K1.setVisibility(8);
+                w22Var.K1.B();
+                w22Var.L1.U();
+                k22 k22Var4 = w22Var.L1;
+                w22Var.K1 = k22Var4;
+                w22Var.L1 = null;
+                int[] iArr = w22Var.i3.b;
                 iArr[0] = iArr[1];
-                if (v22Var.D3 == null && v22Var.C3 != v22.j1(j22Var4)) {
-                    v22Var.A(v22Var.K1);
+                if (w22Var.D3 == null && w22Var.C3 != w22.j1(k22Var4)) {
+                    w22Var.A(w22Var.K1);
                 }
-                v22Var.M0();
-                v22Var.p1(v22Var.K1);
-                v22Var.T0(v22Var.k1, false);
-                v22Var.D(true);
-                v22Var.U();
-                v22Var.b4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                v22Var.q1(v22Var.K1, 0);
+                w22Var.M0();
+                w22Var.p1(w22Var.K1);
+                w22Var.T0(w22Var.k1, false);
+                w22Var.D(true);
+                w22Var.U();
+                w22Var.b4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                w22Var.q1(w22Var.K1, 0);
                 break;
             default:
-                v22Var.V(true);
-                e eVar = v22Var.n1;
+                w22Var.W(true);
+                e eVar = w22Var.n1;
                 if (eVar != null) {
                     eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
                     break;

@@ -1,7 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class a8i extends n1g implements c8i {
-    public static final /* synthetic */ int b = 0;
+public abstract class a8i {
+    public mpg a(rug rugVar) {
+        return (mpg) rpg.d.getAndSet(rugVar, mpg.d);
+    }
+
+    public upg b(rug rugVar) {
+        return (upg) rpg.c.getAndSet(rugVar, upg.c);
+    }
+
+    public void c(upg upgVar, upg upgVar2) {
+        rpg.b.lazySet(upgVar, upgVar2);
+    }
+
+    public void d(upg upgVar, Thread thread) {
+        rpg.a.lazySet(upgVar, thread);
+    }
+
+    public boolean e(rug rugVar, mpg mpgVar, mpg mpgVar2) {
+        return b8i.a(rpg.d, rugVar, mpgVar, mpgVar2);
+    }
+
+    public boolean f(aqg aqgVar, Object obj, Object obj2) {
+        return b8i.a(rpg.e, aqgVar, obj, obj2);
+    }
+
+    public boolean g(aqg aqgVar, upg upgVar, upg upgVar2) {
+        return b8i.a(rpg.c, aqgVar, upgVar, upgVar2);
+    }
 }

@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class v extends FrameLayout {
     public boolean a;
@@ -63,26 +63,26 @@ public final class v extends FrameLayout {
         drawable.draw(canvas);
         RectF rectF = this.b;
         if (f != 1.0f) {
-            aje.q0.setColor(-1);
+            yle.q0.setColor(-1);
             rectF.set(editorAlert.v0, editorAlert.u0 + M2, getMeasuredWidth() - editorAlert.v0, nm.M(24.0f) + editorAlert.u0 + M2);
-            canvas.drawRoundRect(rectF, nm.M(12.0f) * f, nm.M(12.0f) * f, aje.q0);
+            canvas.drawRoundRect(rectF, nm.M(12.0f) * f, nm.M(12.0f) * f, yle.q0);
         }
         int M4 = nm.M(36.0f);
         rectF.set((getMeasuredWidth() - M4) / 2, M, (getMeasuredWidth() + M4) / 2, nm.M(4.0f) + M);
-        aje.q0.setColor(-1973016);
-        aje.q0.setAlpha((int) (editorAlert.l1.getAlpha() * 255.0f));
-        canvas.drawRoundRect(rectF, nm.M(2.0f), nm.M(2.0f), aje.q0);
+        yle.q0.setColor(-1973016);
+        yle.q0.setAlpha((int) (editorAlert.l1.getAlpha() * 255.0f));
+        canvas.drawRoundRect(rectF, nm.M(2.0f), nm.M(2.0f), yle.q0);
         if (i > 0) {
-            aje.q0.setColor(aje.v0(null, aje.b5, false));
-            canvas.drawRect(editorAlert.v0, nm.m - i, getMeasuredWidth() - editorAlert.v0, nm.m, aje.q0);
+            yle.q0.setColor(yle.v0(null, yle.b5, false));
+            canvas.drawRect(editorAlert.v0, nm.m - i, getMeasuredWidth() - editorAlert.v0, nm.m, yle.q0);
         }
         boolean z = i > nm.m / 2;
         Boolean bool = this.c;
         if (bool == null || bool.booleanValue() != z) {
-            int i9 = aje.b5;
+            int i9 = yle.b5;
             int i10 = ThemeEditorView.EditorAlert.F1;
-            boolean z2 = nm.B(aje.u0(i9, editorAlert.K0)) > 0.721f;
-            boolean z3 = nm.B(aje.s(aje.u0(aje.m8, editorAlert.K0), 855638016)) > 0.721f;
+            boolean z2 = nm.B(yle.u0(i9, editorAlert.K0)) > 0.721f;
+            boolean z3 = nm.B(yle.s(yle.u0(yle.m8, editorAlert.K0), 855638016)) > 0.721f;
             this.c = Boolean.valueOf(z);
             if (!z) {
                 z2 = z3;

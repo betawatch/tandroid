@@ -2,39 +2,39 @@
 
 import android.animation.TypeEvaluator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class gp implements TypeEvaluator {
-    public ja8[] a;
+    public bc8[] a;
 
     @Override // android.animation.TypeEvaluator
     public final Object evaluate(float f, Object obj, Object obj2) {
-        ja8[] ja8VarArr = (ja8[]) obj;
-        ja8[] ja8VarArr2 = (ja8[]) obj2;
-        if (!luh.a(ja8VarArr, ja8VarArr2)) {
-            ji6.l("Can't interpolate between two incompatible pathData");
+        bc8[] bc8VarArr = (bc8[]) obj;
+        bc8[] bc8VarArr2 = (bc8[]) obj2;
+        if (!dyh.a(bc8VarArr, bc8VarArr2)) {
+            ej6.j("Can't interpolate between two incompatible pathData");
             return null;
         }
-        if (!luh.a(this.a, ja8VarArr)) {
-            this.a = luh.e(ja8VarArr);
+        if (!dyh.a(this.a, bc8VarArr)) {
+            this.a = dyh.e(bc8VarArr);
         }
         int i = 0;
         while (true) {
-            int length = ja8VarArr.length;
-            ja8[] ja8VarArr3 = this.a;
+            int length = bc8VarArr.length;
+            bc8[] bc8VarArr3 = this.a;
             if (i >= length) {
-                return ja8VarArr3;
+                return bc8VarArr3;
             }
-            ja8 ja8Var = ja8VarArr3[i];
-            ja8 ja8Var2 = ja8VarArr[i];
-            ja8 ja8Var3 = ja8VarArr2[i];
-            ja8Var.getClass();
-            ja8Var.a = ja8Var2.a;
+            bc8 bc8Var = bc8VarArr3[i];
+            bc8 bc8Var2 = bc8VarArr[i];
+            bc8 bc8Var3 = bc8VarArr2[i];
+            bc8Var.getClass();
+            bc8Var.a = bc8Var2.a;
             int i2 = 0;
             while (true) {
-                float[] fArr = ja8Var2.b;
+                float[] fArr = bc8Var2.b;
                 if (i2 < fArr.length) {
-                    ja8Var.b[i2] = (ja8Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
+                    bc8Var.b[i2] = (bc8Var3.b[i2] * f) + ((1.0f - f) * fArr[i2]);
                     i2++;
                 }
             }

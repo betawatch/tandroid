@@ -1,49 +1,49 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.os.Build;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class hj6 extends rj6 {
-    public boolean h0;
-    public final /* synthetic */ qj6 i0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class hj6 {
+    public static final hj6 b = a(new Locale[0]);
+    public final jj6 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hj6(qj6 qj6Var, Context context, int i, long j, wie wieVar, boolean z, boolean z2) {
-        super(context, i, j, false, wieVar, false, z, z2);
-        this.i0 = qj6Var;
-        this.h0 = true;
+    public hj6(jj6 jj6Var) {
+        this.a = jj6Var;
     }
 
-    @Override // rj6
-    public final void J() {
-        this.i0.J0(null);
+    public static hj6 a(Locale... localeArr) {
+        return Build.VERSION.SDK_INT >= 24 ? new hj6(new kj6(kj0.e(localeArr))) : new hj6(new ij6(localeArr));
     }
 
-    @Override // rj6
-    public final void N(ArrayList arrayList) {
-        int i;
-        qj6 qj6Var = this.i0;
-        xa7 xa7Var = qj6Var.M0;
-        if (xa7Var != null && xa7Var.P3()) {
-            if (arrayList != null) {
-                i = 0;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    lj6 lj6Var = (lj6) arrayList.get(i2);
-                    if (lj6Var != null && !n6f.D(lj6Var.c)) {
-                        i++;
-                    }
-                }
-            } else {
-                i = 0;
-            }
-            if (this.h0 && i == 1) {
-                qj6Var.t0 = ((lj6) arrayList.get(0)).a;
-            }
-            this.h0 = false;
-            qj6Var.Z.setVisibility(i != 1 ? 8 : 0);
+    public static hj6 b(String str) {
+        if (str == null || str.isEmpty()) {
+            return b;
         }
-        super.N(arrayList);
+        String[] split = str.split(",", -1);
+        int length = split.length;
+        Locale[] localeArr = new Locale[length];
+        for (int i = 0; i < length; i++) {
+            String str2 = split[i];
+            int i2 = gj6.a;
+            localeArr[i] = Locale.forLanguageTag(str2);
+        }
+        return a(localeArr);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof hj6) {
+            return this.a.equals(((hj6) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

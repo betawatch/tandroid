@@ -1,78 +1,84 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.animation.LinearInterpolator;
-import android.widget.LinearLayout;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class eg6 extends LinearLayout {
-    public d8b a;
-    final Path b;
+public final class eg6 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
     public final Paint c;
-    public long d;
-    public final sn e;
-    public final /* synthetic */ hg6 f;
+    public final mie d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eg6(hg6 hg6Var, Context context) {
-        super(context);
-        this.f = hg6Var;
-        this.b = new Path();
-        this.c = new Paint(1);
-        this.d = 0L;
-        this.e = new sn(this, 0L, 1000L, new LinearInterpolator());
+    public eg6(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new mie(fj6.M0(2131748461, null), 9.0f, nm.o());
+                break;
+            default:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new mie(fj6.M0(2131748461, null), 8.0f, nm.o());
+                break;
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        this.b.rewind();
-        RectF rectF = nm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.b.addRoundRect(rectF, nm.M(13.0f), nm.M(13.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.b);
-        hg6 hg6Var = this.f;
-        jg6 jg6Var = hg6Var.f;
-        if (jg6Var != null) {
-            int b = rm5.b(jg6Var.a, jg6Var.b(), 3);
-            jg6 jg6Var2 = hg6Var.f;
-            int b2 = rm5.b(jg6Var2.a, jg6Var2.b(), 5);
-            canvas.drawColor(b);
-            long j = this.d;
-            jg6 jg6Var3 = hg6Var.f;
-            long j2 = jg6Var3.b;
-            sn snVar = this.e;
-            if (j != j2) {
-                snVar.f(true, jg6Var3.a());
-            }
-            float f = snVar.f(false, hg6Var.f.a());
-            this.d = hg6Var.f.b;
-            Paint paint = this.c;
-            paint.setColor(b2);
-            paint.setAlpha(yv7.K1);
-            canvas2 = canvas;
-            canvas2.drawRect(getWidth() * f, 0.0f, getWidth(), getHeight(), paint);
-        } else {
-            canvas2 = canvas;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        mie mieVar = this.d;
+        Object obj = this.b;
+        Paint paint2 = this.c;
+        switch (b) {
+            case 0:
+                float M = ((i3 + i5) / 2.0f) + nm.M(0.0f);
+                RectF rectF = (RectF) obj;
+                rectF.set(f, M - nm.M(6.0f), mieVar.j() + f + nm.M(8.0f), nm.M(6.0f) + M);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                this.d.c(nm.M(4.0f) + f, M, 1.0f, -1, canvas);
+                break;
+            case 1:
+                float M2 = ((i3 + i5) / 2.0f) + nm.M(1.33f);
+                RectF rectF2 = (RectF) obj;
+                rectF2.set(f, M2 - nm.M(7.0f), mieVar.j() + f + nm.M(12.0f), nm.M(7.0f) + M2);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
+                this.d.c(nm.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                break;
+            default:
+                float M3 = ((i3 + i5) / 2.0f) + nm.M(1.0f);
+                paint2.setColor(yle.u0(yle.xi, (ule) obj));
+                RectF rectF3 = nm.P;
+                rectF3.set(f, M3 - nm.M(9.0f), nm.M(16.0f) + f + mieVar.c, nm.M(9.0f) + M3);
+                canvas.drawRoundRect(rectF3, nm.M(9.0f), nm.M(9.0f), paint2);
+                this.d.c(f + nm.M(8.0f), M3, 1.0f, -1, canvas);
+                break;
         }
-        d8b d8bVar = this.a;
-        if (d8bVar == null) {
-            d8bVar = new d8b(1, yv7.Y3);
-            this.a = d8bVar;
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return (int) (this.d.j() + nm.M(8.0f));
+            case 1:
+                return (int) (this.d.j() + nm.M(12.0f));
+            default:
+                return (int) (nm.M(16.0f) + this.d.c);
         }
-        d8bVar.f(0, 0, getWidth(), getHeight());
-        d8b d8bVar2 = this.a;
-        d8bVar2.h = 30.0f;
-        d8bVar2.d();
-        this.a.b(canvas2, -1, 0.85f);
-        invalidate();
-        canvas2.restore();
-        super.dispatchDraw(canvas2);
+    }
+
+    public eg6(ule uleVar) {
+        this.a = (byte) 2;
+        this.b = uleVar;
+        this.d = new mie(fj6.M0(2131744657, null), 12.0f, nm.o());
+        this.c = new Paint(1);
     }
 }

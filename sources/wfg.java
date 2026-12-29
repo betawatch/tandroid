@@ -1,47 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class wfg {
-    public static final lv2 a = new lv2("NO_THREAD_ELEMENTS", (byte) 3);
-    public static final to2 b = new to2(6);
-    public static final to2 c = new to2(7);
-    public static final to2 d = new to2(8);
-
-    public static final void a(hz2 hz2Var, Object obj) {
-        if (obj != a) {
-            if (!(obj instanceof gme)) {
-                hz2Var.fold(null, c).getClass();
-                wte.g();
-                return;
-            }
-            dz2[] dz2VarArr = ((gme) obj).b;
-            int length = dz2VarArr.length - 1;
-            if (length < 0) {
-                return;
-            }
-            dz2 dz2Var = dz2VarArr[length];
-            throw null;
-        }
-    }
-
-    public static final Object b(hz2 hz2Var) {
-        Object fold = hz2Var.fold(0, b);
-        fold.getClass();
-        return fold;
-    }
-
-    public static final Object c(hz2 hz2Var, Object obj) {
-        if (obj == null) {
-            obj = b(hz2Var);
-        }
-        if (obj == 0) {
-            return a;
-        }
-        if (obj instanceof Integer) {
-            return hz2Var.fold(new gme(((Number) obj).intValue(), hz2Var), d);
-        }
-        wte.g();
-        return null;
-    }
+public final class wfg extends i5g implements jgg {
 }

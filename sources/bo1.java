@@ -1,56 +1,144 @@
 // default package
 
-import android.content.Context;
-import android.text.style.CharacterStyle;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.s;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bo1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class bo1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ bo1(yv1 yv1Var, int i, int i2, CharacterStyle characterStyle, od2 od2Var) {
-        this.d = yv1Var;
-        this.b = i;
-        this.c = i2;
-        this.e = characterStyle;
-        this.f = od2Var;
+    public /* synthetic */ bo1(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.f;
-        byte b2 = this.c;
-        int i = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        float f = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                yv1 yv1Var = (yv1) obj3;
-                yv1Var.Gc = i;
-                yv1Var.Hc = b2;
-                yv1Var.Ic = (CharacterStyle) obj2;
-                ((od2) obj).invalidate();
+                yv1 yv1Var = (yv1) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv1Var.g9 = floatValue;
+                yv1Var.k9 = floatValue / f;
+                View view = yv1Var.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
+                float f2 = ChatActivityEnterView.s9;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vy1 vy1Var = chatActivityEnterView.I0;
+                if (vy1Var != null) {
+                    vy1Var.setAlpha(1.0f - floatValue2);
+                }
+                sx1 sx1Var = chatActivityEnterView.Q4;
+                float V1 = nm.V1(1.0f, 0.6f, floatValue2);
+                sx1Var.getClass();
+                ChatActivityEnterView chatActivityEnterView2 = sx1Var.b;
+                chatActivityEnterView2.h = V1;
+                chatActivityEnterView2.E2();
+                sx1 sx1Var2 = chatActivityEnterView.S4;
+                sx1Var2.getClass();
+                ChatActivityEnterView chatActivityEnterView3 = sx1Var2.b;
+                chatActivityEnterView3.n = (1.0f - floatValue2) * f;
+                chatActivityEnterView3.E2();
+                break;
+            case 2:
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ChatActivityEnterView chatActivityEnterView4 = (ChatActivityEnterView) ((t7) obj).c;
+                sx1 sx1Var3 = chatActivityEnterView4.Q4;
+                float V12 = nm.V1(0.6f, 1.0f, floatValue3);
+                sx1Var3.getClass();
+                ChatActivityEnterView chatActivityEnterView5 = sx1Var3.b;
+                chatActivityEnterView5.h = V12;
+                chatActivityEnterView5.E2();
+                sx1 sx1Var4 = chatActivityEnterView4.S4;
+                sx1Var4.getClass();
+                ChatActivityEnterView chatActivityEnterView6 = sx1Var4.b;
+                chatActivityEnterView6.n = f * floatValue3;
+                chatActivityEnterView6.E2();
+                break;
+            case 3:
+                ((p82) obj).T.setTranslationY(nm.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                break;
+            case 4:
+                ArrayList arrayList = (ArrayList) obj;
+                float floatValue4 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    View view2 = (View) arrayList.get(i);
+                    if (view2 != null) {
+                        view2.setTranslationY(f * floatValue4);
+                    }
+                }
+                break;
+            case 5:
+                pq4 pq4Var = (pq4) obj;
+                WindowManager.LayoutParams layoutParams = pq4Var.g;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pq4Var.F = floatValue5;
+                layoutParams.x = (int) floatValue5;
+                pq4Var.k.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
+                pq4Var.v();
+                break;
+            case 6:
+                s sVar = (s) obj;
+                float exp = (float) Math.exp(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                sVar.e2 = exp;
+                float f3 = (exp - 1.0f) / (f - 1.0f);
+                sVar.E0 = f3;
+                sVar.W.G(f3);
+                break;
+            case 7:
+                ((as8) obj).V.setTranslationY(nm.V1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                break;
+            case 8:
+                p79 p79Var = (p79) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float V13 = nm.V1(0.0f, f, floatValue6);
+                p79Var.a.setTranslationX(V13);
+                p79Var.b.setTranslationX(V13);
+                ImageView imageView = p79Var.c;
+                imageView.setTranslationX(V13);
+                ki2 ki2Var = p79Var.f;
+                ki2Var.setTranslationX((fj6.a0 ? nm.M(32.0f) : -nm.M(32.0f)) + V13);
+                float f4 = (floatValue6 * 0.5f) + 0.5f;
+                ki2Var.setScaleX(f4);
+                ki2Var.setScaleY(f4);
+                ki2Var.setAlpha(floatValue6);
+                float f5 = 1.0f - floatValue6;
+                float f6 = (f5 * 0.5f) + 0.5f;
+                imageView.setScaleX(f6);
+                imageView.setScaleY(f6);
+                imageView.setAlpha(f5);
+                break;
+            case 9:
+                aqf aqfVar = (aqf) obj;
+                aqfVar.getClass();
+                aqfVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
+                aqfVar.a.invalidate();
                 break;
             default:
-                fof fofVar = (fof) obj;
-                nm.h3(new ocf((iof) obj3, new eof(((Context) obj2).getApplicationContext(), i, b2, fofVar), fofVar, (byte) 13));
+                nuf nufVar = (nuf) obj;
+                float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nufVar.c = nufVar.c();
+                nufVar.d = f * floatValue7;
+                nufVar.s = floatValue7 > 0.0f;
                 break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ bo1(iof iofVar, Context context, int i, int i2, fof fofVar) {
-        this.d = iofVar;
-        this.e = context;
-        this.b = i;
-        this.c = i2;
-        this.f = fofVar;
     }
 }

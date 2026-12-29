@@ -1,14 +1,12 @@
 // default package
 
-import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class li6 {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        new Locale("en", "XA");
-        new Locale("ar", "XB");
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class li6 {
+    public TLRPC.TL_textWithEntities a;
+    public int b;
+    public int c;
+    public int d;
 }

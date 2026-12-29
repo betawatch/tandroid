@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class cza {
-    public final rpc a;
-    public final xpc b;
-    public final tpc c;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-    public cza(rpc rpcVar, xpc xpcVar, tpc tpcVar) {
-        this.a = rpcVar;
-        this.b = xpcVar;
-        this.c = tpcVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class cza extends yya {
+    public final List a;
+
+    public cza(ArrayList arrayList) {
+        this.a = DesugarCollections.unmodifiableList(arrayList);
     }
 }

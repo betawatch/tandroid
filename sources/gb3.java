@@ -1,19 +1,23 @@
 // default package
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
+import androidx.car.app.model.DateTimeWithZone;
+import j$.time.LocalDateTime;
+import j$.time.ZoneId;
+import j$.time.ZoneOffset;
+import j$.time.ZonedDateTime;
+import j$.time.format.TextStyle;
+import j$.util.Objects;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-@Retention(RetentionPolicy.RUNTIME)
-/* loaded from: classes.dex */
-public @interface gb3 {
-    String c() default "";
-
-    String f() default "";
-
-    int[] l() default {};
-
-    String m() default "";
-
-    int v() default 1;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public abstract class gb3 {
+    public static DateTimeWithZone a(ZonedDateTime zonedDateTime) {
+        Objects.requireNonNull(zonedDateTime);
+        LocalDateTime p = zonedDateTime.p();
+        ZoneId zone = zonedDateTime.getZone();
+        ZoneOffset offset = zone.getRules().getOffset(p);
+        return DateTimeWithZone.create(TimeUnit.SECONDS.toMillis(p.toEpochSecond(offset)), offset.getTotalSeconds(), zone.getDisplayName(TextStyle.SHORT, Locale.getDefault()));
+    }
 }

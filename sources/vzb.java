@@ -1,38 +1,42 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class vzb extends uzb {
-    @Override // uzb, org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class vzb extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int date;
+    private int flags;
+    public ukc peer;
+    public long requested_by;
+    public boolean visible;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "communityPeerRequest";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = (inputSerializedData.readInt32(z) & (-32161)) | 512;
+        int readInt32 = inputSerializedData.readInt32(z);
         this.flags = readInt32;
-        this.out = TLObject.hasFlag(readInt32, 1);
-        this.id = inputSerializedData.readInt32(z);
-        this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.receiver_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.top_msg_id = inputSerializedData.readInt32(z);
-        }
+        this.visible = TLObject.hasFlag(readInt32, 1);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.requested_by = inputSerializedData.readInt64(z);
         this.date = inputSerializedData.readInt32(z);
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.reply_markup = TLRPC.ReplyMarkup.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 64)) {
-            this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2078997125);
+        int flag = TLObject.setFlag(this.flags, 1, this.visible);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.requested_by);
+        outputSerializedData.writeInt32(this.date);
     }
 }

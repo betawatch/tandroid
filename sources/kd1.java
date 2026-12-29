@@ -1,35 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kd1 implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ njb b;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ kd1(njb njbVar, byte b) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kd1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ilb b;
+
+    public /* synthetic */ kd1(ilb ilbVar, byte b) {
         this.a = b;
-        this.b = njbVar;
+        this.b = ilbVar;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        njb njbVar = this.b;
-        Integer num = (Integer) obj;
+        ilb ilbVar = this.b;
         switch (b) {
             case 0:
-                njbVar.setPeriod(num.intValue());
-                d8f d8fVar = njbVar.E1;
-                if (d8fVar != null) {
-                    d8fVar.a(num);
-                    break;
-                }
+                ilbVar.n();
+                break;
+            case 1:
+                ilbVar.N0 = false;
+                ilbVar.O0 = TLObject.FLAG_31;
+                ilbVar.invalidate();
+                ilbVar.V0.setVisibility(0);
+                ilbVar.W0.setVisibility(0);
                 break;
             default:
-                d8f d8fVar2 = njbVar.F1;
-                if (d8fVar2 != null) {
-                    d8fVar2.a(num);
-                    break;
+                rlb rlbVar = ilbVar.V1;
+                hlb hlbVar = rlbVar.b1;
+                if (hlbVar != null) {
+                    hlbVar.S = false;
+                    hlbVar.b();
+                    hlb hlbVar2 = rlbVar.b1;
+                    hlbVar2.m(0L);
+                    rqe rqeVar = hlbVar2.J;
+                    if (rqeVar != null) {
+                        rqeVar.setProgress(0L);
+                        break;
+                    }
                 }
                 break;
         }

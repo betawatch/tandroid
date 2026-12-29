@@ -2,28 +2,26 @@
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ada extends View {
-    public final /* synthetic */ TL_stars.StarGift a;
-    public final /* synthetic */ float b;
+public final class ada extends u6f {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ada(Context context, TL_stars.StarGift starGift, float f) {
-        super(context);
-        this.a = starGift;
-        this.b = f;
+    static {
+        u6f.h(new ada());
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.a == null) {
-            super.onMeasure(i, i2);
-        } else {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (View.MeasureSpec.getSize(i) * this.b), TLObject.FLAG_30), i2);
-        }
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        bda bdaVar = (bda) view;
+        bdaVar.setUser((k2d) v6fVar.H);
+        bdaVar.c(v6fVar.e, false);
+        bdaVar.setDivider(z);
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new bda(context, true, false, uleVar, false);
     }
 }

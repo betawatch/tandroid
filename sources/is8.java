@@ -1,54 +1,31 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class is8 implements cs8 {
-    public static final es8 a;
-    public static final /* synthetic */ is8[] b;
+import android.view.View;
 
-    static {
-        es8 es8Var = new es8();
-        a = es8Var;
-        b = new is8[]{es8Var, new is8() { // from class: fs8
-            @Override // cs8
-            public final boolean apply(Object obj) {
-                return false;
-            }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class is8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h16 b;
 
-            @Override // java.lang.Enum
-            public final String toString() {
-                return "Predicates.alwaysFalse()";
-            }
-        }, new is8() { // from class: gs8
-            @Override // cs8
-            public final boolean apply(Object obj) {
-                return obj == null;
-            }
-
-            @Override // java.lang.Enum
-            public final String toString() {
-                return "Predicates.isNull()";
-            }
-        }, new is8() { // from class: hs8
-            @Override // cs8
-            public final boolean apply(Object obj) {
-                return obj != null;
-            }
-
-            @Override // java.lang.Enum
-            public final String toString() {
-                return "Predicates.notNull()";
-            }
-        }};
+    public /* synthetic */ is8(h16 h16Var, byte b) {
+        this.a = b;
+        this.b = h16Var;
     }
 
-    public static is8 valueOf(String str) {
-        return (is8) Enum.valueOf(is8.class, str);
-    }
-
-    public static is8[] values() {
-        return (is8[]) b.clone();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        h16 h16Var = this.b;
+        switch (b) {
+            case 0:
+                o41.e();
+                h16Var.s();
+                break;
+            default:
+                o41.e();
+                h16Var.s();
+                break;
+        }
     }
 }

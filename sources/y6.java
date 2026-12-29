@@ -4,7 +4,7 @@ import android.view.View;
 import android.widget.PopupWindow;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y6 implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -44,16 +44,16 @@ public final /* synthetic */ class y6 implements PopupWindow.OnDismissListener {
                 yv1Var.t9 = null;
                 yv1Var.G0.R = true;
                 yv1Var.F6(false, true, 0.0f);
-                rs1 rs1Var = yv1Var.e0;
-                if (rs1Var != null && rs1Var.getEditField() != null) {
+                ts1 ts1Var = yv1Var.e0;
+                if (ts1Var != null && ts1Var.getEditField() != null) {
                     yv1Var.e0.getEditField().setAllowDrawCursor(true);
                     break;
                 }
                 break;
             case 3:
-                wr1 wr1Var = (wr1) obj;
-                wr1Var.b = null;
-                yv1 yv1Var2 = wr1Var.x;
+                yr1 yr1Var = (yr1) obj;
+                yr1Var.b = null;
+                yv1 yv1Var2 = yr1Var.x;
                 yv1Var2.p9 = null;
                 yv1Var2.u9 = null;
                 yv1Var2.t9 = null;
@@ -63,8 +63,8 @@ public final /* synthetic */ class y6 implements PopupWindow.OnDismissListener {
                 } else {
                     yv1Var2.q9 = true;
                 }
-                rs1 rs1Var2 = yv1Var2.e0;
-                if (rs1Var2 != null && rs1Var2.getEditField() != null) {
+                ts1 ts1Var2 = yv1Var2.e0;
+                if (ts1Var2 != null && ts1Var2.getEditField() != null) {
                     yv1Var2.e0.getEditField().setAllowDrawCursor(true);
                     break;
                 }
@@ -75,15 +75,15 @@ public final /* synthetic */ class y6 implements PopupWindow.OnDismissListener {
                 g9Var.a = false;
                 break;
             case 5:
-                ((t56) obj).x1.d();
+                ((u56) obj).x1.d();
                 break;
             case 6:
-                ((y58) obj).o1.d();
+                ((q78) obj).o1.d();
                 break;
             default:
-                psf psfVar = (psf) obj;
-                psfVar.getViewTreeObserver().removeOnGlobalLayoutListener(psfVar.L);
-                psfVar.getViewTreeObserver().removeOnScrollChangedListener(psfVar.M);
+                jwf jwfVar = (jwf) obj;
+                jwfVar.getViewTreeObserver().removeOnGlobalLayoutListener(jwfVar.L);
+                jwfVar.getViewTreeObserver().removeOnScrollChangedListener(jwfVar.M);
                 break;
         }
     }

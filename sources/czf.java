@@ -1,32 +1,42 @@
 // default package
 
-import android.content.Context;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class czf implements ubf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dzf b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class czf implements ps2, jw3 {
-    public /* synthetic */ czf(Context context) {
+    public /* synthetic */ czf(dzf dzfVar, byte b) {
+        this.a = b;
+        this.b = dzfVar;
     }
 
-    @Override // jw3
-    public final qe0 a(Context context, String str, iw3 iw3Var) {
-        qe0 qe0Var = new qe0();
-        int a = iw3Var.a(context, str, true);
-        qe0Var.b = a;
-        if (a != 0) {
-            qe0Var.c = 1;
-            return qe0Var;
+    @Override // ubf
+    public final void a(Object obj) {
+        byte b = this.a;
+        dzf dzfVar = this.b;
+        fzf fzfVar = (fzf) obj;
+        switch (b) {
+            case 0:
+                dzfVar.l = null;
+                dzfVar.i = true;
+                e5d e5dVar = dzfVar.j;
+                if (e5dVar != null) {
+                    fzf.o(e5dVar);
+                }
+                dzfVar.j = fzfVar.c;
+                dzfVar.c();
+                break;
+            default:
+                dzfVar.l = null;
+                dzfVar.i = true;
+                e5d e5dVar2 = dzfVar.j;
+                if (e5dVar2 != null) {
+                    fzf.o(e5dVar2);
+                }
+                dzfVar.j = fzfVar.c;
+                dzfVar.c();
+                break;
         }
-        int b = iw3Var.b(context, str);
-        qe0Var.a = b;
-        if (b != 0) {
-            qe0Var.c = -1;
-        }
-        return qe0Var;
-    }
-
-    @Override // ps2
-    public final Object r0(un2 un2Var) {
-        return new w84(un2Var.e(an7.class));
     }
 }

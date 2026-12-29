@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ft3 implements m59 {
+public final class ft3 implements d79 {
     public static final Object c = new Object();
-    public volatile m59 a;
+    public volatile d79 a;
     public volatile Object b;
 
-    public static m59 a(m59 m59Var) {
-        if (m59Var instanceof ft3) {
-            return m59Var;
+    public static d79 a(d79 d79Var) {
+        if (d79Var instanceof ft3) {
+            return d79Var;
         }
         ft3 ft3Var = new ft3();
         ft3Var.b = c;
-        ft3Var.a = m59Var;
+        ft3Var.a = d79Var;
         return ft3Var;
     }
 
-    @Override // m59
+    @Override // e79
     public final Object get() {
         Object obj;
         Object obj2 = this.b;

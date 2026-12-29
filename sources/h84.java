@@ -1,21 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class h84 extends i84 {
-    public final tne c;
+public final class h84 extends j84 {
+    public final mc1 c;
+    public final /* synthetic */ l84 d;
 
-    public h84(long j, tne tneVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h84(l84 l84Var, long j, mc1 mc1Var) {
         super(j);
-        this.c = tneVar;
+        this.d = l84Var;
+        this.c = mc1Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        this.c.run();
+        this.c.C(this.d);
     }
 
-    @Override // i84
+    @Override // j84
     public final String toString() {
         return super.toString() + this.c;
     }

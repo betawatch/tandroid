@@ -1,116 +1,19 @@
 // default package
 
-import sun.misc.Unsafe;
-
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class w1h extends i5f {
-    public final /* synthetic */ byte b;
+public final class w1h implements s08 {
+    public static final w1h a = new w1h();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ w1h(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
     }
 
-    @Override // i5f
-    public final double A(Object obj, long j) {
-        switch (this.b) {
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
-    }
-
-    @Override // i5f
-    public final byte B(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (!y1h.h) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!y1h.h) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return y1h.n(j, obj);
-    }
-
-    @Override // i5f
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // i5f
-    public final void n(Object obj, long j, float f) {
-        byte b = this.b;
-        int floatToIntBits = Float.floatToIntBits(f);
-        switch (b) {
-            case 0:
-                this.a.putInt(obj, j, floatToIntBits);
-                break;
-            default:
-                this.a.putInt(obj, j, floatToIntBits);
-                break;
-        }
-    }
-
-    @Override // i5f
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!y1h.h) {
-                    y1h.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    y1h.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!y1h.h) {
-                    y1h.e(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    y1h.b(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // i5f
-    public final boolean y(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (y1h.h) {
-                    if (y1h.m(j, obj) == 0) {
-                    }
-                } else if (y1h.n(j, obj) == 0) {
-                }
-                break;
-            default:
-                if (y1h.h) {
-                    if (y1h.m(j, obj) == 0) {
-                    }
-                } else if (y1h.n(j, obj) == 0) {
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // i5f
-    public final float z(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
+        throw null;
     }
 }

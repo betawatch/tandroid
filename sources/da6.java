@@ -1,7 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface da6 {
-    fa6 m();
+public abstract class da6 {
+    public static final AtomicBoolean a = new AtomicBoolean(false);
 }

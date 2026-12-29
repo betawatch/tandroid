@@ -1,22 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.Surface;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public interface x0a {
-    Surface a();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class x0a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d1a b;
 
-    wb3 b();
+    public /* synthetic */ x0a(d1a d1aVar, byte b) {
+        this.a = b;
+        this.b = d1aVar;
+    }
 
-    int d();
-
-    int e(Bitmap bitmap, jv2 jv2Var);
-
-    void f();
-
-    boolean g();
-
-    boolean h(long j);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        d1a d1aVar = this.b;
+        switch (b) {
+            case 0:
+                d1aVar.b0 = null;
+                break;
+            case 1:
+                d1aVar.Y = null;
+                break;
+            default:
+                d1aVar.s0 = null;
+                break;
+        }
+    }
 }

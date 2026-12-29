@@ -1,120 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class jm4 extends FrameLayout implements tie {
-    public final wie a;
-    public final cg0 b;
-    public final TextView c;
-    public vo2 d;
-    public km4 e;
+public final class jm4 {
+    public final String a;
+    public final long b;
+    public final long c;
 
-    public jm4(Context context, wie wieVar) {
-        super(context);
-        this.a = wieVar;
-        cg0 cg0Var = new cg0(context);
-        this.b = cg0Var;
-        addView(cg0Var, nqh.c(30.0f, 30));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        addView(textView, nqh.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
-        updateColors();
-    }
-
-    public void setData(km4 km4Var) {
-        this.e = km4Var;
-        cg0 cg0Var = this.b;
-        cg0Var.getImageReceiver().f();
-        byte b = km4Var.d;
-        String str = km4Var.c;
-        TextView textView = this.c;
-        wie wieVar = this.a;
-        if (b == 7) {
-            vo2 K = aje.K(nm.M(32.0f), R.drawable.chats_archive);
-            this.d = K;
-            int M = nm.M(16.0f);
-            int M2 = nm.M(16.0f);
-            K.e = M;
-            K.f = M2;
-            aje.A1(this.d, aje.u0(aje.xi, wieVar), false);
-            aje.A1(this.d, aje.u0(aje.Bi, wieVar), true);
-            cg0Var.setImageDrawable(this.d);
-            textView.setText(str);
-            return;
-        }
-        vo2 K2 = aje.K(nm.M(32.0f), km4Var.a);
-        this.d = K2;
-        int i = aje.xi;
-        aje.A1(K2, aje.u0(i, wieVar), false);
-        vo2 vo2Var = this.d;
-        int i2 = aje.Bi;
-        aje.A1(vo2Var, aje.u0(i2, wieVar), true);
-        if (km4Var.d == 4) {
-            TLObject tLObject = km4Var.f;
-            if (tLObject instanceof qzc) {
-                qzc qzcVar = (qzc) tLObject;
-                if (b6f.h(b6f.w0).f().id == qzcVar.id) {
-                    vo2 K3 = aje.K(nm.M(32.0f), R.drawable.chats_saved);
-                    int M3 = nm.M(16.0f);
-                    int M4 = nm.M(16.0f);
-                    K3.e = M3;
-                    K3.f = M4;
-                    aje.A1(K3, aje.u0(i, wieVar), false);
-                    aje.A1(K3, aje.u0(i2, wieVar), true);
-                    cg0Var.setImageDrawable(K3);
-                } else {
-                    cg0Var.getImageReceiver().o0(nm.M(16.0f));
-                    cg0Var.getImageReceiver().S(qzcVar, this.d, null);
-                }
-            } else if (tLObject instanceof tub) {
-                tub tubVar = (tub) tLObject;
-                cg0Var.getImageReceiver().o0(nm.M(pe2.Y(tubVar) ? 10.0f : 16.0f));
-                cg0Var.getImageReceiver().S(tubVar, this.d, null);
-            }
-        } else {
-            cg0Var.setImageDrawable(this.d);
-        }
-        textView.setText(str);
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        km4 km4Var;
-        boolean z = getBackground() instanceof ShapeDrawable;
-        wie wieVar = this.a;
-        if (z) {
-            aje.B1(aje.u0(aje.Li, wieVar), getBackground());
-            invalidate();
-        } else {
-            setBackground(aje.Z(nm.M(28.0f), aje.u0(aje.Li, wieVar)));
-        }
-        TextView textView = this.c;
-        if (textView != null) {
-            textView.setTextColor(aje.u0(aje.A6, wieVar));
-        }
-        vo2 vo2Var = this.d;
-        if (vo2Var == null || (km4Var = this.e) == null) {
-            return;
-        }
-        if (km4Var.d == 7) {
-            aje.A1(vo2Var, aje.u0(aje.xi, wieVar), false);
-            aje.A1(this.d, aje.u0(aje.Bi, wieVar), true);
-        } else {
-            aje.A1(vo2Var, aje.u0(aje.xi, wieVar), false);
-            aje.A1(this.d, aje.u0(aje.Bi, wieVar), true);
-        }
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
+    public jm4(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 }

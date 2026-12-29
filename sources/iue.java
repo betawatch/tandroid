@@ -1,37 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class iue implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jue b;
-
-    public /* synthetic */ iue(jue jueVar, byte b) {
-        this.a = b;
-        this.b = jueVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum iue extends wue {
+    public iue() {
+        super("AfterDoctypePublicIdentifier", 58);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jue jueVar = this.b;
-        switch (b) {
-            case 0:
-                jueVar.F = null;
-                if (jueVar.G != -1) {
-                    jueVar.H.getNotificationCenter().j(jueVar.G);
-                    jueVar.G = -1;
-                    break;
-                }
-                break;
-            default:
-                jueVar.F = null;
-                if (jueVar.G != -1) {
-                    jueVar.H.getNotificationCenter().j(jueVar.G);
-                    jueVar.G = -1;
-                    break;
-                }
-                break;
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            gseVar.c = wue.A0;
+            return;
+        }
+        if (d == '\"') {
+            gseVar.m(this);
+            gseVar.c = wue.D0;
+            return;
+        }
+        if (d == '\'') {
+            gseVar.m(this);
+            gseVar.c = wue.E0;
+            return;
+        }
+        rse rseVar = wue.a;
+        if (d == '>') {
+            gseVar.j();
+            gseVar.c = rseVar;
+        } else if (d != 65535) {
+            gseVar.m(this);
+            gseVar.c = wue.G0;
+        } else {
+            gseVar.l(this);
+            gseVar.j();
+            gseVar.c = rseVar;
         }
     }
 }

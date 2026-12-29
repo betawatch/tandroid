@@ -1,39 +1,119 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class kf5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lh5 b;
-    public final /* synthetic */ mg5 c;
+public final class kf5 extends go8 {
+    public final /* synthetic */ byte T;
+    public final /* synthetic */ ax7 U;
 
-    public /* synthetic */ kf5(mg5 mg5Var, lh5 lh5Var, byte b) {
-        this.a = b;
-        this.c = mg5Var;
-        this.b = lh5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ kf5(ax7 ax7Var, ViewGroup viewGroup, ViewGroup viewGroup2, byte b) {
+        super(viewGroup, viewGroup2);
+        this.T = b;
+        this.U = ax7Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        mg5 mg5Var = this.c;
-        lh5 lh5Var = this.b;
+    @Override // go8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        byte b = this.T;
+        ax7 ax7Var = this.U;
         switch (b) {
             case 0:
-                if (lh5Var.getParent() != null) {
-                    mg5Var.b.removeView(lh5Var);
+                og5 og5Var = (og5) ax7Var;
+                af5 af5Var = og5Var.k1;
+                cf5 cf5Var = og5Var.r4;
+                if (f > 0.0f) {
+                    float x = og5Var.b.getX() + cf5Var.getX();
+                    float y = og5Var.b.getY() + cf5Var.getY();
+                    RectF rectF = nm.P;
+                    rectF.set(x, y, af5Var.getMeasuredWidth() + x, af5Var.getMeasuredHeight() + y);
+                    canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+                    canvas.translate(x, y);
+                    cf5Var.draw(canvas);
+                    canvas.restore();
                     break;
                 }
                 break;
             default:
-                if (lh5Var.getParent() != null) {
-                    mg5Var.b.removeView(lh5Var);
+                ProfileActivity profileActivity = (ProfileActivity) ax7Var;
+                if (f > 0.0f) {
+                    RectF rectF2 = nm.P;
+                    rectF2.set(0.0f, 0.0f, profileActivity.r0.getMeasuredWidth(), nm.M(30.0f) + profileActivity.r0.getMeasuredHeight());
+                    canvas.saveLayerAlpha(rectF2, (int) (255.0f * f), 31);
+                    profileActivity.c0.draw(canvas);
+                    canvas.save();
+                    aVar = ((e) profileActivity).actionBar;
+                    float x2 = aVar.getX();
+                    aVar2 = ((e) profileActivity).actionBar;
+                    canvas.translate(x2, aVar2.getY());
+                    aVar3 = ((e) profileActivity).actionBar;
+                    aVar3.draw(canvas);
+                    canvas.restore();
+                    lc9 lc9Var = profileActivity.s;
+                    if (lc9Var != null && lc9Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
+                        canvas.save();
+                        float f6 = (f * 0.5f) + 0.5f;
+                        canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
+                        canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
+                        profileActivity.s.draw(canvas);
+                        canvas.restore();
+                    }
+                    canvas.restore();
                     break;
                 }
                 break;
+        }
+    }
+
+    @Override // go8
+    public final void f() {
+        byte b = this.T;
+        int i = 0;
+        ax7 ax7Var = this.U;
+        switch (b) {
+            case 0:
+                af5 af5Var = ((og5) ax7Var).k1;
+                super.f();
+                while (i < af5Var.getChildCount()) {
+                    af5Var.getChildAt(i).invalidate();
+                    i++;
+                }
+                break;
+            default:
+                super.f();
+                ProfileActivity profileActivity = (ProfileActivity) ax7Var;
+                profileActivity.fragmentView.invalidate();
+                while (i < profileActivity.r0.getChildCount()) {
+                    profileActivity.r0.getChildAt(i).invalidate();
+                    i++;
+                }
+                lc9 lc9Var = profileActivity.s;
+                if (lc9Var != null) {
+                    lc9Var.invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // go8
+    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
+        switch (this.T) {
+            case 1:
+                return super.j(viewGroup, imageReceiver) && ((ProfileActivity) this.U).a.getScrollState() != 1;
+            default:
+                return super.j(viewGroup, imageReceiver);
         }
     }
 }

@@ -1,16 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class rog {
-    public boolean a() {
-        return false;
+public final class rog extends c4 {
+    public static final Parcelable.Creator<rog> CREATOR = new img((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+
+    public rog(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
-    public abstract void c();
-
-    public abstract void d();
-
-    public void b() {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        n0i.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

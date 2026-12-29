@@ -3,14 +3,14 @@ package org.telegram.tgnet;
 import android.util.SparseArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class TLClassStore {
     static TLClassStore store;
     private final SparseArray<TLObjectFactory> classStore;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     interface TLObjectFactory {
         TLObject create();
     }
@@ -34,7 +34,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -66,7 +66,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -98,7 +98,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -130,7 +130,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -162,7 +162,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -194,7 +194,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -226,7 +226,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -258,7 +258,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -290,7 +290,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -322,7 +322,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -354,7 +354,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -386,7 +386,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:
@@ -418,7 +418,7 @@ public class TLClassStore {
                     case 4:
                         return new TLRPC.TL_messageEncryptedAction();
                     case 5:
-                        return new bhc();
+                        return new tjc();
                     case 6:
                         return new TLRPC.TL_decryptedMessageService();
                     case 7:

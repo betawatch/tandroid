@@ -16,7 +16,7 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public class sd0 extends Drawable {
     public static final int[][] L = {new int[]{-636796, -1090751, -612560, -35006}, new int[]{-693938, -690388, -11246, -22717}, new int[]{-8160001, -5217281, -36183, -1938945}, new int[]{-16133536, -10560448, -4070106, -8331477}, new int[]{-10569989, -14692629, -12191817, -14683687}, new int[]{-11694593, -13910017, -14622003, -15801871}, new int[]{-439392, -304000, -19910, -98718}};
@@ -36,7 +36,7 @@ public class sd0 extends Drawable {
     public boolean c;
     public int d;
     public int e;
-    public a95 f;
+    public b95 f;
     public boolean g;
     public StaticLayout h;
     public float i;
@@ -56,16 +56,16 @@ public class sd0 extends Drawable {
     public boolean w;
     public boolean x;
     public int y;
-    public final wie z;
+    public final ule z;
 
-    public sd0(wie wieVar) {
+    public sd0(ule uleVar) {
         this.p = 1.0f;
         this.q = new StringBuilder(5);
         this.r = -1;
         this.w = true;
         this.x = false;
-        this.y = yv7.d4;
-        this.z = wieVar;
+        this.y = ex7.d4;
+        this.z = uleVar;
         TextPaint textPaint = new TextPaint(1);
         this.a = textPaint;
         textPaint.setTypeface(nm.o());
@@ -104,15 +104,15 @@ public class sd0 extends Drawable {
     }
 
     public static int c(long j) {
-        return aje.v0(null, aje.j8[d(j)], false);
+        return yle.v0(null, yle.j8[d(j)], false);
     }
 
     public static int d(long j) {
-        return (int) Math.abs(j % aje.j8.length);
+        return (int) Math.abs(j % yle.j8.length);
     }
 
     public static int e(int i) {
-        float[] P0 = aje.P0(5);
+        float[] P0 = yle.P0(5);
         Color.colorToHSV(i, P0);
         int i2 = (int) P0[0];
         if (i2 >= 345 || i2 < 29) {
@@ -134,8 +134,8 @@ public class sd0 extends Drawable {
     }
 
     public static String t(String str) {
-        ArrayList j = nz3.j(str, null);
-        return (j.isEmpty() || ((lz3) j.get(0)).a != 0) ? str.substring(0, str.offsetByCodePoints(0, Math.min(str.codePointCount(0, str.length()), 1))) : str.substring(0, ((lz3) j.get(0)).b);
+        ArrayList j = oz3.j(str, null);
+        return (j.isEmpty() || ((mz3) j.get(0)).a != 0) ? str.substring(0, str.offsetByCodePoints(0, Math.min(str.codePointCount(0, str.length()), 1))) : str.substring(0, ((mz3) j.get(0)).b);
     }
 
     public final int b() {
@@ -144,8 +144,8 @@ public class sd0 extends Drawable {
         if (!z) {
             return i;
         }
-        yie i2 = aje.I.i(false);
-        return aje.y(aje.I, i2 != null ? i2.c : 0, i);
+        wle i2 = yle.I.i(false);
+        return yle.y(yle.I, i2 != null ? i2.c : 0, i);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:190:0x00fb  */
@@ -165,7 +165,7 @@ public class sd0 extends Drawable {
         Drawable drawable;
         float M;
         float f;
-        a95 a95Var;
+        b95 b95Var;
         int i;
         int u0;
         int u02;
@@ -175,26 +175,26 @@ public class sd0 extends Drawable {
         }
         int width = bounds.width();
         boolean z = this.G;
-        wie wieVar = this.z;
+        ule uleVar = this.z;
         if (z) {
             int i2 = this.J;
-            int i3 = cke.b;
+            int i3 = ane.b;
             if (i2 != i3) {
                 this.J = i3;
                 try {
                     if (this.d == this.H && this.e == this.I) {
                         byte b2 = this.n;
                         if (b2 == 13) {
-                            u0 = aje.v0(null, aje.J9, false);
+                            u0 = yle.v0(null, yle.J9, false);
                         } else if (b2 == 2) {
-                            u0 = aje.u0(aje.H7, wieVar);
+                            u0 = yle.u0(yle.H7, uleVar);
                         } else {
                             if (b2 == 27 || b2 == 12 || b2 == 1 || b2 == 14) {
-                                u0 = aje.u0(aje.E7, wieVar);
-                                u02 = aje.u0(aje.F7, wieVar);
+                                u0 = yle.u0(yle.E7, uleVar);
+                                u02 = yle.u0(yle.F7, uleVar);
                             } else if (b2 == 20) {
-                                u0 = aje.u0(aje.Qk, wieVar);
-                                u02 = aje.u0(aje.Rk, wieVar);
+                                u0 = yle.u0(yle.Qk, uleVar);
+                                u02 = yle.u0(yle.Rk, uleVar);
                             } else {
                                 this.G = false;
                             }
@@ -212,41 +212,41 @@ public class sd0 extends Drawable {
                         this.G = false;
                     }
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
             }
         }
         if (this.B) {
             int i4 = this.F;
-            int i5 = cke.b;
+            int i5 = ane.b;
             if (i4 != i5) {
                 this.F = i5;
                 if (this.n == 0 && this.d == this.D && this.e == this.E && (i = this.C) >= 0) {
-                    int[] iArr = aje.j8;
+                    int[] iArr = yle.j8;
                     c = '\r';
                     if (i < iArr.length) {
-                        int u03 = aje.u0(iArr[i], wieVar);
+                        int u03 = yle.u0(iArr[i], uleVar);
                         this.D = u03;
                         this.d = u03;
-                        int u04 = aje.u0(aje.k8[this.C], wieVar);
+                        int u04 = yle.u0(yle.k8[this.C], uleVar);
                         this.E = u04;
                         this.e = u04;
-                        int p = ro2.p(aje.u0(aje.D7, wieVar), this.y);
+                        int p = so2.p(yle.u0(yle.D7, uleVar), this.y);
                         TextPaint textPaint = this.a;
                         textPaint.setColor(p);
-                        Paint paint = aje.n0;
-                        if (!this.c && (a95Var = this.f) != null) {
-                            a95Var.b(bounds.left, bounds.top, r0 + width, r7 + width);
+                        Paint paint = yle.n0;
+                        if (!this.c && (b95Var = this.f) != null) {
+                            b95Var.b(bounds.left, bounds.top, r0 + width, r7 + width);
                             paint = this.f.c;
                         } else if (this.b) {
-                            int p2 = ro2.p(b(), this.y);
+                            int p2 = so2.p(b(), this.y);
                             boolean z2 = this.g;
                             int i6 = this.e;
                             if (z2) {
-                                yie i7 = aje.I.i(false);
-                                i6 = aje.y(aje.I, i7 != null ? i7.c : 0, i6);
+                                wle i7 = yle.I.i(false);
+                                i6 = yle.y(yle.I, i7 != null ? i7.c : 0, i6);
                             }
-                            int p3 = ro2.p(i6, this.y);
+                            int p3 = so2.p(i6, this.y);
                             if (this.v == null || this.s != bounds.height() || this.t != p2 || this.u != p3) {
                                 int height = bounds.height();
                                 this.s = height;
@@ -258,7 +258,7 @@ public class sd0 extends Drawable {
                             paint.setAlpha(this.y);
                         } else {
                             paint.setShader(null);
-                            paint.setColor(ro2.p(b(), this.y));
+                            paint.setColor(so2.p(b(), this.y));
                         }
                         canvas.save();
                         canvas.translate(bounds.left, bounds.top);
@@ -285,39 +285,39 @@ public class sd0 extends Drawable {
                         b = this.n;
                         if (b == 2) {
                             if (this.o != 0.0f) {
-                                int i8 = aje.G7;
-                                paint.setColor(ro2.p(aje.u0(i8, wieVar), this.y));
+                                int i8 = yle.G7;
+                                paint.setColor(so2.p(yle.u0(i8, uleVar), this.y));
                                 float f6 = width / 2.0f;
                                 canvas.drawCircle(f6, f6, this.o * f6, paint);
-                                if (aje.A1) {
-                                    pa9 pa9Var = aje.s1;
-                                    pa9Var.d0 = true;
-                                    pa9Var.M(aje.v0(null, i8, true), "Arrow1");
-                                    aje.s1.M(aje.v0(null, i8, true), "Arrow2");
-                                    aje.s1.j();
-                                    aje.A1 = false;
+                                if (yle.A1) {
+                                    ic9 ic9Var = yle.s1;
+                                    ic9Var.d0 = true;
+                                    ic9Var.M(yle.v0(null, i8, true), "Arrow1");
+                                    yle.s1.M(yle.v0(null, i8, true), "Arrow2");
+                                    yle.s1.j();
+                                    yle.A1 = false;
                                 }
-                            } else if (!aje.A1) {
-                                pa9 pa9Var2 = aje.s1;
-                                pa9Var2.d0 = true;
-                                pa9Var2.M(this.d, "Arrow1");
-                                aje.s1.M(this.d, "Arrow2");
-                                aje.s1.j();
-                                aje.A1 = true;
+                            } else if (!yle.A1) {
+                                ic9 ic9Var2 = yle.s1;
+                                ic9Var2.d0 = true;
+                                ic9Var2.M(this.d, "Arrow1");
+                                yle.s1.M(this.d, "Arrow2");
+                                yle.s1.j();
+                                yle.A1 = true;
                             }
-                            pa9 pa9Var3 = aje.s1;
-                            int i9 = pa9Var3.b;
-                            int i10 = pa9Var3.c;
+                            ic9 ic9Var3 = yle.s1;
+                            int i9 = ic9Var3.b;
+                            int i10 = ic9Var3.c;
                             int i11 = (width - i9) / 2;
                             int i12 = (width - i10) / 2;
                             canvas.save();
-                            aje.s1.setBounds(i11, i12, i9 + i11, i10 + i12);
-                            aje.s1.draw(canvas);
+                            yle.s1.setBounds(i11, i12, i9 + i11, i10 + i12);
+                            yle.s1.draw(canvas);
                             canvas.restore();
                         } else if (b != 0 || this.K != null) {
                             Drawable drawable2 = this.K;
                             if (drawable2 == null) {
-                                drawable2 = b == 1 ? aje.o0[0] : b == 4 ? aje.o0[2] : b == 5 ? aje.o0[3] : b == 6 ? aje.o0[4] : b == 7 ? aje.o0[5] : b == 8 ? aje.o0[6] : b == 9 ? aje.o0[7] : b == 10 ? aje.o0[8] : b == 3 ? aje.o0[10] : b == 12 ? aje.o0[11] : b == 14 ? aje.o0[12] : b == 15 ? aje.o0[c] : b == 16 ? aje.o0[14] : b == 19 ? aje.o0[15] : b == 18 ? aje.o0[16] : b == 20 ? aje.o0[17] : b == 21 ? aje.o0[18] : b == 22 ? aje.o0[19] : b == 23 ? aje.o0[21] : b == 24 ? aje.o0[20] : b == 25 ? aje.o0[22] : b == 26 ? aje.o0[23] : b == 27 ? aje.o0[24] : aje.o0[9];
+                                drawable2 = b == 1 ? yle.o0[0] : b == 4 ? yle.o0[2] : b == 5 ? yle.o0[3] : b == 6 ? yle.o0[4] : b == 7 ? yle.o0[5] : b == 8 ? yle.o0[6] : b == 9 ? yle.o0[7] : b == 10 ? yle.o0[8] : b == 3 ? yle.o0[10] : b == 12 ? yle.o0[11] : b == 14 ? yle.o0[12] : b == 15 ? yle.o0[c] : b == 16 ? yle.o0[14] : b == 19 ? yle.o0[15] : b == 18 ? yle.o0[16] : b == 20 ? yle.o0[17] : b == 21 ? yle.o0[18] : b == 22 ? yle.o0[19] : b == 23 ? yle.o0[21] : b == 24 ? yle.o0[20] : b == 25 ? yle.o0[22] : b == 26 ? yle.o0[23] : b == 27 ? yle.o0[24] : yle.o0[9];
                             }
                             if (drawable2 != null) {
                                 int intrinsicWidth = (int) (drawable2.getIntrinsicWidth() * this.p);
@@ -329,17 +329,17 @@ public class sd0 extends Drawable {
                                 if (i15 != 255) {
                                     drawable2.setAlpha(i15);
                                     drawable2.draw(canvas);
-                                    drawable2.setAlpha(yv7.d4);
+                                    drawable2.setAlpha(ex7.d4);
                                 } else {
                                     drawable2.draw(canvas);
                                 }
                             }
-                        } else if (!this.m || (drawable = (drawableArr = aje.o0)[1]) == null) {
+                        } else if (!this.m || (drawable = (drawableArr = yle.o0)[1]) == null) {
                             if (this.A) {
                                 this.A = false;
                                 StringBuilder sb = this.q;
                                 if (sb.length() > 0) {
-                                    CharSequence m = nz3.m(sb.toString().toUpperCase(), textPaint.getFontMetricsInt(), true, null, 0);
+                                    CharSequence m = oz3.m(sb.toString().toUpperCase(), textPaint.getFontMetricsInt(), true, null, 0);
                                     StaticLayout staticLayout = this.h;
                                     if (staticLayout == null || !TextUtils.equals(m, staticLayout.getText())) {
                                         try {
@@ -351,7 +351,7 @@ public class sd0 extends Drawable {
                                                 this.j = this.h.getLineBottom(0);
                                             }
                                         } catch (Exception e2) {
-                                            tg4.g(e2, true);
+                                            ug4.g(e2, true);
                                         }
                                     }
                                 } else {
@@ -395,10 +395,10 @@ public class sd0 extends Drawable {
                     c = '\r';
                 }
                 this.B = false;
-                int p4 = ro2.p(aje.u0(aje.D7, wieVar), this.y);
+                int p4 = so2.p(yle.u0(yle.D7, uleVar), this.y);
                 TextPaint textPaint2 = this.a;
                 textPaint2.setColor(p4);
-                Paint paint2 = aje.n0;
+                Paint paint2 = yle.n0;
                 if (!this.c) {
                 }
                 if (this.b) {
@@ -414,10 +414,10 @@ public class sd0 extends Drawable {
             }
         }
         c = '\r';
-        int p42 = ro2.p(aje.u0(aje.D7, wieVar), this.y);
+        int p42 = so2.p(yle.u0(yle.D7, uleVar), this.y);
         TextPaint textPaint22 = this.a;
         textPaint22.setColor(p42);
-        Paint paint22 = aje.n0;
+        Paint paint22 = yle.n0;
         if (!this.c) {
         }
         if (this.b) {
@@ -439,88 +439,88 @@ public class sd0 extends Drawable {
         this.c = false;
         this.b = false;
         if (i == 13) {
-            int v0 = aje.v0(null, aje.J9, false);
+            int v0 = yle.v0(null, yle.J9, false);
             this.e = v0;
             this.d = v0;
         } else {
-            wie wieVar = this.z;
+            ule uleVar = this.z;
             if (i == 2) {
-                int u0 = aje.u0(aje.H7, wieVar);
+                int u0 = yle.u0(yle.H7, uleVar);
                 this.e = u0;
                 this.d = u0;
             } else if (i == 27 || i == 12 || i == 1 || i == 14) {
                 this.b = true;
-                this.d = aje.u0(aje.E7, wieVar);
-                this.e = aje.u0(aje.F7, wieVar);
+                this.d = yle.u0(yle.E7, uleVar);
+                this.e = yle.u0(yle.F7, uleVar);
             } else if (i == 20) {
                 this.x = true;
                 this.b = true;
-                this.d = aje.u0(aje.Qk, wieVar);
-                this.e = aje.u0(aje.Rk, wieVar);
+                this.d = yle.u0(yle.Qk, uleVar);
+                this.e = yle.u0(yle.Rk, uleVar);
             } else if (i == 3) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(5L)], wieVar);
-                this.e = aje.u0(aje.k8[d(5L)], wieVar);
+                this.d = yle.u0(yle.j8[d(5L)], uleVar);
+                this.e = yle.u0(yle.k8[d(5L)], uleVar);
             } else if (i == 25) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(2L)], wieVar);
-                this.e = aje.u0(aje.k8[d(2L)], wieVar);
+                this.d = yle.u0(yle.j8[d(2L)], uleVar);
+                this.e = yle.u0(yle.k8[d(2L)], uleVar);
             } else if (i == 26) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(1L)], wieVar);
-                this.e = aje.u0(aje.k8[d(1L)], wieVar);
+                this.d = yle.u0(yle.j8[d(1L)], uleVar);
+                this.e = yle.u0(yle.k8[d(1L)], uleVar);
             } else if (i == 4) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(5L)], wieVar);
-                this.e = aje.u0(aje.k8[d(5L)], wieVar);
+                this.d = yle.u0(yle.j8[d(5L)], uleVar);
+                this.e = yle.u0(yle.k8[d(5L)], uleVar);
             } else if (i == 5) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(4L)], wieVar);
-                this.e = aje.u0(aje.k8[d(4L)], wieVar);
+                this.d = yle.u0(yle.j8[d(4L)], uleVar);
+                this.e = yle.u0(yle.k8[d(4L)], uleVar);
             } else if (i == 6 || i == 23) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(3L)], wieVar);
-                this.e = aje.u0(aje.k8[d(3L)], wieVar);
+                this.d = yle.u0(yle.j8[d(3L)], uleVar);
+                this.e = yle.u0(yle.k8[d(3L)], uleVar);
             } else if (i == 7 || i == 24) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(1L)], wieVar);
-                this.e = aje.u0(aje.k8[d(1L)], wieVar);
+                this.d = yle.u0(yle.j8[d(1L)], uleVar);
+                this.e = yle.u0(yle.k8[d(1L)], uleVar);
             } else if (i == 8) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(0L)], wieVar);
-                this.e = aje.u0(aje.k8[d(0L)], wieVar);
+                this.d = yle.u0(yle.j8[d(0L)], uleVar);
+                this.e = yle.u0(yle.k8[d(0L)], uleVar);
             } else if (i == 9) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(6L)], wieVar);
-                this.e = aje.u0(aje.k8[d(6L)], wieVar);
+                this.d = yle.u0(yle.j8[d(6L)], uleVar);
+                this.e = yle.u0(yle.k8[d(6L)], uleVar);
             } else if (i == 10) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(5L)], wieVar);
-                this.e = aje.u0(aje.k8[d(5L)], wieVar);
+                this.d = yle.u0(yle.j8[d(5L)], uleVar);
+                this.e = yle.u0(yle.k8[d(5L)], uleVar);
             } else if (i == 17) {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(5L)], wieVar);
-                this.e = aje.u0(aje.k8[d(5L)], wieVar);
+                this.d = yle.u0(yle.j8[d(5L)], uleVar);
+                this.e = yle.u0(yle.k8[d(5L)], uleVar);
             } else if (i == 21) {
                 this.c = true;
-                a95 a95Var = this.f;
-                if (a95Var == null) {
-                    a95Var = new a95();
-                    this.f = a95Var;
+                b95 b95Var = this.f;
+                if (b95Var == null) {
+                    b95Var = new b95();
+                    this.f = b95Var;
                 }
-                a95Var.d(-8160001, -5217281, -36183, -1938945);
+                b95Var.d(-8160001, -5217281, -36183, -1938945);
             } else if (i == 22) {
                 this.c = true;
-                a95 a95Var2 = this.f;
-                if (a95Var2 == null) {
-                    a95Var2 = new a95();
-                    this.f = a95Var2;
+                b95 b95Var2 = this.f;
+                if (b95Var2 == null) {
+                    b95Var2 = new b95();
+                    this.f = b95Var2;
                 }
-                a95Var2.d(-11694593, -13910017, -14622003, -15801871);
+                b95Var2.d(-11694593, -13910017, -14622003, -15801871);
             } else {
                 this.b = true;
-                this.d = aje.u0(aje.j8[d(4L)], wieVar);
-                this.e = aje.u0(aje.k8[d(4L)], wieVar);
+                this.d = yle.u0(yle.j8[d(4L)], uleVar);
+                this.e = yle.u0(yle.k8[d(4L)], uleVar);
             }
         }
         byte b = this.n;
@@ -528,7 +528,7 @@ public class sd0 extends Drawable {
         this.G = b == 13 || b == 2 || b == 27 || b == 12 || b == 1 || b == 14 || b == 20;
         this.H = this.d;
         this.I = this.e;
-        this.J = cke.b;
+        this.J = ane.b;
     }
 
     public final void g(int i) {
@@ -573,15 +573,15 @@ public class sd0 extends Drawable {
         if (num != null) {
             r(num.intValue());
         } else {
-            int i = aje.j8[d(j)];
-            wie wieVar = this.z;
-            this.d = aje.u0(i, wieVar);
-            this.e = aje.u0(aje.k8[d(j)], wieVar);
+            int i = yle.j8[d(j)];
+            ule uleVar = this.z;
+            this.d = yle.u0(i, uleVar);
+            this.e = yle.u0(yle.k8[d(j)], uleVar);
             this.C = d(j);
             this.D = this.d;
             this.E = this.e;
             this.B = true;
-            this.F = cke.b;
+            this.F = ane.b;
         }
         this.g = j == 5;
         this.n = (byte) 0;
@@ -593,56 +593,56 @@ public class sd0 extends Drawable {
         a(str, str2, null, this.q);
     }
 
-    public final void k(tub tubVar) {
-        o(tubVar);
+    public final void k(bxb bxbVar) {
+        o(bxbVar);
     }
 
-    public final void l(dwb dwbVar) {
-        String str = dwbVar.title;
-        tub tubVar = dwbVar.chat;
-        j(0L, str, null, (tubVar == null || tubVar.color == null) ? null : Integer.valueOf(pe2.F(tubVar)));
+    public final void l(lyb lybVar) {
+        String str = lybVar.title;
+        bxb bxbVar = lybVar.chat;
+        j(0L, str, null, (bxbVar == null || bxbVar.color == null) ? null : Integer.valueOf(qe2.F(bxbVar)));
     }
 
-    public final void m(qzc qzcVar) {
-        p(qzcVar);
+    public final void m(k2d k2dVar) {
+        p(k2dVar);
     }
 
     public final void n(TLObject tLObject) {
-        if (tLObject instanceof qzc) {
-            p((qzc) tLObject);
-        } else if (tLObject instanceof tub) {
-            o((tub) tLObject);
-        } else if (tLObject instanceof dwb) {
-            l((dwb) tLObject);
+        if (tLObject instanceof k2d) {
+            p((k2d) tLObject);
+        } else if (tLObject instanceof bxb) {
+            o((bxb) tLObject);
+        } else if (tLObject instanceof lyb) {
+            l((lyb) tLObject);
         }
     }
 
-    public final void o(tub tubVar) {
-        if (tubVar != null) {
-            j(tubVar.id, tubVar.title, null, tubVar.color != null ? Integer.valueOf(pe2.F(tubVar)) : null);
+    public final void o(bxb bxbVar) {
+        if (bxbVar != null) {
+            j(bxbVar.id, bxbVar.title, null, bxbVar.color != null ? Integer.valueOf(qe2.F(bxbVar)) : null);
         }
     }
 
-    public final void p(qzc qzcVar) {
-        if (qzcVar != null) {
-            j(qzcVar.id, qzcVar.first_name, qzcVar.last_name, qzcVar.color != null ? Integer.valueOf(n6f.f(qzcVar)) : null);
-            this.m = n6f.z(qzcVar);
+    public final void p(k2d k2dVar) {
+        if (k2dVar != null) {
+            j(k2dVar.id, k2dVar.first_name, k2dVar.last_name, k2dVar.color != null ? Integer.valueOf(faf.f(k2dVar)) : null);
+            this.m = faf.z(k2dVar);
         }
     }
 
     public final void q(TLObject tLObject) {
-        if (tLObject instanceof qzc) {
-            p((qzc) tLObject);
-        } else if (tLObject instanceof tub) {
-            o((tub) tLObject);
-        } else if (tLObject instanceof dwb) {
-            l((dwb) tLObject);
+        if (tLObject instanceof k2d) {
+            p((k2d) tLObject);
+        } else if (tLObject instanceof bxb) {
+            o((bxb) tLObject);
+        } else if (tLObject instanceof lyb) {
+            l((lyb) tLObject);
         }
     }
 
     public final void r(int i) {
-        a95 a95Var = this.f;
-        if (a95Var != null) {
+        b95 b95Var = this.f;
+        if (b95Var != null) {
             this.b = false;
             this.c = true;
         } else {
@@ -650,20 +650,20 @@ public class sd0 extends Drawable {
             this.c = false;
         }
         int[][] iArr = L;
-        wie wieVar = this.z;
+        ule uleVar = this.z;
         if (i < 14) {
-            if (a95Var != null) {
+            if (b95Var != null) {
                 int[] iArr2 = iArr[d(i)];
                 this.f.d(iArr2[0], iArr2[1], iArr2[2], iArr2[3]);
                 return;
             } else {
                 long j = i;
-                this.d = aje.u0(aje.j8[d(j)], wieVar);
-                this.e = aje.u0(aje.k8[d(j)], wieVar);
+                this.d = yle.u0(yle.j8[d(j)], uleVar);
+                this.e = yle.u0(yle.k8[d(j)], uleVar);
                 return;
             }
         }
-        gj7 w1 = gj7.w1(b6f.w0);
+        mk7 w1 = mk7.w1(t9f.w0);
         l01 l01Var = w1.K3;
         if (l01Var == null || l01Var.g(i) == null) {
             if (this.f != null) {
@@ -672,8 +672,8 @@ public class sd0 extends Drawable {
                 return;
             } else {
                 long j2 = i;
-                this.d = aje.u0(aje.j8[d(j2)], wieVar);
-                this.e = aje.u0(aje.k8[d(j2)], wieVar);
+                this.d = yle.u0(yle.j8[d(j2)], uleVar);
+                this.e = yle.u0(yle.k8[d(j2)], uleVar);
                 return;
             }
         }
@@ -682,8 +682,8 @@ public class sd0 extends Drawable {
             int[] iArr4 = iArr[e(f)];
             this.f.d(iArr4[0], iArr4[1], iArr4[2], iArr4[3]);
         } else {
-            this.d = aje.u0(aje.j8[e(f)], wieVar);
-            this.e = aje.u0(aje.k8[e(f)], wieVar);
+            this.d = yle.u0(yle.j8[e(f)], uleVar);
+            this.e = yle.u0(yle.k8[e(f)], uleVar);
         }
     }
 
@@ -700,22 +700,22 @@ public class sd0 extends Drawable {
     public final void setColorFilter(ColorFilter colorFilter) {
     }
 
-    public sd0(int i, qzc qzcVar) {
-        this((wie) null);
+    public sd0(int i, k2d k2dVar) {
+        this((ule) null);
         this.l = false;
-        if (qzcVar != null) {
-            j(qzcVar.id, qzcVar.first_name, qzcVar.last_name, null);
-            this.m = n6f.z(qzcVar);
+        if (k2dVar != null) {
+            j(k2dVar.id, k2dVar.first_name, k2dVar.last_name, null);
+            this.m = faf.z(k2dVar);
         }
     }
 
-    public sd0(tub tubVar) {
-        this((wie) null);
+    public sd0(bxb bxbVar) {
+        this((ule) null);
         this.l = false;
-        o(tubVar);
+        o(bxbVar);
     }
 
     public sd0() {
-        this((wie) null);
+        this((ule) null);
     }
 }

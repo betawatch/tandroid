@@ -1,54 +1,44 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rd7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gj7 b;
-    public final /* synthetic */ s74 c;
-    public final /* synthetic */ ConcurrentHashMap d;
-    public final /* synthetic */ ConcurrentHashMap e;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class rd7 extends f02 {
+    public final /* synthetic */ f02 C0;
+    public final /* synthetic */ boolean D0;
+    public final /* synthetic */ be7 E0;
 
-    public /* synthetic */ rd7(gj7 gj7Var, s74 s74Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
-        this.a = b;
-        this.b = gj7Var;
-        this.c = s74Var;
-        this.d = concurrentHashMap;
-        this.e = concurrentHashMap2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rd7(be7 be7Var, Context context, int i, ule uleVar, f02 f02Var, boolean z) {
+        super(i, uleVar, context, false);
+        this.E0 = be7Var;
+        this.C0 = f02Var;
+        this.D0 = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ConcurrentHashMap concurrentHashMap = this.e;
-        ConcurrentHashMap concurrentHashMap2 = this.d;
-        s74 s74Var = this.c;
-        gj7 gj7Var = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                s74Var.b(gj7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                nm.h3(new ue7(gj7Var, s74Var, b2));
-                break;
-            case 1:
-                s74Var.b(gj7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
-                nm.h3(new ue7(gj7Var, s74Var, (byte) 2));
-                break;
-            default:
-                gj7 gj7Var2 = this.b;
-                xl7 messagesStorage = gj7Var2.getMessagesStorage();
-                s74 s74Var2 = this.c;
-                ArrayList arrayList = s74Var2.a;
-                rd7 rd7Var = new rd7(gj7Var2, s74Var2, this.d, this.e, (byte) 1);
-                messagesStorage.getClass();
-                if (!arrayList.isEmpty()) {
-                    messagesStorage.K(new jy6(messagesStorage, arrayList, rd7Var, (byte) 3));
-                    break;
-                }
-                break;
-        }
+    @Override // f02
+    public final boolean b() {
+        return this.C0.b();
+    }
+
+    @Override // f02
+    public final boolean c() {
+        return this.C0.c();
+    }
+
+    @Override // f02
+    public final boolean f() {
+        return (this.D0 && this.E0.x0 && this.w <= 0) ? false : true;
+    }
+
+    @Override // f02
+    public final int getFillColor() {
+        return this.C0.getFillColor();
+    }
+
+    @Override // f02
+    public final boolean j() {
+        return this.C0.j();
     }
 }

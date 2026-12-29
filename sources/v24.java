@@ -1,77 +1,77 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Pair;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v24 implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class v24 implements TextWatcher {
+    public final EditText a;
+    public u24 b;
+    public boolean c = true;
 
-    public /* synthetic */ v24(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    public v24(EditText editText) {
+        this.a = editText;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        int i;
-        long j;
-        byte b = this.a;
-        long j2 = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ResultCallback resultCallback = (ResultCallback) obj2;
-                qsf qsfVar = (qsf) obj;
-                if (resultCallback != null) {
-                    resultCallback.onComplete(new Pair(Long.valueOf(j2), qsfVar));
-                    break;
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            d14 a = d14.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
+            }
+            a.e(0, length, editableText);
+            if (selectionStart < 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionEnd);
                 }
-                break;
-            case 1:
-                tab tabVar = (tab) obj2;
-                obd obdVar = (obd) obj;
-                if (obdVar != null) {
-                    yv7.f(b6f.w0).d(new eoa((Object) tabVar, (Object) obdVar, this.b, (byte) 4));
-                    break;
-                }
-                break;
-            case 2:
-                xhb xhbVar = (xhb) obj2;
-                m6d m6dVar = (m6d) obj;
-                ze zeVar = xhbVar.K;
-                if (zeVar != null) {
-                    zeVar.b(350L);
-                    xhbVar.K = null;
-                }
-                if (m6dVar != null && !m6dVar.participants.isEmpty()) {
-                    mwb mwbVar = new mwb();
-                    while (i < m6dVar.participants.size()) {
-                        TLRPC.ChannelParticipant channelParticipant = m6dVar.participants.get(i);
-                        TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
-                        cic cicVar = channelParticipant.peer;
-                        if (cicVar != null) {
-                            j = fj3.n(cicVar);
-                            i = j < 0 ? i + 1 : 0;
-                        } else {
-                            j = channelParticipant.user_id;
-                        }
-                        tL_chatParticipant.user_id = j;
-                        mwbVar.participants.add(tL_chatParticipant);
-                    }
-                    xhbVar.e(j2, mwbVar);
-                    break;
-                }
-                break;
-            default:
-                nm.i3(new g7f(obj2, (String) obj, (byte) 29), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
-                break;
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionStart, selectionEnd);
+            } else {
+                Selection.setSelection(editableText, selectionStart);
+            }
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (editText.isInEditMode() || !this.c || d14.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
+            return;
+        }
+        int b = d14.a().b();
+        if (b != 0) {
+            if (b == 1) {
+                d14.a().e(i, i3 + i, (Spannable) charSequence);
+                return;
+            } else if (b != 3) {
+                return;
+            }
+        }
+        d14 a = d14.a();
+        u24 u24Var = this.b;
+        if (u24Var == null) {
+            u24Var = new u24(editText);
+            this.b = u24Var;
+        }
+        a.f(u24Var);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

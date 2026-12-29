@@ -1,31 +1,35 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class fo4 extends vy2 {
-    public LinkedHashMap a;
-    public Iterator b;
-    public oia c;
-    public LinkedHashMap d;
-    public Object e;
-    public /* synthetic */ Object f;
-    public final /* synthetic */ go4 h;
-    public int n;
+public final class fo4 {
+    public final CountDownLatch a;
+    public q03 b = null;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fo4(go4 go4Var, uy2 uy2Var) {
-        super(uy2Var);
-        this.h = go4Var;
+    public fo4(CountDownLatch countDownLatch) {
+        this.a = countDownLatch;
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= TLObject.FLAG_31;
-        return this.h.b(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof fo4)) {
+            return false;
+        }
+        fo4 fo4Var = (fo4) obj;
+        return this.a.equals(fo4Var.a) && vy5.a(this.b, fo4Var.b);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        q03 q03Var = this.b;
+        return hashCode + (q03Var == null ? 0 : q03Var.hashCode());
+    }
+
+    public final String toString() {
+        return "Dependency(latch=" + this.a + ", subscriber=" + this.b + ')';
     }
 }

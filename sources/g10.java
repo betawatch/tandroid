@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class g10 extends y2b {
+public final class g10 extends r4b {
     Path L0;
     public final float[] M0;
     public final /* synthetic */ short N0;
@@ -15,15 +15,15 @@ public final class g10 extends y2b {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public g10(l10 l10Var, Context context, wie wieVar, qz qzVar, z20 z20Var, z20 z20Var2, z20 z20Var3, z20 z20Var4, z20 z20Var5, z20 z20Var6, int i) {
-        super(context, wieVar, qzVar, z20Var, null, z20Var2, z20Var3, z20Var4, z20Var5, z20Var6);
+    public g10(l10 l10Var, Context context, ule uleVar, qz qzVar, z20 z20Var, z20 z20Var2, z20 z20Var3, z20 z20Var4, z20 z20Var5, z20 z20Var6, int i) {
+        super(context, uleVar, qzVar, z20Var, null, z20Var2, z20Var3, z20Var4, z20Var5, z20Var6);
         this.O0 = l10Var;
         this.N0 = i;
         this.L0 = new Path();
         this.M0 = new float[8];
     }
 
-    @Override // y2b, android.view.ViewGroup, android.view.View
+    @Override // r4b, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         canvas.save();
         canvas.clipPath(this.L0);
@@ -39,12 +39,12 @@ public final class g10 extends y2b {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // y2b
+    @Override // r4b
     public final int getFinalHeight() {
         return nm.M(this.N0);
     }
 
-    @Override // y2b
+    @Override // r4b
     public final float getRealHeight() {
         return nm.M(this.N0);
     }
@@ -58,7 +58,7 @@ public final class g10 extends y2b {
         }
     }
 
-    @Override // y2b
+    @Override // r4b
     public final void k(int i) {
         this.O0.W1.setRibbonColor(i);
     }

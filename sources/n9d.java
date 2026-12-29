@@ -1,30 +1,28 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class n9d extends TLObject {
-    public String phone_number;
-    public qzc user;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "help.support";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.phone_number = inputSerializedData.readString(z);
-        this.user = qzc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(398898678);
-        outputSerializedData.writeString(this.phone_number);
-        this.user.serializeToStream(outputSerializedData);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class n9d extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static n9d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        o9d o9dVar;
+        if (i == -250687953) {
+            o9dVar = new o9d();
+        } else if (i != -91752871) {
+            o9dVar = i != 500007837 ? null : new TL_chatlists.TL_chatlists_chatlistInvite_layer195();
+        } else {
+            p9d p9dVar = new p9d();
+            p9dVar.missing_peers = new ArrayList<>();
+            p9dVar.already_peers = new ArrayList<>();
+            p9dVar.chats = new ArrayList<>();
+            p9dVar.users = new ArrayList<>();
+            o9dVar = p9dVar;
+        }
+        return (n9d) TLObject.TLdeserialize("chatlists.ChatlistInvite", o9dVar, inputSerializedData, i, z);
     }
 }

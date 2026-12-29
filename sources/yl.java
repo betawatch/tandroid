@@ -3,7 +3,7 @@
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class yl extends CharacterStyle {
     public final /* synthetic */ byte a;
@@ -30,7 +30,7 @@ public final class yl extends CharacterStyle {
                 textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
                 break;
             default:
-                textPaint.setColor(aje.q1(textPaint.getAlpha() / 255.0f, this.b));
+                textPaint.setColor(yle.q1(textPaint.getAlpha() / 255.0f, this.b));
                 break;
         }
     }

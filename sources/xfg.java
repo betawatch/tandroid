@@ -1,59 +1,117 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
+import android.os.Looper;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class xfg {
-    public static final Object a = new Object();
-    public static vlf b;
+public final class xfg {
+    public static final Object i = new Object();
+    public final zl6 a;
+    public final int b;
+    public final String c;
+    public ifg g;
+    public o9g h;
+    public long e = -1;
+    public long f = 0;
+    public final yi9 d = new yi9(Looper.getMainLooper(), (byte) 3);
 
-    public static void a(Context context) {
-        if (b == null) {
-            vlf vlfVar = new vlf(context);
-            b = vlfVar;
-            synchronized (vlfVar.a) {
-                vlfVar.g = true;
+    public xfg(long j, String str) {
+        this.b = (int) j;
+        this.c = str;
+        this.a = new zl6("RequestTracker", str);
+    }
+
+    public final void a(long j, ifg ifgVar) {
+        ifg ifgVar2;
+        long j2;
+        long j3;
+        long currentTimeMillis = System.currentTimeMillis();
+        Object obj = i;
+        synchronized (obj) {
+            ifgVar2 = this.g;
+            j2 = this.e;
+            j3 = this.f;
+            this.e = j;
+            this.g = ifgVar;
+            this.f = currentTimeMillis;
+        }
+        if (ifgVar2 != null) {
+            ifgVar2.v(this.c, j2, j3, currentTimeMillis);
+        }
+        synchronized (obj) {
+            o9g o9gVar = this.h;
+            if (o9gVar != null) {
+                this.d.removeCallbacks(o9gVar);
+            }
+            o9g o9gVar2 = new o9g((Object) this, (byte) 3);
+            this.h = o9gVar2;
+            this.d.postDelayed(o9gVar2, this.b);
+        }
+    }
+
+    public final void b(long j, int i2, w2g w2gVar) {
+        synchronized (i) {
+            if (c(j)) {
+                Locale locale = Locale.ROOT;
+                e(i2, w2gVar, "request " + j + " completed");
             }
         }
     }
 
-    public static void b(Intent intent) {
-        synchronized (a) {
-            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
-                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-                b.c();
+    public final boolean c(long j) {
+        boolean z;
+        synchronized (i) {
+            long j2 = this.e;
+            z = false;
+            if (j2 != -1 && j2 == j) {
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    public final boolean d() {
+        boolean z;
+        synchronized (i) {
+            z = this.e != -1;
+        }
+        return z;
+    }
+
+    public final void e(int i2, w2g w2gVar, String str) {
+        this.a.b(str, new Object[0]);
+        Object obj = i;
+        synchronized (obj) {
+            if (this.g != null) {
+                long currentTimeMillis = System.currentTimeMillis();
+                ifg ifgVar = this.g;
+                ryh.h(ifgVar);
+                ifgVar.i0(this.c, this.e, i2, w2gVar, this.f, currentTimeMillis);
+            }
+            this.e = -1L;
+            this.g = null;
+            synchronized (obj) {
+                try {
+                    o9g o9gVar = this.h;
+                    if (o9gVar != null) {
+                        this.d.removeCallbacks(o9gVar);
+                        this.h = null;
+                    }
+                } finally {
+                }
             }
         }
     }
 
-    public static void c(Context context, x0g x0gVar, Intent intent) {
-        synchronized (a) {
-            a(context);
-            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
-            if (!booleanExtra) {
-                b.a();
+    public final boolean f(int i2) {
+        synchronized (i) {
+            if (!d()) {
+                return false;
             }
-            x0gVar.b(intent).addOnCompleteListener(new uce(intent, (byte) 27));
-        }
-    }
-
-    public static ComponentName d(Context context, Intent intent) {
-        synchronized (a) {
-            a(context);
-            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
-            ComponentName startService = context.startService(intent);
-            if (startService == null) {
-                return null;
-            }
-            if (!booleanExtra) {
-                b.a();
-            }
-            return startService;
+            Locale locale = Locale.ROOT;
+            e(i2, null, "clearing request " + this.e);
+            return true;
         }
     }
 }

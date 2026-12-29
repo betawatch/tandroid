@@ -1,24 +1,30 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public abstract class s3i {
-    public static final void a(StringBuilder sb, Iterator it, zcf zcfVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(zcf.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(zcf.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(zcf.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(zcf.a(entry2.getValue()));
-            }
+    public static od6 a(Context context, float f, int i, boolean z, ule uleVar) {
+        int i2 = yle.Rc;
+        od6 od6Var = new od6(context, null);
+        od6Var.setTextSize(1, f);
+        ane.X(od6Var, i, uleVar);
+        ane.G(od6Var, i2, uleVar);
+        if (z) {
+            od6Var.setTypeface(nm.o());
         }
+        return od6Var;
+    }
+
+    public static TextView b(Context context, float f, int i, boolean z, ule uleVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        ane.X(textView, i, uleVar);
+        if (z) {
+            textView.setTypeface(nm.o());
+        }
+        return textView;
     }
 }

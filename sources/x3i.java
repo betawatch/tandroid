@@ -1,14 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class x3i {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                i1g.h(emb.j(i2, "at index "));
-                return;
-            }
-        }
+public final class x3i implements s08 {
+    public static final x3i a = new x3i();
+    public static final lf4 b = new lf4("isForegroundConfidenceMaskEnabled", h50.o(zkg.h(gog.class, new bmg(1))));
+    public static final lf4 c = new lf4("isForegroundBitmapEnabled", h50.o(zkg.h(gog.class, new bmg(2))));
+    public static final lf4 d = new lf4("isMultipleSubjectsEnabled", h50.o(zkg.h(gog.class, new bmg(3))));
+    public static final lf4 e = new lf4("isSubjectConfidenceMaskEnabled", h50.o(zkg.h(gog.class, new bmg(4))));
+    public static final lf4 f = new lf4("isSubjectBitmapEnabled", h50.o(zkg.h(gog.class, new bmg(5))));
+
+    @Override // s64
+    public final void a(Object obj, Object obj2) {
+        iii iiiVar = (iii) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, iiiVar.a);
+        t08Var.a(c, iiiVar.b);
+        t08Var.a(d, iiiVar.c);
+        t08Var.a(e, iiiVar.d);
+        t08Var.a(f, iiiVar.e);
     }
 }

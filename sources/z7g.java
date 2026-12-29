@@ -1,32 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class z7g extends c4 {
-    public static final Parcelable.Creator<z7g> CREATOR = new f7g((byte) 11);
-    public final long a;
+public final class z7g {
+    public final tp a;
+    public final tc4 b;
 
-    public z7g(long j) {
-        this.a = j;
+    public /* synthetic */ z7g(tp tpVar, tc4 tc4Var) {
+        this.a = tpVar;
+        this.b = tc4Var;
     }
 
     public final boolean equals(Object obj) {
-        return (obj instanceof z7g) && this.a == ((z7g) obj).a;
+        if (!(obj instanceof z7g)) {
+            return false;
+        }
+        z7g z7gVar = (z7g) obj;
+        return kxh.a(this.a, z7gVar.a) && kxh.a(this.b, z7gVar.b);
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 1, 8);
-        parcel.writeLong(this.a);
-        wwh.s(parcel, r);
+    public final String toString() {
+        kf4 kf4Var = new kf4(this);
+        kf4Var.r(this.a, "key");
+        kf4Var.r(this.b, "feature");
+        return kf4Var.toString();
     }
 }

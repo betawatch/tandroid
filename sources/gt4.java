@@ -1,93 +1,59 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class gt4 extends URLSpan {
-    public static final /* synthetic */ int e = 0;
-    public final String a;
-    public final TLRPC.TL_messageEntityFormattedDate b;
-    public final she c;
-    public final boolean d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class gt4 {
+    public static final int[][] c = {new int[]{21522, 0}, new int[]{20773, 1}, new int[]{24188, 2}, new int[]{23371, 3}, new int[]{17913, 4}, new int[]{16590, 5}, new int[]{20375, 6}, new int[]{19104, 7}, new int[]{30660, 8}, new int[]{29427, 9}, new int[]{32170, 10}, new int[]{30877, 11}, new int[]{26159, 12}, new int[]{25368, 13}, new int[]{27713, 14}, new int[]{26998, 15}, new int[]{5769, 16}, new int[]{5054, 17}, new int[]{7399, 18}, new int[]{6608, 19}, new int[]{1890, 20}, new int[]{597, 21}, new int[]{3340, 22}, new int[]{2107, 23}, new int[]{13663, 24}, new int[]{12392, 25}, new int[]{16177, 26}, new int[]{14854, 27}, new int[]{9396, 28}, new int[]{8579, 29}, new int[]{11994, 30}, new int[]{11245, 31}};
+    public final y74 a;
+    public final byte b;
 
-    public gt4(gt4 gt4Var, boolean z) {
-        super(gt4Var.a);
-        this.a = gt4Var.a;
-        this.b = gt4Var.b;
-        this.c = gt4Var.c;
-        this.d = z;
+    public gt4(int i) {
+        int i2 = (i >> 3) & 3;
+        if (i2 < 0 || i2 >= 4) {
+            s98.d();
+            throw null;
+        }
+        this.a = y74.e[i2];
+        this.b = (byte) (i & 7);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v0 */
-    /* JADX WARN: Type inference failed for: r4v1 */
-    /* JADX WARN: Type inference failed for: r4v2 */
-    /* JADX WARN: Type inference failed for: r4v3, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r4v4 */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    public static CharSequence a(CharSequence charSequence, boolean z) {
-        if (charSequence instanceof Spanned) {
-            Spanned spanned = (Spanned) charSequence;
-            gt4[] gt4VarArr = (gt4[]) spanned.getSpans(0, spanned.length(), gt4.class);
-            int length = gt4VarArr.length;
-            ?? r4 = 0;
-            int i = 0;
-            while (i < length) {
-                gt4 gt4Var = gt4VarArr[i];
-                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = gt4Var.b;
-                if (tL_messageEntityFormattedDate.flags != 0 && (gt4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
-                    if (r4 == 0) {
-                        charSequence = new SpannableStringBuilder(spanned);
-                        r4 = charSequence;
-                    }
-                    int spanStart = r4.getSpanStart(gt4Var);
-                    int spanEnd = r4.getSpanEnd(gt4Var);
-                    if (spanStart >= 0 && spanEnd >= spanStart) {
-                        String A = z ? ki6.A(gt4Var.b, System.currentTimeMillis(), Locale.getDefault(), false) : gt4Var.a;
-                        r4.removeSpan(gt4Var);
-                        r4.replace(spanStart, spanEnd, A);
-                        r4.setSpan(new gt4(gt4Var, z), spanStart, A.length() + spanStart, 33);
-                    }
-                }
-                i++;
-                r4 = r4;
+    public static gt4 a(int i, int i2) {
+        int bitCount;
+        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i4 = 0;
+        for (int i5 = 0; i5 < 32; i5++) {
+            int[] iArr = c[i5];
+            int i6 = iArr[0];
+            if (i6 == i || i6 == i2) {
+                return new gt4(iArr[1]);
+            }
+            int bitCount2 = Integer.bitCount(i ^ i6);
+            if (bitCount2 < i3) {
+                i4 = iArr[1];
+                i3 = bitCount2;
+            }
+            if (i != i2 && (bitCount = Integer.bitCount(i6 ^ i2)) < i3) {
+                i4 = iArr[1];
+                i3 = bitCount;
             }
         }
-        return charSequence;
-    }
-
-    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
-        return a(spannableStringBuilder, false);
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        she sheVar = this.c;
-        if (sheVar != null) {
-            sheVar.a(textPaint);
+        if (i3 <= 3) {
+            return new gt4(i4);
         }
-        textPaint.setUnderlineText(i == color);
+        return null;
     }
 
-    public gt4(String str, she sheVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
-        super(str);
-        this.a = str;
-        this.b = tL_messageEntityFormattedDate;
-        this.c = sheVar;
-        this.d = false;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof gt4)) {
+            return false;
+        }
+        gt4 gt4Var = (gt4) obj;
+        return this.a == gt4Var.a && this.b == gt4Var.b;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
+    public final int hashCode() {
+        return (this.a.ordinal() << 3) | this.b;
     }
 }

@@ -1,48 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class lwe extends c3f {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lwe implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wwe b;
 
-    static {
-        c3f.h(new lwe());
+    public /* synthetic */ lwe(wwe wweVar, byte b) {
+        this.a = b;
+        this.b = wweVar;
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        mwe mweVar = (mwe) view;
-        boolean z2 = false;
-        if (d3fVar.s) {
-            mweVar.e();
-        } else {
-            Object obj = d3fVar.H;
-            if (obj == null) {
-                if (d3fVar.C == -2) {
-                    mweVar.b(d3fVar.r, d3fVar.e);
-                } else {
-                    mweVar.c((d3fVar.z & 1) != 0, d3fVar.r, d3fVar.e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wwe wweVar = this.b;
+        switch (b) {
+            case 0:
+                ex7 f = ex7.f(wweVar.currentAccount);
+                int i = mk7.A5;
+                f.k(2, 512);
+                break;
+            default:
+                wweVar.a.b();
+                wweVar.b.b();
+                wweVar.d.clear();
+                SharedPreferences.Editor edit = wweVar.getUserConfig().j().edit();
+                for (String str : wweVar.getUserConfig().j().getAll().keySet()) {
+                    if (str.startsWith("topics_load_offset_message_id_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_load_offset_date_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_load_offset_topic_id_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_end_reached_")) {
+                        edit.remove(str);
+                    }
                 }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (d3fVar.J) {
-                    mweVar.a(d3fVar.y, (TLRPC.TL_forumTopic) obj, d3fVar.e);
-                } else {
-                    mweVar.f((TLRPC.TL_forumTopic) obj, d3fVar.e);
-                }
-            }
+                edit.apply();
+                break;
         }
-        if (t4fVar != null && t4fVar.n3 && mweVar.I) {
-            z2 = true;
-        }
-        mweVar.setReorder(z2);
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new mwe(i, wieVar, context);
     }
 }

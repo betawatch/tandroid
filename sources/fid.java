@@ -1,21 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class fid extends TLObject {
-    public int date;
-    public kid intermediate_state;
-    public int pts;
-    public int seq;
-    public kid state;
-    public ArrayList<TLRPC.ForumTopic> topics;
-    public ArrayList<TLRPC.Message> new_messages = new ArrayList<>();
-    public ArrayList<qzb> new_encrypted_messages = new ArrayList<>();
-    public ArrayList<zsc> other_updates = new ArrayList<>();
-    public ArrayList<tub> chats = new ArrayList<>();
-    public ArrayList<qzc> users = new ArrayList<>();
+public final class fid extends did {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "payments.starGiftActiveAuctionsNotModified";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-617358640);
+    }
 }

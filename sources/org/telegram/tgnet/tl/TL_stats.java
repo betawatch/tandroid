@@ -7,23 +7,23 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class TL_stats {
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static class BroadcastRevenueTransaction extends TLObject {
         public static BroadcastRevenueTransaction TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (BroadcastRevenueTransaction) TLObject.TLdeserialize((Class<TLObject>) BroadcastRevenueTransaction.class, i != 1121127726 ? i != 1434332356 ? i != 1515784568 ? null : new TL_broadcastRevenueTransactionWithdrawal() : new TL_broadcastRevenueTransactionProceeds() : new TL_broadcastRevenueTransactionRefund(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static class TL_broadcastRevenueStats extends TLObject {
         public static final int constructor = 1409802903;
         public TLRPC.BroadcastRevenueBalances balances;
-        public grc revenue_graph;
-        public grc top_hours_graph;
+        public ytc revenue_graph;
+        public ytc top_hours_graph;
         public double usd_rate;
 
         public static TL_broadcastRevenueStats TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
@@ -32,8 +32,8 @@ public class TL_stats {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.top_hours_graph = grc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.revenue_graph = grc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.top_hours_graph = ytc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.revenue_graph = ytc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.balances = TLRPC.BroadcastRevenueBalances.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.usd_rate = inputSerializedData.readDouble(z);
         }
@@ -48,7 +48,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static class TL_broadcastRevenueTransactionProceeds extends BroadcastRevenueTransaction {
         public static final int constructor = 1434332356;
         public long amount;
@@ -71,7 +71,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static class TL_broadcastRevenueTransactionRefund extends BroadcastRevenueTransaction {
         public static final int constructor = 1121127726;
         public long amount;
@@ -94,7 +94,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static class TL_broadcastRevenueTransactionWithdrawal extends BroadcastRevenueTransaction {
         public static final int constructor = 1515784568;
         public long amount;
@@ -139,7 +139,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static class TL_broadcastRevenueTransactions extends TLObject {
         public static final int constructor = -2028632986;
         public int count;
@@ -152,7 +152,7 @@ public class TL_stats {
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.count = inputSerializedData.readInt32(z);
-            this.transactions = Vector.deserialize(inputSerializedData, new vce((byte) 18), z);
+            this.transactions = Vector.deserialize(inputSerializedData, new rfe((byte) 17), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -163,7 +163,7 @@ public class TL_stats {
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static class TL_broadcastRevenueWithdrawalUrl extends TLObject {
         public static final int constructor = -328886473;
         public String url;

@@ -1,214 +1,192 @@
 // default package
 
-import java.math.RoundingMode;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class iwa implements q40 {
-    public final boolean b;
-    public int c;
-    public float d = 1.0f;
-    public float e = 1.0f;
-    public m40 f;
-    public m40 g;
-    public m40 h;
-    public m40 i;
-    public boolean j;
-    public hwa k;
-    public ByteBuffer l;
-    public ByteBuffer m;
-    public long n;
-    public long o;
-    public boolean p;
+public final class iwa implements oy5 {
+    public final tr7 a = new tr7();
+    public final sw9 b = new sw9((byte) 7);
+    public final xa8 c = new xa8((Object) new hwa(2, null), (byte) 19);
 
-    public iwa(boolean z) {
-        m40 m40Var = m40.e;
-        this.f = m40Var;
-        this.g = m40Var;
-        this.h = m40Var;
-        this.i = m40Var;
-        ByteBuffer byteBuffer = q40.a;
-        this.l = byteBuffer;
-        this.m = byteBuffer;
-        this.c = -1;
-        this.b = z;
+    public iwa(String str) {
     }
 
-    @Override // q40
-    public final boolean c() {
-        if (this.p) {
-            hwa hwaVar = this.k;
-            if (hwaVar != null) {
-                evh.q(hwaVar.k >= 0);
-                if (hwaVar.i.o() * hwaVar.k * hwaVar.b == 0) {
+    @Override // oy5
+    public final Object a(oa3 oa3Var) {
+        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
+    }
+
+    @Override // oy5
+    public final Object b(wy2 wy2Var) {
+        return new Integer(((AtomicInteger) this.b.b).get());
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x005a, code lost:
+    
+        if (r8 != r5) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x005c, code lost:
+    
+        return r5;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x004e, code lost:
+    
+        if (r8 != r5) goto L20;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x003f  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
+    /* JADX WARN: Type inference failed for: r6v0, types: [iwa] */
+    /* JADX WARN: Type inference failed for: r6v1 */
+    /* JADX WARN: Type inference failed for: r6v6, types: [tr7] */
+    @Override // oy5
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object c(xw4 xw4Var, wy2 wy2Var) {
+        fwa fwaVar;
+        int i;
+        Object obj;
+        Object obj2;
+        try {
+            if (wy2Var instanceof fwa) {
+                fwaVar = (fwa) wy2Var;
+                int i2 = fwaVar.e;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    fwaVar.e = i2 - TLObject.FLAG_31;
+                    Object obj3 = fwaVar.c;
+                    i = fwaVar.e;
+                    sz2 sz2Var = sz2.a;
+                    if (i != 0) {
+                        wzh.b(obj3);
+                        fwaVar.a = xw4Var;
+                        tr7 tr7Var = this.a;
+                        fwaVar.b = tr7Var;
+                        fwaVar.e = 1;
+                        Object d = tr7Var.d(fwaVar);
+                        obj = tr7Var;
+                    } else {
+                        if (i != 1) {
+                            if (i != 2) {
+                                rfe.b("call to 'resume' before 'invoke' with coroutine");
+                                return null;
+                            }
+                            Object obj4 = (rr7) fwaVar.a;
+                            wzh.b(obj3);
+                            obj2 = obj4;
+                            return obj3;
+                        }
+                        Object obj5 = fwaVar.b;
+                        xw4Var = (xw4) fwaVar.a;
+                        wzh.b(obj3);
+                        obj = obj5;
+                    }
+                    fwaVar.a = obj;
+                    fwaVar.b = null;
+                    fwaVar.e = 2;
+                    obj3 = xw4Var.invoke(fwaVar);
+                    obj2 = obj;
                 }
             }
-            return true;
+            if (i != 0) {
+            }
+            fwaVar.a = obj;
+            fwaVar.b = null;
+            fwaVar.e = 2;
+            obj3 = xw4Var.invoke(fwaVar);
+            obj2 = obj;
+        } finally {
+            ((tr7) this).f(null);
         }
-        return false;
+        fwaVar = new fwa(this, wy2Var);
+        Object obj32 = fwaVar.c;
+        i = fwaVar.e;
+        sz2 sz2Var2 = sz2.a;
     }
 
-    @Override // q40
-    public final ByteBuffer d() {
-        hwa hwaVar = this.k;
-        if (hwaVar != null) {
-            fwa fwaVar = hwaVar.i;
-            int i = hwaVar.b;
-            evh.q(hwaVar.k >= 0);
-            int o = fwaVar.o() * hwaVar.k * i;
-            if (o > 0) {
-                if (this.l.capacity() < o) {
-                    this.l = ByteBuffer.allocateDirect(o).order(ByteOrder.nativeOrder());
+    @Override // oy5
+    public final fr4 d() {
+        return this.c;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0054  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    @Override // oy5
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object e(lx4 lx4Var, wy2 wy2Var) {
+        gwa gwaVar;
+        int i;
+        tr7 tr7Var;
+        boolean z;
+        Throwable th;
+        if (wy2Var instanceof gwa) {
+            gwaVar = (gwa) wy2Var;
+            int i2 = gwaVar.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                gwaVar.e = i2 - TLObject.FLAG_31;
+                Object obj = gwaVar.c;
+                i = gwaVar.e;
+                if (i != 0) {
+                    wzh.b(obj);
+                    tr7 tr7Var2 = this.a;
+                    boolean e = tr7Var2.e();
+                    try {
+                        Object valueOf = Boolean.valueOf(e);
+                        gwaVar.a = tr7Var2;
+                        gwaVar.b = e;
+                        gwaVar.e = 1;
+                        Object invoke = lx4Var.invoke(valueOf, gwaVar);
+                        Object obj2 = sz2.a;
+                        if (invoke == obj2) {
+                            return obj2;
+                        }
+                        tr7Var = tr7Var2;
+                        z = e;
+                        obj = invoke;
+                    } catch (Throwable th2) {
+                        tr7Var = tr7Var2;
+                        z = e;
+                        th = th2;
+                        if (z) {
+                            tr7Var.f(null);
+                        }
+                        throw th;
+                    }
                 } else {
-                    this.l.clear();
+                    if (i != 1) {
+                        rfe.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    z = gwaVar.b;
+                    tr7Var = gwaVar.a;
+                    try {
+                        wzh.b(obj);
+                    } catch (Throwable th3) {
+                        th = th3;
+                        if (z) {
+                        }
+                        throw th;
+                    }
                 }
-                ByteBuffer byteBuffer = this.l;
-                evh.q(hwaVar.k >= 0);
-                int min = Math.min(byteBuffer.remaining() / (fwaVar.o() * i), hwaVar.k);
-                fwaVar.c(min, byteBuffer);
-                hwaVar.k -= min;
-                System.arraycopy(fwaVar.h(), min * i, fwaVar.h(), 0, hwaVar.k * i);
-                this.l.flip();
-                this.o += o;
-                this.m = this.l;
-            }
-        }
-        ByteBuffer byteBuffer2 = this.m;
-        this.m = q40.a;
-        return byteBuffer2;
-    }
-
-    @Override // q40
-    public final void e(o40 o40Var) {
-        if (isActive()) {
-            m40 m40Var = this.f;
-            this.h = m40Var;
-            m40 m40Var2 = this.g;
-            this.i = m40Var2;
-            if (this.j) {
-                this.k = new hwa(m40Var.a, m40Var.b, this.d, this.e, m40Var2.a, m40Var.c == 4);
-            } else {
-                hwa hwaVar = this.k;
-                if (hwaVar != null) {
-                    hwaVar.j = 0;
-                    hwaVar.k = 0;
-                    hwaVar.l = 0;
-                    hwaVar.m = 0;
-                    hwaVar.n = 0;
-                    hwaVar.o = 0;
-                    hwaVar.p = 0;
-                    hwaVar.q = 0.0d;
-                    hwaVar.i.flush();
+                if (z) {
+                    tr7Var.f(null);
                 }
+                return obj;
             }
         }
-        this.m = q40.a;
-        this.n = 0L;
-        this.o = 0L;
-        this.p = false;
-    }
-
-    @Override // q40
-    public final void f(ByteBuffer byteBuffer) {
-        if (byteBuffer.hasRemaining()) {
-            hwa hwaVar = this.k;
-            hwaVar.getClass();
-            this.n += byteBuffer.remaining();
-            int remaining = byteBuffer.remaining();
-            int i = hwaVar.b;
-            fwa fwaVar = hwaVar.i;
-            int o = remaining / (fwaVar.o() * i);
-            fwaVar.p(o);
-            fwaVar.a(remaining, byteBuffer);
-            hwaVar.j += o;
-            hwaVar.b();
+        gwaVar = new gwa(this, wy2Var);
+        Object obj3 = gwaVar.c;
+        i = gwaVar.e;
+        if (i != 0) {
         }
-    }
-
-    @Override // q40
-    public final m40 g(m40 m40Var) {
-        int i = m40Var.c;
-        if (i != 2 && i != 4) {
-            throw new p40(m40Var);
+        if (z) {
         }
-        int i2 = this.c;
-        if (i2 == -1) {
-            i2 = m40Var.a;
-        }
-        this.f = m40Var;
-        m40 m40Var2 = new m40(i2, m40Var.b, m40Var.c);
-        this.g = m40Var2;
-        this.j = true;
-        return m40Var2;
-    }
-
-    @Override // q40
-    public final void h() {
-        hwa hwaVar = this.k;
-        if (hwaVar != null) {
-            int i = hwaVar.j;
-            float f = hwaVar.c;
-            float f2 = hwaVar.d;
-            double d = f / f2;
-            int i2 = hwaVar.k + ((int) (((((((i - r7) / d) + hwaVar.o) + hwaVar.q) + hwaVar.l) / (hwaVar.e * f2)) + 0.5d));
-            hwaVar.q = 0.0d;
-            fwa fwaVar = hwaVar.i;
-            int i3 = hwaVar.h << 1;
-            fwaVar.p(i + i3);
-            fwaVar.d(i * hwaVar.b, i3);
-            hwaVar.j += i3;
-            hwaVar.b();
-            if (hwaVar.k > i2) {
-                hwaVar.k = Math.max(i2, 0);
-            }
-            hwaVar.j = 0;
-            hwaVar.o = 0;
-            hwaVar.l = 0;
-        }
-        this.p = true;
-    }
-
-    @Override // q40
-    public final long i(long j) {
-        if (this.o < 1024) {
-            return (long) (j / this.d);
-        }
-        long j2 = this.n;
-        this.k.getClass();
-        long o = j2 - (r2.i.o() * (r2.j * r2.b));
-        int i = this.i.a;
-        int i2 = this.h.a;
-        long j3 = this.o;
-        return i == i2 ? t7f.g0(j, j3, o, RoundingMode.DOWN) : t7f.g0(j, j3 * i2, o * i, RoundingMode.DOWN);
-    }
-
-    @Override // q40
-    public final boolean isActive() {
-        if (this.g.a != -1) {
-            return this.b || Math.abs(this.d - 1.0f) >= 1.0E-4f || Math.abs(this.e - 1.0f) >= 1.0E-4f || this.g.a != this.f.a;
-        }
-        return false;
-    }
-
-    @Override // q40
-    public final void reset() {
-        this.d = 1.0f;
-        this.e = 1.0f;
-        m40 m40Var = m40.e;
-        this.f = m40Var;
-        this.g = m40Var;
-        this.h = m40Var;
-        this.i = m40Var;
-        ByteBuffer byteBuffer = q40.a;
-        this.l = byteBuffer;
-        this.m = byteBuffer;
-        this.c = -1;
-        this.j = false;
-        this.k = null;
-        this.n = 0L;
-        this.o = 0L;
-        this.p = false;
+        return obj3;
     }
 }

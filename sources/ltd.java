@@ -1,40 +1,38 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class ltd extends TLMethod {
-    public ArrayList<c3c> contacts = new ArrayList<>();
+    public y4c channel;
+    private int flags;
+    public boolean grouped;
+    public int id;
+    public boolean thread;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        k7d k7dVar;
-        if (2010127419 != i) {
-            k7dVar = null;
-        } else {
-            k7dVar = new k7d();
-            k7dVar.imported = new ArrayList<>();
-            k7dVar.popular_invites = new ArrayList<>();
-            k7dVar.retry_contacts = new ArrayList<>();
-            k7dVar.users = new ArrayList<>();
-        }
-        return (k7d) TLObject.TLdeserialize("contacts.importedContacts", k7dVar, inputSerializedData, i, z);
+        return (t2c) TLObject.TLdeserialize("exportedMessageLink", 1571494644 != i ? null : new t2c(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.importContacts";
+        return "channels.exportMessageLink";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(746589157);
-        Vector.serialize(outputSerializedData, this.contacts);
+        outputSerializedData.writeInt32(-432034325);
+        int flag = TLObject.setFlag(this.flags, 1, this.grouped);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.thread);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.id);
     }
 }

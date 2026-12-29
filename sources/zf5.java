@@ -1,106 +1,81 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class zf5 extends Dialog {
-    public final zc a;
-    public final ub b;
-    public Bitmap c;
-    public Paint d;
-    public BitmapShader e;
-    public final Matrix f;
-    public float h;
-    public ValueAnimator n;
-    public boolean r;
+public final class zf5 implements pu5 {
+    public float a;
+    public TLRPC.FileLocation b;
+    public TLRPC.FileLocation c;
+    public au5 d;
+    public final long e;
+    public final /* synthetic */ og5 f;
 
-    public zf5(LaunchActivity launchActivity, ub ubVar) {
-        super(launchActivity, R.style.TransparentDialog);
-        this.f = new Matrix();
-        this.b = ubVar;
-        ubVar.setVisibility(4);
-        nm.n2(new aa5((Object) this, (Object) ubVar, (byte) 9), 14.0f);
-        zc zcVar = new zc(this, launchActivity, ubVar);
-        this.a = zcVar;
-        zcVar.setOnClickListener(new s35(this, (byte) 2));
+    public zf5(og5 og5Var, long j) {
+        this.f = og5Var;
+        this.e = j;
     }
 
-    public final void a(float f, yf5 yf5Var) {
-        ValueAnimator valueAnimator = this.n;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.n = null;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
-        this.n = ofFloat;
-        ofFloat.addUpdateListener(new nd4((Object) this, (byte) 18));
-        this.n.addListener(new fp4(this, f, yf5Var, (byte) 1));
-        this.n.setDuration(420L);
-        this.n.setInterpolator(h63.h);
-        this.n.start();
+    @Override // pu5
+    public final boolean B() {
+        return false;
     }
 
-    public final /* synthetic */ void b() {
-        super.dismiss();
+    @Override // pu5
+    public final void N(float f) {
+        this.f.k1.O(this.d, f);
+        a(f);
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        a(0.0f, new yf5(this, (byte) 0));
-        try {
-            WindowManager.LayoutParams attributes = getWindow().getAttributes();
-            attributes.flags |= 16;
-            getWindow().setAttributes(attributes);
-        } catch (Exception e) {
-            tg4.g(e, true);
+    public final void a(float f) {
+        this.a = f;
+        qx qxVar = this.f.I1;
+        if (qxVar != null) {
+            for (int i = 0; i < qxVar.getChildCount(); i++) {
+                View childAt = qxVar.getChildAt(i);
+                if (childAt instanceof ui5) {
+                    ui5 ui5Var = (ui5) childAt;
+                    if (ui5Var.c()) {
+                        qi5 qi5Var = ui5Var.y;
+                        qi5Var.setProgress(f);
+                        if (f < 1.0f) {
+                            nm.Y3(qi5Var, true, 1.0f, true, true);
+                        } else {
+                            nm.Y3(qi5Var, false, 1.0f, true, true);
+                        }
+                    }
+                }
+            }
         }
     }
 
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        setContentView(this.a, new ViewGroup.LayoutParams(-1, -1));
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = yv7.D1;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.softInputMode = 48;
-        attributes.flags = (-2013069056) | i;
-        boolean z = y21.a;
-        attributes.flags = i | (-2013060864);
-        nm.j2();
-        attributes.flags |= 1152;
-        if (Build.VERSION.SDK_INT >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        window.setAttributes(attributes);
+    @Override // pu5
+    public final boolean d() {
+        return true;
     }
 
-    @Override // android.app.Dialog
-    public final void show() {
-        super.show();
-        a(1.0f, null);
-        nm.i3(new yf5(this, (byte) 1), 16L);
+    @Override // pu5
+    public final gn8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override // pu5
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override // pu5
+    public final void p(g6c g6cVar, g6c g6cVar2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+        nm.h3(new lj1(this, g6cVar, g6cVar2, videoSize, d, str, photoSize2, photoSize));
+    }
+
+    @Override // pu5
+    public final void c0() {
+    }
+
+    @Override // pu5
+    public final void W(boolean z, boolean z2) {
     }
 }

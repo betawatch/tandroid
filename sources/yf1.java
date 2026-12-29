@@ -1,53 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.text.Editable;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class yf1 extends px3 {
-    public final /* synthetic */ byte I = 1;
-    public final /* synthetic */ Object J;
+public final /* synthetic */ class yf1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ag1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yf1(tj9 tj9Var, Context context, wie wieVar) {
-        super(context, "", true, false, 1024, wieVar);
-        this.J = tj9Var;
+    public /* synthetic */ yf1(ag1 ag1Var, byte b) {
+        this.a = b;
+        this.b = ag1Var;
     }
 
-    @Override // px3
-    public final void b(Editable editable) {
-        yf1 yf1Var;
-        byte b = this.I;
-        boolean z = true;
-        Object obj = this.J;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ag1 ag1Var = this.b;
         switch (b) {
             case 0:
-                zf1 zf1Var = (zf1) obj;
-                pta ptaVar = zf1Var.c;
-                if (ptaVar != null && (yf1Var = zf1Var.a) != null) {
-                    ptaVar.a(!TextUtils.isEmpty(yf1Var.getText()), true);
+                zf1 zf1Var = ag1Var.a;
+                if (zf1Var != null) {
+                    zf1Var.d.requestFocus();
+                    nm.J3(ag1Var.a.d);
                     break;
                 }
                 break;
             default:
-                tj9 tj9Var = (tj9) obj;
-                v61 v61Var = tj9Var.s;
-                if (v61Var != null) {
-                    if (!tj9Var.d.optional && TextUtils.isEmpty(tj9Var.n.getText())) {
-                        z = false;
-                    }
-                    v61Var.setEnabled(z);
-                    break;
-                }
+                ag1Var.h0();
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yf1(zf1 zf1Var, Context context, String str, wie wieVar) {
-        super(context, str, false, false, -1, wieVar);
-        this.J = zf1Var;
     }
 }

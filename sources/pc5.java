@@ -1,47 +1,49 @@
 // default package
 
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class pc5 {
-    public final ssc a;
-    public final int b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final rc5 f;
-    public final byte[] g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final String k;
-    public final int l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public Runnable r;
+public final class pc5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ rc5 c;
+    public final /* synthetic */ ts7 d;
 
-    public pc5(jjd jjdVar, rsc rscVar, JSONObject jSONObject, String str, byte[] bArr) {
-        this.a = jjdVar.session;
-        this.b = rscVar.msg_id;
-        this.c = rscVar.expires;
-        rscVar.body.clone();
-        this.i = rscVar.trace_id;
-        this.d = jSONObject.getString("id");
-        this.e = jSONObject.optString("method");
-        int optInt = jSONObject.optInt("errorCode", -1);
-        this.l = optInt;
-        String str2 = null;
-        this.j = jSONObject.optString("errorMessage", null);
-        this.f = (optInt >= 0 || !jSONObject.has("transaction")) ? null : new rc5(jSONObject.getJSONObject("transaction"));
-        if (optInt < 0 && jSONObject.has("data")) {
-            str2 = jSONObject.getJSONObject("data").toString();
+    public /* synthetic */ pc5(boolean[] zArr, rc5 rc5Var, ts7 ts7Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = rc5Var;
+        this.d = ts7Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ts7 ts7Var = this.d;
+        rc5 rc5Var = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    if (!rc5Var.m) {
+                        ts7Var.dismiss();
+                        break;
+                    } else {
+                        nm.i3(this, 1000L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    if (!rc5Var.m) {
+                        ts7Var.dismiss();
+                        break;
+                    } else {
+                        nm.i3(this, 1000L);
+                        break;
+                    }
+                }
+                break;
         }
-        this.k = str2;
-        this.h = str;
-        this.g = (byte[]) bArr.clone();
     }
 }

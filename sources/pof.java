@@ -1,28 +1,17 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Collection;
-import java.util.WeakHashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class pof implements Runnable {
-    public final /* synthetic */ qof a;
-
-    public pof(qof qofVar) {
-        this.a = qofVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        qof qofVar = this.a;
-        WeakHashMap weakHashMap = qofVar.e;
-        Collection.-EL.removeIf(weakHashMap.entrySet(), new rf((byte) 3, uptimeMillis));
-        if (weakHashMap.isEmpty()) {
-            qofVar.a();
-        } else {
-            qofVar.d.postDelayed(this, 250L);
-        }
-    }
+public final class pof {
+    public final ArrayList a = new ArrayList();
+    public long b;
+    public float c;
+    public float d;
+    public String e;
+    public String f;
+    public int g;
+    public boolean h;
+    public String i;
 }

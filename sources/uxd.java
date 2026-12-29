@@ -5,28 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class uxd extends TLMethod {
-    public int limit;
-    public long max_id;
-    public b9c user_id;
+    public int hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return uad.a(inputSerializedData, i, z);
+        return acd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getCommonChats";
+        return "help.getPeerColors";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-468934396);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.max_id);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-629083089);
+        outputSerializedData.writeInt32(this.hash);
     }
 }

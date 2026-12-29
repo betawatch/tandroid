@@ -1,37 +1,42 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class bfe {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final q7i f;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class bfe extends TLMethod {
+    public byte[] data_gasless;
+    public byte[] data_normal;
+    private int flags;
+    public String gaslessMessageBodyHash;
+    public String normalMessageBodyHash;
+    public long random_id;
+    public sbc user_id;
 
-    static {
-        String str;
-        int i = ipb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return y1d.a(inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.sendTransfer";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-639247902);
+        int flag = TLObject.setFlag(this.flags, 1, this.data_gasless != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeByteArray(this.data_normal);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.data_gasless);
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
-        }
-        a = str;
-        b = izh.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = ipb.a;
-        if (i2 < 2) {
-            i2 = 2;
-        }
-        c = izh.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = izh.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(izh.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = q7i.d;
+        this.user_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.random_id);
     }
 }

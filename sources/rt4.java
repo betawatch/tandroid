@@ -1,46 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class rt4 implements axe {
-    public final axe a;
+public abstract class rt4 extends dqe {
+    public final dqe e;
 
-    public rt4(axe axeVar) {
-        this.a = axeVar;
+    public rt4(dqe dqeVar) {
+        this.e = dqeVar;
     }
 
-    @Override // axe
-    public void a(long j, int i, int i2, int i3, zwe zweVar) {
-        this.a.a(j, i, i2, i3, zweVar);
+    @Override // dqe
+    public final int a(boolean z) {
+        return this.e.a(z);
     }
 
-    @Override // axe
-    public void b(z68 z68Var, int i, int i2) {
-        this.a.b(z68Var, i, i2);
+    @Override // dqe
+    public int b(Object obj) {
+        return this.e.b(obj);
     }
 
-    @Override // axe
-    public int c(z83 z83Var, int i, boolean z) {
-        return this.a.c(z83Var, i, z);
+    @Override // dqe
+    public final int c(boolean z) {
+        return this.e.c(z);
     }
 
-    @Override // axe
-    public final void d(long j) {
-        this.a.d(j);
+    @Override // dqe
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
     }
 
-    @Override // axe
-    public void e(int i, z68 z68Var) {
-        this.a.e(i, z68Var);
+    @Override // dqe
+    public aqe f(int i, aqe aqeVar, boolean z) {
+        return this.e.f(i, aqeVar, z);
     }
 
-    @Override // axe
-    public int f(z83 z83Var, int i, boolean z) {
-        return this.a.f(z83Var, i, z);
+    @Override // dqe
+    public final int h() {
+        return this.e.h();
     }
 
-    @Override // axe
-    public void g(dt4 dt4Var) {
-        this.a.g(dt4Var);
+    @Override // dqe
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override // dqe
+    public Object l(int i) {
+        return this.e.l(i);
+    }
+
+    @Override // dqe
+    public cqe m(int i, cqe cqeVar, long j) {
+        return this.e.m(i, cqeVar, j);
+    }
+
+    @Override // dqe
+    public final int o() {
+        return this.e.o();
     }
 }

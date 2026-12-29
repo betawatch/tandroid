@@ -1,19 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class bz2 {
-    public final byte a;
-    public final String b;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bz2(int i) {
-        this.a = i;
-        this.b = null;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class bz2 implements Iterable {
+    public final Object a = new Object();
+    public final HashMap b = new HashMap();
+    public Set c = Collections.EMPTY_SET;
+    public List d = Collections.EMPTY_LIST;
+
+    public final int c(cv3 cv3Var) {
+        int intValue;
+        synchronized (this.a) {
+            intValue = this.b.containsKey(cv3Var) ? ((Integer) this.b.get(cv3Var)).intValue() : 0;
+        }
+        return intValue;
     }
 
-    public bz2(String str) {
-        this.a = (byte) 1;
-        this.b = str;
+    public final void g(cv3 cv3Var) {
+        synchronized (this.a) {
+            Integer num = (Integer) this.b.get(cv3Var);
+            if (num == null) {
+                return;
+            }
+            ArrayList arrayList = new ArrayList(this.d);
+            arrayList.remove(cv3Var);
+            this.d = DesugarCollections.unmodifiableList(arrayList);
+            int intValue = num.intValue();
+            HashMap hashMap = this.b;
+            if (intValue == 1) {
+                hashMap.remove(cv3Var);
+                HashSet hashSet = new HashSet(this.c);
+                hashSet.remove(cv3Var);
+                this.c = DesugarCollections.unmodifiableSet(hashSet);
+            } else {
+                hashMap.put(cv3Var, Integer.valueOf(num.intValue() - 1));
+            }
+        }
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        Iterator it;
+        synchronized (this.a) {
+            it = this.d.iterator();
+        }
+        return it;
     }
 }

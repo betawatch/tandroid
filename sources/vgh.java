@@ -1,47 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vgh extends thh {
-    public final long a;
+public final class vgh implements s08 {
+    public static final vgh a = new vgh();
 
-    public vgh(long j) {
-        this.a = j;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
     }
 
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        thh thhVar = (thh) obj;
-        if (zza() != thhVar.zza()) {
-            return zza() - thhVar.zza();
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        long abs = Math.abs(this.a);
-        long abs2 = Math.abs(((vgh) thhVar).a);
-        if (abs < abs2) {
-            return -1;
-        }
-        return abs > abs2 ? 1 : 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && vgh.class == obj.getClass() && this.a == ((vgh) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override // thh
-    public final int zza() {
-        return thh.c(this.a >= 0 ? (byte) 0 : (byte) 32);
+        throw null;
     }
 }

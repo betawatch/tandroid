@@ -1,23 +1,181 @@
 // default package
 
-import java.util.Arrays;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PointF;
+import android.graphics.Typeface;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class zo6 {
-    public static final byte[] a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class zo6 extends FrameLayout {
+    public static final /* synthetic */ int J = 0;
+    public final PointF H;
+    public int I;
+    public final be3 a;
+    public final ViewGroup b;
+    public final View c;
+    public final View d;
+    public final View e;
+    public final c1f f;
+    public final ru4 h;
+    public final TextView n;
+    public final TextView r;
+    public final TextView s;
+    public final TextView w;
+    public final FrameLayout x;
+    public boolean y;
 
-    static {
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < 10; i++) {
-            bArr[i + 48] = (byte) i;
+    public zo6(Context context, ViewGroup viewGroup, View view, String str, final be3 be3Var) {
+        super(context);
+        PointF pointF = new PointF();
+        this.H = pointF;
+        this.b = viewGroup;
+        this.c = view;
+        this.a = be3Var;
+        View view2 = new View(getContext());
+        this.d = view2;
+        view2.setOnClickListener(new wo6(this));
+        addView(view2, euh.c(-1.0f, -1));
+        View view3 = new View(getContext());
+        this.e = view3;
+        view3.setBackgroundColor(TLObject.FLAG_30);
+        view3.setAlpha(0.0f);
+        addView(view3, euh.c(-1.0f, -1));
+        c1f c1fVar = new c1f(getContext());
+        this.f = c1fVar;
+        c1fVar.setTransformType(1);
+        final byte b = 0;
+        c1fVar.setDrawBackground(false);
+        ru4 ru4Var = new ru4(null, context, false);
+        this.h = ru4Var;
+        ru4Var.addView(c1fVar, euh.e(56, 56, 17));
+        ru4Var.a(c1fVar);
+        ru4Var.setOnClickListener(new View.OnClickListener() { // from class: xo6
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view4) {
+                byte b2 = b;
+                be3 be3Var2 = be3Var;
+                zo6 zo6Var = this;
+                switch (b2) {
+                    case 0:
+                        be3Var2.B(zo6Var);
+                        break;
+                    default:
+                        be3Var2.B(zo6Var);
+                        break;
+                }
+            }
+        });
+        ru4Var.setContentDescription(fj6.M0(2131751277, null));
+        addView(ru4Var, euh.e(56, 56, 51));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.x = frameLayout;
+        addView(frameLayout, euh.d(-1, 140.0f, 49, 24.0f, 0.0f, 24.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.n = textView;
+        textView.setText(fj6.M0(2131751739, null));
+        textView.setTextSize(1, 14.0f);
+        textView.setSingleLine();
+        TextView m = nu8.m(frameLayout, textView, euh.d(-1, -2.0f, fj6.a0 ? 5 : 3, 24.0f, 20.0f, 24.0f, 0.0f), context);
+        this.r = m;
+        m.setText(str);
+        m.setTextSize(1, 18.0f);
+        m.setTypeface(nm.o());
+        m.setSingleLine();
+        frameLayout.addView(m, euh.d(-1, -2.0f, fj6.a0 ? 5 : 3, 24.0f, 48.0f, 24.0f, 0.0f));
+        int M = nm.M(16.0f);
+        TextView textView2 = new TextView(context);
+        this.s = textView2;
+        textView2.setText(fj6.M0(2131751258, null));
+        textView2.setSingleLine();
+        textView2.setTextSize(1, 16.0f);
+        int M2 = nm.M(6.0f);
+        int i = yle.Fi;
+        textView2.setBackground(yle.H0(M2, yle.v0(null, i, false)));
+        textView2.setOnClickListener(new wo6(this, be3Var));
+        Typeface typeface = Typeface.DEFAULT_BOLD;
+        textView2.setTypeface(typeface);
+        int i2 = M / 2;
+        textView2.setPadding(M, i2, M, i2);
+        TextView m2 = nu8.m(frameLayout, textView2, euh.d(-2, -2.0f, (fj6.a0 ? 5 : 3) | 80, 8.0f, 8.0f, 8.0f, 8.0f), context);
+        this.w = m2;
+        m2.setText(fj6.M0(2131752075, null));
+        m2.setSingleLine();
+        final byte b2 = 1;
+        m2.setTextSize(1, 16.0f);
+        m2.setBackground(yle.H0(nm.M(6.0f), yle.v0(null, i, false)));
+        m2.setOnClickListener(new View.OnClickListener() { // from class: xo6
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view4) {
+                byte b22 = b2;
+                be3 be3Var2 = be3Var;
+                zo6 zo6Var = this;
+                switch (b22) {
+                    case 0:
+                        be3Var2.B(zo6Var);
+                        break;
+                    default:
+                        be3Var2.B(zo6Var);
+                        break;
+                }
+            }
+        });
+        m2.setTypeface(typeface);
+        m2.setPadding(M, i2, M, i2);
+        frameLayout.addView(m2, euh.d(-2, -2.0f, (fj6.a0 ? 3 : 5) | 80, 8.0f, 8.0f, 8.0f, 8.0f));
+        tjf.b(view, viewGroup, pointF);
+        ru4Var.setTranslationX(pointF.x);
+        ru4Var.setTranslationY(pointF.y);
+        requestLayout();
+        b();
+    }
+
+    public final void a() {
+        if (this.y) {
+            return;
         }
-        for (int i2 = 0; i2 < 26; i2++) {
-            byte b = (byte) (i2 + 10);
-            bArr[i2 + 65] = b;
-            bArr[i2 + 97] = b;
+        this.y = true;
+        ((jp6) this.a.b).m0.f0 = null;
+        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(250L);
+        duration.addListener(new yo6(this, (byte) 1));
+        duration.addUpdateListener(new vo6(this, (byte) 0));
+        duration.setInterpolator(i63.f);
+        duration.start();
+    }
+
+    public final void b() {
+        int v0 = yle.v0(null, yle.I9, false);
+        c1f c1fVar = this.f;
+        c1fVar.setColor(v0);
+        c1fVar.setBackgroundColor(yle.v0(null, yle.J9, false));
+        int v02 = yle.v0(null, yle.b5, false);
+        FrameLayout frameLayout = this.x;
+        if (frameLayout.getBackground() == null) {
+            frameLayout.setBackground(yle.Z(nm.M(12.0f), v02));
+        } else if (v02 != this.I) {
+            yle.B1(v02, frameLayout.getBackground());
+            frameLayout.invalidate();
         }
-        a = bArr;
+        this.I = v02;
+        this.n.setTextColor(yle.v0(null, yle.k5, false));
+        this.r.setTextColor(yle.v0(null, yle.d5, false));
+        int i = yle.Fi;
+        this.s.setTextColor(yle.v0(null, i, false));
+        this.w.setTextColor(yle.v0(null, i, false));
+        this.h.updateColors();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        FrameLayout frameLayout = this.x;
+        int measuredHeight = frameLayout.getMeasuredHeight();
+        int translationY = (int) (this.h.getTranslationY() - nm.M(32.0f));
+        frameLayout.layout(frameLayout.getLeft(), translationY - measuredHeight, frameLayout.getRight(), translationY);
     }
 }

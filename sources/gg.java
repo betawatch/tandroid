@@ -2,33 +2,33 @@
 
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gg implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ ezc c;
+    public final /* synthetic */ y1d c;
 
-    public /* synthetic */ gg(int i, ezc ezcVar, byte b) {
+    public /* synthetic */ gg(int i, y1d y1dVar, byte b) {
         this.a = b;
         this.b = i;
-        this.c = ezcVar;
+        this.c = y1dVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ezc ezcVar = this.c;
+        y1d y1dVar = this.c;
         int i = this.b;
         switch (b) {
             case 0:
-                gj7.w1(i).f4(ezcVar, false);
+                mk7.w1(i).d4(y1dVar, false);
                 break;
             case 1:
-                ConnectionsManager.lambda$onUnparsedMessageReceived$11(i, ezcVar);
+                ConnectionsManager.lambda$onUnparsedMessageReceived$11(i, y1dVar);
                 break;
             default:
-                gj7.w1(i).f4(ezcVar, false);
+                mk7.w1(i).d4(y1dVar, false);
                 break;
         }
     }

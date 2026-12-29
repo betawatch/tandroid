@@ -21,11 +21,11 @@ import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
 import android.widget.ThemedSpinnerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class rr extends Spinner {
     public static final int[] r = {R.attr.spinnerMode};
-    public final sz4 a;
+    public final tz4 a;
     public final Context b;
     public final fr c;
     public SpinnerAdapter d;
@@ -46,14 +46,14 @@ public final class rr extends Spinner {
         super(context, attributeSet, org.telegram.messenger.beta.R.attr.spinnerStyle);
         TypedArray typedArray;
         this.n = new Rect();
-        dme.a(getContext(), this);
-        int[] iArr = ka9.v;
-        wa7 L = wa7.L(context, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
+        bpe.a(getContext(), this);
+        int[] iArr = dc9.v;
+        cc7 L = cc7.L(context, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
         TypedArray typedArray2 = (TypedArray) L.c;
-        this.a = new sz4(this);
+        this.a = new tz4(this);
         int resourceId = typedArray2.getResourceId(4, 0);
         if (resourceId != 0) {
-            this.b = new ty2(context, resourceId);
+            this.b = new vy2(context, resourceId);
         } else {
             this.b = context;
         }
@@ -94,7 +94,7 @@ public final class rr extends Spinner {
             krVar.c = typedArray2.getString(2);
         } else if (i == 1) {
             or orVar = new or(this, this.b, attributeSet);
-            wa7 L2 = wa7.L(this.b, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
+            cc7 L2 = cc7.L(this.b, attributeSet, iArr, org.telegram.messenger.beta.R.attr.spinnerStyle);
             this.h = ((TypedArray) L2.c).getLayoutDimension(3, -2);
             orVar.j(L2.z(1));
             orVar.W = typedArray2.getString(2);
@@ -153,9 +153,9 @@ public final class rr extends Spinner {
     @Override // android.view.ViewGroup, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.b();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.b();
         }
     }
 
@@ -198,17 +198,17 @@ public final class rr extends Spinner {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            return sz4Var.f();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            return tz4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            return sz4Var.g();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            return tz4Var.g();
         }
         return null;
     }
@@ -302,18 +302,18 @@ public final class rr extends Spinner {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.i();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.j(i);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.j(i);
         }
     }
 
@@ -359,7 +359,7 @@ public final class rr extends Spinner {
 
     @Override // android.widget.Spinner
     public void setPopupBackgroundResource(int i) {
-        setPopupBackgroundDrawable(ypg.a(getPopupContext(), i));
+        setPopupBackgroundDrawable(wsg.a(getPopupContext(), i));
     }
 
     @Override // android.widget.Spinner
@@ -373,16 +373,16 @@ public final class rr extends Spinner {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.p(colorStateList);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.q(mode);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.q(mode);
         }
     }
 }

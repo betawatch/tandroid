@@ -1,125 +1,251 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-import org.telegram.tgnet.TLObject;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import libcore.io.Memory;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class ilh {
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x009a, code lost:
-    
-        if (r1.c(r11, r0) == r5) goto L37;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0066  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0071 A[Catch: all -> 0x00a9, TryCatch #0 {all -> 0x00a9, blocks: (B:12:0x002f, B:14:0x0056, B:17:0x0069, B:19:0x0071, B:21:0x0077, B:23:0x007d, B:24:0x0085, B:27:0x008c, B:29:0x0086, B:38:0x0041, B:41:0x004c), top: B:7:0x0021 }] */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:28:0x009a -> B:13:0x009d). Please report as a decompilation issue!!! */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(fr4 fr4Var, ex8 ex8Var, boolean z, vy2 vy2Var) {
-        gr4 gr4Var;
-        int i;
-        r21 r21Var;
-        r21 r21Var2;
-        fr4 fr4Var2;
+    public static final Unsafe a;
+    public static final Class b;
+    public static final z8f c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x014e  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x015f  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x008b  */
+    static {
+        Unsafe unsafe;
+        boolean z;
+        z8f z8fVar;
+        boolean z2;
+        Field b2;
+        z8f z8fVar2;
+        ukh ukhVar = null;
         try {
-            if (vy2Var instanceof gr4) {
-                gr4Var = (gr4) vy2Var;
-                int i2 = gr4Var.f;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    gr4Var.f = i2 - TLObject.FLAG_31;
-                    Object obj = gr4Var.e;
-                    i = gr4Var.f;
-                    CancellationException cancellationException = null;
-                    qz2 qz2Var = qz2.a;
-                    if (i != 0) {
-                        gwh.b(obj);
-                        if (fr4Var instanceof jme) {
-                            throw ((jme) fr4Var).a;
-                        }
-                        s21 s21Var = ex8Var.e;
-                        s21Var.getClass();
-                        r21Var = new r21(s21Var);
-                        gr4Var.a = fr4Var;
-                        gr4Var.b = ex8Var;
-                        gr4Var.c = r21Var;
-                        gr4Var.d = z;
-                        gr4Var.f = 1;
-                        obj = r21Var.b(gr4Var);
-                        if (obj != qz2Var) {
-                        }
-                        return qz2Var;
-                    }
-                    if (i != 1) {
-                        if (i != 2) {
-                            vce.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        z = gr4Var.d;
-                        r21Var2 = gr4Var.c;
-                        ex8Var = gr4Var.b;
-                        fr4Var2 = gr4Var.a;
-                        gwh.b(obj);
-                        fr4 fr4Var3 = fr4Var2;
-                        r21Var = r21Var2;
-                        fr4Var = fr4Var3;
-                        gr4Var.a = fr4Var;
-                        gr4Var.b = ex8Var;
-                        gr4Var.c = r21Var;
-                        gr4Var.d = z;
-                        gr4Var.f = 1;
-                        obj = r21Var.b(gr4Var);
-                        if (obj != qz2Var) {
-                            r21 r21Var3 = r21Var;
-                            fr4Var2 = fr4Var;
-                            r21Var2 = r21Var3;
-                            if (!((Boolean) obj).booleanValue()) {
-                                if (z) {
-                                    ex8Var.cancel(null);
-                                }
-                                return j4f.a;
-                            }
-                            Object obj2 = r21Var2.a;
-                            lv2 lv2Var = u21.p;
-                            if (obj2 != lv2Var) {
-                                r21Var2.a = lv2Var;
-                                if (obj2 == u21.l) {
-                                    Throwable l = r21Var2.c.l();
-                                    int i3 = nya.a;
-                                    throw l;
-                                }
-                            } else {
-                                vce.b("`hasNext()` has not been invoked");
-                                obj2 = null;
-                            }
-                            gr4Var.a = fr4Var2;
-                            gr4Var.b = ex8Var;
-                            gr4Var.c = r21Var2;
-                            gr4Var.d = z;
-                            gr4Var.f = 2;
-                        }
-                        return qz2Var;
-                    }
-                    z = gr4Var.d;
-                    r21Var2 = gr4Var.c;
-                    ex8Var = gr4Var.b;
-                    fr4Var2 = gr4Var.a;
-                    gwh.b(obj);
-                    if (!((Boolean) obj).booleanValue()) {
-                    }
-                }
-            }
-            if (i != 0) {
-            }
-        } finally {
+            unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 4));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-        gr4Var = new gr4(vy2Var);
-        Object obj3 = gr4Var.e;
-        i = gr4Var.f;
-        CancellationException cancellationException2 = null;
-        qz2 qz2Var2 = qz2.a;
+        a = unsafe;
+        int i = dyg.a;
+        b = Memory.class;
+        Class<?> cls = Long.TYPE;
+        boolean l = l(cls);
+        Class<?> cls2 = Integer.TYPE;
+        boolean l2 = l(cls2);
+        char c2 = 1;
+        byte b3 = 0;
+        if (unsafe != null) {
+            if (l) {
+                ukhVar = new ukh(unsafe, c2 == true ? 1 : 0);
+            } else if (l2) {
+                ukhVar = new ukh(unsafe, b3);
+            }
+        }
+        c = ukhVar;
+        if (ukhVar != null) {
+            try {
+                Class<?> cls3 = ukhVar.a.getClass();
+                cls3.getMethod("objectFieldOffset", Field.class);
+                cls3.getMethod("getLong", Object.class, cls);
+            } catch (Throwable th) {
+                Logger.getLogger(ilh.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th.toString()));
+            }
+            if (b() != null) {
+                z = true;
+                d = z;
+                z8fVar = c;
+                if (z8fVar != null) {
+                    try {
+                        Class<?> cls4 = z8fVar.a.getClass();
+                        cls4.getMethod("objectFieldOffset", Field.class);
+                        cls4.getMethod("arrayBaseOffset", Class.class);
+                        cls4.getMethod("arrayIndexScale", Class.class);
+                        cls4.getMethod("getInt", Object.class, cls);
+                        cls4.getMethod("putInt", Object.class, cls, cls2);
+                        cls4.getMethod("getLong", Object.class, cls);
+                        cls4.getMethod("putLong", Object.class, cls, cls);
+                        cls4.getMethod("getObject", Object.class, cls);
+                        cls4.getMethod("putObject", Object.class, cls, Object.class);
+                        z2 = true;
+                    } catch (Throwable th2) {
+                        Logger.getLogger(ilh.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th2.toString()));
+                    }
+                    e = z2;
+                    f = m(byte[].class);
+                    m(boolean[].class);
+                    a(boolean[].class);
+                    m(int[].class);
+                    a(int[].class);
+                    m(long[].class);
+                    a(long[].class);
+                    m(float[].class);
+                    a(float[].class);
+                    m(double[].class);
+                    a(double[].class);
+                    m(Object[].class);
+                    a(Object[].class);
+                    b2 = b();
+                    if (b2 != null && (z8fVar2 = c) != null) {
+                        z8fVar2.a.objectFieldOffset(b2);
+                    }
+                    g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
+                }
+                z2 = false;
+                e = z2;
+                f = m(byte[].class);
+                m(boolean[].class);
+                a(boolean[].class);
+                m(int[].class);
+                a(int[].class);
+                m(long[].class);
+                a(long[].class);
+                m(float[].class);
+                a(float[].class);
+                m(double[].class);
+                a(double[].class);
+                m(Object[].class);
+                a(Object[].class);
+                b2 = b();
+                if (b2 != null) {
+                    z8fVar2.a.objectFieldOffset(b2);
+                }
+                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
+            }
+        }
+        z = false;
+        d = z;
+        z8fVar = c;
+        if (z8fVar != null) {
+        }
+        z2 = false;
+        e = z2;
+        f = m(byte[].class);
+        m(boolean[].class);
+        a(boolean[].class);
+        m(int[].class);
+        a(int[].class);
+        m(long[].class);
+        a(long[].class);
+        m(float[].class);
+        a(float[].class);
+        m(double[].class);
+        a(double[].class);
+        m(Object[].class);
+        a(Object[].class);
+        b2 = b();
+        if (b2 != null) {
+        }
+        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
+    }
+
+    public static void a(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
+        }
+    }
+
+    public static Field b() {
+        Field field;
+        Field field2;
+        int i = dyg.a;
+        try {
+            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
+        } catch (Throwable unused) {
+            field = null;
+        }
+        if (field != null) {
+            return field;
+        }
+        try {
+            field2 = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field2 = null;
+        }
+        if (field2 == null || field2.getType() != Long.TYPE) {
+            return null;
+        }
+        return field2;
+    }
+
+    public static void c(Object obj, long j, byte b2) {
+        Unsafe unsafe = c.a;
+        long j2 = (-4) & j;
+        int i = unsafe.getInt(obj, j2);
+        int i2 = ((~((int) j)) & 3) << 3;
+        unsafe.putInt(obj, j2, (i & (~(ex7.d4 << i2))) | ((b2 & 255) << i2));
+    }
+
+    public static void d(Object obj, long j, byte b2) {
+        Unsafe unsafe = c.a;
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(ex7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static int e(Object obj, long j) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long f(Object obj, long j) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object g(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void h(Object obj, long j, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void i(Object obj, long j, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static /* bridge */ /* synthetic */ boolean j(Object obj, long j) {
+        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & ex7.d4)) != 0;
+    }
+
+    public static /* bridge */ /* synthetic */ boolean k(Object obj, long j) {
+        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & ex7.d4)) != 0;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static boolean l(Class cls) {
+        int i = dyg.a;
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
+        }
+    }
+
+    public static int m(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
+        }
+        return -1;
     }
 }

@@ -5,9 +5,9 @@ import android.graphics.RectF;
 import android.text.TextUtils;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class mz0 extends za4 {
+public final class mz0 extends ab4 {
     public final RectF o;
     public final Rect p;
     public final /* synthetic */ oz0 q;
@@ -20,7 +20,7 @@ public final class mz0 extends za4 {
         this.p = new Rect();
     }
 
-    @Override // za4
+    @Override // ab4
     public final int g(float f, float f2) {
         lz0 c;
         oz0 oz0Var = this.q;
@@ -41,7 +41,7 @@ public final class mz0 extends za4 {
         return 2;
     }
 
-    @Override // za4
+    @Override // ab4
     public final void h(ArrayList arrayList) {
         oz0 oz0Var = this.q;
         if (oz0Var.b) {
@@ -54,7 +54,7 @@ public final class mz0 extends za4 {
         }
     }
 
-    @Override // za4
+    @Override // ab4
     public final boolean k(int i, int i2) {
         if (i2 == 16) {
             oz0 oz0Var = this.q;
@@ -65,8 +65,9 @@ public final class mz0 extends za4 {
                     oz0Var.b();
                     return true;
                 }
+                byte b = 2;
                 if (i == 2) {
-                    oz0Var.g(nz0Var, new ao0((byte) 2));
+                    oz0Var.g(nz0Var, new ao0(b));
                     return true;
                 }
             }
@@ -74,7 +75,7 @@ public final class mz0 extends za4 {
         return false;
     }
 
-    @Override // za4
+    @Override // ab4
     public final void l(int i, v4 v4Var) {
         oz0 oz0Var = this.q;
         ArrayList<nz0> tabs = oz0Var.getTabs();
@@ -97,12 +98,12 @@ public final class mz0 extends za4 {
         if (i != 2) {
             rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(rect);
-            v4Var.j(TextUtils.isEmpty(b) ? ki6.M0(2131747382, null) : h50.k(new StringBuilder(ki6.M0(2131747382, null)), ", ", b));
+            v4Var.j(TextUtils.isEmpty(b) ? fj6.M0(2131747349, null) : h50.k(new StringBuilder(fj6.M0(2131747349, null)), ", ", b));
         } else {
             Rect bounds = c.l.getBounds();
             rect.set((int) (rectF.left + bounds.left), (int) (rectF.centerY() + bounds.top), (int) (rectF.left + bounds.right), (int) (rectF.centerY() + bounds.bottom));
             v4Var.h(rect);
-            v4Var.j(TextUtils.isEmpty(b) ? ki6.M0(2131751964, null) : h50.k(new StringBuilder(ki6.M0(2131751964, null)), ", ", b));
+            v4Var.j(TextUtils.isEmpty(b) ? fj6.M0(2131751964, null) : h50.k(new StringBuilder(fj6.M0(2131751964, null)), ", ", b));
         }
     }
 }

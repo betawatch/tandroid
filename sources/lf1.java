@@ -1,408 +1,173 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class lf1 extends sf1 {
-    public final byte i;
-    public final boolean j;
-    public final boolean k;
-    public List o;
-    public List p;
-    public byte q;
-    public byte r;
-    public boolean s;
-    public boolean t;
-    public byte u;
-    public byte v;
-    public boolean x;
-    public long y;
-    public static final int[] z = {11, 1, 3, 12, 14, 5, 7, 9};
-    public static final int[] A = {0, 4, 8, 12, 16, 20, 24, 28};
-    public static final int[] B = {-1, -16711936, -16776961, -16711681, -65536, -256, -65281};
-    public static final int[] C = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, yv7.B3, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, yv7.J3, 93, yv7.M3, yv7.R3, yv7.Y3, 97, 98, 99, 100, 101, yv7.m1, yv7.n1, yv7.o1, yv7.p1, yv7.q1, yv7.r1, yv7.s1, yv7.t1, yv7.u1, yv7.v1, yv7.w1, yv7.x1, yv7.y1, yv7.z1, yv7.A1, yv7.B1, yv7.C1, yv7.D1, yv7.E1, yv7.F1, yv7.G1, yv7.H3, yv7.V3, yv7.m3, 241, 9632};
-    public static final int[] D = {yv7.D2, yv7.F2, yv7.S2, yv7.U2, 8482, yv7.r2, yv7.s2, 9834, yv7.A3, 32, yv7.I3, yv7.C3, 234, yv7.N3, yv7.S3, yv7.Z3};
-    public static final int[] E = {yv7.W2, yv7.e3, yv7.o3, yv7.u3, yv7.w3, yv7.a4, 8216, yv7.q2, 42, 39, 8212, yv7.y2, 8480, 8226, 8220, 8221, yv7.V2, yv7.X2, yv7.c3, yv7.d3, yv7.f3, 203, yv7.K3, yv7.j3, yv7.k3, 239, yv7.p3, yv7.t3, yv7.X3, yv7.v3, yv7.A2, yv7.Q2};
-    public static final int[] F = {yv7.Y2, yv7.D3, yv7.i3, yv7.h3, yv7.L3, yv7.n3, yv7.Q3, yv7.q3, yv7.T3, 123, yv7.I1, 92, 94, 95, yv7.H1, yv7.J1, yv7.Z2, yv7.E3, yv7.r3, yv7.U3, yv7.z3, yv7.u2, yv7.t2, 9474, yv7.a3, yv7.F3, yv7.s3, yv7.W3, 9484, 9488, 9492, 9496};
-    public static final boolean[] G = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
-    public final z68 h = new z68();
-    public final ArrayList m = new ArrayList();
-    public kf1 n = new kf1(0, 4);
-    public int w = 0;
-    public final long l = 16000000;
-
-    public lf1(String str, int i) {
-        this.i = "application/x-mp4-cea-608".equals(str) ? (byte) 2 : (byte) 3;
-        if (i == 1) {
-            this.k = false;
-            this.j = false;
-        } else if (i == 2) {
-            this.k = true;
-            this.j = false;
-        } else if (i == 3) {
-            this.k = false;
-            this.j = true;
-        } else if (i != 4) {
-            cdg.g("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
-            this.k = false;
-            this.j = false;
-        } else {
-            this.k = true;
-            this.j = true;
-        }
-        l(0);
-        k();
-        this.x = true;
-        this.y = -9223372036854775807L;
-    }
-
-    @Override // sf1
-    public final u6g f() {
-        List list = this.o;
-        this.p = list;
-        list.getClass();
-        return new u6g(list);
-    }
-
-    @Override // sf1, rb3
-    public final void flush() {
-        super.flush();
-        this.o = null;
-        this.p = null;
-        l(0);
-        this.r = (byte) 4;
-        this.n.h = (byte) 4;
-        k();
-        this.s = false;
-        this.t = false;
-        this.u = (byte) 0;
-        this.v = (byte) 0;
-        this.w = 0;
-        this.x = true;
-        this.y = -9223372036854775807L;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:160:0x007b A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0082 A[SYNTHETIC] */
-    @Override // sf1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(qf1 qf1Var) {
-        boolean z2;
-        ByteBuffer byteBuffer = qf1Var.c;
-        byteBuffer.getClass();
-        byte[] array = byteBuffer.array();
-        int limit = byteBuffer.limit();
-        z68 z68Var = this.h;
-        z68Var.L(limit, array);
-        boolean z3 = false;
-        while (true) {
-            int a = z68Var.a();
-            byte b = this.i;
-            if (a < b) {
-                if (z3) {
-                    byte b2 = this.q;
-                    if (b2 == 1 || b2 == 3) {
-                        this.o = j();
-                        this.y = this.e;
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-            int A2 = b == 2 ? -4 : z68Var.A();
-            int A3 = z68Var.A();
-            int A4 = z68Var.A();
-            if ((A2 & 2) == 0 && (A2 & 1) == this.j) {
-                byte b3 = (byte) (A3 & yv7.K1);
-                byte b4 = (byte) (A4 & yv7.K1);
-                if (b3 != 0 || b4 != 0) {
-                    boolean z4 = this.s;
-                    if ((A2 & 4) == 4) {
-                        boolean[] zArr = G;
-                        if (zArr[A3] && zArr[A4]) {
-                            z2 = true;
-                            this.s = z2;
-                            if (z2 || (b3 & 240) != 16) {
-                                this.t = false;
-                            } else if (this.t && this.u == b3 && this.v == b4) {
-                                this.t = false;
-                            } else {
-                                this.t = true;
-                                this.u = b3;
-                                this.v = b4;
-                            }
-                            if (!z2) {
-                                if (1 <= b3 && b3 <= 15) {
-                                    this.x = false;
-                                } else if ((b3 & 246) == 20) {
-                                    if (b4 != 32 && b4 != 47) {
-                                        switch (b4) {
-                                            default:
-                                                switch (b4) {
-                                                    case 42:
-                                                    case 43:
-                                                        this.x = false;
-                                                        break;
-                                                }
-                                            case 37:
-                                            case 38:
-                                            case 39:
-                                                this.x = true;
-                                                break;
-                                        }
-                                    }
-                                    this.x = true;
-                                }
-                                if (this.x) {
-                                    int i = b3 & 224;
-                                    if (i == 0) {
-                                        this.w = (b3 >> 3) & 1;
-                                    }
-                                    if (this.w == this.k) {
-                                        if (i == 0) {
-                                            int i2 = b3 & 247;
-                                            if (i2 == 17 && (b4 & 240) == 48) {
-                                                this.n.a((char) D[b4 & 15]);
-                                            } else {
-                                                int i3 = b3 & 246;
-                                                if (i3 == 18 && (b4 & 224) == 32) {
-                                                    this.n.b();
-                                                    int i4 = b4 & 31;
-                                                    this.n.a((char) ((b3 & 1) == 0 ? E[i4] : F[i4]));
-                                                } else if (i2 == 17 && (b4 & 240) == 32) {
-                                                    this.n.a(' ');
-                                                    boolean z5 = (b4 & 1) == 1;
-                                                    kf1 kf1Var = this.n;
-                                                    kf1Var.a.add(new jf1((b4 >> 1) & 7, kf1Var.c.length(), z5));
-                                                } else if ((b3 & 240) == 16 && (b4 & 192) == 64) {
-                                                    int i5 = z[b3 & 7];
-                                                    if ((b4 & 32) != 0) {
-                                                        i5++;
-                                                    }
-                                                    kf1 kf1Var2 = this.n;
-                                                    if (i5 != kf1Var2.d) {
-                                                        if (this.q != 1 && !kf1Var2.e()) {
-                                                            kf1 kf1Var3 = new kf1(this.q, this.r);
-                                                            this.n = kf1Var3;
-                                                            this.m.add(kf1Var3);
-                                                        }
-                                                        kf1Var2 = this.n;
-                                                        kf1Var2.d = i5;
-                                                    }
-                                                    boolean z6 = (b4 & 16) == 16;
-                                                    boolean z7 = (b4 & 1) == 1;
-                                                    int i6 = (b4 >> 1) & 7;
-                                                    kf1Var2.a.add(new jf1(z6 ? 8 : i6, kf1Var2.c.length(), z7));
-                                                    if (z6) {
-                                                        this.n.e = A[i6];
-                                                    }
-                                                } else if (i2 == 23 && b4 >= 33 && b4 <= 35) {
-                                                    this.n.f = b4 - 32;
-                                                } else if (i3 == 20 && (b4 & 240) == 32) {
-                                                    if (b4 == 32) {
-                                                        l(2);
-                                                    } else if (b4 != 41) {
-                                                        switch (b4) {
-                                                            case 37:
-                                                                l(1);
-                                                                this.r = (byte) 2;
-                                                                this.n.h = (byte) 2;
-                                                                break;
-                                                            case 38:
-                                                                l(1);
-                                                                this.r = (byte) 3;
-                                                                this.n.h = (byte) 3;
-                                                                break;
-                                                            case 39:
-                                                                l(1);
-                                                                this.r = (byte) 4;
-                                                                this.n.h = (byte) 4;
-                                                                break;
-                                                            default:
-                                                                byte b5 = this.q;
-                                                                if (b5 != 0) {
-                                                                    if (b4 == 33) {
-                                                                        this.n.b();
-                                                                        break;
-                                                                    } else {
-                                                                        switch (b4) {
-                                                                            case 44:
-                                                                                this.o = Collections.EMPTY_LIST;
-                                                                                if (b5 == 1 || b5 == 3) {
-                                                                                    k();
-                                                                                    break;
-                                                                                }
-                                                                            case 45:
-                                                                                if (b5 == 1 && !this.n.e()) {
-                                                                                    kf1 kf1Var4 = this.n;
-                                                                                    ArrayList arrayList = kf1Var4.b;
-                                                                                    arrayList.add(kf1Var4.d());
-                                                                                    kf1Var4.c.setLength(0);
-                                                                                    kf1Var4.a.clear();
-                                                                                    int min = Math.min((int) kf1Var4.h, kf1Var4.d);
-                                                                                    while (arrayList.size() >= min) {
-                                                                                        arrayList.remove(0);
-                                                                                    }
-                                                                                    break;
-                                                                                }
-                                                                                break;
-                                                                            case 46:
-                                                                                k();
-                                                                                break;
-                                                                            case 47:
-                                                                                this.o = j();
-                                                                                k();
-                                                                                break;
-                                                                        }
-                                                                    }
-                                                                }
-                                                                break;
-                                                        }
-                                                    } else {
-                                                        l(3);
-                                                    }
-                                                }
-                                            }
-                                        } else {
-                                            kf1 kf1Var5 = this.n;
-                                            int[] iArr = C;
-                                            kf1Var5.a((char) iArr[(b3 & Byte.MAX_VALUE) - 32]);
-                                            if ((b4 & 224) != 0) {
-                                                this.n.a((char) iArr[(b4 & Byte.MAX_VALUE) - 32]);
-                                            }
-                                        }
-                                        z3 = true;
-                                    }
-                                }
-                            } else if (z4) {
-                                k();
-                                z3 = true;
-                            }
-                        }
-                    }
-                    z2 = false;
-                    this.s = z2;
-                    if (z2) {
-                    }
-                    this.t = false;
-                    if (!z2) {
-                    }
-                }
-            }
-        }
-    }
-
-    @Override // rb3
-    public final String getName() {
-        return "Cea608Decoder";
-    }
-
-    @Override // sf1, rb3
-    /* renamed from: h */
-    public final umb c() {
-        umb umbVar;
-        umb c = super.c();
-        if (c != null) {
-            return c;
-        }
-        long j = this.l;
-        if (j == -9223372036854775807L) {
-            return null;
-        }
-        long j2 = this.y;
-        if (j2 == -9223372036854775807L || this.e - j2 < j || (umbVar = (umb) this.b.pollFirst()) == null) {
-            return null;
-        }
-        this.o = Collections.EMPTY_LIST;
-        this.y = -9223372036854775807L;
-        u6g f = f();
-        long j3 = this.e;
-        umbVar.timeUs = j3;
-        umbVar.a = f;
-        umbVar.b = j3;
-        return umbVar;
-    }
-
-    @Override // sf1
-    public final boolean i() {
-        return this.o != this.p;
-    }
-
-    public final ArrayList j() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        ArrayList arrayList2 = new ArrayList(size);
-        int i = 2;
-        for (int i2 = 0; i2 < size; i2++) {
-            j63 c = ((kf1) arrayList.get(i2)).c(TLObject.FLAG_31);
-            arrayList2.add(c);
-            if (c != null) {
-                i = Math.min(i, c.i);
-            }
-        }
-        ArrayList arrayList3 = new ArrayList(size);
-        for (int i3 = 0; i3 < size; i3++) {
-            j63 j63Var = (j63) arrayList2.get(i3);
-            if (j63Var != null) {
-                if (j63Var.i != i) {
-                    j63Var = ((kf1) arrayList.get(i3)).c(i);
-                    j63Var.getClass();
-                }
-                arrayList3.add(j63Var);
-            }
-        }
-        return arrayList3;
-    }
-
-    public final void k() {
-        kf1 kf1Var = this.n;
-        kf1Var.g = this.q;
-        kf1Var.a.clear();
-        kf1Var.b.clear();
-        kf1Var.c.setLength(0);
-        kf1Var.d = 15;
-        kf1Var.e = 0;
-        kf1Var.f = 0;
-        ArrayList arrayList = this.m;
-        arrayList.clear();
-        arrayList.add(this.n);
-    }
+public final class lf1 {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final StringBuilder c;
+    public int d;
+    public int e;
+    public int f;
+    public byte g;
+    public byte h;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void l(int i) {
-        byte b = this.q;
-        if (b == i) {
-            return;
-        }
-        this.q = i;
-        if (i != 3) {
-            k();
-            if (b == 3 || i == 1 || i == 0) {
-                this.o = Collections.EMPTY_LIST;
-                return;
-            }
-            return;
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.m;
-            if (i2 >= arrayList.size()) {
-                return;
-            }
-            ((kf1) arrayList.get(i2)).g = i;
-            i2++;
+    public lf1(int i, int i2) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        StringBuilder sb = new StringBuilder();
+        this.c = sb;
+        this.g = i;
+        arrayList.clear();
+        arrayList2.clear();
+        sb.setLength(0);
+        this.d = 15;
+        this.e = 0;
+        this.f = 0;
+        this.h = i2;
+    }
+
+    public final void a(char c) {
+        StringBuilder sb = this.c;
+        if (sb.length() < 32) {
+            sb.append(c);
         }
     }
 
-    @Override // sf1, rb3
-    public final void release() {
+    public final void b() {
+        StringBuilder sb = this.c;
+        int length = sb.length();
+        if (length > 0) {
+            sb.delete(length - 1, length);
+            ArrayList arrayList = this.a;
+            for (int size = arrayList.size() - 1; size >= 0; size--) {
+                kf1 kf1Var = (kf1) arrayList.get(size);
+                int i = kf1Var.c;
+                if (i != length) {
+                    return;
+                }
+                kf1Var.c = i - 1;
+            }
+        }
+    }
+
+    public final k63 c(int i) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i2 >= arrayList.size()) {
+                break;
+            }
+            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
+            spannableStringBuilder.append('\n');
+            i2++;
+        }
+        spannableStringBuilder.append((CharSequence) d());
+        if (spannableStringBuilder.length() == 0) {
+            return null;
+        }
+        int i3 = this.e + this.f;
+        int length = (32 - i3) - spannableStringBuilder.length();
+        int i4 = i3 - length;
+        int i5 = i;
+        if (i5 == Integer.MIN_VALUE) {
+            i5 = (this.g != 2 || (Math.abs(i4) >= 3 && length >= 0)) ? (this.g != 2 || i4 <= 0) ? 0 : 2 : 1;
+        }
+        float B = i5 != 1 ? i5 != 2 ? h50.B(i3, 32.0f, 0.8f, 0.1f) : h50.B(32 - length, 32.0f, 0.8f, 0.1f) : 0.5f;
+        int i6 = this.d;
+        if (i6 > 7) {
+            i6 -= 17;
+        } else if (this.g == 1) {
+            i6 -= this.h - 1;
+        }
+        return new k63(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, TLObject.FLAG_31, B, i5, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+    }
+
+    public final SpannableString d() {
+        int i;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
+        int length = spannableStringBuilder.length();
+        int i2 = -1;
+        int i3 = -1;
+        int i4 = -1;
+        int i5 = -1;
+        int i6 = 0;
+        int i7 = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i6 >= arrayList.size()) {
+                break;
+            }
+            kf1 kf1Var = (kf1) arrayList.get(i6);
+            boolean z2 = kf1Var.b;
+            int i8 = kf1Var.a;
+            if (i8 != 8) {
+                if (i8 == 7) {
+                    z = true;
+                } else {
+                    i5 = mf1.B[i8];
+                    z = false;
+                }
+            }
+            int i9 = kf1Var.c;
+            i6++;
+            if (i9 != (i6 < arrayList.size() ? ((kf1) arrayList.get(i6)).c : length)) {
+                if (i2 == -1) {
+                    i = 33;
+                    if (z2) {
+                        i2 = i9;
+                    }
+                } else if (z2) {
+                    i = 33;
+                } else {
+                    i = 33;
+                    spannableStringBuilder.setSpan(new UnderlineSpan(), i2, i9, 33);
+                    i2 = -1;
+                }
+                if (i3 != -1) {
+                    if (!z) {
+                        spannableStringBuilder.setSpan(new StyleSpan(2), i3, i9, i);
+                        i3 = -1;
+                    }
+                } else if (z) {
+                    i3 = i9;
+                }
+                if (i5 != i4) {
+                    if (i4 != -1) {
+                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, i9, 33);
+                    }
+                    i4 = i5;
+                    i7 = i9;
+                }
+            }
+        }
+        if (i2 != -1 && i2 != length) {
+            spannableStringBuilder.setSpan(new UnderlineSpan(), i2, length, 33);
+        }
+        if (i3 != -1 && i3 != length) {
+            spannableStringBuilder.setSpan(new StyleSpan(2), i3, length, 33);
+        }
+        if (i7 != length && i4 != -1) {
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, length, 33);
+        }
+        return new SpannableString(spannableStringBuilder);
+    }
+
+    public final boolean e() {
+        return this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0;
     }
 }

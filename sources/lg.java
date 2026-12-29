@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lg implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d8f b;
+    public final /* synthetic */ ubf b;
     public final /* synthetic */ long c;
 
-    public /* synthetic */ lg(d8f d8fVar, long j, byte b) {
+    public /* synthetic */ lg(ubf ubfVar, long j, byte b) {
         this.a = b;
-        this.b = d8fVar;
+        this.b = ubfVar;
         this.c = j;
     }
 
@@ -17,13 +17,13 @@ public final /* synthetic */ class lg implements Runnable {
     public final void run() {
         byte b = this.a;
         long j = this.c;
-        d8f d8fVar = this.b;
+        ubf ubfVar = this.b;
         switch (b) {
             case 0:
-                d8fVar.a(Long.valueOf(j));
+                ubfVar.a(Long.valueOf(j));
                 break;
             default:
-                d8fVar.a(Long.valueOf(j));
+                ubfVar.a(Long.valueOf(j));
                 break;
         }
     }

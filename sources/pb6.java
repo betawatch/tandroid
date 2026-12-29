@@ -1,76 +1,302 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.nio.BufferOverflowException;
+import java.nio.ByteBuffer;
+import java.nio.ReadOnlyBufferException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class pb6 {
-    public xt2 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
+    public ByteBuffer a;
 
-    public final void a() {
-        boolean z = this.d;
-        xt2 xt2Var = this.a;
-        this.c = z ? xt2Var.f() : xt2Var.j();
+    public static int a(CharSequence charSequence) {
+        int length = charSequence.length();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < length && charSequence.charAt(i2) < 128) {
+            i2++;
+        }
+        int i3 = length;
+        while (true) {
+            if (i2 >= length) {
+                break;
+            }
+            char charAt = charSequence.charAt(i2);
+            if (charAt < 2048) {
+                i3 += (127 - charAt) >>> 31;
+                i2++;
+            } else {
+                int length2 = charSequence.length();
+                while (i2 < length2) {
+                    char charAt2 = charSequence.charAt(i2);
+                    if (charAt2 < 2048) {
+                        i += (127 - charAt2) >>> 31;
+                    } else {
+                        i += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(charSequence, i2) < 65536) {
+                                StringBuilder sb = new StringBuilder(39);
+                                sb.append("Unpaired surrogate at index ");
+                                sb.append(i2);
+                                throw new IllegalArgumentException(sb.toString());
+                            }
+                            i2++;
+                        }
+                    }
+                    i2++;
+                }
+                i3 += i;
+            }
+        }
+        if (i3 >= length) {
+            return i3;
+        }
+        StringBuilder sb2 = new StringBuilder(54);
+        sb2.append("UTF-8 length does not fit in int: ");
+        sb2.append(i3 + 4294967296L);
+        throw new IllegalArgumentException(sb2.toString());
     }
 
-    public final void b(int i, View view) {
-        xt2 xt2Var = this.a;
-        int k = Integer.MIN_VALUE == xt2Var.a ? 0 : xt2Var.k() - xt2Var.a;
-        if (k >= 0) {
-            boolean z = this.d;
-            xt2 xt2Var2 = this.a;
-            if (z) {
-                int a = xt2Var2.a(view);
-                xt2 xt2Var3 = this.a;
-                this.c = (Integer.MIN_VALUE != xt2Var3.a ? xt2Var3.k() - xt2Var3.a : 0) + a;
-            } else {
-                this.c = xt2Var2.d(view);
+    public static int f(int i, String str) {
+        int k = k(i);
+        int a = a(str);
+        return l(a) + a + k;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v15 */
+    public static void h(CharSequence charSequence, ByteBuffer byteBuffer) {
+        int i;
+        char charAt;
+        if (byteBuffer.isReadOnly()) {
+            throw new ReadOnlyBufferException();
+        }
+        char c = 57343;
+        int i2 = 0;
+        if (!byteBuffer.hasArray()) {
+            int length = charSequence.length();
+            while (i2 < length) {
+                char charAt2 = charSequence.charAt(i2);
+                char c2 = charAt2;
+                if (charAt2 >= 128) {
+                    if (charAt2 < 2048) {
+                        byteBuffer.put((byte) ((charAt2 >>> 6) | 960));
+                    } else {
+                        if (charAt2 >= 55296 && 57343 >= charAt2) {
+                            int i3 = i2 + 1;
+                            if (i3 != charSequence.length()) {
+                                char charAt3 = charSequence.charAt(i3);
+                                if (Character.isSurrogatePair(charAt2, charAt3)) {
+                                    int codePoint = Character.toCodePoint(charAt2, charAt3);
+                                    byteBuffer.put((byte) ((codePoint >>> 18) | 240));
+                                    byteBuffer.put((byte) (((codePoint >>> 12) & 63) | 128));
+                                    byteBuffer.put((byte) (((codePoint >>> 6) & 63) | 128));
+                                    byteBuffer.put((byte) ((codePoint & 63) | 128));
+                                    i2 = i3;
+                                    i2++;
+                                } else {
+                                    i2 = i3;
+                                }
+                            }
+                            i3g.d(39, i2 - 1, "Unpaired surrogate at index ");
+                            return;
+                        }
+                        byteBuffer.put((byte) ((charAt2 >>> '\f') | 480));
+                        byteBuffer.put((byte) (((charAt2 >>> 6) & 63) | 128));
+                    }
+                    c2 = (charAt2 & '?') | 128;
+                }
+                byteBuffer.put((byte) c2);
+                i2++;
             }
-            this.b = i;
             return;
         }
-        this.b = i;
-        boolean z2 = this.d;
-        xt2 xt2Var4 = this.a;
-        if (!z2) {
-            int d = xt2Var4.d(view);
-            int j = d - this.a.j();
-            this.c = d;
-            if (j > 0) {
-                int f = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
-                if (f < 0) {
-                    this.c -= Math.min(j, -f);
-                    return;
+        try {
+            byte[] array = byteBuffer.array();
+            int arrayOffset = byteBuffer.arrayOffset() + byteBuffer.position();
+            int remaining = byteBuffer.remaining();
+            int length2 = charSequence.length();
+            int i4 = remaining + arrayOffset;
+            while (i2 < length2) {
+                int i5 = i2 + arrayOffset;
+                if (i5 >= i4 || (charAt = charSequence.charAt(i2)) >= 128) {
+                    break;
                 }
+                array[i5] = (byte) charAt;
+                i2++;
+            }
+            if (i2 == length2) {
+                i = arrayOffset + length2;
+            } else {
+                i = arrayOffset + i2;
+                while (i2 < length2) {
+                    char charAt4 = charSequence.charAt(i2);
+                    if (charAt4 < 128 && i < i4) {
+                        array[i] = (byte) charAt4;
+                        i++;
+                    } else if (charAt4 < 2048 && i <= i4 - 2) {
+                        int i6 = i + 1;
+                        array[i] = (byte) ((charAt4 >>> 6) | 960);
+                        i += 2;
+                        array[i6] = (byte) ((charAt4 & '?') | 128);
+                    } else {
+                        if ((charAt4 >= 55296 && c >= charAt4) || i > i4 - 3) {
+                            if (i > i4 - 4) {
+                                StringBuilder sb = new StringBuilder(37);
+                                sb.append("Failed writing ");
+                                sb.append(charAt4);
+                                sb.append(" at index ");
+                                sb.append(i);
+                                throw new ArrayIndexOutOfBoundsException(sb.toString());
+                            }
+                            int i7 = i2 + 1;
+                            if (i7 != charSequence.length()) {
+                                char charAt5 = charSequence.charAt(i7);
+                                if (Character.isSurrogatePair(charAt4, charAt5)) {
+                                    int codePoint2 = Character.toCodePoint(charAt4, charAt5);
+                                    array[i] = (byte) ((codePoint2 >>> 18) | 240);
+                                    array[i + 1] = (byte) (((codePoint2 >>> 12) & 63) | 128);
+                                    int i8 = i + 3;
+                                    array[i + 2] = (byte) (((codePoint2 >>> 6) & 63) | 128);
+                                    i += 4;
+                                    array[i8] = (byte) ((codePoint2 & 63) | 128);
+                                    i2 = i7;
+                                } else {
+                                    i2 = i7;
+                                }
+                            }
+                            StringBuilder sb2 = new StringBuilder(39);
+                            sb2.append("Unpaired surrogate at index ");
+                            sb2.append(i2 - 1);
+                            throw new IllegalArgumentException(sb2.toString());
+                        }
+                        array[i] = (byte) ((charAt4 >>> '\f') | 480);
+                        int i9 = i + 2;
+                        array[i + 1] = (byte) (((charAt4 >>> 6) & 63) | 128);
+                        i += 3;
+                        array[i9] = (byte) ((charAt4 & '?') | 128);
+                    }
+                    i2++;
+                    c = 57343;
+                }
+            }
+            byteBuffer.position(i - byteBuffer.arrayOffset());
+        } catch (ArrayIndexOutOfBoundsException e) {
+            BufferOverflowException bufferOverflowException = new BufferOverflowException();
+            bufferOverflowException.initCause(e);
+            throw bufferOverflowException;
+        }
+    }
+
+    public static int j(long j) {
+        if (((-128) & j) == 0) {
+            return 1;
+        }
+        if (((-16384) & j) == 0) {
+            return 2;
+        }
+        if (((-2097152) & j) == 0) {
+            return 3;
+        }
+        if (((-268435456) & j) == 0) {
+            return 4;
+        }
+        if (((-34359738368L) & j) == 0) {
+            return 5;
+        }
+        if (((-4398046511104L) & j) == 0) {
+            return 6;
+        }
+        if (((-562949953421312L) & j) == 0) {
+            return 7;
+        }
+        if (((-72057594037927936L) & j) == 0) {
+            return 8;
+        }
+        return (j & Long.MIN_VALUE) == 0 ? 9 : 10;
+    }
+
+    public static int k(int i) {
+        return l(i << 3);
+    }
+
+    public static int l(int i) {
+        if ((i & (-128)) == 0) {
+            return 1;
+        }
+        if ((i & (-16384)) == 0) {
+            return 2;
+        }
+        if (((-2097152) & i) == 0) {
+            return 3;
+        }
+        return (i & (-268435456)) == 0 ? 4 : 5;
+    }
+
+    public final void b(int i, String str) {
+        ByteBuffer byteBuffer = this.a;
+        g(i, 2);
+        try {
+            int l = l(str.length());
+            if (l != l(str.length() * 3)) {
+                e(a(str));
+                h(str, byteBuffer);
                 return;
             }
-            return;
-        }
-        int f2 = (xt2Var4.f() - k) - this.a.a(view);
-        this.c = this.a.f() - f2;
-        if (f2 > 0) {
-            int b = this.c - this.a.b(view);
-            int j2 = this.a.j();
-            int min = b - (Math.min(this.a.d(view) - j2, 0) + j2);
-            if (min < 0) {
-                this.c = Math.min(f2, -min) + this.c;
+            int position = byteBuffer.position();
+            if (byteBuffer.remaining() < l) {
+                throw new rm2(position + l, byteBuffer.limit());
             }
+            byteBuffer.position(position + l);
+            h(str, byteBuffer);
+            int position2 = byteBuffer.position();
+            byteBuffer.position(position);
+            e((position2 - position) - l);
+            byteBuffer.position(position2);
+        } catch (BufferOverflowException e) {
+            rm2 rm2Var = new rm2(byteBuffer.position(), byteBuffer.limit());
+            rm2Var.initCause(e);
+            throw rm2Var;
         }
     }
 
-    public final void c() {
-        this.b = -1;
-        this.c = TLObject.FLAG_31;
-        this.d = false;
-        this.e = false;
+    public final void c(int i, byte[] bArr) {
+        g(i, 2);
+        e(bArr.length);
+        int length = bArr.length;
+        ByteBuffer byteBuffer = this.a;
+        if (byteBuffer.remaining() < length) {
+            throw new rm2(byteBuffer.position(), byteBuffer.limit());
+        }
+        byteBuffer.put(bArr, 0, length);
     }
 
-    public final String toString() {
-        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
+    public final void d(int i) {
+        byte b = (byte) i;
+        ByteBuffer byteBuffer = this.a;
+        if (!byteBuffer.hasRemaining()) {
+            throw new rm2(byteBuffer.position(), byteBuffer.limit());
+        }
+        byteBuffer.put(b);
+    }
+
+    public final void e(int i) {
+        while ((i & (-128)) != 0) {
+            d((i & ex7.K1) | 128);
+            i >>>= 7;
+        }
+        d(i);
+    }
+
+    public final void g(int i, int i2) {
+        e((i << 3) | i2);
+    }
+
+    public final void i(long j) {
+        while (((-128) & j) != 0) {
+            d((((int) j) & ex7.K1) | 128);
+            j >>>= 7;
+        }
+        d((int) j);
     }
 }

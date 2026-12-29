@@ -1,37 +1,32 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qe8 implements Runnable {
+public final /* synthetic */ class qe8 implements NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ qe8(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int i, byte b) {
+    public /* synthetic */ qe8(PeerConnection peerConnection, boolean z, byte b) {
         this.a = b;
-        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.c = i;
+        this.b = peerConnection;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        boolean z = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    break;
-                }
+                peerConnection.lambda$setAudioRecording$11(z);
                 break;
             default:
-                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(i);
-                    break;
-                }
+                peerConnection.lambda$setAudioPlayout$10(z);
                 break;
         }
     }

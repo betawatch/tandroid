@@ -1,77 +1,53 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class wv7 extends ArrayList {
-    public HashSet a;
+public final class wv7 extends re3 {
+    public final /* synthetic */ yv7 F;
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        if (this.a.add(obj)) {
-            return super.add(obj);
-        }
-        return false;
+    public wv7(yv7 yv7Var) {
+        this.F = yv7Var;
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        Iterator it = collection.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            if (add(it.next())) {
-                z = true;
-            }
-        }
-        return z;
+    @Override // re3
+    public final long K(long j, long j2, long j3) {
+        return (j > 0 ? 150L : 0L) + ((j2 > 0 || j3 > 0) ? 150L : 0L);
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final void clear() {
-        this.a.clear();
-        super.clear();
+    @Override // re3
+    public final long L() {
+        return 150L;
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.a.contains(obj);
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        if (this.a.remove(obj)) {
-            return super.remove(obj);
-        }
-        return false;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        if (this.a.add(obj)) {
-            super.add(i, obj);
+    @Override // re3
+    public final void M() {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
         }
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        Object remove = super.remove(i);
-        if (remove != null) {
-            this.a.remove(remove);
+    @Override // re3
+    public final void O() {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
         }
-        return remove;
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    @Override // re3
+    public final void P(ci9 ci9Var) {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
+        }
+    }
+
+    @Override // re3
+    public final void Q() {
+        xa xaVar = this.F.a;
+        if (xaVar != null) {
+            xaVar.invalidate();
+        }
     }
 }

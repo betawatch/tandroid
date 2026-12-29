@@ -2,35 +2,38 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class zpd extends TLMethod {
-    public b9c bot;
-    public int commission_permille;
-    public int duration_months;
+    public TLRPC.PeerColor color;
     public int flags;
+    public boolean for_profile;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return kqc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "bots.updateStarRefProgram";
+        return "account.updateColor";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2005621427);
-        outputSerializedData.writeInt32(this.flags);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.commission_permille);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.duration_months);
+        outputSerializedData.writeInt32(1749885262);
+        int flag = TLObject.setFlag(this.flags, 2, this.for_profile);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 4, this.color != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.color.serializeToStream(outputSerializedData);
         }
     }
 }

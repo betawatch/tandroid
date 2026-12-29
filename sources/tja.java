@@ -1,34 +1,63 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class tja extends c3f {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class tja {
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
     static {
-        c3f.h(new tja());
+        String str = lbf.a;
+        d = "0";
+        e = "1";
+        f = "2";
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((uja) view).set(d3fVar.A);
+    public tja(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
+        }
+        wyh.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
     }
 
-    @Override // c3f
-    public final boolean c(d3f d3fVar, d3f d3fVar2) {
-        return d3fVar.A == d3fVar2.A;
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
     }
 
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new uja(context, wieVar);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof tja)) {
+            return false;
+        }
+        tja tjaVar = (tja) obj;
+        return this.a == tjaVar.a && Objects.equals(this.b, tjaVar.b);
     }
 
-    @Override // c3f
-    public final boolean e(d3f d3fVar, d3f d3fVar2) {
-        return d3fVar.d == d3fVar2.d;
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), this.b);
+    }
+
+    public tja(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

@@ -1,28 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t72 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class t72 implements z52, re, an7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o82 b;
+    public final /* synthetic */ ubf b;
 
-    public /* synthetic */ t72(o82 o82Var, byte b) {
+    public /* synthetic */ t72(ubf ubfVar, byte b) {
         this.a = b;
-        this.b = o82Var;
+        this.b = ubfVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // an7
+    public final void a(String str) {
+        this.b.a(str);
+    }
+
+    @Override // z52
+    public final void c(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        this.b.a(new kr8(messageMedia));
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
-        o82 o82Var = this.b;
+        ubf ubfVar = this.b;
         switch (b) {
-            case 0:
-                o82Var.T.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+            case 1:
+                if (ubfVar != null) {
+                    ubfVar.a(Boolean.FALSE);
+                    break;
+                }
                 break;
             default:
-                o82Var.T.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ubfVar.a(zeVar.h(i, true, true));
                 break;
         }
     }

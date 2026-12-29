@@ -1,74 +1,61 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.os.Parcel;
-import android.os.ResultReceiver;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class m43 {
-    public static final h43 a = new h43();
-    public static final Set b;
-    public static final boolean c;
-    public static final /* synthetic */ int d = 0;
+public final /* synthetic */ class m43 implements vw4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    static {
-        Set set;
-        Integer[] numArr = {7, 20};
-        int length = numArr.length;
-        if (length == 0) {
-            set = f64.a;
-        } else if (length != 1) {
-            set = new LinkedHashSet(pr6.b(numArr.length));
-            for (Integer num : numArr) {
-                set.add(num);
-            }
-        } else {
-            set = Collections.singleton(numArr[0]);
-            set.getClass();
-        }
-        b = set;
-        c = true;
+    public /* synthetic */ m43(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
-        resultReceiver.getClass();
-        intent.putExtra("TYPE", str);
-        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
-        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
-        intent.setFlags(65536);
-    }
-
-    public static boolean b(Bundle bundle, kx4 kx4Var, Executor executor, c43 c43Var, CancellationSignal cancellationSignal) {
-        executor.getClass();
-        c43Var.getClass();
-        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
-            return false;
+    @Override // vw4
+    public final Object invoke() {
+        String[] names;
+        byte b = this.a;
+        a8f a8fVar = a8f.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ((xw4) obj2).invoke(((mi9) obj).a);
+                return a8fVar;
+            case 1:
+                ((xw4) obj2).invoke(((mi9) obj).a);
+                return a8fVar;
+            default:
+                oia oiaVar = (oia) obj2;
+                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                sgg.a((n36) obj, oiaVar);
+                int f = oiaVar.f();
+                for (int i = 0; i < f; i++) {
+                    List h = oiaVar.h(i);
+                    ArrayList arrayList = new ArrayList();
+                    for (Object obj3 : h) {
+                        if (obj3 instanceof w36) {
+                            arrayList.add(obj3);
+                        }
+                    }
+                    w36 w36Var = (w36) (arrayList.size() == 1 ? arrayList.get(0) : null);
+                    if (w36Var != null && (names = w36Var.names()) != null) {
+                        for (String str : names) {
+                            String str2 = vy5.a(oiaVar.e(), qia.c) ? "enum value" : "property";
+                            if (linkedHashMap.containsKey(str)) {
+                                throw new v36("The suggested name '" + str + "' for " + str2 + ' ' + oiaVar.g(i) + " is already one of the names for " + str2 + ' ' + oiaVar.g(((Number) ws6.a(linkedHashMap, str)).intValue()) + " in " + oiaVar);
+                            }
+                            linkedHashMap.put(str, Integer.valueOf(i));
+                        }
+                    }
+                }
+                return linkedHashMap.isEmpty() ? e64.a : linkedHashMap;
         }
-        Object invoke = kx4Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (a53.a(cancellationSignal)) {
-            return true;
-        }
-        executor.execute(new yw2((Object) c43Var, invoke, (byte) 18));
-        return true;
-    }
-
-    public static ResultReceiver c(ResultReceiver resultReceiver) {
-        Parcel obtain = Parcel.obtain();
-        obtain.getClass();
-        resultReceiver.getClass();
-        resultReceiver.writeToParcel(obtain, 0);
-        obtain.setDataPosition(0);
-        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
-        obtain.recycle();
-        return resultReceiver2;
     }
 }

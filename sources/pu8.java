@@ -1,87 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class pu8 extends FrameLayout {
-    public float a;
-    public final ou8 b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public boolean e;
-    public boolean f;
+public final class pu8 extends ys {
+    public b5b e;
+    public Paint f;
     public float h;
-    public float n;
-    public TLRPC.Document r;
-    public boolean s;
-    public final /* synthetic */ ft8 w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pu8(ft8 ft8Var, Context context) {
-        super(context);
-        this.w = ft8Var;
-        this.f = true;
-        ou8 ou8Var = new ou8(this, context);
-        this.b = ou8Var;
-        ImageReceiver imageReceiver = new ImageReceiver(ou8Var);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(ou8Var);
-        this.d = imageReceiver2;
-        imageReceiver.x0 = false;
-        imageReceiver2.x0 = false;
-        setClipChildren(false);
-        addView(ou8Var, nqh.e(-1, -2, 21));
-    }
-
-    public final void a(boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.e;
-        ou8 ou8Var = this.b;
-        if (z4 != z2) {
-            this.e = z2;
-            if (!z3) {
-                this.h = z2 ? 1.0f : 0.0f;
-            }
-            ou8Var.invalidate();
-        }
-        if (this.f != z) {
-            this.f = z;
-            if (!z3) {
-                this.n = z ? 1.0f : 0.0f;
-            }
-            ou8Var.invalidate();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.H();
-        this.d.H();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.J();
-        this.d.J();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = (int) (this.w.v3 * 0.6f);
-        ou8 ou8Var = this.b;
-        ViewGroup.LayoutParams layoutParams = ou8Var.getLayoutParams();
-        ViewGroup.LayoutParams layoutParams2 = ou8Var.getLayoutParams();
-        int M = i3 - nm.M(16.0f);
-        layoutParams2.height = M;
-        layoutParams.width = M;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), TLObject.FLAG_30));
+    @Override // ys, android.view.View
+    public final void draw(Canvas canvas) {
+        int M = nm.M(10.0f);
+        b5b b5bVar = this.e;
+        b5bVar.c.set(nm.M(5.0f), nm.M(5.0f), getMeasuredWidth() - nm.M(5.0f), getMeasuredHeight() - nm.M(5.0f));
+        float f = -M;
+        b5bVar.a.set(f, f, getWidth() + M, getHeight() + M);
+        canvas.save();
+        float f2 = 1.0f - this.h;
+        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        b5bVar.d(canvas);
+        canvas.restore();
+        invalidate();
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), this.f);
+        super.draw(canvas);
     }
 }

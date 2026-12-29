@@ -2,13 +2,13 @@
 
 import java.nio.ShortBuffer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public interface k50 {
-    public static final k4i i = new k4i(19);
-    public static final k4i j = new k4i(29);
-    public static final g8h k = new g8h();
-    public static final gn7 l = new gn7();
+    public static final d8i i = new d8i(19);
+    public static final d8i j = new d8i(29);
+    public static final ach k = new ach();
+    public static final lo7 l = new lo7();
 
     int F1(int i2, int i3, int i4);
 

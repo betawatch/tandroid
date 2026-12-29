@@ -1,27 +1,27 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.List;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class oia {
-    public static final oia a;
-    public static final oia b;
-    public static final /* synthetic */ oia[] c;
+public interface oia {
+    String a();
 
-    static {
-        oia oiaVar = new oia("CRASHLYTICS", 0);
-        a = oiaVar;
-        oia oiaVar2 = new oia("PERFORMANCE", 1);
-        b = oiaVar2;
-        c = new oia[]{oiaVar, oiaVar2, new oia("MATT_SAYS_HI", 2)};
-    }
+    boolean c();
 
-    public static oia valueOf(String str) {
-        return (oia) Enum.valueOf(oia.class, str);
-    }
+    int d(String str);
 
-    public static oia[] values() {
-        return (oia[]) c.clone();
-    }
+    y0i e();
+
+    int f();
+
+    String g(int i);
+
+    List getAnnotations();
+
+    List h(int i);
+
+    oia i(int i);
+
+    boolean isInline();
 }

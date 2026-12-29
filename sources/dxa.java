@@ -1,23 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class dxa implements hm7 {
-    @Override // hm7
-    public final dt4 a() {
-        return null;
-    }
-
-    @Override // hm7
-    public final byte[] c() {
-        return null;
-    }
-
-    public String toString() {
-        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
-    }
-
-    @Override // hm7
-    public final void b(tz6 tz6Var) {
-    }
+public final class dxa {
+    public int a;
+    public int b;
+    public float c;
 }

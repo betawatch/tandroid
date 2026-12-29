@@ -1,30 +1,43 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class bc6 extends rma {
-    public final /* synthetic */ fc6 T2;
+public final /* synthetic */ class bc6 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jc6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bc6(fc6 fc6Var, Context context, String str, String str2, wie wieVar) {
-        super(context, null, str, false, str2, false, wieVar);
-        this.T2 = fc6Var;
+    public /* synthetic */ bc6(jc6 jc6Var, byte b) {
+        this.a = b;
+        this.b = jc6Var;
     }
 
-    @Override // rma
-    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        String a0;
-        if (z) {
-            if (xo6Var == null || xo6Var.m() != 1) {
-                a0 = ki6.a0(null, null, 2131748829, ki6.G(i, "Chats", new Object[0]));
-            } else {
-                long j = ((yxb) xo6Var.n(0)).id;
-                a0 = (j == 0 || j == b6f.h(this.a).e()) ? ki6.M0(2131748827, null) : ki6.a0(null, null, 2131748826, gj7.w1(this.a).E1(j, true));
-            }
-            this.T2.f(nm.X2(a0));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        jc6 jc6Var = this.b;
+        switch (b) {
+            case 0:
+                m8 m8Var = jc6Var.s;
+                if (m8Var != null) {
+                    m8Var.d(true);
+                }
+                jc6Var.r.c();
+                break;
+            case 1:
+                jc6Var.g();
+                break;
+            case 2:
+                m8 m8Var2 = jc6Var.s;
+                if (m8Var2 != null) {
+                    m8Var2.d(true);
+                }
+                jc6Var.d();
+                break;
+            default:
+                jc6Var.r.i();
+                break;
         }
     }
 }

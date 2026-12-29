@@ -1,216 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
 import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class yi2 extends Drawable {
-    public final wie a;
-    public final Paint b = new Paint(1);
-    public final Paint c;
-    public final Drawable d;
-    public final RectF e;
-    public final uo f;
-    public final uo g;
-    public final Paint h;
-    private final Path i;
-    public final Drawable j;
-    public int k;
-    public boolean l;
-    public final sn m;
+public final class yi2 {
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final LinearLayout b;
+    public final gk8 c;
 
-    public yi2(ContextThemeWrapper contextThemeWrapper, int i, wie wieVar) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new RectF();
-        uo uoVar = new uo(false, false, false);
-        this.f = uoVar;
-        uo uoVar2 = new uo(false, false, false);
-        this.g = uoVar2;
-        Paint paint2 = new Paint(1);
-        this.h = paint2;
-        Path path = new Path();
-        this.i = path;
-        this.m = new sn(new va2(this, (byte) 8), 320L, h63.h, 0);
-        wo woVar = new wo(this, (byte) 2);
-        this.a = wieVar;
-        this.d = contextThemeWrapper.getResources().getDrawable(i).mutate();
-        this.j = contextThemeWrapper.getResources().getDrawable(R.drawable.mini_casting_fill).mutate();
-        paint.setColor(-1);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        uoVar.x(nm.r1("fonts/num.otf"));
-        uoVar.u(-16777216);
-        uoVar.w(nm.M(7.0f));
-        uoVar.setCallback(woVar);
-        uoVar.b = 17;
-        Point point = nm.q;
-        uoVar.N = point.x;
-        uoVar2.x(nm.r1("fonts/num.otf"));
-        uoVar2.u(-16777216);
-        uoVar2.w(nm.M(7.0f));
-        uoVar2.setCallback(woVar);
-        uoVar2.b = 17;
-        uoVar2.N = point.x;
-        RectF rectF = nm.P;
-        rectF.set(nm.M(0.66f), nm.M(4.0f), nm.M(13.0f), nm.M(13.33f));
-        path.addRoundRect(rectF, nm.M(2.66f), nm.M(2.66f), Path.Direction.CW);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-    }
-
-    public final void a(boolean z) {
-        if (this.l == z) {
-            return;
+    public yi2(ContextThemeWrapper contextThemeWrapper, lt8 lt8Var, gk8 gk8Var) {
+        this.c = gk8Var;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, null, contextThemeWrapper);
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
+        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, fj6.M0(2131753710, null), false, null);
+        c.setOnClickListener(new z80(lt8Var, (byte) 2));
+        c.d(-328966, -328966);
+        c.setSelectorColor(268435455);
+        View a6Var = new a6(contextThemeWrapper, (byte) 9);
+        a6Var.setMinimumWidth(nm.M(196.0f));
+        a6Var.setBackgroundColor(-15198184);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(a6Var);
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) a6Var.getLayoutParams();
+        if (fj6.a0) {
+            layoutParams.gravity = 5;
         }
-        this.l = z;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        int i;
-        float f4;
-        float e = this.m.e(this.l);
-        float M = nm.M(5.0f);
-        uo uoVar = this.f;
-        float c = uoVar.c() + (uoVar.i() * M);
-        float M2 = nm.M(5.0f);
-        uo uoVar2 = this.g;
-        float c2 = uoVar2.c() + (uoVar2.i() * M2);
-        int saveCount = canvas.getSaveCount();
-        Rect bounds = getBounds();
-        if (c > 0.0f || c2 > 0.0f || e > 0.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, yv7.d4, 31);
-        } else {
-            canvas2 = canvas;
-        }
-        Rect rect = nm.Q;
-        rect.set(nm.M(6.0f), nm.M(6.0f), (bounds.width() + nm.M(6.0f)) - nm.M(12.0f), (bounds.height() + nm.M(6.0f)) - nm.M(12.0f));
-        rect.offset(bounds.left, bounds.top);
-        Drawable drawable = this.d;
-        drawable.setBounds(rect);
-        canvas2.save();
-        canvas2.rotate(-0.0f, bounds.centerX(), bounds.centerY());
-        drawable.draw(canvas2);
-        canvas2.restore();
-        Paint paint = this.b;
-        paint.setColor(-1);
-        float width = (bounds.width() * 0.98f) + bounds.left;
-        float height = (bounds.height() * 0.18f) + bounds.top;
-        float height2 = (bounds.height() * 0.78f) + bounds.top;
-        float M3 = nm.M(10.0f);
-        Paint paint2 = this.c;
-        RectF rectF = this.e;
-        if (c > 0.0f) {
-            f = M3;
-            float f5 = f / 2.0f;
-            f2 = height;
-            f3 = height2;
-            rectF.set(width - c, f2 - f5, width, f2 + f5);
-            canvas2.drawRoundRect(rectF, nm.M(3.0f), nm.M(3.0f), paint2);
-        } else {
-            f = M3;
-            f2 = height;
-            f3 = height2;
-        }
-        int i2 = (c2 > 0.0f ? 1 : (c2 == 0.0f ? 0 : -1));
-        if (i2 > 0) {
-            float f6 = f / 2.0f;
-            i = i2;
-            rectF.set(width - c2, f3 - f6, width, f3 + f6);
-            canvas2.drawRoundRect(rectF, nm.M(3.0f), nm.M(3.0f), paint2);
-        } else {
-            i = i2;
-        }
-        float f7 = 1.0f - e;
-        if (c * f7 > 0.0f) {
-            paint.setAlpha((int) (uoVar.i() * 255.0f * f7));
-            uoVar.C = (int) (uoVar.i() * 255.0f * f7);
-            float f8 = f / 2.0f;
-            rectF.set(width - c, f2 - f8, width, f2 + f8);
-            rectF.inset(nm.M(1.0f), nm.M(1.0f));
-            canvas2.drawRoundRect(rectF, nm.M(3.0f), nm.M(3.0f), paint);
-            rectF.inset(-nm.M(1.0f), -nm.M(1.0f));
-            uoVar.p(rectF);
-            uoVar.draw(canvas2);
-        }
-        if (e > 0.0f) {
-            canvas2.save();
-            int u0 = aje.u0(aje.xi, this.a);
-            int i3 = this.k;
-            Drawable drawable2 = this.j;
-            if (i3 != u0) {
-                this.k = u0;
-                drawable2.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-            }
-            f4 = 255.0f;
-            drawable2.setBounds((bounds.right - drawable2.getIntrinsicWidth()) - nm.M(3.0f), nm.M(0.66f) + bounds.top, bounds.right - nm.M(3.0f), drawable2.getIntrinsicHeight() + nm.M(0.66f) + bounds.top);
-            drawable2.setAlpha((int) (e * 255.0f));
-            float V1 = nm.V1(0.8f, 1.0f, e);
-            canvas2.scale(V1, V1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
-            if (e > 0.5f) {
-                canvas2.save();
-                canvas2.translate(drawable2.getBounds().left, drawable2.getBounds().top);
-                canvas2.drawPath(this.i, this.h);
-                canvas2.restore();
-            }
-            drawable2.draw(canvas2);
-            canvas2.restore();
-        } else {
-            f4 = 255.0f;
-        }
-        if (i > 0) {
-            paint.setAlpha((int) (uoVar2.i() * f4));
-            uoVar2.C = (int) (uoVar2.i() * f4);
-            float f9 = f / 2.0f;
-            rectF.set(width - c2, f3 - f9, width, f3 + f9);
-            rectF.inset(nm.M(1.0f), nm.M(1.0f));
-            canvas2.drawRoundRect(rectF, nm.M(3.0f), nm.M(3.0f), paint);
-            rectF.inset(-nm.M(1.0f), -nm.M(1.0f));
-            uoVar2.p(rectF);
-            uoVar2.draw(canvas2);
-        }
-        canvas2.restoreToCount(saveCount);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return nm.M(12.0f) + this.d.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return nm.M(12.0f) + this.d.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.d.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.d.setColorFilter(colorFilter);
+        layoutParams.width = -1;
+        layoutParams.height = nm.M(8.0f);
+        a6Var.setLayoutParams(layoutParams);
+        LinearLayout linearLayout = new LinearLayout(contextThemeWrapper);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(linearLayout);
     }
 }

@@ -4,22 +4,22 @@ import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ExtendedDefaultDataSourceFactory implements f93 {
-    private final f93 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements g93 {
+    private final g93 baseDataSourceFactory;
     private final Context context;
-    private final yxe listener;
+    private final b1f listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, yxe yxeVar, f93 f93Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, b1f b1fVar, g93 g93Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = yxeVar;
-        this.baseDataSourceFactory = f93Var;
+        this.listener = b1fVar;
+        this.baseDataSourceFactory = g93Var;
     }
 
-    @Override // f93
+    @Override // g93
     public ExtendedDefaultDataSource createDataSource() {
         return new ExtendedDefaultDataSource(this.context, this.listener, this.baseDataSourceFactory.createDataSource(), this.mtprotoUris);
     }
@@ -32,15 +32,15 @@ public final class ExtendedDefaultDataSourceFactory implements f93 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ExtendedDefaultDataSourceFactory(Context context, String str, yxe yxeVar) {
-        this(context, yxeVar, r0);
-        sm4 sm4Var = new sm4((byte) 6);
-        sm4Var.e = str;
-        sm4Var.d = yxeVar;
-        sm4Var.b = true;
+    public ExtendedDefaultDataSourceFactory(Context context, String str, b1f b1fVar) {
+        this(context, b1fVar, r0);
+        tm4 tm4Var = new tm4((byte) 6);
+        tm4Var.e = str;
+        tm4Var.d = b1fVar;
+        tm4Var.b = true;
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (yxe) null);
+        this(context, str, (b1f) null);
     }
 }

@@ -1,110 +1,308 @@
 // default package
 
-import android.content.Context;
-import android.content.ServiceConnection;
-import android.os.HandlerThread;
-import android.os.Looper;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class kbi {
-    public static final Object g = new Object();
-    public static kbi h;
-    public static HandlerThread i;
-    public final HashMap a = new HashMap();
-    public final Context b;
-    public volatile gh9 c;
-    public final i75 d;
-    public final short e;
-    public final int f;
+public enum kbi implements tng {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(11),
+    n(12),
+    r(13),
+    s(14),
+    w(21),
+    x(22),
+    y(23),
+    H(24),
+    I(ex7.W1),
+    J(ex7.X1),
+    K(ex7.Y1),
+    L(ex7.Z1),
+    M(ex7.g2),
+    N(ex7.h2),
+    O(ex7.i2),
+    P(ex7.j2),
+    Q(ex7.k2),
+    R(ex7.q2),
+    S(ex7.r2),
+    T(ex7.t2),
+    U(ex7.s2),
+    V(ex7.A2),
+    W(ex7.B2),
+    X(ex7.C2),
+    Y(ex7.D2),
+    Z(ex7.E2),
+    a0(241),
+    b0(ex7.Q3),
+    c0(ex7.R3),
+    d0(ex7.S3),
+    e0(ex7.T3),
+    f0(ex7.U2),
+    g0(ex7.V2),
+    h0(ex7.W2),
+    i0(ex7.X2),
+    j0(ex7.h5),
+    k0(ex7.i5),
+    l0(ex7.j5),
+    m0(ex7.k5),
+    n0(ex7.l5),
+    o0(ex7.r5),
+    p0(ex7.s5),
+    q0(ex7.t5),
+    r0(ex7.u5),
+    s0(ex7.v5),
+    t0(ex7.B5),
+    u0(ex7.C5),
+    v0(ex7.D5),
+    w0(ex7.E5),
+    x0(ex7.L5),
+    y0(ex7.M5),
+    z0(ex7.N5),
+    A0(ex7.O5),
+    B0(ex7.V5),
+    C0(ex7.W5),
+    D0(ex7.X5),
+    E0(ex7.Y5),
+    F0(31),
+    G0(32),
+    H0(33),
+    I0(41),
+    J0(42),
+    K0(43),
+    L0(51),
+    M0(52),
+    N0(53),
+    O0(61),
+    P0(62),
+    Q0(63),
+    R0(71),
+    S0(72),
+    T0(73),
+    U0(81),
+    V0(82),
+    W0(83),
+    X0(91),
+    Y0(92),
+    Z0(93),
+    a1(ex7.v1),
+    b1(ex7.w1),
+    c1(ex7.x1),
+    d1(ex7.F1),
+    e1(ex7.G1),
+    f1(123),
+    g1(ex7.O1),
+    h1(ex7.P1),
+    i1(ex7.Q1),
+    j1(ex7.m1),
+    k1(ex7.n1),
+    l1(ex7.o1),
+    m1(ex7.p1),
+    n1(ex7.K2),
+    o1(ex7.L2),
+    p1(ex7.M2),
+    q1(ex7.N2),
+    r1(100),
+    s1(101),
+    t1(ex7.Z3),
+    u1(ex7.a4),
+    v1(ex7.i4),
+    w1(ex7.j4),
+    x1(ex7.d3),
+    y1(ex7.e3),
+    z1(ex7.f3),
+    A1(203),
+    B1(ex7.h3),
+    C1(ex7.i3),
+    D1(ex7.j3),
+    E1(ex7.k3),
+    F1(ex7.l3),
+    G1(ex7.m3),
+    H1(ex7.n3),
+    I1(ex7.o3),
+    J1(ex7.p3),
+    K1(ex7.q3),
+    L1(ex7.r3),
+    M1(215),
+    N1(ex7.s3),
+    O1(ex7.t3),
+    P1(ex7.u3),
+    Q1(ex7.v3),
+    R1(ex7.w3),
+    S1(ex7.t4),
+    T1(ex7.u4),
+    U1(ex7.v4),
+    V1(ex7.D4),
+    W1(ex7.N4),
+    X1(ex7.O4),
+    Y1(ex7.P4),
+    Z1(ex7.X4),
+    a2(ex7.Y4),
+    b2(361),
+    c2(371),
+    d2(381),
+    e2(391),
+    f2(401),
+    g2(402),
+    h2(403),
+    i2(404),
+    j2(405),
+    k2(411),
+    l2(412),
+    m2(413),
+    n2(414),
+    o2(415),
+    p2(421),
+    q2(422),
+    r2(423),
+    s2(424),
+    t2(441),
+    u2(461),
+    v2(462),
+    w2(463),
+    x2(464),
+    y2(431),
+    z2(432),
+    A2(442),
+    B2(443),
+    C2(471),
+    D2(472),
+    E2(473),
+    F2(474),
+    G2(475),
+    H2(451),
+    I2(452),
+    J2(453),
+    K2(454),
+    L2(481),
+    M2(482),
+    N2(483),
+    O2(484),
+    P2(491),
+    Q2(492),
+    R2(501),
+    S2(502),
+    T2(503),
+    U2(504),
+    V2(511),
+    W2(512),
+    X2(513),
+    Y2(514),
+    Z2(521),
+    a3(522),
+    b3(523),
+    c3(524),
+    d3(531),
+    e3(532),
+    f3(533),
+    g3(534),
+    h3(541),
+    i3(542),
+    j3(543),
+    k3(544),
+    l3(551),
+    m3(552),
+    n3(553),
+    o3(554),
+    p3(561),
+    q3(562),
+    r3(563),
+    s3(564),
+    t3(571),
+    u3(572),
+    v3(573),
+    w3(574),
+    x3(581),
+    y3(582),
+    z3(583),
+    A3(584),
+    B3(591),
+    C3(592),
+    D3(593),
+    E3(594),
+    F3(601),
+    G3(602),
+    H3(603),
+    I3(604),
+    J3(605),
+    K3(611),
+    L3(612),
+    M3(613),
+    N3(614),
+    O3(621),
+    P3(622),
+    Q3(623),
+    R3(624),
+    S3(631),
+    T3(632),
+    U3(633),
+    V3(634),
+    W3(641),
+    X3(642),
+    Y3(643),
+    Z3(644),
+    a4(651),
+    b4(652),
+    c4(659),
+    d4(653),
+    e4(654),
+    f4(655),
+    g4(656),
+    h4(657),
+    i4(658),
+    j4(671),
+    k4(672),
+    l4(673),
+    m4(681),
+    n4(682),
+    o4(683),
+    p4(684),
+    q4(691),
+    r4(692),
+    s4(693),
+    t4(694),
+    u4(701),
+    v4(702),
+    w4(703),
+    x4(704),
+    y4(711),
+    z4(712),
+    A4(713),
+    B4(714),
+    C4(721),
+    D4(722),
+    E4(723),
+    F4(724),
+    G4(725),
+    H4(731),
+    I4(732),
+    J4(733),
+    K4(734),
+    L4(735),
+    M4(741),
+    N4(742),
+    O4(743),
+    P4(744),
+    Q4(745),
+    R4(751),
+    S4(752),
+    T4(753),
+    U4(754),
+    V4(761),
+    W4(762),
+    X4(763),
+    Y4(764);
 
-    public kbi(Context context, Looper looper) {
-        h7i h7iVar = new h7i(this, (byte) 1);
-        this.b = context.getApplicationContext();
-        gh9 gh9Var = new gh9(looper, h7iVar);
-        Looper.getMainLooper();
-        this.c = gh9Var;
-        this.d = i75.A();
-        this.e = (short) 5000;
-        this.f = 300000;
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    kbi(int i) {
+        this.a = i;
     }
 
-    public static HandlerThread a() {
-        synchronized (g) {
-            HandlerThread handlerThread = i;
-            if (handlerThread != null) {
-                return handlerThread;
-            }
-            HandlerThread handlerThread2 = new HandlerThread("GoogleApiHandler", 9);
-            i = handlerThread2;
-            handlerThread2.start();
-            return i;
-        }
-    }
-
-    public final vu2 b(z4i z4iVar, rvg rvgVar, String str) {
-        vu2 vu2Var;
-        HashMap hashMap = this.a;
-        synchronized (hashMap) {
-            j7i j7iVar = (j7i) hashMap.get(z4iVar);
-            if (j7iVar == null) {
-                j7iVar = new j7i(this, z4iVar);
-                j7iVar.a.put(rvgVar, rvgVar);
-                vu2Var = j7iVar.a(str);
-                hashMap.put(z4iVar, j7iVar);
-            } else {
-                this.c.removeMessages(0, z4iVar);
-                if (j7iVar.a.containsKey(rvgVar)) {
-                    String z4iVar2 = z4iVar.toString();
-                    StringBuilder sb = new StringBuilder(z4iVar2.length() + 81);
-                    sb.append("Trying to bind a GmsServiceConnection that was already connected before.  config=");
-                    sb.append(z4iVar2);
-                    throw new IllegalStateException(sb.toString());
-                }
-                j7iVar.a.put(rvgVar, rvgVar);
-                byte b = j7iVar.b;
-                if (b == 1) {
-                    rvgVar.onServiceConnected(j7iVar.f, j7iVar.d);
-                } else if (b == 2) {
-                    vu2Var = j7iVar.a(str);
-                }
-                vu2Var = null;
-            }
-            if (j7iVar.c) {
-                return vu2.f;
-            }
-            if (vu2Var == null) {
-                vu2Var = new vu2(-1, null, null);
-            }
-            return vu2Var;
-        }
-    }
-
-    public final void c(String str, String str2, ServiceConnection serviceConnection, boolean z) {
-        z4i z4iVar = new z4i(str, str2, z);
-        dvh.i(serviceConnection, "ServiceConnection must not be null");
-        HashMap hashMap = this.a;
-        synchronized (hashMap) {
-            j7i j7iVar = (j7i) hashMap.get(z4iVar);
-            if (j7iVar == null) {
-                String z4iVar2 = z4iVar.toString();
-                StringBuilder sb = new StringBuilder(z4iVar2.length() + 50);
-                sb.append("Nonexistent connection status for service config: ");
-                sb.append(z4iVar2);
-                throw new IllegalStateException(sb.toString());
-            }
-            if (!j7iVar.a.containsKey(serviceConnection)) {
-                String z4iVar3 = z4iVar.toString();
-                StringBuilder sb2 = new StringBuilder(z4iVar3.length() + 76);
-                sb2.append("Trying to unbind a GmsServiceConnection  that was not bound before.  config=");
-                sb2.append(z4iVar3);
-                throw new IllegalStateException(sb2.toString());
-            }
-            j7iVar.a.remove(serviceConnection);
-            if (j7iVar.a.isEmpty()) {
-                this.c.sendMessageDelayed(this.c.obtainMessage(0, z4iVar), this.e);
-            }
-        }
+    @Override // tng
+    public final int zza() {
+        return this.a;
     }
 }

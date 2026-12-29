@@ -1,102 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class k1b extends tff {
-    public final /* synthetic */ c3b c0;
+public final /* synthetic */ class k1b implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ v4b b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ TLRPC.TL_error f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k1b(c3b c3bVar, Context context) {
-        super(context, null);
-        this.c0 = c3bVar;
+    public /* synthetic */ k1b(v4b v4bVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
+        this.b = v4bVar;
+        this.c = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.e = z;
+        this.f = tL_error;
     }
 
-    @Override // tff
-    public final void F(View view, float f) {
-        View view2;
-        j45 j45Var;
-        j45 j45Var2;
-        m1b m1bVar;
-        m1b m1bVar2;
-        m1b m1bVar3;
-        if (getMeasuredWidth() <= 0) {
-            view.setTranslationX(f);
-            return;
-        }
-        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-        c3b c3bVar = this.c0;
-        view.setTranslationX(((-i) * 2.0f * c3bVar.v0) + f);
-        view.setPivotX(i <= 0.0f ? view.getMeasuredWidth() : 0.0f);
-        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-        view.setScaleX(1.0f - Math.abs(0.25f * i));
-        view.setRotationY(i * 10.0f);
-        if (view instanceof FrameLayout) {
-            FrameLayout frameLayout = (FrameLayout) view;
-            if (frameLayout.getChildCount() > 0) {
-                view2 = frameLayout.getChildAt(0);
-                j45Var = c3bVar.W1;
-                if (j45Var != null && view2 == j45Var.S1 && (m1bVar3 = j45Var.Y1) != null) {
-                    m1bVar3.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.f;
+        boolean z = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLObject tLObject = this.c;
+        v4b v4bVar = this.b;
+        switch (b) {
+            case 0:
+                if (tL_error == null && twoStepVerificationActivity != null) {
+                    j6d j6dVar = (j6d) tLObject;
+                    twoStepVerificationActivity.H = j6dVar;
+                    TwoStepVerificationActivity.n0(j6dVar);
+                    p5c m0 = twoStepVerificationActivity.m0();
+                    znd zndVar = new znd();
+                    zndVar.password = m0;
+                    zndVar.period = 600;
+                    ConnectionsManager.getInstance(v4bVar.a).sendRequest(zndVar, new d1b(v4bVar, twoStepVerificationActivity, z, (byte) 1));
+                    break;
+                } else {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.B0();
+                    }
+                    v41.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
+                    break;
                 }
-                if (view2 == c3bVar.S1 && (m1bVar2 = c3bVar.Y1) != null) {
-                    m1bVar2.invalidate();
+            default:
+                if (!(tLObject instanceof j7d)) {
+                    v4bVar.P1(tL_error, twoStepVerificationActivity, z);
+                    break;
+                } else {
+                    j7d j7dVar = (j7d) tLObject;
+                    t9f.h(v4bVar.a).y = j7dVar;
+                    t9f.h(v4bVar.a).u(false);
+                    v4bVar.C1(j7dVar.tmp_password, twoStepVerificationActivity, z, null);
+                    break;
                 }
-                j45Var2 = c3bVar.X1;
-                if (j45Var2 == null && view2 == j45Var2.S1 && (m1bVar = j45Var2.Y1) != null) {
-                    m1bVar.invalidate();
-                    return;
-                }
-                return;
-            }
-        }
-        view2 = null;
-        j45Var = c3bVar.W1;
-        if (j45Var != null) {
-            m1bVar3.invalidate();
-        }
-        if (view2 == c3bVar.S1) {
-            m1bVar2.invalidate();
-        }
-        j45Var2 = c3bVar.X1;
-        if (j45Var2 == null) {
         }
     }
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [boolean] */
-    @Override // tff
-    public final void G() {
-        super.G();
-        int i = this.b;
-        c3b c3bVar = this.c0;
-        if (i != c3bVar.B1(false)) {
-            nm.h3(new dc8((Object) this, this.b > c3bVar.B1(false), (byte) 15));
-        }
-    }
-
-    @Override // tff
-    public final boolean d(MotionEvent motionEvent) {
-        e2b e2bVar = this.c0.c3;
-        return e2bVar == null || e2bVar.c(0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        c3b c3bVar = this.c0;
-        canvas.clipRect(c3bVar.v0, -getHeight(), getWidth() - c3bVar.v0, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // tff
-    public final float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth() - (this.c0.v0 << 1));
+    public /* synthetic */ k1b(v4b v4bVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = v4bVar;
+        this.f = tL_error;
+        this.d = twoStepVerificationActivity;
+        this.c = tLObject;
+        this.e = z;
     }
 }

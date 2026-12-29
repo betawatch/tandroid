@@ -1,37 +1,82 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class s4b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class s4b extends or2 {
+    public final w61 c;
+    public final Paint d;
+    private final Path e;
+    public final long f;
+    public float h;
 
-    public /* synthetic */ s4b(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public s4b(w61 w61Var, int i) {
+        super(w61Var);
+        Paint paint = new Paint(1);
+        this.d = paint;
+        Path path = new Path();
+        this.e = path;
+        this.f = System.currentTimeMillis();
+        this.h = 1.0f;
+        this.c = w61Var;
+        ((Paint) this.b).setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setColor(i);
+        path.rewind();
+        path.moveTo(-nm.O(2.91f), nm.O(1.08f));
+        path.lineTo(0.0f, -nm.O(1.08f));
+        path.lineTo(nm.O(2.91f), nm.O(1.08f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                my8 my8Var = profileActivity.R;
-                if (my8Var != null) {
-                    my8Var.m1(14);
-                    profileActivity.H3(false);
-                    break;
-                }
-                break;
-            default:
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.getClass();
-                profileActivity.presentFragment(new mg1(null));
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = (Paint) this.b;
+        paint.setAlpha((int) (this.h * 255.0f));
+        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
+        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
+        Paint paint2 = this.d;
+        int alpha = paint2.getAlpha();
+        paint2.setAlpha((int) (alpha * this.h));
+        paint2.setStrokeWidth(nm.O(1.33f));
+        canvas.save();
+        y69.m(oq1.e(1.166f, 2.0f, nm.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
+        int i = 0;
+        while (i < 4) {
+            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
+            paint2.setAlpha((int) (f * 255.0f * this.h));
+            canvas.save();
+            float V1 = nm.V1(0.5f, 1.0f, f);
+            canvas.scale(V1, V1);
+            canvas.drawPath(this.e, paint2);
+            canvas.restore();
+            canvas.translate(0.0f, nm.O(3.3260002f) * f);
+            i++;
         }
+        canvas.restore();
+        paint2.setAlpha(alpha);
+        w61 w61Var = this.c;
+        if (w61Var != null) {
+            w61Var.invalidate();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return nm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return nm.M(18.0f);
+    }
+
+    @Override // or2, android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h = i / 255.0f;
     }
 }

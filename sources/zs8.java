@@ -1,29 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zs8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ct8 b;
+import java.util.ArrayList;
 
-    public /* synthetic */ zs8(ct8 ct8Var, byte b) {
-        this.a = b;
-        this.b = ct8Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class zs8 {
+    public int a;
+    public ArrayList b;
+    public String c;
+    public final byte[] d;
+    public boolean e;
+    public int f = 10;
+
+    public zs8(dhd dhdVar, byte[] bArr) {
+        this.a = dhdVar.count;
+        this.b = dhdVar.votes;
+        this.c = dhdVar.next_offset;
+        this.d = bArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ct8 ct8Var = this.b;
-        switch (b) {
-            case 0:
-                ct8Var.invalidate();
-                break;
-            default:
-                sa9 sa9Var = ct8Var.L;
-                sa9Var.getAnimatedDrawable().J(0, true, false);
-                sa9Var.d();
-                break;
+    public final int a() {
+        if (this.b.size() <= 15) {
+            return 0;
         }
+        return this.e ? 1 : 2;
+    }
+
+    public final int b() {
+        return this.e ? Math.min(this.f, this.b.size()) : this.b.size();
     }
 }

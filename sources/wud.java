@@ -1,39 +1,41 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class wud extends TLMethod {
-    public int hash;
-    public String lang_code;
+    public long background_emoji_id;
+    public y4c channel;
+    public int color;
+    public int flags;
+    public boolean for_profile;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2016381538) {
-            tLObject = i != -1815339214 ? null : new s8d();
-        } else {
-            r8d r8dVar = new r8d();
-            r8dVar.countries = new ArrayList<>();
-            tLObject = r8dVar;
-        }
-        return (q8d) TLObject.TLdeserialize("help.CountriesList", tLObject, inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "help.getCountriesList";
+        return "channels.updateColor";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1935116200);
-        outputSerializedData.writeString(this.lang_code);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-659933583);
+        int flag = TLObject.setFlag(this.flags, 2, this.for_profile);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.color);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.background_emoji_id);
+        }
     }
 }

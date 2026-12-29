@@ -1,238 +1,93 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class sz7 {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final boolean j;
-    public final int k;
-    public final boolean l;
-    public final boolean m;
-    public final boolean n;
-    public final boolean o;
-    public final boolean p;
-    public final int q;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class sz7 extends c6 {
+    public final /* synthetic */ Context a;
+    public final /* synthetic */ vz7 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v4, types: [int] */
-    /* JADX WARN: Type inference failed for: r8v5 */
-    /* JADX WARN: Type inference failed for: r8v6 */
-    public sz7(rz7 rz7Var) {
-        int i;
+    public sz7(vz7 vz7Var, Context context) {
+        this.b = vz7Var;
+        this.a = context;
+    }
+
+    @Override // c6
+    public final void b(int i) {
         int i2;
-        boolean z;
-        ?? r8;
-        boolean z2;
-        boolean e;
-        boolean z3;
-        boolean z4;
-        byte b;
-        byte b2;
-        byte b3;
-        boolean z5;
-        byte b4 = rz7Var.a;
-        ByteBuffer byteBuffer = rz7Var.b;
-        boolean z6 = true;
-        evh.f(b4 == 1);
-        int remaining = byteBuffer.remaining();
-        byte[] bArr = new byte[remaining];
-        byteBuffer.asReadOnlyBuffer().get(bArr);
-        of1 of1Var = new of1(remaining, bArr);
-        this.g = of1Var.f(3);
-        of1Var.m();
-        boolean e2 = of1Var.e();
-        this.a = e2;
-        if (e2) {
-            i2 = of1Var.f(5);
-            this.b = false;
-            this.j = false;
-            r8 = 0;
-            i = 0;
-        } else {
-            if (of1Var.e()) {
-                of1Var.n(64);
-                if (of1Var.e()) {
-                    int i3 = 0;
-                    while (!of1Var.e()) {
-                        i3++;
-                    }
-                    if (i3 < 32) {
-                        of1Var.n(i3);
-                    }
-                }
-                boolean e3 = of1Var.e();
-                this.b = e3;
-                if (e3) {
-                    of1Var.n(47);
+        int i3;
+        gva gvaVar;
+        vz7 vz7Var = this.b;
+        ule uleVar = vz7Var.f;
+        SparseArray sparseArray = vz7Var.M;
+        if (i == -1) {
+            gvaVar = ((e) vz7Var).simpleActionBar;
+            if (gvaVar.N()) {
+                vz7Var.l0();
+                return;
+            } else {
+                vz7Var.finishFragment();
+                return;
+            }
+        }
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, vz7Var.getParentActivity());
+            String G = fj6.G(sparseArray.size(), "DeleteTones", new Object[0]);
+            ze zeVar = alertDialog$Builder.a;
+            zeVar.V = G;
+            zeVar.X = nm.X2(fj6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
+            alertDialog$Builder.g(fj6.M0(2131752532, null), new dn7((byte) 11));
+            alertDialog$Builder.j(fj6.M0(2131751521, null), new b96(this, (byte) 29));
+            TextView textView = (TextView) alertDialog$Builder.o().d(-1);
+            if (textView != null) {
+                ane.X(textView, yle.k7, uleVar);
+                return;
+            }
+            return;
+        }
+        if (i == 2) {
+            int size = sparseArray.size();
+            Context context = this.a;
+            if (size == 1) {
+                Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
+                intent.setAction("android.intent.action.SEND");
+                tz7 tz7Var = (tz7) sparseArray.valueAt(0);
+                i3 = ((e) vz7Var).currentAccount;
+                Uri a = tz7Var.a(i3);
+                if (a != null) {
+                    intent.putExtra("android.intent.extra.STREAM", a);
+                    context.startActivity(intent);
                 }
             } else {
-                this.b = false;
-            }
-            this.j = of1Var.e();
-            int f = of1Var.f(5);
-            int i4 = 0;
-            int i5 = 0;
-            boolean z7 = false;
-            i = 0;
-            while (i5 <= f) {
-                of1Var.n(12);
-                if (i5 == 0) {
-                    i4 = of1Var.f(5);
-                    z = z7;
-                    if (i4 > 7) {
-                        z = of1Var.e();
-                    }
-                } else {
-                    z = z7;
-                    if (of1Var.f(5) > 7) {
-                        of1Var.m();
-                        z = z7;
+                Intent intent2 = new Intent(context, (Class<?>) LaunchActivity.class);
+                intent2.setAction("android.intent.action.SEND_MULTIPLE");
+                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
+                    tz7 tz7Var2 = (tz7) sparseArray.valueAt(i4);
+                    i2 = ((e) vz7Var).currentAccount;
+                    Uri a2 = tz7Var2.a(i2);
+                    if (a2 != null) {
+                        arrayList.add(a2);
                     }
                 }
-                if (this.b) {
-                    of1Var.m();
+                if (!arrayList.isEmpty()) {
+                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
+                    context.startActivity(intent2);
                 }
-                if (this.j && of1Var.e()) {
-                    if (i5 == 0) {
-                        i = of1Var.f(4);
-                    } else {
-                        of1Var.n(4);
-                    }
-                }
-                i5++;
-                z7 = z;
             }
-            i2 = i4;
-            r8 = z7;
+            vz7Var.l0();
+            vz7Var.q0();
+            vz7Var.e.f();
         }
-        int f2 = of1Var.f(4);
-        int f3 = of1Var.f(4);
-        of1Var.n(f2 + 1);
-        of1Var.n(f3 + 1);
-        if (this.a) {
-            this.c = false;
-            z2 = false;
-        } else {
-            z2 = of1Var.e();
-            this.c = z2;
-        }
-        if (z2) {
-            of1Var.n(4);
-            of1Var.n(3);
-        }
-        of1Var.n(3);
-        if (this.a) {
-            this.e = true;
-            this.d = true;
-            this.f = 0;
-        } else {
-            of1Var.n(4);
-            boolean e4 = of1Var.e();
-            if (e4) {
-                of1Var.n(2);
-            }
-            if (of1Var.e()) {
-                this.d = true;
-                e = true;
-            } else {
-                e = of1Var.e();
-                this.d = e;
-            }
-            if (!e) {
-                this.e = true;
-            } else if (of1Var.e()) {
-                this.e = true;
-            } else {
-                this.e = of1Var.e();
-            }
-            if (e4) {
-                this.f = of1Var.f(3) + 1;
-            } else {
-                this.f = 0;
-            }
-        }
-        this.h = i2;
-        this.i = r8;
-        this.k = i;
-        of1Var.n(3);
-        boolean e5 = of1Var.e();
-        this.l = e5;
-        if (this.g == 2 && e5) {
-            z3 = of1Var.e();
-            this.m = z3;
-        } else {
-            this.m = false;
-            z3 = false;
-        }
-        if (this.g != 1) {
-            z4 = of1Var.e();
-            this.n = z4;
-        } else {
-            this.n = false;
-            z4 = false;
-        }
-        if (of1Var.e()) {
-            b2 = (byte) of1Var.f(8);
-            b3 = (byte) of1Var.f(8);
-            b = (byte) of1Var.f(8);
-        } else {
-            b = 0;
-            b2 = 0;
-            b3 = 0;
-        }
-        if (z4) {
-            of1Var.m();
-            this.o = false;
-            this.p = false;
-            this.q = 0;
-        } else if (b2 == 1 && b3 == 13 && b == 0) {
-            this.o = false;
-            this.p = false;
-            this.q = 0;
-        } else {
-            of1Var.m();
-            int i6 = this.g;
-            if (i6 == 0) {
-                this.o = true;
-                this.p = true;
-                z5 = true;
-            } else if (i6 == 1) {
-                this.o = false;
-                this.p = false;
-                z5 = false;
-                z6 = false;
-            } else {
-                if (z3) {
-                    z6 = of1Var.e();
-                    this.o = z6;
-                    if (z6) {
-                        z5 = of1Var.e();
-                        this.p = z5;
-                    } else {
-                        this.p = false;
-                    }
-                } else {
-                    this.o = true;
-                    this.p = false;
-                }
-                z5 = false;
-            }
-            if (z6 && z5) {
-                this.q = of1Var.f(2);
-            } else {
-                this.q = 0;
-            }
-        }
-        of1Var.m();
     }
 }

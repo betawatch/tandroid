@@ -1,23 +1,13 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class tqh {
-    public static bs2 a(String str, String str2) {
-        cc0 cc0Var = new cc0(str, str2);
-        as2 b = bs2.b(cc0.class);
-        b.e = true;
-        b.f = new zr2(cc0Var, (byte) 1);
-        return b.b();
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 
-    public static bs2 b(String str, fn4 fn4Var) {
-        as2 b = bs2.b(cc0.class);
-        b.e = true;
-        b.a(bi3.b(Context.class));
-        b.f = new ix3(str, fn4Var, (byte) 20);
-        return b.b();
+    public static int b(Object obj) {
+        return a(obj == null ? 0 : obj.hashCode());
     }
 }

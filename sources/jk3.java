@@ -1,43 +1,60 @@
 // default package
 
+import android.os.Bundle;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.HashSet;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jk3 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ zm3 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ HashSet f;
+public final /* synthetic */ class jk3 implements qg9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ an3 b;
 
-    public /* synthetic */ jk3(zm3 zm3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
-        this.b = zm3Var;
-        this.d = i;
-        this.c = arrayList;
-        this.e = z;
-        this.f = hashSet;
+    public /* synthetic */ jk3(an3 an3Var, byte b) {
+        this.a = b;
+        this.b = an3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // qg9
+    public final void f(int i, View view) {
+        byte b = this.a;
+        an3 an3Var = this.b;
+        switch (b) {
             case 0:
-                this.b.g4(this.d, this.c, this.e, this.f);
+                Object obj = an3Var.G0.B0.G(i).H;
+                if (!(obj instanceof dc7)) {
+                    if (obj instanceof kfb) {
+                        kfb kfbVar = (kfb) obj;
+                        Bundle i2 = y69.i(3, TeXSymbolParser.TYPE_ATTR);
+                        i2.putString("hashtag", kfbVar.C);
+                        i2.putInt("storiesCount", kfbVar.J);
+                        an3Var.presentFragment(new gu6(i2, null));
+                        break;
+                    }
+                } else {
+                    dc7 dc7Var = (dc7) obj;
+                    Bundle bundle = new Bundle();
+                    long E0 = dc7.E0(dc7Var.k);
+                    TLRPC.Message message = dc7Var.k;
+                    if (E0 >= 0) {
+                        bundle.putLong("user_id", dc7.E0(message));
+                    } else {
+                        bundle.putLong("chat_id", -dc7.E0(message));
+                    }
+                    bundle.putInt("message_id", dc7Var.j1());
+                    yv1 yv1Var = new yv1(bundle);
+                    an3.J3(yv1Var, dc7Var);
+                    an3Var.presentFragment(yv1Var);
+                    break;
+                }
                 break;
             default:
-                this.b.S4(this.c, this.d, false, this.e, this.f);
+                an3Var.f0.P0(true);
+                ArrayList arrayList = an3Var.f0.i3;
+                an3Var.I2(arrayList.isEmpty() ? nm4.n3[i] : (lm4) arrayList.get(i));
                 break;
         }
-    }
-
-    public /* synthetic */ jk3(zm3 zm3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
-        this.b = zm3Var;
-        this.c = arrayList;
-        this.d = i;
-        this.e = z;
-        this.f = hashSet;
     }
 }

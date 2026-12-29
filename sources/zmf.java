@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class zmf extends dz0 {
-    @Override // dz0
-    public final void m0() {
-        super.m0();
-        try {
-            int u0 = aje.u0(aje.U6, this.K0);
-            p0(u0);
-            if (this.I0 != u0) {
-                E(u0);
-            }
-        } catch (Exception e) {
-            tg4.g(e, true);
+import org.telegram.messenger.voip.VoIPService;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class zmf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+
+    public /* synthetic */ zmf(VoIPService voIPService, byte b) {
+        this.a = b;
+        this.b = voIPService;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.destroyConverting();
+                break;
+            case 1:
+                voIPService.lambda$updateConnectionState$79();
+                break;
+            case 2:
+                voIPService.lambda$updateConnectionState$80();
+                break;
+            case 3:
+                voIPService.lambda$playConnectedSound$85();
+                break;
+            case 4:
+                voIPService.lambda$onConnectionStateChanged$114();
+                break;
+            default:
+                voIPService.lambda$onConnectionStateChanged$115();
+                break;
         }
     }
 }

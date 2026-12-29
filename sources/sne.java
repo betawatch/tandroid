@@ -1,14 +1,15 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class sne extends CancellationException {
-    public final transient tne a;
-
-    public sne(String str, tne tneVar) {
-        super(str);
-        this.a = tneVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class sne extends cxa {
+    @Override // cxa, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

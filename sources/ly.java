@@ -5,15 +5,15 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public abstract class ly {
-    public static TLRPC.Document a(ylc ylcVar, long j) {
-        if (ylcVar == null) {
+    public static TLRPC.Document a(qoc qocVar, long j) {
+        if (qocVar == null) {
             return null;
         }
-        for (int i = 0; i < ylcVar.documents.size(); i++) {
-            TLRPC.Document document = ylcVar.documents.get(i);
+        for (int i = 0; i < qocVar.documents.size(); i++) {
+            TLRPC.Document document = qocVar.documents.get(i);
             if (document.id == j) {
                 return document;
             }
@@ -21,14 +21,14 @@ public abstract class ly {
         return null;
     }
 
-    public static TLRPC.Document b(j2d j2dVar, long j) {
-        if (j2dVar != null && j2dVar.cached_page != null) {
-            TLRPC.Document document = j2dVar.document;
+    public static TLRPC.Document b(d5d d5dVar, long j) {
+        if (d5dVar != null && d5dVar.cached_page != null) {
+            TLRPC.Document document = d5dVar.document;
             if (document != null && document.id == j) {
                 return document;
             }
-            for (int i = 0; i < j2dVar.cached_page.documents.size(); i++) {
-                TLRPC.Document document2 = j2dVar.cached_page.documents.get(i);
+            for (int i = 0; i < d5dVar.cached_page.documents.size(); i++) {
+                TLRPC.Document document2 = d5dVar.cached_page.documents.get(i);
                 if (document2.id == j) {
                     return document2;
                 }
@@ -38,28 +38,28 @@ public abstract class ly {
     }
 
     public static File c(TLObject tLObject) {
-        og4.I(b6f.w0);
-        File M = og4.M(tLObject, null, false, true);
+        pg4.I(t9f.w0);
+        File M = pg4.M(tLObject, null, false, true);
         if (M != null && M.exists()) {
             return M;
         }
-        File M2 = og4.M(tLObject, null, true, true);
+        File M2 = pg4.M(tLObject, null, true, true);
         return (M2 == null || !M2.exists()) ? M != null ? M : M2 : M2;
     }
 
     public static TLRPC.Photo d(long j, TLObject tLObject) {
-        if (tLObject instanceof ylc) {
-            return e((ylc) tLObject, j);
+        if (tLObject instanceof qoc) {
+            return e((qoc) tLObject, j);
         }
-        if (!(tLObject instanceof fhc)) {
-            if (tLObject instanceof j2d) {
-                return f((j2d) tLObject, j);
+        if (!(tLObject instanceof xjc)) {
+            if (tLObject instanceof d5d) {
+                return f((d5d) tLObject, j);
             }
             return null;
         }
-        fhc fhcVar = (fhc) tLObject;
-        for (int i = 0; i < fhcVar.photos.size(); i++) {
-            TLRPC.Photo photo = fhcVar.photos.get(i);
+        xjc xjcVar = (xjc) tLObject;
+        for (int i = 0; i < xjcVar.photos.size(); i++) {
+            TLRPC.Photo photo = xjcVar.photos.get(i);
             if (photo.id == j) {
                 return photo;
             }
@@ -67,12 +67,12 @@ public abstract class ly {
         return null;
     }
 
-    public static TLRPC.Photo e(ylc ylcVar, long j) {
-        if (ylcVar == null) {
+    public static TLRPC.Photo e(qoc qocVar, long j) {
+        if (qocVar == null) {
             return null;
         }
-        for (int i = 0; i < ylcVar.photos.size(); i++) {
-            TLRPC.Photo photo = ylcVar.photos.get(i);
+        for (int i = 0; i < qocVar.photos.size(); i++) {
+            TLRPC.Photo photo = qocVar.photos.get(i);
             if (photo.id == j) {
                 return photo;
             }
@@ -80,14 +80,14 @@ public abstract class ly {
         return null;
     }
 
-    public static TLRPC.Photo f(j2d j2dVar, long j) {
-        if (j2dVar != null && j2dVar.cached_page != null) {
-            TLRPC.Photo photo = j2dVar.photo;
+    public static TLRPC.Photo f(d5d d5dVar, long j) {
+        if (d5dVar != null && d5dVar.cached_page != null) {
+            TLRPC.Photo photo = d5dVar.photo;
             if (photo != null && photo.id == j) {
                 return photo;
             }
-            for (int i = 0; i < j2dVar.cached_page.photos.size(); i++) {
-                TLRPC.Photo photo2 = j2dVar.cached_page.photos.get(i);
+            for (int i = 0; i < d5dVar.cached_page.photos.size(); i++) {
+                TLRPC.Photo photo2 = d5dVar.cached_page.photos.get(i);
                 if (photo2.id == j) {
                     return photo2;
                 }
@@ -96,11 +96,11 @@ public abstract class ly {
         return null;
     }
 
-    public static boolean g(j2d j2dVar, TL_iv.PageBlock pageBlock) {
+    public static boolean g(d5d d5dVar, TL_iv.PageBlock pageBlock) {
         TLRPC.Document b;
-        if (!(pageBlock instanceof TL_iv.pageBlockVideo) || (b = b(j2dVar, ((TL_iv.pageBlockVideo) pageBlock).video_id)) == null) {
+        if (!(pageBlock instanceof TL_iv.pageBlockVideo) || (b = b(d5dVar, ((TL_iv.pageBlockVideo) pageBlock).video_id)) == null) {
             return false;
         }
-        return xa7.X4(b);
+        return dc7.Y4(b);
     }
 }

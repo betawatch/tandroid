@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.UUID;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class zzgl {
     public static final /* synthetic */ int zza = 0;
@@ -14,12 +14,12 @@ public final class zzgl {
 
     public static final void zzb(zzwk zzwkVar, String str, zzwa zzwaVar) {
         int i = zzby.zza;
-        yob b = oqh.b(zzgi.zza);
-        yob b2 = oqh.b(zzgj.zza);
+        grb b = huh.b(zzgi.zza);
+        grb b2 = huh.b(zzgj.zza);
         if (zzwaVar != null) {
             zzwkVar.zzt(zzwaVar);
         }
-        for (zzca zzcaVar : ((zzcc) oqh.b(zzgk.zza).getValue()).zza()) {
+        for (zzca zzcaVar : ((zzcc) huh.b(zzgk.zza).getValue()).zza()) {
             zzwkVar.zzq(0);
         }
         if (zzwkVar.zzz()) {

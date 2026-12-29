@@ -1,38 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class w9i extends vgi {
-    private static final w9i zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private f9i zzg;
+public final class w9i {
+    public final Long a;
+    public final hbi b;
+    public final Boolean c;
 
-    static {
-        w9i w9iVar = new w9i();
-        zzb = w9iVar;
-        vgi.e(w9i.class, w9iVar);
-    }
-
-    @Override // vgi
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new sii(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new w9i();
-        }
-        if (i2 == 4) {
-            return new xah(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public /* synthetic */ w9i(sbg sbgVar) {
+        this.a = (Long) sbgVar.b;
+        this.b = (hbi) sbgVar.c;
+        this.c = (Boolean) sbgVar.d;
     }
 }

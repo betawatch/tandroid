@@ -1,84 +1,98 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class kz4 extends dz0 {
-    public final jz4 k1;
-    public ValueAnimator l1;
-    public xxa m1;
-    public Boolean n1;
-    public d8f o1;
+public final class kz4 extends dz4 {
+    public final /* synthetic */ byte q0 = 0;
+    public final /* synthetic */ Object r0;
 
-    public kz4(Context context, wie wieVar, String str, float f) {
-        super(1, wieVar, context, false);
-        E(-14737633);
-        jz4 jz4Var = new jz4(b6f.w0, context, new x73(), f, str);
-        this.k1 = jz4Var;
-        jz4Var.K.setVisibility(8);
-        jz4Var.setMultipleOnClick(false);
-        jz4Var.setOnBackClickListener(new hz4(this, (byte) 0));
-        jz4Var.setOnSelectListener(new iz4((Object) this, (byte) 0));
-        zua zuaVar = new zua(context, null);
-        this.b = zuaVar;
-        int i = this.v0;
-        zuaVar.setPadding(i, 0, i, 0);
-        this.b.addView(jz4Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kz4(int i, Context context, y73 y73Var, float f, String str) {
+        super(i, context, y73Var, null, true, f, false, false);
+        this.r0 = str;
     }
 
-    public final /* synthetic */ void A0() {
-        super.dismiss();
+    @Override // dz4
+    public final void a() {
+        switch (this.q0) {
+            case 1:
+                rlb rlbVar = (rlb) this.r0;
+                rlbVar.Q0.setTranslationY(rlbVar.n.getMeasuredHeight() - rlbVar.Q0.h());
+                ekb ekbVar = rlbVar.u2;
+                if (ekbVar != null) {
+                    ekbVar.run();
+                    rlbVar.u2 = null;
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
-    public final void dismiss() {
-        z0(false, new hz4(this, (byte) 1));
-        super.dismiss();
+    @Override // dz4
+    public final void c(boolean z) {
+        switch (this.q0) {
+            case 1:
+                if (((rlb) this.r0).j0 == 0 && z) {
+                    nm.h3(new vib(this, (byte) 5));
+                    break;
+                }
+                break;
+        }
     }
 
-    @Override // dz0, android.app.Dialog, android.view.Window.Callback
+    @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.k1.h()) {
-            return super.dispatchTouchEvent(motionEvent);
+        switch (this.q0) {
+            case 1:
+                if (motionEvent.getAction() != 0 || motionEvent.getY() >= h()) {
+                    return super.dispatchTouchEvent(motionEvent);
+                }
+                rlb rlbVar = (rlb) this.r0;
+                rlbVar.P0 = true;
+                rlbVar.d(false);
+                return true;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
         }
-        dismiss();
-        return true;
     }
 
-    @Override // dz0, android.app.Dialog
-    public final void show() {
-        super.show();
-        z0(true, null);
-    }
-
-    @Override // dz0
-    public final boolean z() {
-        return !this.k1.x;
-    }
-
-    public final void z0(boolean z, hz4 hz4Var) {
-        jz4 jz4Var = this.k1;
-        float translationY = jz4Var.getTranslationY();
-        float height = z ? 0.0f : (this.b.getHeight() - jz4Var.h()) + (nm.n * 2.5f);
-        this.n1 = Boolean.valueOf(z);
-        if (z) {
-            xxa xxaVar = new xxa(jz4Var, xxa.p, height);
-            this.m1 = xxaVar;
-            xxaVar.m.a(0.75f);
-            this.m1.m.b(350.0f);
-            this.m1.a(new ql(this, height, hz4Var));
-            this.m1.h();
-            return;
+    @Override // dz4
+    public final String getTitle() {
+        switch (this.q0) {
+            case 0:
+                return (String) this.r0;
+            default:
+                return super.getTitle();
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
-        this.l1 = ofFloat;
-        ofFloat.addUpdateListener(new nd4((Object) this, (byte) 12));
-        this.l1.addListener(new u5((Object) this, (Object) hz4Var, (byte) 27));
-        this.l1.setDuration(450L);
-        this.l1.setInterpolator(h63.h);
-        this.l1.start();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.q0) {
+            case 1:
+                super.setTranslationY(f);
+                rlb rlbVar = (rlb) this.r0;
+                if (rlbVar.o2) {
+                    float i = Utilities.i(1.0f - (f / (rlbVar.n.getMeasuredHeight() - rlbVar.Q0.h())), 1.0f, 0.0f);
+                    rlbVar.r.b(nm.M(-32.0f) * i);
+                    rlbVar.r.setAlpha(1.0f - (0.6f * i));
+                    rlbVar.m0.setAlpha(1.0f - i);
+                    break;
+                }
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kz4(rlb rlbVar, int i, Context context, y73 y73Var, rv6 rv6Var, boolean z, boolean z2, boolean z3) {
+        super(i, context, y73Var, rv6Var, z, 1.39f, z2, z3);
+        this.r0 = rlbVar;
     }
 }

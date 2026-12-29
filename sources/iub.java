@@ -1,12 +1,57 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class iub extends TLObject {
-    public static iub a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (iub) TLObject.TLdeserialize("ChannelLocation", i != -1078612597 ? i != 547062491 ? null : new jub() : new kub(), inputSerializedData, i, z);
+public final class iub extends TLObject {
+    public boolean contacts;
+    public boolean exclude_selected;
+    public boolean existing_chats;
+    public int flags;
+    public boolean new_chats;
+    public boolean non_contacts;
+    public ArrayList<Long> users = new ArrayList<>();
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "businessRecipients";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.existing_chats = TLObject.hasFlag(readInt32, 1);
+        this.new_chats = TLObject.hasFlag(this.flags, 2);
+        this.contacts = TLObject.hasFlag(this.flags, 4);
+        this.non_contacts = TLObject.hasFlag(this.flags, 8);
+        this.exclude_selected = TLObject.hasFlag(this.flags, 32);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.users = Vector.deserializeLong(inputSerializedData, z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(554733559);
+        int flag = TLObject.setFlag(this.flags, 1, this.existing_chats);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.new_chats);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.contacts);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.non_contacts);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.exclude_selected);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            Vector.serializeLong(outputSerializedData, this.users);
+        }
     }
 }

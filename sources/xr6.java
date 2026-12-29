@@ -1,61 +1,140 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xr6 {
-    public final t7g a;
+public final class xr6 extends LinkedHashMap {
+    public static final xr6 b;
+    public boolean a = true;
 
-    public xr6(t7g t7gVar) {
-        dvh.h(t7gVar);
-        this.a = t7gVar;
+    static {
+        xr6 xr6Var = new xr6();
+        b = xr6Var;
+        xr6Var.a = false;
     }
 
-    public final void a(pp6 pp6Var) {
-        t7g t7gVar = this.a;
-        try {
-            nr5 nr5Var = (nr5) pp6Var.b;
-            rji rjiVar = (rji) t7gVar;
-            Parcel R = rjiVar.R();
-            yig.c(R, nr5Var);
-            rjiVar.V(R, 18);
-        } catch (RemoteException e) {
-            i1g.i(e);
+    public final void b() {
+        if (this.a) {
+            return;
         }
+        i3g.b();
     }
 
+    public final xr6 c() {
+        if (isEmpty()) {
+            return new xr6();
+        }
+        xr6 xr6Var = new xr6(this);
+        xr6Var.a = true;
+        return xr6Var;
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
     public final boolean equals(Object obj) {
-        if (!(obj instanceof xr6)) {
+        if (!(obj instanceof Map)) {
             return false;
         }
-        try {
-            t7g t7gVar = this.a;
-            t7g t7gVar2 = ((xr6) obj).a;
-            rji rjiVar = (rji) t7gVar;
-            Parcel R = rjiVar.R();
-            yig.c(R, t7gVar2);
-            Parcel Q = rjiVar.Q(R, 16);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            i1g.i(e);
+        Map map = (Map) obj;
+        if (this == map) {
+            return true;
+        }
+        if (size() != map.size()) {
             return false;
         }
+        for (Map.Entry entry : entrySet()) {
+            if (!map.containsKey(entry.getKey())) {
+                return false;
+            }
+            Object value = entry.getValue();
+            Object obj2 = map.get(entry.getKey());
+            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
+                return false;
+            }
+        }
+        return true;
     }
 
+    @Override // java.util.AbstractMap, java.util.Map
     public final int hashCode() {
-        try {
-            rji rjiVar = (rji) this.a;
-            Parcel Q = rjiVar.Q(rjiVar.R(), 17);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            i1g.i(e);
-            return 0;
+        int hashCode;
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            Object key = entry.getKey();
+            int i2 = 1;
+            if (key instanceof byte[]) {
+                byte[] bArr = (byte[]) key;
+                int length = bArr.length;
+                Charset charset = qy5.a;
+                hashCode = length;
+                for (byte b2 : bArr) {
+                    hashCode = (hashCode * 31) + b2;
+                }
+                if (hashCode == 0) {
+                    hashCode = 1;
+                }
+            } else {
+                hashCode = key.hashCode();
+            }
+            Object value = entry.getValue();
+            if (value instanceof byte[]) {
+                byte[] bArr2 = (byte[]) value;
+                int length2 = bArr2.length;
+                Charset charset2 = qy5.a;
+                int i3 = length2;
+                for (byte b3 : bArr2) {
+                    i3 = (i3 * 31) + b3;
+                }
+                if (i3 != 0) {
+                    i2 = i3;
+                }
+            } else {
+                i2 = value.hashCode();
+            }
+            i += hashCode ^ i2;
         }
+        return i;
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = qy5.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = qy5.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

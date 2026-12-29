@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class j80 implements mz7 {
+public final class j80 implements s08 {
     public static final j80 a = new j80();
-    public static final kf4 b = kf4.c("name");
-    public static final kf4 c = kf4.c("importance");
-    public static final kf4 d = kf4.c("frames");
+    public static final lf4 b = lf4.c("name");
+    public static final lf4 c = lf4.c("importance");
+    public static final lf4 d = lf4.c("frames");
 
-    @Override // r64
+    @Override // s64
     public final void a(Object obj, Object obj2) {
-        k13 k13Var = (k13) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, ((cb0) k13Var).a);
-        cb0 cb0Var = (cb0) k13Var;
-        nz7Var.e(c, cb0Var.b);
-        nz7Var.a(d, cb0Var.c);
+        l13 l13Var = (l13) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, ((cb0) l13Var).a);
+        cb0 cb0Var = (cb0) l13Var;
+        t08Var.e(c, cb0Var.b);
+        t08Var.a(d, cb0Var.c);
     }
 }

@@ -1,17 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class vv3 {
-    public final int a;
-    public final int[] b;
-    public final int[] c;
-    public final int[] d;
+import java.util.concurrent.TimeUnit;
 
-    public vv3(int i, int[] iArr, int[] iArr2, int[] iArr3) {
-        this.a = i;
-        this.b = iArr;
-        this.c = iArr2;
-        this.d = iArr3;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum vv3 {
+    b(TimeUnit.NANOSECONDS),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(TimeUnit.MICROSECONDS),
+    c(TimeUnit.MILLISECONDS),
+    d(TimeUnit.SECONDS),
+    e(TimeUnit.MINUTES),
+    f(TimeUnit.HOURS),
+    h(TimeUnit.DAYS);
+
+    public final TimeUnit a;
+
+    vv3(TimeUnit timeUnit) {
+        this.a = timeUnit;
     }
 }

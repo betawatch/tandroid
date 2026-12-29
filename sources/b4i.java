@@ -1,47 +1,37 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class b4i {
-    public static z0i a;
-
-    public static synchronized h3i a(l2i l2iVar) {
-        h3i h3iVar;
-        synchronized (b4i.class) {
-            z0i z0iVar = a;
-            if (z0iVar == null) {
-                z0iVar = new z0i((byte) 1);
-                a = z0iVar;
+    public static boolean a(String str) {
+        if (str == null || str.length() == 0) {
+            return false;
+        }
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
+                switch (charAt) {
+                    case ex7.u0 /* 58 */:
+                    case ex7.v0 /* 59 */:
+                    case ex7.w0 /* 60 */:
+                    case ex7.x0 /* 61 */:
+                    case ex7.y0 /* 62 */:
+                    case ex7.z0 /* 63 */:
+                    case '@':
+                        break;
+                    default:
+                        switch (charAt) {
+                            case ex7.b1 /* 91 */:
+                            case ex7.c1 /* 92 */:
+                            case ex7.d1 /* 93 */:
+                                break;
+                            default:
+                        }
+                }
             }
-            h3iVar = (h3i) z0iVar.c(l2iVar);
+            return false;
         }
-        return h3iVar;
-    }
-
-    public static boolean b(lja ljaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof rfg) {
-            collection = ((rfg) collection).zza();
-        }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= ljaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= ljaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = ljaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
+        return true;
     }
 }

@@ -9,17 +9,17 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.TreeSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class rp extends c4 {
-    public static final Parcelable.Creator<rp> CREATOR = new l3g((byte) 6);
+    public static final Parcelable.Creator<rp> CREATOR = new f7g((byte) 6);
     public final ArrayList a;
     public final boolean b;
     public final String c;
     public final String d;
 
     public rp(ArrayList arrayList, boolean z, String str, String str2) {
-        dvh.h(arrayList);
+        ryh.h(arrayList);
         this.a = arrayList;
         this.b = z;
         this.c = str;
@@ -27,10 +27,10 @@ public final class rp extends c4 {
     }
 
     public static rp b(List list, boolean z) {
-        TreeSet treeSet = new TreeSet(u07.h);
+        TreeSet treeSet = new TreeSet(b27.h);
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            Collections.addAll(treeSet, ((t28) it.next()).a());
+            Collections.addAll(treeSet, ((k48) it.next()).a());
         }
         return new rp(new ArrayList(treeSet), z, null, null);
     }
@@ -40,7 +40,7 @@ public final class rp extends c4 {
             return false;
         }
         rp rpVar = (rp) obj;
-        return this.b == rpVar.b && tth.a(this.a, rpVar.a) && tth.a(this.c, rpVar.c) && tth.a(this.d, rpVar.d);
+        return this.b == rpVar.b && kxh.a(this.a, rpVar.a) && kxh.a(this.c, rpVar.c) && kxh.a(this.d, rpVar.d);
     }
 
     public final int hashCode() {
@@ -49,12 +49,12 @@ public final class rp extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.p(parcel, 1, this.a);
-        wwh.q(parcel, 2, 4);
+        int r = n0i.r(parcel, 20293);
+        n0i.p(parcel, 1, this.a);
+        n0i.q(parcel, 2, 4);
         parcel.writeInt(this.b ? 1 : 0);
-        wwh.l(parcel, 3, this.c);
-        wwh.l(parcel, 4, this.d);
-        wwh.s(parcel, r);
+        n0i.l(parcel, 3, this.c);
+        n0i.l(parcel, 4, this.d);
+        n0i.s(parcel, r);
     }
 }

@@ -1,55 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xei extends c4 {
-    public static final Parcelable.Creator<xei> CREATOR = new d2i((byte) 24);
-    public final boolean a;
-    public final ArrayList b;
+public final class xei extends pki {
+    private static final xei zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-    public xei(ArrayList arrayList, boolean z) {
-        this.a = z;
-        this.b = arrayList;
+    static {
+        xei xeiVar = new xei();
+        zzb = xeiVar;
+        pki.e(xei.class, xeiVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // pki
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (obj == null || xei.class != obj.getClass()) {
-            return false;
+        if (i2 == 2) {
+            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003င\u0002", new Object[]{"zzd", "zze", "zzf", wki.w, "zzg"});
         }
-        xei xeiVar = (xei) obj;
-        if (this.a != xeiVar.a) {
-            return false;
+        if (i2 == 3) {
+            return new xei();
         }
-        Object obj2 = xeiVar.b;
-        ArrayList arrayList = this.b;
-        if (arrayList != obj2) {
-            return arrayList != null && arrayList.equals(obj2);
+        if (i2 == 4) {
+            return new pei(zzb);
         }
-        return true;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        wwh.n(parcel, 2, this.b);
-        wwh.s(parcel, r);
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

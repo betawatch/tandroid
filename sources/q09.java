@@ -1,65 +1,66 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
+import android.content.Context;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q09 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+public final class q09 extends qm {
+    public final /* synthetic */ ProfileActivity Z0;
 
-    public /* synthetic */ q09(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q09(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.Z0 = profileActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 1:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 2:
-                eVar.presentFragment(new zc9());
-                break;
-            case 3:
-                eVar.presentFragment(new cof());
-                break;
-            case 4:
-                cof.X0(eVar.getContext(), eVar.getResourceProvider());
-                break;
-            case 5:
-                qk.q0(7, null, eVar);
-                break;
-            case 6:
-                qk.q0(8, null, eVar);
-                break;
-            case 7:
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.b1 = true;
-                eVar.presentFragment(themeActivity);
-                break;
-            case 8:
-                emb.t(1, eVar);
-                break;
-            case 9:
-                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
-                break;
-            default:
-                if (u41.a(eVar)) {
-                    u41.b0(eVar).I(R.raw.contact_check, ki6.M0(2131742593, null), ki6.M0(2131742592, null)).j();
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        RectF rectF = ProfileActivity.o7;
+        this.Z0.V1();
+    }
+
+    @Override // bwa
+    public final void setTextColor(int i) {
+        int q1;
+        ProfileActivity profileActivity = this.Z0;
+        profileActivity.V5 = i;
+        int f = so2.f(profileActivity.R5, i, yle.u0(yle.s6, profileActivity.D0));
+        super.setTextColor(f);
+        k29 k29Var = profileActivity.U6;
+        if (k29Var == null || k29Var.c == (q1 = yle.q1(1.4f, yle.a(-0.02f, 0.15f, f)))) {
+            return;
+        }
+        k29Var.c = q1;
+        k29Var.invalidateSelf();
+    }
+
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        super.setTranslationX(f);
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.Z0;
+        profileActivity.B2();
+        h5b h5bVar = profileActivity.W;
+        if (h5bVar != null) {
+            h5bVar.setTranslationX(f - profileActivity.B2());
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.Z0;
+        if (profileActivity.W != null) {
+            nm.M(3.0f);
+            profileActivity.W.getVisibilityFactor();
+        }
+        h5b h5bVar = profileActivity.W;
+        if (h5bVar != null) {
+            h5bVar.setTranslationY(f - nm.M(7.0f));
         }
     }
 }

@@ -1,91 +1,46 @@
 // default package
 
-import android.content.SharedPreferences;
 import java.util.function.IntSupplier;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class fu2 extends au2 {
-    public final IntSupplier d;
-    public final int e;
-    public final int f;
-    public final Integer g;
-    public final int h;
-    public volatile boolean i;
-    public volatile int j;
+public final class fu2 extends yt2 {
+    public int d;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
 
-    public fu2(String str, IntSupplier intSupplier, int i, int i2, Integer num, int i3) {
-        super(str);
-        this.d = intSupplier;
-        this.e = i;
-        this.f = i2;
-        this.g = num;
-        this.h = i3;
+    public final void u() {
+        this.h = 25;
     }
 
-    @Override // au2
-    public final boolean b(SharedPreferences.Editor editor, y9c y9cVar) {
-        double d;
-        if (y9cVar instanceof cac) {
-            d = ((cac) y9cVar).value;
+    public final gu2 v(cl2 cl2Var) {
+        IntSupplier r0aVar;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            r0aVar = intSupplier;
         } else {
-            if (this.g == null) {
-                return false;
-            }
-            if (!(y9cVar instanceof aac)) {
-                return c(editor);
-            }
-            d = ((aac) y9cVar).value ? r0.intValue() : 0.0d;
+            int i = this.d;
+            r(i >= this.f && i <= this.g, Integer.valueOf(i));
+            r0aVar = new r0a(this.d);
         }
-        if (d != Math.rint(d) || d < -2.147483648E9d || d > 2.147483647E9d) {
-            return false;
-        }
-        int max = Math.max(this.e, Math.min(this.f, (int) d));
-        if (max == f()) {
-            return false;
-        }
-        this.j = max;
-        this.i = true;
-        editor.putInt(e(), max);
-        return true;
+        gu2 gu2Var = new gu2(s(), r0aVar, this.f, this.g, this.h, this.a);
+        q(cl2Var, gu2Var);
+        return gu2Var;
     }
 
-    @Override // au2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h == 2 && this.i) {
-            int i = this.j;
-            this.i = false;
-            editor.remove(e());
-            if (i != f()) {
-                return true;
-            }
-        }
-        return false;
+    public final void w(int i) {
+        this.d = i;
+        this.e = null;
     }
 
-    @Override // au2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (!sharedPreferences.contains(e())) {
-                this.i = false;
-                return;
-            }
-            this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
-            this.i = true;
-        } catch (ClassCastException e) {
-            tg4.g(e, true);
-            this.i = false;
+    public final void x(int i, int i2) {
+        if (i > i2) {
+            ej6.j(h50.h(i, i2, "range ", ".."));
+        } else {
+            this.f = i;
+            this.g = i2;
         }
-    }
-
-    public final int f() {
-        if (this.i) {
-            return this.j;
-        }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsInt()));
-    }
-
-    public final String toString() {
-        return this.a + "=" + f();
     }
 }

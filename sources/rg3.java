@@ -1,37 +1,29 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rg3 implements paf {
+public final /* synthetic */ class rg3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ xg3 b;
+    public final /* synthetic */ InterruptedException c;
 
-    public /* synthetic */ rg3(Object obj, byte b) {
+    public /* synthetic */ rg3(xg3 xg3Var, InterruptedException interruptedException, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = xg3Var;
+        this.c = interruptedException;
     }
 
-    @Override // paf
+    @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        InterruptedException interruptedException = this.c;
+        xg3 xg3Var = this.b;
         switch (b) {
             case 0:
-                ((CountDownLatch) obj).countDown();
-                break;
-            case 1:
-                gxe gxeVar = ((pfe) obj).d;
-                gxeVar.getClass();
-                gxeVar.v();
-                mb3.c();
-                break;
-            case 2:
-                ((gxe) obj).C();
+                xg3Var.h.d(hef.a(interruptedException, -9223372036854775807L));
                 break;
             default:
-                ((vs2) obj).e();
+                xg3Var.h.d(new hef(interruptedException));
                 break;
         }
     }

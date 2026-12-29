@@ -1,59 +1,27 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class g3f implements d66, c66 {
+    public final /* synthetic */ x3f a;
+    public final /* synthetic */ dc7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class g3f extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final she e;
-
-    public g3f(CharSequence charSequence, int i, int i2, byte b, she sheVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = sheVar;
+    public /* synthetic */ g3f(x3f x3fVar, dc7 dc7Var, long j, int i) {
+        this.a = x3fVar;
+        this.b = dc7Var;
+        this.c = j;
+        this.d = i;
     }
 
-    public final void a() {
-        nm.g(this.a.subSequence(this.b, this.c).toString());
+    @Override // d66
+    public final void a(String str) {
+        nm.h3(new a3f(this.a, str, this.b, this.c, this.d, (byte) 1));
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(nm.M(fna.S0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(aje.v0(null, aje.Qc, false));
-        } else {
-            textPaint.setColor(aje.v0(null, aje.Pc, false));
-        }
-        she sheVar = this.e;
-        if (sheVar != null) {
-            sheVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-            textPaint.setUnderlineText(false);
-        }
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(nm.M(fna.S0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        she sheVar = this.e;
-        if (sheVar != null) {
-            sheVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-        }
+    @Override // c66
+    public final void l(Exception exc) {
+        nm.h3(new ef7(this.a, this.b, this.c, this.d, (byte) 20));
     }
 }

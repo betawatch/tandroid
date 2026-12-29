@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class lp9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mq9 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ lp9(mq9 mq9Var, int i, int i2, byte b) {
-        this.a = b;
-        this.b = mq9Var;
-        this.c = i;
-        this.d = i2;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class lp9 extends u6f {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        u6f.h(new lp9());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.d2(this.c, this.d);
-                break;
-            default:
-                this.b.p4(this.c, this.d);
-                break;
-        }
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        ((mp9) view).c = (nm0) v6fVar.H;
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new mp9(context, uleVar);
+    }
+
+    @Override // u6f
+    public final boolean f() {
+        return false;
     }
 }

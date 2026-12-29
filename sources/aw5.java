@@ -1,12 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class aw5 extends im0 {
-    public String g;
+public final class aw5 {
+    public final zv5 a;
 
-    @Override // wp6
-    public final void a(eog eogVar) {
-        eogVar.j(this);
+    public aw5(zv5 zv5Var) {
+        this.a = zv5Var;
     }
 }

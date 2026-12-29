@@ -1,63 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class l1g {
-    public static final lv2 a = new lv2("UNDEFINED", (byte) 3);
-    public static final lv2 b = new lv2("REUSABLE_CLAIMED", (byte) 3);
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-    public static final void a(uy2 uy2Var, Object obj) {
-        if (!(uy2Var instanceof ns3)) {
-            uy2Var.resumeWith(obj);
-            return;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class l1g {
+    public final ByteBuffer a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final int[] e;
+    public final int[] f;
+    public final String[] g;
+
+    public l1g(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
+        this.a = byteBuffer;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = iArr;
+        this.f = iArr2;
+        this.g = new String[iArr.length];
+    }
+
+    public static IllegalArgumentException a() {
+        return new IllegalArgumentException("Display list");
+    }
+
+    public static l1g b(byte[] bArr) {
+        if (bArr.length < 24 || (bArr.length & 3) != 0) {
+            throw a();
         }
-        ns3 ns3Var = (ns3) uy2Var;
-        kz2 kz2Var = ns3Var.d;
-        vy2 vy2Var = ns3Var.e;
-        Throwable a2 = jm9.a(obj);
-        Object ur2Var = a2 == null ? obj : new ur2(a2, false);
-        if (kz2Var.e(vy2Var.getContext())) {
-            ns3Var.f = ur2Var;
-            ns3Var.c = 1;
-            kz2Var.d(vy2Var.getContext(), ns3Var);
-            return;
+        ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
+        if (order.getInt(0) != 1279547220 || order.getInt(4) != 1) {
+            throw a();
         }
-        f84 a3 = eme.a();
-        if (a3.c >= 4294967296L) {
-            ns3Var.f = ur2Var;
-            ns3Var.c = 1;
-            vt vtVar = a3.e;
-            if (vtVar == null) {
-                vtVar = new vt();
-                a3.e = vtVar;
-            }
-            vtVar.addLast(ns3Var);
-            return;
+        int i = order.getInt(8);
+        int i2 = order.getInt(12);
+        long j = order.getInt(16) << 2;
+        if (i < 0 || i > 200000 || j < 20 || 4 + j > bArr.length) {
+            throw a();
         }
-        a3.j(true);
-        try {
-            h26 h26Var = (h26) vy2Var.getContext().get(gn7.b);
-            if (h26Var == null || h26Var.isActive()) {
-                Object obj2 = ns3Var.h;
-                hz2 context = vy2Var.getContext();
-                Object c = wfg.c(context, obj2);
-                a4f c2 = c != wfg.a ? xdh.c(vy2Var, context, c) : null;
-                try {
-                    vy2Var.resumeWith(obj);
-                } finally {
-                    if (c2 == null || c2.S()) {
-                        wfg.a(context, c);
-                    }
-                }
-            } else {
-                ns3Var.resumeWith(gwh.a(h26Var.getCancellationException()));
-            }
-            while (a3.m()) {
-            }
-        } finally {
-            try {
-            } finally {
-            }
+        int i3 = (int) j;
+        int i4 = order.getInt(i3);
+        int i5 = i3 + 4;
+        if (i4 < 0 || i4 > i || i4 > (bArr.length - i5) / 4) {
+            throw a();
         }
+        int[] iArr = new int[i4];
+        int i6 = i5;
+        int[] iArr2 = new int[i4];
+        for (int i7 = 0; i7 < i4; i7++) {
+            int i8 = i6 + 4;
+            if (i8 > bArr.length) {
+                throw a();
+            }
+            int i9 = order.getInt(i6);
+            if (i9 < 0 || i9 > (bArr.length - i6) - 4) {
+                throw a();
+            }
+            iArr[i7] = i8;
+            iArr2[i7] = i9;
+            i6 += ((i9 + 3) & (-4)) + 4;
+        }
+        if (i6 <= bArr.length) {
+            return new l1g(order, i, (i2 & 1) != 0, i3, iArr, iArr2);
+        }
+        throw a();
     }
 }

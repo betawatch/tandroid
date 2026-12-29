@@ -1,70 +1,96 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uza implements d8f {
-    public final /* synthetic */ c3b a;
-    public final /* synthetic */ f35 b;
-    public final /* synthetic */ vk c;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TLRPC.TL_textWithEntities f;
-    public final /* synthetic */ boolean g;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class uza extends CharacterStyle {
+    public final Paint a;
+    private final Path b;
 
-    public /* synthetic */ uza(c3b c3bVar, f35 f35Var, vk vkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        this.a = c3bVar;
-        this.b = f35Var;
-        this.c = vkVar;
-        this.d = tL_starGiftUnique;
-        this.e = j;
-        this.f = tL_textWithEntities;
-        this.g = z;
+    public uza() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        afd afdVar = (afd) obj;
-        final c3b c3bVar = this.a;
-        c3bVar.e2.setLoading(false);
-        final f35 f35Var = this.b;
-        if (f35Var != null) {
-            f35Var.A0(false);
-        }
-        if (afdVar == null) {
+    public static void a(Canvas canvas, Layout layout) {
+        CharSequence text;
+        Layout layout2 = layout;
+        if (layout2 == null || (text = layout2.getText()) == null || !(text instanceof Spanned)) {
             return;
         }
-        f2b f2bVar = new f2b(this.c, afdVar);
-        Context context = c3bVar.getContext();
-        wie wieVar = c3bVar.K0;
-        int i = c3bVar.a;
-        String r1 = c3bVar.r1();
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
-        final long j = this.e;
-        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
-        final boolean z = this.g;
-        h2b h2bVar = new h2b(context, wieVar, tL_starGiftUnique, f2bVar, i, j, r1, false, new w7f() { // from class: g0b
-            @Override // w7f
-            public final void a(Object obj2, Object obj3) {
-                f2b f2bVar2 = (f2b) obj2;
-                d21 d21Var = (d21) obj3;
-                d21Var.d();
-                c3b c3bVar2 = c3b.this;
-                o5b u = o5b.u(c3bVar2.a, f2bVar2.a);
-                afd afdVar2 = f2bVar2.b;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
-                long j2 = j;
-                u.f(afdVar2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new tb8(c3bVar2, d21Var, tL_starGiftUnique2, j2, f35Var, (byte) 1));
-            }
-        });
-        h2bVar.p = tL_textWithEntities;
-        h2bVar.q = z;
-        if (d28.g(c3bVar.a, tL_starGiftUnique, j)) {
-            h2bVar.k = new mu0(c3bVar, tL_starGiftUnique, j, tL_textWithEntities, z, f35Var, (byte) 7);
+        Spanned spanned = (Spanned) text;
+        uza[] uzaVarArr = (uza[]) spanned.getSpans(0, spanned.length(), uza.class);
+        if (uzaVarArr == null || uzaVarArr.length == 0) {
+            return;
         }
-        h2bVar.b();
+        int i = 0;
+        while (i < uzaVarArr.length) {
+            uza uzaVar = uzaVarArr[i];
+            int spanStart = spanned.getSpanStart(uzaVar);
+            int spanEnd = spanned.getSpanEnd(uzaVar);
+            int lineForOffset = layout2.getLineForOffset(spanStart);
+            int lineForOffset2 = layout2.getLineForOffset(spanEnd);
+            int i2 = lineForOffset;
+            while (i2 <= lineForOffset2) {
+                float lineBottom = layout2.getLineBottom(i2) - nm.M(1.0f);
+                float primaryHorizontal = layout2.getPrimaryHorizontal(i2 == lineForOffset ? spanStart : layout2.getLineStart(i2));
+                float primaryHorizontal2 = layout2.getPrimaryHorizontal(i2 == lineForOffset2 ? spanEnd : layout2.getLineEnd(i2) - 1);
+                uzaVar.getClass();
+                float M = nm.M(1.33f);
+                float M2 = nm.M(10.0f);
+                float M3 = nm.M(2.0f);
+                Paint paint = uzaVar.a;
+                Spanned spanned2 = spanned;
+                uza[] uzaVarArr2 = uzaVarArr;
+                int i3 = i;
+                paint.setColor(yle.v0(null, yle.xi, false));
+                paint.setStrokeWidth(M);
+                uzaVar.b.rewind();
+                uzaVar.b.moveTo(primaryHorizontal, lineBottom);
+                float f = primaryHorizontal;
+                while (f < primaryHorizontal2) {
+                    uzaVar.b.quadTo((M2 / 4.0f) + f, lineBottom - M3, (M2 / 2.0f) + f, lineBottom);
+                    f += M2;
+                    uzaVar.b.quadTo(zt6.d(M2, 3.0f, 4.0f, f), lineBottom + M3, f, lineBottom);
+                    spanStart = spanStart;
+                    spanEnd = spanEnd;
+                }
+                int i4 = spanStart;
+                int i5 = spanEnd;
+                if (f > primaryHorizontal2) {
+                    canvas.save();
+                    float f2 = M / 2.0f;
+                    canvas.clipRect(primaryHorizontal - f2, (lineBottom - M3) - f2, primaryHorizontal2 + f2, lineBottom + M3 + f2);
+                    canvas.drawPath(uzaVar.b, paint);
+                    canvas.restore();
+                } else {
+                    canvas.drawPath(uzaVar.b, paint);
+                }
+                i2++;
+                layout2 = layout;
+                spanned = spanned2;
+                uzaVarArr = uzaVarArr2;
+                i = i3;
+                spanStart = i4;
+                spanEnd = i5;
+            }
+            i++;
+            layout2 = layout;
+        }
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

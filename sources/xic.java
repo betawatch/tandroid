@@ -1,35 +1,32 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class xic extends TLObject {
-    public String slug;
+public final class xic extends sic {
+    private int flags;
+    public boolean missed;
 
-    public static xic a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject bjcVar;
-        switch (i) {
-            case -2048646399:
-                bjcVar = new bjc();
-                break;
-            case -1615072777:
-                bjcVar = new ajc();
-                break;
-            case -527056480:
-                bjcVar = new zic((byte) 0);
-                break;
-            case -84416311:
-                bjcVar = new yic();
-                break;
-            case 1471006352:
-                bjcVar = new zic((byte) 1);
-                break;
-            default:
-                bjcVar = null;
-                break;
-        }
-        return (xic) TLObject.TLdeserialize("PhoneCallDiscardReason", bjcVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputMessagesFilterPhoneCalls";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.missed = TLObject.hasFlag(readInt32, 1);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2134272152);
+        int flag = TLObject.setFlag(this.flags, 1, this.missed);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
     }
 }

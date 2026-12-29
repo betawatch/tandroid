@@ -1,49 +1,46 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hf8 implements ubf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tg8 b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class hf8 extends hb9 {
-    public static final String c;
-    public final float b;
-
-    static {
-        String str = t7f.a;
-        c = "1";
+    public /* synthetic */ hf8(tg8 tg8Var, byte b) {
+        this.a = b;
+        this.b = tg8Var;
     }
 
-    public hf8(float f) {
-        evh.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
-        this.b = f;
-    }
-
-    @Override // hb9
-    public final boolean b() {
-        return this.b != -1.0f;
-    }
-
-    @Override // hb9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(hb9.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof hf8) {
-            return this.b == ((hf8) obj).b;
+    @Override // ubf
+    public final void a(Object obj) {
+        byte b = this.a;
+        tg8 tg8Var = this.b;
+        switch (b) {
+            case 0:
+                tg8Var.getClass();
+                tg8Var.o3 = ((Long) obj).longValue();
+                nf8 nf8Var = tg8Var.F1;
+                if (nf8Var != null) {
+                    nf8Var.Q(true);
+                    tg8Var.F1.Q2();
+                }
+                tg8Var.b0(true);
+                break;
+            default:
+                ujd ujdVar = (ujd) obj;
+                if (ujdVar != null) {
+                    tg8Var.m3 = ujdVar;
+                    mk7.w1(tg8Var.g2).I0().b(tg8Var.f1, ujdVar, new ca5(tg8Var, ujdVar, (byte) 22));
+                    break;
+                } else {
+                    lmb lmbVar = tg8Var.n0;
+                    if (lmbVar != null) {
+                        lmbVar.n1 = false;
+                        lmbVar.U();
+                        break;
+                    }
+                }
+                break;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public hf8() {
-        this.b = -1.0f;
     }
 }

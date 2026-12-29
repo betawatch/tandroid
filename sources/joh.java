@@ -1,41 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class joh {
-    public static final /* synthetic */ int[] a;
-    public static final /* synthetic */ int[] b;
-
-    static {
-        int[] iArr = new int[qrh.values().length];
-        b = iArr;
-        try {
-            iArr[qrh.r.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            b[qrh.w.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            qrh qrhVar = qrh.b;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[vs8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public abstract class joh {
+    public static float a(float f) {
+        return 1.0f - mvh.a(f, 0.0f, 1.0f);
     }
 }

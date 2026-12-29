@@ -1,27 +1,26 @@
 // default package
 
-import android.content.Context;
+import android.util.LruCache;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xgi implements mgi {
-    public final d96 a;
-    public final ggi b;
+public final class xgi extends LruCache {
+    public final /* synthetic */ h07 a;
 
-    public xgi(Context context, ggi ggiVar) {
-        this.b = ggiVar;
-        j71 j71Var = j71.e;
-        p0f.b(context);
-        n0f c = p0f.a().c(j71Var);
-        if (j71.d.contains(new v64("json"))) {
-            new d96(new l0i(c, (byte) 6));
-        }
-        this.a = new d96(new l0i(c, (byte) 7));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xgi(h07 h07Var) {
+        super(20);
+        this.a = h07Var;
     }
 
-    @Override // mgi
-    public final void a(cz czVar) {
-        this.b.getClass();
-        ((o0f) this.a.get()).a(czVar.b ? rb0.a(czVar.k()) : new rb0(null, czVar.k(), dv8.b, null), new wte((byte) 7));
+    @Override // android.util.LruCache
+    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) this.a.g;
+        Integer num = (Integer) obj;
+        if (z) {
+            ryh.h(arrayList);
+            arrayList.add(num);
+        }
     }
 }

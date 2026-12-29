@@ -1,35 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b42 implements g42 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qzc b;
+import java.util.ArrayList;
 
-    public /* synthetic */ b42(qzc qzcVar, byte b) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b42 implements h42 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gx2 b;
+
+    public /* synthetic */ b42(gx2 gx2Var, byte b) {
         this.a = b;
-        this.b = qzcVar;
+        this.b = gx2Var;
     }
 
-    @Override // g42
+    @Override // h42
     public final String run() {
-        sf8 g;
-        StringBuilder sb;
-        String str;
         byte b = this.a;
-        qzc qzcVar = this.b;
+        gx2 gx2Var = this.b;
         switch (b) {
             case 0:
-                g = sf8.g();
-                sb = new StringBuilder("+");
-                str = qzcVar.phone;
-                break;
+                ArrayList arrayList = gx2Var.e;
+                return !arrayList.isEmpty() ? kh8.g().f((String) arrayList.get(0)) : "";
             default:
-                g = sf8.g();
-                sb = new StringBuilder("+");
-                str = qzcVar.phone;
-                break;
+                ArrayList arrayList2 = gx2Var.e;
+                return !arrayList2.isEmpty() ? kh8.g().f((String) arrayList2.get(0)) : "";
         }
-        return emb.l(sb, str, g);
     }
 }

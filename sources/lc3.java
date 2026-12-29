@@ -2,24 +2,22 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class lc3 {
-    public long a;
-    public final m40 b;
-    public final bk1 c;
-    public final /* synthetic */ mc3 d;
+    public final long a;
+    public final long b;
+    public final Comparable c;
 
-    public lc3(mc3 mc3Var, m40 m40Var, bk1 bk1Var, long j) {
-        this.d = mc3Var;
-        this.b = m40Var;
+    public lc3(long j, long j2, String str) {
         this.a = j;
-        this.c = bk1Var;
+        this.b = j2;
+        this.c = str;
     }
 
-    public final void a(long j, ByteBuffer byteBuffer) {
-        evh.f(j >= this.a);
-        byteBuffer.position((((int) (j - this.a)) * this.b.d) + byteBuffer.position());
+    public lc3(ByteBuffer byteBuffer, long j, long j2) {
+        this.c = byteBuffer;
         this.a = j;
+        this.b = j2;
     }
 }

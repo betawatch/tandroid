@@ -1,38 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class e8i extends vgi {
-    private static final e8i zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private d5i zzg;
-
-    static {
-        e8i e8iVar = new e8i();
-        zzb = e8iVar;
-        vgi.e(e8i.class, e8iVar);
-    }
-
-    @Override // vgi
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class e8i {
+    public static /* synthetic */ boolean a(Unsafe unsafe, aqg aqgVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(aqgVar, j, obj, obj2)) {
+            if (unsafe.getObject(aqgVar, j) != obj && unsafe.getObject(aqgVar, j) != obj) {
+                return false;
+            }
         }
-        if (i2 == 2) {
-            return new sii(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", kl2.r, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new e8i();
-        }
-        if (i2 == 4) {
-            return new xah(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return true;
     }
 }

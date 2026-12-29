@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class fr extends nt4 {
+public final class fr extends ot4 {
     public final /* synthetic */ or s;
     public final /* synthetic */ rr w;
 
@@ -13,12 +13,12 @@ public final class fr extends nt4 {
         this.s = orVar;
     }
 
-    @Override // nt4
-    public final csa b() {
+    @Override // ot4
+    public final vta b() {
         return this.s;
     }
 
-    @Override // nt4
+    @Override // ot4
     public final boolean c() {
         rr rrVar = this.w;
         if (rrVar.getInternalPopup().a()) {

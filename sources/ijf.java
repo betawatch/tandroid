@@ -1,26 +1,34 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ijf extends die {
-    public final /* synthetic */ jjf P;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ijf(jjf jjfVar, Context context) {
-        super(context);
-        this.P = jjfVar;
+public abstract class ijf {
+    public boolean c(int i) {
+        return false;
     }
 
-    @Override // die, org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        super.onFirstFrameRendered();
-        this.P.b();
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
     }
 
-    @Override // android.view.TextureView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
+    }
+
+    public void b(View view, int i, int i2) {
     }
 }

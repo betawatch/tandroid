@@ -1,31 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class yt2 extends xt2 {
-    public double d;
-    public double e;
-    public double f;
-    public double g;
+import android.view.View;
+import java.util.HashMap;
+import java.util.HashSet;
 
-    public final zt2 u(bl2 bl2Var) {
-        double d = this.d;
-        r(d >= this.e && d <= this.f, Double.valueOf(d));
-        zt2 zt2Var = new zt2(s(), this.d, this.e, this.f, this.g, this.a);
-        q(bl2Var, zt2Var);
-        return zt2Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class yt2 {
+    public int a = 1;
+    public Object b;
+    public Object c;
+
+    public abstract int a(View view);
+
+    public abstract int b(View view);
+
+    public abstract int c(View view);
+
+    public abstract int d(View view);
+
+    public abstract int e();
+
+    public abstract int f();
+
+    public abstract int g();
+
+    public abstract int h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract int k();
+
+    public abstract int l(View view);
+
+    public abstract int m(View view);
+
+    public final void n() {
+        this.a = 2;
     }
 
-    public final void v(double d) {
-        if (d >= 0.0d) {
-            this.g = d;
+    public final void o(String str) {
+        this.b = str;
+    }
+
+    public abstract void p(int i);
+
+    public final void q(cl2 cl2Var, bu2 bu2Var) {
+        String str = (String) this.c;
+        if (str != null && !str.isEmpty()) {
+            bu2Var.b = (String) this.c;
+        }
+        HashMap hashMap = (HashMap) cl2Var.b;
+        String str2 = bu2Var.a;
+        if (hashMap.containsKey(str2)) {
+            rfe.b(h50.i("Config key registered twice: ", str2));
+        } else if (((HashSet) cl2Var.c).add(bu2Var.e())) {
+            hashMap.put(str2, bu2Var);
         } else {
-            throw new IllegalArgumentException("precision " + d);
+            wa5.p(bu2Var.e(), "Config storage key used twice: ");
         }
     }
 
-    public final void w() {
-        this.e = 0.0d;
-        this.f = Double.MAX_VALUE;
+    public final void r(boolean z, Number number) {
+        if (z) {
+            return;
+        }
+        throw new IllegalStateException("Config key " + s() + ": default " + number + " is outside its range");
+    }
+
+    public final String s() {
+        String str = (String) this.b;
+        if (str != null && !str.isEmpty()) {
+            return (String) this.b;
+        }
+        rfe.b("Config key without a name");
+        return null;
+    }
+
+    public final void t(String str) {
+        this.c = str;
     }
 }

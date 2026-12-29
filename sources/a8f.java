@@ -1,7 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface a8f {
-    void a(Object obj, Object obj2, Object obj3, Object obj4);
+public final class a8f {
+    public static final a8f a = new a8f();
+
+    public final String toString() {
+        return "kotlin.Unit";
+    }
 }

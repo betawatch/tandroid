@@ -1,15 +1,28 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class bg6 extends CharacterStyle {
-    public final float a = 0.75f;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class bg6 extends re3 {
+    public final /* synthetic */ if8 F;
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (this.a * textPaint.getAlpha()));
+    public bg6(if8 if8Var) {
+        this.F = if8Var;
+    }
+
+    @Override // re3
+    public final float A(View view) {
+        return 0.5f;
+    }
+
+    @Override // re3
+    public final void M() {
+        this.F.c.invalidate();
+    }
+
+    @Override // re3
+    public final void P(ci9 ci9Var) {
+        this.F.c.invalidate();
     }
 }

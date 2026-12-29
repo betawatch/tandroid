@@ -1,21 +1,17 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class jbd extends TLObject {
-    public static jbd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != 1155883043) {
-            tLObject = i != 1508266805 ? null : new lbd();
-        } else {
-            kbd kbdVar = new kbd();
-            kbdVar.params = new ArrayList<>();
-            tLObject = kbdVar;
-        }
-        return (jbd) TLObject.TLdeserialize("messages.EmojiGameInfo", tLObject, inputSerializedData, i, z);
+public final class jbd extends hbd {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "help.noAppUpdate";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1000708810);
     }
 }

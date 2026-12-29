@@ -1,19 +1,22 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import j$.util.Objects;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class neh implements IInterface {
-    public final IBinder a;
+public abstract class neh {
+    public static final Comparator a;
 
-    public neh(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    static {
+        Comparator comparator;
+        try {
+            Object[] enumConstants = Class.forName(neh.class.getName().concat("$UnsafeComparator")).getEnumConstants();
+            Objects.requireNonNull(enumConstants);
+            comparator = (Comparator) enumConstants[0];
+        } catch (Throwable unused) {
+            comparator = ieh.a;
+        }
+        a = comparator;
     }
 }

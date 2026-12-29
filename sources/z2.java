@@ -8,14 +8,14 @@ import java.util.Map;
 import java.util.RandomAccess;
 import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class z2 extends r3 implements Serializable {
     public final transient Map e;
     public transient int f;
 
     public z2(Map map) {
-        evh.f(map.isEmpty());
+        wyh.f(map.isEmpty());
         this.e = map;
     }
 
@@ -79,7 +79,7 @@ public abstract class z2 extends r3 implements Serializable {
         }
         Collection m = m();
         if (!m.add(obj2)) {
-            yl7.j("New Collection violated the Collection spec");
+            dn7.j("New Collection violated the Collection spec");
             return false;
         }
         this.f++;

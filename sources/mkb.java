@@ -1,11 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public interface mkb {
-    void c(boolean z);
+public final /* synthetic */ class mkb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rlb b;
 
-    boolean h(long j, int i, int i2, int i3, nkb nkbVar);
+    public /* synthetic */ mkb(rlb rlbVar, byte b) {
+        this.a = b;
+        this.b = rlbVar;
+    }
 
-    void s(long j, int i, le8 le8Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rlb rlbVar = this.b;
+        switch (b) {
+            case 0:
+                rlbVar.j0(false);
+                rlbVar.i2 = null;
+                break;
+            case 1:
+                rlbVar.j0(false);
+                rlbVar.i2 = null;
+                break;
+            default:
+                rlbVar.T();
+                break;
+        }
+    }
 }

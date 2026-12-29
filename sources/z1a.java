@@ -1,9 +1,13 @@
 // default package
 
-import android.os.Bundle;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class z1a {
+    public final String a;
+    public final String b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public interface z1a {
-    Bundle c();
+    public z1a(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
 }

@@ -1,37 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zu1 implements ql7 {
+public final /* synthetic */ class zu1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ kv1 b;
+    public final /* synthetic */ bxb c;
 
-    public /* synthetic */ zu1(Object obj, Object obj2, byte b) {
+    public /* synthetic */ zu1(kv1 kv1Var, bxb bxbVar, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = kv1Var;
+        this.c = bxbVar;
     }
 
-    @Override // ql7
-    public final void a(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        bxb bxbVar = this.c;
+        kv1 kv1Var = this.b;
         switch (b) {
             case 0:
-                TLRPC.Document document = (TLRPC.Document) obj;
-                yv1 yv1Var = ((kv1) obj2).a;
-                if (i > 0 && yv1Var.getParentActivity() != null && yv1Var.fragmentView != null) {
-                    u41.b0(yv1Var).m(xa7.W3(document) ? t41.K : t41.M, i, 0, 0, yv1Var.Na).j();
-                    break;
-                }
+                v41.b0(kv1Var.a).Q(R.raw.contact_check, 36, fj6.a0(null, null, 2131742147, bxbVar.title)).k(true);
+                break;
+            case 1:
+                kv1Var.i(bxbVar);
+                break;
+            case 2:
+                kv1Var.a(bxbVar);
                 break;
             default:
-                ((int[]) obj2)[0] = i;
-                ((be2) obj).run();
+                kv1Var.a.La(bxbVar);
                 break;
         }
     }

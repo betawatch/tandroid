@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class bj0 implements qe6 {
-    public final qe6 a;
+public final class bj0 implements ue6 {
+    public final ue6 a;
     public byte b = 0;
     public int c = -1;
     public int d = -1;
 
-    public bj0(qe6 qe6Var) {
-        this.a = qe6Var;
+    public bj0(ue6 ue6Var) {
+        this.a = ue6Var;
     }
 
-    @Override // qe6
+    @Override // ue6
     public final void O0(int i, int i2) {
         int i3;
         int i4;
@@ -28,8 +28,8 @@ public final class bj0 implements qe6 {
         }
     }
 
-    @Override // qe6
-    public final void W(int i, int i2) {
+    @Override // ue6
+    public final void Z(int i, int i2) {
         int i3;
         if (this.b == 1 && i >= (i3 = this.c)) {
             int i4 = this.d;
@@ -50,25 +50,25 @@ public final class bj0 implements qe6 {
         if (b == 0) {
             return;
         }
-        qe6 qe6Var = this.a;
+        ue6 ue6Var = this.a;
         if (b == 1) {
-            qe6Var.W(this.c, this.d);
+            ue6Var.Z(this.c, this.d);
         } else if (b == 2) {
-            qe6Var.q0(this.c, this.d);
+            ue6Var.z0(this.c, this.d);
         } else if (b == 3) {
-            qe6Var.O0(this.c, this.d);
+            ue6Var.O0(this.c, this.d);
         }
         this.b = (byte) 0;
     }
 
-    @Override // qe6
+    @Override // ue6
     public final void f(int i, int i2) {
         a();
         this.a.f(i, i2);
     }
 
-    @Override // qe6
-    public final void q0(int i, int i2) {
+    @Override // ue6
+    public final void z0(int i, int i2) {
         int i3;
         if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
             this.d += i2;

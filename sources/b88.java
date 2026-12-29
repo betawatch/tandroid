@@ -1,38 +1,32 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class b88 extends a88 {
-    public final /* synthetic */ c88 n0;
+public final class b88 extends by3 {
+    public final /* synthetic */ byte l2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b88(c88 c88Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n0 = c88Var;
+    public /* synthetic */ b88(Context context, byte b) {
+        super(context);
+        this.l2 = b;
     }
 
-    @Override // a88
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.N1;
-        if (launchActivity == null) {
-            return;
-        }
-        uu3 uu3Var = launchActivity.B0;
-        uu3Var.setScaleX(nm.V1(1.0f, 1.25f, f));
-        uu3Var.setScaleY(nm.V1(1.0f, 1.25f, f));
+    @Override // sx3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.l2;
+        return false;
     }
 
-    @Override // a88
-    public final void j() {
-        super/*android.app.Dialog*/.dismiss();
-        LaunchActivity launchActivity = LaunchActivity.N1;
-        if (launchActivity == null) {
-            return;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.l2) {
+            case 0:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
         }
-        uu3 uu3Var = launchActivity.B0;
-        uu3Var.setScaleX(1.0f);
-        uu3Var.setScaleY(1.0f);
     }
 }

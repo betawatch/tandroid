@@ -5,19 +5,19 @@ import android.webkit.WebView;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class zzly extends zzg {
-    public qr2 zza;
+    public rr2 zza;
     public zzik zzb;
     private zzxn zze;
-    private final c96 zzi;
-    private final c96 zzj;
-    private final c96 zzk;
-    private final c96 zzl;
-    private final c96 zzm;
-    private final c96 zzn;
-    private final c96 zzo;
+    private final g96 zzi;
+    private final g96 zzj;
+    private final g96 zzk;
+    private final g96 zzl;
+    private final g96 zzm;
+    private final g96 zzn;
+    private final g96 zzo;
     private final Map zzc = zzlz.zza();
     private final Map zzd = new LinkedHashMap();
     private final zzdj zzf = new zzdj(zzmc.zza);
@@ -26,13 +26,13 @@ public final class zzly extends zzg {
 
     public zzly() {
         int i = zzby.zza;
-        this.zzi = oqh.b(zzlm.zza);
-        this.zzj = oqh.b(zzln.zza);
-        this.zzk = oqh.b(zzlo.zza);
-        this.zzl = oqh.b(zzlp.zza);
-        this.zzm = oqh.b(zzlq.zza);
-        this.zzn = oqh.b(zzlr.zza);
-        this.zzo = oqh.b(zzls.zza);
+        this.zzi = huh.b(zzlm.zza);
+        this.zzj = huh.b(zzln.zza);
+        this.zzk = huh.b(zzlo.zza);
+        this.zzl = huh.b(zzlp.zza);
+        this.zzm = huh.b(zzlq.zza);
+        this.zzn = huh.b(zzlr.zza);
+        this.zzo = huh.b(zzls.zza);
     }
 
     private final Application zzC() {
@@ -60,14 +60,14 @@ public final class zzly extends zzg {
         return (zzig) zzlyVar.zzk.getValue();
     }
 
-    public static final /* synthetic */ Object zzu(zzly zzlyVar, uy2 uy2Var) {
+    public static final /* synthetic */ Object zzu(zzly zzlyVar, wy2 wy2Var) {
         return new zzhg(new zzlu(zzlyVar, null));
     }
 
     public final zzip zzB(zzxn zzxnVar, zzdo zzdoVar, WebView webView) {
         zzis zzisVar = new zzis(webView, zzD().zzb());
         zzku zzkuVar = new zzku();
-        zzkuVar.zzb(mn2.l(zzxnVar.zzQ()));
+        zzkuVar.zzb(nn2.l(zzxnVar.zzQ()));
         zzjb zzjbVar = new zzjb(zzisVar, zzdoVar, new zzct());
         zzkv zzkvVar = new zzkv(zzkuVar, new zzks());
         zzjbVar.zze(3, zzC());
@@ -81,41 +81,41 @@ public final class zzly extends zzg {
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zza(String str, uy2 uy2Var) {
+    public final Object zza(String str, wy2 wy2Var) {
         zzxw zzf = zzxx.zzf();
         zzf.zze(str);
         return zzf.zzk();
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zzb(String str, uy2 uy2Var) {
+    public final Object zzb(String str, wy2 wy2Var) {
         return new zzhg(new zzlk(this, str, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zzc(zzcg zzcgVar, uy2 uy2Var) {
-        uy5.a(zzcgVar.zza(), zzcd.zzb);
-        return j4f.a;
+    public final Object zzc(zzcg zzcgVar, wy2 wy2Var) {
+        vy5.a(zzcgVar.zza(), zzcd.zzb);
+        return a8f.a;
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zzd(zzxn zzxnVar, uy2 uy2Var) {
+    public final Object zzd(zzxn zzxnVar, wy2 wy2Var) {
         return new zzhg(new zzll(zzxnVar, this, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zze(String str, long j, Exception exc, uy2 uy2Var) {
+    public final Object zze(String str, long j, Exception exc, wy2 wy2Var) {
         exc.getMessage();
-        qr2 qr2Var = (qr2) this.zzd.remove(str);
-        if (qr2Var != null) {
-            ((rr2) qr2Var).P(exc);
+        rr2 rr2Var = (rr2) this.zzd.remove(str);
+        if (rr2Var != null) {
+            ((sr2) rr2Var).P(exc);
         }
-        return j4f.a;
+        return a8f.a;
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
-    public final Object zzf(Exception exc, uy2 uy2Var) {
-        return ((exc instanceof sne) && this.zzh.zza() == null) ? new zzcg(zzce.zzc, zzcd.zzH, null, null, 12, null) : zzh.zza(exc, new zzcg(zzce.zzb, zzcd.zzV, exc.getMessage(), null, 8, null));
+    public final Object zzf(Exception exc, wy2 wy2Var) {
+        return ((exc instanceof tqe) && this.zzh.zza() == null) ? new zzcg(zzce.zzc, zzcd.zzH, null, null, 12, null) : zzh.zza(exc, new zzcg(zzce.zzb, zzcd.zzV, exc.getMessage(), null, 8, null));
     }
 
     @Override // com.google.android.recaptcha.internal.zzg
@@ -136,19 +136,19 @@ public final class zzly extends zzg {
         return this.zzh;
     }
 
-    public final Object zzv(uy2 uy2Var) {
-        return atg.c(zzD().zzb().c(), new zzma((zzmb) this.zzi.getValue(), zzC(), null), uy2Var);
+    public final Object zzv(wy2 wy2Var) {
+        return uwg.c(zzD().zzb().c(), new zzma((zzmb) this.zzi.getValue(), zzC(), null), wy2Var);
     }
 
-    public final Object zzw(uy2 uy2Var) {
-        Object c = atg.c(zzD().zzb().c(), new zzlf(this, null), uy2Var);
-        return c == qz2.a ? c : j4f.a;
+    public final Object zzw(wy2 wy2Var) {
+        Object c = uwg.c(zzD().zzb().c(), new zzlf(this, null), wy2Var);
+        return c == sz2.a ? c : a8f.a;
     }
 
-    public final qr2 zzz() {
-        qr2 qr2Var = this.zza;
-        if (qr2Var != null) {
-            return qr2Var;
+    public final rr2 zzz() {
+        rr2 rr2Var = this.zza;
+        if (rr2Var != null) {
+            return rr2Var;
         }
         return null;
     }

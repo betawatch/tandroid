@@ -1,102 +1,44 @@
 // default package
 
-import android.app.Dialog;
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cm6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ gm6 b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ String d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ TLObject f;
+public final /* synthetic */ class cm6 implements OnSuccessListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ kp6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ l8d d;
+    public final /* synthetic */ Bundle e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ cm6(gm6 gm6Var, TLRPC.TL_error tL_error, String str, String str2, TLObject tLObject) {
-        this.b = gm6Var;
-        this.c = tL_error;
-        this.d = str;
-        this.e = str2;
-        this.f = tLObject;
+    public /* synthetic */ cm6(kp6 kp6Var, Bundle bundle, l8d l8dVar, String str, boolean z) {
+        this.b = kp6Var;
+        this.e = bundle;
+        this.d = l8dVar;
+        this.c = str;
+        this.f = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        byte b = this.a;
-        TLObject tLObject = this.f;
-        String str = this.e;
-        String str2 = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        gm6 gm6Var = this.b;
-        switch (b) {
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
             case 0:
-                if (tL_error == null) {
-                    p3d p3dVar = (p3d) tLObject;
-                    gm6Var.s = p3dVar;
-                    TwoStepVerificationActivity.n0(p3dVar);
-                    gm6Var.n(str2, str);
-                    break;
-                }
+                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 break;
             default:
-                po6 po6Var = gm6Var.K;
-                byte b2 = 1;
-                if (tL_error != null && ("SRP_ID_INVALID".equals(tL_error.text) || "NEW_SALT_INVALID".equals(tL_error.text))) {
-                    wkd wkdVar = new wkd();
-                    i = ((e) po6Var).currentAccount;
-                    ConnectionsManager.getInstance(i).sendRequest(wkdVar, new fm6(gm6Var, str2, str, b2), 8);
-                    break;
-                } else {
-                    po6Var.O1(false, true);
-                    if (!(tLObject instanceof i5d)) {
-                        if (tL_error != null) {
-                            gm6Var.x = false;
-                            if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                                po6Var.P1(ki6.M0(2131745632, null), tL_error.text);
-                                break;
-                            } else {
-                                int intValue = Utilities.A(tL_error.text).intValue();
-                                po6Var.P1(ki6.M0(2131745632, null), ki6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? ki6.G(intValue, "Seconds", new Object[0]) : ki6.G(intValue / 60, "Minutes", new Object[0])));
-                                break;
-                            }
-                        }
-                    } else {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(po6Var.getParentActivity());
-                        alertDialog$Builder.j(ki6.M0(2131751694, null), new ix3(gm6Var, tLObject, (byte) 27));
-                        boolean isEmpty = TextUtils.isEmpty(str2);
-                        ze zeVar = alertDialog$Builder.a;
-                        if (isEmpty) {
-                            zeVar.X = ki6.M0(2131742145, null);
-                        } else {
-                            zeVar.X = ki6.M0(2131742150, null);
-                        }
-                        zeVar.V = ki6.M0(2131743380, null);
-                        Dialog showDialog = po6Var.showDialog(zeVar);
-                        if (showDialog != null) {
-                            showDialog.setCanceledOnTouchOutside(false);
-                            showDialog.setCancelable(false);
-                            break;
-                        }
-                    }
-                }
+                this.b.K1(this.c, this.d, this.e, this.f, (p2a) obj);
                 break;
         }
     }
 
-    public /* synthetic */ cm6(gm6 gm6Var, TLRPC.TL_error tL_error, TLObject tLObject, String str, String str2) {
-        this.b = gm6Var;
-        this.c = tL_error;
-        this.f = tLObject;
-        this.d = str;
-        this.e = str2;
+    public /* synthetic */ cm6(kp6 kp6Var, String str, l8d l8dVar, Bundle bundle, boolean z) {
+        this.b = kp6Var;
+        this.c = str;
+        this.d = l8dVar;
+        this.e = bundle;
+        this.f = z;
     }
 }

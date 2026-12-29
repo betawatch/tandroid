@@ -1,19 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class d0h implements mz7 {
-    public static final d0h a = new d0h();
+public final class d0h {
+    public final vog a;
+    public final e0h b;
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)), 4)));
-    }
-
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public d0h(vog vogVar, String str, Object[] objArr) {
+        this.a = vogVar;
+        this.b = new e0h(vogVar.getClass(), str, objArr);
     }
 }

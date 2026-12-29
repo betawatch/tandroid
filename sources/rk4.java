@@ -1,31 +1,60 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rk4 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yk4 b;
+public final /* synthetic */ class rk4 implements rg9, sg9 {
+    public final /* synthetic */ cl4 a;
 
-    public /* synthetic */ rk4(yk4 yk4Var, byte b) {
-        this.a = b;
-        this.b = yk4Var;
+    public /* synthetic */ rk4(cl4 cl4Var) {
+        this.a = cl4Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        yk4 yk4Var = this.b;
-        switch (b) {
-            case 0:
-                yk4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yk4Var.invalidate();
-                break;
-            default:
-                yk4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yk4Var.invalidate();
-                break;
+    @Override // rg9
+    public final void e(float f, float f2, int i, View view) {
+        wk4 wk4Var;
+        cl4 cl4Var = this.a;
+        if (cl4Var.N.c()) {
+            zk4 zk4Var = (zk4) view;
+            if (!cl4Var.n) {
+                if (i != cl4Var.O || (wk4Var = cl4Var.N) == null) {
+                    cl4Var.i(zk4Var.b, i);
+                    return;
+                } else {
+                    wk4Var.f();
+                    return;
+                }
+            }
+            if (i != 0) {
+                int M = nm.M(6.0f);
+                RectF rectF = zk4Var.f;
+                float f3 = M;
+                if (rectF.left - f3 >= f || rectF.right + f3 <= f) {
+                    return;
+                }
+                cl4Var.N.i(zk4Var.b.a);
+            }
         }
+    }
+
+    @Override // sg9
+    public final boolean f(int i, View view) {
+        cl4 cl4Var = this.a;
+        if (!cl4Var.N.c() || cl4Var.n || !cl4Var.N.g((zk4) view)) {
+            return false;
+        }
+        cl4Var.J.j1(true);
+        return true;
+    }
+
+    @Override // rg9
+    public final boolean z(View view) {
+        return false;
+    }
+
+    @Override // rg9
+    public final void r(View view, float f, float f2) {
     }
 }

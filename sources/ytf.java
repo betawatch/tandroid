@@ -1,19 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
 public final class ytf {
-    public final int a;
-    public final long b;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
 
-    public ytf(int i, long j) {
-        this.a = i;
-        this.b = j;
+    public ytf(float f, float f2, float f3) {
+        this.b = f;
+        this.a = f;
+        this.d = f2;
+        this.e = f3;
     }
 
-    public static ytf a(sd3 sd3Var, z68 z68Var) {
-        sd3Var.i(z68Var.a, 0, 8, false);
-        z68Var.N(0);
-        return new ytf(z68Var.m(), z68Var.r());
+    public final void a(float f) {
+        this.b = f;
+        this.a = f;
+        this.c = 0.0f;
+    }
+
+    public final boolean b(float f) {
+        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
+        while (f > 0.0f) {
+            float min = Math.min(f, 0.0020833334f);
+            float f2 = this.c;
+            float f3 = -this.d;
+            float f4 = this.a;
+            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
+            this.c = f5;
+            this.a = (f5 * min) + f4;
+            f -= min;
+        }
+        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
+        if (!z) {
+            a(this.b);
+        }
+        return z;
     }
 }

@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class rn5 {
-    public final long a;
-    public final boolean b;
-    public final long c;
-    public final long d;
-    public final boolean e;
+import java.util.List;
 
-    public rn5(long j, boolean z, long j2, long j3, boolean z2) {
-        this.a = j;
-        this.b = z;
-        this.c = j2;
-        this.d = j3;
-        this.e = z2;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class rn5 extends sn5 {
+    public final String x;
+    public final fv5 y;
+
+    public rn5(String str, rn5 rn5Var, String str2, long j, int i, long j2, xu3 xu3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, rn5Var, j, i, j2, xu3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = fv5.q(list);
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public rn5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, gj9.e);
+        yr4 yr4Var = fv5.b;
     }
 }

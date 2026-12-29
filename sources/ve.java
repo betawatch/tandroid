@@ -6,9 +6,9 @@ import android.graphics.drawable.Drawable;
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ve implements wie {
+public final class ve implements ule {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,7 +17,7 @@ public final class ve implements wie {
         this.b = obj;
     }
 
-    @Override // wie
+    @Override // ule
     public final boolean a() {
         byte b = this.a;
         Object obj = this.b;
@@ -26,56 +26,56 @@ public final class ve implements wie {
             case 1:
             case 2:
             default:
-                return aje.I.o();
+                return yle.I.o();
             case 3:
-                return ((uc8) obj).W;
+                return ((ne8) obj).W;
             case 4:
-                return ((mle) obj).f.a.a();
+                return ((loe) obj).f.a.a();
         }
     }
 
-    @Override // wie
+    @Override // ule
     public final ColorFilter b() {
         byte b = this.a;
-        return aje.p3;
+        return yle.p3;
     }
 
-    @Override // wie
+    @Override // ule
     public final Paint c(String str) {
         switch (this.a) {
             case 0:
             case 1:
             case 2:
             default:
-                return aje.W0(str);
+                return yle.W0(str);
             case 3:
-                return aje.W0(str);
+                return yle.W0(str);
             case 4:
-                return ((mle) this.b).f.a.c(str);
+                return ((loe) this.b).f.a.c(str);
         }
     }
 
-    @Override // wie
-    public final bha d() {
+    @Override // ule
+    public final via d() {
         switch (this.a) {
             case 4:
-                wke wkeVar = ((mle) this.b).f.a;
-                if (wkeVar == null) {
+                vne vneVar = ((loe) this.b).f.a;
+                if (vneVar == null) {
                     break;
                 } else {
                     break;
                 }
         }
-        return aje.X;
+        return yle.X;
     }
 
-    @Override // wie
+    @Override // ule
     public final boolean e() {
         byte b = this.a;
-        return fna.B0;
+        return apa.B0;
     }
 
-    @Override // wie
+    @Override // ule
     public final int f(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -89,13 +89,13 @@ public final class ve implements wie {
             case 3:
                 return h(i);
             case 4:
-                return ((mle) obj).f.a.h(i);
+                return ((loe) obj).f.a.h(i);
             default:
-                return ((o4f) obj).I(i);
+                return ((f8f) obj).I(i);
         }
     }
 
-    @Override // wie
+    @Override // ule
     public final boolean g() {
         switch (this.a) {
             case 0:
@@ -104,13 +104,13 @@ public final class ve implements wie {
             case 3:
                 return false;
             case 4:
-                return ((mle) this.b).f.a.g();
+                return ((loe) this.b).f.a.g();
             default:
                 return false;
         }
     }
 
-    @Override // wie
+    @Override // ule
     public final Drawable getDrawable(String str) {
         byte b = this.a;
         Object obj = this.b;
@@ -120,37 +120,37 @@ public final class ve implements wie {
             case 2:
                 return null;
             case 3:
-                uc8 uc8Var = (uc8) obj;
+                ne8 ne8Var = (ne8) obj;
                 if (str.equals("drawableMsgIn")) {
-                    return uc8Var.x;
+                    return ne8Var.x;
                 }
                 if (str.equals("drawableMsgInSelected")) {
-                    return uc8Var.y;
+                    return ne8Var.y;
                 }
-                wie wieVar = uc8Var.s;
-                return wieVar != null ? wieVar.getDrawable(str) : aje.R0(str);
+                ule uleVar = ne8Var.s;
+                return uleVar != null ? uleVar.getDrawable(str) : yle.R0(str);
             case 4:
-                ple pleVar = ((mle) obj).f;
+                ooe ooeVar = ((loe) obj).f;
                 if (str.equals("drawableMsgOut")) {
-                    return pleVar.W;
+                    return ooeVar.W;
                 }
                 if (str.equals("drawableMsgOutSelected")) {
-                    return pleVar.X;
+                    return ooeVar.X;
                 }
                 if (str.equals("drawableMsgOutMedia")) {
-                    return pleVar.Y;
+                    return ooeVar.Y;
                 }
                 if (str.equals("drawableMsgOutMediaSelected")) {
-                    return pleVar.Z;
+                    return ooeVar.Z;
                 }
-                wke wkeVar = pleVar.a;
-                return wkeVar != null ? wkeVar.getDrawable(str) : aje.R0(str);
+                vne vneVar = ooeVar.a;
+                return vneVar != null ? vneVar.getDrawable(str) : yle.R0(str);
             default:
                 return null;
         }
     }
 
-    @Override // wie
+    @Override // ule
     public final int h(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -162,27 +162,27 @@ public final class ve implements wie {
             case 2:
                 return ((yv1) obj).getThemedColor(i);
             case 3:
-                uc8 uc8Var = (uc8) obj;
-                SparseIntArray sparseIntArray = uc8Var.w;
+                ne8 ne8Var = (ne8) obj;
+                SparseIntArray sparseIntArray = ne8Var.w;
                 int indexOfKey = sparseIntArray.indexOfKey(i);
                 if (indexOfKey >= 0) {
                     return sparseIntArray.valueAt(indexOfKey);
                 }
-                wie wieVar = uc8Var.s;
-                return wieVar != null ? wieVar.h(i) : aje.v0(null, i, false);
+                ule uleVar = ne8Var.s;
+                return uleVar != null ? uleVar.h(i) : yle.v0(null, i, false);
             case 4:
-                return ((mle) obj).f.a.h(i);
+                return ((loe) obj).f.a.h(i);
             default:
-                return ((o4f) obj).I(i);
+                return ((f8f) obj).I(i);
         }
     }
 
-    @Override // wie
+    @Override // ule
     public final void i(int i, int i2) {
         byte b = this.a;
     }
 
-    @Override // wie
+    @Override // ule
     public final int j(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -196,9 +196,9 @@ public final class ve implements wie {
             case 3:
                 return h(i);
             case 4:
-                return ((mle) obj).f.a.j(i);
+                return ((loe) obj).f.a.j(i);
             default:
-                return ((o4f) obj).I(i);
+                return ((f8f) obj).I(i);
         }
     }
 

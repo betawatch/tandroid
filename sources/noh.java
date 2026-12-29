@@ -1,84 +1,165 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
+import java.io.Serializable;
 import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class noh {
-    public static final Logger a = Logger.getLogger(mlh.class.getName());
-    public static final String b = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
+public class noh implements Serializable, Iterable {
+    public static final noh c = new noh(buh.b);
+    public static final jnh d;
+    public int a = 0;
+    public final byte[] b;
 
-    public static smh a() {
-        String str;
-        ClassLoader classLoader = noh.class.getClassLoader();
-        if (smh.class.equals(smh.class)) {
-            str = b;
+    static {
+        d = ekh.a() ? new v1g((byte) 4) : new rpf();
+    }
+
+    public noh(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static noh h(int i, int i2, byte[] bArr) {
+        l(i, i + i2, bArr.length);
+        return new noh(d.a(i, i2, bArr));
+    }
+
+    public static int l(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
+        }
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(32);
+            sb.append("Beginning index: ");
+            sb.append(i);
+            sb.append(" < 0");
+            throw new IndexOutOfBoundsException(sb.toString());
+        }
+        if (i2 < i) {
+            StringBuilder sb2 = new StringBuilder(66);
+            sb2.append("Beginning index larger than ending index: ");
+            sb2.append(i);
+            sb2.append(", ");
+            sb2.append(i2);
+            throw new IndexOutOfBoundsException(sb2.toString());
+        }
+        StringBuilder sb3 = new StringBuilder(37);
+        sb3.append("End index: ");
+        sb3.append(i2);
+        sb3.append(" >= ");
+        sb3.append(i3);
+        throw new IndexOutOfBoundsException(sb3.toString());
+    }
+
+    public byte c(int i) {
+        return this.b[i];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof noh) || g() != ((noh) obj).g()) {
+            return false;
+        }
+        if (g() == 0) {
+            return true;
+        }
+        if (!(obj instanceof noh)) {
+            return obj.equals(this);
+        }
+        noh nohVar = (noh) obj;
+        int i = this.a;
+        int i2 = nohVar.a;
+        if (i != 0 && i2 != 0 && i != i2) {
+            return false;
+        }
+        int g = g();
+        if (g > nohVar.g()) {
+            int g2 = g();
+            StringBuilder sb = new StringBuilder(40);
+            sb.append("Length too large: ");
+            sb.append(g);
+            sb.append(g2);
+            throw new IllegalArgumentException(sb.toString());
+        }
+        if (g > nohVar.g()) {
+            int g3 = nohVar.g();
+            StringBuilder sb2 = new StringBuilder(59);
+            sb2.append("Ran off end of other: 0, ");
+            sb2.append(g);
+            sb2.append(", ");
+            sb2.append(g3);
+            throw new IllegalArgumentException(sb2.toString());
+        }
+        byte[] bArr = nohVar.b;
+        int m = m() + g;
+        int m2 = m();
+        int m3 = nohVar.m();
+        while (m2 < m) {
+            if (this.b[m2] != bArr[m3]) {
+                return false;
+            }
+            m2++;
+            m3++;
+        }
+        return true;
+    }
+
+    public int g() {
+        return this.b.length;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int g = g();
+        int m = m();
+        int i2 = g;
+        for (int i3 = m; i3 < m + g; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new e71(this);
+    }
+
+    public byte k(int i) {
+        return this.b[i];
+    }
+
+    public int m() {
+        return 0;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int g = g();
+        if (g() <= 50) {
+            concat = nci.a(this);
         } else {
-            if (!smh.class.getPackage().equals(noh.class.getPackage())) {
-                ji6.l(smh.class.getName());
-                return null;
-            }
-            str = smh.class.getPackage().getName() + ".BlazeGenerated" + smh.class.getSimpleName() + "Loader";
+            int l = l(0, 47, g());
+            concat = nci.a(l == 0 ? c : new umh(this.b, m(), l)).concat("...");
         }
-        try {
-            try {
-                try {
-                    du2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
-                    throw null;
-                } catch (IllegalAccessException e) {
-                    throw new IllegalStateException(e);
-                } catch (InstantiationException e2) {
-                    throw new IllegalStateException(e2);
-                }
-            } catch (NoSuchMethodException e3) {
-                throw new IllegalStateException(e3);
-            } catch (InvocationTargetException e4) {
-                throw new IllegalStateException(e4);
-            }
-        } catch (ClassNotFoundException unused) {
-            try {
-                Iterator it = Arrays.asList(new noh[0]).iterator();
-                ArrayList arrayList = new ArrayList();
-                while (it.hasNext()) {
-                    try {
-                        if (it.next() == null) {
-                            throw null;
-                        }
-                        throw new ClassCastException();
-                    } catch (ServiceConfigurationError e5) {
-                        Level level = Level.SEVERE;
-                        String simpleName = smh.class.getSimpleName();
-                        a.logp(level, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", simpleName.length() != 0 ? "Unable to load ".concat(simpleName) : new String("Unable to load "), (Throwable) e5);
-                    }
-                }
-                if (arrayList.size() == 1) {
-                    return (smh) arrayList.get(0);
-                }
-                if (arrayList.size() == 0) {
-                    return null;
-                }
-                try {
-                    return (smh) smh.class.getMethod("combine", Collection.class).invoke(null, arrayList);
-                } catch (IllegalAccessException e6) {
-                    t6a.q(e6);
-                    return null;
-                } catch (NoSuchMethodException e7) {
-                    t6a.q(e7);
-                    return null;
-                } catch (InvocationTargetException e8) {
-                    t6a.q(e8);
-                    return null;
-                }
-            } catch (Throwable th) {
-                throw new ServiceConfigurationError(th.getMessage(), th);
-            }
-        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(g);
+        sb.append(" contents=\"");
+        return h50.k(sb, concat, "\">");
     }
 }

@@ -1,23 +1,33 @@
 // default package
 
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class rj8 implements Runnable {
-    public final /* synthetic */ PhotoViewer a;
+public final class rj8 extends FrameLayout {
+    public kj8 a;
+    public FrameLayout b;
+    public a c;
+    public ch9 d;
+    public int e;
+    public final /* synthetic */ sj8 f;
 
-    public rj8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rj8(sj8 sj8Var, Context context) {
+        super(context);
+        this.f = sj8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        PhotoViewer photoViewer = this.a;
-        xa7 xa7Var = photoViewer.V4;
-        if (xa7Var == null) {
-            return;
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        rj8 rj8Var;
+        super.setTranslationX(f);
+        sj8 sj8Var = this.f;
+        rj8[] rj8VarArr = sj8Var.n;
+        if (sj8Var.s && (rj8Var = rj8VarArr[0]) == this) {
+            sj8Var.h.j(Math.abs(rj8Var.getTranslationX()) / rj8VarArr[0].getMeasuredWidth(), rj8VarArr[1].e);
         }
-        og4.I(xa7Var.K1).e0(photoViewer.V4.I0(), true, false);
     }
 }

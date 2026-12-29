@@ -2,32 +2,32 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Timer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzgv extends dob implements kx4 {
+final class zzgv extends lqb implements lx4 {
     final /* synthetic */ zzgz zza;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzgv(zzgz zzgzVar, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzgv(zzgz zzgzVar, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zza = zzgzVar;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        return new zzgv(this.zza, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzgv(this.zza, wy2Var);
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgv) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzgv) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     @Override // oh0
     public final Object invokeSuspend(Object obj) {
         zzgo zzgoVar;
         Timer timer;
-        gwh.b(obj);
+        wzh.b(obj);
         zzgz zzgzVar = this.zza;
         synchronized (zzgs.class) {
             zzgoVar = zzgzVar.zzc;
@@ -40,6 +40,6 @@ final class zzgv extends dob implements kx4 {
             }
             zzgzVar.zzf();
         }
-        return j4f.a;
+        return a8f.a;
     }
 }

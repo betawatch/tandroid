@@ -10,7 +10,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class lo extends View {
     public final byte a;
@@ -30,47 +30,47 @@ public final class lo extends View {
         this.c = (byte) 60;
     }
 
-    public final void a(id9 id9Var) {
-        dqb dqbVar;
+    public final void a(af9 af9Var) {
+        lsb lsbVar;
         TLRPC.Document document;
         cn l;
         String W;
-        dqb dqbVar2 = id9Var.f != null ? (dqb) sy6.e0(b6f.w0).r.get(id9Var.f) : null;
-        if (dqbVar2 == null) {
-            document = cn.e(b6f.w0, id9Var.g);
-            if (document != null && (W = xa7.W(document, null, null)) != null) {
-                dqbVar2 = (dqb) sy6.e0(b6f.w0).r.get(W);
+        lsb lsbVar2 = af9Var.f != null ? (lsb) zz6.e0(t9f.w0).r.get(af9Var.f) : null;
+        if (lsbVar2 == null) {
+            document = cn.e(t9f.w0, af9Var.g);
+            if (document != null && (W = dc7.W(document, null, null)) != null) {
+                lsbVar2 = (lsb) zz6.e0(t9f.w0).r.get(W);
             }
-            dqbVar = dqbVar2;
+            lsbVar = lsbVar2;
         } else {
-            dqbVar = dqbVar2;
+            lsbVar = lsbVar2;
             document = null;
         }
         ArrayList arrayList = this.e;
         if (document != null) {
-            l = cn.l(2, b6f.w0, document);
+            l = cn.l(2, t9f.w0, document);
         } else {
-            if (dqbVar != null) {
+            if (lsbVar != null) {
                 ImageReceiver imageReceiver = new ImageReceiver(null);
                 imageReceiver.n0(this);
                 int i = this.d;
                 this.d = i + 1;
                 imageReceiver.y1 = Integer.toString(i);
-                yt5 b = yt5.b(dqbVar.around_animation);
+                au5 b = au5.b(lsbVar.around_animation);
                 StringBuilder sb = new StringBuilder();
                 byte b2 = this.b;
                 sb.append((int) b2);
                 sb.append("_");
                 sb.append((int) b2);
                 sb.append("_nolimit");
-                imageReceiver.b0(b, sb.toString(), null, "tgs", dqbVar, 1);
+                imageReceiver.b0(b, sb.toString(), null, "tgs", lsbVar, 1);
                 imageReceiver.L(0);
                 imageReceiver.H();
                 arrayList.add(imageReceiver);
                 invalidate();
                 return;
             }
-            l = cn.m(2, id9Var.g, null, b6f.w0);
+            l = cn.m(2, af9Var.g, null, t9f.w0);
         }
         if (this.n != null) {
             l.setColorFilter(new PorterDuffColorFilter(this.n.intValue(), PorterDuff.Mode.MULTIPLY));

@@ -1,19 +1,14 @@
 // default package
 
 import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class fu5 {
-    public yt5 a;
-    public String b;
-    public yt5 c;
-    public String d;
-    public yt5 e;
-    public String f;
-    public Drawable g;
-    public long h;
-    public int i;
-    public Object j;
-    public String k;
+public interface fu5 {
+    void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3);
+
+    void J(int i, Drawable drawable);
+
+    void p(ImageReceiver imageReceiver);
 }

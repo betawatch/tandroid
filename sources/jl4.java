@@ -1,89 +1,29 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class jl4 extends ag9 {
-    public final /* synthetic */ ul4 a;
+public final class jl4 extends lp4 {
+    public final /* synthetic */ byte b0;
+    public final /* synthetic */ Object c0;
 
-    public jl4(ul4 ul4Var) {
-        this.a = ul4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jl4(byte b, Context context, Object obj) {
+        super(context, null);
+        this.b0 = b;
+        this.c0 = obj;
     }
 
-    @Override // ag9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            nm.x1(this.a.O.getCurrentFocus());
-        }
-    }
-
-    @Override // ag9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ul4 ul4Var = this.a;
-        ml4 ml4Var = ul4Var.q0;
-        tb6 tb6Var = ul4Var.n0;
-        fo0 fo0Var = ul4Var.a;
-        zk4 zk4Var = ul4Var.r0;
-        if (recyclerView.getAdapter() == null || ul4Var.d == null) {
-            return;
-        }
-        int K0 = tb6Var.K0();
-        int M0 = tb6Var.M0();
-        int abs = Math.abs(M0 - K0) + 1;
-        int b = recyclerView.getAdapter().b();
-        if (!ul4Var.Q && abs > 0 && M0 >= b - 10 && !ul4Var.R) {
-            nm.h3(new zk4(this, (byte) 2));
-        }
-        if (ul4Var.d != ul4Var.b0) {
-            View pinnedHeader = ul4Var.b.getPinnedHeader();
-            if (pinnedHeader instanceof id5) {
-                id5 id5Var = (id5) pinnedHeader;
-                CharSequence text = id5Var.getText();
-                if (!TextUtils.isEmpty(text) && id5Var.getAlpha() > 0.0f) {
-                    String charSequence = text.toString();
-                    if (!TextUtils.equals(ml4Var.c, charSequence)) {
-                        ml4Var.c = charSequence;
-                        ml4Var.a.t(charSequence, true, true);
-                    }
-                    if (i2 != 0) {
-                        nm.r(zk4Var);
-                        nm.i3(zk4Var, 1650L);
-                        fo0Var.a(true, true);
-                        return;
-                    }
-                    return;
-                }
-            }
-            nm.r(zk4Var);
-            fo0Var.a(false, true);
-            return;
-        }
-        if (i2 != 0 && !ul4Var.f.isEmpty() && TextUtils.isEmpty(ul4Var.U)) {
-            nm.r(zk4Var);
-            nm.i3(zk4Var, 1650L);
-            fo0Var.a(true, true);
-        }
-        kg9 N = recyclerView.N(K0);
-        if (N == null || N.f != 0) {
-            return;
-        }
-        View view = N.a;
-        if (view instanceof yqa) {
-            yqa yqaVar = (yqa) view;
-            xa7 xa7Var = yqaVar.e <= 0 ? null : yqaVar.b[0];
-            if (xa7Var != null) {
-                int i3 = xa7Var.k.date;
-                ml4Var.getClass();
-                String u = ki6.u(i3, false);
-                if (TextUtils.equals(ml4Var.c, u)) {
-                    return;
-                }
-                ml4Var.c = u;
-                ml4Var.a.t(u, true, true);
-            }
+    @Override // lp4
+    public final int getColumnsCount() {
+        byte b = this.b0;
+        Object obj = this.c0;
+        switch (b) {
+            case 0:
+                return ((vl4) obj).s;
+            default:
+                return ((tl4) obj).d.s;
         }
     }
 }

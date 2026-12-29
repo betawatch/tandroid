@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class x8h extends o9h {
-    public final char[] e;
+public final class x8h implements s08 {
+    public static final x8h a = new x8h();
+    public static final lf4 b = new lf4("logEventKey", h50.o(zkg.h(gog.class, new bmg(1))));
+    public static final lf4 c = new lf4("eventCount", h50.o(zkg.h(gog.class, new bmg(2))));
+    public static final lf4 d = new lf4("inferenceDurationStats", h50.o(zkg.h(gog.class, new bmg(3))));
 
-    public x8h(r8h r8hVar) {
-        super(r8hVar, (Character) null);
-        this.e = new char[512];
-        if (r8hVar.b.length != 16) {
-            q78.d();
-            throw null;
-        }
-        for (int i = 0; i < 256; i++) {
-            char[] cArr = this.e;
-            char[] cArr2 = r8hVar.b;
-            cArr[i] = cArr2[i >>> 4];
-            cArr[i | 256] = cArr2[i & 15];
-        }
-    }
-
-    @Override // o9h
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        y3i.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
-        }
+    @Override // s64
+    public final void a(Object obj, Object obj2) {
+        ryg rygVar = (ryg) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, rygVar.a);
+        t08Var.a(c, rygVar.b);
+        t08Var.a(d, rygVar.c);
     }
 }

@@ -1,33 +1,12 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qq4 implements View.OnLayoutChangeListener {
-    public final Rect a = new Rect();
-    public final Rect b = new Rect();
-    public final /* synthetic */ dr4 c;
-
-    public qq4(dr4 dr4Var) {
-        this.c = dr4Var;
-    }
-
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        Rect rect = this.a;
-        rect.set(i, i2, i3, i4);
-        Rect rect2 = this.b;
-        rect2.set(i5, i6, i7, i8);
-        dr4 dr4Var = this.c;
-        br4 br4Var = dr4Var.b;
-        if (!br4Var.e() || rect.equals(rect2)) {
-            return;
-        }
-        dr4Var.h = true;
-        if (br4Var.e()) {
-            dr4Var.c();
-        }
+public final /* synthetic */ class qq4 implements MenuItem.OnMenuItemClickListener {
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        return false;
     }
 }

@@ -1,44 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class lwb extends TLObject {
-    public long admin_id;
-    public long chat_id;
-    public ArrayList<TLRPC.ChatParticipant> participants = new ArrayList<>();
-    public TLRPC.ChatParticipant self_participant;
-    public int version;
+public final class lwb extends mub {
+    public boolean value;
 
-    public static lwb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject nwbVar;
-        switch (i) {
-            case nwb.constructor /* -2023500831 */:
-                nwbVar = new nwb();
-                break;
-            case -57668565:
-                nwbVar = new owb();
-                break;
-            case TLRPC.TL_chatParticipantsForbidden_old.constructor /* 265468810 */:
-                nwbVar = new TLRPC.TL_chatParticipantsForbidden_old();
-                break;
-            case mwb.constructor /* 1018991608 */:
-                nwbVar = new mwb();
-                break;
-            case 1061556205:
-                nwbVar = new pwb();
-                break;
-            case TLRPC.TL_chatParticipants_old.constructor /* 2017571861 */:
-                nwbVar = new TLRPC.TL_chatParticipants_old();
-                break;
-            default:
-                nwbVar = null;
-                break;
-        }
-        return (lwb) TLObject.TLdeserialize("ChatParticipants", nwbVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channelAdminLogEventActionToggleSignatureProfiles";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.value = inputSerializedData.readBool(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1621597305);
+        outputSerializedData.writeBool(this.value);
     }
 }

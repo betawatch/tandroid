@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class mth {
-    public final Long a;
-    public final zuh b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public abstract class mth {
+    public static final void a(jz2 jz2Var) {
+        i26 i26Var = (i26) jz2Var.get(lo7.b);
+        if (i26Var != null && !i26Var.isActive()) {
+            throw i26Var.getCancellationException();
+        }
+    }
 
-    public /* synthetic */ mth(un2 un2Var) {
-        this.a = (Long) un2Var.b;
-        this.b = (zuh) un2Var.c;
-        this.c = (Boolean) un2Var.d;
-        this.d = (Boolean) un2Var.e;
-        this.e = (Boolean) un2Var.f;
+    public static final i26 b(jz2 jz2Var) {
+        i26 i26Var = (i26) jz2Var.get(lo7.b);
+        if (i26Var != null) {
+            return i26Var;
+        }
+        wa5.j(jz2Var, "Current context doesn't contain Job in it: ");
+        return null;
+    }
+
+    public static final us3 c(i26 i26Var, boolean z, m26 m26Var) {
+        return i26Var instanceof w26 ? ((w26) i26Var).z(z, m26Var) : i26Var.invokeOnCompletion(m26Var.k(), z, new l26(1, m26Var, m26.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
     }
 }

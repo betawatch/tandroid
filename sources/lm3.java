@@ -1,349 +1,163 @@
 // default package
 
 import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Typeface;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.Premium.LimitPreviewView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class lm3 extends FrameLayout {
-    public final /* synthetic */ byte a = 2;
-    public Object b;
-    public boolean c;
-    public final Object d;
+public final class lm3 implements pu5 {
+    public final /* synthetic */ an3 a;
 
-    public lm3(Context context) {
-        super(context);
-        LinearLayout j = g59.j(context, 1);
-        addView(j, nqh.e(-2, -2, 17));
-        cg0 cg0Var = new cg0(context);
-        this.b = cg0Var;
-        j.addView(cg0Var, nqh.r(yv7.N1, yv7.N1, 1));
-        TextView textView = new TextView(context);
-        textView.setTextColor(-1);
-        textView.setText(ki6.M0(2131748461, null));
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(nm.o());
-        j.addView(textView, nqh.t(-2, -2, 1, 0, 8, 0, 0));
-        v61 v61Var = new v61(null, context, true);
-        this.d = v61Var;
-        v61Var.i(ki6.M0(2131748460, null), false, true);
-        j.addView(v61Var, nqh.t((int) ((v61Var.d.e() + nm.M(24.0f)) / nm.p), 38, 1, 0, 18, 0, 0));
-        v61Var.setOnClickListener(new z20((byte) 1));
-        setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{-16777216, -11184811}));
+    public lm3(an3 an3Var) {
+        this.a = an3Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                Paint paint = (Paint) this.b;
-                if (this.c) {
-                    paint.setStyle(Paint.Style.STROKE);
-                    paint.setStrokeWidth(nm.M(1.33f));
-                    paint.setColor(((zm3) obj).getThemedColor(aje.xi));
-                    canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, nm.M(16.0f), paint);
-                }
-                super.dispatchDraw(canvas);
-                break;
-            case 3:
-                Paint paint2 = (Paint) this.b;
-                if (this.c) {
-                    paint2.setStyle(Paint.Style.STROKE);
-                    paint2.setStrokeWidth(nm.M(1.33f));
-                    paint2.setColor(((dq6) obj).getThemedColor(aje.xi));
-                    canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, nm.M(16.0f), paint2);
-                }
-                super.dispatchDraw(canvas);
-                break;
-            case 5:
-                n8a n8aVar = (n8a) obj;
-                if (!this.c && n8aVar.r > 0.0f) {
-                    if (((Paint) this.b) == null) {
-                        Paint paint3 = new Paint();
-                        this.b = paint3;
-                        paint3.setShader(new LinearGradient(0.0f, 0.0f, nm.M(18.0f), 0.0f, new int[]{-1, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-                        ((Paint) this.b).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-                    }
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), yv7.d4, 31);
-                    super.dispatchDraw(canvas);
-                    ((Paint) this.b).setAlpha((int) (n8aVar.r * 255.0f));
-                    canvas.drawRect(0.0f, 0.0f, nm.M(18.0f), getMeasuredHeight(), (Paint) this.b);
-                    canvas.restore();
-                    break;
+    @Override // pu5
+    public final boolean B() {
+        return true;
+    }
+
+    @Override // pu5
+    public final void N(float f) {
+        o41 o41Var = this.a.n4;
+        if (o41Var != null) {
+            ((f41) o41Var.e).setProgress(f * 0.9f);
+        }
+    }
+
+    @Override // pu5
+    public final void W(boolean z, boolean z2) {
+        ule uleVar;
+        ule uleVar2;
+        an3 an3Var = this.a;
+        o41 o41Var = an3Var.n4;
+        if (o41Var != null) {
+            o41Var.b();
+            an3Var.n4 = null;
+        }
+        Activity parentActivity = an3Var.getParentActivity();
+        uleVar = ((e) an3Var).resourceProvider;
+        f41 f41Var = new f41(parentActivity, uleVar);
+        e41 e41Var = new e41(f41Var, parentActivity);
+        f41Var.b = e41Var;
+        e41Var.setWillNotDraw(false);
+        f41Var.addView(e41Var, euh.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        cg0 cg0Var = new cg0(parentActivity);
+        f41Var.c = cg0Var;
+        cg0Var.setRoundRadius(nm.M(14.0f));
+        e41Var.addView(cg0Var, euh.e(28, 28, 17));
+        vo voVar = new vo(parentActivity, false, false, false);
+        f41Var.d = voVar;
+        voVar.setTypeface(Typeface.SANS_SERIF);
+        voVar.setTextSize(nm.M(15.0f));
+        voVar.setPadding(0, nm.M(8.0f), 0, nm.M(8.0f));
+        f41Var.addView(voVar, euh.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
+        f41Var.setTextColor(f41Var.getThemedColor(yle.qj));
+        f41Var.setBackground(f41Var.getThemedColor(yle.oj));
+        if (z) {
+            cg0Var.setImageBitmap(an3Var.k4.r);
+        } else {
+            cg0Var.setImageBitmap(PhotoViewer.s0().E4.m());
+        }
+        Activity parentActivity2 = an3Var.getParentActivity();
+        uleVar2 = ((e) an3Var).resourceProvider;
+        m41 m41Var = new m41(uleVar2, parentActivity2, true);
+        m41Var.e(fj6.M0(2131742974, null));
+        m41Var.b = new fd3(this, (byte) 12);
+        f41Var.setButton(m41Var);
+        f41Var.getButton().setVisibility(8);
+        voVar.c(fj6.M0(z2 ? 2131742103 : 2131742105, null), true, true);
+        o41 b = v41.b0(an3Var).b(f41Var, -1);
+        an3Var.n4 = b;
+        b.s = false;
+        b.i(false);
+        o41 o41Var2 = an3Var.n4;
+        o41Var2.t = true;
+        o41Var2.j();
+    }
+
+    @Override // pu5
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // pu5
+    public final gn8 getCloseIntoObject() {
+        an3 an3Var = this.a;
+        o41 o41Var = an3Var.n4;
+        if (o41Var == null) {
+            return null;
+        }
+        f41 f41Var = (f41) o41Var.e;
+        gn8 gn8Var = new gn8();
+        int[] iArr = new int[2];
+        cg0 cg0Var = f41Var.c;
+        cg0 cg0Var2 = f41Var.c;
+        cg0Var.getLocationInWindow(iArr);
+        gn8Var.b = iArr[0];
+        gn8Var.c = iArr[1];
+        gn8Var.d = an3Var.fragmentView;
+        ImageReceiver imageReceiver = cg0Var2.getImageReceiver();
+        gn8Var.a = imageReceiver;
+        gn8Var.e = imageReceiver.o();
+        gn8Var.i = 0;
+        gn8Var.h = gn8Var.a.a1;
+        gn8Var.k = cg0Var2.getScaleX();
+        return gn8Var;
+    }
+
+    @Override // pu5
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override // pu5
+    public final void p(final g6c g6cVar, final g6c g6cVar2, final double d, final String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
+        nm.h3(new Runnable() { // from class: km3
+            @Override // java.lang.Runnable
+            public final void run() {
+                a aVar;
+                lm3 lm3Var = lm3.this;
+                an3 an3Var = lm3Var.a;
+                g6c g6cVar3 = g6cVar;
+                g6c g6cVar4 = g6cVar2;
+                TLRPC.VideoSize videoSize2 = videoSize;
+                if (g6cVar3 == null && g6cVar4 == null && videoSize2 == null) {
+                    an3Var.l4 = photoSize2.location;
+                    an3Var.m4 = photoSize.location;
                 } else {
-                    super.dispatchDraw(canvas);
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 1:
-                boolean z = this.c;
-                LimitPreviewView limitPreviewView = (LimitPreviewView) this.d;
-                if (!(view instanceof TextView)) {
-                    return super.drawChild(canvas, view, j);
-                }
-                boolean drawChild = super.drawChild(canvas, view, j);
-                float f = limitPreviewView.a;
-                boolean z2 = false;
-                boolean z3 = f != 0.0f && f <= 1.0f && z;
-                if (f == 1.0f && !z) {
-                    z2 = true;
-                }
-                if ((!z3 && !z2) || !limitPreviewView.e()) {
-                    return drawChild;
-                }
-                canvas.saveLayer(view.getLeft(), view.getTop(), view.getRight(), view.getBottom(), (Paint) this.b, 31);
-                canvas.drawRect(view.getLeft(), view.getTop(), view.getRight(), view.getBottom(), ((hq0) ((ag0) limitPreviewView.i0).b).D0(getX() + ((ViewGroup) getParent()).getX(), getY() + ((ViewGroup) getParent()).getY()));
-                canvas.restore();
-                invalidate();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        switch (this.a) {
-            case 4:
-                RectF rectF = (RectF) this.b;
-                int M = nm.M(13.0f);
-                ir8 ir8Var = (ir8) this.d;
-                Drawable drawable = ir8Var.m1;
-                int i = (ir8Var.x1 - ir8Var.u0) - M;
-                if (ir8Var.C0 == 1) {
-                    i = (int) (ir8Var.k1.getTranslationY() + i);
-                }
-                int M2 = nm.M(20.0f) + i;
-                int M3 = nm.M(15.0f) + getMeasuredHeight();
-                int i2 = ir8Var.u0;
-                int i3 = M3 + i2;
-                if (i2 + i < a.getCurrentActionBarHeight()) {
-                    float M4 = nm.M(4.0f) + M;
-                    float min = Math.min(1.0f, ((a.getCurrentActionBarHeight() - i) - ir8Var.u0) / M4);
-                    int currentActionBarHeight = (int) ((a.getCurrentActionBarHeight() - M4) * min);
-                    i -= currentActionBarHeight;
-                    M2 -= currentActionBarHeight;
-                    i3 += currentActionBarHeight;
-                    f = 1.0f - min;
-                } else {
-                    f = 1.0f;
-                }
-                int i4 = nm.m;
-                int i5 = M2 + i4;
-                drawable.setBounds(0, i + i4, getMeasuredWidth(), i3);
-                drawable.draw(canvas);
-                if (f != 1.0f) {
-                    aje.q0.setColor(aje.v0(null, aje.b5, false));
-                    rectF.set(ir8Var.v0, ir8Var.u0 + r4, getMeasuredWidth() - ir8Var.v0, nm.M(24.0f) + ir8Var.u0 + r4);
-                    canvas.drawRoundRect(rectF, nm.M(12.0f) * f, nm.M(12.0f) * f, aje.q0);
-                }
-                if (f != 0.0f) {
-                    int M5 = nm.M(36.0f);
-                    rectF.set((getMeasuredWidth() - M5) / 2, i5, (getMeasuredWidth() + M5) / 2, nm.M(4.0f) + i5);
-                    int v0 = aje.v0(null, aje.rj, false);
-                    int alpha = Color.alpha(v0);
-                    aje.q0.setColor(v0);
-                    aje.q0.setAlpha((int) (alpha * 1.0f * f));
-                    canvas.drawRoundRect(rectF, nm.M(2.0f), nm.M(2.0f), aje.q0);
-                }
-                int v02 = aje.v0(null, aje.b5, false);
-                aje.q0.setColor(Color.argb((int) (ir8Var.o1.getAlpha() * 255.0f), Color.red(v02), Color.green(v02), Color.blue(v02)));
-                canvas.drawRect(ir8Var.v0, 0.0f, getMeasuredWidth() - ir8Var.v0, nm.m, aje.q0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 4:
-                ir8 ir8Var = (ir8) this.d;
-                if (motionEvent.getAction() == 0 && ir8Var.x1 != 0) {
-                    if (motionEvent.getY() < nm.M(12.0f) + ir8Var.x1 && ir8Var.o1.getAlpha() == 0.0f) {
-                        ir8Var.dismiss();
-                        return true;
+                    if (an3Var.l4 == null) {
+                        return;
                     }
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 4:
-                super.onLayout(z, i, i2, i3, i4);
-                ((ir8) this.d).C0();
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M;
-        switch (this.a) {
-            case 4:
-                int size = View.MeasureSpec.getSize(i2);
-                ir8 ir8Var = (ir8) this.d;
-                mn mnVar = ir8Var.w1;
-                dr8 dr8Var = ir8Var.l1;
-                br8 br8Var = ir8Var.k1;
-                if (!ir8Var.Y) {
-                    this.c = true;
-                    int i3 = ir8Var.v0;
-                    setPadding(i3, nm.m, i3, 0);
-                    this.c = false;
-                }
-                int paddingTop = size - getPaddingTop();
-                ((FrameLayout.LayoutParams) br8Var.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-                ((FrameLayout.LayoutParams) ir8Var.n1.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-                int M2 = nm.M(15.0f) + ir8Var.u0 + nm.m;
-                int R = dr8Var.R();
-                for (int i4 = 0; i4 < R; i4++) {
-                    if (i4 == 0) {
-                        mnVar.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i - (ir8Var.v0 << 1)), TLObject.FLAG_30), i2);
-                        M = mnVar.getMeasuredHeight();
-                    } else {
-                        M = ((dr8Var.M(i4) - 1) * nm.M(50.0f)) + nm.M(32.0f);
+                    bce bceVar = new bce();
+                    if (g6cVar3 != null) {
+                        bceVar.file = g6cVar3;
+                        bceVar.flags |= 1;
                     }
-                    M2 = M + M2;
+                    if (g6cVar4 != null) {
+                        bceVar.video = g6cVar4;
+                        int i = bceVar.flags;
+                        bceVar.video_start_ts = d;
+                        bceVar.flags = i | 6;
+                    }
+                    if (videoSize2 != null) {
+                        bceVar.video_emoji_markup = videoSize2;
+                        bceVar.flags |= 16;
+                    }
+                    an3Var.getConnectionsManager().sendRequest(bceVar, new mk1(lm3Var, str, z, (byte) 2));
                 }
-                int M3 = nm.M(8.0f) + (M2 < paddingTop ? paddingTop - M2 : paddingTop - ((paddingTop / 5) * 3));
-                if (br8Var.getPaddingTop() != M3) {
-                    this.c = true;
-                    br8Var.setPinnedSectionOffsetY(-M3);
-                    br8Var.setPadding(0, M3, 0, nm.n);
-                    this.c = false;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+                aVar = ((e) an3Var).actionBar;
+                aVar.y().requestLayout();
+            }
+        });
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 4:
-                return !((ir8) this.d).L && super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.a) {
-            case 4:
-                if (!this.c) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                super.requestLayout();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 2:
-                super.setVisibility(i);
-                if (i == 0 && !this.c) {
-                    ((cg0) this.b).setImageDrawable(new pa9(R.raw.utyan_empty2, nm.M(130.0f), nm.M(130.0f)));
-                    this.c = true;
-                    break;
-                }
-                break;
-            default:
-                super.setVisibility(i);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lm3(ir8 ir8Var, Context context) {
-        super(context);
-        this.d = ir8Var;
-        this.c = false;
-        this.b = new RectF();
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lm3(dq6 dq6Var, Activity activity, boolean z) {
-        super(activity);
-        this.d = dq6Var;
-        this.c = z;
-        this.b = new Paint(1);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lm3(LimitPreviewView limitPreviewView, Context context, boolean z) {
-        super(context);
-        this.d = limitPreviewView;
-        Paint paint = new Paint();
-        this.b = paint;
-        setLayerType(2, null);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        this.c = z;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lm3(n8a n8aVar, Context context, boolean z) {
-        super(context);
-        this.d = n8aVar;
-        this.c = z;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lm3(zm3 zm3Var, Activity activity, boolean z) {
-        super(activity);
-        this.d = zm3Var;
-        this.c = z;
-        this.b = new Paint(1);
+    @Override // pu5
+    public final void c0() {
     }
 }

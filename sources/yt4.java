@@ -1,17 +1,9 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class yt4 {
-    public boolean a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public Object f;
-    public Object g;
-    public Object h;
-    public View i;
+public final class yt4 implements ea6 {
+    @Override // ea6
+    public final void b(ha6 ha6Var, x96 x96Var) {
+    }
 }

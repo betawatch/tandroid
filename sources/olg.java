@@ -1,25 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class olg {
-    public static final olg c;
-    public static final olg d;
-    public final boolean a;
-    public final RuntimeException b;
+import java.io.Serializable;
+import java.util.Comparator;
 
-    static {
-        if (gmg.f) {
-            d = null;
-            c = null;
-        } else {
-            d = new olg(false, null);
-            c = new olg(true, null);
-        }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class olg extends krg implements Serializable {
+    public final Comparator a;
+
+    public olg(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
-    public olg(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof olg) {
+            return this.a.equals(((olg) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

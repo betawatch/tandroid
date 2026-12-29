@@ -1,29 +1,46 @@
 // default package
 
-import android.widget.AbsListView;
+import android.view.View;
+import android.widget.AdapterView;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class me6 implements AbsListView.OnScrollListener {
-    public final /* synthetic */ ne6 a;
+public final class me6 implements AdapterView.OnItemSelectedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public me6(ne6 ne6Var) {
-        this.a = ne6Var;
+    public /* synthetic */ me6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScrollStateChanged(AbsListView absListView, int i) {
-        ne6 ne6Var = this.a;
-        le6 le6Var = ne6Var.K;
-        zq zqVar = ne6Var.S;
-        if (i != 1 || zqVar.getInputMethodMode() == 2 || zqVar.getContentView() == null) {
-            return;
+    @Override // android.widget.AdapterView.OnItemSelectedListener
+    public final void onItemSelected(AdapterView adapterView, View view, int i, long j) {
+        lv3 lv3Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                if (i != -1 && (lv3Var = ((re6) obj).c) != null) {
+                    lv3Var.setListSelectionHidden(false);
+                    break;
+                }
+                break;
+            default:
+                ((SearchView) obj).n(i);
+                break;
         }
-        ne6Var.O.removeCallbacks(le6Var);
-        le6Var.run();
     }
 
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
+    @Override // android.widget.AdapterView.OnItemSelectedListener
+    public final void onNothingSelected(AdapterView adapterView) {
+        byte b = this.a;
+    }
+
+    private final void a(AdapterView adapterView) {
+    }
+
+    private final void b(AdapterView adapterView) {
     }
 }

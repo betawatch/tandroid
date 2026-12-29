@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class yvh {
-    public static iy5 a(int i, int i2) {
-        if (i2 > Integer.MIN_VALUE) {
-            return new iy5(i, i2 - 1, 1);
+public final class yvh implements s08 {
+    public static final yvh a = new yvh();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        iy5 iy5Var = iy5.d;
-        return iy5.d;
+        throw null;
     }
 }

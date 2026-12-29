@@ -1,210 +1,326 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.RandomAccess;
-import org.telegram.tgnet.ConnectionsManager;
+import android.util.Log;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wgi extends lfi implements RandomAccess, ygi, pii {
-    public static final wgi d = new wgi(new int[0], 0, false);
-    public int[] b;
-    public int c;
+public final class wgi extends rj9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public wgi(int[] iArr, int i, boolean z) {
-        super(z);
-        this.b = iArr;
-        this.c = i;
+    public /* synthetic */ wgi(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
+    @Override // rj9
+    public final void a() {
+        switch (this.a) {
+            case 2:
+                ((emi) this.b).b();
+                break;
+        }
+    }
+
+    @Override // rj9
+    public final void c() {
+        switch (this.a) {
+            case 2:
+                ((emi) this.b).b();
+                break;
+        }
+    }
+
+    @Override // rj9
+    public final void d() {
+        switch (this.a) {
+            case 2:
+                ((emi) this.b).b();
+                break;
+        }
+    }
+
+    @Override // rj9
+    public final void e() {
+        switch (this.a) {
+            case 2:
+                ((emi) this.b).b();
+                break;
+        }
+    }
+
+    @Override // rj9
+    public final void g() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                h07 h07Var = (h07) obj;
+                long e = h07Var.e();
+                if (e != h07Var.a) {
+                    h07Var.a = e;
+                    h07Var.c();
+                    if (h07Var.a != 0) {
+                        h07Var.d();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                ((emi) obj).b();
+                break;
+        }
+    }
+
+    @Override // rj9
+    public final void h(String str, long j, int i, long j2, long j3) {
+        switch (this.a) {
+            case 0:
+                q8b q8bVar = ((df1) this.b).l;
+                if (q8bVar != null) {
+                    gni P = ((vn2) q8bVar.b).P();
+                    hdi hdiVar = new hdi(str);
+                    hdiVar.b = j;
+                    hdiVar.c = i;
+                    hdiVar.d = j2;
+                    hdiVar.e = j3;
+                    hfi hfiVar = new hfi(hdiVar);
+                    hfiVar.f = P.h;
+                    P.d.add(hfiVar);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // rj9
+    public final void i(int[] iArr) {
+        switch (this.a) {
+            case 1:
+                h07 h07Var = (h07) this.b;
+                ArrayList c = hf1.c(iArr);
+                if (!((ArrayList) h07Var.d).equals(c)) {
+                    h07Var.i();
+                    ((xgi) h07Var.f).evictAll();
+                    ((ArrayList) h07Var.g).clear();
+                    h07Var.d = c;
+                    h07.b(h07Var);
+                    h07Var.g();
+                    h07Var.f();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // rj9
+    public final void j(int[] iArr, int i) {
         int i2;
-        int intValue = ((Integer) obj).intValue();
-        c();
-        if (i < 0 || i > (i2 = this.c)) {
-            as3.f(h50.h(i, this.c, "Index:", ", Size:"));
-            return;
-        }
-        int i3 = i + 1;
-        int[] iArr = this.b;
-        if (i2 < iArr.length) {
-            System.arraycopy(iArr, i, iArr, i3, i2 - i);
-        } else {
-            int[] iArr2 = new int[g59.g(i2, 3, 2, 1)];
-            System.arraycopy(iArr, 0, iArr2, 0, i);
-            System.arraycopy(this.b, i, iArr2, i3, this.c - i);
-            this.b = iArr2;
-        }
-        this.b[i] = intValue;
-        this.c++;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // lfi, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        c();
-        Charset charset = ehi.a;
-        collection.getClass();
-        if (!(collection instanceof wgi)) {
-            return super.addAll(collection);
-        }
-        wgi wgiVar = (wgi) collection;
-        int i = wgiVar.c;
-        if (i == 0) {
-            return false;
-        }
-        int i2 = this.c;
-        if (ConnectionsManager.DEFAULT_DATACENTER_ID - i2 < i) {
-            throw new OutOfMemoryError();
-        }
-        int i3 = i2 + i;
-        int[] iArr = this.b;
-        if (i3 > iArr.length) {
-            iArr = Arrays.copyOf(iArr, i3);
-            this.b = iArr;
-        }
-        System.arraycopy(wgiVar.b, 0, iArr, this.c, wgiVar.c);
-        this.c = i3;
-        ((AbstractList) this).modCount++;
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) != -1;
-    }
-
-    @Override // lfi, java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof wgi)) {
-            return super.equals(obj);
-        }
-        wgi wgiVar = (wgi) obj;
-        if (this.c != wgiVar.c) {
-            return false;
-        }
-        int[] iArr = wgiVar.b;
-        for (int i = 0; i < this.c; i++) {
-            if (this.b[i] != iArr[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public final void g(int i) {
-        if (i < 0 || i >= this.c) {
-            as3.f(h50.h(i, this.c, "Index:", ", Size:"));
+        switch (this.a) {
+            case 1:
+                h07 h07Var = (h07) this.b;
+                if (i == 0) {
+                    i2 = ((ArrayList) h07Var.d).size();
+                } else {
+                    i2 = ((SparseIntArray) h07Var.e).get(i, -1);
+                    if (i2 == -1) {
+                        ((h07) this.b).d();
+                        return;
+                    }
+                }
+                ((h07) this.b).i();
+                ((ArrayList) ((h07) this.b).d).addAll(i2, hf1.c(iArr));
+                h07.b((h07) this.b);
+                h07 h07Var2 = (h07) this.b;
+                synchronized (((Set) h07Var2.m)) {
+                    Iterator it = ((Set) h07Var2.m).iterator();
+                    if (it.hasNext()) {
+                        if (it.next() != null) {
+                            throw new ClassCastException();
+                        }
+                        throw null;
+                    }
+                }
+                ((h07) this.b).f();
+                return;
+            default:
+                return;
         }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ Object get(int i) {
-        g(i);
-        return Integer.valueOf(this.b[i]);
-    }
-
-    @Override // lfi, java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.c; i2++) {
-            i = (i * 31) + this.b[i2];
+    @Override // rj9
+    public final void k(s17[] s17VarArr) {
+        switch (this.a) {
+            case 1:
+                HashSet hashSet = new HashSet();
+                h07 h07Var = (h07) this.b;
+                SparseIntArray sparseIntArray = (SparseIntArray) h07Var.e;
+                ArrayList arrayList = (ArrayList) h07Var.g;
+                arrayList.clear();
+                int i = 0;
+                for (s17 s17Var : s17VarArr) {
+                    int i2 = s17Var.b;
+                    ((xgi) h07Var.f).put(Integer.valueOf(i2), s17Var);
+                    int i3 = sparseIntArray.get(i2, -1);
+                    if (i3 == -1) {
+                        h07Var.d();
+                        break;
+                    } else {
+                        hashSet.add(Integer.valueOf(i3));
+                    }
+                }
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    int i4 = sparseIntArray.get(((Integer) obj).intValue(), -1);
+                    if (i4 != -1) {
+                        hashSet.add(Integer.valueOf(i4));
+                    }
+                }
+                arrayList.clear();
+                ArrayList arrayList2 = new ArrayList(hashSet);
+                Collections.sort(arrayList2);
+                h07Var.i();
+                hf1.e(arrayList2);
+                h07Var.h();
+                h07Var.f();
+                break;
         }
-        return i;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return -1;
+    @Override // rj9
+    public final void l(int[] iArr) {
+        switch (this.a) {
+            case 1:
+                ArrayList arrayList = new ArrayList();
+                for (int i : iArr) {
+                    ((xgi) ((h07) this.b).f).remove(Integer.valueOf(i));
+                    int i2 = ((SparseIntArray) ((h07) this.b).e).get(i, -1);
+                    h07 h07Var = (h07) this.b;
+                    if (i2 == -1) {
+                        h07Var.d();
+                        return;
+                    } else {
+                        ((SparseIntArray) h07Var.e).delete(i);
+                        arrayList.add(Integer.valueOf(i2));
+                    }
+                }
+                if (arrayList.isEmpty()) {
+                    return;
+                }
+                Collections.sort(arrayList);
+                ((h07) this.b).i();
+                ((ArrayList) ((h07) this.b).d).removeAll(hf1.c(iArr));
+                h07.b((h07) this.b);
+                h07 h07Var2 = (h07) this.b;
+                hf1.e(arrayList);
+                synchronized (((Set) h07Var2.m)) {
+                    Iterator it = ((Set) h07Var2.m).iterator();
+                    if (it.hasNext()) {
+                        if (it.next() != null) {
+                            throw new ClassCastException();
+                        }
+                        throw null;
+                    }
+                }
+                ((h07) this.b).f();
+                return;
+            default:
+                return;
         }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.c;
-        for (int i2 = 0; i2 < i; i2++) {
-            if (this.b[i2] == intValue) {
-                return i2;
-            }
+    }
+
+    @Override // rj9
+    public final void m(ArrayList arrayList, ArrayList arrayList2, int i) {
+        switch (this.a) {
+            case 1:
+                ArrayList arrayList3 = new ArrayList();
+                int i2 = 0;
+                if (i == 0) {
+                    ((ArrayList) ((h07) this.b).d).size();
+                } else {
+                    boolean isEmpty = arrayList2.isEmpty();
+                    h07 h07Var = (h07) this.b;
+                    if (isEmpty) {
+                        zl6 zl6Var = (zl6) h07Var.b;
+                        Log.w(zl6Var.a, zl6Var.d("Received a Queue Reordered message with an empty reordered items IDs list.", new Object[0]));
+                    } else if (((SparseIntArray) h07Var.e).get(i, -1) == -1) {
+                        h07 h07Var2 = (h07) this.b;
+                        ((SparseIntArray) h07Var2.e).get(((Integer) arrayList2.get(0)).intValue(), -1);
+                    }
+                }
+                int size = arrayList2.size();
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    int i3 = ((SparseIntArray) ((h07) this.b).e).get(((Integer) obj).intValue(), -1);
+                    if (i3 == -1) {
+                        ((h07) this.b).d();
+                        return;
+                    }
+                    arrayList3.add(Integer.valueOf(i3));
+                }
+                ((h07) this.b).i();
+                h07 h07Var3 = (h07) this.b;
+                h07Var3.d = arrayList;
+                h07.b(h07Var3);
+                h07 h07Var4 = (h07) this.b;
+                synchronized (((Set) h07Var4.m)) {
+                    Iterator it = ((Set) h07Var4.m).iterator();
+                    if (it.hasNext()) {
+                        if (it.next() != null) {
+                            throw new ClassCastException();
+                        }
+                        throw null;
+                    }
+                }
+                ((h07) this.b).f();
+                return;
+            default:
+                return;
         }
-        return -1;
     }
 
-    @Override // lfi, java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object remove(int i) {
-        c();
-        g(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
+    @Override // rj9
+    public final void n(int[] iArr) {
+        switch (this.a) {
+            case 1:
+                h07 h07Var = (h07) this.b;
+                ArrayList arrayList = new ArrayList();
+                int i = 0;
+                while (i < iArr.length) {
+                    int i2 = iArr[i];
+                    ((xgi) h07Var.f).remove(Integer.valueOf(i2));
+                    int i3 = ((SparseIntArray) h07Var.e).get(i2, -1);
+                    if (i3 == -1) {
+                        h07Var.d();
+                        break;
+                    } else {
+                        i = zt6.g(i3, i, 1, arrayList);
+                    }
+                }
+                Collections.sort(arrayList);
+                h07Var.i();
+                hf1.e(arrayList);
+                h07Var.h();
+                h07Var.f();
+                break;
         }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return Integer.valueOf(i2);
     }
 
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        c();
-        if (i2 < i) {
-            as3.f("toIndex < fromIndex");
-            return;
+    @Override // rj9
+    public final void o() {
+        switch (this.a) {
+            case 1:
+                ((h07) this.b).d();
+                break;
         }
-        int[] iArr = this.b;
-        System.arraycopy(iArr, i2, iArr, i, this.c - i2);
-        this.c -= i2 - i;
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object set(int i, Object obj) {
-        int intValue = ((Integer) obj).intValue();
-        c();
-        g(i);
-        int[] iArr = this.b;
-        int i2 = iArr[i];
-        iArr[i] = intValue;
-        return Integer.valueOf(i2);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // dhi
-    public final dhi zzg(int i) {
-        if (i >= this.c) {
-            return new wgi(Arrays.copyOf(this.b, i), this.c, true);
-        }
-        q78.d();
-        return null;
-    }
-
-    public final void zzh(int i) {
-        c();
-        int i2 = this.c;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int[] iArr2 = new int[g59.g(i2, 3, 2, 1)];
-            System.arraycopy(iArr, 0, iArr2, 0, i2);
-            this.b = iArr2;
-            iArr = iArr2;
-        }
-        int i3 = this.c;
-        this.c = i3 + 1;
-        iArr[i3] = i;
-    }
-
-    @Override // lfi, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final /* bridge */ /* synthetic */ boolean add(Object obj) {
-        zzh(((Integer) obj).intValue());
-        return true;
     }
 }

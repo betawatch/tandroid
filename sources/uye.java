@@ -1,80 +1,128 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.messaging.FirebaseMessaging;
+import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class uye extends vo {
-    public final Paint s;
-    public final hd6 w;
-    public final /* synthetic */ wye x;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class uye {
+    public final Context a;
+    public final nn7 b;
+    public final cc7 c;
+    public final ScheduledThreadPoolExecutor e;
+    public final sye g;
+    public final bu d = new bu(0);
+    public boolean f = false;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uye(wye wyeVar, Context context) {
-        super(context, false, false, false);
-        this.x = wyeVar;
-        this.s = new Paint(1);
-        this.w = new hd6();
+    public uye(nn7 nn7Var, sye syeVar, cc7 cc7Var, Context context, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
+        this.b = nn7Var;
+        this.g = syeVar;
+        this.c = cc7Var;
+        this.a = context;
+        this.e = scheduledThreadPoolExecutor;
     }
 
-    @Override // vo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (ki6.a0) {
-            rectF = nm.P;
-            rectF.set(getWidth() - d(), (getHeight() - nm.M(18.0f)) / 2.0f, getWidth(), (nm.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = nm.P;
-            rectF.set(0.0f, (getHeight() - nm.M(18.0f)) / 2.0f, d(), (nm.M(18.0f) + getHeight()) / 2.0f);
+    public static boolean a() {
+        if (Log.isLoggable("FirebaseMessaging", 3)) {
+            return true;
         }
-        yye yyeVar = this.x.n;
-        int i = aje.yj;
-        String[] strArr = yye.Q1;
-        int q1 = aje.q1(0.1175f, aje.u0(i, yyeVar.K0));
-        Paint paint = this.s;
-        paint.setColor(q1);
-        canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
+        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        yye yyeVar = this.x.n;
-        int action = motionEvent.getAction();
-        hd6 hd6Var = this.w;
-        if (action != 0) {
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (motionEvent.getAction() == 1) {
-                    performClick();
+    public final void b(ewe eweVar) {
+        synchronized (this.d) {
+            String str = eweVar.c;
+            if (this.d.containsKey(str)) {
+                ArrayDeque arrayDeque = (ArrayDeque) this.d.get(str);
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
+                if (taskCompletionSource != null) {
+                    taskCompletionSource.setResult(null);
                 }
-                hd6Var.e(true);
-                invalidate();
+                if (arrayDeque.isEmpty()) {
+                    this.d.remove(str);
+                }
             }
-            return super.onTouchEvent(motionEvent);
         }
-        String[] strArr = yye.Q1;
-        ld6 ld6Var = new ld6(null, yyeVar.K0, motionEvent.getX(), motionEvent.getY(), 0);
-        ld6Var.d(aje.q1(0.1175f, aje.u0(aje.yj, yyeVar.K0)));
-        ad6 b = ld6Var.b();
-        if (ki6.a0) {
-            rectF = nm.P;
-            rectF.set(getWidth() - d(), (getHeight() - nm.M(18.0f)) / 2.0f, getWidth(), (nm.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = nm.P;
-            rectF.set(0.0f, (getHeight() - nm.M(18.0f)) / 2.0f, d(), (nm.M(18.0f) + getHeight()) / 2.0f);
+    }
+
+    public final synchronized void c(boolean z) {
+        this.f = z;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00ce A[Catch: IOException -> 0x00ec, TRY_LEAVE, TryCatch #1 {IOException -> 0x00ec, blocks: (B:8:0x0026, B:12:0x0036, B:14:0x003e, B:16:0x006c, B:20:0x00c8, B:22:0x00ce, B:25:0x007f, B:27:0x0087, B:29:0x00b5), top: B:7:0x0026 }] */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00e2 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d() {
+        ewe a;
+        while (true) {
+            synchronized (this) {
+                a = this.g.a();
+                if (a == null) {
+                    break;
+                }
+            }
+            cc7 cc7Var = this.c;
+            try {
+                String str = a.b;
+                String str2 = a.a;
+                int hashCode = str.hashCode();
+                if (hashCode != 83) {
+                    if (hashCode == 85 && str.equals("U")) {
+                        mn4 mn4Var = (mn4) ((nn4) cc7Var.b);
+                        String str3 = ((bc0) cc7.n(mn4Var.f())).a;
+                        ((FirebaseMessaging) cc7Var.d).a();
+                        cc7Var.O(str2, str3, (String) cc7.n(mn4Var.e()), "unsubscribe");
+                        if (a()) {
+                            Log.d("FirebaseMessaging", "Unsubscribe from topic: " + str2 + " succeeded.");
+                        }
+                    }
+                    if (!a()) {
+                        Log.d("FirebaseMessaging", "Unknown topic operation" + a + ".");
+                    }
+                } else {
+                    if (str.equals("S")) {
+                        mn4 mn4Var2 = (mn4) ((nn4) cc7Var.b);
+                        String str4 = ((bc0) cc7.n(mn4Var2.f())).a;
+                        ((FirebaseMessaging) cc7Var.d).a();
+                        cc7Var.O(str2, str4, (String) cc7.n(mn4Var2.e()), "subscribe");
+                        if (a()) {
+                            Log.d("FirebaseMessaging", "Subscribe to topic: " + str2 + " succeeded.");
+                        }
+                    }
+                    if (!a()) {
+                    }
+                }
+                this.g.c(a);
+                b(a);
+            } catch (IOException e) {
+                if (!"SERVICE_NOT_AVAILABLE".equals(e.getMessage()) && !"INTERNAL_SERVER_ERROR".equals(e.getMessage())) {
+                    if (e.getMessage() != null) {
+                        throw e;
+                    }
+                    Log.e("FirebaseMessaging", "Topic operation failed without exception message. Will retry Topic operation.");
+                    return false;
+                }
+                Log.e("FirebaseMessaging", "Topic operation failed: " + e.getMessage() + ". Will retry Topic operation.");
+                return false;
+            }
         }
-        b.addRect(rectF, Path.Direction.CW);
-        hd6Var.a(ld6Var, null);
-        invalidate();
+        if (a()) {
+            Log.d("FirebaseMessaging", "topic sync succeeded");
+        }
         return true;
+    }
+
+    public final void e(long j) {
+        this.e.schedule(new wye(this, this.a, this.b, Math.min(Math.max(30L, j << 1), 28800L)), j, TimeUnit.SECONDS);
+        c(true);
     }
 }

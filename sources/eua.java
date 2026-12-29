@@ -1,24 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class eua extends mp4 {
-    public final cua a;
-    public final dua b;
-    public float c = 1.0f;
-
-    public eua(cua cuaVar, dua duaVar) {
-        this.a = cuaVar;
-        this.b = duaVar;
-    }
-
-    @Override // mp4
-    public final float a(Object obj) {
-        return this.a.get(obj) * this.c;
-    }
-
-    @Override // mp4
-    public final void b(Object obj, float f) {
-        this.b.c(obj, f / this.c);
-    }
+public interface eua {
+    void a(Canvas canvas, RectF rectF, RecyclerView recyclerView);
 }

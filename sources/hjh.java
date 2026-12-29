@@ -1,108 +1,80 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.FileInputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.zip.DataFormatException;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-import java.util.zip.Inflater;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class hjh {
-    public static byte[] a(byte[] bArr) {
-        Deflater deflater = new Deflater(1);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+    public static a43 a(String str, Bundle bundle) {
+        bundle.getClass();
         try {
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            try {
-                deflaterOutputStream.write(bArr);
-                deflaterOutputStream.close();
-                deflater.end();
-                return byteArrayOutputStream.toByteArray();
-            } finally {
+            switch (str.hashCode()) {
+                case -1678407252:
+                    if (str.equals("androidx.credentials.TYPE_DIGITAL_CREDENTIAL")) {
+                        try {
+                            String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
+                            string.getClass();
+                            v63 v63Var = new v63("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
+                            if (string.length() != 0) {
+                                try {
+                                    new JSONObject(string);
+                                    return v63Var;
+                                } catch (Exception unused) {
+                                }
+                            }
+                            throw new IllegalArgumentException("credentialJson must not be empty, and must be a valid JSON");
+                        } catch (Exception unused2) {
+                            throw new pw4();
+                        }
+                    }
+                    throw new pw4();
+                case -1072734346:
+                    if (str.equals("androidx.credentials.TYPE_RESTORE_CREDENTIAL")) {
+                        String string2 = bundle.getString("androidx.credentials.BUNDLE_KEY_GET_RESTORE_CREDENTIAL_RESPONSE");
+                        if (string2 == null) {
+                            throw new iw7("The device does not contain a restore credential.");
+                        }
+                        v63 v63Var2 = new v63("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
+                        if (string2.length() != 0) {
+                            try {
+                                new JSONObject(string2);
+                                return v63Var2;
+                            } catch (Exception unused3) {
+                            }
+                        }
+                        throw new IllegalArgumentException("authenticationResponseJson must not be empty, and must be a valid JSON");
+                    }
+                    throw new pw4();
+                case -543568185:
+                    if (str.equals("android.credentials.TYPE_PASSWORD_CREDENTIAL")) {
+                        try {
+                            String string3 = bundle.getString("androidx.credentials.BUNDLE_KEY_ID");
+                            String string4 = bundle.getString("androidx.credentials.BUNDLE_KEY_PASSWORD");
+                            string3.getClass();
+                            string4.getClass();
+                            return new v63(string4, bundle, (byte) 2);
+                        } catch (Exception unused4) {
+                            throw new pw4();
+                        }
+                    }
+                    throw new pw4();
+                case -95037569:
+                    if (str.equals("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL")) {
+                        try {
+                            String string5 = bundle.getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON");
+                            string5.getClass();
+                            return new v63(string5, bundle, (byte) 3);
+                        } catch (Exception unused5) {
+                            throw new pw4();
+                        }
+                    }
+                    throw new pw4();
+                default:
+                    throw new pw4();
             }
-        } catch (Throwable th) {
-            deflater.end();
-            throw th;
+        } catch (pw4 unused6) {
+            return new v63(str, bundle, (byte) 0);
         }
-    }
-
-    public static byte[] b(int i, InputStream inputStream) {
-        byte[] bArr = new byte[i];
-        int i2 = 0;
-        while (i2 < i) {
-            int read = inputStream.read(bArr, i2, i - i2);
-            if (read < 0) {
-                vce.b(emb.j(i, "Not enough bytes to read: "));
-                return null;
-            }
-            i2 += read;
-        }
-        return bArr;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x005b, code lost:
-    
-        if (r0.finished() == false) goto L25;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0060, code lost:
-    
-        return r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0068, code lost:
-    
-        throw new java.lang.IllegalStateException("Inflater did not finish");
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] c(FileInputStream fileInputStream, int i, int i2) {
-        Inflater inflater = new Inflater();
-        try {
-            byte[] bArr = new byte[i2];
-            byte[] bArr2 = new byte[2048];
-            int i3 = 0;
-            int i4 = 0;
-            while (!inflater.finished() && !inflater.needsDictionary() && i3 < i) {
-                int read = fileInputStream.read(bArr2);
-                if (read < 0) {
-                    throw new IllegalStateException("Invalid zip data. Stream ended after $totalBytesRead bytes. Expected " + i + " bytes");
-                }
-                inflater.setInput(bArr2, 0, read);
-                try {
-                    i4 += inflater.inflate(bArr, i4, i2 - i4);
-                    i3 += read;
-                } catch (DataFormatException e) {
-                    throw new IllegalStateException(e.getMessage());
-                }
-            }
-            throw new IllegalStateException("Didn't read enough bytes during decompression. expected=" + i + " actual=" + i3);
-        } finally {
-            inflater.end();
-        }
-    }
-
-    public static long d(int i, InputStream inputStream) {
-        byte[] b = b(i, inputStream);
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j += (b[i2] & 255) << (i2 << 3);
-        }
-        return j;
-    }
-
-    public static void e(OutputStream outputStream, long j, int i) {
-        byte[] bArr = new byte[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((j >> (i2 << 3)) & 255);
-        }
-        outputStream.write(bArr);
-    }
-
-    public static void f(ByteArrayOutputStream byteArrayOutputStream, int i) {
-        e(byteArrayOutputStream, i, 2);
     }
 }

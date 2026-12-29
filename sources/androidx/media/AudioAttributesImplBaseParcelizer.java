@@ -1,22 +1,22 @@
 package androidx.media;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class AudioAttributesImplBaseParcelizer {
-    public static AudioAttributesImplBase read(m9f m9fVar) {
+    public static AudioAttributesImplBase read(gdf gdfVar) {
         AudioAttributesImplBase audioAttributesImplBase = new AudioAttributesImplBase();
-        audioAttributesImplBase.a = m9fVar.f(audioAttributesImplBase.a, 1);
-        audioAttributesImplBase.b = m9fVar.f(audioAttributesImplBase.b, 2);
-        audioAttributesImplBase.c = m9fVar.f(audioAttributesImplBase.c, 3);
-        audioAttributesImplBase.d = m9fVar.f(audioAttributesImplBase.d, 4);
+        audioAttributesImplBase.a = gdfVar.f(audioAttributesImplBase.a, 1);
+        audioAttributesImplBase.b = gdfVar.f(audioAttributesImplBase.b, 2);
+        audioAttributesImplBase.c = gdfVar.f(audioAttributesImplBase.c, 3);
+        audioAttributesImplBase.d = gdfVar.f(audioAttributesImplBase.d, 4);
         return audioAttributesImplBase;
     }
 
-    public static void write(AudioAttributesImplBase audioAttributesImplBase, m9f m9fVar) {
-        m9fVar.getClass();
-        m9fVar.j(audioAttributesImplBase.a, 1);
-        m9fVar.j(audioAttributesImplBase.b, 2);
-        m9fVar.j(audioAttributesImplBase.c, 3);
-        m9fVar.j(audioAttributesImplBase.d, 4);
+    public static void write(AudioAttributesImplBase audioAttributesImplBase, gdf gdfVar) {
+        gdfVar.getClass();
+        gdfVar.j(audioAttributesImplBase.a, 1);
+        gdfVar.j(audioAttributesImplBase.b, 2);
+        gdfVar.j(audioAttributesImplBase.c, 3);
+        gdfVar.j(audioAttributesImplBase.d, 4);
     }
 }

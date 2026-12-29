@@ -1,40 +1,32 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tu6 implements Runnable {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tu6 implements xu6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uu6 b;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ et4 c;
 
-    public /* synthetic */ tu6(uu6 uu6Var, byte b) {
+    public /* synthetic */ tu6(Context context, et4 et4Var, byte b) {
         this.a = b;
-        this.b = uu6Var;
+        this.b = context;
+        this.c = et4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // xu6
+    public final int a(Object obj) {
         byte b = this.a;
-        uu6 uu6Var = this.b;
+        et4 et4Var = this.c;
+        Context context = this.b;
+        pu6 pu6Var = (pu6) obj;
         switch (b) {
             case 0:
-                uu6Var.d();
-                nm.h3(new tu6(uu6Var, (byte) 1));
-                break;
+                String str = pu6Var.b;
+                return ((str.equals(et4Var.t) || str.equals(yu6.c(et4Var))) && pu6Var.c(context, et4Var, false) && pu6Var.d(et4Var)) ? 1 : 0;
             default:
-                uu6Var.X = false;
-                uu6Var.Y = false;
-                uu6Var.Z = null;
-                ArrayList arrayList = uu6Var.a0;
-                uu6Var.a0 = null;
-                if (arrayList != null) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((Runnable) arrayList.get(i)).run();
-                    }
-                    break;
-                }
-                break;
+                return pu6Var.e(context, et4Var) ? 1 : 0;
         }
     }
 }

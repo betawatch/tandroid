@@ -2,31 +2,28 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class rwb extends qwb {
-    public boolean allow_custom;
-    private int flags;
+    public String address;
+    public k3c geo_point;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "chatReactionsAll";
+        return "channelLocation";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.allow_custom = TLObject.hasFlag(readInt32, 1);
+        this.geo_point = k3c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.address = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1385335754);
-        int flag = TLObject.setFlag(this.flags, 1, this.allow_custom);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(547062491);
+        this.geo_point.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.address);
     }
 }

@@ -1,129 +1,36 @@
 // default package
 
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ev4 extends kef {
-    public static final k4i h = new k4i(21);
-    public final boolean e;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
-    public boolean f = false;
-    public boolean g = false;
+public final class ev4 implements Parcelable {
+    public static final Parcelable.Creator<ev4> CREATOR = new y41((byte) 19);
+    public ArrayList a;
+    public ArrayList b;
+    public kf0[] c;
+    public int d;
+    public String e;
+    public ArrayList f;
+    public ArrayList h;
+    public ArrayList n;
 
-    public ev4(boolean z) {
-        this.e = z;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // kef
-    public final void b() {
-        if (bv4.K(3)) {
-            Log.d("FragmentManager", "onCleared called for " + this);
-        }
-        this.f = true;
-    }
-
-    public final void c(zt4 zt4Var, boolean z) {
-        if (bv4.K(3)) {
-            Log.d("FragmentManager", "Clearing non-config state for " + zt4Var);
-        }
-        e(zt4Var.e, z);
-    }
-
-    public final void d(String str, boolean z) {
-        if (bv4.K(3)) {
-            Log.d("FragmentManager", "Clearing non-config state for saved state of Fragment " + str);
-        }
-        e(str, z);
-    }
-
-    public final void e(String str, boolean z) {
-        HashMap hashMap = this.c;
-        ev4 ev4Var = (ev4) hashMap.get(str);
-        if (ev4Var != null) {
-            if (z) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.addAll(ev4Var.c.keySet());
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ev4Var.d((String) obj, true);
-                }
-            }
-            ev4Var.b();
-            hashMap.remove(str);
-        }
-        HashMap hashMap2 = this.d;
-        qef qefVar = (qef) hashMap2.get(str);
-        if (qefVar != null) {
-            qefVar.a();
-            hashMap2.remove(str);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ev4.class != obj.getClass()) {
-            return false;
-        }
-        ev4 ev4Var = (ev4) obj;
-        return this.b.equals(ev4Var.b) && this.c.equals(ev4Var.c) && this.d.equals(ev4Var.d);
-    }
-
-    public final void f(zt4 zt4Var) {
-        if (this.g) {
-            if (bv4.K(2)) {
-                Log.v("FragmentManager", "Ignoring removeRetainedFragment as the state is already saved");
-            }
-        } else {
-            if (this.b.remove(zt4Var.e) == null || !bv4.K(2)) {
-                return;
-            }
-            Log.v("FragmentManager", "Updating retained Fragments: Removed " + zt4Var);
-        }
-    }
-
-    public final int hashCode() {
-        return this.d.hashCode() + ((this.c.hashCode() + (this.b.hashCode() * 31)) * 31);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FragmentManagerViewModel{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append("} Fragments (");
-        Iterator it = this.b.values().iterator();
-        while (it.hasNext()) {
-            sb.append(it.next());
-            if (it.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(") Child Non Config (");
-        Iterator it2 = this.c.keySet().iterator();
-        while (it2.hasNext()) {
-            sb.append((String) it2.next());
-            if (it2.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(") ViewModelStores (");
-        Iterator it3 = this.d.keySet().iterator();
-        while (it3.hasNext()) {
-            sb.append((String) it3.next());
-            if (it3.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(')');
-        return sb.toString();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeStringList(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeTypedArray(this.c, i);
+        parcel.writeInt(this.d);
+        parcel.writeString(this.e);
+        parcel.writeStringList(this.f);
+        parcel.writeTypedList(this.h);
+        parcel.writeTypedList(this.n);
     }
 }

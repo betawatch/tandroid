@@ -1,20 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ea6 {
-    public u96 a;
-    public aa6 b;
-
-    public final void a(da6 da6Var, t96 t96Var) {
-        u96 a = t96Var.a();
-        u96 u96Var = this.a;
-        u96Var.getClass();
-        if (a.compareTo(u96Var) < 0) {
-            u96Var = a;
-        }
-        this.a = u96Var;
-        this.b.b(da6Var, t96Var);
-        this.a = a;
-    }
+public interface ea6 extends ga6 {
+    void b(ha6 ha6Var, x96 x96Var);
 }

@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.view.WindowManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class wy0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -65,7 +65,7 @@ public final class wy0 extends AnimatorListenerAdapter {
                     }
                 }
                 if (dz0Var.M0) {
-                    yv7.e().k(yv7.m1, 512);
+                    ex7.e().k(ex7.m1, 512);
                 }
                 dz0Var.N0.e();
                 break;
@@ -76,7 +76,7 @@ public final class wy0 extends AnimatorListenerAdapter {
                     dz0Var.C0 = (byte) 0;
                     nm.h3(new nt0(this, (byte) 9));
                 }
-                yv7.e().k(yv7.m1, 512);
+                ex7.e().k(ex7.m1, 512);
                 break;
         }
     }

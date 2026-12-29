@@ -1,80 +1,46 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.ui.PhotoViewer;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class rd4 extends cg0 {
-    public boolean K;
-    public int L;
-    public xa7 M;
-    public float N;
-    public final Paint O;
-    public final us6 P;
+public final class rd4 extends u6f {
+    public static final /* synthetic */ int b = 0;
 
-    public rd4(Context context) {
-        super(context);
-        this.N = 1.0f;
-        Paint paint = new Paint(1);
-        this.O = paint;
-        us6 us6Var = new us6();
-        this.P = us6Var;
-        paint.setColor(1711276032);
-        us6Var.d(0, false);
-        us6Var.c(-1);
+    static {
+        u6f.h(new rd4());
     }
 
-    @Override // cg0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        m92.e(this);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        yd4 yd4Var = (yd4) view;
+        yd4Var.f0 = z;
+        yd4Var.setHost(l8fVar instanceof ud4 ? (ud4) l8fVar : null);
+        if (yd4Var.N0 != 0.0f) {
+            yd4Var.N0 = 0.0f;
+            yd4Var.invalidate();
+        }
+        yd4Var.setScrimHidden(false);
+        yd4Var.x((dc7) v6fVar.H, (ArrayList) v6fVar.I);
+        yd4Var.invalidate();
     }
 
-    @Override // cg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        rd4 rd4Var;
-        Canvas canvas2;
-        xa7 xa7Var;
-        super.onDraw(canvas);
-        if (this.K || (xa7Var = this.M) == null || PhotoViewer.O0(xa7Var)) {
-            rd4Var = this;
-            canvas2 = canvas;
-            m92.e(rd4Var);
-        } else {
-            rn l = getImageReceiver().l();
-            if (l != null) {
-                rd4Var = this;
-                canvas2 = canvas;
-                m92.a(rd4Var, canvas2, this.L, this.M, l, getImageReceiver(), 34);
-            } else {
-                rd4Var = this;
-                canvas2 = canvas;
-                m92.e(rd4Var);
-            }
-        }
-        if (!rd4Var.K || rd4Var.N <= 0.0f) {
-            return;
-        }
-        int width = rd4Var.getWidth() / 2;
-        int height = rd4Var.getHeight() / 2;
-        int M = nm.M(22.0f);
-        float V1 = nm.V1(0.5f, 1.0f, rd4Var.N);
-        canvas2.save();
-        float f = width;
-        float f2 = height;
-        canvas2.scale(V1, V1, f, f2);
-        int i = (int) (rd4Var.N * 102.0f);
-        Paint paint = rd4Var.O;
-        paint.setAlpha(i);
-        canvas2.drawCircle(f, f2, M, paint);
-        float f3 = rd4Var.N;
-        us6 us6Var = rd4Var.P;
-        us6Var.o = f3;
-        us6Var.setBounds(width - M, height - M, width + M, height + M);
-        us6Var.draw(canvas2);
-        canvas2.restore();
+    @Override // u6f
+    public final boolean c(v6f v6fVar, v6f v6fVar2) {
+        return v6fVar.H == v6fVar2.H && Objects.equals(v6fVar.I, v6fVar2.I) && v6fVar.j == v6fVar2.j;
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new yd4(i, uleVar, context);
+    }
+
+    @Override // u6f
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        return v6fVar.d == v6fVar2.d && v6fVar.C == v6fVar2.C;
     }
 }

@@ -1,62 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
+import android.os.StrictMode;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.util.Collections;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ss2 implements n59 {
+public final /* synthetic */ class ss2 implements f79 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
 
-    public /* synthetic */ ss2(Object obj, Object obj2, byte b) {
+    public /* synthetic */ ss2(byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
     }
 
-    @Override // n59
+    @Override // f79
     public final Object get() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                bs2 bs2Var = (bs2) obj;
-                return bs2Var.f.r0(new un2(bs2Var, (ts2) obj2));
+                return Collections.EMPTY_SET;
             case 1:
-                return new hm5((Context) obj2, (String) obj);
+                return ExecutorsRegistrar.a();
+            case 2:
+                h96 h96Var = ExecutorsRegistrar.a;
+                return new mh3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new o73("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 3:
+                h96 h96Var2 = ExecutorsRegistrar.a;
+                return new mh3(Executors.newCachedThreadPool(new o73("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 4:
+                h96 h96Var3 = ExecutorsRegistrar.a;
+                return Executors.newSingleThreadScheduledExecutor(new o73("Firebase Scheduler", 0, null));
+            case 5:
             default:
-                dn4 dn4Var = (dn4) obj2;
-                Context context = (Context) obj;
-                String d = dn4Var.d();
-                q83 q83Var = new q83();
-                int i = Build.VERSION.SDK_INT;
-                if (i >= 24) {
-                    context = i >= 24 ? kj0.d(context) : null;
-                }
-                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
-                boolean z = true;
-                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
-                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
-                } else {
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
-                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
-                    }
-                }
-                q83Var.a = z;
-                return q83Var;
+                return null;
         }
     }
 }

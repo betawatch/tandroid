@@ -1,22 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class w05 extends q05 {
-    public static final /* synthetic */ int b = 0;
-    public static final /* synthetic */ int c = 0;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public w05(h1 h1Var, String str) {
-        super(str, r2);
-        String concat = "androidx.credentials.TYPE_GET_PUBLIC_KEY_CREDENTIAL_DOM_EXCEPTION/".concat(h1Var.a);
-        if (concat.length() > 0) {
-            return;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class w05 implements kab {
+    public final TaskCompletionSource a;
+
+    public w05(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
+
+    @Override // kab
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override // kab
+    public final boolean b(kc0 kc0Var) {
+        int i = kc0Var.b;
+        if (i != 3 && i != 4 && i != 5) {
+            return false;
         }
-        ji6.l("type must not be empty");
-        throw null;
+        this.a.trySetResult(kc0Var.a);
+        return true;
     }
 }

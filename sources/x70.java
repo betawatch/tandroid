@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class x70 implements mz7 {
+public final class x70 implements s08 {
     public static final x70 a = new x70();
-    public static final kf4 b = kf4.c("filename");
-    public static final kf4 c = kf4.c("contents");
+    public static final lf4 b = lf4.c("filename");
+    public static final lf4 c = lf4.c("contents");
 
-    @Override // r64
+    @Override // s64
     public final void a(Object obj, Object obj2) {
-        z03 z03Var = (z03) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, ((la0) z03Var).a);
-        nz7Var.a(c, ((la0) z03Var).b);
+        a13 a13Var = (a13) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, ((la0) a13Var).a);
+        t08Var.a(c, ((la0) a13Var).b);
     }
 }

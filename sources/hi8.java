@@ -1,265 +1,89 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.provider.Settings;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.video.VideoAds;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hi8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public final class hi8 extends e {
+    public Bitmap a;
+    public BitmapDrawable b;
+    public qu5 c;
+    public gi8 d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ hi8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackgroundColor(-13421773);
+        this.actionBar.L(-12763843, false);
+        this.actionBar.setTitleColor(-1);
+        this.actionBar.M(-1, false);
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(fj6.M0(2131751621, null));
+        this.actionBar.setActionBarMenuOnItemClick(new gz5(this, (byte) 22));
+        this.actionBar.y().g(1, R.drawable.ic_ab_done, nm.M(56.0f), fj6.M0(2131751277, null));
+        gi8 gi8Var = new gi8(this, context);
+        this.d = gi8Var;
+        this.fragmentView = gi8Var;
+        gi8Var.K = getArguments().getBoolean("freeform", false);
+        this.fragmentView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        return this.fragmentView;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        switch (this.a) {
-            case 0:
-                PhotoViewer photoViewer = this.b;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                photoViewer.O2();
-                break;
-            case 1:
-                PhotoViewer photoViewer2 = this.b;
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                photoViewer2.p2(0);
-                break;
-            case 2:
-                PhotoViewer photoViewer3 = this.b;
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                photoViewer3.H1.b(photoViewer3.M2, photoViewer3.N2, photoViewer3.O2, photoViewer3.S2, photoViewer3.U2, photoViewer3.R2, photoViewer3.A1(true), photoViewer3.A1(true), photoViewer3.P2, photoViewer3.Q2, 0.0f, 0.0f, photoViewer3.T2);
-                photoViewer3.p2(0);
-                break;
-            case 3:
-                PhotoViewer photoViewer4 = this.b;
-                Drawable[] drawableArr4 = PhotoViewer.i9;
-                if (!photoViewer4.W4.isPopupShown()) {
-                    ccf ccfVar = photoViewer4.J2;
-                    if (ccfVar != null && photoViewer4.W4.videoWasPlaying) {
-                        ccfVar.g0();
-                        break;
-                    }
-                } else {
-                    VideoAds videoAds = photoViewer4.W4;
-                    ccf ccfVar2 = photoViewer4.J2;
-                    videoAds.videoWasPlaying = ccfVar2 != null ? ccfVar2.c0() : true;
-                    ccf ccfVar3 = photoViewer4.J2;
-                    if (ccfVar3 != null) {
-                        ccfVar3.f0();
-                        break;
-                    }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        int max;
+        if (this.a == null) {
+            String string = getArguments().getString("photoPath");
+            Uri uri = (Uri) getArguments().getParcelable("photoUri");
+            if (string == null) {
+                if (uri == null) {
+                    return false;
                 }
-                break;
-            case 4:
-                PhotoViewer photoViewer5 = this.b;
-                Drawable[] drawableArr5 = PhotoViewer.i9;
-                photoViewer5.s5.b.setLoading(false);
-                photoViewer5.p2(0);
-                break;
-            case 5:
-                PhotoViewer photoViewer6 = this.b;
-                Drawable[] drawableArr6 = PhotoViewer.i9;
-                photoViewer6.s5.b.setLoading(false);
-                photoViewer6.p2(0);
-                break;
-            case 6:
-                PhotoViewer photoViewer7 = this.b;
-                Drawable[] drawableArr7 = PhotoViewer.i9;
-                photoViewer7.e();
-                break;
-            case 7:
-                PhotoViewer photoViewer8 = this.b;
-                Drawable[] drawableArr8 = PhotoViewer.i9;
-                photoViewer8.q2(1, false);
-                break;
-            case 8:
-                PhotoViewer photoViewer9 = this.b;
-                Drawable[] drawableArr9 = PhotoViewer.i9;
-                photoViewer9.q2(-1, false);
-                break;
-            case 9:
-                PhotoViewer photoViewer10 = this.b;
-                Drawable[] drawableArr10 = PhotoViewer.i9;
-                photoViewer10.r5.c0 = false;
-                break;
-            case 10:
-                PhotoViewer photoViewer11 = this.b;
-                Drawable[] drawableArr11 = PhotoViewer.i9;
-                photoViewer11.J0();
-                break;
-            case 11:
-                PhotoViewer photoViewer12 = this.b;
-                Drawable[] drawableArr12 = PhotoViewer.i9;
-                photoViewer12.A4.setBackground(null);
-                break;
-            case 12:
-                PhotoViewer photoViewer13 = this.b;
-                Drawable[] drawableArr13 = PhotoViewer.i9;
-                photoViewer13.l7 = null;
-                photoViewer13.e();
-                photoViewer13.p2(0);
-                break;
-            case 13:
-                PhotoViewer photoViewer14 = this.b;
-                Drawable[] drawableArr14 = PhotoViewer.i9;
-                photoViewer14.p2(0);
-                break;
-            case 14:
-                PhotoViewer photoViewer15 = this.b;
-                Drawable[] drawableArr15 = PhotoViewer.i9;
-                photoViewer15.r(false);
-                break;
-            case 15:
-                PhotoViewer photoViewer16 = this.b;
-                Drawable[] drawableArr16 = PhotoViewer.i9;
-                photoViewer16.s5.b.setLoading(false);
-                photoViewer16.p2(0);
-                break;
-            case 16:
-                PhotoViewer photoViewer17 = this.b;
-                Drawable[] drawableArr17 = PhotoViewer.i9;
-                photoViewer17.s5.b.setLoading(false);
-                photoViewer17.p2(0);
-                break;
-            case 17:
-                PhotoViewer photoViewer18 = this.b;
-                Drawable[] drawableArr18 = PhotoViewer.i9;
-                if (photoViewer18.J3 == 2) {
-                    photoViewer18.r(false);
-                    break;
-                }
-                break;
-            case 18:
-                PhotoViewer photoViewer19 = this.b;
-                Drawable[] drawableArr19 = PhotoViewer.i9;
-                photoViewer19.c();
-                break;
-            case 19:
-                PhotoViewer photoViewer20 = this.b;
-                Drawable[] drawableArr20 = PhotoViewer.i9;
-                photoViewer20.E2();
-                break;
-            case 20:
-                PhotoViewer photoViewer21 = this.b;
-                Drawable[] drawableArr21 = PhotoViewer.i9;
-                photoViewer21.z2(true);
-                break;
-            case 21:
-                PhotoViewer photoViewer22 = this.b;
-                Drawable[] drawableArr22 = PhotoViewer.i9;
-                if (photoViewer22.z0.isEnabled()) {
-                    Activity activity = photoViewer22.H;
-                    Typeface typeface = nm.a;
-                    if (Settings.canDrawOverlays(activity) && we3.b().a() == null && photoViewer22.S3) {
-                        if (!photoViewer22.v4) {
-                            photoViewer22.N3 = false;
-                            photoViewer22.s2();
-                            break;
-                        } else {
-                            xk8 xk8Var = photoViewer22.j0;
-                            if (xk8Var != null) {
-                                if ((!xk8Var.y || !"inapp".equals((String) gj7.w1(xk8Var.a).r4.Y0.g)) && photoViewer22.j0.c()) {
-                                    photoViewer22.N3 = false;
-                                    if (PhotoViewer.p9 != null) {
-                                        PhotoViewer.p9.L();
-                                    }
-                                    photoViewer22.M3 = true;
-                                    PhotoViewer.p9 = PhotoViewer.o9;
-                                    PhotoViewer.o9 = null;
-                                    photoViewer22.e = false;
-                                    ol8 ol8Var = photoViewer22.f5;
-                                    if (ol8Var != null) {
-                                        ImageReceiver imageReceiver = ol8Var.a;
-                                        if (!imageReceiver.U0) {
-                                            imageReceiver.t0(true, true);
-                                        }
-                                    }
-                                    photoViewer22.o6 = 1.0f;
-                                    photoViewer22.i0.invalidate();
-                                    photoViewer22.O();
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                break;
-            case 22:
-                PhotoViewer photoViewer23 = this.b;
-                Drawable[] drawableArr23 = PhotoViewer.i9;
-                if (photoViewer23.e && photoViewer23.p4 == 0) {
-                    photoViewer23.I2(photoViewer23.N);
-                    break;
-                }
-                break;
-            case 23:
-                PhotoViewer photoViewer24 = this.b;
-                Drawable[] drawableArr24 = PhotoViewer.i9;
-                photoViewer24.I0();
-                break;
-            case 24:
-                PhotoViewer photoViewer25 = this.b;
-                Drawable[] drawableArr25 = PhotoViewer.i9;
-                photoViewer25.M2();
-                break;
-            case 25:
-                PhotoViewer photoViewer26 = this.b;
-                ccf ccfVar4 = photoViewer26.J2;
-                if (ccfVar4 != null && photoViewer26.c6 <= 1.35f) {
-                    long S = ccfVar4.S();
-                    long U = photoViewer26.J2.U();
-                    if (S != -9223372036854775807L && U >= 8000) {
-                        float f = photoViewer26.O7;
-                        int j0 = photoViewer26.j0(photoViewer26.w4);
-                        if (U <= 180000) {
-                            photoViewer26.f4.startRewind(photoViewer26.J2, f > ((float) (j0 / 3)), photoViewer26.O7, photoViewer26.x1, photoViewer26.E1);
-                            break;
-                        } else {
-                            int i = j0 / 3;
-                            if (f < (i << 1)) {
-                                z = f >= ((float) i);
-                            }
-                            photoViewer26.d4.startRewind(photoViewer26.J2, z, photoViewer26.x1);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 26:
-                PhotoViewer photoViewer27 = this.b;
-                Drawable[] drawableArr26 = PhotoViewer.i9;
-                photoViewer27.f9 = false;
-                photoViewer27.J0();
-                break;
-            case 27:
-                PhotoViewer photoViewer28 = this.b;
-                Drawable[] drawableArr27 = PhotoViewer.i9;
-                sg8 sg8Var = photoViewer28.G1;
-                q53 q53Var = sg8Var.c;
-                q53Var.b(0.0f);
-                q53Var.setMirrored(false);
-                q53Var.setRotated(false);
-                sg8Var.b.l(true);
-                break;
-            case 28:
-                PhotoViewer photoViewer29 = this.b;
-                Drawable[] drawableArr28 = PhotoViewer.i9;
-                photoViewer29.G1(true, 0, 0, false, true, false);
-                break;
-            default:
-                PhotoViewer photoViewer30 = this.b;
-                Drawable[] drawableArr29 = PhotoViewer.i9;
-                photoViewer30.G1(true, 0, 0, false, false, false);
-                break;
+            } else if (!oq1.u(string)) {
+                return false;
+            }
+            if (nm.S1()) {
+                max = nm.M(520.0f);
+            } else {
+                Point point = nm.q;
+                max = Math.max(point.x, point.y);
+            }
+            float f = max;
+            Bitmap H = zt5.H(string, uri, f, f, true);
+            this.a = H;
+            if (H == null) {
+                return false;
+            }
         }
+        this.b = new BitmapDrawable(this.a);
+        super.onFragmentCreate();
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        Bitmap bitmap = this.a;
+        if (bitmap != null && !this.e) {
+            bitmap.recycle();
+            this.a = null;
+        }
+        this.b = null;
     }
 }

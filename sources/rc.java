@@ -3,12 +3,12 @@
 import android.graphics.Color;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class rc {
     public final float a;
-    public final fj2 b;
-    public final fj2 c;
+    public final gj2 b;
+    public final gj2 c;
 
     public rc(float f) {
         this.a = f;
@@ -16,7 +16,7 @@ public final class rc {
         this.c = a(4.0f * f, new qc(f, (byte) 1));
     }
 
-    public static fj2 a(float f, qc qcVar) {
+    public static gj2 a(float f, qc qcVar) {
         float pow;
         float[] fArr = new float[32];
         int[] iArr = new int[32];
@@ -30,8 +30,8 @@ public final class rc {
                     pow = (((float) Math.exp((-r4) / (qcVar.b * 0.9f))) - 0.011743626f) / 0.9882564f;
                     break;
             }
-            iArr[i] = Color.argb(Math.round(Utilities.i(pow, 1.0f, 0.0f) * 255.0f), yv7.d4, yv7.d4, yv7.d4);
+            iArr[i] = Color.argb(Math.round(Utilities.i(pow, 1.0f, 0.0f) * 255.0f), ex7.d4, ex7.d4, ex7.d4);
         }
-        return new fj2(fArr, iArr, (byte) 4);
+        return new gj2(fArr, iArr, (byte) 4);
     }
 }

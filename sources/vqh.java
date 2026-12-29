@@ -1,75 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vqh extends g4h {
-    private static final vqh zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private mnh zzg;
-    private ynh zzh;
-
-    static {
-        vqh vqhVar = new vqh();
-        zzb = vqhVar;
-        g4h.k(vqh.class, vqhVar);
-    }
-
-    public static /* synthetic */ void n(vqh vqhVar, gjh gjhVar) {
-        vqhVar.zzf = gjhVar;
-        vqhVar.zze = 2;
-    }
-
-    public static /* synthetic */ void o(vqh vqhVar, gkh gkhVar) {
-        vqhVar.zzf = gkhVar;
-        vqhVar.zze = 3;
-    }
-
-    public static /* synthetic */ void p(vqh vqhVar, wlh wlhVar) {
-        wlhVar.getClass();
-        vqhVar.zzf = wlhVar;
-        vqhVar.zze = 7;
-    }
-
-    public static /* synthetic */ void q(vqh vqhVar, mnh mnhVar) {
-        mnhVar.getClass();
-        vqhVar.zzg = mnhVar;
-        vqhVar.zzd |= 1;
-    }
-
-    public static /* synthetic */ void r(vqh vqhVar, ash ashVar) {
-        vqhVar.zzf = ashVar;
-        vqhVar.zze = 8;
-    }
-
-    public static /* synthetic */ void s(vqh vqhVar, psh pshVar) {
-        vqhVar.zzf = pshVar;
-        vqhVar.zze = 4;
-    }
-
-    public static mqh t() {
-        return (mqh) zzb.f();
-    }
-
-    @Override // g4h
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wch(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", gjh.class, gkh.class, psh.class, wmh.class, "zzh", wlh.class, ash.class});
-        }
-        if (i2 == 3) {
-            return new vqh();
-        }
-        if (i2 == 4) {
-            return new mqh(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+public final class vqh extends c6h {
+    public final void c() {
+        b();
+        grh.s((grh) this.b);
     }
 }

@@ -1,25 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.util.Log;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class l51 extends Exception {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public l51(String str, k51 k51Var) {
-        super(r2.toString());
-        StringBuilder l = h50.l(str, ", frames: ");
-        l.append(k51Var.a());
+public final class l51 implements AutoCloseable {
+    public final String[] a;
+    public final ArrayDeque b;
+
+    public l51(Object obj, String str, ArrayDeque arrayDeque) {
+        this.b = arrayDeque;
+        if (obj != null) {
+            arrayDeque.addFirst(new k51(obj, str));
+            if (Log.isLoggable("CarApp.Bun", 2)) {
+                int min = Math.min(arrayDeque.size(), 11);
+                String[] strArr = this.a;
+                if (strArr == null) {
+                    strArr = new String[12];
+                    this.a = strArr;
+                }
+                String str2 = strArr[min];
+                if (str2 == null) {
+                    char[] cArr = new char[min];
+                    Arrays.fill(cArr, ' ');
+                    String str3 = new String(cArr);
+                    str2 = min == 11 ? str3.concat("...") : str3;
+                    this.a[min] = str2;
+                }
+                Log.v("CarApp.Bun", str2.concat(n51.i(obj.getClass()) + " " + str));
+            }
+        }
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public l51(String str, k51 k51Var, Exception exc) {
-        super(r2.toString(), exc);
-        StringBuilder l = h50.l(str, ", frames: ");
-        l.append(k51Var.a());
+    public final String a() {
+        StringBuilder sb = new StringBuilder();
+        ArrayDeque arrayDeque = this.b;
+        int min = Math.min(arrayDeque.size(), 8);
+        Iterator descendingIterator = arrayDeque.descendingIterator();
+        while (descendingIterator.hasNext()) {
+            int i = min - 1;
+            if (min <= 0) {
+                break;
+            }
+            sb.append(((k51) descendingIterator.next()).a());
+            min = i;
+        }
+        if (descendingIterator.hasNext()) {
+            sb.append("[...]");
+        }
+        return sb.toString();
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.b.removeFirst();
     }
 }

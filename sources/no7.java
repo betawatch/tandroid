@@ -1,41 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class no7 implements hm7 {
-    public final int a;
+public final class no7 extends FutureTask {
+    public final /* synthetic */ zy a;
 
-    public no7(int i) {
-        evh.e("Unsupported orientation", i == 0 || i == 90 || i == 180 || i == 270);
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public no7(zy zyVar, mo7 mo7Var) {
+        super(mo7Var);
+        this.a = zyVar;
     }
 
-    @Override // hm7
-    public final dt4 a() {
-        return null;
-    }
-
-    @Override // hm7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.util.concurrent.FutureTask
+    public final void done() {
+        zy zyVar = this.a;
+        AtomicBoolean atomicBoolean = zyVar.d;
+        try {
+            Object obj = get();
+            if (atomicBoolean.get()) {
+                return;
+            }
+            zyVar.b(obj);
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (atomicBoolean.get()) {
+                return;
+            }
+            zyVar.b(null);
+        } catch (ExecutionException e2) {
+            cze.g("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            cze.g("An error occurred while executing doInBackground()", th);
         }
-        return (obj instanceof no7) && this.a == ((no7) obj).a;
-    }
-
-    public final int hashCode() {
-        return 527 + this.a;
-    }
-
-    public final String toString() {
-        return "Orientation= " + this.a;
-    }
-
-    @Override // hm7
-    public final void b(tz6 tz6Var) {
     }
 }

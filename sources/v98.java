@@ -1,38 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class v98 implements g2f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ e8f c;
-    public final /* synthetic */ ew0 d;
-    public final /* synthetic */ aa8 e;
-    public final /* synthetic */ y7f f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ h64 r;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PasskeysActivity;
 
-    public /* synthetic */ v98(int i, e8f e8fVar, ew0 ew0Var, aa8 aa8Var, y7f y7fVar, boolean z, boolean z2, h64 h64Var, byte b) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v98 implements nbf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasskeysActivity b;
+
+    public /* synthetic */ v98(PasskeysActivity passkeysActivity, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = e8fVar;
-        this.d = ew0Var;
-        this.e = aa8Var;
-        this.f = y7fVar;
-        this.h = z;
-        this.n = z2;
-        this.r = h64Var;
+        this.b = passkeysActivity;
     }
 
-    @Override // g2f
-    public final void f(y2c y2cVar) {
-        switch (this.a) {
+    @Override // nbf
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PasskeysActivity passkeysActivity = this.b;
+        switch (b) {
             case 0:
-                ba8.a(this.b, this.c, this.d, y2cVar, this.e, this.f, this.h, this.n, this.r);
+                ArrayList arrayList = (ArrayList) obj;
+                ArrayList arrayList2 = passkeysActivity.b;
+                passkeysActivity.addPasskeyRow = -1;
+                String M0 = fj6.M0(2131747161, null);
+                v6f v6fVar = new v6f(2);
+                v6fVar.m = M0;
+                v6fVar.k = R.raw.passkey;
+                arrayList.add(v6fVar);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    mkc mkcVar = (mkc) arrayList2.get(i);
+                    cr6 cr6Var = new cr6(passkeysActivity, (byte) 13);
+                    int i2 = w98.b;
+                    v6f M = v6f.M(w98.class);
+                    M.H = mkcVar;
+                    M.E = cr6Var;
+                    arrayList.add(M);
+                }
+                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().r4.M.f()) {
+                    passkeysActivity.addPasskeyRow = arrayList.size();
+                    v6f c = v6f.c(-1, R.drawable.menu_passkey_add, fj6.M0(2131747182, null));
+                    c.r = true;
+                    arrayList.add(c);
+                }
+                arrayList.add(v6f.E(nm.I2(nm.S2(fj6.M0(2131747167, null), -1, 0, new kv7(passkeysActivity, (byte) 17), null), true)));
                 break;
             default:
-                ba8.a(this.b, this.c, this.d, y2cVar, this.e, this.f, this.h, this.n, this.r);
+                passkeysActivity.j0((mkc) obj, (String) obj2);
                 break;
         }
     }

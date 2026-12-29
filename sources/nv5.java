@@ -1,82 +1,54 @@
 // default package
 
-import j$.util.Collection;
-import java.util.Arrays;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class nv5 extends yu5 implements Collection, java.util.Collection {
-    public static final /* synthetic */ int d = 0;
-    public transient oh9 b;
-    public transient pv5 c;
+public final class nv5 extends zu5 {
+    public p08 a;
+    public boolean b;
 
-    @Override // yu5
-    public final dv5 c() {
-        oh9 oh9Var = this.b;
-        if (oh9Var != null) {
-            return oh9Var;
-        }
-        dv5 c = super.c();
-        this.b = (oh9) c;
-        return c;
+    @Override // zu5
+    public final zu5 a(Object obj) {
+        c(1, obj);
+        return this;
     }
 
-    @Override // java.util.Collection
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x001f, code lost:
+    
+        r3 = -1;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i, Object obj) {
+        int i2;
+        Objects.requireNonNull(this.a);
+        if (i == 0) {
+            return;
         }
-        if (!(obj instanceof nv5)) {
-            return false;
-        }
-        nv5 nv5Var = (nv5) obj;
-        uh9 uh9Var = (uh9) this;
-        if (uh9Var.size() != nv5Var.size() || p().size() != nv5Var.p().size()) {
-            return false;
-        }
-        for (iz7 iz7Var : nv5Var.p()) {
-            if (uh9Var.e.b(iz7Var.a) != iz7Var.a()) {
-                return false;
+        if (this.b) {
+            p08 p08Var = this.a;
+            p08 p08Var2 = new p08();
+            p08Var2.d(p08Var.c);
+            if (p08Var.c != 0) {
+                i2 = 0;
+                while (i2 != -1) {
+                    wyh.j(i2, p08Var.c);
+                    Object obj2 = p08Var.a[i2];
+                    wyh.j(i2, p08Var.c);
+                    p08Var2.e(p08Var.b[i2], obj2);
+                    i2++;
+                    if (i2 >= p08Var.c) {
+                    }
+                }
+                this.a = p08Var2;
             }
+            i2 = -1;
         }
-        return true;
-    }
-
-    @Override // yu5
-    public final int g(int i, Object[] objArr) {
-        b5f it = p().iterator();
-        while (it.hasNext()) {
-            iz7 iz7Var = (iz7) it.next();
-            Arrays.fill(objArr, i, iz7Var.a() + i, iz7Var.a);
-            i += iz7Var.a();
-        }
-        return i;
-    }
-
-    @Override // java.util.Collection
-    public final int hashCode() {
-        return jxh.c(p());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final b5f iterator() {
-        return new kv5(p().iterator());
-    }
-
-    public abstract pv5 o();
-
-    public final pv5 p() {
-        pv5 pv5Var = this.c;
-        if (pv5Var == null) {
-            pv5Var = isEmpty() ? vh9.s : new mv5(this, (byte) 0);
-            this.c = pv5Var;
-        }
-        return pv5Var;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        return p().toString();
+        this.b = false;
+        obj.getClass();
+        p08 p08Var3 = this.a;
+        p08Var3.e(p08Var3.b(obj) + i, obj);
     }
 }

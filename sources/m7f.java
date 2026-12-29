@@ -1,9 +1,69 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public interface m7f {
-    void a(int i, ArrayList arrayList);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class m7f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n7f b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ b81 d;
+    public final /* synthetic */ TLRPC.TL_error e;
+
+    public /* synthetic */ m7f(n7f n7fVar, TLObject tLObject, b81 b81Var, TLRPC.TL_error tL_error) {
+        this.a = (byte) 1;
+        this.b = n7fVar;
+        this.c = tLObject;
+        this.d = b81Var;
+        this.e = tL_error;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        psb psbVar = psb.b;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.c;
+        b81 b81Var = this.d;
+        n7f n7fVar = this.b;
+        switch (b) {
+            case 0:
+                o7f o7fVar = n7fVar.i;
+                if (!mob.d(psbVar, tLObject) || tL_error != null) {
+                    o7fVar.getClass();
+                    r2 = false;
+                }
+                b81Var.a(Boolean.valueOf(r2));
+                o7fVar.getClass();
+                break;
+            case 1:
+                o7f o7fVar2 = n7fVar.i;
+                boolean z = tLObject instanceof y1d;
+                if (z) {
+                    mk7.w1(o7fVar2.a).d4((y1d) tLObject, false);
+                }
+                q51.a(o7fVar2.a).b();
+                b81Var.a(Boolean.valueOf(z && tL_error == null));
+                break;
+            default:
+                o7f o7fVar3 = n7fVar.i;
+                if (!mob.d(psbVar, tLObject) || tL_error != null) {
+                    o7fVar3.getClass();
+                    r2 = false;
+                }
+                b81Var.a(Boolean.valueOf(r2));
+                o7fVar3.getClass();
+                break;
+        }
+    }
+
+    public /* synthetic */ m7f(n7f n7fVar, b81 b81Var, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = n7fVar;
+        this.d = b81Var;
+        this.c = tLObject;
+        this.e = tL_error;
+    }
 }

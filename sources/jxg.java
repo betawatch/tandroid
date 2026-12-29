@@ -1,27 +1,27 @@
 // default package
 
 import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
 import android.os.Parcelable;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class jxg extends c4 {
-    public static final Parcelable.Creator<jxg> CREATOR = new urg((byte) 23);
+    public static final Parcelable.Creator<jxg> CREATOR = new pvg((byte) 5);
     public final int a;
-    public final ArrayList b;
+    public final ParcelFileDescriptor b;
 
-    public jxg(int i, ArrayList arrayList) {
+    public jxg(int i, ParcelFileDescriptor parcelFileDescriptor) {
         this.a = i;
-        this.b = arrayList;
+        this.b = parcelFileDescriptor;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
         parcel.writeInt(this.a);
-        wwh.p(parcel, 3, this.b);
-        wwh.s(parcel, r);
+        n0i.k(parcel, 3, this.b, i);
+        n0i.s(parcel, r);
     }
 }

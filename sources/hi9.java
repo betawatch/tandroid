@@ -1,26 +1,46 @@
 // default package
 
-import android.net.Uri;
-import java.net.URL;
+import android.view.View;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class hi9 {
-    public final dt a;
-    public final hz2 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class hi9 extends FrameLayout {
+    public View a;
 
-    public hi9(dt dtVar, hz2 hz2Var) {
-        dtVar.getClass();
-        hz2Var.getClass();
-        this.a = dtVar;
-        this.b = hz2Var;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = this.a;
+        if (view == null) {
+            ViewParent parent = getParent();
+            while (true) {
+                if (!(parent instanceof View)) {
+                    view = null;
+                    break;
+                } else {
+                    if (parent instanceof RecyclerView) {
+                        view = (RecyclerView) parent;
+                        break;
+                    }
+                    parent = parent.getParent();
+                }
+            }
+        }
+        int max = view != null ? Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom()) : 0;
+        if (max > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    public final URL a() {
-        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
-        dt dtVar = this.a;
-        Uri.Builder appendPath2 = appendPath.appendPath(dtVar.a).appendPath("settings");
-        el elVar = dtVar.b;
-        return new URL(appendPath2.appendQueryParameter("build_version", elVar.c).appendQueryParameter("display_version", elVar.b).build().toString());
+    public void setViewportView(View view) {
+        if (this.a == view) {
+            return;
+        }
+        this.a = view;
+        requestLayout();
     }
 }

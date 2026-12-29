@@ -34,7 +34,7 @@ import org.json.JSONObject;
 import org.telegram.messenger.voip.CallAudioDevice;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class k20 {
     public static AudioManager a;
@@ -257,7 +257,7 @@ public abstract class k20 {
         int i = Build.VERSION.SDK_INT;
         if (i >= 24) {
             try {
-                JSONObject c = twh.c(str);
+                JSONObject c = j0i.c(str);
                 JSONObject optJSONObject = c.optJSONObject("opts");
                 if (optJSONObject == null) {
                     optJSONObject = new JSONObject();
@@ -504,9 +504,9 @@ public abstract class k20 {
                 audioManager2.getClass();
                 return audioManager2;
             }
-            qt2 qt2Var = new qt2();
-            pf0.a().execute(new j20(applicationContext, qt2Var, (byte) 0));
-            qt2Var.b();
+            rt2 rt2Var = new rt2();
+            pf0.a().execute(new j20(applicationContext, rt2Var, (byte) 0));
+            rt2Var.b();
             AudioManager audioManager3 = a;
             audioManager3.getClass();
             return audioManager3;

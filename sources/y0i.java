@@ -1,41 +1,27 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class y0i {
-    public static u1f a(u1f u1fVar, String[] strArr, Map map) {
-        int i = 0;
-        if (u1fVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (u1f) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                u1f u1fVar2 = new u1f();
-                int length = strArr.length;
-                while (i < length) {
-                    u1fVar2.a((u1f) map.get(strArr[i]));
-                    i++;
-                }
-                return u1fVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                u1fVar.a((u1f) map.get(strArr[0]));
-                return u1fVar;
-            }
-            if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    u1fVar.a((u1f) map.get(strArr[i]));
-                    i++;
-                }
-            }
+    public final /* synthetic */ byte a = 1;
+
+    public final int hashCode() {
+        switch (this.a) {
+            case 1:
+                return toString().hashCode();
+            default:
+                return super.hashCode();
         }
-        return u1fVar;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                String b = pi9.a(getClass()).b();
+                b.getClass();
+                return b;
+            default:
+                return super.toString();
+        }
     }
 }

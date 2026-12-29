@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vx0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -30,21 +30,21 @@ public final /* synthetic */ class vx0 implements RequestDelegate {
                 break;
             case 1:
                 String str = LaunchActivity.I1;
-                nm.h3(new x76(tLObject, i, (byte) 1));
+                nm.h3(new a86(tLObject, i, (byte) 1));
                 break;
             case 2:
                 String str2 = LaunchActivity.I1;
-                nm.h3(new x76(tLObject, i, b2));
+                nm.h3(new a86(tLObject, i, b2));
                 break;
             case 3:
-                if (tLObject instanceof m0c) {
-                    ju7.a(i, (m0c) tLObject);
+                if (tLObject instanceof d3c) {
+                    rv7.a(i, (d3c) tLObject);
                     break;
                 }
                 break;
             case 4:
-                if (tLObject instanceof m0c) {
-                    ju7.a(i, (m0c) tLObject);
+                if (tLObject instanceof d3c) {
+                    rv7.a(i, (d3c) tLObject);
                     break;
                 }
                 break;
@@ -52,14 +52,14 @@ public final /* synthetic */ class vx0 implements RequestDelegate {
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 break;
             case 6:
-                nm.h3(new x76(i, tLObject));
+                nm.h3(new a86(i, tLObject));
                 break;
             case 7:
                 VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
                 break;
             case 8:
-                if (tLObject instanceof jzc) {
-                    gj7.w1(i).f4((jzc) tLObject, false);
+                if (tLObject instanceof d2d) {
+                    mk7.w1(i).d4((d2d) tLObject, false);
                     break;
                 }
                 break;

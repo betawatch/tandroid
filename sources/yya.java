@@ -1,27 +1,23 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yya implements y55, z55 {
-    public final /* synthetic */ gza a;
-
-    @Override // z55
-    public final int k() {
-        return this.a.U0();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class yya implements mn7 {
+    @Override // mn7
+    public final et4 a() {
+        return null;
     }
 
-    @Override // y55
-    public final void q(int i) {
-        gza gzaVar = this.a;
-        iu3 iu3Var = gzaVar.l2;
-        if (Build.VERSION.SDK_INT < 31 || iu3Var == null) {
-            return;
-        }
-        if (esg.a(i, 4)) {
-            iu3Var.h(gzaVar.Y0.e());
-        }
-        iu3Var.e(gzaVar.q2, gzaVar.b.getWidth(), gzaVar.b.getHeight());
+    @Override // mn7
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    }
+
+    @Override // mn7
+    public final void b(a17 a17Var) {
     }
 }

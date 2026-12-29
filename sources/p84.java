@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum p84 implements yy7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1);
+public final class p84 {
+    public final m84[] a;
+    public final long[] b;
+    public final String c;
+    public final String d;
 
-    public final boolean a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    p84(int i) {
-        this.a = i;
+    public p84(String str, String str2, long[] jArr, m84[] m84VarArr) {
+        this.c = str;
+        this.d = str2;
+        this.b = jArr;
+        this.a = m84VarArr;
     }
 
-    @Override // yy7
-    public final int a() {
-        return this.a ? 1 : 0;
+    public final String a() {
+        return this.c + "/" + this.d;
     }
 }

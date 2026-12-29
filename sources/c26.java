@@ -1,40 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class c26 extends dob implements kx4 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ ms8 b;
-    public final /* synthetic */ Long c;
+public final class c26 extends lqb implements lx4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ e26 c;
+    public final /* synthetic */ eu8 d;
+    public final /* synthetic */ Long e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c26(ms8 ms8Var, Long l, uy2 uy2Var) {
-        super(2, uy2Var);
-        this.b = ms8Var;
-        this.c = l;
+    public /* synthetic */ c26(e26 e26Var, eu8 eu8Var, Long l, wy2 wy2Var, byte b) {
+        super(2, wy2Var);
+        this.a = b;
+        this.c = e26Var;
+        this.d = eu8Var;
+        this.e = l;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        c26 c26Var = new c26(this.b, this.c, uy2Var);
-        c26Var.a = obj;
-        return c26Var;
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        switch (this.a) {
+            case 0:
+                return new c26(this.c, this.d, this.e, wy2Var, (byte) 0);
+            default:
+                return new c26(this.c, this.d, this.e, wy2Var, (byte) 1);
+        }
     }
 
-    @Override // kx4
+    @Override // lx4
     public final Object invoke(Object obj, Object obj2) {
-        c26 c26Var = (c26) create((iq7) obj, (uy2) obj2);
-        j4f j4fVar = j4f.a;
-        c26Var.invokeSuspend(j4fVar);
-        return j4fVar;
+        byte b = this.a;
+        a8f a8fVar = a8f.a;
+        rz2 rz2Var = (rz2) obj;
+        wy2 wy2Var = (wy2) obj2;
+        switch (b) {
+        }
+        return ((c26) create(rz2Var, wy2Var)).invokeSuspend(a8fVar);
     }
 
     @Override // oh0
     public final Object invokeSuspend(Object obj) {
-        gwh.b(obj);
-        iq7 iq7Var = (iq7) this.a;
-        iq7Var.getClass();
-        iq7Var.d(this.b, this.c);
-        return j4f.a;
+        byte b = this.a;
+        Long l = this.e;
+        eu8 eu8Var = this.d;
+        e26 e26Var = this.c;
+        sz2 sz2Var = sz2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (!z) {
+                    wzh.b(obj);
+                    fr4 data = e26Var.c.a.getData();
+                    this.b = true;
+                    obj = lph.b(data, this);
+                    if (obj == sz2Var) {
+                        return sz2Var;
+                    }
+                } else {
+                    if (!z) {
+                        rfe.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    wzh.b(obj);
+                }
+                nr7 nr7Var = (nr7) obj;
+                if (nr7Var == null) {
+                    return l;
+                }
+                eu8Var.getClass();
+                Object obj2 = nr7Var.a.get(eu8Var);
+                if (obj2 instanceof byte[]) {
+                    byte[] bArr = (byte[]) obj2;
+                    obj2 = Arrays.copyOf(bArr, bArr.length);
+                }
+                return obj2 != null ? obj2 : l;
+            default:
+                boolean z2 = this.b;
+                if (z2) {
+                    if (z2) {
+                        wzh.b(obj);
+                        return obj;
+                    }
+                    rfe.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                wzh.b(obj);
+                cu8 cu8Var = e26Var.c;
+                d26 d26Var = new d26(eu8Var, l, null);
+                this.b = true;
+                Object a = cu8Var.a(new bu8(d26Var, null, (byte) 1), this);
+                return a == sz2Var ? sz2Var : a;
+        }
     }
 }

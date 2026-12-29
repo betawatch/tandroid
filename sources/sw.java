@@ -10,20 +10,20 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class sw extends View implements bhe, mx {
-    public final kp5 a;
+public final class sw extends View implements xje, mx {
+    public final mp5 a;
     public final my b;
     public kx c;
     public final int d;
     public int e;
     public TL_iv.pageBlockRelatedArticles f;
 
-    public sw(Activity activity, kp5 kp5Var, my myVar) {
+    public sw(Activity activity, mp5 mp5Var, my myVar) {
         super(activity);
         this.d = nm.M(18.0f);
-        this.a = kp5Var;
+        this.a = mp5Var;
         this.b = myVar;
     }
 
@@ -33,7 +33,7 @@ public final class sw extends View implements bhe, mx {
         if (kxVar == null) {
             return -1;
         }
-        return vs8.i(this.a, 18.0f, kxVar.m() + kxVar.s);
+        return nu8.i(this.a, 18.0f, kxVar.m() + kxVar.s);
     }
 
     @Override // mx
@@ -42,7 +42,7 @@ public final class sw extends View implements bhe, mx {
         if (kxVar == null) {
             return -1;
         }
-        return vs8.D(this.a, 18.0f, kxVar.n() + kxVar.s);
+        return nu8.D(this.a, 18.0f, kxVar.n() + kxVar.s);
     }
 
     @Override // mx
@@ -51,14 +51,14 @@ public final class sw extends View implements bhe, mx {
         if (kxVar == null) {
             return -1;
         }
-        return vs8.D(this.a, 18.0f, kxVar.o() + kxVar.s);
+        return nu8.D(this.a, 18.0f, kxVar.o() + kxVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return vs8.a(this);
+        return nu8.a(this);
     }
 
-    @Override // bhe
+    @Override // xje
     public final void h(ArrayList arrayList) {
         kx kxVar = this.c;
         if (kxVar != null) {

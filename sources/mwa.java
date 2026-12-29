@@ -1,142 +1,54 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class mwa implements Cloneable {
-    public /* synthetic */ int[] a;
-    public /* synthetic */ Object[] b;
-    public /* synthetic */ int c;
+public final class mwa extends rv5 {
+    public final transient Object d;
 
-    public mwa() {
-        int i;
-        int i2 = 4;
-        while (true) {
-            i = 40;
-            if (i2 >= 32) {
-                break;
-            }
-            int i3 = (1 << i2) - 12;
-            if (40 <= i3) {
-                i = i3;
-                break;
-            }
-            i2++;
-        }
-        int i4 = i / 4;
-        this.a = new int[i4];
-        this.b = new Object[i4];
+    public mwa(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    public final void a(int i, Object obj) {
-        int i2 = this.c;
-        if (i2 != 0 && i <= this.a[i2 - 1]) {
-            c(i, obj);
-            return;
-        }
-        if (i2 >= this.a.length) {
-            int i3 = (i2 + 1) << 2;
-            int i4 = 4;
-            while (true) {
-                if (i4 >= 32) {
-                    break;
-                }
-                int i5 = (1 << i4) - 12;
-                if (i3 <= i5) {
-                    i3 = i5;
-                    break;
-                }
-                i4++;
-            }
-            int i6 = i3 / 4;
-            this.a = Arrays.copyOf(this.a, i6);
-            this.b = Arrays.copyOf(this.b, i6);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c = i2 + 1;
+    @Override // rv5, av5
+    public final fv5 c() {
+        return fv5.u(this.d);
     }
 
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final mwa clone() {
-        Object clone = super.clone();
-        clone.getClass();
-        mwa mwaVar = (mwa) clone;
-        mwaVar.a = (int[]) this.a.clone();
-        mwaVar.b = (Object[]) this.b.clone();
-        return mwaVar;
+    @Override // av5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
     }
 
-    public final void c(int i, Object obj) {
-        int b = uy5.b(this.c, i, this.a);
-        if (b >= 0) {
-            this.b[b] = obj;
-            return;
-        }
-        int i2 = ~b;
-        int i3 = this.c;
-        if (i2 < i3) {
-            Object[] objArr = this.b;
-            if (objArr[i2] == tfg.a) {
-                this.a[i2] = i;
-                objArr[i2] = obj;
-                return;
-            }
-        }
-        if (i3 >= this.a.length) {
-            int i4 = (i3 + 1) << 2;
-            int i5 = 4;
-            while (true) {
-                if (i5 >= 32) {
-                    break;
-                }
-                int i6 = (1 << i5) - 12;
-                if (i4 <= i6) {
-                    i4 = i6;
-                    break;
-                }
-                i5++;
-            }
-            int i7 = i4 / 4;
-            this.a = Arrays.copyOf(this.a, i7);
-            this.b = Arrays.copyOf(this.b, i7);
-        }
-        int i8 = this.c;
-        if (i8 - i2 != 0) {
-            int[] iArr = this.a;
-            int i9 = i2 + 1;
-            eu.b(i9, i2, i8, iArr, iArr);
-            Object[] objArr2 = this.b;
-            eu.c(i9, i2, this.c, objArr2, objArr2);
-        }
-        this.a[i2] = i;
-        this.b[i2] = obj;
-        this.c++;
+    @Override // av5
+    public final int g(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
     }
 
+    @Override // rv5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override // av5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final s8f iterator() {
+        return new u16(this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
     public final String toString() {
-        int i = this.c;
-        if (i <= 0) {
-            return "{}";
-        }
-        StringBuilder sb = new StringBuilder(i * 28);
-        sb.append('{');
-        int i2 = this.c;
-        for (int i3 = 0; i3 < i2; i3++) {
-            if (i3 > 0) {
-                sb.append(", ");
-            }
-            sb.append(this.a[i3]);
-            sb.append('=');
-            Object obj = this.b[i3];
-            if (obj != this) {
-                sb.append(obj);
-            } else {
-                sb.append("(this Map)");
-            }
-        }
-        sb.append('}');
-        return sb.toString();
+        return "[" + this.d.toString() + ']';
     }
 }

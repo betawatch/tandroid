@@ -1,45 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class zd6 extends x1 {
-    public final xd6 a;
-    public boolean b;
-    public int c;
+public final class zd6 {
+    public final wd6 a;
+    public final fcf b = new fcf(0.0f);
+    public final fcf c = new fcf(0.0f);
+    public final fcf d = new fcf(0.0f);
+    public final fcf e = new fcf(0.0f);
+    public final fcf f = new fcf(0.0f);
+    public final fcf g = new fcf(0.0f);
 
-    public zd6(xd6 xd6Var) {
-        this.a = xd6Var;
+    public zd6(ae6 ae6Var, wd6 wd6Var) {
+        this.a = wd6Var;
     }
 
-    @Override // x1
-    public final boolean b(im0 im0Var) {
-        if (!(im0Var instanceof ee6)) {
-            return false;
+    public final void a(int i, boolean z) {
+        fcf fcfVar = this.c;
+        fcf fcfVar2 = this.b;
+        if (z) {
+            fcfVar2.c = i;
+            fcfVar.c = i > 0 ? 1.0f : 0.0f;
+        } else {
+            fcfVar2.d(i);
+            fcfVar.d(i > 0 ? 1.0f : 0.0f);
         }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
-    }
-
-    @Override // x1
-    public final im0 e() {
-        return this.a;
-    }
-
-    @Override // x1
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // x1
-    public final km2 h(bt3 bt3Var) {
-        if (bt3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return km2.a(bt3Var.b);
     }
 }

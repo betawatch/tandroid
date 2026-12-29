@@ -1,31 +1,41 @@
 // default package
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.Set;
-import java.util.SortedMap;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class sp7 extends z2 {
-    public transient rp7 h;
+public final class sp7 implements mn7 {
+    public final int a;
 
-    @Override // z2, r3
-    public final Map d() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new g3(this, (NavigableMap) map) : map instanceof SortedMap ? new j3(this, (SortedMap) map) : new e3(this, map, (byte) 0);
+    public sp7(int i) {
+        wyh.e("Unsupported orientation", i == 0 || i == 90 || i == 180 || i == 270);
+        this.a = i;
     }
 
-    @Override // z2, r3
-    public final Set f() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new h3(this, (NavigableMap) map) : map instanceof SortedMap ? new k3(this, (SortedMap) map) : new f3(this, map);
+    @Override // mn7
+    public final et4 a() {
+        return null;
     }
 
-    @Override // z2
-    public final Collection m() {
-        return (List) this.h.get();
+    @Override // mn7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof sp7) && this.a == ((sp7) obj).a;
+    }
+
+    public final int hashCode() {
+        return 527 + this.a;
+    }
+
+    public final String toString() {
+        return "Orientation= " + this.a;
+    }
+
+    @Override // mn7
+    public final void b(a17 a17Var) {
     }
 }

@@ -1,39 +1,28 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jq7 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kq7 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class jq7 {
+    public final HashMap a = new HashMap();
 
-    public /* synthetic */ jq7(kq7 kq7Var, byte b) {
-        this.a = b;
-        this.b = kq7Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        kq7 kq7Var = this.b;
-        switch (b) {
-            case 0:
-                kq7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kq7Var.n = floatValue;
-                View view = kq7Var.b;
-                view.setAlpha(1.0f - floatValue);
-                view.setScaleX(1.0f - kq7Var.n);
-                view.setScaleY(1.0f - kq7Var.n);
-                kq7Var.c.setColorFilter(new PorterDuffColorFilter(ro2.f(kq7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-                kq7Var.a.invalidate();
-                break;
+    public jq7(Set set) {
+        HashMap hashMap = new HashMap();
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            iq7 iq7Var = (iq7) it.next();
+            iq7Var.getClass();
+            if (this.a.containsKey(dt5.class)) {
+                Integer num = (Integer) hashMap.get(dt5.class);
+                ryh.h(num);
+                if (num.intValue() <= 0) {
+                }
+            }
+            this.a.put(dt5.class, iq7Var.a);
+            hashMap.put(dt5.class, 0);
         }
     }
 }

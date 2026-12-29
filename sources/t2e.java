@@ -7,40 +7,32 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class t2e extends TLMethod {
-    public int button_id;
-    public int flags;
-    public int msg_id;
-    public p5c peer;
-    public ArrayList<p5c> requested_peers = new ArrayList<>();
-    public String webapp_req_id;
+    private int flags;
+    public ArrayList<g8c> ids = new ArrayList<>();
+    public g8c parent_peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return agd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.sendBotRequestedPeer";
+        return "messages.getSavedDialogsByID";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1818030759);
-        int flag = TLObject.setFlag(this.flags, 2, this.webapp_req_id != null);
+        outputSerializedData.writeInt32(1869585558);
+        int flag = TLObject.setFlag(this.flags, 2, this.parent_peer != null);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.msg_id);
-        }
         if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.webapp_req_id);
+            this.parent_peer.serializeToStream(outputSerializedData);
         }
-        outputSerializedData.writeInt32(this.button_id);
-        Vector.serialize(outputSerializedData, this.requested_peers);
+        Vector.serialize(outputSerializedData, this.ids);
     }
 }

@@ -1,61 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public abstract class uac extends TLObject {
-    public vac coordinates;
-    public boolean dark;
-    public boolean flipped;
-    public TLRPC.Reaction reaction;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class uac extends oac {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputStickerSetEmojiGenericAnimations";
+    }
 
-    public static uac TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_mediaAreaWeather2;
-        switch (i) {
-            case TL_stories.TL_mediaAreaWeather2.constructor /* -2057362882 */:
-                tL_mediaAreaWeather2 = new TL_stories.TL_mediaAreaWeather2();
-                break;
-            case -1300094593:
-                tL_mediaAreaWeather2 = new zac();
-                break;
-            case -1098720356:
-                tL_mediaAreaWeather2 = new gbc();
-                break;
-            case -891992787:
-                tL_mediaAreaWeather2 = new bbc();
-                break;
-            case -544523486:
-                tL_mediaAreaWeather2 = new cbc();
-                break;
-            case 340088945:
-                tL_mediaAreaWeather2 = new ebc();
-                break;
-            case 577893055:
-                tL_mediaAreaWeather2 = new yac();
-                break;
-            case 926421125:
-                tL_mediaAreaWeather2 = new fbc();
-                break;
-            case TL_stories.TL_mediaAreaWeatherOld.constructor /* 1132918857 */:
-                tL_mediaAreaWeather2 = new TL_stories.TL_mediaAreaWeatherOld();
-                break;
-            case 1235637404:
-                tL_mediaAreaWeather2 = new hbc();
-                break;
-            case 1468491885:
-                tL_mediaAreaWeather2 = new dbc();
-                break;
-            case 1996756655:
-                tL_mediaAreaWeather2 = new abc();
-                break;
-            default:
-                tL_mediaAreaWeather2 = null;
-                break;
-        }
-        return (uac) TLObject.TLdeserialize("MediaArea", tL_mediaAreaWeather2, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(80008398);
     }
 }

@@ -1,13 +1,14 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class rm4 implements Comparator, Serializable {
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return Float.compare(((qm4) obj).c, ((qm4) obj2).c);
+public final class rm4 extends fo9 {
+    public final float c;
+    public final int d;
+
+    public rm4(float f, float f2, float f3, int i) {
+        super(f, f2);
+        this.c = f3;
+        this.d = i;
     }
 }

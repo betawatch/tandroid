@@ -1,55 +1,26 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class fhc extends TLObject {
-    public int flags;
-    public File local;
-    public boolean part;
-    public boolean rtl;
-    public String url;
-    public boolean v2;
-    public int views;
-    public boolean web;
-    public ArrayList<TL_iv.PageBlock> blocks = new ArrayList<>();
-    public ArrayList<TLRPC.Photo> photos = new ArrayList<>();
-    public ArrayList<TLRPC.Document> documents = new ArrayList<>();
-
-    public static fhc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_pagePart_layer67;
-        switch (i) {
-            case TL_iv.TL_pagePart_layer67.constructor /* -1913754556 */:
-                tL_pagePart_layer67 = new TL_iv.TL_pagePart_layer67();
-                break;
-            case TL_iv.TL_pagePart_layer82.constructor /* -1908433218 */:
-                tL_pagePart_layer67 = new TL_iv.TL_pagePart_layer82();
-                break;
-            case shc.constructor /* -1738178803 */:
-                tL_pagePart_layer67 = new shc();
-                break;
-            case -1366746132:
-                tL_pagePart_layer67 = new thc();
-                break;
-            case TL_iv.TL_pageFull_layer67.constructor /* -677274263 */:
-                tL_pagePart_layer67 = new TL_iv.TL_pageFull_layer67();
-                break;
-            case TL_iv.TL_page_layer88.constructor /* -241590104 */:
-                tL_pagePart_layer67 = new TL_iv.TL_page_layer88();
-                break;
-            case TL_iv.TL_pageFull_layer82.constructor /* 1433323434 */:
-                tL_pagePart_layer67 = new TL_iv.TL_pageFull_layer82();
-                break;
-            default:
-                tL_pagePart_layer67 = null;
-                break;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class fhc extends ugc {
+    @Override // ugc, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z) & (-1048353);
+        this.flags = readInt32;
+        this.name_hidden = TLObject.hasFlag(readInt32, 1);
+        this.saved = TLObject.hasFlag(this.flags, 4);
+        this.converted = TLObject.hasFlag(this.flags, 8);
+        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (fhc) TLObject.TLdeserialize("Page", tL_pagePart_layer67, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.convert_stars = inputSerializedData.readInt64(z);
+        }
     }
 }

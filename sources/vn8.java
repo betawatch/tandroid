@@ -1,347 +1,711 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.IntentFilter;
-import android.media.MediaRouter;
-import android.os.Bundle;
-import android.util.Log;
-import android.view.Display;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public class vn8 extends g27 implements u27 {
-    public static final ArrayList M;
-    public static final ArrayList N;
-    public int H;
-    public boolean I;
-    public boolean J;
-    public final ArrayList K;
-    public final ArrayList L;
-    public final m75 r;
-    public final MediaRouter s;
-    public final t27 w;
-    public final MediaRouter.VolumeCallback x;
-    public final MediaRouter.RouteCategory y;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class vn8 extends g0b {
+    public float[] M1;
+    public float[] N1;
+    public float O1;
+    public boolean P1;
+    public int Q1;
+    public RectF R1;
+    public TextPaint S1;
+    public float T1;
+    public float U1;
+    public String[] V1;
+    public xn8 W1;
+    public float X1;
+    public int Y1;
+    public int Z1;
+    public int a2;
 
-    static {
-        IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addCategory("android.media.intent.category.LIVE_AUDIO");
-        ArrayList arrayList = new ArrayList();
-        M = arrayList;
-        arrayList.add(intentFilter);
-        IntentFilter intentFilter2 = new IntentFilter();
-        intentFilter2.addCategory("android.media.intent.category.LIVE_VIDEO");
-        ArrayList arrayList2 = new ArrayList();
-        N = arrayList2;
-        arrayList2.add(intentFilter2);
-    }
-
-    public vn8(Context context, m75 m75Var) {
-        super(context, new yd3((Object) new ComponentName("android", vn8.class.getName()), (byte) 29));
-        this.K = new ArrayList();
-        this.L = new ArrayList();
-        this.r = m75Var;
-        MediaRouter mediaRouter = (MediaRouter) context.getSystemService("media_router");
-        this.s = mediaRouter;
-        this.w = new t27(this);
-        this.x = w27.a(this);
-        this.y = mediaRouter.createRouteCategory((CharSequence) context.getResources().getString(R.string.mr_user_route_category_name), false);
-        B();
-    }
-
-    public static un8 s(MediaRouter.RouteInfo routeInfo) {
-        Object tag = routeInfo.getTag();
-        if (tag instanceof un8) {
-            return (un8) tag;
-        }
-        return null;
-    }
-
-    public void A() {
-        boolean z = this.J;
-        t27 t27Var = this.w;
-        MediaRouter mediaRouter = this.s;
-        if (z) {
-            mediaRouter.removeCallback(t27Var);
-        }
-        this.J = true;
-        mediaRouter.addCallback(this.H, t27Var, (this.I ? 1 : 0) | 2);
-    }
-
-    public final void B() {
-        A();
-        MediaRouter mediaRouter = this.s;
-        int routeCount = mediaRouter.getRouteCount();
-        ArrayList arrayList = new ArrayList(routeCount);
-        boolean z = false;
-        for (int i = 0; i < routeCount; i++) {
-            arrayList.add(mediaRouter.getRouteAt(i));
-        }
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            z |= n((MediaRouter.RouteInfo) obj);
-        }
-        if (z) {
-            y();
-        }
-    }
-
-    public void C(un8 un8Var) {
-        MediaRouter.UserRouteInfo userRouteInfo = un8Var.b;
-        o27 o27Var = un8Var.a;
-        userRouteInfo.setName(o27Var.d);
-        userRouteInfo.setPlaybackType(o27Var.l);
-        userRouteInfo.setPlaybackStream(o27Var.m);
-        userRouteInfo.setVolume(o27Var.p);
-        userRouteInfo.setVolumeMax(o27Var.q);
-        userRouteInfo.setVolumeHandling((!o27Var.e() || q27.g()) ? o27Var.o : 0);
-        userRouteInfo.setDescription(o27Var.e);
-    }
-
-    @Override // u27
-    public final void a(MediaRouter.RouteInfo routeInfo, int i) {
-        un8 s = s(routeInfo);
-        if (s != null) {
-            s.a.j(i);
-        }
-    }
-
-    @Override // u27
-    public final void b(MediaRouter.RouteInfo routeInfo, int i) {
-        un8 s = s(routeInfo);
-        if (s != null) {
-            s.a.k(i);
-        }
-    }
-
-    @Override // g27
-    public final f27 d(String str) {
-        int p = p(str);
-        if (p >= 0) {
-            return new sn8(((tn8) this.K.get(p)).a);
-        }
-        return null;
-    }
-
-    @Override // g27
-    public final void f(l17 l17Var) {
-        boolean z;
-        int i = 0;
-        if (l17Var != null) {
-            l17Var.a();
-            ArrayList c = l17Var.b.c();
-            int size = c.size();
-            int i2 = 0;
-            while (i < size) {
-                String str = (String) c.get(i);
-                i2 = str.equals("android.media.intent.category.LIVE_AUDIO") ? i2 | 1 : str.equals("android.media.intent.category.LIVE_VIDEO") ? i2 | 2 : i2 | TLObject.FLAG_23;
-                i++;
-            }
-            z = l17Var.b();
-            i = i2;
-        } else {
-            z = false;
-        }
-        if (this.H == i && this.I == z) {
+    @Override // nh0
+    public final void A(boolean z, boolean z2, boolean z3) {
+        super.A(z, z2, z3);
+        em1 em1Var = this.l0;
+        if (em1Var == null || ((f0b) em1Var).b == null) {
             return;
         }
-        this.H = i;
-        this.I = z;
-        B();
+        km1 km1Var = this.k0;
+        N(km1Var.k, km1Var.l, z2);
     }
 
-    public final boolean n(MediaRouter.RouteInfo routeInfo) {
-        String format;
-        String str;
-        if (s(routeInfo) != null || o(routeInfo) >= 0) {
-            return false;
+    @Override // nh0
+    public final void C(int i, int i2) {
+        ArrayList arrayList;
+        RectF rectF = this.R1;
+        if (this.l0 == null || this.P1) {
+            return;
         }
-        MediaRouter.RouteInfo r = r();
-        Context context = this.a;
-        if (r == routeInfo) {
-            format = "DEFAULT_ROUTE";
+        RectF rectF2 = this.L0;
+        float degrees = (float) (Math.toDegrees(Math.atan2((rectF2.centerY() + nm.M(16.0f)) - i2, rectF2.centerX() - i)) - 90.0d);
+        float f = 0.0f;
+        if (degrees < 0.0f) {
+            degrees = (float) (degrees + 360.0d);
+        }
+        float f2 = degrees / 360.0f;
+        float f3 = 0.0f;
+        int i3 = 0;
+        while (true) {
+            arrayList = this.d;
+            if (i3 >= arrayList.size()) {
+                i3 = -1;
+                f3 = 0.0f;
+                break;
+            }
+            if (((wn8) arrayList.get(i3)).n || ((wn8) arrayList.get(i3)).o != 0.0f) {
+                if (f2 > f3) {
+                    float f4 = this.N1[i3] + f3;
+                    if (f2 < f4) {
+                        f = f4;
+                        break;
+                    }
+                }
+                f3 += this.N1[i3];
+            }
+            i3++;
+        }
+        if (this.Q1 != i3 && i3 >= 0) {
+            this.Q1 = i3;
+            invalidate();
+            this.W1.setVisibility(0);
+            nb6 nb6Var = (nb6) arrayList.get(i3);
+            xn8 xn8Var = this.W1;
+            String str = nb6Var.a.d;
+            int i4 = (int) this.M1[this.Q1];
+            int i5 = nb6Var.m;
+            xn8Var.Q.setText(str);
+            TextView textView = xn8Var.R;
+            textView.setText(Integer.toString(i4));
+            textView.setTextColor(i5);
+            this.W1.measure(View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_31));
+            double width = rectF.width() / 2.0f;
+            int min = (int) Math.min(rectF.centerX() + (Math.cos(Math.toRadians((f * 360.0f) - 90.0f)) * width), rectF.centerX() + (Math.cos(Math.toRadians((f3 * 360.0f) - 90.0f)) * width));
+            int i6 = min >= 0 ? min : 0;
+            if (this.W1.getMeasuredWidth() + i6 > getMeasuredWidth() - nm.M(16.0f)) {
+                i6 -= (this.W1.getMeasuredWidth() + i6) - (getMeasuredWidth() - nm.M(16.0f));
+            }
+            int min2 = ((int) Math.min(rectF.centerY(), (int) Math.min((Math.sin(Math.toRadians(r7)) * width) + rectF.centerY(), (Math.sin(Math.toRadians(r13)) * width) + rectF.centerY()))) - nm.M(50.0f);
+            this.W1.setTranslationX(i6);
+            this.W1.setTranslationY(min2);
+            nm.c4(this);
+        }
+        x((this.K0 * this.k0.k) - nh0.o1);
+    }
+
+    @Override // nh0
+    public final boolean D(em1 em1Var) {
+        f0b f0bVar = (f0b) em1Var;
+        boolean D = super.D(f0bVar);
+        if (f0bVar != null) {
+            this.M1 = new float[f0bVar.d.size()];
+            this.N1 = new float[f0bVar.d.size()];
+            A(false, true, false);
+        }
+        return D;
+    }
+
+    @Override // nh0
+    public final void J(em1 em1Var, long j) {
+        int length = em1Var.a.length;
+        long j2 = j - (j % 86400000);
+        int i = 0;
+        for (int i2 = 0; i2 < length; i2++) {
+            if (j2 >= em1Var.a[i2]) {
+                i = i2;
+            }
+        }
+        float length2 = em1Var.b.length < 2 ? 0.5f : 1.0f / em1Var.a.length;
+        km1 km1Var = this.k0;
+        if (i == 0) {
+            km1Var.k = 0.0f;
+            km1Var.l = length2;
+            return;
+        }
+        if (i >= em1Var.a.length - 1) {
+            km1Var.k = 1.0f - length2;
+            km1Var.l = 1.0f;
+            return;
+        }
+        float f = i * length2;
+        km1Var.k = f;
+        float f2 = f + length2;
+        km1Var.l = f2;
+        if (f2 > 1.0f) {
+            km1Var.l = 1.0f;
+        }
+        A(true, true, false);
+    }
+
+    @Override // g0b
+    /* renamed from: L */
+    public final h0b h(dm1 dm1Var) {
+        return new wn8(dm1Var);
+    }
+
+    public final void N(float f, float f2, boolean z) {
+        if (this.M1 != null) {
+            int length = ((f0b) this.l0).b.length;
+            ArrayList arrayList = this.d;
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = -1;
+            int i3 = -1;
+            for (int i4 = 0; i4 < length; i4++) {
+                float f3 = ((f0b) this.l0).b[i4];
+                if (f3 >= f && i3 == -1) {
+                    i3 = i4;
+                }
+                if (f3 <= f2) {
+                    i2 = i4;
+                }
+            }
+            if (i2 < i3) {
+                i3 = i2;
+            }
+            if (!z && this.a2 == i2 && this.Z1 == i3) {
+                return;
+            }
+            this.a2 = i2;
+            this.Z1 = i3;
+            this.P1 = true;
+            this.O1 = 0.0f;
+            for (int i5 = 0; i5 < size; i5++) {
+                this.M1[i5] = 0.0f;
+            }
+            while (i3 <= i2) {
+                for (int i6 = 0; i6 < size; i6++) {
+                    float[] fArr = this.M1;
+                    fArr[i6] = fArr[i6] + ((dm1) ((f0b) this.l0).d.get(i6)).a[i3];
+                    this.O1 += ((dm1) ((f0b) this.l0).d.get(i6)).a[i3];
+                    if (this.P1 && ((wn8) arrayList.get(i6)).n && ((dm1) ((f0b) this.l0).d.get(i6)).a[i3] > 0) {
+                        this.P1 = false;
+                    }
+                }
+                i3++;
+            }
+            if (z) {
+                while (i < size) {
+                    if (this.O1 == 0.0f) {
+                        ((wn8) arrayList.get(i)).r = 0.0f;
+                    } else {
+                        ((wn8) arrayList.get(i)).r = this.M1[i] / this.O1;
+                    }
+                    i++;
+                }
+                return;
+            }
+            while (i < size) {
+                wn8 wn8Var = (wn8) arrayList.get(i);
+                ValueAnimator valueAnimator = wn8Var.s;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                }
+                float f4 = this.O1;
+                ValueAnimator e = nh0.e(wn8Var.r, f4 == 0.0f ? 0.0f : this.M1[i] / f4, new rl(this, wn8Var, (byte) 22));
+                wn8Var.s = e;
+                e.start();
+                i++;
+            }
+        }
+    }
+
+    @Override // nh0, jm1
+    public final void a(float f, float f2, boolean z) {
+        if (this.l0 == null) {
+            return;
+        }
+        if (z) {
+            N(f, f2, false);
         } else {
-            Locale locale = Locale.US;
-            CharSequence name = routeInfo.getName(context);
-            format = String.format(locale, "ROUTE_%08x", Integer.valueOf((name != null ? name.toString() : "").hashCode()));
+            H();
+            invalidate();
         }
-        if (p(format) >= 0) {
-            int i = 2;
+    }
+
+    @Override // nh0
+    public final p96 g() {
+        xn8 xn8Var = new xn8(getContext(), null);
+        LinearLayout linearLayout = new LinearLayout(xn8Var.getContext());
+        linearLayout.setPadding(nm.M(4.0f), nm.M(2.0f), nm.M(4.0f), nm.M(2.0f));
+        TextView textView = new TextView(xn8Var.getContext());
+        xn8Var.Q = textView;
+        linearLayout.addView(textView);
+        textView.getLayoutParams().width = nm.M(96.0f);
+        TextView textView2 = new TextView(xn8Var.getContext());
+        xn8Var.R = textView2;
+        linearLayout.addView(textView2);
+        xn8Var.addView(linearLayout);
+        textView2.setTypeface(Typeface.create("sans-serif-medium", 0));
+        xn8Var.setPadding(nm.M(12.0f), nm.M(12.0f), nm.M(12.0f), nm.M(12.0f));
+        xn8Var.f.setVisibility(8);
+        xn8Var.J = false;
+        this.W1 = xn8Var;
+        return xn8Var;
+    }
+
+    @Override // g0b, nh0
+    public final nb6 h(dm1 dm1Var) {
+        return new wn8(dm1Var);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:54:0x01af  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x01db  */
+    @Override // g0b, nh0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void k(Canvas canvas) {
+        int i;
+        qc4 qc4Var;
+        float f;
+        float f2;
+        RectF rectF;
+        float f3;
+        float f4;
+        TextPaint textPaint;
+        float f5;
+        TextPaint textPaint2;
+        float f6;
+        int i2;
+        float f7;
+        byte b;
+        int i3;
+        float f8;
+        TextPaint textPaint3 = this.S1;
+        RectF rectF2 = this.R1;
+        if (this.l0 != null) {
+            if (canvas != null) {
+                canvas.save();
+            }
+            byte b2 = 1;
+            if (this.C0 == 1) {
+                float f9 = this.D0.f;
+                i = (int) (f9 * f9 * 255.0f);
+            } else {
+                i = ex7.d4;
+            }
+            boolean z = this.P1;
+            float f10 = this.X1;
+            float f11 = 0.0f;
+            if (z) {
+                if (f10 != 0.0f) {
+                    float f12 = f10 - 0.12f;
+                    this.X1 = f12;
+                    if (f12 < 0.0f) {
+                        this.X1 = 0.0f;
+                    }
+                    invalidate();
+                }
+            } else if (f10 != 1.0f) {
+                float f13 = f10 + 0.12f;
+                this.X1 = f13;
+                if (f13 > 1.0f) {
+                    this.X1 = 1.0f;
+                }
+                invalidate();
+            }
+            float f14 = this.X1;
+            int i4 = (int) (i * f14);
+            float f15 = (f14 * 0.6f) + 0.4f;
+            RectF rectF3 = this.L0;
+            if (canvas != null) {
+                canvas.scale(f15, f15, rectF3.centerX(), rectF3.centerY());
+            }
+            float height = (int) ((rectF3.width() > rectF3.height() ? rectF3.height() : rectF3.width()) * 0.45f);
+            rectF2.set(rectF3.centerX() - height, (rectF3.centerY() + nm.M(16.0f)) - height, rectF3.centerX() + height, rectF3.centerY() + nm.M(16.0f) + height);
+            ArrayList arrayList = this.d;
+            int size = arrayList.size();
+            float f16 = 0.0f;
+            for (int i5 = 0; i5 < size; i5++) {
+                f16 = (((wn8) arrayList.get(i5)).r * ((wn8) arrayList.get(i5)).o) + f16;
+            }
+            if (f16 == 0.0f) {
+                if (canvas != null) {
+                    canvas.restore();
+                    return;
+                }
+                return;
+            }
+            float f17 = -90.0f;
+            int i6 = 0;
             while (true) {
-                Locale locale2 = Locale.US;
-                str = format + "_" + i;
-                if (p(str) < 0) {
+                qc4Var = nh0.G1;
+                f = 2.0f;
+                f2 = f11;
+                if (i6 >= size) {
                     break;
                 }
+                if (((wn8) arrayList.get(i6)).o > f2 || ((wn8) arrayList.get(i6)).n) {
+                    ((wn8) arrayList.get(i6)).c.setAlpha(i4);
+                    float f18 = (((wn8) arrayList.get(i6)).r / f16) * ((wn8) arrayList.get(i6)).o;
+                    this.N1[i6] = f18;
+                    if (f18 != f2) {
+                        if (canvas != null) {
+                            canvas.save();
+                        }
+                        i2 = i4;
+                        double B = h50.B(f18, 2.0f, 360.0f, f17);
+                        if (((wn8) arrayList.get(i6)).q > f2) {
+                            float interpolation = qc4Var.getInterpolation(((wn8) arrayList.get(i6)).q);
+                            if (canvas != null) {
+                                b = b2;
+                                double d = interpolation;
+                                f7 = f17;
+                                canvas.translate((float) (Math.cos(Math.toRadians(B)) * nm.M(8.0f) * d), (float) (Math.sin(Math.toRadians(B)) * nm.M(8.0f) * d));
+                                ((wn8) arrayList.get(i6)).c.setStyle(Paint.Style.FILL_AND_STROKE);
+                                ((wn8) arrayList.get(i6)).c.setStrokeWidth(1.0f);
+                                ((wn8) arrayList.get(i6)).c.setAntiAlias(!nh0.E1);
+                                if (canvas == null) {
+                                    b2 = b;
+                                    if (this.C0 != b2) {
+                                        Paint paint = ((wn8) arrayList.get(i6)).c;
+                                        i3 = i6;
+                                        f8 = f7;
+                                        canvas.drawArc(rectF2, f8, f18 * 360.0f, true, paint);
+                                        ((wn8) arrayList.get(i3)).c.setStyle(Paint.Style.STROKE);
+                                        canvas.restore();
+                                    } else {
+                                        i3 = i6;
+                                        f8 = f7;
+                                    }
+                                } else {
+                                    i3 = i6;
+                                    f8 = f7;
+                                    b2 = b;
+                                }
+                                ((wn8) arrayList.get(i3)).c.setAlpha(ex7.d4);
+                                f17 = (f18 * 360.0f) + f8;
+                                i6 = i3 + 1;
+                                i4 = i2;
+                                f11 = f2;
+                            }
+                        }
+                        f7 = f17;
+                        b = b2;
+                        ((wn8) arrayList.get(i6)).c.setStyle(Paint.Style.FILL_AND_STROKE);
+                        ((wn8) arrayList.get(i6)).c.setStrokeWidth(1.0f);
+                        ((wn8) arrayList.get(i6)).c.setAntiAlias(!nh0.E1);
+                        if (canvas == null) {
+                        }
+                        ((wn8) arrayList.get(i3)).c.setAlpha(ex7.d4);
+                        f17 = (f18 * 360.0f) + f8;
+                        i6 = i3 + 1;
+                        i4 = i2;
+                        f11 = f2;
+                    }
+                }
+                i3 = i6;
+                i2 = i4;
+                i6 = i3 + 1;
+                i4 = i2;
+                f11 = f2;
+            }
+            float f19 = 360.0f;
+            int i7 = i4;
+            if (canvas != null) {
+                float f20 = -90.0f;
+                int i8 = 0;
+                while (i8 < size) {
+                    if (((wn8) arrayList.get(i8)).o > f2 || ((wn8) arrayList.get(i8)).n) {
+                        float f21 = (((wn8) arrayList.get(i8)).r * ((wn8) arrayList.get(i8)).o) / f16;
+                        canvas.save();
+                        double B2 = h50.B(f21, f, f19, f20);
+                        if (((wn8) arrayList.get(i8)).q > f2) {
+                            f4 = f;
+                            textPaint = textPaint3;
+                            double interpolation2 = qc4Var.getInterpolation(((wn8) arrayList.get(i8)).q);
+                            rectF = rectF2;
+                            f3 = f20;
+                            canvas.translate((float) (Math.cos(Math.toRadians(B2)) * nm.M(8.0f) * interpolation2), (float) (Math.sin(Math.toRadians(B2)) * nm.M(8.0f) * interpolation2));
+                        } else {
+                            rectF = rectF2;
+                            f3 = f20;
+                            f4 = f;
+                            textPaint = textPaint3;
+                        }
+                        int i9 = (int) (100.0f * f21);
+                        if (f21 < 0.02f || i9 <= 0 || i9 > 100) {
+                            f5 = f21;
+                            textPaint2 = textPaint;
+                        } else {
+                            float sqrt = (float) (Math.sqrt(1.0f - f21) * rectF.width() * 0.42f);
+                            textPaint2 = textPaint;
+                            textPaint2.setTextSize((this.U1 * f21) + this.T1);
+                            textPaint2.setAlpha((int) (i7 * ((wn8) arrayList.get(i8)).o));
+                            f5 = f21;
+                            double d2 = sqrt;
+                            canvas.drawText(this.V1[i9], (float) ((Math.cos(Math.toRadians(B2)) * d2) + rectF.centerX()), ((float) ((Math.sin(Math.toRadians(B2)) * d2) + rectF.centerY())) - ((textPaint2.ascent() + textPaint2.descent()) / f4), textPaint2);
+                        }
+                        canvas.restore();
+                        ((wn8) arrayList.get(i8)).c.setAlpha(ex7.d4);
+                        f19 = 360.0f;
+                        f6 = (f5 * 360.0f) + f3;
+                    } else {
+                        rectF = rectF2;
+                        f6 = f20;
+                        f4 = f;
+                        textPaint2 = textPaint3;
+                    }
+                    i8++;
+                    f20 = f6;
+                    textPaint3 = textPaint2;
+                    f = f4;
+                    rectF2 = rectF;
+                }
+                canvas.restore();
+            }
+        }
+    }
+
+    @Override // g0b, nh0
+    public final void n(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        int i;
+        vn8 vn8Var = this;
+        em1 em1Var = vn8Var.l0;
+        if (em1Var != null) {
+            int length = ((f0b) em1Var).b.length;
+            ArrayList arrayList = vn8Var.d;
+            int size = arrayList.size();
+            int i2 = 0;
+            for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                ((nb6) arrayList.get(i3)).j = 0;
+            }
+            float length2 = (1.0f / ((f0b) vn8Var.l0).b.length) * vn8Var.G0;
+            int i4 = 0;
+            while (i4 < length) {
+                float z = sh4.z(vn8Var.G0, length2, ((f0b) vn8Var.l0).b[i4], length2 / 2.0f);
+                int i5 = 1;
+                int i6 = i2;
+                int i7 = i6;
+                boolean z2 = true;
+                float f4 = 0.0f;
+                while (i6 < size) {
+                    nb6 nb6Var = (nb6) arrayList.get(i6);
+                    boolean z3 = nb6Var.n;
+                    if (z3 || nb6Var.o != 0.0f) {
+                        i = i4;
+                        float f5 = nb6Var.a.a[i] * nb6Var.o;
+                        f4 += f5;
+                        if (f5 > 0.0f) {
+                            i7++;
+                            if (z3) {
+                                z2 = false;
+                            }
+                        }
+                    } else {
+                        i = i4;
+                    }
+                    i6++;
+                    i4 = i;
+                }
+                int i8 = i4;
+                float f6 = 0.0f;
+                int i9 = 0;
+                while (i9 < size) {
+                    nb6 nb6Var2 = (nb6) arrayList.get(i9);
+                    if (nb6Var2.n || nb6Var2.o != 0.0f) {
+                        long[] jArr = nb6Var2.a.a;
+                        if (i7 == i5) {
+                            if (jArr[i8] != 0) {
+                                f3 = nb6Var2.o;
+                                int i10 = vn8Var.F0;
+                                float f7 = f3 * i10;
+                                float[] fArr = nb6Var2.k;
+                                int i11 = nb6Var2.j;
+                                int i12 = i11 + 1;
+                                nb6Var2.j = i12;
+                                fArr[i11] = z;
+                                int i13 = i11 + 2;
+                                nb6Var2.j = i13;
+                                fArr[i12] = (i10 - f7) - f6;
+                                int i14 = i11 + 3;
+                                nb6Var2.j = i14;
+                                fArr[i13] = z;
+                                nb6Var2.j = i11 + 4;
+                                fArr[i14] = i10 - f6;
+                                f6 += f7;
+                            }
+                            f3 = 0.0f;
+                            int i102 = vn8Var.F0;
+                            float f72 = f3 * i102;
+                            float[] fArr2 = nb6Var2.k;
+                            int i112 = nb6Var2.j;
+                            int i122 = i112 + 1;
+                            nb6Var2.j = i122;
+                            fArr2[i112] = z;
+                            int i132 = i112 + 2;
+                            nb6Var2.j = i132;
+                            fArr2[i122] = (i102 - f72) - f6;
+                            int i142 = i112 + 3;
+                            nb6Var2.j = i142;
+                            fArr2[i132] = z;
+                            nb6Var2.j = i112 + 4;
+                            fArr2[i142] = i102 - f6;
+                            f6 += f72;
+                        } else {
+                            if (f4 != 0.0f) {
+                                if (z2) {
+                                    f2 = nb6Var2.o;
+                                    f = (jArr[i8] / f4) * f2;
+                                } else {
+                                    f = jArr[i8] / f4;
+                                    f2 = nb6Var2.o;
+                                }
+                                f3 = f * f2;
+                                int i1022 = vn8Var.F0;
+                                float f722 = f3 * i1022;
+                                float[] fArr22 = nb6Var2.k;
+                                int i1122 = nb6Var2.j;
+                                int i1222 = i1122 + 1;
+                                nb6Var2.j = i1222;
+                                fArr22[i1122] = z;
+                                int i1322 = i1122 + 2;
+                                nb6Var2.j = i1322;
+                                fArr22[i1222] = (i1022 - f722) - f6;
+                                int i1422 = i1122 + 3;
+                                nb6Var2.j = i1422;
+                                fArr22[i1322] = z;
+                                nb6Var2.j = i1122 + 4;
+                                fArr22[i1422] = i1022 - f6;
+                                f6 += f722;
+                            }
+                            f3 = 0.0f;
+                            int i10222 = vn8Var.F0;
+                            float f7222 = f3 * i10222;
+                            float[] fArr222 = nb6Var2.k;
+                            int i11222 = nb6Var2.j;
+                            int i12222 = i11222 + 1;
+                            nb6Var2.j = i12222;
+                            fArr222[i11222] = z;
+                            int i13222 = i11222 + 2;
+                            nb6Var2.j = i13222;
+                            fArr222[i12222] = (i10222 - f7222) - f6;
+                            int i14222 = i11222 + 3;
+                            nb6Var2.j = i14222;
+                            fArr222[i13222] = z;
+                            nb6Var2.j = i11222 + 4;
+                            fArr222[i14222] = i10222 - f6;
+                            f6 += f7222;
+                        }
+                    }
+                    i9++;
+                    i5 = 1;
+                    vn8Var = this;
+                }
+                i4 = i8 + 1;
+                vn8Var = this;
+                i2 = 0;
+            }
+            for (int i15 = 0; i15 < size; i15++) {
+                nb6 nb6Var3 = (nb6) arrayList.get(i15);
+                Paint paint = nb6Var3.c;
+                Paint paint2 = nb6Var3.c;
+                paint.setStrokeWidth(length2);
+                paint2.setAlpha(ex7.d4);
+                paint2.setAntiAlias(false);
+                canvas.drawLines(nb6Var3.k, 0, nb6Var3.j, paint2);
+            }
+        }
+    }
+
+    @Override // g0b, nh0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.l0 != null) {
+            int i = 0;
+            while (true) {
+                ArrayList arrayList = this.d;
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                if (i == this.Q1) {
+                    if (((wn8) arrayList.get(i)).q < 1.0f) {
+                        ((wn8) arrayList.get(i)).q += 0.1f;
+                        if (((wn8) arrayList.get(i)).q > 1.0f) {
+                            ((wn8) arrayList.get(i)).q = 1.0f;
+                        }
+                        invalidate();
+                    }
+                } else if (((wn8) arrayList.get(i)).q > 0.0f) {
+                    ((wn8) arrayList.get(i)).q -= 0.1f;
+                    if (((wn8) arrayList.get(i)).q < 0.0f) {
+                        ((wn8) arrayList.get(i)).q = 0.0f;
+                    }
+                    invalidate();
+                }
                 i++;
             }
-            format = str;
         }
-        tn8 tn8Var = new tn8(routeInfo, format);
-        CharSequence name2 = routeInfo.getName(context);
-        i17 i17Var = new i17(format, name2 != null ? name2.toString() : "");
-        u(tn8Var, i17Var);
-        tn8Var.c = i17Var.b();
-        this.K.add(tn8Var);
-        return true;
+        super.onDraw(canvas);
     }
 
-    public final int o(MediaRouter.RouteInfo routeInfo) {
-        ArrayList arrayList = this.K;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (((tn8) arrayList.get(i)).a == routeInfo) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int p(String str) {
-        ArrayList arrayList = this.K;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (((tn8) arrayList.get(i)).b.equals(str)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public final int q(o27 o27Var) {
-        ArrayList arrayList = this.L;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            if (((un8) arrayList.get(i)).a == o27Var) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    public MediaRouter.RouteInfo r() {
-        return this.s.getDefaultRoute();
-    }
-
-    public boolean t(tn8 tn8Var) {
-        return tn8Var.a.isConnecting();
-    }
-
-    public void u(tn8 tn8Var, i17 i17Var) {
-        MediaRouter.RouteInfo routeInfo = tn8Var.a;
-        int supportedTypes = routeInfo.getSupportedTypes();
-        if ((supportedTypes & 1) != 0) {
-            i17Var.a(M);
-        }
-        if ((supportedTypes & 2) != 0) {
-            i17Var.a(N);
-        }
-        int playbackType = routeInfo.getPlaybackType();
-        Bundle bundle = i17Var.a;
-        Bundle bundle2 = i17Var.a;
-        bundle.putInt("playbackType", playbackType);
-        bundle2.putInt("playbackStream", routeInfo.getPlaybackStream());
-        bundle2.putInt("volume", routeInfo.getVolume());
-        bundle2.putInt("volumeMax", routeInfo.getVolumeMax());
-        bundle2.putInt("volumeHandling", routeInfo.getVolumeHandling());
-        bundle2.putBoolean("isSystemRoute", (supportedTypes & TLObject.FLAG_23) == 0);
-        if (!routeInfo.isEnabled()) {
-            bundle2.putBoolean("enabled", false);
-        }
-        if (t(tn8Var)) {
-            bundle2.putInt("connectionState", 1);
-        }
-        Display presentationDisplay = routeInfo.getPresentationDisplay();
-        if (presentationDisplay != null) {
-            bundle2.putInt("presentationDisplayId", presentationDisplay.getDisplayId());
-        }
-        CharSequence description = routeInfo.getDescription();
-        if (description != null) {
-            bundle2.putString("status", description.toString());
+    @Override // nh0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (getMeasuredWidth() != this.Y1) {
+            this.Y1 = getMeasuredWidth();
+            RectF rectF = this.L0;
+            int height = (int) ((rectF.width() > rectF.height() ? rectF.height() : rectF.width()) * 0.45f);
+            this.T1 = height / 13;
+            this.U1 = height / 7;
         }
     }
 
-    public final void v(o27 o27Var) {
-        g27 c = o27Var.c();
-        MediaRouter mediaRouter = this.s;
-        if (c == this) {
-            int o = o(mediaRouter.getSelectedRoute(8388611));
-            if (o < 0 || !((tn8) this.K.get(o)).b.equals(o27Var.b)) {
+    @Override // g0b, nh0
+    public final void q(m1f m1fVar) {
+        k(null);
+        float f = 0.0f;
+        int i = 0;
+        while (true) {
+            float[] fArr = this.N1;
+            if (i >= fArr.length) {
                 return;
             }
-            o27Var.l();
-            return;
-        }
-        MediaRouter.UserRouteInfo createUserRoute = mediaRouter.createUserRoute(this.y);
-        un8 un8Var = new un8(o27Var, createUserRoute);
-        createUserRoute.setTag(un8Var);
-        createUserRoute.setVolumeCallback(this.x);
-        C(un8Var);
-        this.L.add(un8Var);
-        mediaRouter.addUserRoute(createUserRoute);
-    }
-
-    public final void w(o27 o27Var) {
-        int q;
-        if (o27Var.c() == this || (q = q(o27Var)) < 0) {
-            return;
-        }
-        MediaRouter.UserRouteInfo userRouteInfo = ((un8) this.L.remove(q)).b;
-        userRouteInfo.setTag(null);
-        userRouteInfo.setVolumeCallback(null);
-        try {
-            this.s.removeUserRoute(userRouteInfo);
-        } catch (IllegalArgumentException e) {
-            Log.w("AxSysMediaRouteProvider", "Failed to remove user route", e);
+            f += fArr[i];
+            m1fVar.k[i] = (360.0f * f) - 180.0f;
+            i++;
         }
     }
 
-    public final void x(o27 o27Var) {
-        if (o27Var.g()) {
-            if (o27Var.c() != this) {
-                int q = q(o27Var);
-                if (q >= 0) {
-                    z(((un8) this.L.get(q)).b);
-                    return;
-                }
-                return;
-            }
-            int p = p(o27Var.b);
-            if (p >= 0) {
-                z(((tn8) this.K.get(p)).a);
-            }
-        }
-    }
-
+    @Override // nh0
     public final void y() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = this.K;
-        int size = arrayList2.size();
-        for (int i = 0; i < size; i++) {
-            j17 j17Var = ((tn8) arrayList2.get(i)).c;
-            if (j17Var == null) {
-                ji6.l("route must not be null");
-                return;
-            } else {
-                if (arrayList.contains(j17Var)) {
-                    ji6.l("route descriptor already added");
-                    return;
-                }
-                arrayList.add(j17Var);
-            }
-        }
-        g(new ys4(arrayList, false));
+        this.Q1 = -1;
+        this.W1.setVisibility(8);
+        invalidate();
     }
 
-    public void z(MediaRouter.RouteInfo routeInfo) {
-        this.s.selectRoute(8388611, routeInfo);
+    @Override // nh0
+    public final void i(Canvas canvas) {
+    }
+
+    @Override // nh0
+    public final void j(Canvas canvas) {
+    }
+
+    @Override // nh0
+    public final void o(Canvas canvas) {
+    }
+
+    @Override // nh0
+    public final void l(Canvas canvas, hm1 hm1Var) {
+    }
+
+    @Override // nh0
+    public final void p(Canvas canvas, hm1 hm1Var) {
     }
 }

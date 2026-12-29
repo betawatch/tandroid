@@ -2,91 +2,101 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class md6 extends m74 {
-    public final Paint n;
-    private Path r;
+public final class md6 extends bwa {
+    public final ule R0;
+    public final ld6 S0;
+    public pd6 T0;
 
-    public md6(nd6 nd6Var, Context context) {
-        super(nd6Var, context);
-        Paint paint = new Paint(1);
-        this.n = paint;
-        this.r = new Path();
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public md6(Context context, ule uleVar) {
+        super(context);
+        this.S0 = new ld6(this);
+        this.R0 = uleVar;
     }
 
-    @Override // android.view.View
+    @Override // bwa, android.view.View
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
         super.onDraw(canvas);
-        int saveCount = canvas.getSaveCount();
-        float showAlpha = getShowAlpha();
-        if (showAlpha <= 0.0f) {
-            return;
+        canvas.save();
+        canvas.translate(getLayoutX(), getLayoutY());
+        if (this.S0.g(canvas)) {
+            invalidate();
         }
-        if (showAlpha < 1.0f) {
-            int i = (int) (showAlpha * 255.0f);
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
-        } else {
-            canvas2 = canvas;
+        canvas.restore();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00d4  */
+    @Override // bwa, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ClickableSpan clickableSpan;
+        CharacterStyle characterStyle;
+        ld6 ld6Var = this.S0;
+        if (ld6Var != null) {
+            Layout layout = getLayout();
+            int x = (int) motionEvent.getX();
+            int y = (int) motionEvent.getY();
+            Layout layout2 = getLayout();
+            if (layout2 != null) {
+                int layoutX = (int) (x - getLayoutX());
+                int layoutY = (int) (y - getLayoutY());
+                int lineForVertical = layout2.getLineForVertical(layoutY);
+                float f = layoutX;
+                int offsetForHorizontal = layout2.getOffsetForHorizontal(lineForVertical, f);
+                float lineLeft = layout2.getLineLeft(lineForVertical);
+                if (lineLeft <= f && layout2.getLineWidth(lineForVertical) + lineLeft >= f && layoutY >= 0 && layoutY <= layout2.getHeight()) {
+                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout2.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+                    if (clickableSpanArr.length != 0 && !nm.E1()) {
+                        clickableSpan = clickableSpanArr[0];
+                        if (clickableSpan == null && motionEvent.getAction() == 0) {
+                            pd6 pd6Var = new pd6(clickableSpan, this.R0, motionEvent.getX(), motionEvent.getY(), 0);
+                            this.T0 = pd6Var;
+                            ld6Var.a(pd6Var, null);
+                            SpannableString spannableString = new SpannableString(layout.getText());
+                            int spanStart = spannableString.getSpanStart(this.T0.i);
+                            int spanEnd = spannableString.getSpanEnd(this.T0.i);
+                            ed6 b = this.T0.b();
+                            b.d(layout, spanStart, 0.0f);
+                            layout.getSelectionPath(spanStart, spanEnd, b);
+                            return true;
+                        }
+                        if (motionEvent.getAction() == 1) {
+                            ld6Var.e(true);
+                            pd6 pd6Var2 = this.T0;
+                            if (pd6Var2 != null && (characterStyle = pd6Var2.i) == clickableSpan) {
+                                if (characterStyle instanceof ClickableSpan) {
+                                    ((ClickableSpan) characterStyle).onClick(this);
+                                }
+                                this.T0 = null;
+                                return true;
+                            }
+                            this.T0 = null;
+                        }
+                        if (motionEvent.getAction() == 3) {
+                            ld6Var.e(true);
+                            this.T0 = null;
+                        }
+                    }
+                }
+            }
+            clickableSpan = null;
+            if (clickableSpan == null) {
+            }
+            if (motionEvent.getAction() == 1) {
+            }
+            if (motionEvent.getAction() == 3) {
+            }
         }
-        float M = nm.M(2.0f);
-        float O = nm.O(5.66f);
-        float M2 = M + O + nm.M(15.0f);
-        float f = M2 * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        RectF rectF = nm.P;
-        float f2 = M2 + measuredWidth;
-        float f3 = M2 + measuredHeight;
-        rectF.set(M2, M2, f2, f3);
-        float M3 = nm.M(12.0f);
-        float min = Math.min(M3, measuredWidth / 2.0f);
-        float f4 = measuredHeight / 2.0f;
-        float min2 = Math.min(M3, f4);
-        this.r.rewind();
-        float f5 = min * 2.0f;
-        float f6 = M2 + f5;
-        float f7 = 2.0f * min2;
-        float f8 = M2 + f7;
-        rectF.set(M2, M2, f6, f8);
-        this.r.arcTo(rectF, 180.0f, 90.0f);
-        float f9 = f2 - f5;
-        rectF.set(f9, M2, f2, f8);
-        this.r.arcTo(rectF, 270.0f, 90.0f);
-        Path path = this.r;
-        Paint paint = this.a;
-        canvas2.drawPath(path, paint);
-        this.r.rewind();
-        float f10 = f3 - f7;
-        rectF.set(M2, f10, f6, f3);
-        this.r.arcTo(rectF, 180.0f, -90.0f);
-        rectF.set(f9, f10, f2, f3);
-        this.r.arcTo(rectF, 90.0f, -90.0f);
-        canvas2.drawPath(this.r, paint);
-        float f11 = M2 + f4;
-        Paint paint2 = this.c;
-        canvas2.drawCircle(M2, f11, O, paint2);
-        Paint paint3 = this.b;
-        canvas2.drawCircle(M2, f11, (O - nm.M(1.0f)) + 1.0f, paint3);
-        canvas2.drawCircle(f2, f11, O, paint2);
-        canvas2.drawCircle(f2, f11, (O - nm.M(1.0f)) + 1.0f, paint3);
-        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), yv7.d4, 31);
-        float f12 = M2 + min2;
-        float f13 = f3 - min2;
-        canvas.drawLine(M2, f12, M2, f13, paint);
-        canvas.drawLine(f2, f12, f2, f13, paint);
-        Paint paint4 = this.n;
-        canvas.drawCircle(f2, f11, (nm.M(1.0f) + O) - 1.0f, paint4);
-        canvas.drawCircle(M2, f11, (O + nm.M(1.0f)) - 1.0f, paint4);
-        canvas.restoreToCount(saveCount);
+        return this.T0 != null || super.onTouchEvent(motionEvent);
     }
 }

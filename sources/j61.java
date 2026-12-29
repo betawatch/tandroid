@@ -1,249 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.os.IBinder;
-import com.google.android.gms.tasks.OnSuccessListener;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j61 implements m7f, re, vz2, keb, we6, ti7, u57, nv2, OnSuccessListener, txa {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+public final class j61 {
+    public static volatile j61[] e = new j61[4];
+    public static final Object[] f = new Object[4];
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c = false;
+    public boolean d = false;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ j61(yn8 yn8Var, int i) {
-        this.a = (byte) 5;
-        this.c = yn8Var;
-        this.b = i;
-    }
-
-    @Override // m7f
-    public final void a(int i, ArrayList arrayList) {
-        byte b = this.a;
-        int i2 = 0;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                k61 k61Var = (k61) obj;
-                ArrayList arrayList2 = k61Var.k;
-                ArrayList arrayList3 = k61Var.j;
-                if (z) {
-                    k61Var.f = i;
-                    arrayList3.clear();
-                    arrayList3.addAll(arrayList);
-                    while (i2 < arrayList3.size()) {
-                        arrayList2.remove(arrayList3.get(i2));
-                        i2++;
-                    }
-                } else {
-                    k61Var.g = i;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    while (i2 < arrayList2.size()) {
-                        arrayList3.remove(arrayList2.get(i2));
-                        i2++;
-                    }
-                }
-                k61Var.e.run();
-                break;
-            default:
-                hk4 hk4Var = (hk4) obj;
-                LongSparseIntArray longSparseIntArray = hk4Var.L;
-                hk4Var.H = i;
-                if (z) {
-                    hk4Var.C0(hk4Var.J, arrayList, true);
-                    hk4Var.J = arrayList;
-                    for (int i3 = 0; i3 < hk4Var.J.size(); i3++) {
-                        hk4Var.K.remove(hk4Var.J.get(i3));
-                    }
-                    ArrayList arrayList4 = new ArrayList();
-                    int size = longSparseIntArray.size();
-                    for (int i4 = 0; i4 < size; i4++) {
-                        long keyAt = longSparseIntArray.keyAt(i4);
-                        Long valueOf = Long.valueOf(keyAt);
-                        if (!fj3.B(keyAt) && !hk4Var.J.contains(valueOf)) {
-                            arrayList4.add(valueOf);
-                        }
-                    }
-                    int size2 = arrayList4.size();
-                    for (int i5 = 0; i5 < size2; i5++) {
-                        longSparseIntArray.delete(((Long) arrayList4.get(i5)).longValue());
-                    }
-                } else {
-                    hk4Var.C0(hk4Var.K, arrayList, false);
-                    hk4Var.K = arrayList;
-                    for (int i6 = 0; i6 < hk4Var.K.size(); i6++) {
-                        Long l = (Long) hk4Var.K.get(i6);
-                        hk4Var.J.remove(l);
-                        longSparseIntArray.delete(l.longValue());
-                    }
-                }
-                hk4Var.u0();
-                hk4Var.t0(false);
-                hk4Var.K0();
-                break;
+    static {
+        for (int i = 0; i < 4; i++) {
+            f[i] = new Object();
         }
     }
 
-    @Override // nv2
-    public final void accept(Object obj) {
-        ((ap8) obj).i0((n10) this.c, this.b);
+    public j61(int i) {
+        this.a = i;
     }
 
-    @Override // ti7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        g36 g36Var = (g36) this.c;
-        if (tL_error != null && "INVITE_REQUEST_SENT".equals(tL_error.text)) {
-            g36Var.setOnDismissListener(new c36(g36Var, this.b, (byte) 1));
+    public static j61 d(int i) {
+        j61 j61Var;
+        j61 j61Var2 = e[i];
+        if (j61Var2 != null) {
+            return j61Var2;
         }
-        g36Var.dismiss();
-        return false;
-    }
-
-    @Override // keb
-    public final void c(boolean z) {
-        zj3 zj3Var = (zj3) this.c;
-        if (this.b || !z) {
-            return;
-        }
-        boolean z2 = zj3Var.b == 1;
-        deb debVar = zj3Var.s;
-        if (z2) {
-            if (!debVar.z) {
-                return;
+        synchronized (f[i]) {
+            j61Var = e[i];
+            if (j61Var == null) {
+                j61[] j61VarArr = e;
+                j61 j61Var3 = new j61(i);
+                j61VarArr[i] = j61Var3;
+                j61Var = j61Var3;
             }
-        } else if (!debVar.p) {
-            return;
         }
-        debVar.S(z2);
+        return j61Var;
     }
 
-    @Override // u57
-    public final Object h(d47 d47Var, c37 c37Var, int i) {
-        long k;
-        int i2;
-        byte b = this.a;
-        long j = -9223372036854775807L;
-        int i3 = -1;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 9:
-                try {
-                    oh9 u = dv5.u(nz6.a(c37Var.c, (Bundle) obj));
-                    if (z) {
-                        k = -9223372036854775807L;
-                        i2 = -1;
+    public final void a(f61 f61Var, String str) {
+        eub c = c(str);
+        if (c != null) {
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(c);
+            arrayList.remove(c);
+            ex7.f(this.a).k(ex7.L1, new Object[0]);
+            byte b = 8;
+            v41.b0(f61Var).U(fj6.M0(2131752658, null), true, new qm7(this, indexOf, c, b), new kw0(this, str, c, b)).j();
+        }
+    }
+
+    public final void b(eub eubVar, u4c u4cVar, hx1 hx1Var) {
+        end endVar = new end();
+        endVar.slug = eubVar.link;
+        if (!u4cVar.entities.isEmpty()) {
+            u4cVar.flags |= 1;
+        }
+        if (!TextUtils.isEmpty(u4cVar.title)) {
+            u4cVar.flags |= 2;
+        }
+        endVar.link = u4cVar;
+        ConnectionsManager.getInstance(this.a).sendRequest(endVar, new dp0((Object) this, (Object) eubVar, (Object) hx1Var, (byte) 9));
+    }
+
+    public final eub c(String str) {
+        eub eubVar;
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return null;
+            }
+            eubVar = (eub) arrayList.get(i);
+            if (!TextUtils.equals(eubVar.link, str)) {
+                if (!TextUtils.equals(eubVar.link, "https://" + str)) {
+                    if (!TextUtils.equals(eubVar.link, "https://t.me/m/" + str)) {
+                        if (TextUtils.equals(eubVar.link, "tg://message?slug=" + str)) {
+                            break;
+                        }
+                        i++;
                     } else {
-                        d47Var.t();
-                        int l0 = d47Var.t.l0();
-                        d47Var.t();
-                        k = d47Var.t.k();
-                        i2 = l0;
-                    }
-                    return d47Var.o(c37Var, u, i2, k);
-                } catch (RuntimeException e) {
-                    cdg.h("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-                    return bmh.b(e);
-                }
-            default:
-                try {
-                    dv5 a = w41.a((IBinder) obj);
-                    bv5 p = dv5.p();
-                    for (int i4 = 0; i4 < a.size(); i4++) {
-                        Bundle bundle = (Bundle) a.get(i4);
-                        bundle.getClass();
-                        p.c(nz6.a(c37Var.c, bundle));
-                    }
-                    oh9 g = p.g();
-                    if (!z) {
-                        d47Var.t();
-                        i3 = d47Var.t.l0();
-                        d47Var.t();
-                        j = d47Var.t.k();
-                    }
-                    return d47Var.o(c37Var, g, i3, j);
-                } catch (RuntimeException e2) {
-                    cdg.h("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e2);
-                    return bmh.b(e2);
-                }
-        }
-    }
-
-    @Override // txa
-    public final void i(pxa pxaVar, float f, float f2) {
-        vxa vxaVar = (vxa) this.c;
-        if (vxaVar.d || vxaVar.e || vxaVar.f || !this.b) {
-            return;
-        }
-        vxaVar.c(f, f2);
-    }
-
-    @Override // we6
-    public final void invoke(Object obj) {
-        ((no8) obj).E(((yn8) this.c).a, this.b ? 1 : 0);
-    }
-
-    @Override // vz2
-    public final void l(long j) {
-        uo uoVar = ((ud2) this.c).a.F3;
-        if (uoVar != null) {
-            uoVar.t(ki6.M((int) j, this.b), true, true);
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        SharedPreferences.Editor edit = pvh.a((Context) this.c).edit();
-        edit.putBoolean("proxy_retention", this.b);
-        edit.apply();
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 1:
-                ((s81) obj).z0(z);
-                break;
-            case 2:
-                yv1 yv1Var = (yv1) obj;
-                rs1 rs1Var = yv1Var.e0;
-                if (rs1Var != null) {
-                    if (!z) {
-                        rs1Var.I();
-                        break;
-                    } else {
-                        yv1Var.finishFragment();
                         break;
                     }
+                } else {
+                    break;
                 }
+            } else {
                 break;
-            case 7:
-                mg5 mg5Var = ((rf5) obj).b;
-                mg5Var.S2.C(0, null);
-                mg5Var.Y0().j(z ? 101 : 40, 0L, null);
-                break;
-            default:
-                kz9 kz9Var = (kz9) obj;
-                kz9Var.c.C(0, null);
-                kz9Var.M.j(z ? 101 : 40, 0L, null);
-                break;
+            }
+        }
+        return eubVar;
+    }
+
+    public final void e(boolean z, boolean z2) {
+        if (this.c) {
+            return;
+        }
+        if (!this.d || (z2 && !z)) {
+            this.c = true;
+            int i = this.a;
+            if (z) {
+                cn7 c0 = cn7.c0(i);
+                c0.a.b(new lh7((Object) this, (Object) c0, z2, (byte) 6));
+            } else {
+                ConnectionsManager.getInstance(i).sendRequest(new cnd((byte) 4), new h61(this, (byte) 0));
+            }
         }
     }
 
-    public /* synthetic */ j61(Object obj, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    public final void f() {
+        ArrayList arrayList = new ArrayList(this.b);
+        cn7 c0 = cn7.c0(this.a);
+        c0.a.b(new i61(c0, arrayList, (byte) 0));
     }
 }

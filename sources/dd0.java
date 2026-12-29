@@ -9,7 +9,7 @@ import org.telegram.messenger.FilesMigrationService;
 import org.telegram.messenger.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class dd0 extends dz0 {
     public final /* synthetic */ byte k1 = 1;
@@ -75,7 +75,7 @@ public final class dd0 extends dz0 {
     }
 
     public final void z0() {
-        Activity parentActivity = ((zm3) this.l1).getParentActivity();
+        Activity parentActivity = ((an3) this.l1).getParentActivity();
         boolean z = false;
         boolean z2 = parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0;
         int i = Build.VERSION.SDK_INT;

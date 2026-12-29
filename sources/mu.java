@@ -20,7 +20,7 @@ import org.telegram.ui.ActionBar.e;
 import org.webrtc.SurfaceTextureHelper;
 import org.webrtc.SurfaceViewRenderer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mu implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,9 +28,9 @@ public final /* synthetic */ class mu implements Runnable {
     public final /* synthetic */ int c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ mu(y94 y94Var, SurfaceTexture surfaceTexture, int i, int i2) {
+    public /* synthetic */ mu(z94 z94Var, SurfaceTexture surfaceTexture, int i, int i2) {
         this.a = (byte) 7;
-        this.d = y94Var;
+        this.d = z94Var;
         this.b = i;
         this.c = i2;
     }
@@ -38,7 +38,7 @@ public final /* synthetic */ class mu implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         byte b;
-        ccf ccfVar;
+        yff yffVar;
         byte b2 = this.a;
         byte b3 = 2;
         int i = 0;
@@ -47,15 +47,15 @@ public final /* synthetic */ class mu implements Runnable {
         Object obj = this.d;
         switch (b2) {
             case 0:
-                cx0 cx0Var = (cx0) obj;
+                dx0 dx0Var = (dx0) obj;
                 while (i < i3 - i2) {
-                    cx0Var.goBack();
+                    dx0Var.goBack();
                     i++;
                 }
                 break;
             case 1:
                 Bundle bundle = new Bundle();
-                bundle.putLong("user_id", b6f.h(i3).e());
+                bundle.putLong("user_id", t9f.h(i3).e());
                 bundle.putInt("message_id", i2);
                 ((e) obj).presentFragment(new yv1(bundle));
                 break;
@@ -63,55 +63,55 @@ public final /* synthetic */ class mu implements Runnable {
                 ((ScrollView) obj).scrollTo(0, Math.max(0, (nm.M(44.0f) * i3) - (i2 / 2)));
                 break;
             case 3:
-                ge2 ge2Var = (ge2) obj;
+                he2 he2Var = (he2) obj;
                 if (i3 != 0) {
-                    SharedPreferences sharedPreferences = gj7.w1(i2).c4;
+                    SharedPreferences sharedPreferences = mk7.w1(i2).c4;
                     sharedPreferences.edit().putInt("last_selected_mute_until_time", i3).putInt("last_selected_mute_until_time2", sharedPreferences.getInt("last_selected_mute_until_time", 0)).apply();
                 }
-                ge2Var.z(i3);
+                he2Var.z(i3);
                 break;
             case 4:
-                ae2 ae2Var = (ae2) obj;
+                be2 be2Var = (be2) obj;
                 if (i3 != 0) {
-                    SharedPreferences sharedPreferences2 = gj7.w1(i2).c4;
+                    SharedPreferences sharedPreferences2 = mk7.w1(i2).c4;
                     sharedPreferences2.edit().putInt("last_selected_mute_until_time", i3).putInt("last_selected_mute_until_time2", sharedPreferences2.getInt("last_selected_mute_until_time", 0)).apply();
                 }
-                ae2Var.a(Integer.valueOf(i3));
+                be2Var.a(Integer.valueOf(i3));
                 break;
             case 5:
-                vo3 vo3Var = (vo3) obj;
+                wo3 wo3Var = (wo3) obj;
                 try {
-                    SQLiteCursor queryFinalized = xl7.b0(i3).b.queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
+                    SQLiteCursor queryFinalized = cn7.c0(i3).b.queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
                     ArrayList arrayList = new ArrayList();
                     ArrayList arrayList2 = new ArrayList();
                     ArrayList arrayList3 = new ArrayList();
                     ArrayList arrayList4 = new ArrayList();
-                    xo6 xo6Var = new xo6();
+                    sp6 sp6Var = new sp6();
                     while (queryFinalized.next()) {
                         long longValue = queryFinalized.longValue(0);
-                        if (fj3.B(longValue)) {
+                        if (gj3.B(longValue)) {
                             if (i2 == 0 || i2 == 3) {
                                 int i4 = (int) (4294967295L & longValue);
                                 if (!arrayList3.contains(Integer.valueOf(i4))) {
                                     arrayList3.add(Integer.valueOf(i4));
                                     b = b3;
-                                    wo3 wo3Var = new wo3();
-                                    wo3Var.c = longValue;
-                                    wo3Var.b = queryFinalized.intValue(1);
-                                    arrayList4.add(wo3Var);
-                                    xo6Var.k(wo3Var.c, wo3Var);
+                                    xo3 xo3Var = new xo3();
+                                    xo3Var.c = longValue;
+                                    xo3Var.b = queryFinalized.intValue(1);
+                                    arrayList4.add(xo3Var);
+                                    sp6Var.k(xo3Var.c, xo3Var);
                                 }
                             }
                             b = b3;
-                        } else if (fj3.D(longValue)) {
+                        } else if (gj3.D(longValue)) {
                             if (i2 != b3 && !arrayList.contains(Long.valueOf(longValue))) {
                                 arrayList.add(Long.valueOf(longValue));
                                 b = b3;
-                                wo3 wo3Var2 = new wo3();
-                                wo3Var2.c = longValue;
-                                wo3Var2.b = queryFinalized.intValue(1);
-                                arrayList4.add(wo3Var2);
-                                xo6Var.k(wo3Var2.c, wo3Var2);
+                                xo3 xo3Var2 = new xo3();
+                                xo3Var2.c = longValue;
+                                xo3Var2.b = queryFinalized.intValue(1);
+                                arrayList4.add(xo3Var2);
+                                sp6Var.k(xo3Var2.c, xo3Var2);
                             }
                             b = b3;
                         } else {
@@ -119,11 +119,11 @@ public final /* synthetic */ class mu implements Runnable {
                             b = b3;
                             if (!arrayList2.contains(Long.valueOf(j))) {
                                 arrayList2.add(Long.valueOf(j));
-                                wo3 wo3Var22 = new wo3();
-                                wo3Var22.c = longValue;
-                                wo3Var22.b = queryFinalized.intValue(1);
-                                arrayList4.add(wo3Var22);
-                                xo6Var.k(wo3Var22.c, wo3Var22);
+                                xo3 xo3Var22 = new xo3();
+                                xo3Var22.c = longValue;
+                                xo3Var22.b = queryFinalized.intValue(1);
+                                arrayList4.add(xo3Var22);
+                                sp6Var.k(xo3Var22.c, xo3Var22);
                             }
                         }
                         b3 = b;
@@ -132,91 +132,91 @@ public final /* synthetic */ class mu implements Runnable {
                     ArrayList arrayList5 = new ArrayList();
                     if (!arrayList3.isEmpty()) {
                         ArrayList arrayList6 = new ArrayList();
-                        xl7.b0(i3).W(TextUtils.join(",", arrayList3), arrayList6, arrayList);
+                        cn7.c0(i3).X(TextUtils.join(",", arrayList3), arrayList6, arrayList);
                         for (int i5 = 0; i5 < arrayList6.size(); i5++) {
-                            wo3 wo3Var3 = (wo3) xo6Var.f(fj3.E(((TLRPC.EncryptedChat) arrayList6.get(i5)).id));
-                            if (wo3Var3 != null) {
-                                wo3Var3.a = (TLObject) arrayList6.get(i5);
+                            xo3 xo3Var3 = (xo3) sp6Var.f(gj3.E(((TLRPC.EncryptedChat) arrayList6.get(i5)).id));
+                            if (xo3Var3 != null) {
+                                xo3Var3.a = (TLObject) arrayList6.get(i5);
                             }
                         }
                     }
                     if (!arrayList2.isEmpty()) {
                         ArrayList arrayList7 = new ArrayList();
-                        xl7.b0(i3).S(TextUtils.join(",", arrayList2), arrayList7);
+                        cn7.c0(i3).T(TextUtils.join(",", arrayList2), arrayList7);
                         for (int i6 = 0; i6 < arrayList7.size(); i6++) {
-                            tub tubVar = (tub) arrayList7.get(i6);
-                            long j2 = -tubVar.id;
-                            if (tubVar.migrated_to != null) {
-                                wo3 wo3Var4 = (wo3) xo6Var.f(j2);
-                                xo6Var.l(j2);
-                                if (wo3Var4 != null) {
-                                    arrayList4.remove(wo3Var4);
+                            bxb bxbVar = (bxb) arrayList7.get(i6);
+                            long j2 = -bxbVar.id;
+                            if (bxbVar.migrated_to != null) {
+                                xo3 xo3Var4 = (xo3) sp6Var.f(j2);
+                                sp6Var.l(j2);
+                                if (xo3Var4 != null) {
+                                    arrayList4.remove(xo3Var4);
                                 }
                             } else {
-                                wo3 wo3Var5 = (wo3) xo6Var.f(j2);
-                                if (wo3Var5 != null) {
-                                    wo3Var5.a = tubVar;
+                                xo3 xo3Var5 = (xo3) sp6Var.f(j2);
+                                if (xo3Var5 != null) {
+                                    xo3Var5.a = bxbVar;
                                 }
                             }
                         }
                     }
                     if (!arrayList.isEmpty()) {
-                        xl7.b0(i3).n0(arrayList, arrayList5, false);
+                        cn7.c0(i3).o0(arrayList, arrayList5, false);
                         while (i < arrayList5.size()) {
-                            qzc qzcVar = (qzc) arrayList5.get(i);
-                            wo3 wo3Var6 = (wo3) xo6Var.f(qzcVar.id);
-                            if (wo3Var6 != null) {
-                                wo3Var6.a = qzcVar;
+                            k2d k2dVar = (k2d) arrayList5.get(i);
+                            xo3 xo3Var6 = (xo3) sp6Var.f(k2dVar.id);
+                            if (xo3Var6 != null) {
+                                xo3Var6.a = k2dVar;
                             }
                             i++;
                         }
                     }
-                    Collections.sort(arrayList4, new a23((byte) 13));
-                    nm.h3(new u03(vo3Var, arrayList4, xo6Var, (byte) 7));
+                    Collections.sort(arrayList4, new b23((byte) 13));
+                    nm.h3(new ex2(wo3Var, arrayList4, sp6Var, (byte) 8));
                     break;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
                 break;
             case 6:
-                ea4 ea4Var = (ea4) obj;
-                ea4Var.m.e(24, new ln0(i3, i2, b3));
-                ea4Var.n1(2, 14, new vua(i3, i2));
+                fa4 fa4Var = (fa4) obj;
+                fa4Var.m.e(24, new ln0(i3, i2, b3));
+                fa4Var.n1(2, 14, new pwa(i3, i2));
                 break;
             case 7:
-                ((y94) obj).a.g1(i3, i2);
+                ((z94) obj).a.g1(i3, i2);
                 break;
             case 8:
-                zg6 zg6Var = (zg6) obj;
-                if (zg6Var.d != i3 || zg6Var.e != i2) {
-                    zg6Var.d = i3;
-                    zg6Var.e = i2;
-                    zg6Var.requestLayout();
-                    ((tg6) zg6Var.a.a).n = 0L;
+                dh6 dh6Var = (dh6) obj;
+                if (dh6Var.d != i3 || dh6Var.e != i2) {
+                    dh6Var.d = i3;
+                    dh6Var.e = i2;
+                    dh6Var.requestLayout();
+                    ((xg6) dh6Var.a.a).n = 0L;
                     break;
                 }
                 break;
             case 9:
                 MediaController mediaController = (MediaController) ((ne) obj).c;
-                if (i3 == mediaController.o0 && i2 == 4 && (ccfVar = mediaController.n0) != null) {
+                if (i3 == mediaController.o0 && i2 == 4 && (yffVar = mediaController.n0) != null) {
                     try {
-                        ccfVar.l0();
+                        yffVar.l0();
                         mediaController.n0 = null;
                         break;
                     } catch (Exception e2) {
-                        tg4.g(e2, true);
+                        ug4.g(e2, true);
                         return;
                     }
                 }
                 break;
             case 10:
-                ((sy6) obj).c0[i3] = i2;
+                ((zz6) obj).c0[i3] = i2;
                 break;
             case 11:
-                qb7 qb7Var = (qb7) ((ov) obj).j3;
-                View b4 = qb7Var.b();
-                ov ovVar = qb7Var.f;
+                wc7 wc7Var = (wc7) ((ov) obj).j3;
+                View b4 = wc7Var.b();
+                ov ovVar = wc7Var.f;
                 if (b4 != null) {
                     int top = b4.getTop() + i3;
                     int top2 = b4.getTop() + i2;
@@ -235,13 +235,13 @@ public final /* synthetic */ class mu implements Runnable {
                 }
                 break;
             case 12:
-                ((xp7) ((mk4) obj).a).d.f(i3, i2);
+                ((cr7) ((nk4) obj).a).d.f(i3, i2);
                 break;
             case 13:
                 PushListenerController.lambda$sendRegistrationToServer$0(i3, i2, (String) obj);
                 break;
             case 14:
-                ((jua) ((ti2) obj).c).d.f(i3, i2);
+                ((dwa) ((ui2) obj).c).d.f(i3, i2);
                 break;
             case 15:
                 ((SurfaceTextureHelper) obj).lambda$setTextureSize$2(i3, i2);
@@ -250,12 +250,12 @@ public final /* synthetic */ class mu implements Runnable {
                 ((SurfaceViewRenderer) obj).lambda$onFrameResolutionChanged$0(i3, i2);
                 break;
             case 17:
-                die dieVar = (die) obj;
-                dieVar.M = null;
-                dieVar.e = i3;
-                dieVar.f = i2;
-                dieVar.g();
-                dieVar.requestLayout();
+                ble bleVar = (ble) obj;
+                bleVar.M = null;
+                bleVar.e = i3;
+                bleVar.f = i2;
+                bleVar.g();
+                bleVar.requestLayout();
                 break;
             case 18:
                 VoIPGroupNotification.decline((Context) obj, i3, i2);

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class d50 {
     public boolean a;
@@ -36,130 +36,130 @@ public final class d50 {
         }
     }
 
-    public static void n(ix3 ix3Var) {
+    public static void n(jx3 jx3Var) {
         d50 d50Var = new d50();
-        d50Var.b = new jx2(d50Var, (byte) 0);
-        d50Var.d = ix3Var;
-        int i = b6f.w0;
-        d50Var.g = new va2(d50Var, (byte) 19);
-        d50Var.f = hx2.r(i);
-        d50Var.e = yv7.f(i);
+        d50Var.b = new lx2(d50Var, (byte) 0);
+        d50Var.d = jx3Var;
+        int i = t9f.w0;
+        d50Var.g = new wa2(d50Var, (byte) 19);
+        d50Var.f = jx2.r(i);
+        d50Var.e = ex7.f(i);
         d50Var.c = new Handler(Looper.myLooper());
         if (d50Var.o(false)) {
             return;
         }
-        ((yv7) d50Var.e).a((jx2) d50Var.b, yv7.N);
-        ((Handler) d50Var.c).postDelayed((va2) d50Var.g, 1000L);
+        ((ex7) d50Var.e).a((lx2) d50Var.b, ex7.N);
+        ((Handler) d50Var.c).postDelayed((wa2) d50Var.g, 1000L);
     }
 
-    public final d50 a(uga ugaVar) {
+    public final d50 a(oia oiaVar) {
         d50 d50Var;
         d50[] d50VarArr = (d50[]) this.e;
-        ugaVar.getClass();
-        m36 m36Var = (m36) this.c;
-        d1g b = u2i.b(m36Var, ugaVar);
+        oiaVar.getClass();
+        n36 n36Var = (n36) this.c;
+        y4g b = m6i.b(n36Var, oiaVar);
         char c = b.a;
-        e51 e51Var = (e51) this.b;
-        e51Var.m(c);
-        e51Var.b = true;
+        f51 f51Var = (f51) this.b;
+        f51Var.m(c);
+        f51Var.b = true;
         String str = (String) this.f;
         if (str != null) {
             String str2 = (String) this.g;
             if (str2 == null) {
-                str2 = ugaVar.a();
+                str2 = oiaVar.a();
             }
-            e51Var.l();
-            e51Var.o(str);
-            e51Var.m(':');
+            f51Var.l();
+            f51Var.o(str);
+            f51Var.m(':');
             k(str2);
             this.f = null;
             this.g = null;
         }
-        return ((d1g) this.d) == b ? this : (d50VarArr == null || (d50Var = d50VarArr[b.ordinal()]) == null) ? new d50(e51Var, m36Var, b, d50VarArr) : d50Var;
+        return ((y4g) this.d) == b ? this : (d50VarArr == null || (d50Var = d50VarArr[b.ordinal()]) == null) ? new d50(f51Var, n36Var, b, d50VarArr) : d50Var;
     }
 
-    public final rc3 b() {
+    public final sc3 b() {
         Context context = (Context) this.b;
-        evh.q(!this.a);
+        wyh.q(!this.a);
         this.a = true;
-        if (((bl2) this.d) == null) {
-            this.d = new bl2(new q40[0]);
+        if (((cl2) this.d) == null) {
+            this.d = new cl2(new q40[0]);
         }
         p60 p60Var = (p60) this.f;
-        nc3 nc3Var = (nc3) this.g;
+        oc3 oc3Var = (oc3) this.g;
         if (p60Var == null) {
-            if (nc3Var == null) {
-                this.g = new nc3(context);
+            if (oc3Var == null) {
+                this.g = new oc3(context);
             }
-            if (((g8h) this.e) == null) {
-                this.e = g8h.a;
+            if (((ach) this.e) == null) {
+                this.e = ach.a;
             }
-            ewf ewfVar = new ewf(context);
+            zzf zzfVar = new zzf(context);
             q10 q10Var = context != null ? null : (q10) this.c;
-            Context context2 = (Context) ewfVar.b;
+            Context context2 = (Context) zzfVar.b;
             if (context2 == null) {
-                ewfVar.e = q10Var;
+                zzfVar.e = q10Var;
             }
-            nc3 nc3Var2 = (nc3) this.g;
-            ewfVar.c = nc3Var2;
-            ewfVar.d = (g8h) this.e;
-            if (nc3Var2 == null) {
-                ewfVar.c = new nc3(context2);
+            oc3 oc3Var2 = (oc3) this.g;
+            zzfVar.c = oc3Var2;
+            zzfVar.d = (ach) this.e;
+            if (oc3Var2 == null) {
+                zzfVar.c = new oc3(context2);
             }
-            this.f = new p60(ewfVar);
+            this.f = new p60(zzfVar);
         } else {
-            evh.q(nc3Var == null);
-            evh.q(((g8h) this.e) == null);
+            wyh.q(oc3Var == null);
+            wyh.q(((ach) this.e) == null);
         }
-        return new rc3(this);
+        return new sc3(this);
     }
 
-    public final void c(uga ugaVar, int i) {
-        e51 e51Var = (e51) this.b;
-        ugaVar.getClass();
-        int ordinal = ((d1g) this.d).ordinal();
+    public final void c(oia oiaVar, int i) {
+        f51 f51Var = (f51) this.b;
+        oiaVar.getClass();
+        int ordinal = ((y4g) this.d).ordinal();
         boolean z = true;
         if (ordinal == 1) {
-            if (!e51Var.b) {
-                e51Var.m(',');
+            if (!f51Var.b) {
+                f51Var.m(',');
             }
-            e51Var.l();
+            f51Var.l();
             return;
         }
         if (ordinal == 2) {
-            if (e51Var.b) {
+            if (f51Var.b) {
                 this.a = true;
-                e51Var.l();
+                f51Var.l();
                 return;
             }
             if (i % 2 == 0) {
-                e51Var.m(',');
-                e51Var.l();
+                f51Var.m(',');
+                f51Var.l();
             } else {
-                e51Var.m(':');
-                e51Var.q();
+                f51Var.m(':');
+                f51Var.q();
                 z = false;
             }
             this.a = z;
             return;
         }
         if (ordinal != 3) {
-            if (!e51Var.b) {
-                e51Var.m(',');
+            if (!f51Var.b) {
+                f51Var.m(',');
             }
-            e51Var.l();
-            zcg.a((m36) this.c, ugaVar);
-            k(ugaVar.g(i));
-            e51Var.m(':');
-            e51Var.q();
+            f51Var.l();
+            sgg.a((n36) this.c, oiaVar);
+            k(oiaVar.g(i));
+            f51Var.m(':');
+            f51Var.q();
             return;
         }
         if (i == 0) {
             this.a = true;
         }
         if (i == 1) {
-            e51Var.m(',');
-            e51Var.q();
+            f51Var.m(',');
+            f51Var.q();
             this.a = false;
         }
     }
@@ -168,7 +168,7 @@ public final class d50 {
         if (this.a) {
             k(String.valueOf(i));
         } else {
-            ((ll1) ((e51) this.b).c).c(String.valueOf(i));
+            ((ml1) ((f51) this.b).c).c(String.valueOf(i));
         }
     }
 
@@ -176,97 +176,97 @@ public final class d50 {
         if (this.a) {
             k(String.valueOf(j));
         } else {
-            ((ll1) ((e51) this.b).c).c(String.valueOf(j));
+            ((ml1) ((f51) this.b).c).c(String.valueOf(j));
         }
     }
 
-    public final void f(uga ugaVar, int i, long j) {
-        ugaVar.getClass();
-        c(ugaVar, i);
+    public final void f(oia oiaVar, int i, long j) {
+        oiaVar.getClass();
+        c(oiaVar, i);
         e(j);
     }
 
     public final void g() {
-        ((ll1) ((e51) this.b).c).c("null");
+        ((ml1) ((f51) this.b).c).c("null");
     }
 
-    public final void h(uga ugaVar, int i, d46 d46Var, Object obj) {
-        ugaVar.getClass();
-        d46Var.getClass();
-        ugaVar.getClass();
-        d46Var.getClass();
-        c(ugaVar, i);
-        if (d46Var.d().c()) {
-            j(d46Var, obj);
+    public final void h(oia oiaVar, int i, e46 e46Var, Object obj) {
+        oiaVar.getClass();
+        e46Var.getClass();
+        oiaVar.getClass();
+        e46Var.getClass();
+        c(oiaVar, i);
+        if (e46Var.d().c()) {
+            j(e46Var, obj);
         } else if (obj == null) {
             g();
         } else {
-            j(d46Var, obj);
+            j(e46Var, obj);
         }
     }
 
-    public final void i(uga ugaVar, int i, d46 d46Var, Object obj) {
-        ugaVar.getClass();
-        d46Var.getClass();
-        c(ugaVar, i);
-        j(d46Var, obj);
+    public final void i(oia oiaVar, int i, e46 e46Var, Object obj) {
+        oiaVar.getClass();
+        e46Var.getClass();
+        c(oiaVar, i);
+        j(e46Var, obj);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:22:0x0065  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void j(d46 d46Var, Object obj) {
+    public final void j(e46 e46Var, Object obj) {
         String str;
-        d46Var.getClass();
-        bl2 bl2Var = ((m36) this.c).a;
-        int ordinal = ((dk2) bl2Var.b).ordinal();
+        e46Var.getClass();
+        cl2 cl2Var = ((n36) this.c).a;
+        int ordinal = ((ek2) cl2Var.b).ordinal();
         if (ordinal != 0) {
             if (ordinal == 1) {
-                gxh e = d46Var.d().e();
-                if (uy5.a(e, ylb.b) || uy5.a(e, ylb.e)) {
-                    uga d = d46Var.d();
+                y0i e = e46Var.d().e();
+                if (vy5.a(e, ynb.b) || vy5.a(e, ynb.e)) {
+                    oia d = e46Var.d();
                     d.getClass();
                     Iterator it = d.getAnnotations().iterator();
                     while (true) {
                         if (!it.hasNext()) {
-                            str = (String) bl2Var.d;
+                            str = (String) cl2Var.d;
                             break;
                         }
                         Annotation annotation = (Annotation) it.next();
-                        if (annotation instanceof n36) {
-                            str = ((n36) annotation).discriminator();
+                        if (annotation instanceof o36) {
+                            str = ((o36) annotation).discriminator();
                             break;
                         }
                     }
                     if (str != null) {
-                        String a = d46Var.d().a();
+                        String a = e46Var.d().a();
                         this.f = str;
                         this.g = a;
                     }
-                    d46Var.b(this, obj);
+                    e46Var.b(this, obj);
                 }
             } else if (ordinal != 2) {
-                throw new vr2();
+                throw new wr2();
             }
         }
         str = null;
         if (str != null) {
         }
-        d46Var.b(this, obj);
+        e46Var.b(this, obj);
     }
 
     public final void k(String str) {
         str.getClass();
-        ((e51) this.b).o(str);
+        ((f51) this.b).o(str);
     }
 
-    public final void l(uga ugaVar) {
-        ugaVar.getClass();
-        d1g d1gVar = (d1g) this.d;
-        e51 e51Var = (e51) this.b;
-        e51Var.b = false;
-        e51Var.m(d1gVar.b);
+    public final void l(oia oiaVar) {
+        oiaVar.getClass();
+        y4g y4gVar = (y4g) this.d;
+        f51 f51Var = (f51) this.b;
+        f51Var.b = false;
+        f51Var.m(y4gVar.b);
     }
 
     public final void m() {
@@ -280,36 +280,36 @@ public final class d50 {
         if (this.a) {
             return false;
         }
-        if (!((hx2) this.f).h && !z) {
+        if (!((jx2) this.f).h && !z) {
             return false;
         }
-        yv7 yv7Var = (yv7) this.e;
-        if (yv7Var != null) {
-            yv7Var.n((jx2) this.b, yv7.N);
+        ex7 ex7Var = (ex7) this.e;
+        if (ex7Var != null) {
+            ex7Var.n((lx2) this.b, ex7.N);
         }
         Handler handler = (Handler) this.c;
         if (handler != null) {
-            handler.removeCallbacks((va2) this.g);
+            handler.removeCallbacks((wa2) this.g);
         }
         this.a = true;
-        ix3 ix3Var = (ix3) this.d;
-        LaunchActivity launchActivity = (LaunchActivity) ix3Var.b;
-        Intent intent = (Intent) ix3Var.c;
+        jx3 jx3Var = (jx3) this.d;
+        LaunchActivity launchActivity = (LaunchActivity) jx3Var.b;
+        Intent intent = (Intent) jx3Var.c;
         String str = LaunchActivity.I1;
         launchActivity.W(intent, true, false, false, null, true, false);
         return true;
     }
 
-    public final boolean p(uga ugaVar) {
+    public final boolean p(oia oiaVar) {
         return false;
     }
 
-    public d50(e51 e51Var, m36 m36Var, d1g d1gVar, d50[] d50VarArr) {
-        this.b = e51Var;
-        this.c = m36Var;
-        this.d = d1gVar;
+    public d50(f51 f51Var, n36 n36Var, y4g y4gVar, d50[] d50VarArr) {
+        this.b = f51Var;
+        this.c = n36Var;
+        this.d = y4gVar;
         this.e = d50VarArr;
-        int ordinal = d1gVar.ordinal();
+        int ordinal = y4gVar.ordinal();
         if (d50VarArr != null) {
             d50 d50Var = d50VarArr[ordinal];
             if (d50Var == null && d50Var == this) {

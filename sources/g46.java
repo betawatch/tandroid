@@ -1,24 +1,20 @@
 // default package
 
-import android.os.Bundle;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class g46 {
+    public static final /* synthetic */ g46[] a = {new g46("PUBLIC", 0), new g46("PROTECTED", 1), new g46("INTERNAL", 2), new g46("PRIVATE", 3)};
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class g46 extends v71 {
-    public final /* synthetic */ zm3 f;
+    /* JADX INFO: Fake field, exist only in values array */
+    g46 EF5;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g46(Bundle bundle, zm3 zm3Var) {
-        super(bundle);
-        this.f = zm3Var;
+    public static g46 valueOf(String str) {
+        return (g46) Enum.valueOf(g46.class, str);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || z2) {
-            return;
-        }
-        this.f.removeSelfFromStack();
+    public static g46[] values() {
+        return (g46[]) a.clone();
     }
 }

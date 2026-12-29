@@ -1,40 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class w0h extends c4 {
-    public static final Parcelable.Creator<w0h> CREATOR = new urg((byte) 17);
-    public int a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public float f;
+public final class w0h implements s08 {
+    public static final w0h a = new w0h();
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        int i2 = this.a;
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        int i3 = this.b;
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(i3);
-        int i4 = this.c;
-        wwh.q(parcel, 4, 4);
-        parcel.writeInt(i4);
-        boolean z = this.d;
-        wwh.q(parcel, 5, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.e;
-        wwh.q(parcel, 6, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        float f = this.f;
-        wwh.q(parcel, 7, 4);
-        parcel.writeFloat(f);
-        wwh.s(parcel, r);
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

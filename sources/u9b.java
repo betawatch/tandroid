@@ -1,103 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class u9b extends LinearLayout implements tie {
-    public final TextView[] a;
-    public final TextView[] b;
-    public final TextView[] c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class u9b extends AnimatorListenerAdapter {
+    public final /* synthetic */ ye9 a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ hg6[] c;
+    public final /* synthetic */ boolean[] d;
+    public final /* synthetic */ RectF e;
+    public final /* synthetic */ d7b f;
+    public final /* synthetic */ cab h;
 
-    public u9b(Context context, int i) {
-        super(context);
-        int i2 = i << 1;
-        this.a = new TextView[i2];
-        this.b = new TextView[i2];
-        this.c = new TextView[i2];
-        setOrientation(1);
-        setPadding(nm.M(16.0f), 0, nm.M(16.0f), 0);
-        for (int i3 = 0; i3 < i; i3++) {
-            LinearLayout j = g59.j(context, 0);
-            for (int i4 = 0; i4 < 2; i4++) {
-                LinearLayout j2 = g59.j(context, 1);
-                LinearLayout j3 = g59.j(context, 0);
-                int i5 = (i3 << 1) + i4;
-                this.a[i5] = new TextView(context);
-                this.b[i5] = new TextView(context);
-                this.c[i5] = new TextView(context);
-                this.a[i5].setTypeface(nm.o());
-                this.a[i5].setTextSize(1, 17.0f);
-                this.c[i5].setTextSize(1, 13.0f);
-                this.c[i5].setGravity(3);
-                this.b[i5].setTextSize(1, 13.0f);
-                this.b[i5].setPadding(nm.M(4.0f), 0, 0, 0);
-                j3.addView(this.a[i5]);
-                j3.addView(this.b[i5]);
-                j2.addView(j3);
-                j2.addView(this.c[i5]);
-                j.addView(j2, nqh.l(1.0f, -1, -2));
-            }
-            addView(j, nqh.d(-1, -2.0f, 0, 0.0f, 0.0f, 0.0f, 16.0f));
+    public u9b(cab cabVar, ye9 ye9Var, View view, hg6[] hg6VarArr, boolean[] zArr, RectF rectF, d7b d7bVar) {
+        this.h = cabVar;
+        this.a = ye9Var;
+        this.b = view;
+        this.c = hg6VarArr;
+        this.d = zArr;
+        this.e = rectF;
+        this.f = d7bVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        x86 x86Var;
+        cab cabVar = this.h;
+        zc4 zc4Var = cabVar.D1;
+        zc4Var.setVisibility(4);
+        zc4Var.setPaused(true);
+        ye9 ye9Var = this.a;
+        if (ye9Var != null) {
+            ye9Var.k = true;
         }
-    }
-
-    public final void a(String str, int i, String str2, String str3) {
-        this.a[i].setText(str);
-        this.b[i].setText(str2);
-        this.c[i].setText(str3);
-        updateColors();
-    }
-
-    public void setData(w9b w9bVar) {
-        TextView[] textViewArr = this.a;
-        textViewArr[0].setText(w9bVar.b);
-        textViewArr[1].setText(w9bVar.f);
-        textViewArr[2].setText(w9bVar.j);
-        textViewArr[3].setText(w9bVar.n);
-        TextView[] textViewArr2 = this.b;
-        textViewArr2[0].setText(w9bVar.c);
-        textViewArr2[0].setTag(Integer.valueOf(w9bVar.d ? aje.r6 : aje.j7));
-        textViewArr2[1].setText(w9bVar.g);
-        textViewArr2[1].setTag(Integer.valueOf(w9bVar.h ? aje.r6 : aje.j7));
-        textViewArr2[2].setText(w9bVar.k);
-        textViewArr2[2].setTag(Integer.valueOf(w9bVar.l ? aje.r6 : aje.j7));
-        textViewArr2[3].setText(w9bVar.o);
-        textViewArr2[3].setTag(Integer.valueOf(w9bVar.p ? aje.r6 : aje.j7));
-        TextView[] textViewArr3 = this.c;
-        textViewArr3[0].setText(w9bVar.a);
-        textViewArr3[1].setText(w9bVar.e);
-        textViewArr3[2].setText(w9bVar.i);
-        textViewArr3[3].setText(w9bVar.m);
-        updateColors();
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        TextView[] textViewArr;
-        TextView[] textViewArr2;
-        TextView[] textViewArr3 = this.a;
-        if (textViewArr3 == null || (textViewArr = this.b) == null || (textViewArr2 = this.c) == null) {
+        View view = this.b;
+        if (view != null) {
+            view.invalidate();
+        }
+        hg6 hg6Var = this.c[0];
+        if (hg6Var != null) {
+            hg6Var.setDrawStar(true);
+        }
+        super/*dz0*/.C();
+        boolean[] zArr = this.d;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            RectF rectF = this.e;
+            LaunchActivity.b0(rectF.centerX(), rectF.centerY(), 1.5f);
+            try {
+                cabVar.c.performHapticFeedback(0, 1);
+            } catch (Exception unused) {
+            }
+            d7b d7bVar = this.f;
+            if (d7bVar != null) {
+                d7bVar.run();
+            }
+        }
+        LaunchActivity launchActivity = LaunchActivity.N1;
+        if (launchActivity == null || (x86Var = launchActivity.z0) == null) {
             return;
         }
-        for (int i = 0; i < textViewArr3.length; i++) {
-            TextView textView = textViewArr3[i];
-            int i2 = aje.A6;
-            textView.setTextColor(aje.v0(null, i2, false));
-            textViewArr2[i].setTextColor(aje.v0(null, aje.t6, false));
-            Integer num = (Integer) textViewArr[i].getTag();
-            if (num != null) {
-                textViewArr[i].setTextColor(aje.v0(null, num.intValue(), false));
-            } else {
-                textViewArr[i].setTextColor(aje.v0(null, i2, false));
-            }
-        }
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
+        x86Var.c(true);
     }
 }

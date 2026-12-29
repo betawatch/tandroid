@@ -12,7 +12,7 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class wn0 extends Drawable {
     public float a = 1.0f;
@@ -85,7 +85,7 @@ public final class wn0 extends Drawable {
             return;
         }
         if (drawable != null) {
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, yv7.d4, 31);
+            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ex7.d4, 31);
             drawable.setBounds(bounds);
             drawable.draw(canvas);
             if (tn0Var == null || !tn0Var.c()) {

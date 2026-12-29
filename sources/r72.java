@@ -1,32 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r72 implements Runnable {
+public final /* synthetic */ class r72 implements ubf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o82 b;
+    public final /* synthetic */ p82 b;
     public final /* synthetic */ int c;
 
-    public /* synthetic */ r72(o82 o82Var, int i, byte b) {
+    public /* synthetic */ r72(p82 p82Var, int i, byte b) {
         this.a = b;
-        this.b = o82Var;
+        this.b = p82Var;
         this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ubf
+    public final void a(Object obj) {
         byte b = this.a;
         int i = this.c;
-        o82 o82Var = this.b;
+        p82 p82Var = this.b;
         switch (b) {
             case 0:
-                o82Var.w0(i, null);
-                break;
-            case 1:
-                o82Var.s0(i);
+                p82Var.w0(i, (dr8) obj);
                 break;
             default:
-                o82Var.w0(i, null);
+                p82Var.w0(i, new ir8((String) obj));
                 break;
         }
     }

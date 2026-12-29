@@ -1,148 +1,93 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ht4 extends Drawable {
-    public static lob j;
-    public static final int[] k = {7322096, 16766590, 13338331, 9367192, 16749490, 16478047};
-    public static final SparseArray l;
-    public final lob a;
-    public LinearGradient b;
-    public int e;
-    public final Paint f;
-    public final Paint g;
-    public int[] h;
-    public final Matrix c = new Matrix();
-    public final ArrayList d = new ArrayList();
-    public int i = -1;
+public final class ht4 extends URLSpan {
+    public static final /* synthetic */ int e = 0;
+    public final String a;
+    public final TLRPC.TL_messageEntityFormattedDate b;
+    public final oke c;
+    public final boolean d;
 
-    static {
-        SparseArray sparseArray = new SparseArray();
-        l = sparseArray;
-        sparseArray.put(7322096, new int[]{-16687423, -11814913});
-        sparseArray.put(16766590, new int[]{-1419264, -9380});
-        sparseArray.put(13338331, new int[]{-6014789, -1737985});
-        sparseArray.put(9367192, new int[]{-15617007, -6823116});
-        sparseArray.put(16749490, new int[]{-1826470, -34407});
-        sparseArray.put(16478047, new int[]{-3795707, -36532});
+    public ht4(ht4 ht4Var, boolean z) {
+        super(ht4Var.a);
+        this.a = ht4Var.a;
+        this.b = ht4Var.b;
+        this.c = ht4Var.c;
+        this.d = z;
     }
 
-    public ht4(int i) {
-        lob lobVar = j;
-        if (lobVar == null) {
-            lobVar = mob.g(R.raw.topic_bubble, -1);
-            j = lobVar;
-        }
-        lob clone = lobVar.clone();
-        SparseArray sparseArray = clone.q;
-        this.a = clone;
-        ArrayList arrayList = clone.a;
-        arrayList.add(arrayList.get(0));
-        Paint paint = new Paint(1);
-        this.g = paint;
-        Paint paint2 = new Paint(1);
-        this.f = paint2;
-        paint2.setStrokeWidth(nm.M(1.0f));
-        paint2.setStyle(Paint.Style.STROKE);
-        sparseArray.put(1, paint);
-        sparseArray.put(2, paint2);
-        b(i);
-    }
-
-    public static int a(int i, int i2) {
-        return Math.abs(Color.blue(i) - Color.blue(i2)) + Math.abs(Color.green(i) - Color.green(i2)) + Math.abs(Color.red(i) - Color.red(i2));
-    }
-
-    public final void b(int i) {
-        int i2 = this.i;
-        if (i2 == i && i2 == -1) {
-            return;
-        }
-        this.i = i;
-        int[] iArr = k;
-        int a = a(iArr[0], i);
-        this.e = 0;
-        for (int i3 = 0; i3 < 6; i3++) {
-            int a2 = a(iArr[i3], i);
-            if (a2 < a) {
-                this.e = i3;
-                a = a2;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v0 */
+    /* JADX WARN: Type inference failed for: r4v1 */
+    /* JADX WARN: Type inference failed for: r4v2 */
+    /* JADX WARN: Type inference failed for: r4v3, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r4v4 */
+    /* JADX WARN: Type inference failed for: r4v5 */
+    public static CharSequence a(CharSequence charSequence, boolean z) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            ht4[] ht4VarArr = (ht4[]) spanned.getSpans(0, spanned.length(), ht4.class);
+            int length = ht4VarArr.length;
+            ?? r4 = 0;
+            int i = 0;
+            while (i < length) {
+                ht4 ht4Var = ht4VarArr[i];
+                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = ht4Var.b;
+                if (tL_messageEntityFormattedDate.flags != 0 && (ht4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
+                    if (r4 == 0) {
+                        charSequence = new SpannableStringBuilder(spanned);
+                        r4 = charSequence;
+                    }
+                    int spanStart = r4.getSpanStart(ht4Var);
+                    int spanEnd = r4.getSpanEnd(ht4Var);
+                    if (spanStart >= 0 && spanEnd >= spanStart) {
+                        String A = z ? fj6.A(ht4Var.b, System.currentTimeMillis(), Locale.getDefault(), false) : ht4Var.a;
+                        r4.removeSpan(ht4Var);
+                        r4.replace(spanStart, spanEnd, A);
+                        r4.setSpan(new ht4(ht4Var, z), spanStart, A.length() + spanStart, 33);
+                    }
+                }
+                i++;
+                r4 = r4;
             }
         }
-        int[] iArr2 = (int[]) l.get(iArr[this.e]);
-        int[] iArr3 = aje.I.o() ? new int[]{ro2.f(0.2f, iArr2[0], -1), ro2.f(0.2f, iArr2[1], -1)} : iArr2;
-        this.h = iArr3;
-        Paint paint = new Paint(1);
-        LinearGradient linearGradient = new LinearGradient(0.0f, 100.0f, 0.0f, 0.0f, iArr3, (float[]) null, Shader.TileMode.CLAMP);
-        this.b = linearGradient;
-        linearGradient.setLocalMatrix(this.c);
-        paint.setShader(this.b);
-        this.a.q.put(0, paint);
-        this.g.setColor(ro2.f(0.1f, iArr3[1], -1));
-        this.f.setColor(ro2.f(0.1f, iArr3[0], -16777216));
+        return charSequence;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Matrix matrix = this.c;
-        matrix.reset();
-        matrix.setScale(1.0f, getBounds().height() / 100.0f);
-        this.b.setLocalMatrix(matrix);
-        Rect bounds = getBounds();
-        lob lobVar = this.a;
-        lobVar.setBounds(bounds);
-        lobVar.draw(canvas);
+    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
+        return a(spannableStringBuilder, false);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return nm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return nm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            ((View) arrayList.get(i)).invalidate();
-            i++;
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        oke okeVar = this.c;
+        if (okeVar != null) {
+            okeVar.a(textPaint);
         }
+        textPaint.setUnderlineText(i == color);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
+    public ht4(String str, oke okeVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
+        super(str);
+        this.a = str;
+        this.b = tL_messageEntityFormattedDate;
+        this.c = okeVar;
+        this.d = false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
     }
 }

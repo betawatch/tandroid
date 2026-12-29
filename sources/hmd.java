@@ -1,30 +1,26 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class hmd extends TLMethod {
-    public String hash;
-    public lxb settings;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return r5d.a(inputSerializedData, i, z);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class hmd {
+    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto == null) {
+            return null;
+        }
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (cls.isInstance(type)) {
+            return (TL_keyboard.ButtonTypeProto) cls.cast(type);
+        }
+        return null;
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.sendConfirmPhoneCode";
+    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        return c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) || c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(457157256);
-        outputSerializedData.writeString(this.hash);
-        this.settings.serializeToStream(outputSerializedData);
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        return a(keyboardButtonProto, cls) != null;
     }
 }

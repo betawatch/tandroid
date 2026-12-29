@@ -2,7 +2,7 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 final class u implements av {
     private Context a;
@@ -22,7 +22,7 @@ final class u implements av {
         if (context != null) {
             return new w(context, null);
         }
-        vce.b(String.valueOf(Context.class.getCanonicalName()).concat(" must be set"));
+        rfe.b(String.valueOf(Context.class.getCanonicalName()).concat(" must be set"));
         return null;
     }
 

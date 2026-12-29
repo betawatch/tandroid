@@ -64,9 +64,9 @@ import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 import org.telegram.ui.web.BotWebViewContainer$WebViewProxy;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class hx0 extends FrameLayout implements uv7, tie {
+public abstract class hx0 extends FrameLayout implements ax7, rle {
     public static boolean U0 = true;
     public static int V0;
     public static HashMap W0;
@@ -82,7 +82,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     public int I;
     public boolean I0;
     public String J;
-    public zwf J0;
+    public t0g J0;
     public String K;
     public String K0;
     public int L;
@@ -90,7 +90,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     public int M;
     public int M0;
     public String N;
-    public ex0 N0;
+    public fx0 N0;
     public String O;
     public final sv0 O0;
     public String P;
@@ -102,19 +102,19 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     public boolean S;
     public final int S0;
     public long T;
-    public a8f T0;
+    public rbf T0;
     public long U;
     public boolean V;
     public boolean W;
-    public cx0 a;
+    public dx0 a;
     public boolean a0;
     public String b;
-    public qzc b0;
-    public kw0 c;
-    public jy6 c0;
+    public k2d b0;
+    public lw0 c;
+    public qz6 c0;
     public gx0 d;
     public Activity d0;
-    public final wie e;
+    public final ule e;
     public boolean e0;
     public final TextView f;
     public String f0;
@@ -123,15 +123,15 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     public int h0;
     public long i0;
     public long j0;
-    public xb1 k0;
+    public yb1 k0;
     public boolean l0;
     public String m0;
-    public final uf1 n;
+    public final vf1 n;
     public qq0 n0;
     public ps0 o0;
     public ir0 p0;
     public fv0 q0;
-    public lob r;
+    public tqb r;
     public fv0 r0;
     public final od0 s;
     public final boolean s0;
@@ -140,26 +140,26 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     public BotWebViewContainer$BotWebViewProxy v0;
     public boolean w;
     public long w0;
-    public ov2 x;
+    public pv2 x;
     public boolean x0;
     public ValueCallback y;
     public BotWebViewContainer$WebViewProxy y0;
-    public cx0 z0;
+    public dx0 z0;
 
-    public hx0(int i, wie wieVar, Context context, boolean z) {
+    public hx0(int i, ule uleVar, Context context, boolean z) {
         super(context);
-        uf1 uf1Var = new uf1();
-        this.n = uf1Var;
-        int i2 = aje.xi;
+        vf1 vf1Var = new vf1();
+        this.n = vf1Var;
+        int i2 = yle.xi;
         this.H = h(i2);
-        int i3 = aje.Bi;
+        int i3 = yle.Bi;
         this.I = h(i3);
         this.J = "";
         this.L = h(i2);
         this.M = h(i3);
         this.N = "";
         this.O = "";
-        this.Q = b6f.w0;
+        this.Q = t9f.w0;
         this.E0 = -1;
         this.L0 = new Rect(0, 0, 0, 0);
         this.M0 = 0;
@@ -170,36 +170,36 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         V0 = i4 + 1;
         this.S0 = i4;
         this.s0 = z;
-        this.e = wieVar;
+        this.e = uleVar;
         e("created new webview container");
         if (context instanceof Activity) {
             this.d0 = (Activity) context;
         }
-        uf1Var.k = false;
-        uf1Var.b(i, yv7.i2);
+        vf1Var.k = false;
+        vf1Var.b(i, ex7.i2);
         od0 od0Var = new od0(this, context);
         this.s = od0Var;
-        int h = h(aje.tj);
+        int h = h(yle.tj);
         this.t0 = h;
         od0Var.setColorFilter(new PorterDuffColorFilter(h, PorterDuff.Mode.SRC_IN));
         od0Var.getImageReceiver().V0 = true;
-        addView(od0Var, nqh.e(-1, -2, 48));
+        addView(od0Var, euh.e(-1, -2, 48));
         TextView textView = new TextView(context);
         this.f = textView;
-        textView.setText(ki6.M0(2131752856, null));
-        cke.X(textView, aje.s6, wieVar);
+        textView.setText(fj6.M0(2131752856, null));
+        ane.X(textView, yle.s6, uleVar);
         textView.setTextSize(1, 15.0f);
         textView.setGravity(17);
         textView.setVisibility(8);
         int M = nm.M(16.0f);
         textView.setPadding(M, M, M, M);
-        addView(textView, nqh.e(-1, -2, 17));
+        addView(textView, euh.e(-1, -2, 17));
         setFocusable(false);
     }
 
     public static WebResourceResponse K(String str, String str2, Map map) {
         try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(e21.x(Uri.parse(str2), "https", null, Q(nm.L0(str2, false)), null)).openConnection();
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(f21.x(Uri.parse(str2), "https", null, Q(nm.L0(str2, false)), null)).openConnection();
             httpURLConnection.setRequestMethod(str);
             if (map != null) {
                 for (Map.Entry entry : map.entrySet()) {
@@ -209,7 +209,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             httpURLConnection.connect();
             return new WebResourceResponse(httpURLConnection.getContentType().split(";", 2)[0], httpURLConnection.getContentEncoding(), httpURLConnection.getInputStream());
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return null;
         }
     }
@@ -218,7 +218,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         try {
             str = IDN.toASCII(str, 1);
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
         String[] split = str.split("\\.");
         StringBuilder sb = new StringBuilder();
@@ -229,7 +229,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             sb.append(split[i].replaceAll("\\-", "-h"));
         }
         sb.append(".");
-        sb.append((String) gj7.w1(b6f.w0).r4.J2.g);
+        sb.append((String) mk7.w1(t9f.w0).r4.L2.g);
         return sb.toString();
     }
 
@@ -252,7 +252,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             W0 = hashMap;
         }
         hashMap.put(Q, L0);
-        return e21.x(Uri.parse(str), "https", null, Q, null);
+        return f21.x(Uri.parse(str), "https", null, Q, null);
     }
 
     public static String i(String str) {
@@ -262,7 +262,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             String host = parse.getHost();
             int port = parse.getPort();
             if (scheme != null && host != null) {
-                StringBuilder p = vs8.p(scheme, "://", host);
+                StringBuilder p = nu8.p(scheme, "://", host);
                 if (port != -1 && ((!scheme.equalsIgnoreCase("http") || port != 80) && (!scheme.equalsIgnoreCase("https") || port != 443))) {
                     p.append(":");
                     p.append(port);
@@ -297,8 +297,8 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             return str;
         }
         StringBuilder sb = new StringBuilder(".");
-        sb.append((String) gj7.w1(b6f.w0).r4.J2.g);
-        return (!L0.endsWith(sb.toString()) || (str2 = (String) W0.get(L0)) == null) ? str : e21.x(Uri.parse(str), "tonsite", null, str2, null);
+        sb.append((String) mk7.w1(t9f.w0).r4.L2.g);
+        return (!L0.endsWith(sb.toString()) || (str2 = (String) W0.get(L0)) == null) ? str : f21.x(Uri.parse(str), "tonsite", null, str2, null);
     }
 
     private void setupFlickerParams(boolean z) {
@@ -317,15 +317,15 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         od0Var.requestLayout();
     }
 
-    private void setupWebView(cx0 cx0Var) {
-        V(cx0Var, null);
+    private void setupWebView(dx0 dx0Var) {
+        V(dx0Var, null);
     }
 
-    public static void t(int i, cx0 cx0Var, ex0 ex0Var, String str, JSONObject jSONObject) {
-        if (cx0Var == null) {
+    public static void t(int i, dx0 dx0Var, fx0 fx0Var, String str, JSONObject jSONObject) {
+        if (dx0Var == null) {
             return;
         }
-        yv7.f(i).d(new cf7(cx0Var, ex0Var, str, jSONObject, (byte) 15));
+        ex7.f(i).d(new jg7(dx0Var, fx0Var, str, jSONObject, (byte) 15));
     }
 
     public static JSONObject x(Object obj, String str) {
@@ -388,18 +388,18 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void C(BotWebViewContainer$BotWebViewProxy botWebViewContainer$BotWebViewProxy, final ex0 ex0Var, String str, String str2) {
+    public final void C(BotWebViewContainer$BotWebViewProxy botWebViewContainer$BotWebViewProxy, final fx0 fx0Var, String str, String str2) {
         char c;
         int i;
-        xb1 xb1Var;
+        yb1 yb1Var;
         final hx0 hx0Var;
-        final ex0 ex0Var2;
+        final fx0 fx0Var2;
         TextView textView;
         TextView textView2;
         TextView textView3;
         long j;
         int i2;
-        qzc qzcVar;
+        k2d k2dVar;
         JSONObject c2;
         long j2;
         fv0 fv0Var;
@@ -432,7 +432,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 e("onEventReceived " + str + ": no webview or delegate!");
                 return;
             }
-            if (!m(ex0Var)) {
+            if (!m(fx0Var)) {
                 e("onEventReceived ignore " + str + " after document change");
             }
             e("onEventReceived " + str);
@@ -893,7 +893,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             char c4 = c;
             sv0 sv0Var = this.O0;
             long j4 = 1000;
-            wie wieVar = this.e;
+            ule uleVar = this.e;
             nz0 nz0Var = null;
             String str11 = null;
             String str12 = null;
@@ -916,22 +916,22 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 case 0:
                     if (this.b0 != null) {
                         try {
-                            JSONObject c5 = twh.c(str2);
+                            JSONObject c5 = j0i.c(str2);
                             String string = c5.getString("req_id");
                             String string2 = c5.getString("method");
                             String obj = c5.get("params").toString();
                             int i3 = this.Q;
-                            cx0 cx0Var = this.a;
-                            spd spdVar = new spd();
-                            spdVar.bot = gj7.w1(i3).s1(this.b0.id);
-                            spdVar.custom_method = string2;
-                            vxb vxbVar = new vxb();
-                            spdVar.params = vxbVar;
-                            vxbVar.data = obj;
-                            ConnectionsManager.getInstance(i3).sendRequest(spdVar, new vv0((KeyEvent.Callback) this, (Object) string, i3, (Object) cx0Var, (Object) ex0Var, (byte) 0));
+                            dx0 dx0Var = this.a;
+                            nsd nsdVar = new nsd();
+                            nsdVar.bot = mk7.w1(i3).s1(this.b0.id);
+                            nsdVar.custom_method = string2;
+                            d0c d0cVar = new d0c();
+                            nsdVar.params = d0cVar;
+                            d0cVar.data = obj;
+                            ConnectionsManager.getInstance(i3).sendRequest(nsdVar, new vv0((KeyEvent.Callback) this, (Object) string, i3, (Object) dx0Var, (Object) fx0Var, (byte) 0));
                             break;
                         } catch (Exception e) {
-                            tg4.f(e);
+                            ug4.f(e);
                             if (e instanceof JSONException) {
                                 g("JSON Parse error");
                                 return;
@@ -943,25 +943,25 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     }
                     break;
                 case 1:
-                    if (this.l0 && (xb1Var = this.k0) != null) {
-                        xb1Var.dismiss();
+                    if (this.l0 && (yb1Var = this.k0) != null) {
+                        yb1Var.dismiss();
                         break;
                     }
                     break;
                 case 2:
-                    s(ex0Var);
+                    s(fx0Var);
                     break;
                 case 3:
                     try {
-                        JSONObject c6 = twh.c(str2);
+                        JSONObject c6 = j0i.c(str2);
                         Uri parse = Uri.parse(c6.optString("url"));
                         String optString = c6.optString("try_browser");
-                        if (gj7.w1(this.Q).P3 != null && gj7.w1(this.Q).P3.contains(parse.getScheme())) {
+                        if (mk7.w1(this.Q).P3 != null && mk7.w1(this.Q).P3.contains(parse.getScheme())) {
                             E(parse, optString, c6.optBoolean("try_instant_view"), true, false);
                             break;
                         }
                     } catch (Exception e2) {
-                        tg4.f(e2);
+                        ug4.f(e2);
                         return;
                     }
                     break;
@@ -971,24 +971,24 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                             this.p0 = ir0.c(getContext(), this.Q, this.b0.id);
                         }
                         try {
-                            JSONObject c7 = twh.c(str2);
+                            JSONObject c7 = j0i.c(str2);
                             String string3 = c7.getString("url");
                             String string4 = c7.getString("file_name");
                             if (this.p0.d(string3) != null) {
                                 this.p0.b(string3, string4);
-                                u(ex0Var, "file_download_requested", x("downloading", "status"));
+                                u(fx0Var, "file_download_requested", x("downloading", "status"));
                                 break;
                             } else {
-                                fpd fpdVar = new fpd();
-                                fpdVar.bot = gj7.w1(this.Q).u1(this.b0);
-                                fpdVar.file_name = string4;
-                                fpdVar.url = string3;
-                                ConnectionsManager.getInstance(this.Q).sendRequest(fpdVar, new rv0((Object) this, (Object) ex0Var, (Object) string3, (Object) string4, (byte) 0));
+                                asd asdVar = new asd();
+                                asdVar.bot = mk7.w1(this.Q).u1(this.b0);
+                                asdVar.file_name = string4;
+                                asdVar.url = string3;
+                                ConnectionsManager.getInstance(this.Q).sendRequest(asdVar, new rv0((Object) this, (Object) fx0Var, (Object) string3, (Object) string4, (byte) 0));
                                 break;
                             }
                         } catch (Exception e3) {
-                            tg4.f(e3);
-                            u(ex0Var, "file_download_requested", x("cancelled", "status"));
+                            ug4.f(e3);
+                            u(fx0Var, "file_download_requested", x("cancelled", "status"));
                             return;
                         }
                     }
@@ -1006,7 +1006,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                 }
                             }
                             if (System.currentTimeMillis() - this.j0 > 3000) {
-                                JSONObject c8 = twh.c(str2);
+                                JSONObject c8 = j0i.c(str2);
                                 String optString2 = c8.optString("title", null);
                                 String string5 = c8.getString("message");
                                 JSONArray jSONArray = c8.getJSONArray("buttons");
@@ -1015,14 +1015,14 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                 alertDialog$Builder.f(string5);
                                 ArrayList arrayList = new ArrayList();
                                 for (int i5 = 0; i5 < jSONArray.length(); i5++) {
-                                    arrayList.add(new dx0(jSONArray.getJSONObject(i5)));
+                                    arrayList.add(new ex0(jSONArray.getJSONObject(i5)));
                                 }
                                 if (arrayList.size() <= 3) {
                                     final AtomicBoolean atomicBoolean = new AtomicBoolean();
                                     if (arrayList.size() >= 1) {
-                                        final dx0 dx0Var = (dx0) arrayList.get(0);
+                                        final ex0 ex0Var = (ex0) arrayList.get(0);
                                         final byte b2 = 0;
-                                        alertDialog$Builder.j(dx0Var.b, new re(this) { // from class: ov0
+                                        alertDialog$Builder.j(ex0Var.b, new re(this) { // from class: ov0
                                             public final /* synthetic */ hx0 b;
 
                                             {
@@ -1033,50 +1033,50 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                             public final void u(ze zeVar, int i6) {
                                                 byte b3 = b2;
                                                 AtomicBoolean atomicBoolean2 = atomicBoolean;
-                                                dx0 dx0Var2 = dx0Var;
-                                                ex0 ex0Var3 = ex0Var;
+                                                ex0 ex0Var2 = ex0Var;
+                                                fx0 fx0Var3 = fx0Var;
                                                 hx0 hx0Var2 = this.b;
                                                 switch (b3) {
                                                     case 0:
                                                         zeVar.dismiss();
                                                         try {
                                                             hx0Var2.T = System.currentTimeMillis();
-                                                            hx0Var2.u(ex0Var3, "popup_closed", new JSONObject().put("button_id", dx0Var2.a));
+                                                            hx0Var2.u(fx0Var3, "popup_closed", new JSONObject().put("button_id", ex0Var2.a));
                                                             atomicBoolean2.set(true);
                                                             break;
                                                         } catch (JSONException e4) {
-                                                            tg4.g(e4, true);
+                                                            ug4.g(e4, true);
                                                             return;
                                                         }
                                                     case 1:
                                                         zeVar.dismiss();
                                                         try {
                                                             hx0Var2.T = System.currentTimeMillis();
-                                                            hx0Var2.u(ex0Var3, "popup_closed", new JSONObject().put("button_id", dx0Var2.a));
+                                                            hx0Var2.u(fx0Var3, "popup_closed", new JSONObject().put("button_id", ex0Var2.a));
                                                             atomicBoolean2.set(true);
                                                             break;
                                                         } catch (JSONException e5) {
-                                                            tg4.g(e5, true);
+                                                            ug4.g(e5, true);
                                                             return;
                                                         }
                                                     default:
                                                         zeVar.dismiss();
                                                         try {
                                                             hx0Var2.T = System.currentTimeMillis();
-                                                            hx0Var2.u(ex0Var3, "popup_closed", new JSONObject().put("button_id", dx0Var2.a));
+                                                            hx0Var2.u(fx0Var3, "popup_closed", new JSONObject().put("button_id", ex0Var2.a));
                                                             atomicBoolean2.set(true);
                                                             break;
                                                         } catch (JSONException e6) {
-                                                            tg4.g(e6, true);
+                                                            ug4.g(e6, true);
                                                         }
                                                 }
                                             }
                                         });
                                     }
                                     if (arrayList.size() >= 2) {
-                                        final dx0 dx0Var2 = (dx0) arrayList.get(1);
+                                        final ex0 ex0Var2 = (ex0) arrayList.get(1);
                                         final byte b3 = 1;
-                                        alertDialog$Builder.g(dx0Var2.b, new re(this) { // from class: ov0
+                                        alertDialog$Builder.g(ex0Var2.b, new re(this) { // from class: ov0
                                             public final /* synthetic */ hx0 b;
 
                                             {
@@ -1087,52 +1087,52 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                             public final void u(ze zeVar, int i6) {
                                                 byte b32 = b3;
                                                 AtomicBoolean atomicBoolean2 = atomicBoolean;
-                                                dx0 dx0Var22 = dx0Var2;
-                                                ex0 ex0Var3 = ex0Var;
+                                                ex0 ex0Var22 = ex0Var2;
+                                                fx0 fx0Var3 = fx0Var;
                                                 hx0 hx0Var2 = this.b;
                                                 switch (b32) {
                                                     case 0:
                                                         zeVar.dismiss();
                                                         try {
                                                             hx0Var2.T = System.currentTimeMillis();
-                                                            hx0Var2.u(ex0Var3, "popup_closed", new JSONObject().put("button_id", dx0Var22.a));
+                                                            hx0Var2.u(fx0Var3, "popup_closed", new JSONObject().put("button_id", ex0Var22.a));
                                                             atomicBoolean2.set(true);
                                                             break;
                                                         } catch (JSONException e4) {
-                                                            tg4.g(e4, true);
+                                                            ug4.g(e4, true);
                                                             return;
                                                         }
                                                     case 1:
                                                         zeVar.dismiss();
                                                         try {
                                                             hx0Var2.T = System.currentTimeMillis();
-                                                            hx0Var2.u(ex0Var3, "popup_closed", new JSONObject().put("button_id", dx0Var22.a));
+                                                            hx0Var2.u(fx0Var3, "popup_closed", new JSONObject().put("button_id", ex0Var22.a));
                                                             atomicBoolean2.set(true);
                                                             break;
                                                         } catch (JSONException e5) {
-                                                            tg4.g(e5, true);
+                                                            ug4.g(e5, true);
                                                             return;
                                                         }
                                                     default:
                                                         zeVar.dismiss();
                                                         try {
                                                             hx0Var2.T = System.currentTimeMillis();
-                                                            hx0Var2.u(ex0Var3, "popup_closed", new JSONObject().put("button_id", dx0Var22.a));
+                                                            hx0Var2.u(fx0Var3, "popup_closed", new JSONObject().put("button_id", ex0Var22.a));
                                                             atomicBoolean2.set(true);
                                                             break;
                                                         } catch (JSONException e6) {
-                                                            tg4.g(e6, true);
+                                                            ug4.g(e6, true);
                                                         }
                                                 }
                                             }
                                         });
                                     }
                                     if (arrayList.size() == 3) {
-                                        final dx0 dx0Var3 = (dx0) arrayList.get(2);
+                                        final ex0 ex0Var3 = (ex0) arrayList.get(2);
                                         final byte b4 = 2;
                                         hx0Var = this;
-                                        ex0Var2 = ex0Var;
-                                        alertDialog$Builder.h(dx0Var3.b, new re(hx0Var) { // from class: ov0
+                                        fx0Var2 = fx0Var;
+                                        alertDialog$Builder.h(ex0Var3.b, new re(hx0Var) { // from class: ov0
                                             public final /* synthetic */ hx0 b;
 
                                             {
@@ -1143,67 +1143,67 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                             public final void u(ze zeVar, int i6) {
                                                 byte b32 = b4;
                                                 AtomicBoolean atomicBoolean2 = atomicBoolean;
-                                                dx0 dx0Var22 = dx0Var3;
-                                                ex0 ex0Var3 = ex0Var2;
+                                                ex0 ex0Var22 = ex0Var3;
+                                                fx0 fx0Var3 = fx0Var2;
                                                 hx0 hx0Var2 = this.b;
                                                 switch (b32) {
                                                     case 0:
                                                         zeVar.dismiss();
                                                         try {
                                                             hx0Var2.T = System.currentTimeMillis();
-                                                            hx0Var2.u(ex0Var3, "popup_closed", new JSONObject().put("button_id", dx0Var22.a));
+                                                            hx0Var2.u(fx0Var3, "popup_closed", new JSONObject().put("button_id", ex0Var22.a));
                                                             atomicBoolean2.set(true);
                                                             break;
                                                         } catch (JSONException e4) {
-                                                            tg4.g(e4, true);
+                                                            ug4.g(e4, true);
                                                             return;
                                                         }
                                                     case 1:
                                                         zeVar.dismiss();
                                                         try {
                                                             hx0Var2.T = System.currentTimeMillis();
-                                                            hx0Var2.u(ex0Var3, "popup_closed", new JSONObject().put("button_id", dx0Var22.a));
+                                                            hx0Var2.u(fx0Var3, "popup_closed", new JSONObject().put("button_id", ex0Var22.a));
                                                             atomicBoolean2.set(true);
                                                             break;
                                                         } catch (JSONException e5) {
-                                                            tg4.g(e5, true);
+                                                            ug4.g(e5, true);
                                                             return;
                                                         }
                                                     default:
                                                         zeVar.dismiss();
                                                         try {
                                                             hx0Var2.T = System.currentTimeMillis();
-                                                            hx0Var2.u(ex0Var3, "popup_closed", new JSONObject().put("button_id", dx0Var22.a));
+                                                            hx0Var2.u(fx0Var3, "popup_closed", new JSONObject().put("button_id", ex0Var22.a));
                                                             atomicBoolean2.set(true);
                                                             break;
                                                         } catch (JSONException e6) {
-                                                            tg4.g(e6, true);
+                                                            ug4.g(e6, true);
                                                         }
                                                 }
                                             }
                                         });
                                     } else {
                                         hx0Var = this;
-                                        ex0Var2 = ex0Var;
+                                        fx0Var2 = fx0Var;
                                     }
-                                    alertDialog$Builder.i(new ug(hx0Var, atomicBoolean, ex0Var2, (byte) 4));
+                                    alertDialog$Builder.i(new ug(hx0Var, atomicBoolean, fx0Var2, (byte) 4));
                                     hx0Var.g0 = alertDialog$Builder.o();
                                     if (arrayList.size() >= 1) {
-                                        dx0 dx0Var4 = (dx0) arrayList.get(0);
-                                        if (dx0Var4.c >= 0 && (textView3 = (TextView) hx0Var.g0.d(-1)) != null) {
-                                            textView3.setTextColor(hx0Var.h(dx0Var4.c));
+                                        ex0 ex0Var4 = (ex0) arrayList.get(0);
+                                        if (ex0Var4.c >= 0 && (textView3 = (TextView) hx0Var.g0.d(-1)) != null) {
+                                            textView3.setTextColor(hx0Var.h(ex0Var4.c));
                                         }
                                     }
                                     if (arrayList.size() >= 2) {
-                                        dx0 dx0Var5 = (dx0) arrayList.get(1);
-                                        if (dx0Var5.c >= 0 && (textView2 = (TextView) hx0Var.g0.d(-2)) != null) {
-                                            textView2.setTextColor(hx0Var.h(dx0Var5.c));
+                                        ex0 ex0Var5 = (ex0) arrayList.get(1);
+                                        if (ex0Var5.c >= 0 && (textView2 = (TextView) hx0Var.g0.d(-2)) != null) {
+                                            textView2.setTextColor(hx0Var.h(ex0Var5.c));
                                         }
                                     }
                                     if (arrayList.size() == 3) {
-                                        dx0 dx0Var6 = (dx0) arrayList.get(2);
-                                        if (dx0Var6.c >= 0 && (textView = (TextView) hx0Var.g0.d(-3)) != null) {
-                                            textView.setTextColor(hx0Var.h(dx0Var6.c));
+                                        ex0 ex0Var6 = (ex0) arrayList.get(2);
+                                        if (ex0Var6.c >= 0 && (textView = (TextView) hx0Var.g0.d(-3)) != null) {
+                                            textView.setTextColor(hx0Var.h(ex0Var6.c));
                                             break;
                                         }
                                     }
@@ -1211,34 +1211,34 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                             }
                         }
                     } catch (JSONException e4) {
-                        tg4.f(e4);
+                        ug4.f(e4);
                         return;
                     }
                     break;
                 case 6:
                     try {
-                        String optString3 = twh.c(str2).optString("slug");
+                        String optString3 = j0i.c(str2).optString("slug");
                         if (this.f0 != null) {
                             D(optString3, "cancelled", true);
                             break;
                         } else {
                             this.f0 = optString3;
-                            q5e q5eVar = new q5e();
-                            r4c r4cVar = new r4c();
-                            r4cVar.slug = optString3;
-                            q5eVar.invoice = r4cVar;
-                            ConnectionsManager.getInstance(this.Q).sendRequest(q5eVar, new dp0((Object) this, (Object) optString3, (Object) r4cVar, (byte) 7));
+                            n8e n8eVar = new n8e();
+                            i7c i7cVar = new i7c();
+                            i7cVar.slug = optString3;
+                            n8eVar.invoice = i7cVar;
+                            ConnectionsManager.getInstance(this.Q).sendRequest(n8eVar, new dp0((Object) this, (Object) optString3, (Object) i7cVar, (byte) 7));
                             break;
                         }
                     } catch (JSONException e5) {
-                        tg4.f(e5);
+                        ug4.f(e5);
                         return;
                     }
                 case 7:
                     long j5 = 0;
                     if (this.b0 != null && System.currentTimeMillis() - this.T <= 10000) {
                         try {
-                            c2 = twh.c(str2);
+                            c2 = j0i.c(str2);
                             j = Long.parseLong(c2.getString("custom_emoji_id"));
                         } catch (Exception unused) {
                         }
@@ -1248,23 +1248,23 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                             j5 = j;
                             j = j5;
                             i2 = 0;
-                            qzcVar = this.b0;
-                            if (qzcVar != null) {
+                            k2dVar = this.b0;
+                            if (k2dVar != null) {
                             }
                         }
-                        qzcVar = this.b0;
-                        if (qzcVar != null) {
-                            u(ex0Var, "emoji_status_failed", x("UNKNOWN_ERROR", "error"));
+                        k2dVar = this.b0;
+                        if (k2dVar != null) {
+                            u(fx0Var, "emoji_status_failed", x("UNKNOWN_ERROR", "error"));
                             break;
                         } else {
-                            uka.f(this.Q, qzcVar, j, i2, new pv0(this, ex0Var, (byte) 4));
+                            pma.f(this.Q, k2dVar, j, i2, new pv0(this, fx0Var, (byte) 4));
                             break;
                         }
                     }
                     break;
                 case '\b':
                     try {
-                        JSONObject c9 = twh.c(str2);
+                        JSONObject c9 = j0i.c(str2);
                         boolean optBoolean = c9.optBoolean("is_active", false);
                         String trim = c9.optString("text", this.N).trim();
                         boolean z8 = c9.optBoolean("is_visible", false) && !TextUtils.isEmpty(trim);
@@ -1289,62 +1289,62 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         this.c.P(z8, optBoolean, trim, j2, parseColor, parseColor2, z9, z10, optString4);
                         break;
                     } catch (Exception e6) {
-                        tg4.f(e6);
+                        ug4.f(e6);
                         return;
                     }
                     break;
                 case '\t':
                     try {
-                        this.c.N(twh.c(str2).optBoolean("need_confirmation"));
+                        this.c.N(j0i.c(str2).optBoolean("need_confirmation"));
                         break;
                     } catch (JSONException e7) {
-                        tg4.f(e7);
+                        ug4.f(e7);
                         return;
                     }
                 case '\n':
                     try {
                         if (!this.l0 && this.d0 != null) {
-                            this.m0 = twh.c(str2).optString("text");
+                            this.m0 = j0i.c(str2).optString("text");
                             this.l0 = true;
                             if (this.d0.checkSelfPermission("android.permission.CAMERA") != 0) {
-                                yv7.e().a(new fw0(this, ex0Var, (byte) 0), yv7.m5);
+                                ex7.e().a(new fw0(this, fx0Var, (byte) 0), ex7.m5);
                                 this.d0.requestPermissions(new String[]{"android.permission.CAMERA"}, 5000);
                                 break;
                             } else {
                                 Activity activity = this.d0;
                                 if (activity != null) {
-                                    this.k0 = bc1.r0(activity, 3, new yu9((Object) this, (byte) 12));
+                                    this.k0 = cc1.r0(activity, 3, new sw9((Object) this, (byte) 12));
                                     break;
                                 }
                             }
                         }
                     } catch (JSONException e8) {
-                        tg4.f(e8);
+                        ug4.f(e8);
                         return;
                     }
                     break;
                 case 11:
                     if (!k(4)) {
                         final int i6 = this.Q;
-                        final cx0 cx0Var2 = this.a;
+                        final dx0 dx0Var2 = this.a;
                         final String[] strArr = {"cancelled"};
-                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getContext(), wieVar);
-                        alertDialog$Builder2.k(ki6.L0(2131744976));
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getContext(), uleVar);
+                        alertDialog$Builder2.k(fj6.L0(2131744943));
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                        String r = n6f.r(this.b0);
+                        String r = faf.r(this.b0);
                         if (TextUtils.isEmpty(r)) {
-                            spannableStringBuilder.append((CharSequence) nm.X2(ki6.L0(2131754022)));
+                            spannableStringBuilder.append((CharSequence) nm.X2(fj6.L0(2131754022)));
                         } else {
-                            spannableStringBuilder.append((CharSequence) nm.X2(ki6.Z(2131754019, r)));
+                            spannableStringBuilder.append((CharSequence) nm.X2(fj6.Z(2131754019, r)));
                         }
-                        boolean z11 = gj7.w1(this.Q).C0.indexOfKey(this.b0.id) >= 0;
+                        boolean z11 = mk7.w1(this.Q).C0.indexOfKey(this.b0.id) >= 0;
                         if (z11) {
                             spannableStringBuilder.append((CharSequence) "\n\n");
-                            spannableStringBuilder.append((CharSequence) ki6.L0(2131754021));
+                            spannableStringBuilder.append((CharSequence) fj6.L0(2131754021));
                         }
                         alertDialog$Builder2.f(spannableStringBuilder);
                         final boolean z12 = z11;
-                        alertDialog$Builder2.j(ki6.L0(2131745017), new re() { // from class: wv0
+                        alertDialog$Builder2.j(fj6.L0(2131744984), new re() { // from class: wv0
                             @Override // re
                             public final void u(ze zeVar, int i7) {
                                 strArr[0] = null;
@@ -1353,33 +1353,33 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                 int i8 = hx0Var2.Q;
                                 boolean z13 = z12;
                                 int i9 = i6;
-                                cx0 cx0Var3 = cx0Var2;
-                                ex0 ex0Var3 = ex0Var;
+                                dx0 dx0Var3 = dx0Var2;
+                                fx0 fx0Var3 = fx0Var;
                                 if (z13) {
-                                    gj7.w1(i8).A5(new qv6((Object) hx0Var2, i9, (Object) cx0Var3, (Object) ex0Var3, (byte) 8), hx0Var2.b0.id);
+                                    mk7.w1(i8).y5(new ww6((Object) hx0Var2, i9, (Object) dx0Var3, (Object) fx0Var3, (byte) 8), hx0Var2.b0.id);
                                     return;
                                 }
-                                vfa.B(i8).q0(tfa.b(b6f.h(hx0Var2.Q).f(), hx0Var2.b0.id, null, null, null, null, true, 0, 0));
+                                oha.B(i8).q0(mha.b(t9f.h(hx0Var2.Q).f(), hx0Var2.b0.id, null, null, null, null, true, 0, 0));
                                 try {
                                     JSONObject jSONObject = new JSONObject();
                                     jSONObject.put("status", "sent");
-                                    hx0.t(i9, cx0Var3, ex0Var3, "phone_requested", jSONObject);
+                                    hx0.t(i9, dx0Var3, fx0Var3, "phone_requested", jSONObject);
                                 } catch (Exception e9) {
-                                    tg4.g(e9, true);
+                                    ug4.g(e9, true);
                                 }
                             }
                         });
-                        alertDialog$Builder2.g(ki6.L0(2131752532), new pn0((byte) 8));
-                        W(4, alertDialog$Builder2.a, new xv0(strArr, i6, cx0Var2, ex0Var, (byte) 0));
+                        alertDialog$Builder2.g(fj6.L0(2131752532), new pn0((byte) 8));
+                        W(4, alertDialog$Builder2.a, new xv0(strArr, i6, dx0Var2, fx0Var, (byte) 0));
                         break;
                     } else {
                         try {
                             JSONObject jSONObject = new JSONObject();
                             jSONObject.put("status", "cancelled");
-                            u(ex0Var, "phone_requested", jSONObject);
+                            u(fx0Var, "phone_requested", jSONObject);
                             break;
                         } catch (Exception e9) {
-                            tg4.f(e9);
+                            ug4.f(e9);
                             return;
                         }
                     }
@@ -1392,13 +1392,13 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         if (fv0Var6 == null) {
                             getContext();
                             int i7 = this.Q;
-                            fv0 fv0Var7 = new fv0(i7, b6f.h(i7).e(), this.b0.id, true);
+                            fv0 fv0Var7 = new fv0(i7, t9f.h(i7).e(), this.b0.id, true);
                             this.r0 = fv0Var7;
                             fv0Var = fv0Var7;
                         } else {
                             fv0Var = fv0Var6;
                         }
-                        j(ex0Var, fv0Var, str2, "secure_storage_key_received", "secure_storage_failed");
+                        j(fx0Var, fv0Var, str2, "secure_storage_key_received", "secure_storage_failed");
                         break;
                     }
                     break;
@@ -1408,7 +1408,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         this.o0 = d;
                         d.f.add(sv0Var);
                     }
-                    this.N0 = ex0Var;
+                    this.N0 = fx0Var;
                     sv0Var.run();
                     break;
                 case 15:
@@ -1416,33 +1416,33 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         this.T = 0L;
                         e T = LaunchActivity.T();
                         if (T != null && T.getParentLayout() != null) {
-                            jr5 parentLayout = T.getParentLayout();
+                            lr5 parentLayout = T.getParentLayout();
                             T.presentFragment(ProfileActivity.m3(this.b0.id));
                             nm.k3(parentLayout, "botPermissionBiometry");
-                            kw0 kw0Var = this.c;
-                            if (kw0Var != null) {
-                                kw0Var.j();
+                            lw0 lw0Var = this.c;
+                            if (lw0Var != null) {
+                                lw0Var.j();
                                 break;
                             }
                         }
                     }
                     break;
                 case 16:
-                    l(!((getParent() instanceof o32) && ((o32) getParent()).c), true);
+                    l(!((getParent() instanceof p32) && ((p32) getParent()).c), true);
                     break;
                 case 17:
                     if (this.b0 != null && System.currentTimeMillis() - this.T <= 10000) {
-                        uka.a(this.Q, this.b0.id, new pv0(this, ex0Var, (byte) 0));
+                        pma.a(this.Q, this.b0.id, new pv0(this, fx0Var, (byte) 0));
                         break;
                     }
                     break;
                 case 18:
                     qt0 F0 = this.c.F0();
                     if (F0 == null || !F0.h()) {
-                        u(ex0Var, "device_orientation_failed", x("UNSUPPORTED", "error"));
+                        u(fx0Var, "device_orientation_failed", x("UNSUPPORTED", "error"));
                         break;
                     } else {
-                        u(ex0Var, "device_orientation_stopped", null);
+                        u(fx0Var, "device_orientation_stopped", null);
                         break;
                     }
                 case 19:
@@ -1451,13 +1451,13 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         if (fv0Var8 == null) {
                             getContext();
                             int i8 = this.Q;
-                            fv0 fv0Var9 = new fv0(i8, b6f.h(i8).e(), this.b0.id, false);
+                            fv0 fv0Var9 = new fv0(i8, t9f.h(i8).e(), this.b0.id, false);
                             this.q0 = fv0Var9;
                             fv0Var2 = fv0Var9;
                         } else {
                             fv0Var2 = fv0Var8;
                         }
-                        T(ex0Var, fv0Var2, str2, "device_storage_key_saved", "device_storage_failed");
+                        T(fx0Var, fv0Var2, str2, "device_storage_key_saved", "device_storage_failed");
                         break;
                     }
                     break;
@@ -1467,19 +1467,19 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         if (fv0Var10 == null) {
                             getContext();
                             int i9 = this.Q;
-                            fv0 fv0Var11 = new fv0(i9, b6f.h(i9).e(), this.b0.id, false);
+                            fv0 fv0Var11 = new fv0(i9, t9f.h(i9).e(), this.b0.id, false);
                             this.q0 = fv0Var11;
                             fv0Var3 = fv0Var11;
                         } else {
                             fv0Var3 = fv0Var10;
                         }
-                        j(ex0Var, fv0Var3, str2, "device_storage_key_received", "device_storage_failed");
+                        j(fx0Var, fv0Var3, str2, "device_storage_key_received", "device_storage_failed");
                         break;
                     }
                     break;
                 case 21:
                     try {
-                        str3 = twh.c(str2).getString("reason");
+                        str3 = j0i.c(str2).getString("reason");
                     } catch (Exception unused4) {
                         str3 = null;
                     }
@@ -1487,16 +1487,16 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     qq0 qq0Var = this.n0;
                     if (qq0Var != null) {
                         if (qq0Var.e) {
-                            qq0Var.h(str3, true, null, new mq0(qq0Var, new pv0(this, ex0Var, (byte) 3), (byte) 0));
+                            qq0Var.h(str3, true, null, new mq0(qq0Var, new pv0(this, fx0Var, (byte) 3), (byte) 0));
                             break;
                         } else {
                             try {
                                 JSONObject jSONObject2 = new JSONObject();
                                 jSONObject2.put("status", "failed");
-                                u(ex0Var, "biometry_auth_requested", jSONObject2);
+                                u(fx0Var, "biometry_auth_requested", jSONObject2);
                                 break;
                             } catch (Exception e10) {
-                                tg4.f(e10);
+                                ug4.f(e10);
                                 return;
                             }
                         }
@@ -1504,26 +1504,26 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     break;
                 case 22:
                     try {
-                        z = twh.c(str2).getBoolean("locked");
+                        z = j0i.c(str2).getBoolean("locked");
                     } catch (Exception unused5) {
                         z = false;
                     }
-                    kw0 kw0Var2 = this.c;
-                    if (kw0Var2 != null) {
-                        kw0Var2.Y(z);
+                    lw0 lw0Var2 = this.c;
+                    if (lw0Var2 != null) {
+                        lw0Var2.Z(z);
                         break;
                     }
                     break;
                 case 23:
                     try {
-                        JSONArray b5 = twh.b(str2);
+                        JSONArray b5 = j0i.b(str2);
                         z2 = b5.optBoolean(0, true);
                         try {
                             z3 = b5.optBoolean(1, true);
                         } catch (Exception unused6) {
                             z3 = true;
                             e("allowScroll " + z2 + " " + z3);
-                            if (!(getParent() instanceof o32)) {
+                            if (!(getParent() instanceof p32)) {
                                 return;
                             }
                         }
@@ -1531,13 +1531,13 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         z2 = true;
                     }
                     e("allowScroll " + z2 + " " + z3);
-                    if (!(getParent() instanceof o32)) {
-                        ((o32) getParent()).a(z2, z3);
+                    if (!(getParent() instanceof p32)) {
+                        ((p32) getParent()).a(z2, z3);
                         break;
                     }
                 case 24:
                     try {
-                        JSONObject c10 = twh.c(str2);
+                        JSONObject c10 = j0i.c(str2);
                         String optString5 = c10.optString("path_full");
                         boolean optBoolean2 = c10.optBoolean("force_request", false);
                         if (optString5.startsWith("/")) {
@@ -1546,7 +1546,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         E(Uri.parse("https://t.me/".concat(optString5)), null, false, true, optBoolean2);
                         break;
                     } catch (JSONException e11) {
-                        tg4.f(e11);
+                        ug4.f(e11);
                         return;
                     }
                 case 25:
@@ -1555,11 +1555,11 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         if (fv0Var12 == null) {
                             getContext();
                             int i10 = this.Q;
-                            fv0 fv0Var13 = new fv0(i10, b6f.h(i10).e(), this.b0.id, true);
+                            fv0 fv0Var13 = new fv0(i10, t9f.h(i10).e(), this.b0.id, true);
                             this.r0 = fv0Var13;
                             fv0Var12 = fv0Var13;
                         }
-                        P(ex0Var, fv0Var12, str2);
+                        P(fx0Var, fv0Var12, str2);
                         break;
                     }
                     break;
@@ -1568,7 +1568,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         this.T = 0L;
                         this.U = System.currentTimeMillis();
                         try {
-                            c3 = twh.c(str2);
+                            c3 = j0i.c(str2);
                             str4 = c3.optString("media_url");
                         } catch (Exception e12) {
                             e = e12;
@@ -1585,7 +1585,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                         str9 = optJSONObject.optString("name");
                                     } catch (Exception e13) {
                                         e = e13;
-                                        tg4.f(e);
+                                        ug4.f(e);
                                         str7 = null;
                                         str8 = str4;
                                         if (str8 != null) {
@@ -1604,7 +1604,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                             e = e15;
                             str5 = null;
                             str6 = str5;
-                            tg4.f(e);
+                            ug4.f(e);
                             str7 = null;
                             str8 = str4;
                             if (str8 != null) {
@@ -1613,13 +1613,13 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         }
                         str8 = str4;
                         if (str8 != null) {
-                            if (gj7.w1(this.Q).r5()) {
+                            if (mk7.w1(this.Q).p5()) {
                                 ze zeVar = new ze(this.d0);
                                 new HttpGetFileTask(new yv0(this, zeVar, str5, str6, str7, (byte) 1), null).execute(str8);
                                 zeVar.r(250L);
                                 break;
                             } else {
-                                new lt8((e) new hw0(this), 14, true).show();
+                                new dv8((e) new hw0(this), 14, true).show();
                                 break;
                             }
                         }
@@ -1632,14 +1632,14 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                             this.o0 = d2;
                             d2.f.add(sv0Var);
                         }
-                        this.N0 = ex0Var;
+                        this.N0 = fx0Var;
                         boolean f = this.o0.f();
                         ps0 ps0Var = this.o0;
                         if (f) {
-                            ps0Var.i(new qv0(this, ex0Var, (byte) 0));
+                            ps0Var.i(new qv0(this, fx0Var, (byte) 0));
                             break;
                         } else {
-                            ps0Var.h(new pv0(this, ex0Var, (byte) 1));
+                            ps0Var.h(new pv0(this, fx0Var, (byte) 1));
                             break;
                         }
                     }
@@ -1647,26 +1647,26 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 case 28:
                     qt0 F02 = this.c.F0();
                     try {
-                        j4 = twh.c(str2).getLong("refresh_rate");
+                        j4 = j0i.c(str2).getLong("refresh_rate");
                     } catch (Exception unused8) {
                     }
                     long k = Utilities.k(j4, 1000L, 20L);
                     if (F02 == null || !F02.d(k)) {
-                        u(ex0Var, "gyroscope_failed", x("UNSUPPORTED", "error"));
+                        u(fx0Var, "gyroscope_failed", x("UNSUPPORTED", "error"));
                         break;
                     } else {
-                        u(ex0Var, "gyroscope_started", null);
+                        u(fx0Var, "gyroscope_started", null);
                         break;
                     }
                     break;
                 case 29:
                     try {
-                        z4 = twh.c(str2).optBoolean("return_back");
+                        z4 = j0i.c(str2).optBoolean("return_back");
                     } catch (Exception e16) {
-                        tg4.f(e16);
+                        ug4.f(e16);
                         z4 = false;
                     }
-                    this.c.x0();
+                    this.c.y0();
                     if (z4) {
                         if (this.I0 && LaunchActivity.N1 != null) {
                             Activity X = nm.X(getContext());
@@ -1698,22 +1698,22 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         }
                     }
                     break;
-                case yv7.S /* 30 */:
+                case ex7.S /* 30 */:
                     S(this.a.getUrl(), true);
                     break;
                 case 31:
                     try {
-                        String string6 = twh.c(str2).getString("req_id");
+                        String string6 = j0i.c(str2).getString("req_id");
                         if (!this.c.x() || System.currentTimeMillis() - this.T > 10000) {
-                            u(ex0Var, "clipboard_text_received", new JSONObject().put("req_id", string6));
+                            u(fx0Var, "clipboard_text_received", new JSONObject().put("req_id", string6));
                             break;
                         } else {
                             CharSequence text = ((ClipboardManager) getContext().getSystemService("clipboard")).getText();
-                            u(ex0Var, "clipboard_text_received", new JSONObject().put("req_id", string6).put("data", text != null ? text.toString() : ""));
+                            u(fx0Var, "clipboard_text_received", new JSONObject().put("req_id", string6).put("data", text != null ? text.toString() : ""));
                             break;
                         }
                     } catch (JSONException e17) {
-                        tg4.f(e17);
+                        ug4.f(e17);
                         return;
                     }
                     break;
@@ -1730,10 +1730,10 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 case '!':
                     qt0 F03 = this.c.F0();
                     if (F03 == null || !F03.g()) {
-                        u(ex0Var, "gyroscope_failed", x("UNSUPPORTED", "error"));
+                        u(fx0Var, "gyroscope_failed", x("UNSUPPORTED", "error"));
                         break;
                     } else {
-                        u(ex0Var, "gyroscope_stopped", null);
+                        u(fx0Var, "gyroscope_stopped", null);
                         break;
                     }
                     break;
@@ -1743,13 +1743,13 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         if (fv0Var14 == null) {
                             getContext();
                             int i12 = this.Q;
-                            fv0 fv0Var15 = new fv0(i12, b6f.h(i12).e(), this.b0.id, true);
+                            fv0 fv0Var15 = new fv0(i12, t9f.h(i12).e(), this.b0.id, true);
                             this.r0 = fv0Var15;
                             fv0Var4 = fv0Var15;
                         } else {
                             fv0Var4 = fv0Var14;
                         }
-                        b(ex0Var, fv0Var4, str2, "secure_storage_cleared", "secure_storage_cleared");
+                        b(fx0Var, fv0Var4, str2, "secure_storage_cleared", "secure_storage_cleared");
                         break;
                     }
                     break;
@@ -1759,62 +1759,62 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         if (fv0Var16 == null) {
                             getContext();
                             int i13 = this.Q;
-                            fv0Var5 = new fv0(i13, b6f.h(i13).e(), this.b0.id, false);
+                            fv0Var5 = new fv0(i13, t9f.h(i13).e(), this.b0.id, false);
                             this.q0 = fv0Var5;
                         } else {
                             fv0Var5 = fv0Var16;
                         }
-                        b(ex0Var, fv0Var5, str2, "device_storage_cleared", "device_storage_failed");
+                        b(fx0Var, fv0Var5, str2, "device_storage_cleared", "device_storage_failed");
                         break;
                     }
                     break;
                 case '$':
                     qt0 F04 = this.c.F0();
                     try {
-                        j4 = twh.c(str2).getLong("refresh_rate");
+                        j4 = j0i.c(str2).getLong("refresh_rate");
                     } catch (Exception unused9) {
                     }
                     long k2 = Utilities.k(j4, 1000L, 20L);
                     if (F04 == null || !F04.c(k2)) {
-                        u(ex0Var, "accelerometer_failed", x("UNSUPPORTED", "error"));
+                        u(fx0Var, "accelerometer_failed", x("UNSUPPORTED", "error"));
                         break;
                     } else {
-                        u(ex0Var, "accelerometer_started", null);
+                        u(fx0Var, "accelerometer_started", null);
                         break;
                     }
                 case '%':
                     qt0 F05 = this.c.F0();
                     if (F05 == null || !F05.f()) {
-                        u(ex0Var, "accelerometer_failed", x("UNSUPPORTED", "error"));
+                        u(fx0Var, "accelerometer_failed", x("UNSUPPORTED", "error"));
                         break;
                     } else {
-                        u(ex0Var, "accelerometer_stopped", null);
+                        u(fx0Var, "accelerometer_stopped", null);
                         break;
                     }
                 case '&':
                     if (this.b0 != null && System.currentTimeMillis() - this.T <= 10000) {
                         try {
-                            String string7 = twh.c(str2).getString("id");
+                            String string7 = j0i.c(str2).getString("id");
                             if (TextUtils.isEmpty(string7)) {
-                                u(ex0Var, "prepared_message_failed", x("MESSAGE_EXPIRED", "error"));
+                                u(fx0Var, "prepared_message_failed", x("MESSAGE_EXPIRED", "error"));
                                 break;
                             } else {
-                                du0.V0(getContext(), this.Q, this.b0.id, string7, this.e, new sv0(this, (byte) 0), new p((Object) this, (Object) ex0Var, (Object) botWebViewContainer$BotWebViewProxy, (byte) 4));
+                                du0.V0(getContext(), this.Q, this.b0.id, string7, this.e, new sv0(this, (byte) 0), new p((Object) this, (Object) fx0Var, (Object) botWebViewContainer$BotWebViewProxy, (byte) 4));
                                 break;
                             }
                         } catch (Exception e18) {
-                            tg4.f(e18);
-                            u(ex0Var, "prepared_message_failed", x("MESSAGE_EXPIRED", "error"));
+                            ug4.f(e18);
+                            u(fx0Var, "prepared_message_failed", x("MESSAGE_EXPIRED", "error"));
                             return;
                         }
                     }
                     break;
                 case '\'':
                     try {
-                        this.c.p(twh.c(str2).optString("data"));
+                        this.c.p(j0i.c(str2).optString("data"));
                         break;
                     } catch (JSONException e19) {
-                        tg4.f(e19);
+                        ug4.f(e19);
                         return;
                     }
                 case '(':
@@ -1822,14 +1822,14 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     break;
                 case ')':
                     if (this.b0 != null && System.currentTimeMillis() - this.T <= 10000) {
-                        sy6.e0(this.Q);
+                        zz6.e0(this.Q);
                         long j6 = this.b0.id;
-                        boolean z13 = sy6.i2;
-                        if (sy6.C0(z13 ? 1 : 0, j6)) {
-                            u(ex0Var, "home_screen_added", null);
+                        boolean z13 = zz6.i2;
+                        if (zz6.C0(z13 ? 1 : 0, j6)) {
+                            u(fx0Var, "home_screen_added", null);
                             break;
                         } else {
-                            sy6.e0(this.Q).A0(this.b0.id, z13 ? 1 : 0, new qv0(this, ex0Var, (byte) 2));
+                            zz6.e0(this.Q).A0(this.b0.id, z13 ? 1 : 0, new qv0(this, fx0Var, (byte) 2));
                             break;
                         }
                     }
@@ -1838,7 +1838,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     try {
                         z5 = true;
                         try {
-                            z6 = twh.c(str2).optBoolean("blur", true);
+                            z6 = j0i.c(str2).optBoolean("blur", true);
                         } catch (Exception unused10) {
                             z6 = z5;
                             v = this.c.v(z5, z6);
@@ -1850,15 +1850,15 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     }
                     v = this.c.v(z5, z6);
                     if (v != null) {
-                        u(ex0Var, "fullscreen_changed", y("is_fullscreen", Boolean.TRUE, "blur_enabled", Boolean.valueOf(z6)));
+                        u(fx0Var, "fullscreen_changed", y("is_fullscreen", Boolean.TRUE, "blur_enabled", Boolean.valueOf(z6)));
                         break;
                     } else {
-                        u(ex0Var, "fullscreen_failed", x(v, "error"));
+                        u(fx0Var, "fullscreen_failed", x(v, "error"));
                         break;
                     }
                 case '+':
                     try {
-                        JSONObject c11 = twh.c(str2);
+                        JSONObject c11 = j0i.c(str2);
                         ArrayList arrayList2 = new ArrayList();
                         JSONArray jSONArray2 = c11.getJSONArray("chat_types");
                         for (int i14 = 0; i14 < jSONArray2.length(); i14++) {
@@ -1867,7 +1867,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         this.c.u(this.b0, c11.getString("query"), arrayList2);
                         break;
                     } catch (JSONException e20) {
-                        tg4.f(e20);
+                        ug4.f(e20);
                         return;
                     }
                 case ',':
@@ -1876,27 +1876,27 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         if (fv0Var17 == null) {
                             getContext();
                             int i15 = this.Q;
-                            fv0 fv0Var18 = new fv0(i15, b6f.h(i15).e(), this.b0.id, true);
+                            fv0 fv0Var18 = new fv0(i15, t9f.h(i15).e(), this.b0.id, true);
                             this.r0 = fv0Var18;
                             fv0Var17 = fv0Var18;
                         }
-                        T(ex0Var, fv0Var17, str2, "secure_storage_key_saved", "secure_storage_failed");
+                        T(fx0Var, fv0Var17, str2, "secure_storage_key_saved", "secure_storage_failed");
                         break;
                     }
                     break;
                 case '-':
                     String v2 = this.c.v(false, true);
                     if (v2 == null) {
-                        u(ex0Var, "fullscreen_changed", x(Boolean.FALSE, "is_fullscreen"));
+                        u(fx0Var, "fullscreen_changed", x(Boolean.FALSE, "is_fullscreen"));
                         break;
                     } else {
-                        u(ex0Var, "fullscreen_failed", x(v2, "error"));
+                        u(fx0Var, "fullscreen_failed", x(v2, "error"));
                         break;
                     }
                 case '.':
                     if (this.T0 != null) {
                         try {
-                            JSONObject c12 = twh.c(str2);
+                            JSONObject c12 = j0i.c(str2);
                             final boolean z14 = c12.getBoolean("passed");
                             final double d3 = c12.getDouble("age");
                             final String optString6 = c12.optString("gender");
@@ -1909,7 +1909,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                             });
                             break;
                         } catch (Exception e21) {
-                            tg4.f(e21);
+                            ug4.f(e21);
                             return;
                         }
                     }
@@ -1919,12 +1919,12 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         this.T = 0L;
                         e T2 = LaunchActivity.T();
                         if (T2 != null && T2.getParentLayout() != null) {
-                            jr5 parentLayout2 = T2.getParentLayout();
+                            lr5 parentLayout2 = T2.getParentLayout();
                             T2.presentFragment(ProfileActivity.m3(this.b0.id));
                             nm.k3(parentLayout2, "botPermissionLocation");
-                            kw0 kw0Var3 = this.c;
-                            if (kw0Var3 != null) {
-                                kw0Var3.j();
+                            lw0 lw0Var3 = this.c;
+                            if (lw0Var3 != null) {
+                                lw0Var3.j();
                                 break;
                             }
                         }
@@ -1932,20 +1932,20 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     break;
                 case '0':
                     try {
-                        boolean optBoolean3 = twh.c(str2).optBoolean("is_visible");
+                        boolean optBoolean3 = j0i.c(str2).optBoolean("is_visible");
                         if (optBoolean3 != this.V) {
                             this.V = optBoolean3;
                             this.c.z(optBoolean3);
                             break;
                         }
                     } catch (JSONException e22) {
-                        tg4.f(e22);
+                        ug4.f(e22);
                         return;
                     }
                     break;
                 case '1':
                     try {
-                        charSequence = twh.c(str2).getString("reason");
+                        charSequence = j0i.c(str2).getString("reason");
                     } catch (Exception unused12) {
                     }
                     c();
@@ -1953,28 +1953,28 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     if (qq0Var2 != null) {
                         boolean z15 = qq0Var2.f;
                         if (z15) {
-                            s(ex0Var);
+                            s(fx0Var);
                             break;
                         } else if (qq0Var2.e) {
                             if (!z15) {
                                 qq0Var2.f = true;
                                 qq0Var2.i();
                             }
-                            s(ex0Var);
+                            s(fx0Var);
                             break;
                         } else {
-                            final Runnable[] runnableArr = {new j20(this, ex0Var, (byte) 21)};
-                            AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(getContext(), wieVar);
+                            final Runnable[] runnableArr = {new j20(this, fx0Var, (byte) 21)};
+                            AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(getContext(), uleVar);
                             if (TextUtils.isEmpty(charSequence)) {
-                                alertDialog$Builder3.k(ki6.L0(2131753096));
+                                alertDialog$Builder3.k(fj6.L0(2131753096));
                                 b = 0;
-                                alertDialog$Builder3.f(nm.X2(ki6.Z(2131753097, n6f.r(this.b0))));
+                                alertDialog$Builder3.f(nm.X2(fj6.Z(2131753097, faf.r(this.b0))));
                             } else {
                                 b = 0;
-                                alertDialog$Builder3.k(nm.X2(ki6.Z(2131753097, n6f.r(this.b0))));
+                                alertDialog$Builder3.k(nm.X2(fj6.Z(2131753097, faf.r(this.b0))));
                                 alertDialog$Builder3.f(charSequence);
                             }
-                            alertDialog$Builder3.j(ki6.L0(2131754237), new re(this) { // from class: zv0
+                            alertDialog$Builder3.j(fj6.L0(2131754237), new re(this) { // from class: zv0
                                 public final /* synthetic */ hx0 b;
 
                                 {
@@ -1984,7 +1984,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                 @Override // re
                                 public final void u(ze zeVar2, int i16) {
                                     byte b6 = b;
-                                    ex0 ex0Var3 = ex0Var;
+                                    fx0 fx0Var3 = fx0Var;
                                     Runnable[] runnableArr2 = runnableArr;
                                     hx0 hx0Var2 = this.b;
                                     byte b7 = 0;
@@ -1997,7 +1997,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                             qq0Var3.f = true;
                                             qq0Var3.i();
                                             qq0 qq0Var4 = hx0Var2.n0;
-                                            pv0 pv0Var = new pv0(hx0Var2, ex0Var3, (byte) 2);
+                                            pv0 pv0Var = new pv0(hx0Var2, fx0Var3, (byte) 2);
                                             qq0Var4.getClass();
                                             qq0Var4.h(null, true, null, new mq0(qq0Var4, pv0Var, b7));
                                             break;
@@ -2009,13 +2009,13 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                             qq0Var5.f = true;
                                             qq0Var5.d = true;
                                             qq0Var5.i();
-                                            hx0Var2.s(ex0Var3);
+                                            hx0Var2.s(fx0Var3);
                                             break;
                                     }
                                 }
                             });
                             final byte b6 = 1;
-                            alertDialog$Builder3.g(ki6.L0(2131752532), new re(this) { // from class: zv0
+                            alertDialog$Builder3.g(fj6.L0(2131752532), new re(this) { // from class: zv0
                                 public final /* synthetic */ hx0 b;
 
                                 {
@@ -2025,7 +2025,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                 @Override // re
                                 public final void u(ze zeVar2, int i16) {
                                     byte b62 = b6;
-                                    ex0 ex0Var3 = ex0Var;
+                                    fx0 fx0Var3 = fx0Var;
                                     Runnable[] runnableArr2 = runnableArr;
                                     hx0 hx0Var2 = this.b;
                                     byte b7 = 0;
@@ -2038,7 +2038,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                             qq0Var3.f = true;
                                             qq0Var3.i();
                                             qq0 qq0Var4 = hx0Var2.n0;
-                                            pv0 pv0Var = new pv0(hx0Var2, ex0Var3, (byte) 2);
+                                            pv0 pv0Var = new pv0(hx0Var2, fx0Var3, (byte) 2);
                                             qq0Var4.getClass();
                                             qq0Var4.h(null, true, null, new mq0(qq0Var4, pv0Var, b7));
                                             break;
@@ -2050,7 +2050,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                                             qq0Var5.f = true;
                                             qq0Var5.d = true;
                                             qq0Var5.i();
-                                            hx0Var2.s(ex0Var3);
+                                            hx0Var2.s(fx0Var3);
                                             break;
                                     }
                                 }
@@ -2063,7 +2063,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     break;
                 case '2':
                     try {
-                        JSONObject c13 = twh.c(str2);
+                        JSONObject c13 = j0i.c(str2);
                         String optString7 = c13.optString(TeXSymbolParser.TYPE_ATTR);
                         int hashCode = optString7.hashCode();
                         if (hashCode == -1184809658) {
@@ -2126,13 +2126,13 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                             break;
                         }
                     } catch (Exception e23) {
-                        tg4.f(e23);
+                        ug4.f(e23);
                         return;
                     }
                     break;
-                case yv7.n0 /* 51 */:
+                case ex7.n0 /* 51 */:
                     try {
-                        JSONObject c14 = twh.c(str2);
+                        JSONObject c14 = j0i.c(str2);
                         boolean optBoolean4 = c14.optBoolean("is_active", false);
                         String trim2 = c14.optString("text", this.J).trim();
                         boolean z16 = c14.optBoolean("is_visible", false) && !TextUtils.isEmpty(trim2);
@@ -2152,58 +2152,58 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         this.c.h0(z16, optBoolean4, trim2, j3, parseColor3, parseColor4, z17, z18);
                         break;
                     } catch (Exception e24) {
-                        tg4.f(e24);
+                        ug4.f(e24);
                         return;
                     }
-                case yv7.o0 /* 52 */:
+                case ex7.o0 /* 52 */:
                     try {
-                        this.c.v0(twh.c(str2).optBoolean("allow_vertical_swipe"));
+                        this.c.w0(j0i.c(str2).optBoolean("allow_vertical_swipe"));
                         break;
                     } catch (JSONException e25) {
-                        tg4.f(e25);
+                        ug4.f(e25);
                         return;
                     }
-                case yv7.p0 /* 53 */:
+                case ex7.p0 /* 53 */:
                     try {
-                        boolean optBoolean5 = twh.c(str2).optBoolean("is_visible");
+                        boolean optBoolean5 = j0i.c(str2).optBoolean("is_visible");
                         if (optBoolean5 != this.W) {
                             this.W = optBoolean5;
                             this.c.k0(optBoolean5);
                             break;
                         }
                     } catch (JSONException e26) {
-                        tg4.f(e26);
+                        ug4.f(e26);
                         return;
                     }
                     break;
-                case yv7.q0 /* 54 */:
+                case ex7.q0 /* 54 */:
                     if (this.b0 == null || Build.VERSION.SDK_INT < 26) {
                         str10 = "unsupported";
                     } else {
-                        sy6.e0(this.Q);
-                        str10 = sy6.C0(sy6.i2 ? 1 : 0, this.b0.id) ? "added" : "missed";
+                        zz6.e0(this.Q);
+                        str10 = zz6.C0(zz6.i2 ? 1 : 0, this.b0.id) ? "added" : "missed";
                     }
-                    u(ex0Var, "home_screen_checked", x(str10, "status"));
+                    u(fx0Var, "home_screen_checked", x(str10, "status"));
                     break;
-                case yv7.r0 /* 55 */:
+                case ex7.r0 /* 55 */:
                     try {
-                        str11 = twh.c(str2).optString("req_id");
+                        str11 = j0i.c(str2).optString("req_id");
                     } catch (Exception e27) {
-                        tg4.f(e27);
+                        ug4.f(e27);
                     }
                     if (str11 != null) {
-                        rpd rpdVar = new rpd();
-                        rpdVar.bot = gj7.w1(this.Q).u1(this.b0);
-                        rpdVar.webapp_req_id = str11;
+                        msd msdVar = new msd();
+                        msdVar.bot = mk7.w1(this.Q).u1(this.b0);
+                        msdVar.webapp_req_id = str11;
                         byte b7 = 0;
-                        ConnectionsManager.getInstance(this.Q).sendRequestTyped(rpdVar, new lc(b7), new uv0(this, ex0Var, str11, b7));
+                        ConnectionsManager.getInstance(this.Q).sendRequestTyped(msdVar, new lc(b7), new uv0(this, fx0Var, str11, b7));
                         break;
                     }
                     break;
                 case '8':
                     qt0 F06 = this.c.F0();
                     try {
-                        JSONObject c15 = twh.c(str2);
+                        JSONObject c15 = j0i.c(str2);
                         j4 = c15.getLong("refresh_rate");
                         z7 = c15.optBoolean("need_absolute", false);
                     } catch (Exception unused14) {
@@ -2211,15 +2211,15 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     }
                     long k3 = Utilities.k(j4, 1000L, 20L);
                     if (F06 == null || !F06.e(k3, z7)) {
-                        u(ex0Var, "device_orientation_failed", x("UNSUPPORTED", "error"));
+                        u(fx0Var, "device_orientation_failed", x("UNSUPPORTED", "error"));
                         break;
                     } else {
-                        u(ex0Var, "device_orientation_started", null);
+                        u(fx0Var, "device_orientation_started", null);
                         break;
                     }
-                case yv7.t0 /* 57 */:
+                case ex7.t0 /* 57 */:
                     try {
-                        JSONObject c16 = twh.c(str2);
+                        JSONObject c16 = j0i.c(str2);
                         String string8 = c16.getString("token");
                         try {
                             str12 = c16.getString("reason");
@@ -2229,22 +2229,22 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         qq0 qq0Var3 = this.n0;
                         if (qq0Var3 != null) {
                             if (qq0Var3.e) {
-                                qq0Var3.j(str12, string8, new sh7(this, string8, ex0Var, (byte) 7));
+                                qq0Var3.j(str12, string8, new xi7(this, string8, fx0Var, (byte) 7));
                                 break;
                             } else {
                                 try {
                                     JSONObject jSONObject3 = new JSONObject();
                                     jSONObject3.put("status", "failed");
-                                    u(ex0Var, "biometry_token_updated", jSONObject3);
+                                    u(fx0Var, "biometry_token_updated", jSONObject3);
                                     break;
                                 } catch (Exception e28) {
-                                    tg4.f(e28);
+                                    ug4.f(e28);
                                     return;
                                 }
                             }
                         }
                     } catch (Exception e29) {
-                        tg4.f(e29);
+                        ug4.f(e29);
                         if (e29 instanceof JSONException) {
                             g("JSON Parse error");
                             return;
@@ -2254,95 +2254,95 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         }
                     }
                     break;
-                case yv7.u0 /* 58 */:
+                case ex7.u0 /* 58 */:
                     try {
-                        String optString10 = twh.c(str2).optString("color", null);
+                        String optString10 = j0i.c(str2).optString("color", null);
                         boolean isEmpty = TextUtils.isEmpty(optString10);
-                        int u0 = isEmpty ? aje.u0(aje.U6, wieVar) : Color.parseColor(optString10);
-                        kw0 kw0Var4 = this.c;
-                        if (kw0Var4 != null) {
+                        int u0 = isEmpty ? yle.u0(yle.U6, uleVar) : Color.parseColor(optString10);
+                        lw0 lw0Var4 = this.c;
+                        if (lw0Var4 != null) {
                             if (isEmpty) {
-                                kw0Var4.u0(u0);
+                                lw0Var4.v0(u0);
                                 break;
                             } else {
-                                kw0Var4.i0(u0);
+                                lw0Var4.i0(u0);
                                 break;
                             }
                         }
                     } catch (Exception e30) {
-                        tg4.f(e30);
+                        ug4.f(e30);
                         return;
                     }
                     break;
-                case yv7.v0 /* 59 */:
+                case ex7.v0 /* 59 */:
                     try {
-                        JSONObject c17 = twh.c(str2);
+                        JSONObject c17 = j0i.c(str2);
                         String optString11 = c17.optString("color", null);
                         if (TextUtils.isEmpty(optString11)) {
                             String optString12 = c17.optString("color_key");
                             int hashCode3 = optString12.hashCode();
                             if (hashCode3 != -1265068311) {
                                 if (hashCode3 == -210781868 && optString12.equals("secondary_bg_color")) {
-                                    i = aje.U6;
+                                    i = yle.U6;
                                 }
                                 i = -1;
                             } else {
                                 if (optString12.equals("bg_color")) {
-                                    i = aje.X5;
+                                    i = yle.X5;
                                 }
                                 i = -1;
                             }
                             if (i >= 0) {
-                                this.c.m0(i, aje.u0(i, wieVar), false);
+                                this.c.l0(i, yle.u0(i, uleVar), false);
                                 break;
                             }
                         } else {
                             int parseColor5 = Color.parseColor(optString11);
                             if (parseColor5 != 0) {
-                                this.c.m0(-1, parseColor5, true);
+                                this.c.l0(-1, parseColor5, true);
                                 break;
                             }
                         }
                     } catch (Exception e31) {
-                        tg4.f(e31);
+                        ug4.f(e31);
                         return;
                     }
                     break;
-                case yv7.w0 /* 60 */:
+                case ex7.w0 /* 60 */:
                     N(this.L0, true);
                     break;
-                case yv7.x0 /* 61 */:
+                case ex7.x0 /* 61 */:
                     try {
-                        this.c.Q(Color.parseColor(twh.c(str2).optString("color", "#ffffff")) | (-16777216));
+                        this.c.Q(Color.parseColor(j0i.c(str2).optString("color", "#ffffff")) | (-16777216));
                         break;
                     } catch (Exception e32) {
-                        tg4.f(e32);
+                        ug4.f(e32);
                         return;
                     }
-                case yv7.y0 /* 62 */:
+                case ex7.y0 /* 62 */:
                     if (!k(3)) {
                         int i16 = this.Q;
-                        cx0 cx0Var3 = this.a;
-                        epd epdVar = new epd();
-                        epdVar.bot = gj7.w1(this.Q).u1(this.b0);
-                        ConnectionsManager.getInstance(this.Q).sendRequest(epdVar, new vi((Object) this, i16, (Object) cx0Var3, (Object) ex0Var, (byte) 2));
+                        dx0 dx0Var3 = this.a;
+                        zrd zrdVar = new zrd();
+                        zrdVar.bot = mk7.w1(this.Q).u1(this.b0);
+                        ConnectionsManager.getInstance(this.Q).sendRequest(zrdVar, new vi((Object) this, i16, (Object) dx0Var3, (Object) fx0Var, (byte) 2));
                         break;
                     } else {
                         try {
                             JSONObject jSONObject4 = new JSONObject();
                             jSONObject4.put("status", "cancelled");
-                            u(ex0Var, "write_access_requested", jSONObject4);
+                            u(fx0Var, "write_access_requested", jSONObject4);
                             break;
                         } catch (Exception e33) {
-                            tg4.f(e33);
+                            ug4.f(e33);
                             return;
                         }
                     }
-                case yv7.z0 /* 63 */:
+                case ex7.z0 /* 63 */:
                     this.c.j0();
                     break;
                 default:
-                    tg4.b("unknown webapp event ".concat(str));
+                    ug4.b("unknown webapp event ".concat(str));
                     break;
             }
         }
@@ -2354,13 +2354,13 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             jSONObject.put("slug", str);
             jSONObject.put("status", str2);
             v("invoice_closed", jSONObject);
-            tg4.b("invoice_closed " + jSONObject);
+            ug4.b("invoice_closed " + jSONObject);
             if (z || !Objects.equals(this.f0, str)) {
                 return;
             }
             this.f0 = null;
         } catch (JSONException e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
@@ -2368,14 +2368,14 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         if (System.currentTimeMillis() - this.T <= 10000 || !z2) {
             this.T = 0L;
             boolean[] zArr = {false};
-            if (e21.g(uri, false, zArr) && !zArr[0] && this.c != null) {
+            if (f21.g(uri, false, zArr) && !zArr[0] && this.c != null) {
                 setKeyboardFocusable(false);
             }
-            e21.t(getContext(), uri, true, z, false, null, str, false, true, z3, false);
+            f21.t(getContext(), uri, true, z, false, null, str, false, true, z3, false);
         }
     }
 
-    public abstract void H(cx0 cx0Var);
+    public abstract void H(dx0 dx0Var);
 
     public final void J() {
         e("preserveWebView");
@@ -2384,9 +2384,9 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             v("visibility_changed", x(Boolean.FALSE, "is_visible"));
             this.w0++;
         }
-        cx0 cx0Var = this.a;
-        if (cx0Var != null) {
-            cx0Var.f(null, null);
+        dx0 dx0Var = this.a;
+        if (dx0Var != null) {
+            dx0Var.f(null, null);
             this.a.setCloseListener(null);
         }
         BotWebViewContainer$BotWebViewProxy botWebViewContainer$BotWebViewProxy = this.v0;
@@ -2399,7 +2399,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         }
     }
 
-    public final void L(int i, cx0 cx0Var, Object obj, String str, boolean z) {
+    public final void L(int i, dx0 dx0Var, Object obj, String str, boolean z) {
         this.Q = i;
         this.F0 = false;
         boolean z2 = this.s0;
@@ -2408,7 +2408,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             this.x0 = z;
             this.K0 = z ? i(str) : null;
         }
-        V(cx0Var, obj);
+        V(dx0Var, obj);
         if (z2) {
             v("visibility_changed", x(Boolean.TRUE, "is_visible"));
         }
@@ -2440,79 +2440,79 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 C(this.v0, d(), "web_app_setup_secondary_button", this.P);
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
-    public final void P(ex0 ex0Var, fv0 fv0Var, String str) {
+    public final void P(fx0 fx0Var, fv0 fv0Var, String str) {
         if (fv0Var == null || this.b0 == null) {
             return;
         }
         boolean z = true;
         try {
-            JSONObject c = twh.c(str);
+            JSONObject c = j0i.c(str);
             String string = c.getString("req_id");
             try {
                 String optString = c.optString("key");
                 if (optString == null) {
-                    u(ex0Var, "secure_storage_failed", y("req_id", string, "error", "KEY_INVALID"));
+                    u(fx0Var, "secure_storage_failed", y("req_id", string, "error", "KEY_INVALID"));
                     return;
                 }
                 try {
                     ArrayList h = fv0Var.h(optString);
                     if (h.isEmpty()) {
-                        u(ex0Var, "secure_storage_failed", y("req_id", string, "error", "RESTORE_UNAVAILABLE"));
+                        u(fx0Var, "secure_storage_failed", y("req_id", string, "error", "RESTORE_UNAVAILABLE"));
                         return;
                     }
                     Context context = getContext();
-                    yv0 yv0Var = new yv0(this, ex0Var, string, fv0Var, optString);
+                    yv0 yv0Var = new yv0(this, fx0Var, string, fv0Var, optString);
                     e T = LaunchActivity.T();
-                    wie resourceProvider = T != null ? T.getResourceProvider() : null;
+                    ule resourceProvider = T != null ? T.getResourceProvider() : null;
                     String[] strArr = new String[1];
                     boolean[] zArr = new boolean[1];
-                    dz0 h2 = g59.h(1, resourceProvider, context, false);
-                    LinearLayout j = g59.j(context, 1);
+                    dz0 h2 = y69.h(1, resourceProvider, context, false);
+                    LinearLayout j = y69.j(context, 1);
                     cg0 cg0Var = new cg0(context);
-                    qzc b2 = gj7.w1(fv0Var.a).b2(Long.valueOf(fv0Var.b));
-                    sd0 sd0Var = new sd0((wie) null);
+                    k2d b2 = mk7.w1(fv0Var.a).b2(Long.valueOf(fv0Var.b));
+                    sd0 sd0Var = new sd0((ule) null);
                     sd0Var.p(b2);
                     cg0Var.g(b2, sd0Var);
-                    j.addView(cg0Var, nqh.t(80, 80, 49, 0, 21, 0, 13));
-                    int i = aje.A6;
-                    TextView b = c0i.b(context, 20.0f, i, true, null);
-                    b.setText(ki6.M0(2131752933, null));
+                    j.addView(cg0Var, euh.t(80, 80, 49, 0, 21, 0, 13));
+                    int i = yle.A6;
+                    TextView b = s3i.b(context, 20.0f, i, true, null);
+                    b.setText(fj6.M0(2131752933, null));
                     b.setGravity(17);
-                    j.addView(b, nqh.t(-1, -2, 7, 32, 0, 32, 10));
-                    TextView b3 = c0i.b(context, 14.0f, i, false, null);
-                    g59.q(null, null, 2131752934, new Object[]{fj3.G(null, null, b2)}, b3);
+                    j.addView(b, euh.t(-1, -2, 7, 32, 0, 32, 10));
+                    TextView b3 = s3i.b(context, 14.0f, i, false, null);
+                    y69.q(null, null, 2131752934, new Object[]{gj3.G(null, null, b2)}, b3);
                     b3.setGravity(17);
-                    j.addView(b3, nqh.t(-1, -2, 7, 32, 0, 32, 19));
-                    jge jgeVar = new jge(context, resourceProvider);
+                    j.addView(b3, euh.t(-1, -2, 7, 32, 0, 32, 19));
+                    fje fjeVar = new fje(context, resourceProvider);
                     int i2 = -1;
                     ColorDrawable colorDrawable = new ColorDrawable(-1);
-                    jgeVar.setBackground(new vo2(colorDrawable, aje.X0(context, R.drawable.greydivider, aje.u0(aje.V6, resourceProvider))));
-                    cke.x(jgeVar, colorDrawable, aje.U6, resourceProvider, PorterDuff.Mode.SRC_IN);
-                    jgeVar.setFixedSize(12);
-                    j.addView(jgeVar, nqh.t(-1, 12, 7, 0, 0, 0, 0));
-                    zl5 zl5Var = new zl5(context, resourceProvider);
-                    zl5Var.setText(ki6.M0(2131752935, null));
-                    j.addView(zl5Var, nqh.t(-1, -2, 7, 0, 0, 0, 0));
-                    v61 v61Var = new v61(resourceProvider, context, true);
+                    fjeVar.setBackground(new wo2(colorDrawable, yle.X0(context, R.drawable.greydivider, yle.u0(yle.V6, resourceProvider))));
+                    ane.x(fjeVar, colorDrawable, yle.U6, resourceProvider, PorterDuff.Mode.SRC_IN);
+                    fjeVar.setFixedSize(12);
+                    j.addView(fjeVar, euh.t(-1, 12, 7, 0, 0, 0, 0));
+                    bm5 bm5Var = new bm5(context, resourceProvider);
+                    bm5Var.setText(fj6.M0(2131752935, null));
+                    j.addView(bm5Var, euh.t(-1, -2, 7, 0, 0, 0, 0));
+                    w61 w61Var = new w61(resourceProvider, context, true);
                     ArrayList arrayList = new ArrayList();
                     int i3 = 0;
                     while (i3 < h.size()) {
                         ev0 ev0Var = (ev0) h.get(i3);
                         boolean z2 = z;
                         dv0 dv0Var = new dv0(ev0Var, i3 < h.size() + (-1) ? z2 : false, context);
-                        int i4 = aje.c6;
+                        int i4 = yle.c6;
                         yv0 yv0Var2 = yv0Var;
-                        wu9 d0 = aje.d0(aje.u0(i4, resourceProvider), 2, i2);
-                        yje M = cke.M(i4);
+                        qw9 d0 = yle.d0(yle.u0(i4, resourceProvider), 2, i2);
+                        wme M = ane.M(i4);
                         dv0Var.setBackground(d0);
-                        cke.j(dv0Var, d0, null, M, resourceProvider);
+                        ane.j(dv0Var, d0, null, M, resourceProvider);
                         int i5 = i2;
-                        dv0Var.setOnClickListener(new th((Object) strArr, (Object) ev0Var, (Object) arrayList, (Object) v61Var, (byte) 5));
-                        j.addView(dv0Var, nqh.o(i5, 56));
+                        dv0Var.setOnClickListener(new th((Object) strArr, (Object) ev0Var, (Object) arrayList, (Object) w61Var, (byte) 5));
+                        j.addView(dv0Var, euh.o(i5, 56));
                         arrayList.add(dv0Var);
                         i3++;
                         yv0Var = yv0Var2;
@@ -2520,29 +2520,29 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                         z = z2;
                     }
                     yv0 yv0Var3 = yv0Var;
-                    v61Var.i(ki6.M0(2131752937, null), false, z);
-                    v61Var.setEnabled(strArr[0] != null);
-                    j.addView(v61Var, nqh.t(-1, 48, 7, 8, 8, 8, 4));
+                    w61Var.i(fj6.M0(2131752937, null), false, z);
+                    w61Var.setEnabled(strArr[0] != null);
+                    j.addView(w61Var, euh.t(-1, 48, 7, 8, 8, 8, 4));
                     h2.Q = j;
-                    h2.F(aje.b5);
-                    v61Var.setOnClickListener(new th((Object) zArr, (Object) yv0Var3, (Object) strArr, (Object) h2, (byte) 6));
+                    h2.F(yle.b5);
+                    w61Var.setOnClickListener(new th((Object) zArr, (Object) yv0Var3, (Object) strArr, (Object) h2, (byte) 6));
                     h2.setOnDismissListener(new yg(zArr, yv0Var3, (byte) 6));
                     h2.show();
                 } catch (Exception e) {
-                    u(ex0Var, "secure_storage_failed", y("req_id", string, "error", e.getMessage()));
+                    u(fx0Var, "secure_storage_failed", y("req_id", string, "error", e.getMessage()));
                 }
             } catch (Exception unused) {
-                u(ex0Var, "secure_storage_failed", y("req_id", string, "error", "KEY_INVALID"));
+                u(fx0Var, "secure_storage_failed", y("req_id", string, "error", "KEY_INVALID"));
             }
         } catch (Exception e2) {
-            tg4.g(e2, true);
+            ug4.g(e2, true);
         }
     }
 
-    public final void R(String[] strArr, ov2 ov2Var) {
+    public final void R(String[] strArr, pv2 pv2Var) {
         for (String str : strArr) {
             if (getContext().checkSelfPermission(str) != 0) {
-                this.c0 = new jy6((Object) this, (Object) ov2Var, (Object) strArr, (byte) 28);
+                this.c0 = new qz6((Object) this, (Object) pv2Var, (Object) strArr, (byte) 29);
                 Activity activity = this.d0;
                 if (activity != null) {
                     activity.requestPermissions(strArr, 4000);
@@ -2551,26 +2551,26 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 return;
             }
         }
-        ov2Var.accept(Boolean.TRUE);
+        pv2Var.accept(Boolean.TRUE);
     }
 
     public void S(String str, boolean z) {
-        cx0 cx0Var = this.a;
-        boolean z2 = cx0Var == null || !cx0Var.canGoBack();
-        cx0 cx0Var2 = this.a;
-        G(z2, cx0Var2 == null || !cx0Var2.canGoForward());
-        cx0 cx0Var3 = this.a;
-        if (cx0Var3 != null) {
-            cx0Var3.b = true;
+        dx0 dx0Var = this.a;
+        boolean z2 = dx0Var == null || !dx0Var.canGoBack();
+        dx0 dx0Var2 = this.a;
+        G(z2, dx0Var2 == null || !dx0Var2.canGoForward());
+        dx0 dx0Var3 = this.a;
+        if (dx0Var3 != null) {
+            dx0Var3.b = true;
         }
         if (this.R) {
             e("setPageLoaded: already loaded");
             return;
         }
         od0 od0Var = this.s;
-        if (!z || cx0Var3 == null || od0Var == null) {
-            if (cx0Var3 != null) {
-                cx0Var3.setAlpha(1.0f);
+        if (!z || dx0Var3 == null || od0Var == null) {
+            if (dx0Var3 != null) {
+                dx0Var3.setAlpha(1.0f);
             }
             if (od0Var != null) {
                 od0Var.setAlpha(0.0f);
@@ -2579,7 +2579,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         } else {
             AnimatorSet animatorSet = new AnimatorSet();
             Property property = View.ALPHA;
-            animatorSet.playTogether(ObjectAnimator.ofFloat(this.a, (Property<cx0, Float>) property, 1.0f), ObjectAnimator.ofFloat(od0Var, (Property<od0, Float>) property, 0.0f));
+            animatorSet.playTogether(ObjectAnimator.ofFloat(this.a, (Property<dx0, Float>) property, 1.0f), ObjectAnimator.ofFloat(od0Var, (Property<od0, Float>) property, 0.0f));
             animatorSet.addListener(new g0(this, (byte) 27));
             animatorSet.start();
         }
@@ -2589,63 +2589,63 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         this.c.getClass();
     }
 
-    public final void T(ex0 ex0Var, fv0 fv0Var, String str, String str2, String str3) {
+    public final void T(fx0 fx0Var, fv0 fv0Var, String str, String str2, String str3) {
         if (fv0Var == null || this.b0 == null) {
             return;
         }
         try {
-            JSONObject c = twh.c(str);
+            JSONObject c = j0i.c(str);
             String string = c.getString("req_id");
             try {
                 String optString = c.optString("key");
                 if (optString == null) {
-                    u(ex0Var, str3, y("req_id", string, "error", "KEY_INVALID"));
+                    u(fx0Var, str3, y("req_id", string, "error", "KEY_INVALID"));
                     return;
                 }
                 try {
                     try {
                         fv0Var.n(optString, c.optString("value"));
-                        u(ex0Var, str2, x(string, "req_id"));
+                        u(fx0Var, str2, x(string, "req_id"));
                     } catch (RuntimeException e) {
-                        u(ex0Var, str3, y("req_id", string, "error", e.getMessage()));
+                        u(fx0Var, str3, y("req_id", string, "error", e.getMessage()));
                     }
                 } catch (Exception unused) {
-                    u(ex0Var, str3, y("req_id", string, "error", "VALUE_INVALID"));
+                    u(fx0Var, str3, y("req_id", string, "error", "VALUE_INVALID"));
                 }
             } catch (Exception unused2) {
-                u(ex0Var, str3, y("req_id", string, "error", "KEY_INVALID"));
+                u(fx0Var, str3, y("req_id", string, "error", "KEY_INVALID"));
             }
         } catch (Exception e2) {
-            tg4.g(e2, true);
+            ug4.g(e2, true);
         }
     }
 
     public final void U() {
-        cx0 cx0Var = this.a;
-        if (cx0Var == null || !this.s0) {
+        dx0 dx0Var = this.a;
+        if (dx0Var == null || !this.s0) {
             return;
         }
-        cx0Var.removeJavascriptInterface("TelegramWebviewProxy");
-        if (!vwf.a("WEB_MESSAGE_LISTENER")) {
+        dx0Var.removeJavascriptInterface("TelegramWebviewProxy");
+        if (!p0g.a("WEB_MESSAGE_LISTENER")) {
             e("Bot WebMessageListener is unsupported; native bridge disabled");
             return;
         }
         Set singleton = Collections.singleton("*");
-        cx0 cx0Var2 = this.a;
-        if (!cx0Var2.V) {
-            swf.a(cx0Var2, "TelegramWebviewProxyMessage", singleton, new ag0(cx0Var2, (byte) 16));
+        dx0 dx0Var2 = this.a;
+        if (!dx0Var2.V) {
+            m0g.a(dx0Var2, "TelegramWebviewProxyMessage", singleton, new ag0(dx0Var2, (byte) 16));
             this.a.V = true;
         }
-        if (vwf.a("DOCUMENT_START_SCRIPT")) {
-            cx0 cx0Var3 = this.a;
-            if (cx0Var3.W == null) {
-                boolean z = swf.a;
-                if (!vwf.d.b()) {
-                    qwf.c("This method is not supported by the current version of the framework and the current WebView APK");
+        if (p0g.a("DOCUMENT_START_SCRIPT")) {
+            dx0 dx0Var3 = this.a;
+            if (dx0Var3.W == null) {
+                boolean z = m0g.a;
+                if (!p0g.d.b()) {
+                    xwf.c("This method is not supported by the current version of the framework and the current WebView APK");
                     return;
                 }
-                xwf c = swf.c(cx0Var3);
-                cx0Var3.W = new p77(f01.a(ScriptHandlerBoundaryInterface.class, c.a.addDocumentStartJavaScript("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};", (String[]) singleton.toArray(new String[0]))), (byte) 22);
+                r0g c = m0g.c(dx0Var3);
+                dx0Var3.W = new v87(f01.a(ScriptHandlerBoundaryInterface.class, c.a.addDocumentStartJavaScript("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};", (String[]) singleton.toArray(new String[0]))), (byte) 22);
             }
         }
     }
@@ -2657,7 +2657,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
      */
     /* JADX WARN: Code restructure failed: missing block: B:89:0x01ae, code lost:
     
-        tg4.g(r0, true);
+        ug4.g(r0, true);
      */
     /* JADX WARN: Removed duplicated region for block: B:17:0x0033  */
     /* JADX WARN: Removed duplicated region for block: B:25:0x0050  */
@@ -2673,41 +2673,41 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void V(cx0 cx0Var, Object obj) {
-        cx0 cx0Var2;
+    public final void V(dx0 dx0Var, Object obj) {
+        dx0 dx0Var2;
         WebSettings settings;
         File file;
-        qzc qzcVar;
+        k2d k2dVar;
         boolean z;
         String str = "";
-        cx0 cx0Var3 = this.a;
-        if (cx0Var3 != null) {
-            cx0Var3.destroy();
+        dx0 dx0Var3 = this.a;
+        if (dx0Var3 != null) {
+            dx0Var3.destroy();
             removeView(this.a);
         }
-        if (cx0Var != null) {
-            nm.F2(cx0Var);
+        if (dx0Var != null) {
+            nm.F2(dx0Var);
         }
         try {
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
-        if (fna.F0) {
+        if (apa.F0) {
             if (!(this.T0 != null)) {
                 z = true;
                 WebView.setWebContentsDebuggingEnabled(z);
-                if (cx0Var != null) {
+                if (dx0Var != null) {
                     Context context = getContext();
                     boolean z2 = this.s0;
                     long j = 0;
-                    if (z2 && (qzcVar = this.b0) != null) {
-                        j = qzcVar.id;
+                    if (z2 && (k2dVar = this.b0) != null) {
+                        j = k2dVar.id;
                     }
-                    cx0Var2 = new cx0(context, z2, j);
+                    dx0Var2 = new dx0(context, z2, j);
                 } else {
-                    cx0Var2 = cx0Var;
+                    dx0Var2 = dx0Var;
                 }
-                this.a = cx0Var2;
+                this.a = dx0Var2;
                 if (this.s0) {
                     CookieManager cookieManager = CookieManager.getInstance();
                     cookieManager.setAcceptCookie(true);
@@ -2715,9 +2715,9 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     CookieManager.getInstance().flush();
                     this.a.f = this.z0;
                 } else {
-                    cx0Var2.setBackgroundColor(h(aje.X5));
+                    dx0Var2.setBackgroundColor(h(yle.X5));
                 }
-                if (!gj7.w1(this.Q).r4.V1.f) {
+                if (!mk7.w1(this.Q).r4.X1.f) {
                     this.a.setLayerType(2, null);
                 }
                 this.a.f(this, this.d);
@@ -2757,7 +2757,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 String replaceAll = replace.replaceAll("\\(Linux; Android.+;[^)]+\\)", sb.toString()).replaceAll("Version/[\\d\\.]+ ", "");
                 if (this.s0) {
                     PackageInfo packageInfo = a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0);
-                    int o = fna.o();
+                    int o = apa.o();
                     String str3 = o == 0 ? "LOW" : o == 1 ? "AVERAGE" : "HIGH";
                     StringBuilder sb2 = new StringBuilder();
                     sb2.append(replaceAll);
@@ -2792,7 +2792,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 }
                 GeolocationPermissions.getInstance().clearAll();
                 this.a.setVerticalScrollBarEnabled(false);
-                if (cx0Var == null && this.s0) {
+                if (dx0Var == null && this.s0) {
                     this.a.setAlpha(0.0f);
                 }
                 addView(this.a);
@@ -2814,11 +2814,11 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     }
                     BotWebViewContainer$WebViewProxy botWebViewContainer$WebViewProxy = this.y0;
                     if (botWebViewContainer$WebViewProxy == null) {
-                        cx0 cx0Var4 = this.a;
-                        BotWebViewContainer$WebViewProxy botWebViewContainer$WebViewProxy2 = new BotWebViewContainer$WebViewProxy(cx0Var4, this);
+                        dx0 dx0Var4 = this.a;
+                        BotWebViewContainer$WebViewProxy botWebViewContainer$WebViewProxy2 = new BotWebViewContainer$WebViewProxy(dx0Var4, this);
                         this.y0 = botWebViewContainer$WebViewProxy2;
-                        cx0Var4.addJavascriptInterface(botWebViewContainer$WebViewProxy2, "TelegramWebviewProxy");
-                    } else if (cx0Var == null) {
+                        dx0Var4.addJavascriptInterface(botWebViewContainer$WebViewProxy2, "TelegramWebviewProxy");
+                    } else if (dx0Var == null) {
                         this.a.addJavascriptInterface(botWebViewContainer$WebViewProxy, "TelegramWebviewProxy");
                     }
                     this.y0.a = this;
@@ -2829,12 +2829,12 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         }
         z = false;
         WebView.setWebContentsDebuggingEnabled(z);
-        if (cx0Var != null) {
+        if (dx0Var != null) {
         }
-        this.a = cx0Var2;
+        this.a = dx0Var2;
         if (this.s0) {
         }
-        if (!gj7.w1(this.Q).r4.V1.f) {
+        if (!mk7.w1(this.Q).r4.X1.f) {
         }
         this.a.f(this, this.d);
         this.a.setCloseListener(this.H0);
@@ -2867,7 +2867,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             settings.setDatabasePath(file.getAbsolutePath());
             GeolocationPermissions.getInstance().clearAll();
             this.a.setVerticalScrollBarEnabled(false);
-            if (cx0Var == null) {
+            if (dx0Var == null) {
                 this.a.setAlpha(0.0f);
             }
             addView(this.a);
@@ -2879,7 +2879,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         settings.setDatabasePath(file.getAbsolutePath());
         GeolocationPermissions.getInstance().clearAll();
         this.a.setVerticalScrollBarEnabled(false);
-        if (cx0Var == null) {
+        if (dx0Var == null) {
         }
         addView(this.a);
         if (this.s0) {
@@ -2905,7 +2905,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     }
 
     public final void Y(String str) {
-        g(ki6.M0(2131743328, "UnknownError").concat(str != null ? ": ".concat(str) : ""));
+        g(fj6.M0(2131743294, "UnknownError").concat(str != null ? ": ".concat(str) : ""));
     }
 
     public final void a() {
@@ -2915,31 +2915,31 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         try {
             setupWebView(null);
         } catch (Throwable th) {
-            tg4.g(th, true);
+            ug4.g(th, true);
             this.s.setVisibility(8);
             this.h = true;
             this.f.setVisibility(0);
-            cx0 cx0Var = this.a;
-            if (cx0Var != null) {
-                removeView(cx0Var);
+            dx0 dx0Var = this.a;
+            if (dx0Var != null) {
+                removeView(dx0Var);
             }
         }
     }
 
-    public final void b(ex0 ex0Var, fv0 fv0Var, String str, String str2, String str3) {
+    public final void b(fx0 fx0Var, fv0 fv0Var, String str, String str2, String str3) {
         if (fv0Var == null || this.b0 == null) {
             return;
         }
         try {
-            String string = twh.c(str).getString("req_id");
+            String string = j0i.c(str).getString("req_id");
             try {
                 fv0Var.m(new JSONObject());
-                u(ex0Var, str2, x(string, "req_id"));
+                u(fx0Var, str2, x(string, "req_id"));
             } catch (RuntimeException e) {
-                u(ex0Var, str3, y("req_id", string, "error", e.getMessage()));
+                u(fx0Var, str3, y("req_id", string, "error", e.getMessage()));
             }
         } catch (Exception e2) {
-            tg4.g(e2, true);
+            ug4.g(e2, true);
         }
     }
 
@@ -2955,39 +2955,39 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         }
     }
 
-    public final ex0 d() {
-        cx0 cx0Var = this.a;
+    public final fx0 d() {
+        dx0 dx0Var = this.a;
         long j = this.w0;
         boolean z = this.x0;
         String str = this.K0;
-        ex0 ex0Var = new ex0();
-        ex0Var.c = this;
-        ex0Var.d = cx0Var;
-        ex0Var.a = j;
-        ex0Var.b = z;
-        ex0Var.e = str;
-        return ex0Var;
+        fx0 fx0Var = new fx0();
+        fx0Var.c = this;
+        fx0Var.d = dx0Var;
+        fx0Var.a = j;
+        fx0Var.b = z;
+        fx0Var.e = str;
+        return fx0Var;
     }
 
-    @Override // uv7
+    @Override // ax7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        jy6 jy6Var;
+        qz6 qz6Var;
         Uri[] uriArr;
-        if (i == yv7.w4) {
-            cx0 cx0Var = this.a;
-            if (cx0Var != null) {
-                cx0Var.setBackgroundColor(h(aje.X5));
+        if (i == ex7.w4) {
+            dx0 dx0Var = this.a;
+            if (dx0Var != null) {
+                dx0Var.setBackgroundColor(h(yle.X5));
             }
             if (!this.u0) {
-                int i3 = aje.tj;
+                int i3 = yle.tj;
                 int h = h(i3);
                 this.t0 = h;
                 PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(h, PorterDuff.Mode.SRC_IN);
                 od0 od0Var = this.s;
                 od0Var.setColorFilter(porterDuffColorFilter);
-                lob lobVar = this.r;
-                if (lobVar != null) {
-                    lobVar.m = Integer.valueOf(this.t0);
+                tqb tqbVar = this.r;
+                if (tqbVar != null) {
+                    tqbVar.m = Integer.valueOf(this.t0);
                     this.r.d(1.0f, i3, this.e);
                 }
                 od0Var.invalidate();
@@ -2995,13 +2995,13 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             w();
             return;
         }
-        if (i != yv7.l5) {
-            if (i == yv7.m5) {
+        if (i != ex7.l5) {
+            if (i == ex7.m5) {
                 int intValue = ((Integer) objArr[0]).intValue();
-                if (intValue != 4000 || (jy6Var = this.c0) == null) {
+                if (intValue != 4000 || (qz6Var = this.c0) == null) {
                     return;
                 }
-                jy6Var.run();
+                qz6Var.run();
                 this.c0 = null;
                 return;
             }
@@ -3069,14 +3069,14 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     }
 
     public final void e(String str) {
-        tg4.b("[webviewcontainer] #" + this.S0 + " " + str);
+        ug4.b("[webviewcontainer] #" + this.S0 + " " + str);
     }
 
     public final void f() {
         e("destroyWebView preserving=" + this.F0);
-        cx0 cx0Var = this.a;
-        if (cx0Var != null) {
-            if (cx0Var.getParent() != null) {
+        dx0 dx0Var = this.a;
+        if (dx0Var != null) {
+            if (dx0Var.getParent() != null) {
                 removeView(this.a);
             }
             if (!this.F0) {
@@ -3103,7 +3103,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     }
 
     public final void g(String str) {
-        new u41(this, this.e).Q(R.raw.error, 36, str).j();
+        new v41(this, this.e).Q(R.raw.error, 36, str).j();
     }
 
     public BotWebViewContainer$BotWebViewProxy getBotProxy() {
@@ -3111,22 +3111,22 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     }
 
     public int getMinHeight() {
-        if (!(getParent() instanceof o32)) {
+        if (!(getParent() instanceof p32)) {
             return 0;
         }
-        o32 o32Var = (o32) getParent();
-        if (o32Var.N) {
-            return (int) ((o32Var.getMeasuredHeight() - o32Var.getOffsetY()) + this.D0);
+        p32 p32Var = (p32) getParent();
+        if (p32Var.N) {
+            return (int) ((p32Var.getMeasuredHeight() - p32Var.getOffsetY()) + this.D0);
         }
         return 0;
     }
 
     public String getOriginHost() {
-        cx0 cx0Var = this.a;
-        if (cx0Var == null) {
+        dx0 dx0Var = this.a;
+        if (dx0Var == null) {
             return null;
         }
-        return i(cx0Var.getUrl());
+        return i(dx0Var.getUrl());
     }
 
     public BotWebViewContainer$WebViewProxy getProxy() {
@@ -3141,34 +3141,34 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         return this.b;
     }
 
-    public cx0 getWebView() {
+    public dx0 getWebView() {
         return this.a;
     }
 
     public final int h(int i) {
-        wie wieVar = this.e;
-        return wieVar != null ? wieVar.h(i) : aje.v0(null, i, false);
+        ule uleVar = this.e;
+        return uleVar != null ? uleVar.h(i) : yle.v0(null, i, false);
     }
 
-    public final void j(ex0 ex0Var, fv0 fv0Var, String str, String str2, String str3) {
+    public final void j(fx0 fx0Var, fv0 fv0Var, String str, String str2, String str3) {
         Object obj;
         JSONObject jSONObject;
         if (fv0Var == null || this.b0 == null) {
             return;
         }
         try {
-            JSONObject c = twh.c(str);
+            JSONObject c = j0i.c(str);
             String string = c.getString("req_id");
             try {
                 String optString = c.optString("key");
                 if (optString == null) {
-                    u(ex0Var, str3, y("req_id", string, "error", "KEY_INVALID"));
+                    u(fx0Var, str3, y("req_id", string, "error", "KEY_INVALID"));
                     return;
                 }
                 try {
                     Pair f = fv0Var.f(optString);
                     if (!fv0Var.d || (obj = f.first) != null) {
-                        u(ex0Var, str2, y("req_id", string, "value", f.first));
+                        u(fx0Var, str2, y("req_id", string, "value", f.first));
                         return;
                     }
                     Object obj2 = f.second;
@@ -3180,15 +3180,15 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                     } catch (Exception unused) {
                         jSONObject = null;
                     }
-                    u(ex0Var, str2, jSONObject);
+                    u(fx0Var, str2, jSONObject);
                 } catch (RuntimeException e) {
-                    u(ex0Var, str3, y("req_id", string, "error", e.getMessage()));
+                    u(fx0Var, str3, y("req_id", string, "error", e.getMessage()));
                 }
             } catch (Exception unused2) {
-                u(ex0Var, str3, y("req_id", string, "error", "KEY_INVALID"));
+                u(fx0Var, str3, y("req_id", string, "error", "KEY_INVALID"));
             }
         } catch (Exception e2) {
-            tg4.g(e2, true);
+            ug4.g(e2, true);
         }
     }
 
@@ -3207,13 +3207,13 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     public final void l(boolean z, boolean z2) {
         boolean z3;
         invalidate();
-        if ((this.R || z2) && (z3 = this.s0) && (getParent() instanceof o32)) {
-            o32 o32Var = (o32) getParent();
+        if ((this.R || z2) && (z3 = this.s0) && (getParent() instanceof p32)) {
+            p32 p32Var = (p32) getParent();
             byte b = 0;
             if (z) {
-                this.S = o32Var.getSwipeOffsetY() == o32Var.getTopActionBarOffsetY() + (-o32Var.getOffsetY());
+                this.S = p32Var.getSwipeOffsetY() == p32Var.getTopActionBarOffsetY() + (-p32Var.getOffsetY());
             }
-            int max = Math.max(getMinHeight(), (int) (o32Var.getTopActionBarOffsetY() + ((o32Var.getMeasuredHeight() - o32Var.getOffsetY()) - o32Var.getSwipeOffsetY()) + this.D0));
+            int max = Math.max(getMinHeight(), (int) (p32Var.getTopActionBarOffsetY() + ((p32Var.getMeasuredHeight() - p32Var.getOffsetY()) - p32Var.getSwipeOffsetY()) + this.D0));
             if (!z2 && max == this.A0 && this.B0 == z && this.C0 == this.S) {
                 return;
             }
@@ -3222,20 +3222,20 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             this.C0 = this.S;
             String str = "{height:" + (max / nm.p) + ",is_state_stable:" + z + ",is_expanded:" + this.S + "}";
             if (!z3 || o()) {
-                yv7.f(this.Q).d(new aw0(this, ss6.o("window.Telegram.WebView.receiveEvent('viewport_changed', ", str, ");"), b));
+                ex7.f(this.Q).d(new aw0(this, zt6.o("window.Telegram.WebView.receiveEvent('viewport_changed', ", str, ");"), b));
             } else {
                 e("notifyEvent viewport_changed dropped for untrusted document");
             }
         }
     }
 
-    public final boolean m(ex0 ex0Var) {
+    public final boolean m(fx0 fx0Var) {
         boolean z;
-        if (ex0Var == null) {
+        if (fx0Var == null) {
             return false;
         }
-        String str = (String) ex0Var.e;
-        if (((hx0) ex0Var.c) != this || ((cx0) ex0Var.d) != this.a || ex0Var.a != this.w0 || (z = ex0Var.b) != this.x0) {
+        String str = (String) fx0Var.e;
+        if (((hx0) fx0Var.c) != this || ((dx0) fx0Var.d) != this.a || fx0Var.a != this.w0 || (z = fx0Var.b) != this.x0) {
             return false;
         }
         if (z) {
@@ -3258,9 +3258,9 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         e("attached");
-        yv7.e().b(this, yv7.w4);
-        yv7.e().b(this, yv7.l5);
-        yv7.e().b(this, yv7.m5);
+        ex7.e().b(this, ex7.w4);
+        ex7.e().b(this, ex7.l5);
+        ex7.e().b(this, ex7.m5);
         setTag(R.id.bulletin_delegate_tag, new tz(this, (byte) 2));
     }
 
@@ -3268,9 +3268,9 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         e("detached");
-        yv7.e().n(this, yv7.w4);
-        yv7.e().n(this, yv7.l5);
-        yv7.e().n(this, yv7.m5);
+        ex7.e().n(this, ex7.w4);
+        ex7.e().n(this, ex7.l5);
+        ex7.e().n(this, ex7.m5);
         setTag(R.id.bulletin_delegate_tag, null);
     }
 
@@ -3294,76 +3294,76 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     }
 
     public final void p(int i, long j) {
-        ppb ppbVar;
-        oqb oqbVar;
+        wrb wrbVar;
+        wsb wsbVar;
         TL_bots.botAppSettings botappsettings;
-        qpb qpbVar;
-        qzc b2 = gj7.w1(i).b2(Long.valueOf(j));
-        rzc c2 = gj7.w1(i).c2(j);
-        String p = n6f.p(b2);
+        yrb yrbVar;
+        k2d b2 = mk7.w1(i).b2(Long.valueOf(j));
+        l2d c2 = mk7.w1(i).c2(j);
+        String p = faf.p(b2);
         od0 od0Var = this.s;
         if (p != null && p.equals("DurgerKingBot")) {
             od0Var.setVisibility(0);
             od0Var.setAlpha(1.0f);
-            od0Var.p(null, null, mob.g(R.raw.durgerking_placeholder, Integer.valueOf(h(aje.U6))));
+            od0Var.p(null, null, uqb.g(R.raw.durgerking_placeholder, Integer.valueOf(h(yle.U6))));
             setupFlickerParams(false);
             return;
         }
-        ArrayList<ppb> arrayList = sy6.e0(i).b.bots;
+        ArrayList<wrb> arrayList = zz6.e0(i).b.bots;
         int size = arrayList.size();
         int i2 = 0;
         while (true) {
             if (i2 >= size) {
-                ppbVar = null;
+                wrbVar = null;
                 break;
             }
-            ppb ppbVar2 = arrayList.get(i2);
+            wrb wrbVar2 = arrayList.get(i2);
             i2++;
-            ppbVar = ppbVar2;
-            if (ppbVar.bot_id == j) {
+            wrbVar = wrbVar2;
+            if (wrbVar.bot_id == j) {
                 break;
             }
         }
         boolean z = true;
-        if (ppbVar != null) {
-            ArrayList<qpb> arrayList2 = ppbVar.icons;
+        if (wrbVar != null) {
+            ArrayList<yrb> arrayList2 = wrbVar.icons;
             int size2 = arrayList2.size();
             int i3 = 0;
             while (true) {
                 if (i3 >= size2) {
-                    qpbVar = null;
+                    yrbVar = null;
                     break;
                 }
-                qpb qpbVar2 = arrayList2.get(i3);
+                yrb yrbVar2 = arrayList2.get(i3);
                 i3++;
-                qpbVar = qpbVar2;
-                if (qpbVar.name.equals("placeholder_static")) {
+                yrbVar = yrbVar2;
+                if (yrbVar.name.equals("placeholder_static")) {
                     break;
                 }
             }
-            if (qpbVar == null) {
-                qpbVar = sy6.m0(ppbVar);
+            if (yrbVar == null) {
+                yrbVar = zz6.m0(wrbVar);
             } else {
                 z = false;
             }
-            if (qpbVar != null) {
+            if (yrbVar != null) {
                 od0Var.setVisibility(0);
                 od0Var.setAlpha(1.0f);
-                od0Var.m(yt5.b(qpbVar.icon), null, null, ppbVar);
+                od0Var.m(au5.b(yrbVar.icon), null, null, wrbVar);
                 setupFlickerParams(z);
                 return;
             }
             return;
         }
-        wie wieVar = this.e;
-        if (c2 != null && (oqbVar = c2.bot_info) != null && (botappsettings = oqbVar.app_settings) != null && botappsettings.placeholder_svg_path != null) {
+        ule uleVar = this.e;
+        if (c2 != null && (wsbVar = c2.bot_info) != null && (botappsettings = wsbVar.app_settings) != null && botappsettings.placeholder_svg_path != null) {
             od0Var.setVisibility(0);
             od0Var.setAlpha(1.0f);
-            lob i4 = mob.i(512, 512, c2.bot_info.app_settings.placeholder_svg_path);
+            tqb i4 = uqb.i(512, 512, c2.bot_info.app_settings.placeholder_svg_path);
             this.r = i4;
             if (i4 != null) {
                 i4.m = Integer.valueOf(this.t0);
-                this.r.d(1.0f, aje.tj, wieVar);
+                this.r.d(1.0f, yle.tj, uleVar);
             }
             od0Var.p(null, null, this.r);
             setupFlickerParams(true);
@@ -3382,11 +3382,11 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         path.addRoundRect(rectF, 18.0f, 18.0f, direction);
         od0Var.setVisibility(0);
         od0Var.setAlpha(1.0f);
-        lob i5 = mob.i(512, 512, path);
+        tqb i5 = uqb.i(512, 512, path);
         this.r = i5;
         if (i5 != null) {
             i5.m = Integer.valueOf(this.t0);
-            this.r.d(1.0f, aje.tj, wieVar);
+            this.r.d(1.0f, yle.tj, uleVar);
         }
         od0Var.p(null, null, this.r);
         setupFlickerParams(true);
@@ -3402,10 +3402,10 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 U();
             }
         }
-        yv7.f(i).d(new aw0(this, str, (byte) 1));
+        ex7.f(i).d(new aw0(this, str, (byte) 1));
     }
 
-    public final void s(ex0 ex0Var) {
+    public final void s(fx0 fx0Var) {
         if (this.b0 != null) {
             c();
             qq0 qq0Var = this.n0;
@@ -3413,23 +3413,23 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 return;
             }
             try {
-                u(ex0Var, "biometry_info_received", qq0Var.e());
+                u(fx0Var, "biometry_info_received", qq0Var.e());
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
         }
     }
 
-    public void setBotUser(qzc qzcVar) {
-        this.b0 = qzcVar;
+    public void setBotUser(k2d k2dVar) {
+        this.b0 = k2dVar;
     }
 
-    public void setDelegate(kw0 kw0Var) {
-        this.c = kw0Var;
+    public void setDelegate(lw0 lw0Var) {
+        this.c = lw0Var;
     }
 
     public void setFlickerViewColor(int i) {
-        int a = nm.B(i) > 0.7f ? aje.a(0.0f, -0.15f, i) : aje.a(0.025f, 0.15f, i);
+        int a = nm.B(i) > 0.7f ? yle.a(0.0f, -0.15f, i) : yle.a(0.025f, 0.15f, i);
         if (this.t0 == a) {
             return;
         }
@@ -3437,10 +3437,10 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(a, PorterDuff.Mode.SRC_IN);
         od0 od0Var = this.s;
         od0Var.setColorFilter(porterDuffColorFilter);
-        lob lobVar = this.r;
-        if (lobVar != null) {
-            lobVar.m = Integer.valueOf(this.t0);
-            this.r.d(1.0f, aje.tj, this.e);
+        tqb tqbVar = this.r;
+        if (tqbVar != null) {
+            tqbVar.m = Integer.valueOf(this.t0);
+            this.r.d(1.0f, yle.tj, this.e);
         }
         this.u0 = true;
         od0Var.invalidate();
@@ -3461,23 +3461,23 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
 
     public void setOnCloseRequestedListener(Runnable runnable) {
         this.H0 = runnable;
-        cx0 cx0Var = this.a;
-        if (cx0Var != null) {
-            cx0Var.setCloseListener(runnable);
+        dx0 dx0Var = this.a;
+        if (dx0Var != null) {
+            dx0Var.setCloseListener(runnable);
         }
     }
 
-    public void setOnVerifiedAge(a8f a8fVar) {
-        this.T0 = a8fVar;
+    public void setOnVerifiedAge(rbf rbfVar) {
+        this.T0 = rbfVar;
     }
 
-    public void setOpener(cx0 cx0Var) {
-        cx0 cx0Var2;
-        this.z0 = cx0Var;
-        if (this.s0 || (cx0Var2 = this.a) == null) {
+    public void setOpener(dx0 dx0Var) {
+        dx0 dx0Var2;
+        this.z0 = dx0Var;
+        if (this.s0 || (dx0Var2 = this.a) == null) {
             return;
         }
-        cx0Var2.f = cx0Var;
+        dx0Var2.f = dx0Var;
     }
 
     public void setParentActivity(Activity activity) {
@@ -3492,40 +3492,40 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         this.D0 = f;
     }
 
-    public void setWasOpenedByBot(zwf zwfVar) {
-        this.J0 = zwfVar;
+    public void setWasOpenedByBot(t0g t0gVar) {
+        this.J0 = t0gVar;
     }
 
     public void setWasOpenedByLinkIntent(boolean z) {
         this.I0 = z;
     }
 
-    public void setWebViewProgressListener(ov2 ov2Var) {
-        this.x = ov2Var;
+    public void setWebViewProgressListener(pv2 pv2Var) {
+        this.x = pv2Var;
     }
 
     public void setWebViewScrollListener(gx0 gx0Var) {
         this.d = gx0Var;
-        cx0 cx0Var = this.a;
-        if (cx0Var != null) {
-            cx0Var.f(this, gx0Var);
+        dx0 dx0Var = this.a;
+        if (dx0Var != null) {
+            dx0Var.f(this, gx0Var);
         }
     }
 
-    public final void u(ex0 ex0Var, String str, JSONObject jSONObject) {
-        if (m(ex0Var)) {
+    public final void u(fx0 fx0Var, String str, JSONObject jSONObject) {
+        if (m(fx0Var)) {
             v(str, jSONObject);
             return;
         }
         e("notifyEvent " + str + " dropped after document change");
     }
 
-    @Override // tie
+    @Override // rle
     public final void updateColors() {
         od0 od0Var;
         int h;
         try {
-            if (this.a != null && (h = h(aje.X5)) != this.G0) {
+            if (this.a != null && (h = h(yle.X5)) != this.G0) {
                 this.G0 = h;
                 this.a.setBackgroundColor(h);
             }
@@ -3533,19 +3533,19 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
                 return;
             }
             int i = this.t0;
-            int i2 = aje.tj;
+            int i2 = yle.tj;
             if (i != h(i2)) {
                 int h2 = h(i2);
                 this.t0 = h2;
                 od0Var.setColorFilter(new PorterDuffColorFilter(h2, PorterDuff.Mode.SRC_IN));
-                lob lobVar = this.r;
-                if (lobVar != null) {
-                    lobVar.m = Integer.valueOf(this.t0);
+                tqb tqbVar = this.r;
+                if (tqbVar != null) {
+                    tqbVar.m = Integer.valueOf(this.t0);
                 }
                 od0Var.invalidate();
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
@@ -3555,7 +3555,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
             return;
         }
         e("notifyEvent " + str);
-        yv7.f(this.Q).d(new aw0(this, "window.Telegram.WebView.receiveEvent('" + str + "', " + jSONObject + ");", (byte) 0));
+        ex7.f(this.Q).d(new aw0(this, "window.Telegram.WebView.receiveEvent('" + str + "', " + jSONObject + ");", (byte) 0));
     }
 
     public final void w() {
@@ -3564,7 +3564,7 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
         try {
             u = ny0.u(this.e, true);
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
         if (u != null) {
             jSONObject = new JSONObject().put("theme_params", u);
@@ -3577,10 +3577,10 @@ public abstract class hx0 extends FrameLayout implements uv7, tie {
     public void F() {
     }
 
-    public void I(cx0 cx0Var) {
+    public void I(dx0 dx0Var) {
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
     }
 

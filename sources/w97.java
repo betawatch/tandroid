@@ -1,22 +1,25 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.Rect;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class w97 {
-    Path a = new Path();
-    public final Rect b = new Rect();
-    public boolean c;
-    public boolean d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class w97 implements MenuItem.OnActionExpandListener {
+    public final MenuItem.OnActionExpandListener a;
+    public final /* synthetic */ x97 b;
 
-    public final boolean a(Rect rect, boolean z, boolean z2) {
-        Rect rect2 = this.b;
-        boolean z3 = (!rect2.isEmpty() && rect2.top == rect.top && rect2.bottom == rect.bottom && rect2.right == rect.right && rect2.left == rect.left && this.c == z2 && this.d == z && z2 && z) ? false : true;
-        this.c = z2;
-        this.d = z;
-        rect2.set(rect);
-        return z3;
+    public w97(x97 x97Var, MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.b = x97Var;
+        this.a = onActionExpandListener;
+    }
+
+    @Override // android.view.MenuItem.OnActionExpandListener
+    public final boolean onMenuItemActionCollapse(MenuItem menuItem) {
+        return this.a.onMenuItemActionCollapse(this.b.f(menuItem));
+    }
+
+    @Override // android.view.MenuItem.OnActionExpandListener
+    public final boolean onMenuItemActionExpand(MenuItem menuItem) {
+        return this.a.onMenuItemActionExpand(this.b.f(menuItem));
     }
 }

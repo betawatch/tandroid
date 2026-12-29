@@ -1,38 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class ezd extends TLMethod {
-    public int limit;
-    public long offset_id;
+    public g8c participant;
+    public g8c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ucd ucdVar;
-        if (-83926371 != i) {
-            ucdVar = null;
-        } else {
-            ucdVar = new ucd();
-            ucdVar.sets = new ArrayList<>();
-        }
-        return (ucd) TLObject.TLdeserialize("messages.myStickers", ucdVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getMyStickers";
+        return "messages.deleteParticipantReactions";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-793386500);
-        outputSerializedData.writeInt64(this.offset_id);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-1598550792);
+        this.peer.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
     }
 }

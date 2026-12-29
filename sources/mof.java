@@ -1,62 +1,90 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class mof extends so2 {
-    public final /* synthetic */ oof P;
+public final class mof implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sof b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mof(oof oofVar) {
-        super(R.drawable.wallet_gram_large, 0);
-        this.P = oofVar;
+    public /* synthetic */ mof(sof sofVar, byte b) {
+        this.a = b;
+        this.b = sofVar;
     }
 
-    @Override // so2, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        oof oofVar = this.P;
-        FrameLayout.LayoutParams layoutParams = oofVar.U;
-        if (oofVar.n0) {
-            return;
-        }
-        this.x = 1.0f;
-        if (oofVar.a) {
-            float max = Math.max(0.0f, Math.min(1.0f, oofVar.b0));
-            if (max == 0.0f) {
-                float intrinsicWidth = this.c.getIntrinsicWidth() * oofVar.b;
-                float intrinsicHeight = this.c.getIntrinsicHeight();
-                float f2 = oofVar.b;
-                float f3 = intrinsicHeight * f2;
-                float f4 = (f2 * f) + layoutParams.leftMargin;
-                float height = ((oofVar.R.getHeight() / 2.0f) - (f3 / 2.0f)) + layoutParams.topMargin;
-                oofVar.f.set(f4, height, intrinsicWidth + f4, f3 + height);
-            }
-            if (max < 1.0f) {
-                if (oofVar.m0 == null) {
-                    oofVar.m0 = new xof(this.c.getIntrinsicWidth(), this.c.getIntrinsicHeight());
-                    oofVar.n();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        sof sofVar = this.b;
+        switch (b) {
+            case 0:
+                if (sofVar.c == 3) {
+                    if (sofVar.b.c()) {
+                        nm.i3(this, 300L);
+                        break;
+                    } else {
+                        sofVar.f("draft gone", true);
+                        break;
+                    }
                 }
-                Drawable drawable = this.c;
-                oofVar.m0.setBounds(drawable.getBounds());
-                xof xofVar = oofVar.m0;
-                xofVar.i = oofVar.k0.c;
-                this.c = xofVar;
-                this.d = false;
-                this.x = 1.0f - max;
-                super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-                this.c = drawable;
-                this.d = true;
-            }
-            this.x = max;
-            if (max == 0.0f) {
-                return;
-            }
+                break;
+            case 1:
+                float[] fArr = sofVar.c0;
+                if (sofVar.c == 4) {
+                    if (sofVar.b.b(fArr)) {
+                        float f = fArr[0];
+                        float f2 = fArr[1];
+                        boolean z = fArr[2] > 0.5f;
+                        if (Math.abs(f - sofVar.W) > 5.0E-4f || Math.abs(f2 - sofVar.X) > 5.0E-4f || z != sofVar.a0) {
+                            if (z && !sofVar.a0) {
+                                sofVar.Y = sofVar.W;
+                                sofVar.Z = sofVar.X;
+                            }
+                            if (z != sofVar.a0) {
+                                StringBuilder sb = new StringBuilder("VoiceLive: field: trim ");
+                                sb.append(z ? "drag" : "release");
+                                sb.append(" l=");
+                                sb.append(f);
+                                sb.append(" r=");
+                                sb.append(f2);
+                                sb.append(" total=");
+                                sb.append(sofVar.V);
+                                sb.append(" frozen=");
+                                sb.append(sofVar.m0 != null);
+                                ug4.b(sb.toString());
+                            }
+                            sofVar.W = f;
+                            sofVar.X = f2;
+                            sofVar.a0 = z;
+                            sofVar.p();
+                            if (!z) {
+                                int i = 0;
+                                for (boolean z2 : sofVar.d(sofVar.a(), sofVar.W, sofVar.X)) {
+                                    if (z2) {
+                                        i++;
+                                    }
+                                }
+                                StringBuilder m = mob.m(i, "VoiceLive: field: trim applied, ", " of ");
+                                m.append(sofVar.a().size());
+                                m.append(" words cut, text ");
+                                m.append(sofVar.n.length());
+                                m.append(" chars");
+                                ug4.b(m.toString());
+                            }
+                        }
+                    }
+                    nm.i3(this, 50L);
+                    break;
+                }
+                break;
+            default:
+                if (sofVar.c != 0) {
+                    sofVar.t();
+                    if (sofVar.c != 0) {
+                        nm.i3(this, 250L);
+                        break;
+                    }
+                }
+                break;
         }
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
     }
 }

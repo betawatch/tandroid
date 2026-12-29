@@ -1,31 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class m3b {
-    public xi7 a;
-    public wie b;
-    public int c;
-    public int d;
-    public float e;
+    public final int a;
+    public final float b;
+    public final float c;
+    public final byte d;
+    public final int e;
+    public final float f;
+    public final s3b g;
+    public final n19 h;
 
-    public final void a(xi7 xi7Var) {
-        this.a = xi7Var;
-        if (xi7Var == null) {
-            this.c = aje.u0(aje.u8, this.b);
-            this.d = aje.u0(aje.m8, this.b);
-            this.c = ro2.f(this.e, this.c, 603979776);
-            this.d = ro2.f(this.e, this.d, -1);
-            return;
-        }
-        int c = xi7Var.c(aje.I.o());
-        int d = xi7Var.d(aje.I.o());
-        wie wieVar = this.b;
-        int f = ro2.f(0.75f, d, c);
-        int u0 = nm.B(f) > 0.721f ? aje.u0(aje.p6, wieVar) : aje.a(0.08f, -0.08f, f);
-        this.c = u0;
-        this.d = nm.B(u0) > 0.721f ? -16777216 : -1;
-        this.c = ro2.f(this.e, this.c, 603979776);
-        this.d = ro2.f(this.e, this.d, -1);
+    /* JADX WARN: Multi-variable type inference failed */
+    public m3b(int i, float f, float f2, int i2, int i3, float f3, s3b s3bVar, n19 n19Var) {
+        this.a = i;
+        this.b = f;
+        this.c = f2;
+        this.d = i2;
+        this.e = i3;
+        this.f = f3;
+        this.g = s3bVar;
+        this.h = n19Var;
     }
 }

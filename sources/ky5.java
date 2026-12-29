@@ -1,20 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ky5 {
-    public volatile boolean a;
-    public volatile int b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ky5 implements e46 {
+    public static final ky5 a = new ky5();
+    public static final vw8 b = new vw8("kotlin.Int", uw8.d);
 
-    public final int a() {
-        if (!this.a) {
-            synchronized (this) {
-                if (!this.a) {
-                    this.b = fka.a.getInt("round_video_video_bitrate", 1200000);
-                    this.a = true;
-                }
-            }
-        }
-        return this.b;
+    @Override // e46
+    public final void b(d50 d50Var, Object obj) {
+        d50Var.d(((Number) obj).intValue());
+    }
+
+    @Override // e46
+    public final Object c(cmi cmiVar) {
+        return Integer.valueOf(cmiVar.d());
+    }
+
+    @Override // e46
+    public final oia d() {
+        return b;
     }
 }

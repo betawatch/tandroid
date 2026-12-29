@@ -1,44 +1,50 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class p3b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q3b b;
+public final class p3b extends View {
+    public final Paint a;
+    public final sn b;
+    public final sn c;
+    public float d;
+    public float e;
 
-    public /* synthetic */ p3b(q3b q3bVar, byte b) {
-        this.a = b;
-        this.b = q3bVar;
+    public p3b(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        byte b = 8;
+        qwa qwaVar = new qwa(this, b);
+        i63 i63Var = i63.h;
+        this.b = new sn(qwaVar, 420L, i63Var, 0);
+        this.c = new sn(new qwa(this, b), 420L, i63Var, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        q3b q3bVar = this.b;
-        switch (b) {
-            case 0:
-                q3bVar.r = false;
-                q3bVar.invalidate();
-                q3bVar.a();
-                q3bVar.c();
-                break;
-            case 1:
-                q3bVar.invalidate();
-                break;
-            default:
-                q3bVar.setMessageCell(null);
-                ArrayList arrayList = q3bVar.N;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    ((pa9) obj).y(true);
-                }
-                arrayList.clear();
-                break;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.b.f(false, this.d);
+        float e = this.c.e(this.d > 0.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f2 = this.e;
+        RectF rectF = nm.P;
+        rectF.set(width - f2, height - f2, width + f2, height + f2);
+        int q1 = yle.q1(0.25f, -1);
+        Paint paint = this.a;
+        paint.setColor(q1);
+        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
+        if (e > 0.0f) {
+            paint.setColor(yle.q1(e, -1));
+            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
         }
     }
 }

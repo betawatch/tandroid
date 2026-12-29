@@ -1,35 +1,32 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class si6 {
-    public final Uri a;
-    public final String b;
+public final /* synthetic */ class si6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hz5 b;
+    public final /* synthetic */ bj6 c;
 
-    public si6(Uri uri) {
-        this(uri, uri.toString());
+    public /* synthetic */ si6(hz5 hz5Var, bj6 bj6Var, byte b) {
+        this.a = b;
+        this.b = hz5Var;
+        this.c = bj6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bj6 bj6Var = this.c;
+        hz5 hz5Var = this.b;
+        switch (b) {
+            case 0:
+                hz5Var.run();
+                bj6Var.a();
+                break;
+            default:
+                hz5Var.run();
+                bj6Var.a();
+                break;
         }
-        if (!(obj instanceof si6)) {
-            return false;
-        }
-        si6 si6Var = (si6) obj;
-        return Objects.equals(this.a, si6Var.a) && Objects.equals(this.b, si6Var.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b);
-    }
-
-    public si6(Uri uri, String str) {
-        this.a = uri;
-        this.b = str;
     }
 }

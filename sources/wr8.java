@@ -1,27 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wr8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zr8 b;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
 
-    public /* synthetic */ wr8(zr8 zr8Var, byte b) {
-        this.a = b;
-        this.b = zr8Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class wr8 extends ds8 {
+    public final /* synthetic */ yr8 J;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wr8(yr8 yr8Var, Context context, int i) {
+        super(context, i, null, null);
+        this.J = yr8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zr8 zr8Var = this.b;
-        switch (b) {
-            case 0:
-                zr8Var.a(true);
-                break;
-            default:
-                zr8Var.d();
-                break;
+    @Override // ds8
+    public final void h(p00 p00Var, ActionMode actionMode) {
+        if (p00Var.isFocused() && p00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                yv1.M6(menu, this.J.d.f.h, false, true, true, true);
+            }
         }
+    }
+
+    @Override // ds8
+    public final void j(boolean z) {
+        this.J.d.w0(this, z);
+    }
+
+    @Override // ds8
+    public final void k(ds8 ds8Var) {
+        this.J.d.x0(ds8Var);
     }
 }

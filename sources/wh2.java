@@ -1,557 +1,225 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.ActivityManager;
-import android.graphics.Canvas;
-import android.graphics.Typeface;
-import android.os.SystemClock;
-import android.text.Layout;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.text.style.RelativeSizeSpan;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Locale;
-import java.util.Stack;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class wh2 extends z92 {
-    public gmf H0;
-    public int I0;
-    public float J0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wh2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xh2 b;
 
-    @Override // z92, om1
-    public final void E(Canvas canvas) {
-        if (m0()) {
-            l0();
-            gmf gmfVar = this.H0;
-            float f = (this.M / 2.0f) + this.C0;
-            float paddingTop = this.D0 + getPaddingTop();
-            gmfVar.p = f;
-            gmfVar.q = paddingTop;
-        }
-        super.E(canvas);
+    public /* synthetic */ wh2(xh2 xh2Var, byte b) {
+        this.a = b;
+        this.b = xh2Var;
     }
 
-    @Override // om1
-    public final CharSequence P(xa7 xa7Var) {
-        if (!m0()) {
-            return null;
-        }
-        CharSequence s = c.F(getCurrentAccount()).s(((ucc) xa7Var.k.action).amount, false);
-        if (TextUtils.isEmpty(s)) {
-            return null;
-        }
-        return ki6.V(null, null, 2131742334, nn.cloneSpans(xa7Var.v), s);
-    }
-
-    @Override // z92, om1
-    public final int Y() {
-        return -1;
-    }
-
-    @Override // z92, om1
-    public final boolean Z(MotionEvent motionEvent, boolean z) {
-        if (!super.Z(motionEvent, z)) {
-            return false;
-        }
-        if (this.H0.x == -1) {
-            return true;
-        }
-        m();
-        return true;
-    }
-
-    @Override // z92, om1, uv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != yv7.i4) {
-            super.didReceivedNotification(i, i2, objArr);
-        } else if (m0()) {
-            this.v0 = null;
-            this.y = 0;
-            requestLayout();
-            invalidate();
-        }
-    }
-
-    @Override // om1
-    public final void e0(xa7 xa7Var, boolean z) {
-        if (xa7Var == null) {
-            return;
-        }
-        xa7 messageObject = getMessageObject();
-        if (messageObject != xa7Var && this.J0 != 0.0f) {
-            setWalletSlidingOffset(0.0f);
-        }
-        TLRPC.Message message = xa7Var.k;
-        boolean z2 = (message == null || !(message.action instanceof ucc) || this.I0 == message.send_state) ? false : true;
-        if (messageObject != null && messageObject != xa7Var && messageObject.m1 == xa7Var.m1 && m0()) {
-            xa7Var.k.premiumEffectWasPlayed |= messageObject.k.premiumEffectWasPlayed;
-        }
-        super.e0(xa7Var, z || z2);
-    }
-
-    @Override // z92, om1
-    public ImageReceiver getAvatarImage() {
-        return null;
-    }
-
-    @Override // om1
-    public int getCardExtraHeight() {
-        if (m0()) {
-            return nm.M(8.0f) + ((int) this.H0.getHeight());
-        }
-        return 0;
-    }
-
-    @Override // z92, om1, cr5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // z92, om1
-    public oa7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // om1
-    public ub2 getItemType() {
-        return ub2.L;
-    }
-
-    @Override // z92, om1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // z92, om1, cr5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    public float getWalletSlidingOffset() {
-        return this.J0;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:101:0x02bd  */
-    /* JADX WARN: Removed duplicated region for block: B:102:0x021b  */
-    /* JADX WARN: Removed duplicated region for block: B:103:0x01e9  */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x01cc  */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x01af  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x0198  */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x0169  */
-    /* JADX WARN: Removed duplicated region for block: B:123:0x0140  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0123  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x010a  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x013b  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0146  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x018d  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x01a8  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x01c3  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x01e4  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x020d A[LOOP:0: B:64:0x020b->B:65:0x020d, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x0217  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x022f  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0263  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x02b9  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x0300  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x0304  */
-    @Override // z92
+    /* JADX WARN: Removed duplicated region for block: B:48:0x00d6  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0152  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final o8 k0(xa7 xa7Var, boolean z) {
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        int i;
-        int indexOf;
-        SpannableStringBuilder spannableStringBuilder;
-        int spanStart;
-        int spanEnd;
-        byte b = 0;
-        if (this.H0 == null) {
-            gmf gmfVar = new gmf(this, getResourcesProvider());
-            this.H0 = gmfVar;
-            gmfVar.s0 = new vh2(this, b);
-            gmfVar.u(this.x.j);
-        }
-        gj7 w1 = gj7.w1(getCurrentAccount());
-        long n = fj3.n(xa7Var.k.peer_id);
-        String M0 = n6f.C(n) ? ki6.M0(2131742331, null) : xa7Var.k.peer_id == null ? null : fj3.l(w1.f2(n));
-        gmf gmfVar2 = this.H0;
-        boolean b4 = xa7Var.b4();
-        TLRPC.Message message = xa7Var.k;
-        ucc uccVar = (ucc) message.action;
-        int i2 = message.send_state;
-        boolean z5 = message.premiumEffectWasPlayed;
-        Stack stack = gmfVar2.d;
-        wh2 wh2Var = gmfVar2.a;
-        sn snVar = gmfVar2.K;
-        fm fmVar = gmfVar2.u0;
-        ArrayList arrayList = gmfVar2.c;
-        if (z) {
-            gmfVar2.o();
-            gmfVar2.M = false;
-            gmfVar2.N = 0L;
-            gmfVar2.h0 = false;
-            gmfVar2.s();
-            xxa xxaVar = gmfVar2.Z;
-            if (xxaVar != null) {
-                xxaVar.d();
-                gmfVar2.Z = null;
-            }
-            gmfVar2.a0 = 1.0f;
-            wh2Var.invalidate();
-            if (wh2Var.getParent() instanceof View) {
-                ((View) wh2Var.getParent()).invalidate();
-            }
-            gmfVar2.t();
-            gmfVar2.R = 0.0f;
-            gmfVar2.S = 0L;
-            gmfVar2.l.stop();
-            gmfVar2.H = false;
-        }
-        gmfVar2.g0 = b4;
-        gmfVar2.l0 = uccVar;
-        boolean z6 = (b4 || z5) ? false : true;
-        gmfVar2.i0 = z6;
-        if (z6) {
-            snVar.f(true, 0.0f);
-            gmfVar2.M = false;
-            gmfVar2.N = 0L;
-        } else if (z) {
-            snVar.f(true, 1.0f);
-            z2 = false;
-            gmfVar2.M = false;
-            gmfVar2.N = 0L;
-            gmfVar2.m0 = z2;
-            boolean z7 = !b4 && i2 == 2;
-            z3 = !b4 && i2 == 1;
-            if (gmfVar2.h0 && b4 && i2 == 0) {
-                gmfVar2.l();
-                gmfVar2.p();
-                gmfVar2.t = 18.0f;
-                gmfVar2.u.f();
-                wh2Var.invalidate();
-            }
-            if (z3) {
-                z4 = z7;
-                if (z4) {
-                    snVar.f(true, 1.0f);
-                    gmfVar2.M = false;
-                    gmfVar2.N = 0L;
-                }
-            } else {
-                if (!gmfVar2.h0) {
-                    gmfVar2.P = SystemClock.elapsedRealtime();
-                }
-                snVar.f(true, 0.0f);
-                gmfVar2.M = false;
-                z4 = z7;
-                gmfVar2.N = 0L;
-            }
-            gmfVar2.w();
-            gmfVar2.h0 = z3;
-            gmfVar2.S = !z3 ? SystemClock.elapsedRealtime() : 0L;
-            if (z3) {
-                emf emfVar = gmfVar2.d0;
-                if (emfVar != null && gmfVar2.e0 == 0 && !emfVar.d() && !gmfVar2.d0.c()) {
-                    gmfVar2.d0.a();
-                    wh2Var.invalidate();
-                }
-            } else {
-                gmfVar2.n();
-                emf emfVar2 = gmfVar2.d0;
-                emfVar2.v = 0L;
-                if (emfVar2.d() || gmfVar2.d0.c()) {
-                    emf emfVar3 = gmfVar2.d0;
-                    emfVar3.b = -1L;
-                    emfVar3.c = -1L;
-                }
-                wh2Var.invalidate();
-            }
-            int u0 = !z4 ? aje.u0(aje.k7, gmfVar2.b) : b4 ? -15352320 : -11814402;
-            boolean z8 = z4;
-            gmfVar2.y0 = z8;
-            i = gmfVar2.U;
-            if (i != 0) {
-                gmfVar2.V = u0;
-                gmfVar2.U = u0;
-                gmfVar2.T = u0;
-            } else if (u0 != i) {
-                gmfVar2.T = gmfVar2.V;
-                gmfVar2.U = u0;
-                gmfVar2.J.f(true, 0.0f);
-                wh2Var.invalidate();
-            }
-            String M02 = !z8 ? ki6.M0(2131742339, null) : b4 ? ki6.M0(2131742337, null) : ki6.M0(2131742338, null);
-            dmf dmfVar = gmfVar2.I;
-            if (z3) {
-                dmfVar.i(10, M02);
-            } else {
-                dmfVar.h(10, M02, true);
-            }
-            SpannableStringBuilder w = c.w(c.u(Math.abs(uccVar.amount), false), 0.75f);
-            for (RelativeSizeSpan relativeSizeSpan : (RelativeSizeSpan[]) w.getSpans(0, w.length(), RelativeSizeSpan.class)) {
-                w.removeSpan(relativeSizeSpan);
-            }
-            w.insert(0, (CharSequence) (!b4 ? "–" : "+"));
-            indexOf = w.toString().indexOf(46);
-            if (indexOf >= 0) {
-                w.setSpan(new RelativeSizeSpan(0.75f), indexOf, w.length(), 33);
-            }
-            Object obj = new Object();
-            w.setSpan(obj, 0, w.length(), 33);
-            spannableStringBuilder = new SpannableStringBuilder(c.r("Grams", w, 2131749149));
-            spanStart = spannableStringBuilder.getSpanStart(obj);
-            spanEnd = spannableStringBuilder.getSpanEnd(obj);
-            spannableStringBuilder.removeSpan(obj);
-            if (spanStart > 0) {
-                spannableStringBuilder.setSpan(CharacterStyle.wrap(fmVar), 0, spanStart, 33);
-            }
-            if (spanEnd >= 0 && spanEnd < spannableStringBuilder.length()) {
-                spannableStringBuilder.setSpan(CharacterStyle.wrap(fmVar), spanEnd, spannableStringBuilder.length(), 33);
-            }
-            gmfVar2.n0 = new qfe(spannableStringBuilder, 16.0f, nm.o());
-            String str = uccVar.peer_address;
-            Locale locale = Locale.US;
-            String f = oof.f(oof.d(str.toUpperCase(locale)));
-            qfe qfeVar = new qfe("", 9.3f, nm.r1("fonts/rmono.ttf"));
-            qfeVar.l(2);
-            gmfVar2.o0 = qfeVar;
-            qfeVar.p(f);
-            if (TextUtils.isEmpty(M0)) {
-                qfe qfeVar2 = new qfe("", 10.0f, Typeface.create(nm.r1("fonts/rmono.ttf"), 1));
-                gmfVar2.p0 = qfeVar2;
-                qfeVar2.p(TextUtils.ellipsize(nm.O2(M0.toUpperCase(locale)), gmfVar2.p0.a, ((int) gmfVar2.getWidth()) - nm.M(24.0f), TextUtils.TruncateAt.END));
-            } else {
-                gmfVar2.p0 = null;
-            }
-            stack.addAll(arrayList);
-            arrayList.clear();
-            if (TextUtils.isEmpty(uccVar.comment)) {
-                qfe qfeVar3 = new qfe("", 12.0f, null);
-                qfeVar3.l(ConnectionsManager.DEFAULT_DATACENTER_ID);
-                Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-                qfeVar3.a();
-                qfeVar3.o(nm.M(184.0f));
-                gmfVar2.q0 = qfeVar3;
-                if ((uccVar.comment_encrypted || uccVar.comment_encrypted_preparing) && !gmfVar2.m0) {
-                    StringBuilder sb = new StringBuilder(25);
-                    for (int i3 = 0; i3 < 25; i3++) {
-                        sb.append("a");
+    public final void run() {
+        dc7 messageObject;
+        TL_wallet.walletTransaction wallettransaction;
+        wh2 wh2Var;
+        byte b = this.a;
+        xh2 xh2Var = this.b;
+        switch (b) {
+            case 0:
+                if (xh2Var.m0() && (messageObject = xh2Var.getMessageObject()) != null && messageObject.k != null) {
+                    c F = c.F(xh2Var.getCurrentAccount());
+                    mfc mfcVar = (mfc) messageObject.k.action;
+                    byte b2 = 1;
+                    boolean z = messageObject.c4() && messageObject.k.send_state == 2;
+                    boolean z2 = messageObject.c4() && messageObject.k.send_state == 1;
+                    xh2Var.playSoundEffect(0);
+                    TLRPC.Message message = messageObject.k;
+                    if (message != null) {
+                        aec aecVar = message.action;
+                        if (aecVar instanceof mfc) {
+                            mfc mfcVar2 = (mfc) aecVar;
+                            if (!TextUtils.isEmpty(mfcVar2.transaction_id) && F.n != null) {
+                                for (int i = 0; i < F.n.c.size(); i++) {
+                                    wallettransaction = (TL_wallet.walletTransaction) F.n.c.get(i);
+                                    if (TextUtils.equals(wallettransaction.id, mfcVar2.transaction_id)) {
+                                        if (wallettransaction == null) {
+                                            if ((!z2 && !TextUtils.isEmpty(mfcVar.transaction_id)) || mfcVar.comment_encrypted_preparing) {
+                                                wallettransaction = new TL_wallet.walletTransaction();
+                                                wallettransaction.id = mfcVar.transaction_id;
+                                                wallettransaction.failed = z;
+                                                wallettransaction.pending = z2;
+                                                wallettransaction.incoming = !messageObject.c4();
+                                                wallettransaction.comment = mfcVar.comment;
+                                                wallettransaction.comment_encrypted = mfcVar.comment_encrypted;
+                                                wallettransaction.comment_encrypted_preparing = mfcVar.comment_encrypted_preparing;
+                                                wallettransaction.amount = mfcVar.amount;
+                                                if (TextUtils.isEmpty(mfcVar.onramp_provider_name) || !faf.C(dc7.E0(messageObject.k))) {
+                                                    TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = new TL_wallet.walletTransactionPeerUser();
+                                                    wallettransaction.peer = wallettransactionpeeruser;
+                                                    wallettransactionpeeruser.address = mfcVar.peer_address;
+                                                    wallettransactionpeeruser.user_id = dc7.E0(messageObject.k);
+                                                } else {
+                                                    TL_wallet.walletTransactionPeerOnramp wallettransactionpeeronramp = new TL_wallet.walletTransactionPeerOnramp();
+                                                    wallettransactionpeeronramp.provider_name = mfcVar.onramp_provider_name;
+                                                    wallettransactionpeeronramp.address = mfcVar.peer_address;
+                                                    wallettransaction.peer = wallettransactionpeeronramp;
+                                                }
+                                                wallettransaction.preview = true;
+                                                wallettransaction.date = messageObject.k.date;
+                                            }
+                                        }
+                                        wh2Var = new wh2(xh2Var, b2);
+                                        if (!messageObject.c4() || !mk7.w1(xh2Var.getCurrentAccount()).A3.contains("WALLET_FIRST_INCOMING_TRANSFER")) {
+                                            wrf.V0(xh2Var.getContext(), xh2Var.getCurrentAccount(), wallettransaction, null, null, null, wh2Var, xh2Var.getResourcesProvider());
+                                            break;
+                                        } else {
+                                            mk7.w1(xh2Var.getCurrentAccount()).A4(0L, "WALLET_FIRST_INCOMING_TRANSFER");
+                                            Context context = xh2Var.getContext();
+                                            int currentAccount = xh2Var.getCurrentAccount();
+                                            ule resourcesProvider = xh2Var.getResourcesProvider();
+                                            dz0 h = y69.h(1, resourcesProvider, context, false);
+                                            FrameLayout frameLayout = new FrameLayout(context);
+                                            int M = nm.M(16.0f);
+                                            int i2 = yle.b5;
+                                            Drawable Z = yle.Z(M, yle.u0(i2, resourcesProvider));
+                                            wme M2 = ane.M(i2);
+                                            frameLayout.setBackground(Z);
+                                            ane.j(frameLayout, Z, M2, null, resourcesProvider);
+                                            frameLayout.setPadding(nm.M(36.0f), 0, nm.M(36.0f), nm.M(14.0f));
+                                            LinearLayout linearLayout = new LinearLayout(context);
+                                            linearLayout.setOrientation(1);
+                                            linearLayout.setGravity(1);
+                                            frameLayout.addView(linearLayout, euh.c(-2.0f, -1));
+                                            linearLayout.addView(new btf(ex7.E1, context, false), euh.t(ex7.E1, ex7.E1, 1, 0, 0, 0, -8));
+                                            TextView textView = new TextView(context);
+                                            textView.setText(fj6.M0(2131742523, null));
+                                            ane.X(textView, yle.d5, resourcesProvider);
+                                            textView.setTextSize(1, 17.0f);
+                                            textView.setTypeface(nm.r1("fonts/rmedium.ttf"));
+                                            textView.setGravity(17);
+                                            TextView l = y69.l(linearLayout, textView, euh.t(-1, -2, 1, 0, 0, 0, 6), context);
+                                            TL_wallet.walletTransaction wallettransaction2 = wallettransaction;
+                                            double d = mk7.w1(currentAccount).r4.k.i;
+                                            l.setText((d <= 0.0d || Double.isNaN(d) || Double.isInfinite(d)) ? fj6.M0(2131742522, null) : fj6.a0(null, null, 2131742521, c.y(1000000000L, false), String.format(fj6.D0().y, "%.2f", Double.valueOf(d))));
+                                            ane.X(l, yle.l5, resourcesProvider);
+                                            l.setTextSize(1, 14.0f);
+                                            l.setGravity(17);
+                                            l.setLineSpacing(nm.M(1.0f), 1.0f);
+                                            linearLayout.addView(l, euh.t(-1, -2, 1, 0, 0, 0, 24));
+                                            orf orfVar = new orf(context, resourcesProvider);
+                                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fj6.M0(2131742520, null));
+                                            to2 to2Var = new to2(R.drawable.mini_attach, 2);
+                                            to2Var.c(nm.M(14.0f));
+                                            int indexOf = spannableStringBuilder.toString().indexOf("📎");
+                                            spannableStringBuilder.setSpan(to2Var, indexOf, indexOf + 2, 33);
+                                            int indexOf2 = spannableStringBuilder.toString().indexOf("→");
+                                            spannableStringBuilder.setSpan(new to2(R.drawable.wallet_intro_arrow, 2), indexOf2, indexOf2 + 1, 33);
+                                            orfVar.setPadding(nm.M(0.0f), nm.M(8.0f), nm.M(0.0f), nm.M(8.0f));
+                                            orfVar.a(R.drawable.wallet_intro_telegram, fj6.M0(2131742409, null), spannableStringBuilder);
+                                            ImageView imageView = orfVar.b;
+                                            int i3 = yle.h6;
+                                            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                                            ane.s(imageView, i3, resourcesProvider, mode);
+                                            linearLayout.addView(orfVar, euh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            orf orfVar2 = new orf(context, resourcesProvider);
+                                            orfVar2.setPadding(nm.M(0.0f), nm.M(8.0f), nm.M(0.0f), nm.M(8.0f));
+                                            orfVar2.a(R.drawable.wallet_intro_trade, fj6.M0(2131742313, null), fj6.M0(2131742518, null));
+                                            ane.s(orfVar2.b, i3, resourcesProvider, mode);
+                                            linearLayout.addView(orfVar2, euh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+                                            orf orfVar3 = new orf(context, resourcesProvider);
+                                            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(fj6.M0(2131742519, null));
+                                            to2 to2Var2 = new to2(R.drawable.wallet_intro_chats, 2);
+                                            int indexOf3 = spannableStringBuilder2.toString().indexOf("💬");
+                                            spannableStringBuilder2.setSpan(to2Var2, indexOf3, indexOf3 + 2, 33);
+                                            int indexOf4 = spannableStringBuilder2.toString().indexOf("⋮");
+                                            spannableStringBuilder2.setSpan(new to2(R.drawable.wallet_intro_options, 2), indexOf4, indexOf4 + 1, 33);
+                                            int indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→");
+                                            while (indexOf5 >= 0) {
+                                                int i4 = indexOf5 + 1;
+                                                spannableStringBuilder2.setSpan(new to2(R.drawable.wallet_intro_arrow, 2), indexOf5, i4, 33);
+                                                indexOf5 = TextUtils.indexOf(spannableStringBuilder2, "→", i4);
+                                            }
+                                            orfVar3.setPadding(nm.M(0.0f), nm.M(8.0f), nm.M(0.0f), nm.M(8.0f));
+                                            orfVar3.a(R.drawable.wallet_intro_store, fj6.M0(2131742333, null), spannableStringBuilder2);
+                                            ane.s(orfVar3.b, yle.h6, resourcesProvider, PorterDuff.Mode.SRC_IN);
+                                            linearLayout.addView(orfVar3, euh.k(0.0f, 0.0f, 0.0f, 14.0f, -1, -2));
+                                            w61 h2 = mob.h(24, resourcesProvider, context, true);
+                                            h2.setText(fj6.M0(2131742508, null));
+                                            linearLayout.addView(h2, euh.t(-1, 48, 1, 0, 0, 0, 0));
+                                            u0i.b(h2, 0.02f, 1.1f);
+                                            h.Q = frameLayout;
+                                            dz0[] dz0VarArr = {h};
+                                            dz0VarArr[0].o0(true);
+                                            dz0VarArr[0].D();
+                                            h2.setOnClickListener(new g5(dz0VarArr, (byte) 9));
+                                            dz0VarArr[0].show();
+                                            dz0VarArr[0].m(new ip1(xh2Var, wallettransaction2, wh2Var, (byte) 22));
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (messageObject.k.random_id != 0) {
+                                ArrayList arrayList = F.p;
+                                int size = arrayList.size();
+                                int i5 = 0;
+                                while (i5 < size) {
+                                    Object obj = arrayList.get(i5);
+                                    i5++;
+                                    wallettransaction = (TL_wallet.walletTransaction) obj;
+                                    ArrayList arrayList2 = arrayList;
+                                    if (wallettransaction.random_id != messageObject.k.random_id) {
+                                        arrayList = arrayList2;
+                                    } else {
+                                        if (wallettransaction == null) {
+                                        }
+                                        wh2Var = new wh2(xh2Var, b2);
+                                        if (!messageObject.c4()) {
+                                        }
+                                        wrf.V0(xh2Var.getContext(), xh2Var.getCurrentAccount(), wallettransaction, null, null, null, wh2Var, xh2Var.getResourcesProvider());
+                                    }
+                                }
+                            }
+                        }
                     }
-                    SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(sb.toString());
-                    she sheVar = new she();
-                    sheVar.a |= 256;
-                    spannableStringBuilder2.setSpan(new the(sheVar, 0), 0, spannableStringBuilder2.length(), 33);
-                    gmfVar2.q0.p(spannableStringBuilder2);
-                    pxa.c(wh2Var, gmfVar2.q0.b, stack, arrayList);
-                    gmfVar2.u(gmfVar2.e);
-                } else {
-                    qfeVar3.p(nz3.m(uccVar.comment, qfeVar3.a.getFontMetricsInt(), false, null, 0));
+                    wallettransaction = null;
+                    if (wallettransaction == null) {
+                    }
+                    wh2Var = new wh2(xh2Var, b2);
+                    if (!messageObject.c4()) {
+                    }
+                    wrf.V0(xh2Var.getContext(), xh2Var.getCurrentAccount(), wallettransaction, null, null, null, wh2Var, xh2Var.getResourcesProvider());
                 }
-            } else {
-                gmfVar2.q0 = null;
-            }
-            this.I0 = xa7Var.k.send_state;
-            return this.H0;
-        }
-        z2 = false;
-        gmfVar2.m0 = z2;
-        if (b4) {
-        }
-        if (b4) {
-        }
-        if (gmfVar2.h0) {
-            gmfVar2.l();
-            gmfVar2.p();
-            gmfVar2.t = 18.0f;
-            gmfVar2.u.f();
-            wh2Var.invalidate();
-        }
-        if (z3) {
-        }
-        gmfVar2.w();
-        gmfVar2.h0 = z3;
-        gmfVar2.S = !z3 ? SystemClock.elapsedRealtime() : 0L;
-        if (z3) {
-        }
-        if (!z4) {
-        }
-        boolean z82 = z4;
-        gmfVar2.y0 = z82;
-        i = gmfVar2.U;
-        if (i != 0) {
-        }
-        if (!z82) {
-        }
-        dmf dmfVar2 = gmfVar2.I;
-        if (z3) {
-        }
-        SpannableStringBuilder w2 = c.w(c.u(Math.abs(uccVar.amount), false), 0.75f);
-        while (r15 < r12) {
-        }
-        w2.insert(0, (CharSequence) (!b4 ? "–" : "+"));
-        indexOf = w2.toString().indexOf(46);
-        if (indexOf >= 0) {
-        }
-        Object obj2 = new Object();
-        w2.setSpan(obj2, 0, w2.length(), 33);
-        spannableStringBuilder = new SpannableStringBuilder(c.r("Grams", w2, 2131749149));
-        spanStart = spannableStringBuilder.getSpanStart(obj2);
-        spanEnd = spannableStringBuilder.getSpanEnd(obj2);
-        spannableStringBuilder.removeSpan(obj2);
-        if (spanStart > 0) {
-        }
-        if (spanEnd >= 0) {
-            spannableStringBuilder.setSpan(CharacterStyle.wrap(fmVar), spanEnd, spannableStringBuilder.length(), 33);
-        }
-        gmfVar2.n0 = new qfe(spannableStringBuilder, 16.0f, nm.o());
-        String str2 = uccVar.peer_address;
-        Locale locale2 = Locale.US;
-        String f2 = oof.f(oof.d(str2.toUpperCase(locale2)));
-        qfe qfeVar4 = new qfe("", 9.3f, nm.r1("fonts/rmono.ttf"));
-        qfeVar4.l(2);
-        gmfVar2.o0 = qfeVar4;
-        qfeVar4.p(f2);
-        if (TextUtils.isEmpty(M0)) {
-        }
-        stack.addAll(arrayList);
-        arrayList.clear();
-        if (TextUtils.isEmpty(uccVar.comment)) {
-        }
-        this.I0 = xa7Var.k.send_state;
-        return this.H0;
-    }
-
-    public final boolean m0() {
-        o8 o8Var = this.B0;
-        return o8Var != null && o8Var == this.H0;
-    }
-
-    public final boolean n0(float f, float f2, qo1 qo1Var) {
-        xa7 messageObject = getMessageObject();
-        if (m0() && !messageObject.b4() && !messageObject.k.premiumEffectWasPlayed) {
-            float f3 = this.H0.f(getTextBottom()) + getY() + getPaddingTop();
-            if (f3 >= f && f3 + nm.M(140.0f) <= f2) {
-                gmf gmfVar = this.H0;
-                pa9 pa9Var = gmfVar.l;
-                if (gmfVar.i0 && gmfVar.j0 == null) {
-                    gmfVar.i0 = false;
-                    gmfVar.k0 = qo1Var;
-                    gmfVar.K.f(true, 0.0f);
-                    gmfVar.M = false;
-                    gmfVar.N = 0L;
-                    gmfVar.l();
-                    gmfVar.p();
-                    gmfVar.t = 18.0f;
-                    gmfVar.u.f();
-                    pa9Var.P(true, 0.0f);
-                    pa9Var.start();
-                    gmfVar.H = true;
-                    float f4 = gmfVar.R;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    gmfVar.j0 = ofFloat;
-                    ofFloat.setDuration(2400L);
-                    gmfVar.j0.setInterpolator(h63.h);
-                    gmfVar.j0.addUpdateListener(new ao1(gmfVar, f4, (byte) 9));
-                    gmfVar.j0.addListener(new igf(gmfVar, (byte) 8));
-                    gmfVar.j0.start();
-                    gmfVar.a.invalidate();
-                    messageObject.k.premiumEffectWasPlayed = true;
-                    xl7.b0(getCurrentAccount()).d2(xa7.E0(messageObject.k), messageObject.k);
-                    return true;
+                break;
+            case 1:
+                e B = xh2Var.getDelegate() != null ? xh2Var.getDelegate().B() : null;
+                if (B == null) {
+                    B = LaunchActivity.T();
                 }
-            }
-        }
-        return false;
-    }
-
-    @Override // z92, om1, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yv7.f(getCurrentAccount()).b(this, yv7.i4);
-    }
-
-    @Override // z92, om1, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yv7.f(getCurrentAccount()).n(this, yv7.i4);
-    }
-
-    @Override // om1, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        gmf gmfVar = this.H0;
-        fmf fmfVar = gmfVar == null ? null : gmfVar.m;
-        if (fmfVar != null) {
-            fmfVar.layout(0, 0, nm.M(42.0f), nm.M(42.0f));
-        }
-    }
-
-    @Override // om1, android.view.View
-    public final void onMeasure(int i, int i2) {
-        gmf gmfVar = this.H0;
-        fmf fmfVar = gmfVar == null ? null : gmfVar.m;
-        if (fmfVar != null) {
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(nm.M(42.0f), TLObject.FLAG_30);
-            fmfVar.measure(makeMeasureSpec, makeMeasureSpec);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // om1
-    public void setSpoilersSuppressed(boolean z) {
-        super.setSpoilersSuppressed(z);
-        gmf gmfVar = this.H0;
-        if (gmfVar != null) {
-            gmfVar.u(z);
-        }
-    }
-
-    public void setWalletSlidingOffset(float f) {
-        setTranslationX((getTranslationX() - this.J0) + f);
-        this.J0 = f;
-    }
-
-    @Override // z92, om1
-    public final void u(xa7 xa7Var, boolean z, boolean z2) {
-        ActivityManager activityManager;
-        super.u(xa7Var, z, z2);
-        gmf gmfVar = this.H0;
-        if (gmfVar != null) {
-            wh2 wh2Var = gmfVar.a;
-            gmfVar.n = z;
-            boolean z3 = true;
-            if (z && gmfVar.m == null && !gmfVar.o && vs8.B(wh2Var) && fna.o() != 0 && (activityManager = (ActivityManager) wh2Var.getContext().getSystemService("activity")) != null && activityManager.getDeviceConfigurationInfo().reqGlEsVersion >= 196608) {
-                fmf fmfVar = new fmf(gmfVar, wh2Var.getContext(), new cmf(gmfVar, (byte) 1));
-                gmfVar.m = fmfVar;
-                wh2Var.addView(fmfVar, new ViewGroup.LayoutParams(nm.M(42.0f), nm.M(42.0f)));
-            }
-            fmf fmfVar2 = gmfVar.m;
-            if (fmfVar2 != null) {
-                fmfVar2.setVisibility((!z || gmfVar.o) ? 8 : 0);
-                fmf fmfVar3 = gmfVar.m;
-                if (z && !gmfVar.o) {
-                    z3 = false;
+                if (B != null) {
+                    B.presentFragment(new wrf());
+                    break;
                 }
-                fmfVar3.setPaused(z3);
-            }
-            if (z) {
-                return;
-            }
-            gmfVar.o();
-            gmfVar.s();
+                break;
+            default:
+                xh2Var.invalidate();
+                break;
         }
     }
 }

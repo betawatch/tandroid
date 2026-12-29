@@ -1,21 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.media.VolumeProvider;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class gpf extends dp3 {
-    public final /* synthetic */ hpf P;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class gpf extends VolumeProvider {
+    public final /* synthetic */ i24 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gpf(hpf hpfVar, Context context) {
-        super(context);
-        this.P = hpfVar;
+    public gpf(i24 i24Var, int i, int i2, int i3) {
+        super(i, i2, i3);
+        this.a = i24Var;
     }
 
-    @Override // dp3, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.P.y && super.onTouchEvent(motionEvent);
+    @Override // android.media.VolumeProvider
+    public final void onAdjustVolume(int i) {
+        i24 i24Var = this.a;
+        ((n75) ((cl2) i24Var.f).d).a.post(new l75(i24Var, i, (byte) 1));
+    }
+
+    @Override // android.media.VolumeProvider
+    public final void onSetVolumeTo(int i) {
+        i24 i24Var = this.a;
+        ((n75) ((cl2) i24Var.f).d).a.post(new l75(i24Var, i, (byte) 0));
     }
 }

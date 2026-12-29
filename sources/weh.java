@@ -1,19 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class weh implements mz7 {
-    public static final weh a = new weh();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class weh extends c4 {
+    public static final Parcelable.Creator<weh> CREATOR = new o4h((byte) 13);
+    public final String a;
+    public final String b;
+    public final int c;
+    public final boolean d;
+
+    public weh(int i, String str, String str2, boolean z) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = z;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj instanceof weh) {
+            return ((weh) obj).a.equals(this.a);
         }
-        throw null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder n = mob.n("Node{", this.b, ", id=", this.a, ", hops=");
+        n.append(this.c);
+        n.append(", isNearby=");
+        n.append(this.d);
+        n.append("}");
+        return n.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 2, this.a);
+        n0i.l(parcel, 3, this.b);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        n0i.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

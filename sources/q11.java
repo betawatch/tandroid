@@ -1,33 +1,26 @@
 // default package
 
-import android.media.MediaDataSource;
+import j$.util.function.BiFunction$-CC;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class q11 extends MediaDataSource {
-    public final byte[] a;
+public final /* synthetic */ class q11 implements BiFunction {
+    public final /* synthetic */ byte a;
 
-    public q11(byte[] bArr) {
-        this.a = bArr;
+    public final /* synthetic */ BiFunction andThen(Function function) {
+        byte b = this.a;
+        return BiFunction$-CC.$default$andThen(this, function);
     }
 
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return this.a.length;
-    }
-
-    @Override // android.media.MediaDataSource
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        byte[] bArr2 = this.a;
-        if (j >= bArr2.length) {
-            return -1;
+    @Override // java.util.function.BiFunction
+    public final Object apply(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
+            default:
+                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
         }
-        int min = (int) Math.min(i2, bArr2.length - j);
-        System.arraycopy(bArr2, (int) j, bArr, i, min);
-        return min;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
     }
 }

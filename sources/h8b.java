@@ -1,203 +1,33 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class h8b {
-    public int a;
-    public final RectF b = new RectF();
-    public final sn c;
-    public final sn d;
-    public final sn e;
-    public LinearGradient f;
-    public final Matrix g;
-    public final Paint h;
-    public final boolean i;
-    public long j;
-    public final ImageReceiver k;
-    public final sd0 l;
-    public final sd0 m;
-    public qfe n;
-    public qfe o;
-    public boolean p;
-    public final l61 q;
-    public int r;
-    public Drawable s;
-    public Drawable t;
-    public qfe u;
-    public int v;
-    public final /* synthetic */ i8b w;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class h8b implements eua {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y85 b;
 
-    public h8b(i8b i8bVar, boolean z, long j) {
-        String str;
-        this.w = i8bVar;
-        h63 h63Var = h63.h;
-        this.c = new sn(i8bVar, 0L, 600L, h63Var);
-        this.d = new sn(i8bVar, 0L, 200L, h63Var);
-        this.e = new sn(i8bVar, 0L, 350L, h63Var);
-        this.f = null;
-        this.g = new Matrix();
-        this.h = new Paint(1);
-        ImageReceiver imageReceiver = new ImageReceiver(i8bVar);
-        this.k = imageReceiver;
-        sd0 sd0Var = new sd0((wie) null);
-        this.l = sd0Var;
-        sd0 sd0Var2 = new sd0((wie) null);
-        this.m = sd0Var2;
-        this.q = new l61(i8bVar);
-        this.i = z;
-        this.j = j;
-        j8b j8bVar = i8bVar.w;
-        if (j >= 0) {
-            qzc b2 = gj7.w1(j8bVar.l1).b2(Long.valueOf(j));
-            str = n6f.l(b2);
-            sd0Var.p(b2);
-            imageReceiver.S(b2, sd0Var, null);
-        } else {
-            tub O0 = gj7.w1(j8bVar.l1).O0(Long.valueOf(-j));
-            str = O0 == null ? "" : O0.title;
-            sd0Var.o(O0);
-            imageReceiver.S(O0, sd0Var, null);
-        }
-        imageReceiver.o0(nm.M(56.0f));
-        imageReceiver.H();
-        imageReceiver.E0 = true;
-        sd0Var2.f(21);
-        sd0Var2.g(aje.u0(aje.W7, j8bVar.k1));
-        this.n = new qfe(str, 12.0f, null);
+    public /* synthetic */ h8b(y85 y85Var, byte b) {
+        this.a = b;
+        this.b = y85Var;
     }
 
-    public final void a(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        boolean z = false;
-        float f4 = this.c.f(false, this.a);
-        int i = this.a;
-        i8b i8bVar = this.w;
-        if (i >= 0 && i < i8bVar.d.size()) {
-            z = true;
-        }
-        float e = this.d.e(z);
-        canvas.save();
-        float width = (i8bVar.getWidth() - nm.M(80.0f)) / Math.max(1.0f, i8bVar.n);
-        float M = ((i8bVar.n - (f4 + 0.5f)) * width) + nm.M(40.0f);
-        float M2 = nm.M(40.0f);
-        float f5 = width / 2.0f;
-        this.b.set(M - f5, M2 - nm.M(50.0f), f5 + M, nm.M(50.0f) + M2);
-        float f6 = (0.3f * e) + 0.7f;
-        canvas.scale(f6, f6, M, M2);
-        float a = this.q.a(0.04f);
-        canvas.scale(a, a, M, M2);
-        if (e > 0.0f) {
-            float e2 = this.e.e(this.p);
-            if (e2 < 1.0f) {
-                f3 = 255.0f;
-                float M3 = nm.M(56.0f);
-                f = 40.0f;
-                float M4 = nm.M(56.0f);
-                f2 = 2.0f;
-                ImageReceiver imageReceiver = this.k;
-                imageReceiver.g0(M - (nm.M(56.0f) / 2.0f), M2 - (nm.M(56.0f) / 2.0f), M3, M4);
-                imageReceiver.setAlpha(e);
-                imageReceiver.g(canvas);
-                imageReceiver.setAlpha(1.0f);
-            } else {
-                f = 40.0f;
-                f2 = 2.0f;
-                f3 = 255.0f;
-            }
-            if (e2 > 0.0f) {
-                int i2 = (int) M;
-                int M5 = i2 - (nm.M(56.0f) / 2);
-                int i3 = (int) M2;
-                int M6 = i3 - (nm.M(56.0f) / 2);
-                int M7 = (nm.M(56.0f) / 2) + i2;
-                int M8 = (nm.M(56.0f) / 2) + i3;
-                sd0 sd0Var = this.m;
-                sd0Var.setBounds(M5, M6, M7, M8);
-                sd0Var.y = (int) (e * f3 * e2);
-                sd0Var.draw(canvas);
-                sd0Var.y = yv7.d4;
-            }
-        } else {
-            f = 40.0f;
-            f2 = 2.0f;
-            f3 = 255.0f;
-        }
-        RectF rectF = nm.P;
-        rectF.set((M - (this.o.c / f2)) - nm.M(5.66f), (nm.M(23.0f) + M2) - (nm.M(16.0f) / f2), (this.o.c / f2) + M + nm.M(5.66f), (nm.M(16.0f) / f2) + nm.M(23.0f) + M2);
-        canvas.drawRoundRect(rectF, rectF.height() / f2, rectF.height() / f2, i8bVar.f);
-        int i4 = (int) (e * f3);
-        Paint paint = this.h;
-        paint.setAlpha(i4);
-        if (this.f != null) {
-            Matrix matrix = this.g;
-            matrix.reset();
-            matrix.postTranslate(0.0f, rectF.top);
-            this.f.setLocalMatrix(matrix);
-        }
-        canvas.drawRoundRect(rectF, rectF.height() / f2, rectF.height() / f2, paint);
-        qfe qfeVar = this.o;
-        qfeVar.c(M - (qfeVar.c / f2), nm.M(23.0f) + M2, e, -1, canvas);
-        qfe qfeVar2 = this.n;
-        qfeVar2.p = width - nm.M(4.0f);
-        qfeVar2.c(M - (this.n.j() / f2), nm.M(42.0f) + M2, e, aje.u0(aje.A6, i8bVar.w.k1), canvas);
-        if (this.v > 0) {
-            int i5 = (int) M;
-            int i6 = (int) M2;
-            this.t.setBounds(i5 - nm.M(12.0f), i6 - nm.M(f), nm.M(12.0f) + i5, i6 - nm.M(16.0f));
-            this.s.setBounds(i5 - nm.M(12.0f), i6 - nm.M(f), nm.M(12.0f) + i5, i6 - nm.M(16.0f));
-            this.t.setAlpha(i4);
-            this.s.setAlpha(i4);
-            this.t.draw(canvas);
-            this.s.draw(canvas);
-            qfe qfeVar3 = this.u;
-            qfeVar3.c(M - (qfeVar3.c / f2), M2 - nm.M(27.0f), e, -1, canvas);
-        }
-        canvas.restore();
-    }
-
-    public final void b(long j) {
-        String str;
-        String str2;
-        i8b i8bVar = this.w;
-        j8b j8bVar = i8bVar.w;
-        if (this.i) {
-            if ((this.p ? 2666000L : this.j == b6f.h(j8bVar.l1).e() ? 0L : this.j) != j) {
-                this.p = j == 2666000;
-                if (j == 0 || j == 2666000) {
-                    j = b6f.h(j8bVar.l1).e();
-                }
-                this.j = j;
-                if (this.p) {
-                    str2 = ki6.M0(2131744501, null);
-                } else {
-                    ImageReceiver imageReceiver = this.k;
-                    sd0 sd0Var = this.l;
-                    if (j >= 0) {
-                        qzc b2 = gj7.w1(j8bVar.l1).b2(Long.valueOf(this.j));
-                        str = n6f.l(b2);
-                        sd0Var.p(b2);
-                        imageReceiver.S(b2, sd0Var, null);
-                    } else {
-                        tub O0 = gj7.w1(j8bVar.l1).O0(Long.valueOf(-this.j));
-                        str = O0 == null ? "" : O0.title;
-                        sd0Var.o(O0);
-                        imageReceiver.S(O0, sd0Var, null);
-                    }
-                    str2 = str;
-                }
-                this.n = new qfe(str2, 12.0f, null);
-                i8bVar.invalidate();
-            }
+    @Override // eua
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+        byte b = this.a;
+        y85 y85Var = this.b;
+        switch (b) {
+            case 0:
+                ch9 ch9Var = (ch9) recyclerView;
+                vm0.a(ch9Var, canvas, rectF, ch9Var, y85Var);
+                break;
+            default:
+                ch9 ch9Var2 = (ch9) recyclerView;
+                vm0.a(ch9Var2, canvas, rectF, ch9Var2, y85Var);
+                break;
         }
     }
 }

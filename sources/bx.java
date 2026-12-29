@@ -10,13 +10,13 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class bx implements Runnable {
     public static final /* synthetic */ bx b = new bx(14);
     public final /* synthetic */ byte a;
 
-    public bx(x6b x6bVar, int i) {
+    public bx(q8b q8bVar, int i) {
         this.a = (byte) 1;
     }
 
@@ -31,37 +31,37 @@ public final class bx implements Runnable {
             case 5:
                 return;
             case 6:
-                ArrayList arrayList = ks3.j;
+                ArrayList arrayList = ls3.j;
                 if (arrayList == null || arrayList.isEmpty()) {
-                    ks3.j = null;
+                    ls3.j = null;
                     return;
                 }
-                ArrayList arrayList2 = ks3.j;
-                ks3.j = null;
-                if (ks3.k == null) {
+                ArrayList arrayList2 = ls3.j;
+                ls3.j = null;
+                if (ls3.k == null) {
                     int max = Math.max(1, Runtime.getRuntime().availableProcessors());
-                    ks3 ks3Var = new ks3();
-                    ks3Var.a = new ArrayList(10);
-                    ks3Var.b = new SparseIntArray();
-                    ks3Var.c = new ArrayList(10);
-                    ks3Var.i = new o1(ks3Var, (byte) 28);
-                    ks3Var.d = max;
-                    ks3Var.f = Utilities.b.nextInt();
-                    ks3.k = ks3Var;
+                    ls3 ls3Var = new ls3();
+                    ls3Var.a = new ArrayList(10);
+                    ls3Var.b = new SparseIntArray();
+                    ls3Var.c = new ArrayList(10);
+                    ls3Var.i = new o1(ls3Var, (byte) 28);
+                    ls3Var.d = max;
+                    ls3Var.f = Utilities.b.nextInt();
+                    ls3.k = ls3Var;
                 }
                 Utilities.e.b(new kg(arrayList2, (byte) 4));
                 return;
             case 7:
                 try {
-                    int i = pwe.a;
+                    int i = tze.a;
                     Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
-                    if (c14.j != null) {
-                        c14.a().c();
+                    if (d14.j != null) {
+                        d14.a().c();
                     }
                     Trace.endSection();
                     return;
                 } catch (Throwable th) {
-                    int i2 = pwe.a;
+                    int i2 = tze.a;
                     Trace.endSection();
                     throw th;
                 }
@@ -72,25 +72,25 @@ public final class bx implements Runnable {
                 return;
             case 10:
                 Utilities.b.nextInt();
-                a95[] a95VarArr = teb.a;
-                yv7.f(b6f.w0).k(2, 0);
-                nm.i3(teb.o, 1000L);
+                b95[] b95VarArr = mgb.a;
+                ex7.f(t9f.w0).k(2, 0);
+                nm.i3(mgb.o, 1000L);
                 LaunchActivity.R().getFragmentView();
                 return;
             case 11:
-                aje.j = false;
-                aje.l(false);
+                yle.j = false;
+                yle.l(false);
                 return;
             case 12:
-                aje.k = false;
-                aje.l(true);
+                yle.k = false;
+                yle.l(true);
                 return;
             case 13:
-                eif eifVar = eif.X;
-                if (eifVar != null) {
-                    dif difVar = eifVar.b;
-                    int i3 = dif.h;
-                    nm.r(difVar.f.R);
+                amf amfVar = amf.X;
+                if (amfVar != null) {
+                    zlf zlfVar = amfVar.b;
+                    int i3 = zlf.h;
+                    nm.r(zlfVar.f.R);
                     return;
                 }
                 return;
@@ -107,7 +107,7 @@ public final class bx implements Runnable {
         }
     }
 
-    public /* synthetic */ bx(m73 m73Var, String str, Bundle bundle, byte b2) {
+    public /* synthetic */ bx(n73 n73Var, String str, Bundle bundle, byte b2) {
         this.a = b2;
     }
 
@@ -123,7 +123,7 @@ public final class bx implements Runnable {
         this.a = b2;
     }
 
-    public bx(m73 m73Var, int i, Bundle bundle) {
+    public bx(n73 n73Var, int i, Bundle bundle) {
         this.a = (byte) 2;
     }
 

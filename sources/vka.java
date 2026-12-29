@@ -1,48 +1,13 @@
 // default package
 
-import android.graphics.Color;
-import android.opengl.GLES20;
-import java.util.HashMap;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class vka {
-    public int a;
-    public HashMap b;
+    public final /* synthetic */ SessionsActivity a;
 
-    public static void a(int i, int i2) {
-        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
-    }
-
-    public static b99 b(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] == 0 && y21.a) {
-            tg4.d(GLES20.glGetShaderInfoLog(glCreateShader));
-        }
-        int i2 = iArr[0];
-        b99 b99Var = new b99((byte) 5);
-        b99Var.b = glCreateShader;
-        b99Var.c = i2;
-        return b99Var;
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i != 0) {
-            GLES20.glDeleteShader(i);
-        }
-        if (i2 != 0) {
-            GLES20.glDeleteShader(i2);
-        }
-        if (i3 != 0) {
-            GLES20.glDeleteProgram(i);
-        }
-    }
-
-    public final int d(String str) {
-        return ((Integer) this.b.get(str)).intValue();
+    public vka(SessionsActivity sessionsActivity) {
+        this.a = sessionsActivity;
     }
 }

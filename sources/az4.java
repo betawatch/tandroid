@@ -2,41 +2,43 @@
 
 import android.content.Context;
 import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class az4 extends cg0 {
-    public final /* synthetic */ byte K;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class az4 extends View {
+    public int a;
+    public final /* synthetic */ dz4 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ az4(Context context, byte b) {
+    public az4(dz4 dz4Var, Context context) {
         super(context);
-        this.K = b;
+        this.b = dz4Var;
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        switch (this.K) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i);
-                setMeasuredDimension(size, size);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        int i3;
+        dz4 dz4Var = this.b;
+        s32 s32Var = dz4Var.e;
+        ArrayList arrayList = dz4Var.f0;
+        int size = View.MeasureSpec.getSize(i);
+        int i4 = this.a;
+        if (i4 != -1) {
+            setMeasuredDimension(size, i4);
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.K) {
-            case 1:
-                super.setAlpha(f);
-                setVisibility(f > 0.0f ? 0 : 4);
-                break;
-            default:
-                super.setAlpha(f);
-                break;
+        if (dz4Var.i0 == dz4.p0) {
+            i3 = arrayList.size();
+        } else {
+            List list = dz4Var.j0;
+            if (list != null) {
+                i3 = (dz4Var.h0 ? arrayList.size() : 0) + list.size() + (dz4Var.g0 ? 1 : 0);
+            } else {
+                i3 = 0;
+            }
         }
+        setMeasuredDimension(size, Math.max(0, (nm.q.y - nm.M(62.0f)) - (((int) (((int) (size / s32Var.J)) * dz4Var.S)) * ((int) Math.ceil(i3 / s32Var.J)))));
     }
 }

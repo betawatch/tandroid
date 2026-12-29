@@ -1,29 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import org.telegram.messenger.beta.R;
+import android.os.Build;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class bsh {
-    public static int a(Context context) {
-        float fraction;
-        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
-        boolean z = displayMetrics.widthPixels < displayMetrics.heightPixels;
-        TypedValue typedValue = new TypedValue();
-        context.getResources().getValue(z ? R.dimen.mr_dialog_fixed_width_minor : R.dimen.mr_dialog_fixed_width_major, typedValue, true);
-        int i = typedValue.type;
-        if (i == 5) {
-            fraction = typedValue.getDimension(displayMetrics);
-        } else {
-            if (i != 6) {
-                return -2;
-            }
-            int i2 = displayMetrics.widthPixels;
-            fraction = typedValue.getFraction(i2, i2);
+    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, yw5 yw5Var) {
+        if (editorInfo != null) {
+            return Build.VERSION.SDK_INT >= 25 ? new ww5(inputConnection, yw5Var) : py3.a(editorInfo).length == 0 ? inputConnection : new xw5(inputConnection, yw5Var);
         }
-        return (int) fraction;
+        i3g.j("editorInfo must be non-null");
+        return null;
     }
 }

@@ -1,247 +1,77 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ServiceInfo;
-import android.os.DeadObjectException;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Message;
-import android.os.RemoteException;
-import android.provider.Settings;
-import android.util.Log;
-import java.util.ArrayDeque;
-import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class cx7 implements Handler.Callback, ServiceConnection {
-    public final Context a;
-    public final Handler b;
-    public final HashMap c = new HashMap();
-    public HashSet d = new HashSet();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class cx7 extends ArrayList {
+    public HashSet a;
 
-    public cx7(Context context) {
-        this.a = context;
-        HandlerThread handlerThread = new HandlerThread("NotificationManagerCompat");
-        handlerThread.start();
-        this.b = new Handler(handlerThread.getLooper(), this);
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
+        }
+        return false;
     }
 
-    public final void a(bx7 bx7Var) {
-        boolean z;
-        ArrayDeque arrayDeque = bx7Var.d;
-        ComponentName componentName = bx7Var.a;
-        if (Log.isLoggable("NotifManCompat", 3)) {
-            Log.d("NotifManCompat", "Processing component " + componentName + ", " + arrayDeque.size() + " queued tasks");
-        }
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        if (bx7Var.b) {
-            z = true;
-        } else {
-            Intent component = new Intent("android.support.BIND_NOTIFICATION_SIDE_CHANNEL").setComponent(componentName);
-            Context context = this.a;
-            boolean bindService = context.bindService(component, this, 33);
-            bx7Var.b = bindService;
-            if (bindService) {
-                bx7Var.e = 0;
-            } else {
-                Log.w("NotifManCompat", "Unable to bind to listener " + componentName);
-                context.unbindService(this);
-            }
-            z = bx7Var.b;
-        }
-        if (!z || bx7Var.c == null) {
-            b(bx7Var);
-            return;
-        }
-        while (true) {
-            zw7 zw7Var = (zw7) arrayDeque.peek();
-            if (zw7Var == null) {
-                break;
-            }
-            try {
-                if (Log.isLoggable("NotifManCompat", 3)) {
-                    Log.d("NotifManCompat", "Sending task " + zw7Var);
-                }
-                zw7Var.a(bx7Var.c);
-                arrayDeque.remove();
-            } catch (DeadObjectException unused) {
-                if (Log.isLoggable("NotifManCompat", 3)) {
-                    Log.d("NotifManCompat", "Remote service has died: " + componentName);
-                }
-            } catch (RemoteException e) {
-                Log.w("NotifManCompat", "RemoteException communicating with " + componentName, e);
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        Iterator it = collection.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            if (add(it.next())) {
+                z = true;
             }
         }
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        b(bx7Var);
+        return z;
     }
 
-    public final void b(bx7 bx7Var) {
-        ComponentName componentName = bx7Var.a;
-        ArrayDeque arrayDeque = bx7Var.d;
-        Handler handler = this.b;
-        if (handler.hasMessages(3, componentName)) {
-            return;
-        }
-        int i = bx7Var.e;
-        int i2 = i + 1;
-        bx7Var.e = i2;
-        if (i2 <= 6) {
-            int i3 = (1 << i) * 1000;
-            if (Log.isLoggable("NotifManCompat", 3)) {
-                Log.d("NotifManCompat", "Scheduling retry for " + i3 + " ms");
-            }
-            handler.sendMessageDelayed(handler.obtainMessage(3, componentName), i3);
-            return;
-        }
-        Log.w("NotifManCompat", "Giving up on delivering " + arrayDeque.size() + " tasks to " + componentName + " after " + bx7Var.e + " retries");
-        arrayDeque.clear();
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        this.a.clear();
+        super.clear();
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        HashSet hashSet;
-        int i = message.what;
-        mr5 mr5Var = null;
-        if (i == 0) {
-            zw7 zw7Var = (zw7) message.obj;
-            String string = Settings.Secure.getString(this.a.getContentResolver(), "enabled_notification_listeners");
-            synchronized (dx7.c) {
-                if (string != null) {
-                    if (!string.equals(dx7.d)) {
-                        String[] split = string.split(":", -1);
-                        HashSet hashSet2 = new HashSet(split.length);
-                        for (String str : split) {
-                            ComponentName unflattenFromString = ComponentName.unflattenFromString(str);
-                            if (unflattenFromString != null) {
-                                hashSet2.add(unflattenFromString.getPackageName());
-                            }
-                        }
-                        dx7.e = hashSet2;
-                        dx7.d = string;
-                    }
-                }
-                hashSet = dx7.e;
-            }
-            if (!hashSet.equals(this.d)) {
-                this.d = hashSet;
-                List<ResolveInfo> queryIntentServices = this.a.getPackageManager().queryIntentServices(new Intent().setAction("android.support.BIND_NOTIFICATION_SIDE_CHANNEL"), 0);
-                HashSet hashSet3 = new HashSet();
-                for (ResolveInfo resolveInfo : queryIntentServices) {
-                    if (hashSet.contains(resolveInfo.serviceInfo.packageName)) {
-                        ServiceInfo serviceInfo = resolveInfo.serviceInfo;
-                        ComponentName componentName = new ComponentName(serviceInfo.packageName, serviceInfo.name);
-                        if (resolveInfo.serviceInfo.permission != null) {
-                            Log.w("NotifManCompat", "Permission present on component " + componentName + ", not adding listener record.");
-                        } else {
-                            hashSet3.add(componentName);
-                        }
-                    }
-                }
-                Iterator it = hashSet3.iterator();
-                while (it.hasNext()) {
-                    ComponentName componentName2 = (ComponentName) it.next();
-                    if (!this.c.containsKey(componentName2)) {
-                        if (Log.isLoggable("NotifManCompat", 3)) {
-                            Log.d("NotifManCompat", "Adding listener record for " + componentName2);
-                        }
-                        this.c.put(componentName2, new bx7(componentName2));
-                    }
-                }
-                Iterator it2 = this.c.entrySet().iterator();
-                while (it2.hasNext()) {
-                    Map.Entry entry = (Map.Entry) it2.next();
-                    if (!hashSet3.contains(entry.getKey())) {
-                        if (Log.isLoggable("NotifManCompat", 3)) {
-                            Log.d("NotifManCompat", "Removing listener record for " + entry.getKey());
-                        }
-                        bx7 bx7Var = (bx7) entry.getValue();
-                        if (bx7Var.b) {
-                            this.a.unbindService(this);
-                            bx7Var.b = false;
-                        }
-                        bx7Var.c = null;
-                        it2.remove();
-                    }
-                }
-            }
-            for (bx7 bx7Var2 : this.c.values()) {
-                bx7Var2.d.add(zw7Var);
-                a(bx7Var2);
-            }
-        } else if (i == 1) {
-            ax7 ax7Var = (ax7) message.obj;
-            ComponentName componentName3 = ax7Var.a;
-            IBinder iBinder = ax7Var.b;
-            bx7 bx7Var3 = (bx7) this.c.get(componentName3);
-            if (bx7Var3 != null) {
-                int i2 = lr5.a;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface(mr5.g);
-                    if (queryLocalInterface == null || !(queryLocalInterface instanceof mr5)) {
-                        kr5 kr5Var = new kr5();
-                        kr5Var.a = iBinder;
-                        mr5Var = kr5Var;
-                    } else {
-                        mr5Var = (mr5) queryLocalInterface;
-                    }
-                }
-                bx7Var3.c = mr5Var;
-                bx7Var3.e = 0;
-                a(bx7Var3);
-                return true;
-            }
-        } else if (i == 2) {
-            bx7 bx7Var4 = (bx7) this.c.get((ComponentName) message.obj);
-            if (bx7Var4 != null) {
-                if (bx7Var4.b) {
-                    this.a.unbindService(this);
-                    bx7Var4.b = false;
-                }
-                bx7Var4.c = null;
-                return true;
-            }
-        } else {
-            if (i != 3) {
-                return false;
-            }
-            bx7 bx7Var5 = (bx7) this.c.get((ComponentName) message.obj);
-            if (bx7Var5 != null) {
-                a(bx7Var5);
-                return true;
-            }
-        }
-        return true;
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("NotifManCompat", 3)) {
-            Log.d("NotifManCompat", "Connected to service " + componentName);
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
         }
-        this.b.obtainMessage(1, new ax7(componentName, iBinder)).sendToTarget();
+        return false;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("NotifManCompat", 3)) {
-            Log.d("NotifManCompat", "Disconnected from service " + componentName);
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
         }
-        this.b.obtainMessage(2, componentName).sendToTarget();
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
+        }
+        return remove;
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

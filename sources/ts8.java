@@ -1,95 +1,61 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Set;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ts8 extends b05 {
-    private static final ts8 DEFAULT_INSTANCE;
-    private static volatile b78 PARSER = null;
-    public static final int STRINGS_FIELD_NUMBER = 1;
-    private oy5 strings_ = h59.d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ts8 extends ch9 {
+    public final a95 i3;
+    public long j3;
+    public final /* synthetic */ at8 k3;
 
-    static {
-        ts8 ts8Var = new ts8();
-        DEFAULT_INSTANCE = ts8Var;
-        b05.j(ts8.class, ts8Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ts8(at8 at8Var, Context context) {
+        super(context, null);
+        this.k3 = at8Var;
+        this.i3 = new a95(8);
     }
 
-    public static ts8 m() {
-        return DEFAULT_INSTANCE;
+    @Override // ch9
+    public final boolean L0(float f) {
+        return f >= ((float) (this.k3.x1 + nm.m));
     }
 
-    public static ss8 o() {
-        return (ss8) ((zz4) DEFAULT_INSTANCE.c(5));
-    }
-
-    @Override // b05
-    public final Object c(int i) {
-        b78 b78Var;
-        switch (vs8.F(i)) {
-            case 0:
-                return (byte) 1;
-            case 1:
-                return null;
-            case 2:
-                return new kb9(DEFAULT_INSTANCE, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001a", new Object[]{"strings_"});
-            case 3:
-                return new ts8();
-            case 4:
-                return new ss8(DEFAULT_INSTANCE);
-            case 5:
-                return DEFAULT_INSTANCE;
-            case 6:
-                b78 b78Var2 = PARSER;
-                if (b78Var2 != null) {
-                    return b78Var2;
-                }
-                synchronized (ts8.class) {
-                    b78Var = PARSER;
-                    if (b78Var == null) {
-                        b78Var = new a05();
-                        PARSER = b78Var;
-                    }
-                }
-                return b78Var;
-            default:
-                i1g.a();
-                return null;
-        }
-    }
-
-    public final void l(Set set) {
-        oy5 oy5Var = this.strings_;
-        boolean z = ((t3) oy5Var).a;
-        oy5 oy5Var2 = oy5Var;
-        if (!z) {
-            int size = oy5Var.size();
-            h59 h = ((h59) oy5Var).h(size == 0 ? 10 : size << 1);
-            this.strings_ = h;
-            oy5Var2 = h;
-        }
-        Charset charset = py5.a;
-        if (oy5Var2 instanceof ArrayList) {
-            ((ArrayList) oy5Var2).ensureCapacity(set.size() + oy5Var2.size());
-        }
-        int size2 = oy5Var2.size();
-        for (Object obj : set) {
-            if (obj == null) {
-                String str = "Element at index " + (oy5Var2.size() - size2) + " is null.";
-                for (int size3 = oy5Var2.size() - 1; size3 >= size2; size3--) {
-                    oy5Var2.remove(size3);
-                }
-                i1g.h(str);
-                return;
+    @Override // ch9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        at8 at8Var = this.k3;
+        if (at8Var.E1) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long abs = Math.abs(this.j3 - elapsedRealtime);
+            if (abs > 17) {
+                abs = 16;
             }
-            oy5Var2.add(obj);
+            this.j3 = elapsedRealtime;
+            at8Var.C1 = zt6.d(abs, at8Var.D1, 1800.0f, at8Var.C1);
+            while (true) {
+                f = at8Var.C1;
+                float f2 = at8Var.D1 * 2.0f;
+                if (f < f2) {
+                    break;
+                } else {
+                    at8Var.C1 = f - f2;
+                }
+            }
+            at8Var.B1.setTranslate(f, 0.0f);
+            at8Var.A1.setLocalMatrix(at8Var.B1);
+            n1();
+            invalidate();
         }
-    }
-
-    public final oy5 n() {
-        return this.strings_;
+        super.dispatchDraw(canvas);
+        int measuredHeight = getMeasuredHeight() - nm.n;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        a95 a95Var = this.i3;
+        a95Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
+        a95Var.b(yle.u0(yle.c5, this.r2));
+        a95Var.draw(canvas);
     }
 }

@@ -1,11 +1,9 @@
 // default package
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-@Retention(RetentionPolicy.RUNTIME)
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public @interface v36 {
-    String[] names();
+public class v36 extends ria {
+    public v36(int i) {
+        super(mob.j(i, "An unknown field for index "));
+    }
 }

@@ -1,32 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
+import android.graphics.Point;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class mnf extends cn3 {
-    public final ShapeDrawable K;
-    public final /* synthetic */ cof L;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class mnf {
+    public float a;
+    public float b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mnf(cof cofVar, Context context) {
-        super(context);
-        this.L = cofVar;
-        this.K = aje.Z(nm.M(22.0f), cofVar.getThemedColor(aje.X5));
+    public static float a(RendererCommon.ScalingType scalingType) {
+        int i = lnf.a[scalingType.ordinal()];
+        if (i == 1) {
+            return 1.0f;
+        }
+        if (i == 2) {
+            return 0.0f;
+        }
+        if (i == 3) {
+            return 0.5625f;
+        }
+        s98.d();
+        return 0.0f;
     }
 
-    @Override // cn3, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.K;
-            shapeDrawable.getPaint().setColor(this.L.getThemedColor(aje.X5));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
+    
+        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Point b(boolean z, int i, int i2, int i3, int i4) {
+        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
+        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
+        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
+            return new Point(defaultSize, defaultSize2);
         }
-        super.dispatchDraw(canvas);
+        float f = i3 / i4;
+        float f2 = defaultSize / defaultSize2;
+        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
+        if (!z) {
+            if (View.MeasureSpec.getMode(i) == 1073741824) {
+                displaySize.x = defaultSize;
+            }
+            if (View.MeasureSpec.getMode(i2) != 1073741824) {
+            }
+            displaySize.y = defaultSize2;
+        }
+        return displaySize;
     }
 }

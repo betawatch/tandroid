@@ -1,47 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class hgb implements igb, dtf {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hgb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
+    public final /* synthetic */ igb b;
+    public final /* synthetic */ flc c;
 
-    public /* synthetic */ hgb(File file, byte b) {
+    public /* synthetic */ hgb(igb igbVar, flc flcVar, byte b) {
         this.a = b;
-        this.b = file;
+        this.b = igbVar;
+        this.c = flcVar;
     }
 
-    @Override // dtf
-    public final InputStream a() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        File file = this.b;
+        flc flcVar = this.c;
+        igb igbVar = this.b;
         switch (b) {
-            case 3:
-                if (file.exists()) {
-                    break;
+            case 0:
+                for (int i = 0; i < flcVar.stories.size(); i++) {
+                    igbVar.l(gj3.n(flcVar.peer), flcVar.stories.get(i));
                 }
                 break;
-            case 4:
-                if (file.exists()) {
-                    break;
-                }
+            default:
+                igbVar.g(gj3.n(flcVar.peer), flcVar);
                 break;
         }
-        return new FileInputStream(file);
-    }
-
-    @Override // igb
-    public final Bitmap g(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-        }
-        return BitmapFactory.decodeFile(file.getPath(), options);
     }
 }

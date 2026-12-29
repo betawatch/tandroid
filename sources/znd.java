@@ -5,24 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class znd extends TLMethod {
-    public String effort;
+    public n5c password;
+    public int period;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return e5d.a(inputSerializedData, i, z);
+        return (j7d) TLObject.TLdeserialize("account.tmpPassword", -614138572 != i ? null : new j7d(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "agent.setEffort";
+        return "account.getTmpPassword";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2029114055);
-        outputSerializedData.writeString(this.effort);
+        outputSerializedData.writeInt32(1151208273);
+        this.password.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.period);
     }
 }

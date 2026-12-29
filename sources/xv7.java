@@ -1,39 +1,21 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class xv7 implements uv7 {
-    public final yv7 a;
-    public final WeakReference b;
-    public final int c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class xv7 extends m2f {
+    public final /* synthetic */ yv7 x;
 
-    public xv7(yv7 yv7Var, uv7 uv7Var) {
-        this.a = yv7Var;
-        this.b = new WeakReference(uv7Var);
-        this.c = System.identityHashCode(uv7Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xv7(yv7 yv7Var, Activity activity, ule uleVar) {
+        super(activity, uleVar);
+        this.x = yv7Var;
     }
 
-    @Override // uv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        uv7 uv7Var = (uv7) this.b.get();
-        if (uv7Var != null) {
-            uv7Var.didReceivedNotification(i, i2, objArr);
-        } else {
-            this.a.n(this, i);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        uv7 uv7Var;
-        if (this != obj) {
-            return (obj instanceof xv7) && (uv7Var = (uv7) this.b.get()) != null && uv7Var == ((xv7) obj).b.get();
-        }
-        return true;
-    }
-
-    public final int hashCode() {
-        return this.c;
+    @Override // m2f, rle
+    public final void updateColors() {
+        super.updateColors();
+        this.c.setTextColor(yle.u0(yle.F6, this.x.getResourceProvider()));
     }
 }

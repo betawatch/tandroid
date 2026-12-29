@@ -1,132 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextUtils;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.ui.Components.Switch;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class jq8 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final Switch d;
-    public boolean e;
-    public boolean f;
-    public final wie h;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class jq8 implements e0f {
+    public final w2a a;
+    public final ey3 b = new ey3((byte) 9, false);
+    public final qn7 c = new qn7();
+    public long d = -9223372036854775807L;
+    public final /* synthetic */ kq8 e;
 
-    public jq8(Context context, wie wieVar) {
-        super(context);
-        this.h = wieVar;
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setFocusable(false);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, nqh.d(28, 28.0f, (ki6.a0 ? 5 : 3) | 48, 18.0f, 16.0f, 18.0f, 9.0f));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        cke.X(textView, aje.A6, wieVar);
-        vs8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setGravity((ki6.a0 ? 5 : 3) | 16);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        boolean z = ki6.a0;
-        addView(textView, nqh.d(-1, -2.0f, (z ? 5 : 3) | 48, z ? 66.0f : 64.0f, 8.0f, z ? 64.0f : 66.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        cke.X(textView2, aje.t6, wieVar);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(ki6.a0 ? 5 : 3);
-        textView2.setLines(0);
-        textView2.setMaxLines(0);
-        textView2.setSingleLine(false);
-        textView2.setEllipsize(null);
-        textView2.setLineSpacing(nm.M(1.66f), 1.0f);
-        boolean z2 = ki6.a0;
-        addView(textView2, nqh.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 66.0f : 64.0f, 31.0f, z2 ? 64.0f : 66.0f, 10.0f));
-        Switch r3 = new Switch(context, wieVar);
-        this.d = r3;
-        int i = aje.G6;
-        int i2 = aje.H6;
-        int i3 = aje.X5;
-        r3.d(i, i2, i3, i3);
-        addView(r3, nqh.d(37, 40.0f, (ki6.a0 ? 3 : 5) | 48, 21.0f, 10.0f, 19.0f, 0.0f));
-        r3.setFocusable(false);
+    public jq8(kq8 kq8Var, cl2 cl2Var) {
+        this.e = kq8Var;
+        this.a = new w2a(cl2Var, null, null);
     }
 
-    public final void a(String str, String str2, cs5 cs5Var, int i, boolean z) {
-        this.a.setText(str);
-        wie wieVar = this.h;
-        boolean a = wieVar != null ? wieVar.a() : aje.I.o();
-        rb7 rb7Var = new rb7((byte) 1);
-        rb7Var.b(cs5Var.a, cs5Var.b);
-        rb7Var.b = a;
-        ImageView imageView = this.c;
-        imageView.setBackground(rb7Var);
-        imageView.setImageResource(i);
-        boolean z2 = this.e;
-        Switch r0 = this.d;
-        r0.b(0, z, z2);
-        this.b.setText(str2);
-        r0.setContentDescription(str);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            wie wieVar = this.h;
-            Paint c = wieVar != null ? wieVar.c("paintDivider") : aje.h0;
-            if (c == null) {
-                c = aje.h0;
+    @Override // e0f
+    public final void a(long j, int i, int i2, int i3, d0f d0fVar) {
+        long j2;
+        long j3;
+        this.a.a(j, i, i2, i3, d0fVar);
+        while (this.a.A(false)) {
+            qn7 qn7Var = this.c;
+            qn7Var.clear();
+            if (this.a.F(this.b, qn7Var, 0, false) == -4) {
+                qn7Var.c();
+            } else {
+                qn7Var = null;
             }
-            Paint paint = c;
-            if (paint != null) {
-                canvas.drawLine(ki6.a0 ? 0.0f : nm.M(19.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? nm.M(19.0f) : 0), getMeasuredHeight() - 1, paint);
+            if (qn7Var != null) {
+                long j4 = qn7Var.e;
+                on7 a = this.e.c.a(qn7Var);
+                if (a != null) {
+                    m84 m84Var = (m84) a.a[0];
+                    String str = m84Var.a;
+                    String str2 = m84Var.b;
+                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
+                        try {
+                            j3 = lbf.a0(lbf.t(m84Var.e));
+                        } catch (u88 unused) {
+                            j3 = -9223372036854775807L;
+                        }
+                        if (j3 != -9223372036854775807L) {
+                            iq8 iq8Var = new iq8(j4, j3);
+                            Handler handler = this.e.d;
+                            handler.sendMessage(handler.obtainMessage(1, iq8Var));
+                        }
+                    }
+                }
             }
         }
-    }
-
-    public Switch getCheckBox() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Switch");
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        TextView textView = this.b;
-        if (textView != null && !TextUtils.isEmpty(textView.getText())) {
-            sb.append("\n");
-            sb.append(textView.getText());
+        w2a w2aVar = this.a;
+        r2a r2aVar = w2aVar.a;
+        synchronized (w2aVar) {
+            int i4 = w2aVar.s;
+            j2 = i4 == 0 ? -1L : w2aVar.j(i4);
         }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.d.h);
+        r2aVar.b(j2);
     }
 
-    public void setAnimationsEnabled(boolean z) {
-        this.e = z;
+    @Override // e0f
+    public final void b(r88 r88Var, int i, int i2) {
+        this.a.b(r88Var, i, 0);
     }
 
-    public void setChecked(boolean z) {
-        this.d.b(0, z, true);
+    @Override // e0f
+    public final int c(a93 a93Var, int i, boolean z) {
+        return this.a.c(a93Var, i, z);
     }
 
-    public void setDivider(boolean z) {
-        this.f = z;
-        invalidate();
+    @Override // e0f
+    public final void e(int i, r88 r88Var) {
+        b(r88Var, i, 0);
     }
 
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // e0f
+    public final int f(a93 a93Var, int i, boolean z) {
+        return c(a93Var, i, z);
+    }
+
+    @Override // e0f
+    public final void g(et4 et4Var) {
+        this.a.g(et4Var);
+    }
+
+    @Override // e0f
+    public final void d(long j) {
     }
 }

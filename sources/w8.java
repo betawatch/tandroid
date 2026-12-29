@@ -13,9 +13,9 @@ import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class w8 implements ynb {
+public final class w8 implements gqb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -33,13 +33,13 @@ public final class w8 implements ynb {
     public boolean o;
     public int p;
 
-    @Override // ynb
-    public final ynb a(o87 o87Var) {
+    @Override // gqb
+    public final gqb a(u97 u97Var) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // ynb
-    public final o87 b() {
+    @Override // gqb
+    public final u97 b() {
         return null;
     }
 
@@ -80,7 +80,7 @@ public final class w8 implements ynb {
         return null;
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final int getAlphabeticModifiers() {
         return this.g;
     }
@@ -90,7 +90,7 @@ public final class w8 implements ynb {
         return this.f;
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final CharSequence getContentDescription() {
         return this.j;
     }
@@ -105,12 +105,12 @@ public final class w8 implements ynb {
         return this.h;
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final ColorStateList getIconTintList() {
         return this.l;
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final PorterDuff.Mode getIconTintMode() {
         return this.m;
     }
@@ -130,7 +130,7 @@ public final class w8 implements ynb {
         return null;
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final int getNumericModifiers() {
         return this.e;
     }
@@ -161,7 +161,7 @@ public final class w8 implements ynb {
         return charSequence != null ? charSequence : this.a;
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final CharSequence getTooltipText() {
         return this.k;
     }
@@ -206,7 +206,7 @@ public final class w8 implements ynb {
         throw new UnsupportedOperationException();
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final MenuItem setAlphabeticShortcut(char c, int i) {
         this.f = Character.toLowerCase(c);
         this.g = KeyEvent.normalizeMetaState(i);
@@ -225,8 +225,8 @@ public final class w8 implements ynb {
         return this;
     }
 
-    @Override // ynb, android.view.MenuItem
-    public final ynb setContentDescription(CharSequence charSequence) {
+    @Override // gqb, android.view.MenuItem
+    public final gqb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -244,7 +244,7 @@ public final class w8 implements ynb {
         return this;
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final MenuItem setIconTintList(ColorStateList colorStateList) {
         this.l = colorStateList;
         this.n = true;
@@ -252,7 +252,7 @@ public final class w8 implements ynb {
         return this;
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
         this.m = mode;
         this.o = true;
@@ -266,7 +266,7 @@ public final class w8 implements ynb {
         return this;
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final MenuItem setNumericShortcut(char c, int i) {
         this.d = c;
         this.e = KeyEvent.normalizeMetaState(i);
@@ -278,7 +278,7 @@ public final class w8 implements ynb {
         throw new UnsupportedOperationException();
     }
 
-    @Override // ynb, android.view.MenuItem
+    @Override // gqb, android.view.MenuItem
     public final MenuItem setShortcut(char c, char c2, int i, int i2) {
         this.d = c;
         this.e = KeyEvent.normalizeMetaState(i);
@@ -299,8 +299,8 @@ public final class w8 implements ynb {
         return this;
     }
 
-    @Override // ynb, android.view.MenuItem
-    public final ynb setTooltipText(CharSequence charSequence) {
+    @Override // gqb, android.view.MenuItem
+    public final gqb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

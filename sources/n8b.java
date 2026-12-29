@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class n8b {
-    public final int a;
+public final class n8b extends e21 {
+    public final /* synthetic */ w61 d;
 
-    public n8b(int i) {
-        this.a = i;
+    public n8b(w61 w61Var) {
+        this.d = w61Var;
+    }
+
+    @Override // e21
+    public final void b() {
+        this.d.setLoading(false);
     }
 }

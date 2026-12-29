@@ -1,23 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class t7i {
-    public final bfi a;
-    public final r7i b;
-    public final x6i c;
-    public final yci d;
-    public final mdi e;
-    public final jdi f;
-    public final wug g;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-    public /* synthetic */ t7i(rse rseVar) {
-        this.a = (bfi) rseVar.b;
-        this.b = (r7i) rseVar.c;
-        this.c = (x6i) rseVar.d;
-        this.d = (yci) rseVar.e;
-        this.e = (mdi) rseVar.f;
-        this.f = (jdi) rseVar.g;
-        this.g = (wug) rseVar.h;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class t7i {
+    public static boolean a(gla glaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof ljg) {
+            collection = ((ljg) collection).zza();
+        }
+        boolean z = false;
+        if (!(collection instanceof Set) || collection.size() <= glaVar.size()) {
+            Iterator it = collection.iterator();
+            while (it.hasNext()) {
+                z |= glaVar.remove(it.next());
+            }
+            return z;
+        }
+        Iterator<E> it2 = glaVar.iterator();
+        while (it2.hasNext()) {
+            if (collection.contains(it2.next())) {
+                it2.remove();
+                z = true;
+            }
+        }
+        return z;
     }
 }

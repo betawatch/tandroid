@@ -5,12 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class jo0 extends la {
     public CharSequence c;
-    public p5c d;
-    public tub e;
+    public g8c d;
+    public bxb e;
     public Object f;
     public boolean g;
     public long h;
@@ -20,9 +20,9 @@ public final class jo0 extends la {
     public byte l;
     public TLObject m;
 
-    public static jo0 b(int i, tub tubVar, boolean z) {
+    public static jo0 b(int i, bxb bxbVar, boolean z) {
         jo0 jo0Var = new jo0(9, false);
-        jo0Var.e = tubVar;
+        jo0Var.e = bxbVar;
         jo0Var.d = null;
         jo0Var.g = z;
         jo0Var.i = i;
@@ -36,11 +36,11 @@ public final class jo0 extends la {
         return jo0Var;
     }
 
-    public static jo0 d(mqc mqcVar, int i, long j, boolean z, boolean z2) {
+    public static jo0 d(etc etcVar, int i, long j, boolean z, boolean z2) {
         jo0 jo0Var = new jo0(17, z);
         jo0Var.i = i;
         jo0Var.h = j;
-        jo0Var.m = mqcVar;
+        jo0Var.m = etcVar;
         jo0Var.g = z2;
         return jo0Var;
     }

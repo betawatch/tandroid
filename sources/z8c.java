@@ -1,26 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class z8c extends w8c {
-    public String slug;
-
+public final class z8c extends y8c {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputThemeSlug";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.slug = inputSerializedData.readString(z);
+        return "inputPrivacyValueAllowAll";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-175567375);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(407582158);
     }
 }

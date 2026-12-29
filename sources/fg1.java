@@ -1,40 +1,45 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class fg1 extends ig1 {
-    public final /* synthetic */ byte O = 0;
-    public final /* synthetic */ jf9 P;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class fg1 implements qg9 {
+    public final /* synthetic */ ng1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fg1(vc vcVar, Activity activity, wie wieVar) {
-        super(activity, wieVar);
-        this.P = vcVar;
-        this.a = true;
+    public fg1(ng1 ng1Var) {
+        this.a = ng1Var;
     }
 
-    @Override // ig1
-    public final String getUsernameEditable() {
-        byte b = this.O;
-        jf9 jf9Var = this.P;
-        switch (b) {
-            case 0:
-                return ((mg1) ((vc) jf9Var).d).r;
-            default:
-                l7 l7Var = ((mb2) ((vc) jf9Var).d).l3.b;
-                if (l7Var == null) {
-                    return null;
-                }
-                return l7Var.getText().toString();
+    @Override // qg9
+    public final void f(int i, View view) {
+        boolean z = view instanceof jg1;
+        ng1 ng1Var = this.a;
+        if (!z) {
+            if (view instanceof hg1) {
+                ng1Var.l0(true);
+                return;
+            }
+            return;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fg1(vc vcVar, Context context, wie wieVar) {
-        super(context, wieVar);
-        this.P = vcVar;
+        jg1 jg1Var = (jg1) view;
+        a4d a4dVar = jg1Var.w;
+        if (a4dVar == null || jg1Var.r) {
+            return;
+        }
+        if (a4dVar.editable && ng1Var.y == 0) {
+            ng1Var.b.E0(0);
+            ng1Var.l0(true);
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ng1Var.getResourceProvider(), ng1Var.getParentActivity());
+        String M0 = fj6.M0(a4dVar.active ? 2131743079 : 2131743086, null);
+        ze zeVar = alertDialog$Builder.a;
+        zeVar.V = M0;
+        zeVar.X = fj6.M0(a4dVar.active ? 2131743077 : 2131743084, null);
+        alertDialog$Builder.j(fj6.M0(a4dVar.active ? 2131748967 : 2131744876, null), new no((Object) this, (Object) a4dVar, i, (Object) view, (byte) 2));
+        alertDialog$Builder.g(fj6.M0(2131752532, null), new pn0((byte) 22));
+        alertDialog$Builder.o();
     }
 }

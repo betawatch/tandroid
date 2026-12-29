@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class mc0 extends xu9 {
+public final class mc0 extends rw9 {
     public final String b;
     public final String c;
     public final String d;
@@ -11,18 +11,18 @@ public final class mc0 extends xu9 {
 
     public mc0(String str, String str2, String str3, String str4, long j) {
         if (str == null) {
-            i1g.h("Null rolloutId");
+            i3g.j("Null rolloutId");
             throw null;
         }
         this.b = str;
         if (str2 == null) {
-            i1g.h("Null parameterKey");
+            i3g.j("Null parameterKey");
             throw null;
         }
         this.c = str2;
         this.d = str3;
         if (str4 == null) {
-            i1g.h("Null variantId");
+            i3g.j("Null variantId");
             throw null;
         }
         this.e = str4;
@@ -33,10 +33,10 @@ public final class mc0 extends xu9 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof xu9)) {
+        if (!(obj instanceof rw9)) {
             return false;
         }
-        mc0 mc0Var = (mc0) ((xu9) obj);
+        mc0 mc0Var = (mc0) ((rw9) obj);
         return this.b.equals(mc0Var.b) && this.c.equals(mc0Var.c) && this.d.equals(mc0Var.d) && this.e.equals(mc0Var.e) && this.f == mc0Var.f;
     }
 
@@ -56,6 +56,6 @@ public final class mc0 extends xu9 {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return ss6.r(sb, this.f, "}");
+        return zt6.r(sb, this.f, "}");
     }
 }

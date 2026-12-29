@@ -8,10 +8,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class ba extends c4 {
-    public static final Parcelable.Creator<ba> CREATOR = new sbg((byte) 19);
+    public static final Parcelable.Creator<ba> CREATOR = new mfg((byte) 19);
     public final long a;
     public final String b;
     public final long c;
@@ -35,7 +35,7 @@ public final class ba extends c4 {
         try {
             jSONObject.put("id", this.b);
             long j = this.a;
-            Pattern pattern = gf1.a;
+            Pattern pattern = hf1.a;
             jSONObject.put("position", j / 1000.0d);
             jSONObject.put("isWatched", this.d);
             jSONObject.put("isEmbedded", this.f);
@@ -62,7 +62,7 @@ public final class ba extends c4 {
             return false;
         }
         ba baVar = (ba) obj;
-        return gf1.d(this.b, baVar.b) && this.a == baVar.a && this.c == baVar.c && this.d == baVar.d && Arrays.equals(this.e, baVar.e) && this.f == baVar.f && this.h == baVar.h;
+        return hf1.d(this.b, baVar.b) && this.a == baVar.a && this.c == baVar.c && this.d == baVar.d && Arrays.equals(this.e, baVar.e) && this.f == baVar.f && this.h == baVar.h;
     }
 
     public final int hashCode() {
@@ -71,19 +71,19 @@ public final class ba extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 8);
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 8);
         parcel.writeLong(this.a);
-        wwh.l(parcel, 3, this.b);
-        wwh.q(parcel, 4, 8);
+        n0i.l(parcel, 3, this.b);
+        n0i.q(parcel, 4, 8);
         parcel.writeLong(this.c);
-        wwh.q(parcel, 5, 4);
+        n0i.q(parcel, 5, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        wwh.m(parcel, 6, this.e);
-        wwh.q(parcel, 7, 4);
+        n0i.m(parcel, 6, this.e);
+        n0i.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        wwh.q(parcel, 8, 4);
+        n0i.q(parcel, 8, 4);
         parcel.writeInt(this.h ? 1 : 0);
-        wwh.s(parcel, r);
+        n0i.s(parcel, r);
     }
 }

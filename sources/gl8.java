@@ -1,85 +1,26 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import androidx.core.widget.NestedScrollView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class gl8 extends xhe {
-    public boolean a;
-    public float b;
-    public NestedScrollView c;
-    public FrameLayout d;
+public final class gl8 extends meb {
+    public final /* synthetic */ hl8 p2;
 
-    public gl8(Context context) {
-        super(context);
-        this.a = false;
-        this.b = 1.0f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gl8(hl8 hl8Var, Context context, Object obj, TLObject tLObject, ule uleVar) {
+        super(context, obj, tLObject, uleVar);
+        this.p2 = hl8Var;
     }
 
-    public final void b(int i, boolean z) {
-        super.setVisibility(i);
-        if (this.a && z) {
-            this.c.setVisibility(i);
+    @Override // meb, dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.p2.b;
+        if (photoViewer.X3 == this) {
+            photoViewer.X3 = null;
         }
-    }
-
-    @Override // android.view.View
-    public float getAlpha() {
-        return this.a ? this.b : super.getAlpha();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.d == null || getParent() != this.d) {
-            return;
-        }
-        this.a = true;
-        this.c.setVisibility(getVisibility());
-        this.c.setAlpha(this.b);
-        super.setAlpha(1.0f);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        if (this.a) {
-            this.a = false;
-            this.c.setVisibility(8);
-            super.setAlpha(this.b);
-        }
-    }
-
-    @Override // android.view.View
-    public void setAlpha(float f) {
-        this.b = f;
-        if (this.a) {
-            this.c.setAlpha(f);
-        } else {
-            super.setAlpha(f);
-        }
-    }
-
-    public void setContainer(FrameLayout frameLayout) {
-        this.d = frameLayout;
-    }
-
-    public void setScrollView(NestedScrollView nestedScrollView) {
-        this.c = nestedScrollView;
-    }
-
-    @Override // android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        if (this.a) {
-            this.c.invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        b(i, true);
     }
 }

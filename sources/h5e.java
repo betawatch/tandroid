@@ -1,37 +1,77 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class h5e extends TLMethod {
-    private int flags;
-    public p5c peer;
-    public String slug;
+    public long effect;
+    public ArrayList<TLRPC.MessageEntity> entities;
+    public int flags;
+    public boolean invert_media;
+    public TLRPC.InputMedia media;
+    public String message;
+    public boolean no_webpage;
+    public g8c peer;
+    public k9c reply_to;
+    public u9c rich_message;
+    public zuc suggested_post;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.displayStarGift";
+        return "messages.saveDraft";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1252389118);
-        int flag = TLObject.setFlag(this.flags, 1, this.peer != null);
+        outputSerializedData.writeInt32(-1391484580);
+        int flag = TLObject.setFlag(this.flags, 2, this.no_webpage);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.peer.serializeToStream(outputSerializedData);
+        int flag2 = TLObject.setFlag(flag, 64, this.invert_media);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 16, this.reply_to != null);
+        this.flags = flag3;
+        ArrayList<TLRPC.MessageEntity> arrayList = this.entities;
+        int flag4 = TLObject.setFlag(flag3, 8, (arrayList == null || arrayList.isEmpty()) ? false : true);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 32, this.media != null);
+        this.flags = flag5;
+        int flag6 = TLObject.setFlag(flag5, 256, this.suggested_post != null);
+        this.flags = flag6;
+        int flag7 = TLObject.setFlag(flag6, 512, this.rich_message != null);
+        this.flags = flag7;
+        outputSerializedData.writeInt32(flag7);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.reply_to.serializeToStream(outputSerializedData);
         }
-        outputSerializedData.writeString(this.slug);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.message);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.entities);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            this.media.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            outputSerializedData.writeInt64(this.effect);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.suggested_post.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.rich_message.serializeToStream(outputSerializedData);
+        }
     }
 }

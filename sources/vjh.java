@@ -1,13 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vjh extends n1g {
-    public final /* synthetic */ ceh b;
+public final class vjh implements s08 {
+    public static final vjh a = new vjh();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vjh(ceh cehVar) {
-        super((byte) 5, false);
-        this.b = cehVar;
-        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

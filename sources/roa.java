@@ -2,234 +2,200 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.os.Bundle;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.util.SparseArray;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class roa extends lqa {
-    public float u3;
-    public float v3;
-    public final /* synthetic */ ooa w3;
-    public final /* synthetic */ poa x3;
-    public final /* synthetic */ uqa y3;
+public final class roa extends Drawable {
+    public long a = 0;
+    public final float[] b = {0.0f, -0.5f};
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
+    public final byte f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public roa(uqa uqaVar, Context context, wie wieVar, ooa ooaVar, poa poaVar) {
-        super(context, wieVar);
-        this.y3 = uqaVar;
-        this.w3 = ooaVar;
-        this.x3 = poaVar;
-    }
-
-    @Override // lqa
-    public final void I1(xqa xqaVar) {
-        int messageId = xqaVar.getMessageId();
-        ooa ooaVar = this.w3;
-        if (messageId != ooaVar.K || !xqaVar.c.A()) {
-            xqaVar.setHighlightProgress(0.0f);
-            return;
-        }
-        if (!ooaVar.L) {
-            ooaVar.M = 0.0f;
-            ooaVar.L = true;
-        }
-        float f = ooaVar.M;
-        xqaVar.setHighlightProgress(f < 0.3f ? f / 0.3f : f > 0.7f ? (1.0f - f) / 0.3f : 1.0f);
-    }
-
-    public final View L1() {
-        try {
-            for (Object parent = getParent(); parent instanceof View; parent = ((View) parent).getParent()) {
-                if (parent != this && (parent instanceof RecyclerView)) {
-                    return (View) parent;
-                }
-            }
-            return null;
-        } catch (Exception e) {
-            tg4.g(e, true);
-            return null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public roa(Context context, int i) {
+        this.f = i;
+        if (i == 4) {
+            this.c = h50.e(context, R.drawable.filled_extend_location);
+            this.d = h50.e(context, R.drawable.smallanimationpinleft);
+            this.e = h50.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 5) {
+            this.c = h50.e(context, R.drawable.filled_stop_location);
+            this.d = h50.e(context, R.drawable.smallanimationpinleft);
+            this.e = h50.e(context, R.drawable.smallanimationpinright);
+        } else if (i == 1) {
+            this.c = h50.e(context, R.drawable.smallanimationpin);
+            this.d = h50.e(context, R.drawable.smallanimationpinleft);
+            this.e = h50.e(context, R.drawable.smallanimationpinright);
+        } else {
+            this.c = h50.e(context, R.drawable.animationpin);
+            this.d = h50.e(context, R.drawable.animationpinleft);
+            this.e = h50.e(context, R.drawable.animationpinright);
         }
     }
 
-    @Override // kf9
-    public final Integer d1(int i) {
-        of9 adapter = getAdapter();
-        ipa ipaVar = this.y3.J;
-        if (adapter == ipaVar && ipaVar.e > 0 && i == ipaVar.d.size() - 1) {
-            return 0;
-        }
-        return super.d1(i);
-    }
-
-    @Override // lqa, kf9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        of9 adapter = getAdapter();
-        uqa uqaVar = this.y3;
-        e eVar = uqaVar.k1;
-        hpa hpaVar = uqaVar.T;
-        ooa ooaVar = this.w3;
-        if (adapter == hpaVar && getChildCount() > 0) {
-            int i = spa.T;
-            float d = ooaVar.d();
-            if (!Float.isNaN(d) && getMeasuredWidth() > nm.M(60.0f)) {
-                if (this.n3 == null) {
-                    TextPaint textPaint = new TextPaint(1);
-                    this.n3 = textPaint;
-                    textPaint.setTextSize(nm.M(14.0f));
-                }
-                this.n3.setColor(aje.u0(aje.t6, this.r2));
-                int measuredWidth = getMeasuredWidth() - nm.M(60.0f);
-                StaticLayout staticLayout = this.o3;
-                if (staticLayout == null || staticLayout.getWidth() != measuredWidth) {
-                    this.o3 = new StaticLayout(ki6.M0(uqaVar.o0() ? eVar != null && pe2.V(eVar.getMessagesController().O0(Long.valueOf(-uqaVar.c1))) ? 2131746197 : 2131746193 : 2131746192, null), this.n3, measuredWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-                    this.p3 = 0.0f;
-                    this.q3 = measuredWidth;
-                    for (int i2 = 0; i2 < this.o3.getLineCount(); i2++) {
-                        this.p3 = Math.max(this.p3, this.o3.getLineWidth(i2));
-                        this.q3 = Math.min(this.q3, this.o3.getLineLeft(i2));
-                    }
-                }
-                canvas.save();
-                g59.m(this.o3.getHeight() + nm.M(64.0f), 2.0f, d, ((getWidth() - this.p3) / 2.0f) - this.q3, canvas);
-                this.o3.draw(canvas);
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-        if (ooaVar.L) {
-            float f = ooaVar.M + 0.010666667f;
-            ooaVar.M = f;
-            if (f >= 1.0f) {
-                ooaVar.M = 0.0f;
-                ooaVar.L = false;
-                ooaVar.K = 0;
-            }
-            invalidate();
-        }
-        gxe gxeVar = this.r3;
-        if (gxeVar == null) {
-            int currentAccount = eVar.getCurrentAccount();
-            gxe[] gxeVarArr = gxe.h;
-            if (gxeVarArr[currentAccount] == null) {
-                gxeVarArr[currentAccount] = new gxe(currentAccount, (byte) 1);
-            }
-            gxeVar = gxeVarArr[currentAccount];
-            this.r3 = gxeVar;
-        }
-        gxeVar.d(this);
-    }
-
-    @Override // kf9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        e eVar = this.y3.k1;
-        if (eVar == null || !eVar.isInPreviewMode()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        this.u3 = motionEvent.getY();
-        if (motionEvent.getAction() == 1) {
-            eVar.finishPreviewFragment();
-            return true;
-        }
-        if (motionEvent.getAction() == 2) {
-            float f = this.v3 - this.u3;
-            eVar.movePreviewFragment(f);
-            if (f < 0.0f) {
-                this.v3 = this.u3;
-            }
-        }
-        return true;
-    }
-
-    @Override // lqa
-    public final SparseArray getMessageAlphaEnter() {
-        return this.y3.F1;
-    }
-
-    @Override // lqa, kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        ooa ooaVar = this.w3;
-        this.y3.A(ooaVar, ooaVar.h, this.x3);
-        if (ooaVar.y == 0) {
-            PhotoViewer.s0().s();
-        }
-    }
-
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        td5 td5Var;
-        int measuredWidth = getMeasuredWidth();
-        ooa ooaVar = this.w3;
-        if (measuredWidth > 0 && View.MeasureSpec.getSize(i) != getMeasuredWidth() && (td5Var = ooaVar.O) != null) {
-            td5Var.c();
-        }
-        uqa.L1(ooaVar, View.MeasureSpec.getSize(i));
-        super.onMeasure(i, i2);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0033, code lost:
-    
-        if (r2.performAccessibilityAction(r4, r5) != false) goto L26;
-     */
-    @Override // android.view.View
+    /* JADX WARN: Removed duplicated region for block: B:20:0x016d  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x016f  */
+    @Override // android.graphics.drawable.Drawable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        try {
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-        if (i == 4096) {
-            View L1 = L1();
-            if (L1 != null && L1.canScrollVertically(1) && L1.performAccessibilityAction(i, bundle)) {
+    public final void draw(Canvas canvas) {
+        float[] fArr;
+        int M;
+        int M2;
+        int M3;
+        int M4;
+        int h;
+        int i;
+        int i2;
+        int M5;
+        Drawable drawable = this.c;
+        int intrinsicWidth = drawable.getIntrinsicWidth();
+        int intrinsicHeight = drawable.getIntrinsicHeight();
+        byte b = 3;
+        byte b2 = 5;
+        byte b3 = 1;
+        byte b4 = 2;
+        byte b5 = this.f;
+        byte b6 = 4;
+        int M6 = (b5 == 4 || b5 == 5) ? nm.M(24.0f) : b5 == 3 ? nm.M(44.0f) : b5 == 2 ? nm.M(32.0f) : b5 == 1 ? nm.M(30.0f) : nm.M(120.0f);
+        int intrinsicHeight2 = ((getIntrinsicHeight() - M6) / 2) + getBounds().top;
+        int intrinsicWidth2 = ((getIntrinsicWidth() - M6) / 2) + getBounds().left;
+        int i3 = intrinsicWidth + intrinsicWidth2;
+        drawable.setBounds(intrinsicWidth2, intrinsicHeight2, i3, intrinsicHeight2 + intrinsicHeight);
+        drawable.draw(canvas);
+        int i4 = 0;
+        while (true) {
+            fArr = this.b;
+            if (i4 >= b4) {
+                break;
             }
-            return super.performAccessibilityAction(i, bundle);
-        }
-        if (i == 8192) {
-            if (!canScrollVertically(-1)) {
-                View L12 = L1();
-                if (L12 != null) {
-                    if (L12.canScrollVertically(-1)) {
+            float f = fArr[i4];
+            if (f >= 0.0f) {
+                float f2 = (f * 0.5f) + 0.5f;
+                if (b5 == b6 || b5 == b2) {
+                    M = nm.M(2.5f * f2);
+                    M2 = nm.M(f2 * 6.5f);
+                    int M7 = nm.M(fArr[i4] * 6.0f);
+                    M3 = (nm.M(3.0f) + intrinsicWidth2) - M7;
+                    M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - nm.M(2.0f);
+                    h = oq1.h(3.0f, i3, M7);
+                } else {
+                    if (b5 == b) {
+                        M5 = nm.M(5.0f * f2);
+                        M2 = nm.M(f2 * 18.0f);
+                        int M8 = nm.M(fArr[i4] * 15.0f);
+                        M3 = (nm.M(2.0f) + intrinsicWidth2) - M8;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - nm.M(7.0f);
+                        i2 = oq1.h(2.0f, i3, M8);
+                    } else if (b5 == b4) {
+                        M5 = nm.M(5.0f * f2);
+                        M2 = nm.M(f2 * 18.0f);
+                        int M9 = nm.M(fArr[i4] * 15.0f);
+                        M3 = (nm.M(2.0f) + intrinsicWidth2) - M9;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        i2 = oq1.h(2.0f, i3, M9);
+                    } else if (b5 == b3) {
+                        M = nm.M(2.5f * f2);
+                        M2 = nm.M(f2 * 6.5f);
+                        int M10 = nm.M(fArr[i4] * 6.0f);
+                        M3 = (nm.M(7.0f) + intrinsicWidth2) - M10;
+                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
+                        h = oq1.h(7.0f, i3, M10);
+                    } else {
+                        M5 = nm.M(5.0f * f2);
+                        M2 = nm.M(f2 * 18.0f);
+                        int M11 = nm.M(fArr[i4] * 15.0f);
+                        M3 = (nm.M(42.0f) + intrinsicWidth2) - M11;
+                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - nm.M(7.0f);
+                        i2 = oq1.h(42.0f, i3, M11);
                     }
+                    i = M5;
+                    float f3 = fArr[i4];
+                    int y = (int) ((f3 >= 0.5f ? f3 / 0.5f : sh4.y(f3, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                    Drawable drawable2 = this.d;
+                    drawable2.setAlpha(y);
+                    int i5 = M4 - M2;
+                    int i6 = M4 + M2;
+                    drawable2.setBounds(M3 - i, i5, M3 + i, i6);
+                    drawable2.draw(canvas);
+                    Drawable drawable3 = this.e;
+                    drawable3.setAlpha(y);
+                    drawable3.setBounds(i2 - i, i5, i2 + i, i6);
+                    drawable3.draw(canvas);
                 }
+                int i7 = h;
+                i = M;
+                i2 = i7;
+                float f32 = fArr[i4];
+                int y2 = (int) ((f32 >= 0.5f ? f32 / 0.5f : sh4.y(f32, 0.5f, 0.5f, 1.0f)) * 255.0f);
+                Drawable drawable22 = this.d;
+                drawable22.setAlpha(y2);
+                int i52 = M4 - M2;
+                int i62 = M4 + M2;
+                drawable22.setBounds(M3 - i, i52, M3 + i, i62);
+                drawable22.draw(canvas);
+                Drawable drawable32 = this.e;
+                drawable32.setAlpha(y2);
+                drawable32.setBounds(i2 - i, i52, i2 + i, i62);
+                drawable32.draw(canvas);
+            }
+            i4++;
+            b = 3;
+            b2 = 5;
+            b3 = 1;
+            b4 = 2;
+            b6 = 4;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        if (j > 16) {
+            j = 16;
+        }
+        for (int i8 = 0; i8 < 2; i8++) {
+            if (fArr[i8] >= 1.0f) {
+                fArr[i8] = 0.0f;
+            }
+            float f4 = (j / 1300.0f) + fArr[i8];
+            fArr[i8] = f4;
+            if (f4 > 1.0f) {
+                fArr[i8] = 1.0f;
             }
         }
-        return super.performAccessibilityAction(i, bundle);
-        return true;
+        invalidateSelf();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        e eVar;
-        boolean z = this.M1;
-        uqa uqaVar = this.y3;
-        if (z && uqaVar.getSelectedTab() == 11 && (eVar = uqaVar.k1) != null) {
-            nm.x1(eVar.getParentActivity().getCurrentFocus());
-        }
-        uqaVar.C();
-        of9 adapter = getAdapter();
-        eqa eqaVar = uqaVar.y;
-        if (adapter == eqaVar) {
-            ArrayList arrayList = eqaVar.h;
-            arrayList.clear();
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof od2) {
-                    arrayList.add(((od2) childAt).getMessageObject());
-                }
-            }
-            gj7.w1(eqaVar.d).i(arrayList, eqaVar.s.c1);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? nm.M(42.0f) : b == 3 ? nm.M(100.0f) : b == 2 ? nm.M(74.0f) : b == 1 ? nm.M(40.0f) : nm.M(180.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        byte b = this.f;
+        return (b == 4 || b == 5) ? nm.M(42.0f) : b == 3 ? nm.M(100.0f) : b == 2 ? nm.M(74.0f) : b == 1 ? nm.M(40.0f) : nm.M(120.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
+        this.e.setColorFilter(colorFilter);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

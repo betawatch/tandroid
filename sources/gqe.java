@@ -1,58 +1,167 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public enum gqe extends vre {
-    public gqe() {
-        super("BeforeAttributeName", 33);
+import android.os.SystemClock;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class gqe {
+    public final View a;
+    public final tlb b;
+    public final sn c;
+    public boolean d;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public boolean j;
+    public long k;
+    public boolean m;
+    public long n;
+    public boolean o;
+    public boolean p;
+    public float e = 1.0f;
+    public float l = Float.NaN;
+    public float q = Float.NaN;
+    public final oca r = new oca((Object) this, (byte) 13);
+
+    public gqe(View view, tlb tlbVar) {
+        this.a = view;
+        this.b = tlbVar;
+        this.c = new sn(view, 0L, 320L, i63.h);
     }
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        char d = xl1Var.d();
-        hqe hqeVar = vre.b0;
-        if (d == 0) {
-            fpeVar.m(this);
-            fpeVar.i.A();
-            xl1Var.q();
-            fpeVar.c = hqeVar;
+    public static void c() {
+        if (mk7.g1().getBoolean("timelinePrecisionTipShown", false)) {
             return;
         }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    fpeVar.c = vre.i0;
+        mk7.g1().edit().putBoolean("timelinePrecisionTipShown", true).apply();
+    }
+
+    public final float a() {
+        return ((this.e - 1.0f) * this.c.c) + 1.0f;
+    }
+
+    public final void b(float f) {
+        if (!this.d || this.i <= 0.0f) {
+            return;
+        }
+        float min = Math.min(nm.M(14.0f) / this.i, 0.25f);
+        float f2 = 1.0f - min;
+        if (!Float.isNaN(this.q)) {
+            float f3 = (this.e * f) + this.q;
+            float min2 = Math.min(nm.M(40.0f), this.i / 4.0f);
+            float f4 = this.i;
+            float f5 = min2 / f4;
+            float f6 = 1.0f / f4;
+            float f7 = this.f;
+            float f8 = this.q;
+            if (f7 < f8) {
+                min = Math.max(min, Math.min(f3, 1.0f - f5) - f6);
+            } else if (f7 > f8) {
+                f2 = Math.min(f2, Math.max(f3, f5) + f6);
+            }
+        }
+        float f9 = this.e;
+        float f10 = f * f9;
+        float f11 = this.f;
+        float f12 = f10 + f11;
+        if (f12 < min) {
+            f11 = min - f10;
+        } else if (f12 > f2) {
+            f11 = f2 - f10;
+        }
+        float i = Utilities.i(f11, 0.0f, 1.0f - f9);
+        if (i != this.f) {
+            this.f = i;
+            this.a.invalidate();
+        }
+    }
+
+    public final void d(long j, boolean z) {
+        if (this.d) {
+            if (!this.o) {
+                this.o = true;
+                this.n = j;
+            } else if (j != this.n) {
+                this.p = false;
+                this.n = j;
+            } else {
+                if (!z || this.p) {
                     return;
                 }
-                qpe qpeVar = vre.a;
-                if (d == 65535) {
-                    fpeVar.l(this);
-                    fpeVar.c = qpeVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case yv7.w0 /* 60 */:
-                    case yv7.x0 /* 61 */:
-                        break;
-                    case yv7.y0 /* 62 */:
-                        fpeVar.k();
-                        fpeVar.c = qpeVar;
-                        break;
-                    default:
-                        fpeVar.i.A();
-                        xl1Var.q();
-                        fpeVar.c = hqeVar;
-                        break;
-                }
+                this.p = true;
+                nm.b4(this.a);
+            }
+        }
+    }
+
+    public final float e() {
+        if (this.i > 0.0f && this.m) {
+            float min = Math.min(nm.M(40.0f), this.i / 4.0f);
+            float f = this.g;
+            float f2 = this.h;
+            float f3 = f2 + min;
+            if (f < f3) {
+                return -Utilities.i((f3 - f) / min, 1.0f, 0.0f);
+            }
+            float f4 = (f2 + this.i) - min;
+            if (f > f4) {
+                return Utilities.i((f - f4) / min, 1.0f, 0.0f);
+            }
+        }
+        return 0.0f;
+    }
+
+    public final void f(float f, float f2, float f3) {
+        this.g = f;
+        this.h = f2;
+        this.i = f3;
+        if (this.d && !this.m) {
+            if (Float.isNaN(this.l)) {
+                this.l = f;
+            } else if (Math.abs(f - this.l) > nm.e) {
+                this.m = true;
+            }
+        }
+        boolean z = this.d;
+        oca ocaVar = this.r;
+        View view = this.a;
+        if (!z || e() == 0.0f) {
+            if (this.j) {
+                this.j = false;
+                view.removeCallbacks(ocaVar);
                 return;
             }
-            fpeVar.m(this);
-            fpeVar.i.A();
-            fpeVar.i.u(d);
-            fpeVar.c = hqeVar;
+            return;
         }
+        if (this.j) {
+            return;
+        }
+        this.j = true;
+        this.k = SystemClock.uptimeMillis();
+        view.postOnAnimation(ocaVar);
+    }
+
+    public final void g(float f, float f2) {
+        View view = this.a;
+        if (f2 <= 1.0f) {
+            return;
+        }
+        this.e = f2;
+        float f3 = 1.0f - f2;
+        this.f = Utilities.i(f * f3, 0.0f, f3);
+        this.d = true;
+        this.l = Float.NaN;
+        this.m = false;
+        this.o = false;
+        this.p = false;
+        c();
+        try {
+            view.performHapticFeedback(0, 1);
+        } catch (Exception unused) {
+        }
+        view.invalidate();
     }
 }

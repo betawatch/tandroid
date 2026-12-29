@@ -1,23 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ysf implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ btf b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ysf extends BitmapDrawable {
-    public final List a;
-
-    public ysf(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
+    public /* synthetic */ ysf(btf btfVar, byte b) {
+        this.a = b;
+        this.b = btfVar;
     }
 
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        btf btfVar = this.b;
+        switch (b) {
+            case 0:
+                btfVar.i();
+                break;
+            default:
+                Runnable runnable = btfVar.g0;
+                btfVar.g0 = null;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-        return (list == null || list.isEmpty()) ? new BitmapDrawable(bitmap) : new ysf(bitmap, list);
     }
 }

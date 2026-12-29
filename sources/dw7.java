@@ -1,12 +1,51 @@
 // default package
 
-import android.app.Notification;
-import android.graphics.drawable.Icon;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class dw7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigLargeIcon(icon);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class dw7 {
+    public static final dw7[] g = new dw7[4];
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public cw7 f;
+    public final uw4 b = new uw4(64, 0.75f, true, (byte) 2);
+    public final ArrayList e = new ArrayList();
+
+    public dw7(int i) {
+        this.a = i;
+    }
+
+    public static dw7 b(int i) {
+        dw7[] dw7VarArr = g;
+        if (dw7VarArr[i] == null) {
+            dw7VarArr[i] = new dw7(i);
+        }
+        return dw7VarArr[i];
+    }
+
+    public final File a() {
+        return new File(a.h(), mob.k(new StringBuilder("news_translations_"), this.a, ".dat"));
+    }
+
+    public final void c(Runnable runnable) {
+        if (this.c) {
+            if (runnable != null) {
+                runnable.run();
+            }
+        } else {
+            if (runnable != null) {
+                this.e.add(runnable);
+            }
+            if (this.d) {
+                return;
+            }
+            this.d = true;
+            Utilities.e.b(new cw7(this, (byte) 1));
+        }
     }
 }

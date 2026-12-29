@@ -1,43 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ta1 extends jj5 {
-    public final /* synthetic */ e A0;
-    public final /* synthetic */ int z0;
+public final class ta1 extends noa {
+    public final /* synthetic */ dz0 T2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ta1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.z0 = i;
-        this.A0 = eVar;
+    public ta1(Context context, String str, String str2, ule uleVar, dz0 dz0Var) {
+        super(context, null, str, false, str2, false, uleVar);
+        this.T2 = dz0Var;
     }
 
-    @Override // jj5
-    public final void z0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.z0;
-        if (size == 1) {
-            qzc b2 = gj7.w1(i).b2((Long) hashSet.iterator().next());
-            rzc c2 = gj7.w1(i).c2(b2.id);
-            if (c2 == null) {
-                nbe nbeVar = new nbe();
-                nbeVar.id = gj7.w1(i).s1(b2.id);
-                ConnectionsManager.getInstance(i).sendRequest(nbeVar, new uh7((Object) this, i, (Object) b2, (byte) 2));
-                return;
+    @Override // noa
+    public final void H0(sp6 sp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (z) {
+            if (sp6Var == null || sp6Var.m() != 1) {
+                a0 = fj6.a0(null, null, 2131748829, fj6.G(sp6Var == null ? 1 : sp6Var.m(), "Chats", new Object[0]));
+            } else {
+                long j = ((g0c) sp6Var.n(0)).id;
+                a0 = (j == 0 || j == t9f.h(this.a).e()) ? fj6.M0(2131748827, null) : fj6.a0(null, null, 2131748826, mk7.w1(this.a).E1(j, true));
             }
-            yhf.m(b2, false, c2.video_calls_available, getParentActivity(), c2, j5.a(i));
-        } else {
-            n7e n7eVar = new n7e();
-            n7eVar.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(n7eVar, new uh7(i, (Object) hashSet, (Object) this.A0, (byte) 3));
+            o41 Q = new v41(this.T2.H, this.K0).Q(R.raw.forward, 36, nm.X2(a0));
+            Q.s = false;
+            Q.j();
         }
-        finishFragment();
     }
 }

@@ -1,31 +1,30 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kwe implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kwe implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mwe b;
+    public final /* synthetic */ wwe b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ kwe(mwe mweVar, byte b) {
+    public /* synthetic */ kwe(wwe wweVar, long j, byte b) {
         this.a = b;
-        this.b = mweVar;
+        this.b = wweVar;
+        this.c = j;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        mwe mweVar = this.b;
+        long j = this.c;
+        wwe wweVar = this.b;
         switch (b) {
             case 0:
-                mweVar.b0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mweVar.h();
-                mweVar.g();
+                wweVar.c.put(j, 0);
+                wweVar.getNotificationCenter().k(ex7.z5, Long.valueOf(j), Boolean.FALSE);
                 break;
             default:
-                mweVar.P = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                mweVar.h.invalidate();
+                wweVar.o(0, j, false);
                 break;
         }
     }

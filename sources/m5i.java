@@ -1,55 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
 public abstract class m5i {
-    public static String a(ifg ifgVar) {
-        String str;
-        StringBuilder sb = new StringBuilder(ifgVar.size());
-        for (int i = 0; i < ifgVar.size(); i++) {
-            int h = ifgVar.h(i);
-            if (h == 34) {
-                str = "\\\"";
-            } else if (h == 39) {
-                str = "\\'";
-            } else if (h != 92) {
-                switch (h) {
-                    case 7:
-                        str = "\\a";
-                        break;
-                    case 8:
-                        str = "\\b";
-                        break;
-                    case 9:
-                        str = "\\t";
-                        break;
-                    case 10:
-                        str = "\\n";
-                        break;
-                    case 11:
-                        str = "\\v";
-                        break;
-                    case 12:
-                        str = "\\f";
-                        break;
-                    case 13:
-                        str = "\\r";
-                        break;
-                    default:
-                        if (h < 32 || h > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((h >>> 6) & 3) + 48));
-                            sb.append((char) (((h >>> 3) & 7) + 48));
-                            h = (h & 7) + 48;
-                        }
-                        sb.append((char) h);
-                        continue;
-                }
-            } else {
-                str = "\\\\";
-            }
-            sb.append(str);
+    public static pif a(View view, rif rifVar) {
+        pif pifVar = rifVar.b;
+        if (pifVar != null) {
+            return pifVar;
         }
-        return sb.toString();
+        View rootView = view.getRootView();
+        if (view == rootView) {
+            ej6.j("Cannot add OnPostDrawListener to root view");
+            return null;
+        }
+        if (!(rootView instanceof ViewGroup)) {
+            return null;
+        }
+        ViewGroup viewGroup = (ViewGroup) rootView;
+        pif pifVar2 = (pif) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
+        if (pifVar2 == null) {
+            zc zcVar = new zc(viewGroup.getContext(), (byte) 9);
+            pif pifVar3 = new pif(zcVar);
+            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, pifVar3);
+            if (viewGroup instanceof FrameLayout) {
+                viewGroup.addView(zcVar, new FrameLayout.LayoutParams(1, 1, 17));
+            } else {
+                viewGroup.addView(zcVar, new ViewGroup.LayoutParams(1, 1));
+            }
+            pifVar2 = pifVar3;
+        }
+        rifVar.b = pifVar2;
+        return pifVar2;
     }
 }

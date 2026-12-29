@@ -1,24 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class wb1 extends bc1 {
-    public final /* synthetic */ xb1 l0;
+public final /* synthetic */ class wb1 implements gw3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cc1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wb1(xb1 xb1Var, int i) {
-        super(i);
-        this.l0 = xb1Var;
+    public /* synthetic */ wb1(cc1 cc1Var, byte b) {
+        this.a = b;
+        this.b = cc1Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void finishFragment() {
-        setFinishing(true);
-        this.l0.dismiss();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void removeSelfFromStack() {
-        this.l0.dismiss();
+    @Override // gw3
+    public final void a(sza szaVar, float f, float f2) {
+        byte b = this.a;
+        cc1 cc1Var = this.b;
+        switch (b) {
+            case 0:
+                cc1Var.g0 = cc1Var.S ? f / 500.0f : 1.0f - (f / 500.0f);
+                cc1Var.fragmentView.invalidate();
+                break;
+            default:
+                cc1Var.J = f / 500.0f;
+                cc1Var.fragmentView.invalidate();
+                break;
+        }
     }
 }

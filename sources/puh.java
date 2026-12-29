@@ -1,28 +1,75 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class puh {
-    public static boolean a(of8 of8Var, of8 of8Var2) {
-        if (of8Var == null) {
-            if (of8Var2 == null) {
-                return true;
-            }
-        } else if (of8Var2 != null) {
-            String str = of8Var.d;
-            String str2 = of8Var2.d;
-            return (str == null && str2 == null) ? Objects.equals(Objects.toString(of8Var.a), Objects.toString(of8Var2.a)) && Objects.equals(of8Var.c, of8Var2.c) && Boolean.valueOf(of8Var.e).equals(Boolean.valueOf(of8Var2.e)) && Boolean.valueOf(of8Var.f).equals(Boolean.valueOf(of8Var2.f)) : Objects.equals(str, str2);
-        }
-        return false;
+public final class puh extends a8h {
+    private static final puh zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private grh zzg;
+    private srh zzh;
+
+    static {
+        puh puhVar = new puh();
+        zzb = puhVar;
+        a8h.k(puh.class, puhVar);
     }
 
-    public static int b(of8 of8Var) {
-        if (of8Var == null) {
-            return 0;
+    public static /* synthetic */ void n(puh puhVar, anh anhVar) {
+        puhVar.zzf = anhVar;
+        puhVar.zze = 2;
+    }
+
+    public static /* synthetic */ void o(puh puhVar, aoh aohVar) {
+        puhVar.zzf = aohVar;
+        puhVar.zze = 3;
+    }
+
+    public static /* synthetic */ void p(puh puhVar, qph qphVar) {
+        qphVar.getClass();
+        puhVar.zzf = qphVar;
+        puhVar.zze = 7;
+    }
+
+    public static /* synthetic */ void q(puh puhVar, grh grhVar) {
+        grhVar.getClass();
+        puhVar.zzg = grhVar;
+        puhVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void r(puh puhVar, uvh uvhVar) {
+        puhVar.zzf = uvhVar;
+        puhVar.zze = 8;
+    }
+
+    public static /* synthetic */ void s(puh puhVar, jwh jwhVar) {
+        puhVar.zzf = jwhVar;
+        puhVar.zze = 4;
+    }
+
+    public static guh t() {
+        return (guh) zzb.f();
+    }
+
+    @Override // a8h
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        String str = of8Var.d;
-        return str != null ? str.hashCode() : Objects.hash(of8Var.a, of8Var.c, Boolean.valueOf(of8Var.e), Boolean.valueOf(of8Var.f));
+        if (i2 == 2) {
+            return new qgh(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", anh.class, aoh.class, jwh.class, qqh.class, "zzh", qph.class, uvh.class});
+        }
+        if (i2 == 3) {
+            return new puh();
+        }
+        if (i2 == 4) {
+            return new guh(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

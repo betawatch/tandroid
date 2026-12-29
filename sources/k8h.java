@@ -1,38 +1,20 @@
 // default package
 
-import java.io.Serializable;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class k8h extends q6i implements Serializable {
-    public final MessageDigest a;
+public final class k8h implements do9 {
+    public final Status a;
     public final int b;
-    public final boolean c;
-    public final String d;
 
-    public k8h() {
-        boolean z;
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            this.a = messageDigest;
-            this.b = messageDigest.getDigestLength();
-            this.d = "Hashing.sha256()";
-            try {
-                messageDigest.clone();
-                z = true;
-            } catch (CloneNotSupportedException unused) {
-                z = false;
-            }
-            this.c = z;
-        } catch (NoSuchAlgorithmException e) {
-            yl7.j(e);
-            throw null;
-        }
+    public k8h(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
-    public final String toString() {
-        return this.d;
+    @Override // do9
+    public final Status a() {
+        return this.a;
     }
 }

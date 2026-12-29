@@ -1,89 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class eh2 implements if2 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean[] e;
-    public final /* synthetic */ uh2 f;
+public final class eh2 extends mf2 {
+    public final /* synthetic */ boolean[] g1;
+    public final /* synthetic */ long h1;
+    public final /* synthetic */ vh2 i1;
 
-    public eh2(uh2 uh2Var, int i, long j, int i2, boolean z, boolean[] zArr) {
-        this.f = uh2Var;
-        this.a = i;
-        this.b = j;
-        this.c = i2;
-        this.d = z;
-        this.e = zArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eh2(vh2 vh2Var, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, long j3) {
+        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
+        this.i1 = vh2Var;
+        this.g1 = zArr;
+        this.h1 = j3;
     }
 
-    @Override // if2
-    public final void a(qzc qzcVar) {
-        this.f.E0(qzcVar);
-    }
-
-    @Override // if2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        uh2 uh2Var = this.f;
-        ArrayList arrayList = uh2Var.I;
-        long j = this.b;
-        int i2 = this.a;
-        if (i2 != 0) {
-            if (i2 == 1 && i == 0) {
-                uh2Var.H0(j);
-                return;
-            }
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            if (i3 >= arrayList.size()) {
-                break;
-            }
-            TLObject tLObject = (TLObject) arrayList.get(i3);
-            if (tLObject instanceof TLRPC.ChannelParticipant) {
-                if (xa7.G1(((TLRPC.ChannelParticipant) tLObject).peer) == j) {
-                    TLRPC.ChannelParticipant tL_channelParticipantAdmin = i == 1 ? new TLRPC.TL_channelParticipantAdmin() : new TLRPC.TL_channelParticipant();
-                    tL_channelParticipantAdmin.admin_rights = tL_chatAdminRights;
-                    tL_channelParticipantAdmin.banned_rights = tL_chatBannedRights;
-                    tL_channelParticipantAdmin.inviter_id = uh2Var.getUserConfig().e();
-                    if (j > 0) {
-                        tic ticVar = new tic();
-                        tL_channelParticipantAdmin.peer = ticVar;
-                        ticVar.user_id = j;
-                    } else {
-                        pic picVar = new pic();
-                        tL_channelParticipantAdmin.peer = picVar;
-                        picVar.channel_id = -j;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.g1[0]) {
+            vh2 vh2Var = this.i1;
+            if (v41.a(vh2Var)) {
+                long j = this.h1;
+                if (j > 0) {
+                    k2d b2 = getMessagesController().b2(Long.valueOf(j));
+                    if (b2 != null) {
+                        v41.C(b2.first_name, vh2Var).j();
+                        return;
                     }
-                    tL_channelParticipantAdmin.date = this.c;
-                    tL_channelParticipantAdmin.flags |= 4;
-                    tL_channelParticipantAdmin.rank = str;
-                    arrayList.set(i3, tL_channelParticipantAdmin);
+                    return;
                 }
-            } else if (tLObject instanceof TLRPC.ChatParticipant) {
-                TLRPC.ChatParticipant chatParticipant = (TLRPC.ChatParticipant) tLObject;
-                TLRPC.ChatParticipant tL_chatParticipantAdmin = i == 1 ? new TLRPC.TL_chatParticipantAdmin() : new TLRPC.TL_chatParticipant();
-                tL_chatParticipantAdmin.user_id = chatParticipant.user_id;
-                tL_chatParticipantAdmin.date = chatParticipant.date;
-                tL_chatParticipantAdmin.inviter_id = chatParticipant.inviter_id;
-                int indexOf = uh2Var.r.participants.participants.indexOf(chatParticipant);
-                if (indexOf >= 0) {
-                    uh2Var.r.participants.participants.set(indexOf, tL_chatParticipantAdmin);
+                bxb O0 = getMessagesController().O0(Long.valueOf(-j));
+                if (O0 != null) {
+                    v41.C(O0.title, vh2Var).j();
                 }
-                uh2Var.C0();
             }
-            i3++;
         }
-        if (i != 1 || this.d) {
-            return;
-        }
-        this.e[0] = true;
     }
 }

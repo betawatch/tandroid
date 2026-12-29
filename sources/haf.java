@@ -1,38 +1,31 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class haf implements Runnable {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class haf implements ubf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoEncodingService b;
+    public final /* synthetic */ naf b;
 
-    public /* synthetic */ haf(VideoEncodingService videoEncodingService, byte b) {
+    public /* synthetic */ haf(naf nafVar, byte b) {
         this.a = b;
-        this.b = videoEncodingService;
+        this.b = nafVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ubf
+    public final void a(Object obj) {
         byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
+        naf nafVar = this.b;
         switch (b) {
             case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
+                ((Boolean) obj).getClass();
+                nafVar.dismiss();
                 break;
             default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                zu6 zu6Var = MediaController.x().e0;
-                if (zu6Var == null) {
-                    videoEncodingService.stopSelf();
-                    break;
-                } else {
-                    videoEncodingService.a(zu6Var);
-                    break;
-                }
+                nafVar.h2 = (String) obj;
+                oca ocaVar = nafVar.o2;
+                nm.r(ocaVar);
+                nm.i3(ocaVar, 350L);
+                break;
         }
     }
 }

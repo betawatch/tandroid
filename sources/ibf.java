@@ -1,147 +1,262 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import java.nio.charset.Charset;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ibf extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    private final Path c;
-    private final Path d;
-    private final Path e;
-    public float f;
-    public float g;
-    public float h;
-    public int i;
-    public int j;
-    public float k;
-    public float l;
-    public float m;
-    public long n;
-    public float o;
-    public float p;
-    public float q;
-    public long r;
-    public float s;
-    public final RectF t;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ibf {
+    public final /* synthetic */ byte a;
 
-    public ibf() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = new Path();
-        this.e = new Path();
-        this.f = Float.NaN;
-        this.i = -12566464;
-        this.j = -13853712;
-        this.o = -45.0f;
-        this.p = -45.0f;
-        this.q = -45.0f;
-        this.t = new RectF();
-        mq1.r(paint, Paint.Style.STROKE, 1.66f);
+    public /* synthetic */ ibf(byte b) {
+        this.a = b;
     }
 
-    public final void a(boolean z) {
-        this.l = this.k;
-        this.m = z ? 1.0f : 0.0f;
-        this.n = SystemClock.uptimeMillis();
-        invalidateSelf();
-    }
-
-    public final void b(int i) {
-        float f = ((((((i * 90.0f) - 45.0f) - this.o) % 360.0f) + 540.0f) % 360.0f) - 180.0f;
-        float f2 = Math.abs(Math.abs(f) - 180.0f) >= 1.0f ? f : 180.0f;
-        float f3 = this.o;
-        this.p = f3;
-        this.q = f3 + f2;
-        this.r = SystemClock.uptimeMillis();
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        float min = Math.min(1.0f, (uptimeMillis - this.n) / 220.0f);
-        float f = this.l;
-        this.k = (h63.h.getInterpolation(min) * (this.m - f)) + f;
-        boolean z = min < 1.0f;
-        float min2 = Math.min(1.0f, (uptimeMillis - this.r) / 420.0f);
-        float f2 = this.p;
-        this.o = (h63.k.getInterpolation(min2) * (this.q - f2)) + f2;
-        boolean z2 = min2 >= 1.0f ? z : true;
-        float exactCenterX = getBounds().exactCenterX();
-        float exactCenterY = getBounds().exactCenterY();
-        float f3 = this.k;
-        Paint paint = this.b;
-        if (f3 > 0.0f && this.s > 0.0f) {
-            paint.setColor(this.j);
-            paint.setAlpha((int) (this.k * 255.0f));
-            canvas.drawCircle(exactCenterX, exactCenterY, this.s, paint);
-        }
-        int f4 = ro2.f(this.k, this.i, -1);
-        float O = nm.O(22.0f) / 72.0f;
-        double radians = Math.toRadians(this.o);
-        float y = h50.y((float) (Math.cos(radians) * 1.4142135623730951d), 12.5f, O, exactCenterX);
-        float y2 = h50.y((float) (Math.sin(radians) * 1.4142135623730951d), 17.5f, O, exactCenterY);
-        float f5 = this.o;
-        if (f5 != this.f || exactCenterX != this.g || exactCenterY != this.h) {
-            this.f = f5;
-            this.g = exactCenterX;
-            this.h = exactCenterY;
-            Paint paint2 = this.a;
-            paint2.setStrokeWidth(4.8f * O);
-            paint2.setStrokeCap(Paint.Cap.ROUND);
-            float f6 = 16.5f * O;
-            float f7 = 25.5f * O;
-            RectF rectF = this.t;
-            rectF.set(exactCenterX - f6, exactCenterY - f7, exactCenterX + f6, exactCenterY + f7);
-            this.c.rewind();
-            Path path = this.c;
-            float f8 = 6.0f * O;
-            Path.Direction direction = Path.Direction.CW;
-            path.addRoundRect(rectF, f8, f8, direction);
-            paint2.getFillPath(this.c, this.e);
-            this.d.rewind();
-            this.d.addCircle(y, y2, 16.3f * O, direction);
-            this.e.op(this.d, Path.Op.DIFFERENCE);
-        }
-        paint.setColor(f4);
-        paint.setAlpha(yv7.d4);
-        canvas.drawPath(this.e, paint);
-        canvas.drawCircle(y, y2, O * 11.0f, paint);
-        if (z2) {
-            invalidateSelf();
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0049  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String a(int i, int i2, byte[] bArr) {
+        switch (this.a) {
+            case 0:
+                if ((i | i2 | ((bArr.length - i) - i2)) < 0) {
+                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(i), Integer.valueOf(i2)));
+                }
+                int i3 = i + i2;
+                char[] cArr = new char[i2];
+                int i4 = 0;
+                while (i < i3) {
+                    byte b = bArr[i];
+                    if (b < 0) {
+                        while (i < i3) {
+                            int i5 = i + 1;
+                            byte b2 = bArr[i];
+                            if (b2 >= 0) {
+                                int i6 = i4 + 1;
+                                cArr[i4] = (char) b2;
+                                while (i5 < i3) {
+                                    byte b3 = bArr[i5];
+                                    if (b3 >= 0) {
+                                        i5++;
+                                        cArr[i6] = (char) b3;
+                                        i6++;
+                                    } else {
+                                        i4 = i6;
+                                        i = i5;
+                                    }
+                                }
+                                i4 = i6;
+                                i = i5;
+                            } else if (b2 < -32) {
+                                if (i5 >= i3) {
+                                    throw ez5.a();
+                                }
+                                i += 2;
+                                byte b4 = bArr[i5];
+                                int i7 = i4 + 1;
+                                if (b2 < -62 || f5i.a(b4)) {
+                                    throw ez5.a();
+                                }
+                                cArr[i4] = (char) (((b2 & 31) << 6) | (b4 & 63));
+                                i4 = i7;
+                            } else if (b2 < -16) {
+                                if (i5 >= i3 - 1) {
+                                    throw ez5.a();
+                                }
+                                int i8 = i + 2;
+                                byte b5 = bArr[i5];
+                                i += 3;
+                                byte b6 = bArr[i8];
+                                int i9 = i4 + 1;
+                                if (f5i.a(b5) || ((b2 == -32 && b5 < -96) || ((b2 == -19 && b5 >= -96) || f5i.a(b6)))) {
+                                    throw ez5.a();
+                                }
+                                cArr[i4] = (char) (((b2 & 15) << 12) | ((b5 & 63) << 6) | (b6 & 63));
+                                i4 = i9;
+                            } else {
+                                if (i5 >= i3 - 2) {
+                                    throw ez5.a();
+                                }
+                                byte b7 = bArr[i5];
+                                int i10 = i + 3;
+                                byte b8 = bArr[i + 2];
+                                i += 4;
+                                byte b9 = bArr[i10];
+                                int i11 = i4 + 1;
+                                if (f5i.a(b7) || (((b7 + 112) + (b2 << 28)) >> 30) != 0 || f5i.a(b8) || f5i.a(b9)) {
+                                    throw ez5.a();
+                                }
+                                int i12 = ((b2 & 7) << 18) | ((b7 & 63) << 12) | ((b8 & 63) << 6) | (b9 & 63);
+                                cArr[i4] = (char) ((i12 >>> 10) + 55232);
+                                cArr[i11] = (char) ((i12 & 1023) + 56320);
+                                i4 += 2;
+                            }
+                        }
+                        return new String(cArr, 0, i4);
+                    }
+                    i++;
+                    cArr[i4] = (char) b;
+                    i4++;
+                }
+                while (i < i3) {
+                }
+                return new String(cArr, 0, i4);
+            default:
+                Charset charset = qy5.a;
+                String str = new String(bArr, i, i2, charset);
+                if (str.indexOf(65533) < 0 || Arrays.equals(str.getBytes(charset), Arrays.copyOfRange(bArr, i, i2 + i))) {
+                    return str;
+                }
+                throw ez5.a();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return nm.M(30.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return nm.M(30.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    /* JADX WARN: Removed duplicated region for block: B:79:0x017f  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0183  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(String str, byte[] bArr, int i, int i2) {
+        int i3;
+        char charAt;
+        int i4;
+        int i5;
+        char charAt2;
+        char c = 2048;
+        char c2 = 128;
+        char c3 = 55296;
+        switch (this.a) {
+            case 0:
+                int length = str.length();
+                int i6 = i2 + i;
+                int i7 = 0;
+                while (i7 < length) {
+                    int i8 = i7 + i;
+                    if (i8 < i6 && (charAt = str.charAt(i7)) < 128) {
+                        bArr[i8] = (byte) charAt;
+                        i7++;
+                    }
+                    if (i7 != length) {
+                        return i + length;
+                    }
+                    int i9 = i + i7;
+                    while (i7 < length) {
+                        char charAt3 = str.charAt(i7);
+                        if (charAt3 < 128 && i9 < i6) {
+                            bArr[i9] = (byte) charAt3;
+                            i9++;
+                        } else if (charAt3 < 2048 && i9 <= i6 - 2) {
+                            int i10 = i9 + 1;
+                            bArr[i9] = (byte) ((charAt3 >>> 6) | 960);
+                            i9 += 2;
+                            bArr[i10] = (byte) ((charAt3 & '?') | 128);
+                        } else {
+                            if ((charAt3 >= 55296 && 57343 >= charAt3) || i9 > i6 - 3) {
+                                if (i9 > i6 - 4) {
+                                    if (55296 <= charAt3 && charAt3 <= 57343 && ((i3 = i7 + 1) == str.length() || !Character.isSurrogatePair(charAt3, str.charAt(i3)))) {
+                                        throw new jbf(i7, length);
+                                    }
+                                    i3g.m(charAt3, i9);
+                                    return 0;
+                                }
+                                int i11 = i7 + 1;
+                                if (i11 != str.length()) {
+                                    char charAt4 = str.charAt(i11);
+                                    if (Character.isSurrogatePair(charAt3, charAt4)) {
+                                        int codePoint = Character.toCodePoint(charAt3, charAt4);
+                                        bArr[i9] = (byte) ((codePoint >>> 18) | 240);
+                                        bArr[i9 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
+                                        int i12 = i9 + 3;
+                                        bArr[i9 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
+                                        i9 += 4;
+                                        bArr[i12] = (byte) ((codePoint & 63) | 128);
+                                        i7 = i11;
+                                    } else {
+                                        i7 = i11;
+                                    }
+                                }
+                                throw new jbf(i7 - 1, length);
+                            }
+                            bArr[i9] = (byte) ((charAt3 >>> '\f') | 480);
+                            int i13 = i9 + 2;
+                            bArr[i9 + 1] = (byte) (((charAt3 >>> 6) & 63) | 128);
+                            i9 += 3;
+                            bArr[i13] = (byte) ((charAt3 & '?') | 128);
+                        }
+                        i7++;
+                    }
+                    return i9;
+                }
+                if (i7 != length) {
+                }
+                break;
+            default:
+                long j = i;
+                long j2 = i2 + j;
+                int length2 = str.length();
+                if (length2 > i2 || bArr.length - i2 < i) {
+                    throw new ArrayIndexOutOfBoundsException("Failed writing " + str.charAt(length2 - 1) + " at index " + (i + i2));
+                }
+                int i14 = 0;
+                while (i14 < length2 && (charAt2 = str.charAt(i14)) < 128) {
+                    a9f.j(bArr, j, (byte) charAt2);
+                    i14++;
+                    j++;
+                }
+                if (i14 != length2) {
+                    while (i14 < length2) {
+                        char charAt5 = str.charAt(i14);
+                        if (charAt5 >= c2 || j >= j2) {
+                            if (charAt5 >= c || j > j2 - 2) {
+                                i4 = i14;
+                                if ((charAt5 >= c3 && 57343 >= charAt5) || j > j2 - 3) {
+                                    if (j > j2 - 4) {
+                                        if (55296 <= charAt5 && charAt5 <= 57343 && ((i5 = i4 + 1) == length2 || !Character.isSurrogatePair(charAt5, str.charAt(i5)))) {
+                                            throw new jbf(i4, length2);
+                                        }
+                                        throw new ArrayIndexOutOfBoundsException("Failed writing " + charAt5 + " at index " + j);
+                                    }
+                                    i14 = i4 + 1;
+                                    if (i14 != length2) {
+                                        char charAt6 = str.charAt(i14);
+                                        if (Character.isSurrogatePair(charAt5, charAt6)) {
+                                            int codePoint2 = Character.toCodePoint(charAt5, charAt6);
+                                            a9f.j(bArr, j, (byte) ((codePoint2 >>> 18) | 240));
+                                            a9f.j(bArr, j + 1, (byte) (((codePoint2 >>> 12) & 63) | 128));
+                                            long j3 = j + 3;
+                                            a9f.j(bArr, j + 2, (byte) (((codePoint2 >>> 6) & 63) | 128));
+                                            j += 4;
+                                            a9f.j(bArr, j3, (byte) ((codePoint2 & 63) | 128));
+                                        }
+                                    } else {
+                                        i14 = i4;
+                                    }
+                                    throw new jbf(i14 - 1, length2);
+                                }
+                                a9f.j(bArr, j, (byte) ((charAt5 >>> '\f') | 480));
+                                long j4 = j + 2;
+                                a9f.j(bArr, j + 1, (byte) (((charAt5 >>> 6) & 63) | c2));
+                                j += 3;
+                                a9f.j(bArr, j4, (byte) ((charAt5 & '?') | 128));
+                            } else {
+                                i4 = i14;
+                                long j5 = j + 1;
+                                a9f.j(bArr, j, (byte) ((charAt5 >>> 6) | 960));
+                                j += 2;
+                                a9f.j(bArr, j5, (byte) ((charAt5 & '?') | c2));
+                            }
+                            i14 = i4;
+                        } else {
+                            a9f.j(bArr, j, (byte) charAt5);
+                            j++;
+                        }
+                        i14++;
+                        c = 2048;
+                        c2 = 128;
+                        c3 = 55296;
+                    }
+                }
+                return (int) j;
+        }
     }
 }

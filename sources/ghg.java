@@ -1,123 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ghg extends t75 {
-    public static final el6 H = new el6("CastClient", null);
-    public static final mp I = new mp("Cast.API_CXLESS", new ry5(13), eag.a);
-    public kcg A;
-    public final CastDevice B;
-    public final HashMap C;
-    public final HashMap D;
-    public final uji E;
-    public final List F;
-    public byte G;
-    public final ygg l;
-    public gh9 m;
-    public boolean n;
-    public boolean o;
-    public TaskCompletionSource p;
-    public TaskCompletionSource q;
-    public final AtomicLong r;
-    public final Object s;
-    public final Object t;
-    public ht u;
-    public String v;
-    public double w;
-    public boolean x;
-    public int y;
-    public int z;
-
-    public ghg(Context context, we1 we1Var) {
-        super(context, I, we1Var, s75.c);
-        this.l = new ygg(this);
-        this.s = new Object();
-        this.t = new Object();
-        this.F = DesugarCollections.synchronizedList(new ArrayList());
-        this.E = we1Var.b;
-        this.B = we1Var.a;
-        this.C = new HashMap();
-        this.D = new HashMap();
-        this.r = new AtomicLong(0L);
-        this.G = (byte) 1;
-        j();
+public abstract class ghg extends Binder implements IInterface {
+    @Override // android.os.Binder
+    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i <= 16777215) {
+            parcel.enforceInterface(getInterfaceDescriptor());
+        } else if (super.onTransact(i, parcel, parcel2, i2)) {
+            return true;
+        }
+        ptg ptgVar = (ptg) this;
+        if (i == 1) {
+            ptgVar.init(u08.T(parcel.readStrongBinder()));
+            parcel2.writeNoException();
+            return true;
+        }
+        if (i == 2) {
+            String readString = parcel.readString();
+            int i3 = omg.a;
+            boolean booleanFlagValue = ptgVar.getBooleanFlagValue(readString, parcel.readInt() != 0, parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(booleanFlagValue ? 1 : 0);
+            return true;
+        }
+        if (i == 3) {
+            int intFlagValue = ptgVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeInt(intFlagValue);
+            return true;
+        }
+        if (i == 4) {
+            long longFlagValue = ptgVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
+            parcel2.writeNoException();
+            parcel2.writeLong(longFlagValue);
+            return true;
+        }
+        if (i != 5) {
+            return false;
+        }
+        String stringFlagValue = ptgVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
+        parcel2.writeNoException();
+        parcel2.writeString(stringFlagValue);
+        return true;
     }
 
-    public static void f(ghg ghgVar, long j, int i) {
-        TaskCompletionSource taskCompletionSource;
-        synchronized (ghgVar.C) {
-            HashMap hashMap = ghgVar.C;
-            Long valueOf = Long.valueOf(j);
-            taskCompletionSource = (TaskCompletionSource) hashMap.get(valueOf);
-            ghgVar.C.remove(valueOf);
-        }
-        if (taskCompletionSource != null) {
-            if (i == 0) {
-                taskCompletionSource.setResult(null);
-            } else {
-                taskCompletionSource.setException(bpg.a(new Status(i, null, null, null)));
-            }
-        }
-    }
-
-    public static void g(ghg ghgVar, int i) {
-        synchronized (ghgVar.t) {
-            TaskCompletionSource taskCompletionSource = ghgVar.q;
-            if (taskCompletionSource == null) {
-                return;
-            }
-            if (i == 0) {
-                taskCompletionSource.setResult(new Status(0, null, null, null));
-            } else {
-                taskCompletionSource.setException(bpg.a(new Status(i, null, null, null)));
-            }
-            ghgVar.q = null;
-        }
-    }
-
-    public static Handler k(ghg ghgVar) {
-        gh9 gh9Var = ghgVar.m;
-        if (gh9Var != null) {
-            return gh9Var;
-        }
-        gh9 gh9Var2 = new gh9(ghgVar.g, (byte) 3);
-        ghgVar.m = gh9Var2;
-        return gh9Var2;
-    }
-
-    public final void h() {
-        H.b("removing all MessageReceivedCallbacks", new Object[0]);
-        synchronized (this.D) {
-            this.D.clear();
-        }
-    }
-
-    public final void i(int i) {
-        synchronized (this.s) {
-            TaskCompletionSource taskCompletionSource = this.p;
-            if (taskCompletionSource != null) {
-                taskCompletionSource.setException(bpg.a(new Status(i, null, null, null)));
-            }
-            this.p = null;
-        }
-    }
-
-    public final void j() {
-        CastDevice castDevice = this.B;
-        if (castDevice.d(2048) || !castDevice.d(4) || castDevice.d(1)) {
-            return;
-        }
-        "Chromecast Audio".equals(castDevice.e);
+    @Override // android.os.IInterface
+    public IBinder asBinder() {
+        return this;
     }
 }

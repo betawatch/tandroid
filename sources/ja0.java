@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ja0 extends y03 {
+public final class ja0 extends z03 {
     public final String a;
     public final String b;
 
@@ -15,10 +15,10 @@ public final class ja0 extends y03 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof y03)) {
+        if (!(obj instanceof z03)) {
             return false;
         }
-        ja0 ja0Var = (ja0) ((y03) obj);
+        ja0 ja0Var = (ja0) ((z03) obj);
         return this.a.equals(ja0Var.a) && this.b.equals(ja0Var.b);
     }
 

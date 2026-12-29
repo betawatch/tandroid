@@ -1,59 +1,99 @@
 // default package
 
-import java.util.Map;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bag implements mz7 {
-    public static final /* synthetic */ bag b = new bag(0);
-    public static final /* synthetic */ bag c = new bag(1);
-    public static final /* synthetic */ bag d = new bag(2);
-    public static final /* synthetic */ bag e = new bag(3);
-    public static final /* synthetic */ bag f = new bag(4);
-    public static final /* synthetic */ bag g = new bag(5);
-    public static final /* synthetic */ bag h = new bag(6);
-    public static final /* synthetic */ bag i = new bag(7);
-    public final /* synthetic */ byte a;
+public final class bag {
+    public rh6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile zy g;
+    public volatile zy h;
+    public final Semaphore i;
+    public final Set j;
 
-    public /* synthetic */ bag(byte b2) {
-        this.a = b2;
+    public bag(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    @Override // r64
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Map.Entry entry = (Map.Entry) obj;
-                nz7 nz7Var = (nz7) obj2;
-                nz7Var.a(hag.f, entry.getKey());
-                nz7Var.a(hag.g, entry.getValue());
-                return;
-            case 1:
-                throw new w64("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 2:
-                Map.Entry entry2 = (Map.Entry) obj;
-                nz7 nz7Var2 = (nz7) obj2;
-                nz7Var2.a(xag.f, entry2.getKey());
-                nz7Var2.a(xag.g, entry2.getValue());
-                return;
-            case 3:
-                throw new w64("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 4:
-                Map.Entry entry3 = (Map.Entry) obj;
-                nz7 nz7Var3 = (nz7) obj2;
-                nz7Var3.a(vkg.f, entry3.getKey());
-                nz7Var3.a(vkg.g, entry3.getValue());
-                return;
-            case 5:
-                throw new w64("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
-            case 6:
-                Map.Entry entry4 = (Map.Entry) obj;
-                nz7 nz7Var4 = (nz7) obj2;
-                nz7Var4.a(zmg.f, entry4.getKey());
-                nz7Var4.a(zmg.g, entry4.getValue());
-                return;
-            default:
-                throw new w64("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
+    public final void a() {
+        if (this.h != null || this.g == null) {
+            return;
         }
+        this.g.getClass();
+        if (this.f == null) {
+            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+        }
+        zy zyVar = this.g;
+        Executor executor = this.f;
+        if (zyVar.b == 1) {
+            zyVar.b = 2;
+            executor.execute(zyVar.a);
+            return;
+        }
+        int F = nu8.F(zyVar.b);
+        if (F == 1) {
+            rfe.b("Cannot execute task: the task is already running.");
+        } else if (F != 2) {
+            rfe.b("We should never reach this state");
+        } else {
+            rfe.b("Cannot execute task: the task has already been executed (a task can be executed only once)");
+        }
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
+        }
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        zy zyVar = this.h;
+        zy zyVar2 = this.g;
+        if (zyVar != null) {
+            zyVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        zyVar2.getClass();
+        zy zyVar3 = this.g;
+        zyVar3.c.set(true);
+        boolean cancel = zyVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
+    }
+
+    public final void c() {
+        b();
+        this.g = new zy(this);
+        a();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

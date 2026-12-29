@@ -1,42 +1,35 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oj3 implements d8f {
+public final /* synthetic */ class oj3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ ak3 b;
 
-    public /* synthetic */ oj3(int i, byte b) {
+    public /* synthetic */ oj3(ak3 ak3Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = ak3Var;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        ArrayList<azb> arrayList;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int i = this.b;
+        ak3 ak3Var = this.b;
         switch (b) {
             case 0:
-                yj3 yj3Var = (yj3) ((View) obj);
-                yj3Var.invalidate();
-                yj3Var.H.setTextColor(i);
+                ak3Var.p(true, false);
+                break;
+            case 1:
+                an5 an5Var = ak3Var.N;
+                if (an5Var != null) {
+                    an5Var.f(true);
+                }
+                ak3Var.i0.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 break;
             default:
-                obd obdVar = (obd) obj;
-                if (obdVar != null && (arrayList = obdVar.groups) != null) {
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        azb azbVar = arrayList.get(i2);
-                        i2++;
-                        cn.g(i).b(azbVar.icon_emoji_id, null);
-                    }
-                    break;
-                }
+                ak3Var.c();
                 break;
         }
     }

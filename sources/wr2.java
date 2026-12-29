@@ -1,33 +1,28 @@
 // default package
 
-import android.util.SparseArray;
+import android.os.Parcel;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wr2 {
-    public static final wr2 a;
-    public static final /* synthetic */ wr2[] b;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    wr2 EF0;
-
-    static {
-        wr2 wr2Var = new wr2("NOT_SET", 0);
-        wr2 wr2Var2 = new wr2("EVENT_OVERRIDE", 1);
-        a = wr2Var2;
-        b = new wr2[]{wr2Var, wr2Var2};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, wr2Var);
-        sparseArray.put(5, wr2Var2);
+public class wr2 extends RuntimeException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public wr2(String str, Parcel parcel) {
+        super(r2.toString());
+        int dataPosition = parcel.dataPosition();
+        int dataSize = parcel.dataSize();
+        int length = str.length();
+        StringBuilder sb = new StringBuilder(length + 13 + String.valueOf(dataPosition).length() + 6 + String.valueOf(dataSize).length());
+        sb.append(str);
+        sb.append(" Parcel: pos=");
+        sb.append(dataPosition);
+        sb.append(" size=");
+        sb.append(dataSize);
     }
 
-    public static wr2 valueOf(String str) {
-        return (wr2) Enum.valueOf(wr2.class, str);
-    }
-
-    public static wr2[] values() {
-        return (wr2[]) b.clone();
+    public wr2() {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

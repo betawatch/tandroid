@@ -1,30 +1,33 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ode {
-    public static final ode a;
-    public static final ode b;
-    public static final ode c;
-    public static final /* synthetic */ ode[] d;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-    static {
-        ode odeVar = new ode("LEFT", 0);
-        a = odeVar;
-        ode odeVar2 = new ode("CENTER", 1);
-        b = odeVar2;
-        ode odeVar3 = new ode("RIGHT", 2);
-        c = odeVar3;
-        d = new ode[]{odeVar, odeVar2, odeVar3};
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class ode extends TLMethod {
+    public ArrayList<Integer> id;
+    public g8c peer;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
-    public static ode valueOf(String str) {
-        return (ode) Enum.valueOf(ode.class, str);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.incrementStoryViews";
     }
 
-    public static ode[] values() {
-        return (ode[]) d.clone();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1308456197);
+        this.peer.serializeToStream(outputSerializedData);
+        Vector.serializeInt(outputSerializedData, this.id);
     }
 }

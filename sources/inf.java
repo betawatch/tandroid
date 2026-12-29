@@ -1,53 +1,22 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class inf implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ pm5 a;
-    public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ hnf c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ w7f e;
-    public final /* synthetic */ fs7[] f;
-    public final /* synthetic */ String[] h;
-    public final /* synthetic */ boolean[] n;
+public abstract /* synthetic */ class inf {
+    public static final /* synthetic */ int[] a;
 
-    public inf(pm5 pm5Var, TL_wallet.walletTransaction[] wallettransactionArr, hnf hnfVar, int i, w7f w7fVar, fs7[] fs7VarArr, String[] strArr, boolean[] zArr) {
-        this.a = pm5Var;
-        this.b = wallettransactionArr;
-        this.c = hnfVar;
-        this.d = i;
-        this.e = w7fVar;
-        this.f = fs7VarArr;
-        this.h = strArr;
-        this.n = zArr;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.a(this.b[0]);
-        hnf hnfVar = this.c;
-        if (hnfVar != null) {
-            int i = this.d;
-            yv7.f(i).b(hnfVar, yv7.i4);
-            yv7.f(i).b(hnfVar, yv7.j4);
+    static {
+        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
+        a = iArr;
+        try {
+            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        w7f w7fVar = this.e;
-        if (w7fVar != null) {
-            this.f[0].m(new ocf(w7fVar, this.h, this.n, (byte) 12));
-        }
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        hnf hnfVar = this.c;
-        if (hnfVar != null) {
-            int i = this.d;
-            yv7.f(i).n(hnfVar, yv7.i4);
-            yv7.f(i).n(hnfVar, yv7.j4);
+        try {
+            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
     }
 }

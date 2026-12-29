@@ -1,51 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class d9g extends j9g {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ j9g w;
+public final class d9g extends d7g {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ TaskCompletionSource d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d9g(j9g j9gVar, int i, int i2) {
-        super((byte) 3);
-        this.w = j9gVar;
-        this.r = i;
-        this.s = i2;
+    public /* synthetic */ d9g(if4 if4Var, TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 0);
+        this.c = b;
+        this.d = taskCompletionSource;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        d9i.a(i, this.s);
-        return this.w.get(i + this.r);
+    @Override // d7g
+    public final void T(Status status, oo7 oo7Var) {
+        switch (this.c) {
+            case 0:
+                o3i.b(status, oo7Var, this.d);
+                break;
+            default:
+                super.T(status, oo7Var);
+                break;
+        }
     }
 
-    @Override // u1g
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override // u1g
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // u1g
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // j9g, java.util.List
-    /* renamed from: z */
-    public final j9g subList(int i, int i2) {
-        d9i.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // d7g
+    public final void V(Status status, qo7 qo7Var) {
+        switch (this.c) {
+            case 1:
+                o3i.b(status, qo7Var, this.d);
+                break;
+            default:
+                super.V(status, qo7Var);
+                break;
+        }
     }
 }

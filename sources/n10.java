@@ -4,7 +4,7 @@ import android.media.AudioAttributes;
 import android.os.Build;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class n10 {
     public static final n10 i = new n10(0, 0, 1, 1, false, 0, true);
@@ -25,7 +25,7 @@ public final class n10 {
     public AudioAttributes h;
 
     static {
-        String str = t7f.a;
+        String str = lbf.a;
         j = "0";
         k = "1";
         l = "2";

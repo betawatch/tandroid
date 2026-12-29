@@ -1,40 +1,60 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import android.animation.ValueAnimator;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ejf implements Runnable {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ejf implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ qjf b;
 
-    public /* synthetic */ ejf(VoIPService voIPService, byte b) {
+    public /* synthetic */ ejf(qjf qjfVar, byte b) {
         this.a = b;
-        this.b = voIPService;
+        this.b = qjfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        VoIPService voIPService = this.b;
+        qjf qjfVar = this.b;
         switch (b) {
             case 0:
-                voIPService.destroyConverting();
+                qjfVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                View[] viewArr = qjfVar.e;
+                View view = viewArr[1];
+                if (view != null) {
+                    if (qjfVar.H) {
+                        qjfVar.F(view, (1.0f - floatValue) * viewArr[0].getMeasuredWidth());
+                        qjfVar.F(viewArr[0], (-r0.getMeasuredWidth()) * floatValue);
+                    } else {
+                        qjfVar.F(view, (1.0f - floatValue) * (-viewArr[0].getMeasuredWidth()));
+                        qjfVar.F(viewArr[0], r0.getMeasuredWidth() * floatValue);
+                    }
+                    qjfVar.c = floatValue;
+                    qjfVar.x(true);
+                    gjf gjfVar = qjfVar.Q;
+                    if (gjfVar != null) {
+                        gjfVar.w.invalidate();
+                        qjfVar.Q.w.n1();
+                        qjfVar.Q.invalidate();
+                        break;
+                    }
+                }
                 break;
             case 1:
-                voIPService.lambda$updateConnectionState$79();
+                qjfVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 break;
             case 2:
-                voIPService.lambda$updateConnectionState$80();
-                break;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                break;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
+                qjfVar.R.onAnimationUpdate(valueAnimator);
+                qjfVar.Q.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qjfVar.Q.w.n1();
+                qjfVar.Q.invalidate();
                 break;
             default:
-                voIPService.lambda$onConnectionStateChanged$115();
+                qjfVar.getClass();
+                qjfVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 break;
         }
     }

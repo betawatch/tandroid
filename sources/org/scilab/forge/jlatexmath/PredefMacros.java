@@ -8,7 +8,7 @@ import org.scilab.forge.jlatexmath.dynamic.DynamicAtom;
 import org.telegram.tgnet.TLObject;
 import ru.noties.jlatexmath.awt.Color;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class PredefMacros {
     static {
@@ -124,7 +124,7 @@ public class PredefMacros {
     }
 
     public static final Atom Braket_macro(TeXParser teXParser, String[] strArr) {
-        return new TeXFormula(teXParser, ss6.o("\\left\\langle ", strArr[1].replaceAll("\\|", "\\\\middle\\\\vert "), "\\right\\rangle")).root;
+        return new TeXFormula(teXParser, zt6.o("\\left\\langle ", strArr[1].replaceAll("\\|", "\\\\middle\\\\vert "), "\\right\\rangle")).root;
     }
 
     public static final Atom DeclareMathSizes_macro(TeXParser teXParser, String[] strArr) {
@@ -146,7 +146,7 @@ public class PredefMacros {
         TeXFormula teXFormula = new TeXFormula("\\mathbb{G}\\mathsf{e}");
         teXFormula.add(new GeoGebraLogoAtom());
         teXFormula.add("\\mathsf{Gebra}");
-        return new ColorAtom(teXFormula.root, (Color) null, new Color(yv7.m1, yv7.m1, yv7.m1));
+        return new ColorAtom(teXFormula.root, (Color) null, new Color(ex7.m1, ex7.m1, ex7.m1));
     }
 
     public static final Atom Hstrok_macro(TeXParser teXParser, String[] strArr) {
@@ -172,7 +172,7 @@ public class PredefMacros {
     }
 
     public static final Atom Set_macro(TeXParser teXParser, String[] strArr) {
-        return new TeXFormula(teXParser, ss6.o("\\left\\{", strArr[1].replaceFirst("\\|", "\\\\middle\\\\vert "), "\\right\\}")).root;
+        return new TeXFormula(teXParser, zt6.o("\\left\\{", strArr[1].replaceFirst("\\|", "\\\\middle\\\\vert "), "\\right\\}")).root;
     }
 
     public static final Atom TStroke_macro(TeXParser teXParser, String[] strArr) {
@@ -259,13 +259,13 @@ public class PredefMacros {
             str = "mathring";
         } else if (charAt != '~') {
             switch (charAt) {
-                case yv7.A1 /* 116 */:
+                case ex7.A1 /* 116 */:
                     str = "tie";
                     break;
-                case yv7.B1 /* 117 */:
+                case ex7.B1 /* 117 */:
                     str = "breve";
                     break;
-                case yv7.C1 /* 118 */:
+                case ex7.C1 /* 118 */:
                     str = "check";
                     break;
                 default:
@@ -1482,7 +1482,7 @@ public class PredefMacros {
         String str = "";
         for (int i = 0; i < 13; i++) {
             while (parseInt >= iArr[i]) {
-                StringBuilder s = rh4.s(str);
+                StringBuilder s = sh4.s(str);
                 s.append(strArr2[i]);
                 str = s.toString();
                 parseInt -= iArr[i];

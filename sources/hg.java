@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.net.Uri;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hg implements re {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class hg implements re {
                     activity.startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
             case 1:
@@ -38,7 +38,7 @@ public final /* synthetic */ class hg implements re {
                     activity.startActivity(intent2);
                     break;
                 } catch (Exception e2) {
-                    tg4.g(e2, true);
+                    ug4.g(e2, true);
                     return;
                 }
             case 2:
@@ -48,7 +48,7 @@ public final /* synthetic */ class hg implements re {
                     activity.startActivity(intent3);
                     break;
                 } catch (Exception e3) {
-                    tg4.g(e3, true);
+                    ug4.g(e3, true);
                     return;
                 }
             case 3:
@@ -58,7 +58,7 @@ public final /* synthetic */ class hg implements re {
                     activity.startActivity(intent4);
                     break;
                 } catch (Exception e4) {
-                    tg4.g(e4, true);
+                    ug4.g(e4, true);
                     return;
                 }
             default:

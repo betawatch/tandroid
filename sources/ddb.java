@@ -1,13 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ddb {
-    public final long a;
-    public final long b;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public ddb(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ddb {
+    public String a;
+    public String b;
+    public String c;
+    public CharSequence d;
+    public TLRPC.TL_inputStickerSetItem e;
+    public TLRPC.TL_messageMediaDocument f;
+    public g6c g;
+    public boolean h;
+    public long i;
+    public TLRPC.StickerSet j;
+    public TLRPC.Document k;
+    public String l;
+    public d m;
+    public ox1 n;
+    public boolean o;
+    public ArrayList p;
+    public ArrayList q;
+    public dc7 r;
+    public ydf s;
+    public float t;
+    public float u;
+
+    public final void a() {
+        ArrayList arrayList = this.q;
+        ArrayList arrayList2 = this.p;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            try {
+                ((File) obj).delete();
+            } catch (Exception e) {
+                ug4.g(e, true);
+            }
+        }
+        arrayList2.clear();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            try {
+                ((File) obj2).delete();
+            } catch (Exception e2) {
+                ug4.g(e2, true);
+            }
+        }
+        arrayList.clear();
+    }
+
+    public final float b() {
+        float f = this.m == null ? 0.9f : 1.0f;
+        if (this.s == null) {
+            return f * this.u;
+        }
+        return mob.A(this.u, 0.5f, this.t * 0.5f, f);
     }
 }

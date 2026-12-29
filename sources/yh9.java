@@ -1,44 +1,115 @@
 // default package
 
-import android.app.RemoteInput;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.HashSet;
-import java.util.Iterator;
+import android.graphics.PointF;
+import android.util.Log;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class yh9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+public abstract class yh9 {
+    public int a = -1;
+    public RecyclerView b;
+    public nh9 c;
+    public boolean d;
+    public boolean e;
+    public View f;
+    public final xh9 g;
+    public boolean h;
 
-    public yh9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
+    public yh9() {
+        xh9 xh9Var = new xh9();
+        xh9Var.d = -1;
+        xh9Var.f = false;
+        xh9Var.g = 0;
+        xh9Var.a = 0;
+        xh9Var.b = 0;
+        xh9Var.c = TLObject.FLAG_31;
+        xh9Var.e = null;
+        this.g = xh9Var;
     }
 
-    public static RemoteInput[] a(yh9[] yh9VarArr) {
-        if (yh9VarArr == null) {
-            return null;
+    public static void b(PointF pointF) {
+        float f = pointF.x;
+        float f2 = pointF.y;
+        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
+        pointF.x /= sqrt;
+        pointF.y /= sqrt;
+    }
+
+    public PointF a(int i) {
+        nh9 nh9Var = this.c;
+        if (nh9Var instanceof xb6) {
+            return ((xb6) nh9Var).D0(i);
         }
-        RemoteInput[] remoteInputArr = new RemoteInput[yh9VarArr.length];
-        for (int i = 0; i < yh9VarArr.length; i++) {
-            yh9 yh9Var = yh9VarArr[i];
-            yh9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(yh9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(yh9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = yh9Var.c.iterator();
-                while (it.hasNext()) {
-                    k20.j(addExtras, (String) it.next());
-                }
-            }
-            if (Build.VERSION.SDK_INT >= 29) {
-                pe.C(addExtras);
-            }
-            remoteInputArr[i] = addExtras.build();
+        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + xb6.class.getCanonicalName());
+        return null;
+    }
+
+    public final void c(int i, int i2) {
+        PointF a;
+        RecyclerView recyclerView = this.b;
+        if (this.a == -1 || recyclerView == null) {
+            h();
         }
-        return remoteInputArr;
+        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
+            float f = a.x;
+            if (f != 0.0f || a.y != 0.0f) {
+                recyclerView.A0((int) Math.signum(f), (int) Math.signum(a.y), null);
+            }
+        }
+        this.d = false;
+        View view = this.f;
+        xh9 xh9Var = this.g;
+        if (view != null) {
+            this.b.getClass();
+            if (RecyclerView.V(view) == this.a) {
+                View view2 = this.f;
+                zh9 zh9Var = recyclerView.y0;
+                g(view2, xh9Var);
+                xh9Var.a(recyclerView);
+                h();
+            } else {
+                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
+                this.f = null;
+            }
+        }
+        if (this.e) {
+            zh9 zh9Var2 = recyclerView.y0;
+            d(i, i2, xh9Var);
+            boolean z = xh9Var.d >= 0;
+            xh9Var.a(recyclerView);
+            if (z && this.e) {
+                this.d = true;
+                recyclerView.v0.a();
+            }
+        }
+    }
+
+    public abstract void d(int i, int i2, xh9 xh9Var);
+
+    public abstract void f();
+
+    public abstract void g(View view, xh9 xh9Var);
+
+    public final void h() {
+        if (this.e) {
+            this.e = false;
+            f();
+            this.b.y0.a = -1;
+            this.f = null;
+            this.a = -1;
+            this.d = false;
+            nh9 nh9Var = this.c;
+            if (nh9Var.e == this) {
+                nh9Var.e = null;
+            }
+            this.c = null;
+            this.b = null;
+        }
+    }
+
+    public void e() {
     }
 }

@@ -1,77 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class haa extends c6 {
-    public final /* synthetic */ r7 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ iaa c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public haa(iaa iaaVar, r7 r7Var, long j) {
-        this.c = iaaVar;
-        this.a = r7Var;
-        this.b = j;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class haa implements tg9 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ ule c;
+    public final /* synthetic */ Integer d;
+    public final /* synthetic */ qba e;
+
+    public haa(qba qbaVar, int i, Context context, ule uleVar, Integer num) {
+        this.e = qbaVar;
+        this.a = i;
+        this.b = context;
+        this.c = uleVar;
+        this.d = num;
     }
 
-    @Override // c6
-    public final void b(int i) {
-        a8 a8Var;
-        a8 a8Var2;
-        iaa iaaVar = this.c;
-        f5b f5bVar = iaaVar.S1;
-        if (i != 1) {
-            if (i == -1) {
-                iaaVar.dismiss();
-                return;
+    @Override // tg9
+    public final boolean e(float f, float f2, int i, View view) {
+        qba qbaVar = this.e;
+        int i2 = qbaVar.c0;
+        int i3 = this.a;
+        if (i3 != 11 && i3 != 13 && qbaVar.l1 && (view instanceof aba)) {
+            if (i3 == 1 || i3 == 8) {
+                qbaVar.j();
+                try {
+                    qbaVar.performHapticFeedback(0);
+                } catch (Exception unused) {
+                }
+                aba abaVar = (aba) view;
+                if (!abaVar.r && !t9f.h(i2).p()) {
+                    nn nnVar = abaVar.e;
+                    TLRPC.Document document = nnVar.document;
+                    if (document == null) {
+                        document = cn.e(i2, nnVar.documentId);
+                    }
+                    qbaVar.n(abaVar, Long.valueOf(abaVar.e.documentId), document, abaVar.s, null);
+                    return true;
+                }
+                qbaVar.W0 = abaVar;
+                qbaVar.Y0 = 0.0f;
+                qbaVar.X0 = false;
+                if (abaVar.r) {
+                    qbaVar.setBigReactionAnimatedEmoji(null);
+                    lsb lsbVar = (lsb) zz6.e0(i2).r.get(qbaVar.W0.x.f);
+                    if (lsbVar != null) {
+                        qbaVar.Z0.X(au5.b(lsbVar.select_animation), "60_60_pcache", null, null, null, 0L, "tgs", qbaVar.W0.x, 0);
+                    }
+                } else {
+                    qbaVar.setBigReactionAnimatedEmoji(new cn(4, i2, qbaVar.W0.e.documentId));
+                }
+                qbaVar.l0.invalidate();
+                qbaVar.k();
+                return true;
             }
-            return;
+            aba abaVar2 = (aba) view;
+            if (abaVar2.e != null && (i3 == 0 || i3 == 12 || i3 == 9 || i3 == 10)) {
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = abaVar2.s;
+                gaa gaaVar = new gaa(this, this.b, qbaVar.Y1, qbaVar, abaVar2, this.c, view, tL_starGiftUnique);
+                qbaVar.b1 = gaaVar;
+                gaaVar.show();
+                try {
+                    view.performHapticFeedback(0, 1);
+                } catch (Exception unused2) {
+                }
+                return true;
+            }
         }
-        g16 g16Var = iaaVar.X1;
-        if (g16Var != null) {
-            g16Var.v();
+        return false;
+    }
+
+    @Override // tg9
+    public final void j() {
+        qba qbaVar = this.e;
+        if (qbaVar.W0 != null) {
+            qbaVar.X0 = true;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(qbaVar.Y0, 0.0f);
+            ofFloat.addUpdateListener(new f8a(this, (byte) 1));
+            ofFloat.addListener(new by8((Object) this, (byte) 19));
+            ofFloat.setDuration(150L);
+            ofFloat.setInterpolator(i63.f);
+            ofFloat.start();
         }
-        g16 I = g16.I(iaaVar.c, iaaVar.K0, this.a);
-        iaaVar.X1 = I;
-        long e = b6f.h(iaaVar.a).e();
-        long j = this.b;
-        boolean w = j == e ? true : j >= 0 ? false : pe2.w(5, gj7.w1(iaaVar.a).O0(Long.valueOf(-j)));
-        a8 a8Var3 = new a8(0, I.d, I.e, false, false);
-        I.c(a8Var3);
-        I.k();
-        a8 g = I.g();
-        g.setText(ki6.M0(2131750073, null));
-        a8 g2 = I.g();
-        g2.setText(ki6.M0(2131750077, null));
-        a8 g3 = I.g();
-        g3.setText(ki6.M0(2131750072, null));
-        a8 g4 = I.g();
-        g4.setText(ki6.M0(2131750074, null));
-        if (w) {
-            I.k();
-            a8 g5 = I.g();
-            g5.setText(ki6.M0(2131750079, null));
-            a8 g6 = I.g();
-            g6.setText(ki6.M0(2131750078, null));
-            a8Var2 = g6;
-            a8Var = g5;
-        } else {
-            a8Var = null;
-            a8Var2 = null;
-        }
-        gaa gaaVar = new gaa(this, a8Var3, g, g2, g3, g4, w, a8Var, a8Var2);
-        gaaVar.run();
-        a8Var3.setOnClickListener(new zx8(this, gaaVar, (byte) 11));
-        t29.l(g, f5bVar, gaaVar, 1);
-        t29.l(g2, f5bVar, gaaVar, 2);
-        t29.l(g3, f5bVar, gaaVar, 4);
-        t29.l(g4, f5bVar, gaaVar, 8);
-        if (w) {
-            t29.l(a8Var, f5bVar, gaaVar, 256);
-            t29.l(a8Var2, f5bVar, gaaVar, 512);
-        }
-        I.q0 = true;
-        I.Q = false;
-        I.s = (short) 0;
-        I.c0();
+    }
+
+    @Override // tg9
+    public final void p(float f) {
     }
 }

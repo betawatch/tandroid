@@ -1,45 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class dlb {
-    public static final dlb e;
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+import android.content.Context;
 
-    static {
-        dlb dlbVar = new dlb();
-        dlbVar.a = true;
-        dlbVar.b = true;
-        dlbVar.c = false;
-        dlbVar.d = false;
-        e = dlbVar;
-        dlbVar.a = true;
-        dlbVar.b = true;
-        dlbVar.c = false;
-        dlbVar.d = false;
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class dlb extends j53 {
+    public final /* synthetic */ rlb I;
 
-    public static String a(String str, Class cls, boolean z) {
-        if (cls == null) {
-            return "ANONYMOUS";
-        }
-        if (cls.isArray()) {
-            Class<?> componentType = cls.getComponentType();
-            StringBuffer stringBuffer = new StringBuffer();
-            stringBuffer.append(a(componentType.getName(), componentType, z));
-            stringBuffer.append("[]");
-            return stringBuffer.toString();
-        }
-        if (!z) {
-            return str.replace('$', '.');
-        }
-        int lastIndexOf = str.lastIndexOf(46);
-        if (lastIndexOf != -1) {
-            str = str.substring(lastIndexOf + 1);
-        }
-        return str.replace('$', '.');
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dlb(rlb rlbVar, Context context, hlb hlbVar) {
+        super(context, hlbVar);
+        this.I = rlbVar;
     }
 }

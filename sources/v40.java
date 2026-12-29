@@ -7,7 +7,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final class v40 {
     public final j50 b;
@@ -21,20 +21,20 @@ public final class v40 {
     public final HashSet e = new HashSet();
     public int f = 1;
 
-    public v40(Context context, File file, gu6 gu6Var) {
+    public v40(Context context, File file, mv6 mv6Var) {
         boolean z = false;
         d50 d50Var = new d50(context, (byte) 0);
         d50Var.c = file;
-        f50 f50Var = (f50) kfg.a.a();
+        f50 f50Var = (f50) djg.a.a();
         if (f50Var == null) {
-            ji6.l("Noise suppression mode is required");
+            ej6.j("Noise suppression mode is required");
             throw null;
         }
         d50Var.d = f50Var;
         d50Var.a = false;
-        d50Var.e = new fj2(this, gu6Var, z, (byte) 7);
-        d50Var.f = new v37(this, gu6Var, z, (byte) 5);
-        d50Var.g = new dm5((byte) 14);
+        d50Var.e = new gj2(this, mv6Var, z, (byte) 7);
+        d50Var.f = new c57(this, mv6Var, z, (byte) 5);
+        d50Var.g = new fm5((byte) 14);
         this.b = new j50(d50Var);
     }
 

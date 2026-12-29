@@ -1,45 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Matrix;
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lf3 implements ls6 {
-    @Override // ls6
-    public final Matrix a() {
-        Matrix matrix = new Matrix();
-        matrix.setScale(1.0f, -1.0f);
-        return matrix;
-    }
+public final class lf3 {
+    public static final Logger f = Logger.getLogger(h4f.class.getName());
+    public final cl2 a;
+    public final Executor b;
+    public final pn7 c;
+    public final a2a d;
+    public final a2a e;
 
-    @Override // ls6
-    public final /* synthetic */ float[] b(long j) {
-        return rh4.a(this, j);
-    }
-
-    @Override // ls6
-    public final int c() {
-        return 9729;
-    }
-
-    @Override // e55
-    public final boolean d(int i, int i2) {
-        return false;
-    }
-
-    @Override // ls6
-    public final vua e(int i, int i2) {
-        return new vua(i, i2);
-    }
-
-    @Override // e55
-    public final /* synthetic */ l55 f(Context context, boolean z) {
-        return rh4.c(this, context, z);
-    }
-
-    @Override // py3
-    public final long g(long j) {
-        return j;
+    public lf3(Executor executor, pn7 pn7Var, cl2 cl2Var, a2a a2aVar, a2a a2aVar2) {
+        this.b = executor;
+        this.c = pn7Var;
+        this.a = cl2Var;
+        this.d = a2aVar;
+        this.e = a2aVar2;
     }
 }

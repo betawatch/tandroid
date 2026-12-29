@@ -5,28 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class k7e extends TLMethod {
-    public byte[] g_b;
-    public d6c peer;
-    public cjc protocol;
+    public int offer_msg_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ugd.a(inputSerializedData, i, z);
+        return mid.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.acceptCall";
+        return "payments.acceptStarGiftOnchainOffer";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1003664544);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeByteArray(this.g_b);
-        this.protocol.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-71655714);
+        outputSerializedData.writeInt32(this.offer_msg_id);
     }
 }

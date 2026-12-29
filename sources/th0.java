@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class th0 extends vh0 {
     public final char[] e;
@@ -9,7 +9,7 @@ public final class th0 extends vh0 {
         super(sh0Var, (Character) null);
         this.e = new char[512];
         char[] cArr = sh0Var.b;
-        evh.f(cArr.length == 16);
+        wyh.f(cArr.length == 16);
         for (int i = 0; i < 256; i++) {
             char[] cArr2 = this.e;
             cArr2[i] = cArr[i >>> 4];
@@ -19,7 +19,7 @@ public final class th0 extends vh0 {
 
     @Override // vh0
     public final void b(StringBuilder sb, byte[] bArr, int i) {
-        evh.n(0, i, bArr.length);
+        wyh.n(0, i, bArr.length);
         for (int i2 = 0; i2 < i; i2++) {
             int i3 = bArr[i2] & 255;
             char[] cArr = this.e;

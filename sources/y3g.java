@@ -1,42 +1,115 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Build;
+import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class y3g extends p75 {
-    @Override // hi0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public class y3g {
+    public static final b4g b;
+    public final b4g a;
+
+    static {
+        int i = Build.VERSION.SDK_INT;
+        b = (i >= 34 ? new q3g() : i >= 30 ? new p3g() : i >= 29 ? new o3g() : new n3g()).b().a.a().a.b().a.c();
+    }
+
+    public y3g(b4g b4gVar) {
+        this.a = b4gVar;
+    }
+
+    public b4g a() {
+        return this.a;
+    }
+
+    public b4g b() {
+        return this.a;
+    }
+
+    public b4g c() {
+        return this.a;
+    }
+
+    public ss3 e() {
+        return null;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
-        return queryLocalInterface instanceof i5g ? (i5g) queryLocalInterface : new i5g(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
+        if (!(obj instanceof y3g)) {
+            return false;
+        }
+        y3g y3gVar = (y3g) obj;
+        return o() == y3gVar.o() && n() == y3gVar.n() && Objects.equals(k(), y3gVar.k()) && Objects.equals(i(), y3gVar.i()) && Objects.equals(e(), y3gVar.e());
     }
 
-    @Override // hi0
-    public final sc4[] f() {
-        return kgg.c;
+    public ex5 f(int i) {
+        return ex5.e;
     }
 
-    @Override // hi0
-    public final int i() {
-        return 253600000;
+    public ex5 g(int i) {
+        if ((i & 8) == 0) {
+            return ex5.e;
+        }
+        ej6.j("Unable to query the maximum insets for IME");
+        return null;
     }
 
-    @Override // hi0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    public ex5 h() {
+        return k();
     }
 
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.notification.service.START";
+    public int hashCode() {
+        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
     }
 
-    @Override // hi0
-    public final boolean p() {
+    public ex5 i() {
+        return ex5.e;
+    }
+
+    public ex5 j() {
+        return k();
+    }
+
+    public ex5 k() {
+        return ex5.e;
+    }
+
+    public ex5 l() {
+        return k();
+    }
+
+    public b4g m(int i, int i2, int i3, int i4) {
+        return b;
+    }
+
+    public boolean n() {
+        return false;
+    }
+
+    public boolean o() {
+        return false;
+    }
+
+    public boolean p(int i) {
         return true;
+    }
+
+    public void d(View view) {
+    }
+
+    public void q(ex5[] ex5VarArr) {
+    }
+
+    public void r(b4g b4gVar) {
+    }
+
+    public void s(ex5 ex5Var) {
+    }
+
+    public void t(int i) {
     }
 }

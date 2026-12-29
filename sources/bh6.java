@@ -1,30 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class bh6 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
 
-    public bh6(boolean z, int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = z;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bh6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Surface b;
+    public final /* synthetic */ SurfaceTexture c;
+
+    public /* synthetic */ bh6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+        this.a = b;
+        this.b = surface;
+        this.c = surfaceTexture;
     }
 
-    public final boolean a(int i) {
-        if (i == 1) {
-            if (this.a - this.b <= 1) {
-                return false;
-            }
-        } else if (this.c - this.d <= 1) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
+        switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    break;
+                }
+                break;
+            case 2:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+            case 3:
+                nm.h3(new bh6(surface, surfaceTexture, (byte) 4));
+                break;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
         }
-        return true;
     }
 }

@@ -1,148 +1,197 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.Tasks;
+import java.nio.FloatBuffer;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
+import java.util.Arrays;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qsh extends pgh implements fth, RandomAccess {
-    public final ArrayList b;
+public final class qsh extends jq6 {
+    public static final tc4[] w = {l48.c};
+    public static final ll2 x = ll2.c;
+    public final Context d;
+    public final rob e;
+    public final mki f;
+    public final dfi h;
+    public boolean n;
+    public boolean r;
+    public fli s;
 
-    static {
-        new qsh(10).a = false;
+    public qsh(do7 do7Var, rob robVar, mki mkiVar, dfi dfiVar) {
+        super((byte) 1);
+        this.n = true;
+        ryh.i(do7Var, "MlKitContext can not be null");
+        ryh.i(robVar, "SubjectSegmenterOptions can not be null");
+        this.d = do7Var.b();
+        this.e = robVar;
+        this.f = mkiVar;
+        this.h = dfiVar;
     }
 
-    public qsh(int i) {
-        this(new ArrayList(i));
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* synthetic */ void add(int i, Object obj) {
-        c();
-        this.b.add(i, (String) obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // pgh, java.util.AbstractList, java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        c();
-        if (collection instanceof fth) {
-            collection = ((fth) collection).zzd();
+    @Override // ws2
+    public final synchronized void h() {
+        jli hliVar;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = false;
+        try {
+            z = ((oo7) Tasks.await(new if4(this.d, if4.p, jp.g, t75.c).f(new yai(w, (byte) 1)).addOnFailureListener(new rpf()))).a;
+        } catch (InterruptedException | ExecutionException e) {
+            Log.e("OptionalModuleUtils", "Failed to complete the task of features availability check", e);
         }
-        boolean addAll = this.b.addAll(i, collection);
-        ((AbstractList) this).modCount++;
-        return addAll;
-    }
-
-    @Override // pgh, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final void clear() {
-        c();
-        this.b.clear();
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // fth
-    public final Object e(int i) {
-        return this.b.get(i);
-    }
-
-    @Override // fth
-    public final void f(tkh tkhVar) {
-        c();
-        this.b.add(tkhVar);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        ArrayList arrayList = this.b;
-        Object obj = arrayList.get(i);
-        if (obj instanceof String) {
-            return (String) obj;
-        }
-        if (!(obj instanceof tkh)) {
-            byte[] bArr = (byte[]) obj;
-            String str = new String(bArr, hqh.a);
-            if (s2i.a.c(0, bArr.length, bArr)) {
-                arrayList.set(i, str);
+        if (!z) {
+            if (!this.r) {
+                l48.b(this.d, w);
+                this.r = true;
             }
-            return str;
+            v(hbi.c, elapsedRealtime);
+            throw new eo7("Waiting for the subject segmentation optional module to be downloaded. Please wait.", 14);
         }
-        tkh tkhVar = (tkh) obj;
-        String str2 = tkhVar.g() == 0 ? "" : new String(tkhVar.b, tkhVar.m(), tkhVar.g(), hqh.a);
-        int m = tkhVar.m();
-        if (s2i.a.c(m, tkhVar.g() + m, tkhVar.b)) {
-            arrayList.set(i, str2);
+        try {
+            fli fliVar = this.s;
+            if (fliVar == null) {
+                IBinder b = lw3.c(this.d, lw3.b, "com.google.android.gms.mlkit_subject_segmentation").b("com.google.android.gms.mlkit.segmentation.subject.SubjectSegmenterCreator");
+                int i = ili.a;
+                if (b == null) {
+                    hliVar = null;
+                } else {
+                    IInterface queryLocalInterface = b.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenterCreator");
+                    hliVar = queryLocalInterface instanceof jli ? (jli) queryLocalInterface : new hli(b, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenterCreator", (byte) 8);
+                }
+                u08 u08Var = new u08(this.d);
+                this.e.getClass();
+                rob robVar = this.e;
+                fliVar = ((hli) hliVar).Z(u08Var, new pli(false, robVar.a, robVar.b, false, robVar.c));
+                this.s = fliVar;
+            }
+            try {
+                fliVar.getClass();
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken(fliVar.c);
+                fliVar.V(obtain, 1);
+                v(hbi.b, elapsedRealtime);
+            } catch (RemoteException e2) {
+                v(hbi.d, elapsedRealtime);
+                throw new eo7("Failed to init module subject segmenter", e2);
+            }
+        } catch (Exception e3) {
+            v(hbi.f, elapsedRealtime);
+            throw new eo7("Failed to load subject segmentation module", e3);
         }
-        return str2;
     }
 
-    @Override // pgh, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        c();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        if (remove instanceof String) {
-            return (String) remove;
+    @Override // ws2
+    public final synchronized void l() {
+        try {
+            try {
+                fli fliVar = this.s;
+                if (fliVar != null) {
+                    Parcel obtain = Parcel.obtain();
+                    obtain.writeInterfaceToken(fliVar.c);
+                    fliVar.V(obtain, 2);
+                }
+                this.s = null;
+            } catch (RemoteException unused) {
+                Log.e("SubjectSegmenterTask", "Failed to release subject segmenter");
+            }
+            this.n = true;
+            mki mkiVar = this.f;
+            kbi kbiVar = kbi.U4;
+            mkiVar.getClass();
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            if (mkiVar.d(kbiVar, elapsedRealtime)) {
+                mkiVar.i.put(kbiVar, Long.valueOf(elapsedRealtime));
+                sve sveVar = new sve((byte) 4);
+                sveVar.d = qai.b;
+                zkg.a(1, new ue1(mkiVar, new cz(sveVar, 0), kbiVar, mkiVar.c(), (byte) 5));
+            }
+        } finally {
+            this.s = null;
         }
-        if (!(remove instanceof tkh)) {
-            return new String((byte[]) remove, hqh.a);
+    }
+
+    @Override // jq6
+    public final Object u(bx5 bx5Var) {
+        pob pobVar;
+        synchronized (this) {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            fli fliVar = this.s;
+            ryh.h(fliVar);
+            zki zkiVar = new zki(-1, bx5Var.b, bx5Var.c, SystemClock.elapsedRealtime(), ifh.a(bx5Var.d));
+            Bitmap bitmap = bx5Var.a;
+            ryh.h(bitmap);
+            try {
+                nli Z = fliVar.Z(new u08(bitmap), zkiVar);
+                ArrayList arrayList = new ArrayList();
+                if (this.e.b) {
+                    ArrayList arrayList2 = Z.a;
+                    int size = arrayList2.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList2.get(i);
+                        i++;
+                        lli lliVar = (lli) obj;
+                        float[] fArr = lliVar.a;
+                        if (fArr != null) {
+                            FloatBuffer allocate = FloatBuffer.allocate(fArr.length);
+                            allocate.put(fArr);
+                            allocate.rewind();
+                        }
+                        arrayList.add(new oob(lliVar.b, lliVar.c, lliVar.d, lliVar.e, lliVar.f));
+                    }
+                }
+                w(hbi.b, elapsedRealtime, this.n, bx5Var, Z);
+                this.n = false;
+                float[] fArr2 = Z.b;
+                if (fArr2 != null) {
+                    FloatBuffer allocate2 = FloatBuffer.allocate(fArr2.length);
+                    allocate2.put(fArr2);
+                    allocate2.rewind();
+                }
+                pobVar = new pob(arrayList);
+            } catch (RemoteException e) {
+                w(hbi.e, elapsedRealtime, this.n, bx5Var, null);
+                throw new eo7("Failed to run thin subject segmenter.", e);
+            }
         }
-        tkh tkhVar = (tkh) remove;
-        return tkhVar.g() == 0 ? "" : new String(tkhVar.b, tkhVar.m(), tkhVar.g(), hqh.a);
+        return pobVar;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        c();
-        Object obj2 = this.b.set(i, (String) obj);
-        if (obj2 instanceof String) {
-            return (String) obj2;
+    public final void v(hbi hbiVar, long j) {
+        this.f.b(new n40(j, this, hbiVar), kbi.S4);
+    }
+
+    public final void w(hbi hbiVar, long j, boolean z, bx5 bx5Var, nli nliVar) {
+        long elapsedRealtime = SystemClock.elapsedRealtime() - j;
+        this.f.b(new wjf(this, elapsedRealtime, hbiVar, z, bx5Var, nliVar), kbi.T4);
+        byte b = 15;
+        sbg sbgVar = new sbg(b);
+        sbgVar.d = this.e.a();
+        sbgVar.b = hbiVar;
+        sbgVar.c = Boolean.valueOf(z);
+        hyg hygVar = new hyg(sbgVar);
+        kbi kbiVar = kbi.b;
+        zkg.a(1, new p9i(this.f, hygVar, elapsedRealtime));
+        long currentTimeMillis = System.currentTimeMillis();
+        long j2 = currentTimeMillis - elapsedRealtime;
+        dfi dfiVar = this.h;
+        short s = hbiVar.a;
+        synchronized (dfiVar) {
+            AtomicLong atomicLong = (AtomicLong) dfiVar.b;
+            long elapsedRealtime2 = SystemClock.elapsedRealtime();
+            if (atomicLong.get() == -1 || elapsedRealtime2 - ((AtomicLong) dfiVar.b).get() > 1800000) {
+                ((if4) dfiVar.a).i(new die(0, Arrays.asList(new vn7(24336, s, 0, j2, currentTimeMillis, null, null, 0, -1)))).addOnFailureListener(new ui2(dfiVar, elapsedRealtime2, b));
+            }
         }
-        if (!(obj2 instanceof tkh)) {
-            return new String((byte[]) obj2, hqh.a);
-        }
-        tkh tkhVar = (tkh) obj2;
-        return tkhVar.g() == 0 ? "" : new String(tkhVar.b, tkhVar.m(), tkhVar.g(), hqh.a);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.b.size();
-    }
-
-    @Override // mrh
-    public final mrh zza(int i) {
-        ArrayList arrayList = this.b;
-        if (i < arrayList.size()) {
-            q78.d();
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList(i);
-        arrayList2.addAll(arrayList);
-        return new qsh(arrayList2);
-    }
-
-    @Override // fth
-    public final List zzd() {
-        return DesugarCollections.unmodifiableList(this.b);
-    }
-
-    @Override // fth
-    public final fth zze() {
-        return this.a ? new v1i(this) : this;
-    }
-
-    public qsh(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override // pgh, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        return addAll(this.b.size(), collection);
     }
 }

@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ymh {
-    public final Long a;
-    public final pmh b;
-    public final olh c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+public final class ymh implements s08 {
+    public static final ymh a = new ymh();
 
-    public /* synthetic */ ymh(ai4 ai4Var) {
-        this.a = (Long) ai4Var.a;
-        this.b = (pmh) ai4Var.b;
-        this.c = (olh) ai4Var.c;
-        this.d = (Integer) ai4Var.d;
-        this.e = (Integer) ai4Var.e;
-        this.f = (Integer) ai4Var.f;
-        this.g = (Integer) ai4Var.h;
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(3)), 4)), 5)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

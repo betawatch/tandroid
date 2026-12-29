@@ -1,139 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
+import android.app.Activity;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qb9 extends FrameLayout {
-    public final kp4 a;
-    public final TextView b;
-    public final ie0 c;
-    public final ImageView d;
-    public final cg0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final xa7 s;
-    public int w;
-    public ov2 x;
+public final class qb9 extends View {
+    public final HashMap a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final int d;
 
-    public qb9(Context context, int i, xa7 xa7Var) {
-        super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = xa7Var;
-        kp4 kp4Var = new kp4(context, null);
-        this.a = kp4Var;
-        kp4Var.e(aje.A8, aje.c6, -1);
-        kp4Var.setViewType(13);
-        kp4Var.setIsSingleCell(false);
-        addView(kp4Var, nqh.c(-1.0f, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        cke.X(textView, aje.y8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, nqh.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        ie0 ie0Var = new ie0(context, false);
-        this.c = ie0Var;
-        ie0Var.setStyle(11);
-        ie0Var.setAvatarsTextSize(nm.M(22.0f));
-        addView(ie0Var, nqh.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, nqh.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
-        cke.x(this, mutate, aje.z8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        cg0 cg0Var = new cg0(context);
-        this.e = cg0Var;
-        addView(cg0Var, nqh.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        ie0Var.setAlpha(0.0f);
-        setBackground(aje.L0(false));
+    public qb9(Activity activity) {
+        super(activity);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = t9f.w0;
     }
 
-    public final void a() {
-        int i = this.f;
-        gj7 w1 = gj7.w1(i);
-        zyd zydVar = new zyd();
-        xa7 xa7Var = this.s;
-        zydVar.peer = w1.n1(xa7.E0(xa7Var.k));
-        zydVar.id = xa7Var.j1();
-        zydVar.limit = 3;
-        zydVar.reaction = null;
-        zydVar.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(zydVar, new wj5(this, (byte) 22), 64);
+    public static String b(pd2 pd2Var) {
+        dc7 messageObject = pd2Var.getMessageObject();
+        if (messageObject == null) {
+            return null;
+        }
+        return messageObject.y0() + "_" + messageObject.j1();
     }
 
-    public List<pb9> getSeenUsers() {
-        return this.n;
+    public final boolean a() {
+        Iterator it = this.a.entrySet().iterator();
+        while (it.hasNext()) {
+            if (!((pb9) ((Map.Entry) it.next()).getValue()).S) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = this.f;
-        gj7 w1 = gj7.w1(i);
-        xa7 xa7Var = this.s;
-        tub O0 = w1.O0(Long.valueOf(xa7Var.y0()));
-        vub P0 = w1.P0(xa7Var.y0());
-        if (O0 == null || !xa7Var.b4() || !xa7Var.C4() || xa7Var.l3() || xa7Var.A4() || xa7Var.z4() || xa7Var.k.media_unread || xa7Var.S4() || ConnectionsManager.getInstance(i).getCurrentTime() - xa7Var.k.date >= 604800 || ((!pe2.n0(O0) && pe2.T(O0)) || P0 == null || P0.participants_count > gj7.w1(i).r4.d1.f() || (xa7Var.k.action instanceof ccc))) {
-            a();
+    @Override // android.view.View, android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        super.invalidateDrawable(drawable);
+        if (drawable instanceof pb9) {
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            ((pb9) ((Map.Entry) it.next()).getValue()).e();
+        }
+        hashMap.clear();
+        this.b.clear();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        HashMap hashMap = this.a;
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            ((pb9) ((Map.Entry) it.next()).getValue()).draw(canvas);
+        }
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
             return;
         }
-        azd azdVar = new azd();
-        azdVar.msg_id = xa7Var.j1();
-        azdVar.peer = gj7.w1(i).n1(xa7.E0(xa7Var.k));
-        cic cicVar = xa7Var.k.from_id;
-        ConnectionsManager.getInstance(i).sendRequest(azdVar, new xe7((Object) this, cicVar != null ? cicVar.user_id : 0L, (Object) O0, (byte) 14), 64);
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            pb9 pb9Var = (pb9) hashMap.remove((String) obj);
+            if (pb9Var != null) {
+                pb9Var.e();
+            }
+        }
+        arrayList.clear();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Iterator it = this.a.entrySet().iterator();
+        while (it.hasNext()) {
+            ((pb9) ((Map.Entry) it.next()).getValue()).setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
         }
-        kp4 kp4Var = this.a;
-        if (kp4Var.getVisibility() != 0) {
-            super.onMeasure(i, i2);
-            return;
-        }
-        this.h = true;
-        kp4Var.setVisibility(8);
-        super.onMeasure(i, i2);
-        kp4Var.getLayoutParams().width = getMeasuredWidth();
-        kp4Var.setVisibility(0);
-        this.h = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setSeenCallback(ov2 ov2Var) {
-        this.x = ov2Var;
     }
 }

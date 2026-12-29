@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final /* synthetic */ class r implements View.OnLongClickListener {
 
     @Override // android.view.View.OnLongClickListener
     public final boolean onLongClick(View view) {
-        uy1 uy1Var;
+        vy1 vy1Var;
         byte b = this.a;
         Object obj = this.d;
         Object obj2 = this.c;
@@ -32,7 +32,7 @@ public final /* synthetic */ class r implements View.OnLongClickListener {
         switch (b) {
             case 0:
                 a1 a1Var = (a1) obj3;
-                wie wieVar = (wie) obj2;
+                ule uleVar = (ule) obj2;
                 Context context = (Context) obj;
                 if (!a1Var.g2) {
                     if (a1Var.i2 != null) {
@@ -40,47 +40,47 @@ public final /* synthetic */ class r implements View.OnLongClickListener {
                         }
                     } else if (a1Var.h2 == null || a1Var.c1() == null) {
                     }
-                    boolean z = a1Var.f2 == b6f.h(a1Var.a).e();
-                    g16 I = g16.I(a1Var.c, wieVar, a1Var.B2);
-                    I.l(R.drawable.input_notify_off, ki6.M0(2131745139, null), new a(a1Var, (byte) 4), !z);
-                    I.b(R.drawable.msg_calendar2, ki6.M0(z ? 2131745070 : 2131745421, null), new jy6(a1Var, context, wieVar, (byte) 6), false);
+                    boolean z = a1Var.f2 == t9f.h(a1Var.a).e();
+                    h16 I = h16.I(a1Var.c, uleVar, a1Var.B2);
+                    I.l(R.drawable.input_notify_off, fj6.M0(2131745106, null), new a(a1Var, (byte) 4), !z);
+                    I.b(R.drawable.msg_calendar2, fj6.M0(z ? 2131745037 : 2131745388, null), new qz6(a1Var, context, uleVar, (byte) 7), false);
                     I.c0();
                     break;
                 }
                 break;
             default:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                xa7 xa7Var = (xa7) obj2;
-                ra7 ra7Var = (ra7) obj;
+                dc7 dc7Var = (dc7) obj2;
+                xb7 xb7Var = (xb7) obj;
                 float f = ChatActivityEnterView.s9;
-                wie wieVar2 = chatActivityEnterView.N4;
-                if (!xa7Var.S3() && (uy1Var = chatActivityEnterView.I0) != null && !TextUtils.isEmpty(uy1Var.getTextToUse())) {
-                    if (ra7Var == null || (ra7Var.c && !ra7Var.i)) {
-                        int i = xa7Var.D;
+                ule uleVar2 = chatActivityEnterView.N4;
+                if (!dc7Var.T3() && (vy1Var = chatActivityEnterView.I0) != null && !TextUtils.isEmpty(vy1Var.getTextToUse())) {
+                    if (xb7Var == null || (xb7Var.c && !xb7Var.i)) {
+                        int i = dc7Var.D;
                         if (i == 1 || i == 3 || i == 8) {
-                            vc7 vc7Var = new vc7(chatActivityEnterView.getContext(), wieVar2);
-                            vc7Var.k0 = true;
+                            be7 be7Var = new be7(chatActivityEnterView.getContext(), uleVar2);
+                            be7Var.k0 = true;
                             ArrayList arrayList = new ArrayList();
-                            if (ra7Var != null) {
-                                ArrayList arrayList2 = ra7Var.d;
+                            if (xb7Var != null) {
+                                ArrayList arrayList2 = xb7Var.d;
                                 int i2 = 0;
                                 while (i2 < arrayList2.size()) {
-                                    arrayList.add(chatActivityEnterView.D0((xa7) arrayList2.get(i2), i2 == 0));
+                                    arrayList.add(chatActivityEnterView.D0((dc7) arrayList2.get(i2), i2 == 0));
                                     i2++;
                                 }
                             } else {
-                                arrayList.add(chatActivityEnterView.D0(xa7Var, true));
+                                arrayList.add(chatActivityEnterView.D0(dc7Var, true));
                             }
-                            vc7Var.r(arrayList);
-                            g16 I2 = g16.I(chatActivityEnterView.e2, wieVar2, chatActivityEnterView.x2);
-                            vb7 vb7Var = new vb7(chatActivityEnterView.getContext(), R.raw.position_below, ki6.M0(2131752503, null), R.raw.position_above, ki6.M0(2131752502, null), chatActivityEnterView.N4);
-                            vb7Var.a(!chatActivityEnterView.F8, false);
-                            vb7Var.setOnClickListener(new th((Object) chatActivityEnterView, (Object) arrayList, (Object) vb7Var, (Object) vc7Var, (byte) 8));
-                            I2.q(vb7Var);
+                            be7Var.r(arrayList);
+                            h16 I2 = h16.I(chatActivityEnterView.e2, uleVar2, chatActivityEnterView.x2);
+                            bd7 bd7Var = new bd7(chatActivityEnterView.getContext(), R.raw.position_below, fj6.M0(2131752503, null), R.raw.position_above, fj6.M0(2131752502, null), chatActivityEnterView.N4);
+                            bd7Var.a(!chatActivityEnterView.F8, false);
+                            bd7Var.setOnClickListener(new th((Object) chatActivityEnterView, (Object) arrayList, (Object) bd7Var, (Object) be7Var, (byte) 8));
+                            I2.q(bd7Var);
                             I2.b0();
-                            vc7Var.q(I2);
-                            vc7Var.s(chatActivityEnterView.x2, false, new th((Object) chatActivityEnterView, (Object) ra7Var, (Object) xa7Var, (Object) vc7Var, (byte) 9));
-                            vc7Var.show();
+                            be7Var.q(I2);
+                            be7Var.s(chatActivityEnterView.x2, false, new th((Object) chatActivityEnterView, (Object) xb7Var, (Object) dc7Var, (Object) be7Var, (byte) 9));
+                            be7Var.show();
                             break;
                         }
                     }

@@ -12,9 +12,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class l01 implements jdf {
+public final class l01 implements fhf {
     public final /* synthetic */ byte a;
     public boolean b;
     public int c;
@@ -45,18 +45,18 @@ public final class l01 implements jdf {
         int i2;
         int i3;
         int i4;
-        xi7 xi7Var;
+        ck7 ck7Var;
         int i5;
         int i6;
         int i7;
         int i8;
-        xi7 xi7Var2;
+        ck7 ck7Var2;
         int[] iArr;
         int indexOf;
         int i9;
         int indexOf2;
         String str2 = str;
-        xi7 xi7Var3 = null;
+        ck7 ck7Var3 = null;
         if (str2 == null) {
             return null;
         }
@@ -98,41 +98,41 @@ public final class l01 implements jdf {
                 }
                 int indexOf3 = str3.indexOf(123);
                 if (indexOf3 < 0) {
-                    xi7Var = xi7Var3;
+                    ck7Var = ck7Var3;
                     i3 = i10;
                     i5 = i11;
                 } else {
                     try {
-                        xi7Var2 = new xi7();
+                        ck7Var2 = new ck7();
                         i3 = i10;
                     } catch (Exception e) {
                         e = e;
                         i3 = i10;
                     }
                     try {
-                        iArr = xi7Var2.h;
+                        iArr = ck7Var2.h;
                         i8 = i11;
                     } catch (Exception e2) {
                         e = e2;
                         i8 = i11;
                         boolean z2 = i8;
-                        tg4.g(e, z2);
+                        ug4.g(e, z2);
                         i4 = z2;
-                        xi7Var = null;
+                        ck7Var = null;
                         i5 = i4;
-                        if (xi7Var != null) {
+                        if (ck7Var != null) {
                         }
                         i12++;
                         i11 = i5;
                         i10 = i3;
-                        xi7Var3 = null;
+                        ck7Var3 = null;
                     }
                     try {
-                        int[] iArr2 = xi7Var2.g;
-                        xi7Var2.c = Utilities.A(str3.substring(i13, indexOf3)).intValue();
-                        xi7Var2.d = z;
-                        xi7Var2.e = i7;
-                        xi7Var2.f = i6;
+                        int[] iArr2 = ck7Var2.g;
+                        ck7Var2.c = Utilities.A(str3.substring(i13, indexOf3)).intValue();
+                        ck7Var2.d = z;
+                        ck7Var2.e = i7;
+                        ck7Var2.f = i6;
                         String[] split3 = str3.substring(indexOf3 + 1, str3.length() - 1).split("@");
                         String[] split4 = split3[i3].split(",");
                         int i15 = i3;
@@ -154,141 +154,141 @@ public final class l01 implements jdf {
                                 iArr[i19] = iArr2[i19];
                             }
                         }
-                        xi7Var = xi7Var2;
+                        ck7Var = ck7Var2;
                         i5 = i8;
                     } catch (Exception e3) {
                         e = e3;
                         boolean z22 = i8;
-                        tg4.g(e, z22);
+                        ug4.g(e, z22);
                         i4 = z22;
-                        xi7Var = null;
+                        ck7Var = null;
                         i5 = i4;
-                        if (xi7Var != null) {
+                        if (ck7Var != null) {
                         }
                         i12++;
                         i11 = i5;
                         i10 = i3;
-                        xi7Var3 = null;
+                        ck7Var3 = null;
                     }
                 }
-                if (xi7Var != null) {
-                    xi7Var.b = (xi7Var.c >= 7 || i != 0) ? i3 : i5;
-                    if (!xi7Var.d) {
-                        ((ArrayList) l01Var.d).add(xi7Var);
+                if (ck7Var != null) {
+                    ck7Var.b = (ck7Var.c >= 7 || i != 0) ? i3 : i5;
+                    if (!ck7Var.d) {
+                        ((ArrayList) l01Var.d).add(ck7Var);
                     }
-                    ((xo6) l01Var.e).k(xi7Var.c, xi7Var);
+                    ((sp6) l01Var.e).k(ck7Var.c, ck7Var);
                 }
                 i12++;
                 i11 = i5;
                 i10 = i3;
-                xi7Var3 = null;
+                ck7Var3 = null;
             }
-            xi7Var = null;
+            ck7Var = null;
             i5 = i4;
-            if (xi7Var != null) {
+            if (ck7Var != null) {
             }
             i12++;
             i11 = i5;
             i10 = i3;
-            xi7Var3 = null;
+            ck7Var3 = null;
         }
         return l01Var;
     }
 
-    public static l01 f(int i, h9d h9dVar) {
+    public static l01 f(int i, bcd bcdVar) {
         try {
-            l01 l01Var = new l01(i, h9dVar.hash);
-            for (int i2 = 0; i2 < h9dVar.colors.size(); i2++) {
-                xi7 b = xi7.b(h9dVar.colors.get(i2));
+            l01 l01Var = new l01(i, bcdVar.hash);
+            for (int i2 = 0; i2 < bcdVar.colors.size(); i2++) {
+                ck7 b = ck7.b(bcdVar.colors.get(i2));
                 if (b != null) {
                     b.b = b.c < 7 && i == 0;
                     if (!b.d) {
                         ((ArrayList) l01Var.d).add(b);
                     }
-                    ((xo6) l01Var.e).k(b.c, b);
+                    ((sp6) l01Var.e).k(b.c, b);
                 }
             }
             return l01Var;
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return null;
         }
     }
 
-    public static j7c h(r6a r6aVar) {
-        if (r6aVar.d == null) {
-            k7c k7cVar = new k7c();
-            rmc rmcVar = r6aVar.b;
-            k7cVar.id = rmcVar.id;
-            k7cVar.access_hash = rmcVar.access_hash;
-            return k7cVar;
+    public static aac h(n8a n8aVar) {
+        if (n8aVar.d == null) {
+            bac bacVar = new bac();
+            jpc jpcVar = n8aVar.b;
+            bacVar.id = jpcVar.id;
+            bacVar.access_hash = jpcVar.access_hash;
+            return bacVar;
         }
-        l7c l7cVar = new l7c();
-        y3c y3cVar = r6aVar.d;
-        l7cVar.id = y3cVar.id;
-        l7cVar.parts = y3cVar.parts;
-        l7cVar.md5_checksum = y3cVar.md5_checksum;
-        l7cVar.file_hash = r6aVar.f;
-        l7cVar.secret = r6aVar.e;
-        return l7cVar;
+        cac cacVar = new cac();
+        p6c p6cVar = n8aVar.d;
+        cacVar.id = p6cVar.id;
+        cacVar.parts = p6cVar.parts;
+        cacVar.md5_checksum = p6cVar.md5_checksum;
+        cacVar.file_hash = n8aVar.f;
+        cacVar.secret = n8aVar.e;
+        return cacVar;
     }
 
-    public static void o(r6a r6aVar, rmc rmcVar) {
-        og4.I(b6f.w0);
-        File L = og4.L(r6aVar);
-        String str = r6aVar.b.dc_id + "_" + r6aVar.b.id;
-        og4.I(b6f.w0);
-        File L2 = og4.L(rmcVar);
-        String str2 = rmcVar.dc_id + "_" + rmcVar.id;
+    public static void o(n8a n8aVar, jpc jpcVar) {
+        pg4.I(t9f.w0);
+        File L = pg4.L(n8aVar);
+        String str = n8aVar.b.dc_id + "_" + n8aVar.b.id;
+        pg4.I(t9f.w0);
+        File L2 = pg4.L(jpcVar);
+        String str2 = jpcVar.dc_id + "_" + jpcVar.id;
         L.renameTo(L2);
-        xt5.z().P(str, str2, null);
+        zt5.z().P(str, str2, null);
     }
 
     public final int a(int i, boolean z) {
         ArrayList arrayList = (ArrayList) this.d;
         int i2 = 0;
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            xi7 xi7Var = (xi7) arrayList.get(i3);
-            if (!xi7Var.d && i >= xi7Var.l(z)) {
+            ck7 ck7Var = (ck7) arrayList.get(i3);
+            if (!ck7Var.d && i >= ck7Var.l(z)) {
                 i2++;
             }
         }
         return i2;
     }
 
-    public final pga b(mia miaVar) {
-        pga pgaVar;
+    public final jia b(gka gkaVar) {
+        jia jiaVar;
         synchronized (this.d) {
             int l = l();
-            pgaVar = new pga(l, miaVar);
+            jiaVar = new jia(l, gkaVar);
             if (this.b) {
-                pgaVar.o();
+                jiaVar.o();
             } else {
-                ((bu) this.e).put(Integer.valueOf(l), pgaVar);
+                ((bu) this.e).put(Integer.valueOf(l), jiaVar);
             }
         }
-        return pgaVar;
+        return jiaVar;
     }
 
     public final void c(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.e;
-        Object obj = kdf.v0;
+        Object obj = ghf.v0;
         if (i == 2) {
-            Drawable[] drawableArr = PhotoViewer.i9;
+            Drawable[] drawableArr = PhotoViewer.m9;
             photoViewer.n();
             boolean z = true;
             if (photoViewer.g2 == 1) {
                 photoViewer.l();
-                photoViewer.f8 = -1L;
+                photoViewer.j8 = -1L;
             }
-            xk8 xk8Var = photoViewer.j0;
-            if (xk8Var == null || !xk8Var.y) {
-                ccf ccfVar = photoViewer.J2;
-                if (ccfVar == null || !ccfVar.c0()) {
+            pm8 pm8Var = photoViewer.j0;
+            if (pm8Var == null || !pm8Var.y) {
+                yff yffVar = photoViewer.J2;
+                if (yffVar == null || !yffVar.c0()) {
                     z = false;
                 }
             } else {
-                z = xk8Var.K;
+                z = pm8Var.K;
             }
             this.b = z;
             if (z) {
@@ -301,20 +301,20 @@ public final class l01 implements jdf {
 
     public final void d(int i) {
         PhotoViewer photoViewer = (PhotoViewer) this.e;
-        hh8 hh8Var = (hh8) this.d;
-        if (hh8Var != null) {
-            nm.r(hh8Var);
-            ((hh8) this.d).run();
+        zh8 zh8Var = (zh8) this.d;
+        if (zh8Var != null) {
+            nm.r(zh8Var);
+            ((zh8) this.d).run();
         }
-        Drawable[] drawableArr = PhotoViewer.i9;
+        Drawable[] drawableArr = PhotoViewer.m9;
         photoViewer.n();
         int i2 = photoViewer.g2;
         if (i2 == 1 && photoViewer.D2 != null) {
-            Object obj = kdf.v0;
+            Object obj = ghf.v0;
             if (i == 2) {
                 photoViewer.l();
-                photoViewer.f8 = photoViewer.F8;
-                if (photoViewer.g8 == this.c) {
+                photoViewer.j8 = photoViewer.J8;
+                if (photoViewer.k8 == this.c) {
                     photoViewer.o();
                     return;
                 }
@@ -327,17 +327,17 @@ public final class l01 implements jdf {
         }
     }
 
-    public final xi7 g(int i) {
-        return (xi7) ((xo6) this.e).f(i);
+    public final ck7 g(int i) {
+        return (ck7) ((sp6) this.e).f(i);
     }
 
     public final int i(boolean z) {
         ArrayList arrayList = (ArrayList) this.d;
         int i = 0;
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            xi7 xi7Var = (xi7) arrayList.get(i2);
-            if (!xi7Var.d) {
-                i = Math.max(i, xi7Var.l(z));
+            ck7 ck7Var = (ck7) arrayList.get(i2);
+            if (!ck7Var.d) {
+                i = Math.max(i, ck7Var.l(z));
             }
         }
         return i;
@@ -347,9 +347,9 @@ public final class l01 implements jdf {
         ArrayList arrayList = (ArrayList) this.d;
         int i = i(false);
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            xi7 xi7Var = (xi7) arrayList.get(i2);
-            if (!xi7Var.d) {
-                i = Math.min(i, xi7Var.e);
+            ck7 ck7Var = (ck7) arrayList.get(i2);
+            if (!ck7Var.d) {
+                i = Math.min(i, ck7Var.e);
             }
         }
         return i;
@@ -361,10 +361,10 @@ public final class l01 implements jdf {
         boolean z2 = true;
         boolean z3 = false;
         for (int i = 0; i < arrayList.size(); i++) {
-            if (((xi7) arrayList.get(i)).e > 0) {
+            if (((ck7) arrayList.get(i)).e > 0) {
                 z2 = false;
             }
-            if (((xi7) arrayList.get(i)).c < 7) {
+            if (((ck7) arrayList.get(i)).c < 7) {
                 z3 = true;
             }
         }
@@ -378,7 +378,7 @@ public final class l01 implements jdf {
                 }
                 Object obj = arrayList.get(i2);
                 i2++;
-                if (((xi7) obj).f > 0) {
+                if (((ck7) obj).f > 0) {
                     z2 = false;
                     break;
                 }
@@ -409,11 +409,11 @@ public final class l01 implements jdf {
 
     public final void n(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.e;
-        ccf ccfVar = photoViewer.J2;
-        if (ccfVar == null) {
+        yff yffVar = photoViewer.J2;
+        if (yffVar == null) {
             return;
         }
-        if (ccfVar.c0()) {
+        if (yffVar.c0()) {
             photoViewer.K2 = false;
             photoViewer.J2.f0();
             photoViewer.i0.invalidate();
@@ -421,121 +421,121 @@ public final class l01 implements jdf {
         s(2);
         q(f);
         photoViewer.t3.h(false, 1.0f);
-        photoViewer.c8.setProgress(f);
-        photoViewer.Q2();
+        photoViewer.g8.setProgress(f);
+        photoViewer.R2();
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void p(cnc cncVar, String str, String str2, cnc cncVar2, String str3, ArrayList arrayList, r6a r6aVar, ArrayList arrayList2, r6a r6aVar2, r6a r6aVar3, Runnable runnable, jf4 jf4Var) {
-        m7c m7cVar;
-        anc ancVar;
-        m7c m7cVar2;
+    public final void p(upc upcVar, String str, String str2, upc upcVar2, String str3, ArrayList arrayList, n8a n8aVar, ArrayList arrayList2, n8a n8aVar2, n8a n8aVar3, Runnable runnable, kf4 kf4Var) {
+        dac dacVar;
+        spc spcVar;
+        dac dacVar2;
         int i;
         boolean z = this.b;
-        u98 u98Var = (u98) this.e;
+        mb8 mb8Var = (mb8) this.e;
         if (!TextUtils.isEmpty(str2)) {
-            m7cVar = new m7c();
-            m7cVar.type = cncVar.type;
-            m7cVar.flags |= 1;
-            un2 l1 = u98Var.l1(nm.k1(str2));
-            pmc pmcVar = new pmc();
-            m7cVar.data = pmcVar;
-            pmcVar.data = (byte[]) l1.d;
-            pmcVar.data_hash = (byte[]) l1.e;
-            pmcVar.secret = (byte[]) l1.b;
+            dacVar = new dac();
+            dacVar.type = upcVar.type;
+            dacVar.flags |= 1;
+            vn2 l1 = mb8Var.l1(nm.k1(str2));
+            hpc hpcVar = new hpc();
+            dacVar.data = hpcVar;
+            hpcVar.data = (byte[]) l1.d;
+            hpcVar.data_hash = (byte[]) l1.e;
+            hpcVar.secret = (byte[]) l1.b;
         } else if (TextUtils.isEmpty(str)) {
-            m7cVar = null;
+            dacVar = null;
         } else {
-            rnc rncVar = (rnc) this.d;
-            if (rncVar == rnc.d) {
-                zmc zmcVar = new zmc();
-                zmcVar.email = str;
-                ancVar = zmcVar;
+            jqc jqcVar = (jqc) this.d;
+            if (jqcVar == jqc.d) {
+                rpc rpcVar = new rpc();
+                rpcVar.email = str;
+                spcVar = rpcVar;
             } else {
-                if (rncVar != rnc.s) {
+                if (jqcVar != jqc.s) {
                     return;
                 }
-                anc ancVar2 = new anc();
-                ancVar2.phone = str;
-                ancVar = ancVar2;
+                spc spcVar2 = new spc();
+                spcVar2.phone = str;
+                spcVar = spcVar2;
             }
-            m7c m7cVar3 = new m7c();
-            m7cVar3.type = cncVar.type;
-            m7cVar3.flags |= 32;
-            m7cVar3.plain_data = ancVar;
-            m7cVar = m7cVar3;
+            dac dacVar3 = new dac();
+            dacVar3.type = upcVar.type;
+            dacVar3.flags |= 32;
+            dacVar3.plain_data = spcVar;
+            dacVar = dacVar3;
         }
-        if (!z && m7cVar == null) {
-            if (jf4Var != null) {
-                jf4Var.Q(null, null);
+        if (!z && dacVar == null) {
+            if (kf4Var != null) {
+                kf4Var.Q(null, null);
                 return;
             }
             return;
         }
-        if (cncVar2 != null) {
-            m7c m7cVar4 = new m7c();
-            m7cVar4.type = cncVar2.type;
+        if (upcVar2 != null) {
+            dac dacVar4 = new dac();
+            dacVar4.type = upcVar2.type;
             if (!TextUtils.isEmpty(str3)) {
-                m7cVar4.flags |= 1;
-                un2 l12 = u98Var.l1(nm.k1(str3));
-                pmc pmcVar2 = new pmc();
-                m7cVar4.data = pmcVar2;
-                pmcVar2.data = (byte[]) l12.d;
-                pmcVar2.data_hash = (byte[]) l12.e;
-                pmcVar2.secret = (byte[]) l12.b;
+                dacVar4.flags |= 1;
+                vn2 l12 = mb8Var.l1(nm.k1(str3));
+                hpc hpcVar2 = new hpc();
+                dacVar4.data = hpcVar2;
+                hpcVar2.data = (byte[]) l12.d;
+                hpcVar2.data_hash = (byte[]) l12.e;
+                hpcVar2.secret = (byte[]) l12.b;
             }
-            if (r6aVar2 != null) {
-                m7cVar4.front_side = h(r6aVar2);
-                m7cVar4.flags |= 2;
+            if (n8aVar2 != null) {
+                dacVar4.front_side = h(n8aVar2);
+                dacVar4.flags |= 2;
             }
-            if (r6aVar3 != null) {
-                m7cVar4.reverse_side = h(r6aVar3);
-                m7cVar4.flags |= 4;
+            if (n8aVar3 != null) {
+                dacVar4.reverse_side = h(n8aVar3);
+                dacVar4.flags |= 4;
             }
-            if (r6aVar != null) {
-                m7cVar4.selfie = h(r6aVar);
-                m7cVar4.flags |= 8;
+            if (n8aVar != null) {
+                dacVar4.selfie = h(n8aVar);
+                dacVar4.flags |= 8;
             }
             if (arrayList2 != null && !arrayList2.isEmpty()) {
-                m7cVar4.flags |= 64;
+                dacVar4.flags |= 64;
                 int size = arrayList2.size();
                 for (int i2 = 0; i2 < size; i2++) {
-                    m7cVar4.translation.add(h((r6a) arrayList2.get(i2)));
+                    dacVar4.translation.add(h((n8a) arrayList2.get(i2)));
                 }
             }
             if (arrayList != null && !arrayList.isEmpty()) {
-                m7cVar4.flags |= 16;
+                dacVar4.flags |= 16;
                 int size2 = arrayList.size();
                 for (int i3 = 0; i3 < size2; i3++) {
-                    m7cVar4.files.add(h((r6a) arrayList.get(i3)));
+                    dacVar4.files.add(h((n8a) arrayList.get(i3)));
                 }
             }
             if (!z) {
-                m7cVar2 = m7cVar4;
-                dmd dmdVar = new dmd();
-                dmdVar.value = m7cVar;
-                dmdVar.secure_secret_id = u98Var.f1;
-                i = ((e) u98Var).currentAccount;
-                ConnectionsManager.getInstance(i).sendRequest(dmdVar, new c98(this, jf4Var, str, dmdVar, cncVar2, cncVar, arrayList, r6aVar, r6aVar2, r6aVar3, arrayList2, str2, str3, runnable, this, m7cVar2));
+                dacVar2 = dacVar4;
+                yod yodVar = new yod();
+                yodVar.value = dacVar;
+                yodVar.secure_secret_id = mb8Var.f1;
+                i = ((e) mb8Var).currentAccount;
+                ConnectionsManager.getInstance(i).sendRequest(yodVar, new ua8(this, kf4Var, str, yodVar, upcVar2, upcVar, arrayList, n8aVar, n8aVar2, n8aVar3, arrayList2, str2, str3, runnable, this, dacVar2));
             }
-            m7cVar = m7cVar4;
+            dacVar = dacVar4;
         }
-        m7cVar2 = null;
-        dmd dmdVar2 = new dmd();
-        dmdVar2.value = m7cVar;
-        dmdVar2.secure_secret_id = u98Var.f1;
-        i = ((e) u98Var).currentAccount;
-        ConnectionsManager.getInstance(i).sendRequest(dmdVar2, new c98(this, jf4Var, str, dmdVar2, cncVar2, cncVar, arrayList, r6aVar, r6aVar2, r6aVar3, arrayList2, str2, str3, runnable, this, m7cVar2));
+        dacVar2 = null;
+        yod yodVar2 = new yod();
+        yodVar2.value = dacVar;
+        yodVar2.secure_secret_id = mb8Var.f1;
+        i = ((e) mb8Var).currentAccount;
+        ConnectionsManager.getInstance(i).sendRequest(yodVar2, new ua8(this, kf4Var, str, yodVar2, upcVar2, upcVar, arrayList, n8aVar, n8aVar2, n8aVar3, arrayList2, str2, str3, runnable, this, dacVar2));
     }
 
     public final void q(float f) {
         PhotoViewer photoViewer = (PhotoViewer) this.e;
-        this.c = (int) (photoViewer.s8 * f);
-        if (fna.o() != 2) {
-            if (((hh8) this.d) == null) {
-                hh8 hh8Var = new hh8(this, (byte) 4);
-                this.d = hh8Var;
-                nm.i3(hh8Var, 100L);
+        this.c = (int) (photoViewer.w8 * f);
+        if (apa.o() != 2) {
+            if (((zh8) this.d) == null) {
+                zh8 zh8Var = new zh8(this, (byte) 6);
+                this.d = zh8Var;
+                nm.i3(zh8Var, 100L);
                 return;
             }
             return;
@@ -543,9 +543,9 @@ public final class l01 implements jdf {
         photoViewer.D1(this.c);
         if (photoViewer.g2 == 1) {
             long j = this.c;
-            photoViewer.h8 = j;
-            if (photoViewer.g8 != j) {
-                photoViewer.g8 = -1L;
+            photoViewer.l8 = j;
+            if (photoViewer.k8 != j) {
+                photoViewer.k8 = -1L;
             }
         }
         this.d = null;
@@ -572,8 +572,8 @@ public final class l01 implements jdf {
                 System.arraycopy(fArr, 0, fArr2, 0, 4);
                 byteBuffer.position(0);
                 for (int i3 = 0; i3 < 512; i3++) {
-                    int max = Math.max(0, Math.min(65535, Math.round(rx9.b(i3, fArr) * 2.0f * 65535.0f)));
-                    byteBuffer.put((byte) (max >> 8)).put((byte) (max & yv7.d4)).put((byte) 0).put((byte) -1);
+                    int max = Math.max(0, Math.min(65535, Math.round(lz9.b(i3, fArr) * 2.0f * 65535.0f)));
+                    byteBuffer.put((byte) (max >> 8)).put((byte) (max & ex7.d4)).put((byte) 0).put((byte) -1);
                 }
                 byteBuffer.position(0);
                 GLES20.glBindTexture(3553, this.c);
@@ -594,19 +594,19 @@ public final class l01 implements jdf {
         PhotoViewer photoViewer = (PhotoViewer) this.e;
         if (photoViewer.g2 == 1) {
             if (i == 0) {
-                float progress = photoViewer.c8.getProgress();
-                photoViewer.G8 = progress;
-                photoViewer.F8 = (long) (photoViewer.s8 * 1000.0f * progress);
+                float progress = photoViewer.g8.getProgress();
+                photoViewer.K8 = progress;
+                photoViewer.J8 = (long) (photoViewer.w8 * 1000.0f * progress);
             } else if (photoViewer.G1 != null) {
-                if (photoViewer.c8.getLeftProgress() > photoViewer.G8 || photoViewer.c8.getRightProgress() < photoViewer.G8) {
+                if (photoViewer.g8.getLeftProgress() > photoViewer.K8 || photoViewer.g8.getRightProgress() < photoViewer.K8) {
                     photoViewer.G1.setVideoThumbVisible(false);
-                    float f = photoViewer.s8 * 1000.0f;
+                    float f = photoViewer.w8 * 1000.0f;
                     if (i == 1) {
-                        photoViewer.F8 = (long) (photoViewer.c8.getLeftProgress() * f);
+                        photoViewer.J8 = (long) (photoViewer.g8.getLeftProgress() * f);
                     } else {
-                        photoViewer.F8 = (long) (photoViewer.c8.getRightProgress() * f);
+                        photoViewer.J8 = (long) (photoViewer.g8.getRightProgress() * f);
                     }
-                    photoViewer.f8 = -1L;
+                    photoViewer.j8 = -1L;
                 }
             }
         }
@@ -624,24 +624,24 @@ public final class l01 implements jdf {
                     sb.append("^");
                 }
                 for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    xi7 xi7Var = (xi7) arrayList.get(i2);
+                    ck7 ck7Var = (ck7) arrayList.get(i2);
                     if (i2 > 0) {
                         sb.append(";");
                     }
-                    int[] iArr = xi7Var.h;
-                    int[] iArr2 = xi7Var.g;
+                    int[] iArr = ck7Var.h;
+                    int[] iArr2 = ck7Var.g;
                     sb.append("#");
-                    if (xi7Var.d) {
+                    if (ck7Var.d) {
                         sb.append("H");
                     }
-                    if (xi7Var.e != 0 || xi7Var.f != 0) {
+                    if (ck7Var.e != 0 || ck7Var.f != 0) {
                         sb.append("[");
-                        sb.append(xi7Var.e);
+                        sb.append(ck7Var.e);
                         sb.append(",");
-                        sb.append(xi7Var.f);
+                        sb.append(ck7Var.f);
                         sb.append("]");
                     }
-                    sb.append(xi7Var.c);
+                    sb.append(ck7Var.c);
                     sb.append("{");
                     sb.append(iArr2[0]);
                     if (iArr2[1] != iArr2[0]) {
@@ -698,7 +698,7 @@ public final class l01 implements jdf {
 
     public l01(int i) {
         this.a = (byte) 0;
-        this.d = new uwe[i];
+        this.d = new yze[i];
         this.b = false;
     }
 
@@ -706,15 +706,15 @@ public final class l01 implements jdf {
     public l01(int i, int i2) {
         this.a = (byte) 1;
         this.d = new ArrayList();
-        this.e = new xo6();
+        this.e = new sp6();
         this.b = i;
         this.c = i2;
     }
 
-    public l01(u98 u98Var, rnc rncVar, boolean z, int i) {
+    public l01(mb8 mb8Var, jqc jqcVar, boolean z, int i) {
         this.a = (byte) 2;
-        this.e = u98Var;
-        this.d = rncVar;
+        this.e = mb8Var;
+        this.d = jqcVar;
         this.b = z;
         this.c = i;
     }

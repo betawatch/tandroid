@@ -4,14 +4,14 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import androidx.appcompat.widget.ContentFrameLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class lq extends ContentFrameLayout {
     public final /* synthetic */ nq r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lq(nq nqVar, ty2 ty2Var) {
-        super(ty2Var);
+    public lq(nq nqVar, vy2 vy2Var) {
+        super(vy2Var);
         this.r = nqVar;
     }
 
@@ -36,6 +36,6 @@ public final class lq extends ContentFrameLayout {
 
     @Override // android.view.View
     public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(ypg.a(getContext(), i));
+        setBackgroundDrawable(wsg.a(getContext(), i));
     }
 }

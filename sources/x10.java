@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class x10 implements qnb {
+public final /* synthetic */ class x10 implements ypb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class x10 implements qnb {
         this.b = context;
     }
 
-    @Override // qnb
+    @Override // ypb
     public final Object get() {
         byte b = this.a;
         Context context = this.b;
@@ -21,15 +21,15 @@ public final /* synthetic */ class x10 implements qnb {
             case 0:
                 return k20.e(context);
             case 1:
-                return new af3(context, new td3());
+                return new bf3(context, new ud3());
             case 2:
-                return new hf3(context);
+                return new if3(context);
             case 3:
-                return new af3(context, new td3());
+                return new bf3(context, new ud3());
             case 4:
-                return new gg3(context);
+                return new hg3(context);
             default:
-                return tc3.d(context);
+                return uc3.d(context);
         }
     }
 }

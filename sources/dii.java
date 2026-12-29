@@ -1,9 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public interface dii {
-    sii zzb(Class cls);
+import java.util.concurrent.locks.AbstractOwnableSynchronizer;
 
-    boolean zzc(Class cls);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class dii extends AbstractOwnableSynchronizer implements Runnable {
+    public final c5f a;
+
+    public /* synthetic */ dii(c5f c5fVar) {
+        this.a = c5fVar;
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+    }
 }

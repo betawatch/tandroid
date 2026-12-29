@@ -1,82 +1,105 @@
 // default package
 
-import android.view.View;
-import android.view.Window;
-import org.telegram.tgnet.TLObject;
+import java.net.URI;
+import java.security.SecureRandom;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class h0g extends t2i {
-    public final Window a;
-    public final p77 b;
+public final class h0g {
+    public final d8i a = new d8i();
+    public short b;
 
-    public h0g(Window window, p77 p77Var) {
-        this.a = window;
-        this.b = p77Var;
-    }
-
-    @Override // t2i
-    public final void a() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i == 1) {
-                    h(4);
-                } else if (i == 2) {
-                    h(2);
-                } else if (i == 8) {
-                    ((ph8) this.b.b).a2();
+    public final e0g a(String str) {
+        String str2;
+        boolean z;
+        String str3;
+        Matcher matcher;
+        Matcher matcher2;
+        short s = this.b;
+        if (str == null) {
+            ej6.j("The given URI is null.");
+            return null;
+        }
+        if (s < 0) {
+            ej6.j("The given timeout value is negative.");
+            return null;
+        }
+        URI create = URI.create(str);
+        if (create == null) {
+            ej6.j("The given URI is null.");
+            return null;
+        }
+        if (s < 0) {
+            ej6.j("The given timeout value is negative.");
+            return null;
+        }
+        String scheme = create.getScheme();
+        String userInfo = create.getUserInfo();
+        SecureRandom secureRandom = bo7.a;
+        String host = create.getHost();
+        if (host == null) {
+            String rawAuthority = create.getRawAuthority();
+            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
+            if (host == null) {
+                String uri = create.toString();
+                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
+                    str2 = null;
+                    int port = create.getPort();
+                    String rawPath = create.getRawPath();
+                    String rawQuery = create.getRawQuery();
+                    if (scheme != null || scheme.length() == 0) {
+                        ej6.j("The scheme part is empty.");
+                        return null;
+                    }
+                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
+                        z = true;
+                    } else {
+                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                            ej6.j("Bad scheme: ".concat(scheme));
+                            return null;
+                        }
+                        z = false;
+                    }
+                    if (str2 == null || str2.length() == 0) {
+                        ej6.j("The host part is empty.");
+                        return null;
+                    }
+                    if (rawPath == null || rawPath.length() == 0) {
+                        str3 = "/";
+                    } else {
+                        if (!rawPath.startsWith("/")) {
+                            rawPath = "/".concat(rawPath);
+                        }
+                        str3 = rawPath;
+                    }
+                    int i = port >= 0 ? port : z ? 443 : 80;
+                    this.a.getClass();
+                    uxa uxaVar = new uxa(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new sa(str2, i), s, null, null);
+                    uxaVar.d = 1;
+                    uxaVar.e = (short) 250;
+                    uxaVar.f = true;
+                    if (port >= 0) {
+                        str2 = str2 + ":" + port;
+                    }
+                    if (rawQuery != null) {
+                        str3 = zt6.o(str3, "?", rawQuery);
+                    }
+                    return new e0g(z, userInfo, str2, str3, uxaVar);
                 }
+                host = matcher.group(2);
             }
         }
-    }
-
-    @Override // t2i
-    public final boolean c() {
-        return (this.a.getDecorView().getSystemUiVisibility() & TLObject.FLAG_13) != 0;
-    }
-
-    @Override // t2i
-    public final void e(boolean z) {
-        if (!z) {
-            i(TLObject.FLAG_13);
-            return;
+        str2 = host;
+        int port2 = create.getPort();
+        String rawPath2 = create.getRawPath();
+        String rawQuery2 = create.getRawQuery();
+        if (scheme != null) {
         }
-        Window window = this.a;
-        window.clearFlags(67108864);
-        window.addFlags(TLObject.FLAG_31);
-        h(TLObject.FLAG_13);
-    }
-
-    @Override // t2i
-    public final void f() {
-        this.a.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(TLObject.FLAG_12);
-    }
-
-    @Override // t2i
-    public final void g() {
-        for (int i = 1; i <= 512; i <<= 1) {
-            if ((519 & i) != 0) {
-                if (i == 1) {
-                    i(4);
-                    this.a.clearFlags(1024);
-                } else if (i == 2) {
-                    i(2);
-                } else if (i == 8) {
-                    ((ph8) this.b.b).y2();
-                }
-            }
-        }
-    }
-
-    public final void h(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.a.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+        ej6.j("The scheme part is empty.");
+        return null;
     }
 }

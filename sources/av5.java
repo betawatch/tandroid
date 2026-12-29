@@ -1,89 +1,164 @@
 // default package
 
+import j$.lang.Iterable$-CC;
+import j$.util.Collection;
+import j$.util.Spliterator;
+import j$.util.Spliterators;
+import j$.util.stream.Stream;
 import java.io.Serializable;
+import java.util.AbstractCollection;
+import java.util.Arrays;
+import java.util.Spliterator;
+import java.util.function.Consumer;
+import java.util.function.IntFunction;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class av5 implements Serializable {
-    public static final av5 c = new av5(new int[0], 0);
-    public final int[] a;
-    public final int b;
+public abstract class av5 extends AbstractCollection implements Serializable, Collection {
+    public static final Object[] a = new Object[0];
 
-    public av5(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public static av5 c(int... iArr) {
-        evh.e("the total number of elements must fit in an int", iArr.length <= 2147483646);
-        int length = iArr.length + 1;
-        int[] iArr2 = new int[length];
-        iArr2[0] = 0;
-        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
-        return new av5(iArr2, length);
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean addAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
     }
 
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.b) {
-                i2 = -1;
-                break;
-            }
-            if (this.a[i2] == i) {
-                break;
-            }
-            i2++;
+    public fv5 c() {
+        if (isEmpty()) {
+            yr4 yr4Var = fv5.b;
+            return gj9.e;
         }
-        return i2 >= 0;
+        Object[] array = toArray(a);
+        yr4 yr4Var2 = fv5.b;
+        return fv5.o(array.length, array);
     }
 
-    public final int b(int i) {
-        evh.j(i, this.b);
-        return this.a[i];
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final void clear() {
+        throw new UnsupportedOperationException();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof av5) {
-            av5 av5Var = (av5) obj;
-            int i = av5Var.b;
-            int i2 = this.b;
-            if (i2 == i) {
-                for (int i3 = 0; i3 < i2; i3++) {
-                    if (b(i3) == av5Var.b(i3)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public boolean contains(Object obj) {
+        return ((mj9) this).e.b(obj) > 0;
     }
 
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + this.a[i2];
+    @Override // java.lang.Iterable, j$.util.Collection
+    public final /* synthetic */ void forEach(Consumer consumer) {
+        Iterable$-CC.$default$forEach(this, consumer);
+    }
+
+    public int g(int i, Object[] objArr) {
+        s8f it = iterator();
+        while (it.hasNext()) {
+            objArr[i] = it.next();
+            i++;
         }
         return i;
     }
 
-    public final String toString() {
-        int i = this.b;
-        if (i == 0) {
-            return "[]";
+    public Object[] h() {
+        return null;
+    }
+
+    public int k() {
+        throw new UnsupportedOperationException();
+    }
+
+    public int l() {
+        throw new UnsupportedOperationException();
+    }
+
+    public abstract boolean m();
+
+    /* renamed from: n */
+    public abstract s8f iterator();
+
+    @Override // java.util.Collection
+    public final /* synthetic */ Stream parallelStream() {
+        return Stream.Wrapper.convert(parallelStream());
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean removeAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ boolean removeIf(Predicate predicate) {
+        return Collection.-CC.$default$removeIf(this, predicate);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final boolean retainAll(java.util.Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Collection, java.lang.Iterable
+    public final /* synthetic */ Spliterator spliterator() {
+        return Spliterator.Wrapper.convert(spliterator());
+    }
+
+    @Override // java.util.Collection
+    public final /* synthetic */ java.util.stream.Stream stream() {
+        return Stream.Wrapper.convert(stream());
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        objArr.getClass();
+        int size = size();
+        if (objArr.length < size) {
+            Object[] h = h();
+            if (h != null) {
+                return Arrays.copyOfRange(h, l(), k(), objArr.getClass());
+            }
+            if (objArr.length != 0) {
+                objArr = Arrays.copyOf(objArr, 0);
+            }
+            objArr = Arrays.copyOf(objArr, size);
+        } else if (objArr.length > size) {
+            objArr[size] = null;
         }
-        StringBuilder sb = new StringBuilder(i * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        for (int i2 = 1; i2 < i; i2++) {
-            sb.append(", ");
-            sb.append(iArr[i2]);
-        }
-        sb.append(']');
-        return sb.toString();
+        g(0, objArr);
+        return objArr;
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
+        return Collection.-CC.$default$parallelStream(this);
+    }
+
+    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection
+    public final j$.util.Spliterator spliterator() {
+        return Spliterators.spliterator(this, 1296);
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ j$.util.stream.Stream stream() {
+        return Collection.-CC.$default$stream(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final Object[] toArray() {
+        return toArray(a);
+    }
+
+    @Override // java.util.Collection, j$.util.Collection
+    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
+        Object[] array;
+        array = toArray((Object[]) intFunction.apply(0));
+        return array;
     }
 }

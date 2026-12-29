@@ -1,30 +1,39 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class x34 extends ub6 {
-    public final /* synthetic */ int r;
+public final class x34 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ u54 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x34(Context context, int i) {
-        super(context);
-        this.r = i;
+    public /* synthetic */ x34(u54 u54Var, boolean z, byte b) {
+        this.a = b;
+        this.c = u54Var;
+        this.b = z;
     }
 
-    @Override // ub6
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return super.i(i, i2, i3, i4, i5) + this.r;
-    }
-
-    @Override // ub6
-    public final int m(int i) {
-        return super.m(i) << 4;
-    }
-
-    @Override // ub6
-    public final int p() {
-        return -1;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        u54 u54Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    u54Var.y.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    u54Var.H.setVisibility(4);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,53 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class cbh extends c4 {
-    public static final Parcelable.Creator<cbh> CREATOR = new u0h((byte) 13);
-    public final String a;
-    public final String b;
-    public final int c;
-    public final boolean d;
+public final class cbh implements s08 {
+    public static final cbh a = new cbh();
 
-    public cbh(int i, String str, String str2, boolean z) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = z;
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof cbh) {
-            return ((cbh) obj).a.equals(this.a);
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder n = emb.n("Node{", this.b, ", id=", this.a, ", hops=");
-        n.append(this.c);
-        n.append(", isNearby=");
-        n.append(this.d);
-        n.append("}");
-        return n.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 2, this.a);
-        wwh.l(parcel, 3, this.b);
-        wwh.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        wwh.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        wwh.s(parcel, r);
+        throw null;
     }
 }

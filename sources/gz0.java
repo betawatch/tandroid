@@ -6,9 +6,9 @@ import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class gz0 extends View implements tie {
+public final class gz0 extends View implements rle {
     public final /* synthetic */ iz0 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -28,14 +28,14 @@ public final class gz0 extends View implements tie {
         setTranslationY(nm.n);
     }
 
-    @Override // tie
+    @Override // rle
     public final void updateColors() {
         iz0 iz0Var = this.a;
         Paint paint = iz0Var.d;
         try {
             uz0 uz0Var = iz0Var.a;
             if (uz0Var != null) {
-                int e = uz0Var.e(aje.v0(null, aje.U6, false));
+                int e = uz0Var.e(yle.v0(null, yle.U6, false));
                 if (paint.getColor() != e) {
                     paint.setColor(e);
                     invalidate();
@@ -44,11 +44,11 @@ public final class gz0 extends View implements tie {
                 }
             }
         } catch (Exception e2) {
-            tg4.g(e2, true);
+            ug4.g(e2, true);
         }
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
     }
 }

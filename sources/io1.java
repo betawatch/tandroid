@@ -1,109 +1,264 @@
 // default package
 
-import android.content.DialogInterface;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class io1 implements Runnable {
+public final /* synthetic */ class io1 implements RequestDelegate {
     public final /* synthetic */ byte a;
     public final /* synthetic */ yv1 b;
-    public final /* synthetic */ ze[] c;
-    public final /* synthetic */ int d;
 
-    public /* synthetic */ io1(yv1 yv1Var, ze[] zeVarArr, int i, byte b) {
+    public /* synthetic */ io1(yv1 yv1Var, byte b) {
         this.a = b;
         this.b = yv1Var;
-        this.c = zeVarArr;
-        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        final int i = this.d;
-        ze[] zeVarArr = this.c;
-        final yv1 yv1Var = this.b;
         final byte b2 = 0;
+        final yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                ze zeVar = zeVarArr[0];
-                if (zeVar != null) {
-                    final byte b3 = 1;
-                    zeVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ro1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b3;
-                            int i2 = i;
-                            yv1 yv1Var2 = yv1Var;
-                            switch (b4) {
-                                case 0:
-                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
+                final byte b3 = 1;
+                nm.h3(new Runnable() { // from class: lp1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z = false;
+                        switch (b3) {
+                            case 0:
+                                yv1 yv1Var2 = yv1Var;
+                                TLObject tLObject2 = tLObject;
+                                yv1Var2.L5 = 0;
+                                if (tLObject2 == null && yv1Var2.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yv1Var2.Na, yv1Var2.getParentActivity());
+                                    alertDialog$Builder.a.V = fj6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.X = fj6.M0(2131751194, null);
+                                    alertDialog$Builder.j(fj6.M0(2131747363, null), null);
+                                    yv1Var2.showDialog(alertDialog$Builder.a);
+                                    ts1 ts1Var = yv1Var2.e0;
+                                    if (ts1Var != null) {
+                                        ts1Var.T1(null, null, false);
+                                        yv1Var2.M7(true);
+                                        break;
+                                    }
+                                }
+                                break;
+                            case 1:
+                                yv1 yv1Var3 = yv1Var;
+                                TLObject tLObject3 = tLObject;
+                                if (tLObject3 != null) {
+                                    t2c t2cVar = (t2c) tLObject3;
+                                    try {
+                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", t2cVar.link));
+                                        if (v41.a(yv1Var3)) {
+                                            v41 b0 = v41.b0(yv1Var3);
+                                            if (!yv1Var3.u8() && t2cVar.link.contains("/c/")) {
+                                                z = true;
+                                            }
+                                            b0.k(z).j();
+                                            break;
+                                        }
+                                    } catch (Exception e) {
+                                        ug4.g(e, true);
+                                        return;
+                                    }
+                                }
+                                break;
+                            case 2:
+                                yv1Var.E8(tLObject);
+                                break;
+                            default:
+                                yv1Var.y9(tLObject);
+                                break;
                         }
-                    });
-                    yv1Var.showDialog(zeVarArr[0]);
-                    break;
-                }
+                    }
+                });
                 break;
             case 1:
-                ze zeVar2 = zeVarArr[0];
-                if (zeVar2 != null) {
-                    zeVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ro1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b4 = b2;
-                            int i2 = i;
-                            yv1 yv1Var2 = yv1Var;
-                            switch (b4) {
-                                case 0:
-                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
+                nm.h3(new Runnable() { // from class: lp1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z = false;
+                        switch (b2) {
+                            case 0:
+                                yv1 yv1Var2 = yv1Var;
+                                TLObject tLObject2 = tLObject;
+                                yv1Var2.L5 = 0;
+                                if (tLObject2 == null && yv1Var2.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yv1Var2.Na, yv1Var2.getParentActivity());
+                                    alertDialog$Builder.a.V = fj6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.X = fj6.M0(2131751194, null);
+                                    alertDialog$Builder.j(fj6.M0(2131747363, null), null);
+                                    yv1Var2.showDialog(alertDialog$Builder.a);
+                                    ts1 ts1Var = yv1Var2.e0;
+                                    if (ts1Var != null) {
+                                        ts1Var.T1(null, null, false);
+                                        yv1Var2.M7(true);
+                                        break;
+                                    }
+                                }
+                                break;
+                            case 1:
+                                yv1 yv1Var3 = yv1Var;
+                                TLObject tLObject3 = tLObject;
+                                if (tLObject3 != null) {
+                                    t2c t2cVar = (t2c) tLObject3;
+                                    try {
+                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", t2cVar.link));
+                                        if (v41.a(yv1Var3)) {
+                                            v41 b0 = v41.b0(yv1Var3);
+                                            if (!yv1Var3.u8() && t2cVar.link.contains("/c/")) {
+                                                z = true;
+                                            }
+                                            b0.k(z).j();
+                                            break;
+                                        }
+                                    } catch (Exception e) {
+                                        ug4.g(e, true);
+                                        return;
+                                    }
+                                }
+                                break;
+                            case 2:
+                                yv1Var.E8(tLObject);
+                                break;
+                            default:
+                                yv1Var.y9(tLObject);
+                                break;
                         }
-                    });
-                    yv1Var.showDialog(zeVarArr[0]);
+                    }
+                });
+                break;
+            case 2:
+                if (tL_error == null) {
+                    yv1Var.getMessagesController().d4((y1d) tLObject, false);
+                    break;
+                } else {
+                    yv1Var.getClass();
                     break;
                 }
+            case 3:
+                final byte b4 = 2;
+                nm.h3(new Runnable() { // from class: lp1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z = false;
+                        switch (b4) {
+                            case 0:
+                                yv1 yv1Var2 = yv1Var;
+                                TLObject tLObject2 = tLObject;
+                                yv1Var2.L5 = 0;
+                                if (tLObject2 == null && yv1Var2.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yv1Var2.Na, yv1Var2.getParentActivity());
+                                    alertDialog$Builder.a.V = fj6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.X = fj6.M0(2131751194, null);
+                                    alertDialog$Builder.j(fj6.M0(2131747363, null), null);
+                                    yv1Var2.showDialog(alertDialog$Builder.a);
+                                    ts1 ts1Var = yv1Var2.e0;
+                                    if (ts1Var != null) {
+                                        ts1Var.T1(null, null, false);
+                                        yv1Var2.M7(true);
+                                        break;
+                                    }
+                                }
+                                break;
+                            case 1:
+                                yv1 yv1Var3 = yv1Var;
+                                TLObject tLObject3 = tLObject;
+                                if (tLObject3 != null) {
+                                    t2c t2cVar = (t2c) tLObject3;
+                                    try {
+                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", t2cVar.link));
+                                        if (v41.a(yv1Var3)) {
+                                            v41 b0 = v41.b0(yv1Var3);
+                                            if (!yv1Var3.u8() && t2cVar.link.contains("/c/")) {
+                                                z = true;
+                                            }
+                                            b0.k(z).j();
+                                            break;
+                                        }
+                                    } catch (Exception e) {
+                                        ug4.g(e, true);
+                                        return;
+                                    }
+                                }
+                                break;
+                            case 2:
+                                yv1Var.E8(tLObject);
+                                break;
+                            default:
+                                yv1Var.y9(tLObject);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 4:
+                yv1Var.O8(tLObject);
                 break;
             default:
-                ze zeVar3 = zeVarArr[0];
-                if (zeVar3 != null) {
-                    final byte b4 = 2;
-                    zeVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ro1
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            byte b42 = b4;
-                            int i2 = i;
-                            yv1 yv1Var2 = yv1Var;
-                            switch (b42) {
-                                case 0:
-                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                case 1:
-                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                                default:
-                                    yv1Var2.getConnectionsManager().cancelRequest(i2, true);
-                                    break;
-                            }
+                final byte b5 = 3;
+                nm.h3(new Runnable() { // from class: lp1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z = false;
+                        switch (b5) {
+                            case 0:
+                                yv1 yv1Var2 = yv1Var;
+                                TLObject tLObject2 = tLObject;
+                                yv1Var2.L5 = 0;
+                                if (tLObject2 == null && yv1Var2.getParentActivity() != null) {
+                                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yv1Var2.Na, yv1Var2.getParentActivity());
+                                    alertDialog$Builder.a.V = fj6.M0(R.string.AppName, null);
+                                    alertDialog$Builder.a.X = fj6.M0(2131751194, null);
+                                    alertDialog$Builder.j(fj6.M0(2131747363, null), null);
+                                    yv1Var2.showDialog(alertDialog$Builder.a);
+                                    ts1 ts1Var = yv1Var2.e0;
+                                    if (ts1Var != null) {
+                                        ts1Var.T1(null, null, false);
+                                        yv1Var2.M7(true);
+                                        break;
+                                    }
+                                }
+                                break;
+                            case 1:
+                                yv1 yv1Var3 = yv1Var;
+                                TLObject tLObject3 = tLObject;
+                                if (tLObject3 != null) {
+                                    t2c t2cVar = (t2c) tLObject3;
+                                    try {
+                                        ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", t2cVar.link));
+                                        if (v41.a(yv1Var3)) {
+                                            v41 b0 = v41.b0(yv1Var3);
+                                            if (!yv1Var3.u8() && t2cVar.link.contains("/c/")) {
+                                                z = true;
+                                            }
+                                            b0.k(z).j();
+                                            break;
+                                        }
+                                    } catch (Exception e) {
+                                        ug4.g(e, true);
+                                        return;
+                                    }
+                                }
+                                break;
+                            case 2:
+                                yv1Var.E8(tLObject);
+                                break;
+                            default:
+                                yv1Var.y9(tLObject);
+                                break;
                         }
-                    });
-                    yv1Var.showDialog(zeVarArr[0]);
-                    break;
-                }
+                    }
+                });
                 break;
         }
     }

@@ -3,41 +3,41 @@
 import android.os.Bundle;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class v9 implements aa6 {
+public final class v9 implements ea6 {
     public final /* synthetic */ String a;
     public final /* synthetic */ s9 b;
     public final /* synthetic */ u9 c;
-    public final /* synthetic */ fs2 d;
+    public final /* synthetic */ gs2 d;
 
-    public v9(fs2 fs2Var, String str, s9 s9Var, u9 u9Var) {
-        this.d = fs2Var;
+    public v9(gs2 gs2Var, String str, s9 s9Var, u9 u9Var) {
+        this.d = gs2Var;
         this.a = str;
         this.b = s9Var;
         this.c = u9Var;
     }
 
-    @Override // aa6
-    public final void b(da6 da6Var, t96 t96Var) {
-        boolean equals = t96.ON_START.equals(t96Var);
+    @Override // ea6
+    public final void b(ha6 ha6Var, x96 x96Var) {
+        boolean equals = x96.ON_START.equals(x96Var);
         String str = this.a;
-        fs2 fs2Var = this.d;
+        gs2 gs2Var = this.d;
         if (!equals) {
-            if (t96.ON_STOP.equals(t96Var)) {
-                fs2Var.e.remove(str);
+            if (x96.ON_STOP.equals(x96Var)) {
+                gs2Var.e.remove(str);
                 return;
             } else {
-                if (t96.ON_DESTROY.equals(t96Var)) {
-                    fs2Var.e(str);
+                if (x96.ON_DESTROY.equals(x96Var)) {
+                    gs2Var.e(str);
                     return;
                 }
                 return;
             }
         }
-        HashMap hashMap = fs2Var.e;
-        Bundle bundle = fs2Var.g;
-        HashMap hashMap2 = fs2Var.f;
+        HashMap hashMap = gs2Var.e;
+        Bundle bundle = gs2Var.g;
+        HashMap hashMap2 = gs2Var.f;
         s9 s9Var = this.b;
         u9 u9Var = this.c;
         hashMap.put(str, new x9(s9Var, u9Var));

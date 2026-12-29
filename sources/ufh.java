@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ufh implements mz7 {
-    public static final ufh a = new ufh();
+public final class ufh extends lgh {
+    public final int d;
+    public final int e;
 
-    static {
-        fhg.l(fhg.i(qmg.class, new ilg(1)));
+    public ufh(byte[] bArr, int i, int i2) {
+        super(bArr);
+        lgh.n(i, i + i2, bArr.length);
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // lgh
+    public final byte c(int i) {
+        int i2 = this.e;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.d + i];
         }
-        throw null;
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(mob.j(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(h50.h(i, i2, "Index > length: ", ", "));
+    }
+
+    @Override // lgh
+    public final byte g(int i) {
+        return this.b[this.d + i];
+    }
+
+    @Override // lgh
+    public final int h() {
+        return this.d;
+    }
+
+    @Override // lgh
+    public final int k() {
+        return this.e;
+    }
+
+    @Override // lgh
+    public final void l(int i, byte[] bArr) {
+        System.arraycopy(this.b, this.d, bArr, 0, i);
     }
 }

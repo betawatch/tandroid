@@ -1,593 +1,101 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.ActionProvider;
-import android.view.ContextMenu;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.KeyEvent;
-import android.view.LayoutInflater;
-import android.view.MenuItem;
-import android.view.SubMenu;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class n87 implements ynb {
-    public o87 A;
-    public MenuItem.OnActionExpandListener B;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public CharSequence e;
-    public CharSequence f;
-    public Intent g;
-    public char h;
-    public char j;
-    public Drawable l;
-    public final j87 n;
-    public fmb o;
-    public MenuItem.OnMenuItemClickListener p;
-    public CharSequence q;
-    public CharSequence r;
-    public int y;
-    public View z;
-    public int i = TLObject.FLAG_12;
-    public int k = TLObject.FLAG_12;
-    public int m = 0;
-    public ColorStateList s = null;
-    public PorterDuff.Mode t = null;
-    public boolean u = false;
-    public boolean v = false;
-    public boolean w = false;
-    public int x = 16;
-    public boolean C = false;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class n87 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    public n87(j87 j87Var, int i, int i2, int i3, int i4, CharSequence charSequence, int i5) {
-        this.n = j87Var;
-        this.a = i2;
-        this.b = i;
-        this.c = i3;
-        this.d = i4;
-        this.e = charSequence;
-        this.y = i5;
+    public /* synthetic */ n87(KeyEvent.Callback callback, boolean z, float f, byte b) {
+        this.a = b;
+        this.d = callback;
+        this.b = z;
+        this.c = f;
     }
 
-    public static void c(int i, int i2, String str, StringBuilder sb) {
-        if ((i & i2) == i2) {
-            sb.append(str);
-        }
-    }
-
-    @Override // ynb
-    public final ynb a(o87 o87Var) {
-        this.z = null;
-        this.A = o87Var;
-        this.n.p(true);
-        o87 o87Var2 = this.A;
-        if (o87Var2 != null) {
-            o87Var2.b = new ae3((Object) this, (byte) 24);
-            o87Var2.a.setVisibilityListener(o87Var2);
-        }
-        return this;
-    }
-
-    @Override // ynb
-    public final o87 b() {
-        return this.A;
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean collapseActionView() {
-        if ((this.y & 8) == 0) {
-            return false;
-        }
-        if (this.z == null) {
-            return true;
-        }
-        MenuItem.OnActionExpandListener onActionExpandListener = this.B;
-        if (onActionExpandListener == null || onActionExpandListener.onMenuItemActionCollapse(this)) {
-            return this.n.d(this);
-        }
-        return false;
-    }
-
-    public final Drawable d(Drawable drawable) {
-        if (drawable != null && this.w && (this.u || this.v)) {
-            drawable = drawable.mutate();
-            if (this.u) {
-                drawable.setTintList(this.s);
-            }
-            if (this.v) {
-                drawable.setTintMode(this.t);
-            }
-            this.w = false;
-        }
-        return drawable;
-    }
-
-    public final boolean e() {
-        o87 o87Var;
-        if ((this.y & 8) != 0) {
-            View view = this.z;
-            if (view == null && (o87Var = this.A) != null) {
-                view = o87Var.a.onCreateActionView(this);
-                this.z = view;
-            }
-            if (view != null) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean expandActionView() {
-        if (!e()) {
-            return false;
-        }
-        MenuItem.OnActionExpandListener onActionExpandListener = this.B;
-        if (onActionExpandListener == null || onActionExpandListener.onMenuItemActionExpand(this)) {
-            return this.n.f(this);
-        }
-        return false;
-    }
-
-    public final void f(boolean z) {
-        int i = this.x;
-        if (z) {
-            this.x = i | 32;
-        } else {
-            this.x = i & (-33);
-        }
-    }
-
-    @Override // android.view.MenuItem
-    public final ActionProvider getActionProvider() {
-        throw new UnsupportedOperationException("This is not supported, use MenuItemCompat.getActionProvider()");
-    }
-
-    @Override // android.view.MenuItem
-    public final View getActionView() {
-        View view = this.z;
-        if (view != null) {
-            return view;
-        }
-        o87 o87Var = this.A;
-        if (o87Var == null) {
-            return null;
-        }
-        View onCreateActionView = o87Var.a.onCreateActionView(this);
-        this.z = onCreateActionView;
-        return onCreateActionView;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final int getAlphabeticModifiers() {
-        return this.k;
-    }
-
-    @Override // android.view.MenuItem
-    public final char getAlphabeticShortcut() {
-        return this.j;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final CharSequence getContentDescription() {
-        return this.q;
-    }
-
-    @Override // android.view.MenuItem
-    public final int getGroupId() {
-        return this.b;
-    }
-
-    @Override // android.view.MenuItem
-    public final Drawable getIcon() {
-        Drawable drawable = this.l;
-        if (drawable != null) {
-            return d(drawable);
-        }
-        int i = this.m;
-        if (i == 0) {
-            return null;
-        }
-        Drawable a = ypg.a(this.n.a, i);
-        this.m = 0;
-        this.l = a;
-        return d(a);
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final ColorStateList getIconTintList() {
-        return this.s;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final PorterDuff.Mode getIconTintMode() {
-        return this.t;
-    }
-
-    @Override // android.view.MenuItem
-    public final Intent getIntent() {
-        return this.g;
-    }
-
-    @Override // android.view.MenuItem
-    public final int getItemId() {
-        return this.a;
-    }
-
-    @Override // android.view.MenuItem
-    public final ContextMenu.ContextMenuInfo getMenuInfo() {
-        return null;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final int getNumericModifiers() {
-        return this.i;
-    }
-
-    @Override // android.view.MenuItem
-    public final char getNumericShortcut() {
-        return this.h;
-    }
-
-    @Override // android.view.MenuItem
-    public final int getOrder() {
-        return this.c;
-    }
-
-    @Override // android.view.MenuItem
-    public final SubMenu getSubMenu() {
-        return this.o;
-    }
-
-    @Override // android.view.MenuItem
-    public final CharSequence getTitle() {
-        return this.e;
-    }
-
-    @Override // android.view.MenuItem
-    public final CharSequence getTitleCondensed() {
-        CharSequence charSequence = this.f;
-        return charSequence != null ? charSequence : this.e;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final CharSequence getTooltipText() {
-        return this.r;
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean hasSubMenu() {
-        return this.o != null;
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean isActionViewExpanded() {
-        return this.C;
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean isCheckable() {
-        return (this.x & 1) == 1;
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean isChecked() {
-        return (this.x & 2) == 2;
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean isEnabled() {
-        return (this.x & 16) != 0;
-    }
-
-    @Override // android.view.MenuItem
-    public final boolean isVisible() {
-        o87 o87Var = this.A;
-        return (o87Var == null || !o87Var.a.overridesItemVisibility()) ? (this.x & 8) == 0 : (this.x & 8) == 0 && this.A.a.isVisible();
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setActionProvider(ActionProvider actionProvider) {
-        throw new UnsupportedOperationException("This is not supported, use MenuItemCompat.setActionProvider()");
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setActionView(int i) {
-        int i2;
-        j87 j87Var = this.n;
-        Context context = j87Var.a;
-        View inflate = LayoutInflater.from(context).inflate(i, (ViewGroup) new LinearLayout(context), false);
-        this.z = inflate;
-        this.A = null;
-        if (inflate != null && inflate.getId() == -1 && (i2 = this.a) > 0) {
-            inflate.setId(i2);
-        }
-        j87Var.k = true;
-        j87Var.p(true);
-        return this;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final MenuItem setAlphabeticShortcut(char c, int i) {
-        if (this.j == c && this.k == i) {
-            return this;
-        }
-        this.j = Character.toLowerCase(c);
-        this.k = KeyEvent.normalizeMetaState(i);
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setCheckable(boolean z) {
-        int i = this.x;
-        int i2 = (i & (-2)) | (z ? 1 : 0);
-        this.x = i2;
-        if (i != i2) {
-            this.n.p(false);
-        }
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setChecked(boolean z) {
-        int i = this.x;
-        int i2 = i & 4;
-        j87 j87Var = this.n;
-        if (i2 == 0) {
-            int i3 = (i & (-3)) | (z ? 2 : 0);
-            this.x = i3;
-            if (i != i3) {
-                j87Var.p(false);
-            }
-            return this;
-        }
-        ArrayList arrayList = j87Var.f;
-        int size = arrayList.size();
-        j87Var.w();
-        for (int i4 = 0; i4 < size; i4++) {
-            n87 n87Var = (n87) arrayList.get(i4);
-            if (n87Var.b == this.b && (n87Var.x & 4) != 0 && n87Var.isCheckable()) {
-                boolean z2 = n87Var == this;
-                int i5 = n87Var.x;
-                int i6 = (i5 & (-3)) | (z2 ? 2 : 0);
-                n87Var.x = i6;
-                if (i5 != i6) {
-                    n87Var.n.p(false);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (!z) {
+                    super/*android.app.Dialog*/.dismiss();
+                    break;
                 }
-            }
+                break;
+            default:
+                w4a w4aVar = (w4a) callback;
+                mme mmeVar = w4aVar.e;
+                w4aVar.l0 = null;
+                w4aVar.m0 = z ? 1.0f : 0.0f;
+                for (int i = 0; i < mmeVar.getChildCount(); i++) {
+                    mmeVar.getChildAt(i).invalidate();
+                }
+                mmeVar.invalidate();
+                w4aVar.p();
+                if (!z) {
+                    float childCount = w4aVar.o0 * mmeVar.getChildCount();
+                    float scrollX = w4aVar.getScrollX();
+                    float f = this.c;
+                    float childCount2 = (scrollX + f) / (w4aVar.n0 * mmeVar.getChildCount());
+                    float measuredWidth = (childCount - w4aVar.getMeasuredWidth()) / childCount;
+                    if (childCount2 > measuredWidth) {
+                        f = 0.0f;
+                        childCount2 = measuredWidth;
+                    }
+                    float f2 = childCount * childCount2;
+                    if (f2 - f < 0.0f) {
+                        f2 = f;
+                    }
+                    w4aVar.p0 = (w4aVar.getScrollX() + f) - f2;
+                    int i2 = (int) (f2 - f);
+                    w4aVar.q0 = i2;
+                    if (i2 < 0) {
+                        w4aVar.q0 = 0;
+                    }
+                    for (int i3 = 0; i3 < mmeVar.getChildCount(); i3++) {
+                        View childAt = mmeVar.getChildAt(i3);
+                        if (childAt instanceof pdb) {
+                            ((pdb) childAt).setExpanded(false);
+                        }
+                        childAt.getLayoutParams().width = nm.M(33.0f);
+                    }
+                    w4aVar.k0 = false;
+                    w4aVar.getLayoutParams().height = nm.M(36.0f);
+                    mmeVar.requestLayout();
+                    break;
+                }
+                break;
         }
-        j87Var.v();
-        return this;
     }
 
-    @Override // ynb, android.view.MenuItem
-    public final ynb setContentDescription(CharSequence charSequence) {
-        this.q = charSequence;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setEnabled(boolean z) {
-        int i = this.x;
-        if (z) {
-            this.x = i | 16;
-        } else {
-            this.x = i & (-17);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                super.onAnimationStart(animator);
+                o87 o87Var = ((p87) this.d).H;
+                o87Var.setVisibility(0);
+                if (this.b) {
+                    float f = this.c;
+                    o87Var.setScaleX(f);
+                    o87Var.setScaleY(f);
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setIcon(int i) {
-        this.l = null;
-        this.m = i;
-        this.w = true;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final MenuItem setIconTintList(ColorStateList colorStateList) {
-        this.s = colorStateList;
-        this.u = true;
-        this.w = true;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
-        this.t = mode;
-        this.v = true;
-        this.w = true;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setIntent(Intent intent) {
-        this.g = intent;
-        return this;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final MenuItem setNumericShortcut(char c, int i) {
-        if (this.h == c && this.i == i) {
-            return this;
-        }
-        this.h = c;
-        this.i = KeyEvent.normalizeMetaState(i);
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
-        this.B = onActionExpandListener;
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.p = onMenuItemClickListener;
-        return this;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final MenuItem setShortcut(char c, char c2, int i, int i2) {
-        this.h = c;
-        this.i = KeyEvent.normalizeMetaState(i);
-        this.j = Character.toLowerCase(c2);
-        this.k = KeyEvent.normalizeMetaState(i2);
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final void setShowAsAction(int i) {
-        int i2 = i & 3;
-        if (i2 != 0 && i2 != 1 && i2 != 2) {
-            ji6.l("SHOW_AS_ACTION_ALWAYS, SHOW_AS_ACTION_IF_ROOM, and SHOW_AS_ACTION_NEVER are mutually exclusive.");
-            return;
-        }
-        this.y = i;
-        j87 j87Var = this.n;
-        j87Var.k = true;
-        j87Var.p(true);
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setShowAsActionFlags(int i) {
-        setShowAsAction(i);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setTitle(CharSequence charSequence) {
-        this.e = charSequence;
-        this.n.p(false);
-        fmb fmbVar = this.o;
-        if (fmbVar != null) {
-            fmbVar.setHeaderTitle(charSequence);
-        }
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setTitleCondensed(CharSequence charSequence) {
-        this.f = charSequence;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // ynb, android.view.MenuItem
-    public final ynb setTooltipText(CharSequence charSequence) {
-        this.r = charSequence;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setVisible(boolean z) {
-        int i = this.x;
-        int i2 = (i & (-9)) | (z ? 0 : 8);
-        this.x = i2;
-        if (i != i2) {
-            j87 j87Var = this.n;
-            j87Var.h = true;
-            j87Var.p(true);
-        }
-        return this;
-    }
-
-    public final String toString() {
-        CharSequence charSequence = this.e;
-        if (charSequence != null) {
-            return charSequence.toString();
-        }
-        return null;
-    }
-
-    @Override // android.view.MenuItem
-    public final /* bridge */ /* synthetic */ MenuItem setContentDescription(CharSequence charSequence) {
-        setContentDescription(charSequence);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final /* bridge */ /* synthetic */ MenuItem setTooltipText(CharSequence charSequence) {
-        setTooltipText(charSequence);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setIcon(Drawable drawable) {
-        this.m = 0;
-        this.l = drawable;
-        this.w = true;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setTitle(int i) {
-        setTitle(this.n.a.getString(i));
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setNumericShortcut(char c) {
-        if (this.h == c) {
-            return this;
-        }
-        this.h = c;
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setShortcut(char c, char c2) {
-        this.h = c;
-        this.j = Character.toLowerCase(c2);
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setAlphabeticShortcut(char c) {
-        if (this.j == c) {
-            return this;
-        }
-        this.j = Character.toLowerCase(c);
-        this.n.p(false);
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setActionView(View view) {
-        int i;
-        this.z = view;
-        this.A = null;
-        if (view != null && view.getId() == -1 && (i = this.a) > 0) {
-            view.setId(i);
-        }
-        j87 j87Var = this.n;
-        j87Var.k = true;
-        j87Var.p(true);
-        return this;
     }
 }

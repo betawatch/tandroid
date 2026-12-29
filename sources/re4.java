@@ -1,32 +1,22 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class re4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tg b;
-
-    public /* synthetic */ re4(tg tgVar, byte b) {
-        this.a = b;
-        this.b = tgVar;
+public final class re4 implements ct4 {
+    @Override // ct4
+    public final void a() {
+        ve4.b = SystemClock.elapsedRealtime();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tg tgVar = this.b;
-        switch (b) {
-            case 0:
-                ((af4) tgVar.c).a(tgVar.b, -4, (ArrayList) tgVar.d);
-                break;
-            case 1:
-                ((af4) tgVar.c).a(tgVar.b, -3, (ArrayList) tgVar.d);
-                break;
-            default:
-                ((af4) tgVar.c).a(tgVar.b, -4, (ArrayList) tgVar.d);
-                break;
+    @Override // ct4
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = ve4.b;
+        if (j != 0 && elapsedRealtime - j > 300000) {
+            ve4.c = elapsedRealtime;
         }
+        ve4.b = 0L;
     }
 }

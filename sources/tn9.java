@@ -1,46 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class tn9 extends View implements tie {
-    public final wie a;
-    public final Paint b;
-    public nm0 c;
-
-    public tn9(Context context, wie wieVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = wieVar;
-        updateColors();
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.ol));
-    }
-
-    public nm0 getRow() {
-        return this.c;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, nm.M(6.0f), getMeasuredWidth(), nm.M(6.0f) + 1, this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(6.0f) + 1);
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        this.b.setColor(aje.u0(aje.ol, this.a));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class tn9 {
+    public static void a(LongSparseArray longSparseArray) {
+        longSparseArray.clear();
     }
 }

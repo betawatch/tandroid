@@ -4,7 +4,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hy0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -22,13 +22,13 @@ public final /* synthetic */ class hy0 implements RequestDelegate {
         switch (b) {
             case 0:
                 ny0 ny0Var = iy0Var.d;
-                if (tLObject instanceof jzc) {
-                    gj7.w1(ny0Var.L).f4((jzc) tLObject, false);
+                if (tLObject instanceof d2d) {
+                    mk7.w1(ny0Var.L).d4((d2d) tLObject, false);
                 }
                 nm.h3(new mx0(ny0Var, (byte) 16));
                 break;
             default:
-                nm.h3(new fx0(iy0Var, tLObject, tL_error, (byte) 1));
+                nm.h3(new kw0(iy0Var, tLObject, tL_error, (byte) 2));
                 break;
         }
     }

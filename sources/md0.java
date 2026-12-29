@@ -4,9 +4,9 @@ import android.app.Activity;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class md0 extends kf9 {
+public final class md0 extends ch9 {
     public final ArrayList i3;
     public final int j3;
     public int k3;
@@ -21,11 +21,11 @@ public final class md0 extends kf9 {
         byte b2;
         this.n3 = qd0Var;
         this.i3 = new ArrayList();
-        this.j3 = yv7.d3;
+        this.j3 = ex7.d3;
         this.k3 = -1;
-        tb6 tb6Var = new tb6();
-        tb6Var.i1(0);
-        setLayoutManager(tb6Var);
+        xb6 xb6Var = new xb6();
+        xb6Var.i1(0);
+        setLayoutManager(xb6Var);
         int i = 0;
         while (true) {
             b = 7;
@@ -87,7 +87,7 @@ public final class md0 extends kf9 {
         this.l3.f();
     }
 
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = View.MeasureSpec.getSize(i) / this.l3.b();
         qd0 qd0Var = this.n3;

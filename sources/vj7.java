@@ -1,147 +1,271 @@
 // default package
 
-import android.util.Pair;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vj7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xl7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ String e;
+public final class vj7 {
+    public final long a;
+    public boolean e;
+    public final /* synthetic */ mk7 h;
+    public final ArrayList b = new ArrayList();
+    public boolean c = true;
+    public boolean d = false;
+    public int f = -1;
+    public int g = -1;
 
-    public /* synthetic */ vj7(xl7 xl7Var, long j, long j2, String str, byte b) {
-        this.a = b;
-        this.b = xl7Var;
-        this.c = j;
-        this.d = j2;
-        this.e = str;
+    public vj7(mk7 mk7Var, long j) {
+        this.h = mk7Var;
+        this.a = j;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0122, code lost:
-    
-        if (r12 != 0) goto L33;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v9 */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        long j;
-        SQLiteCursor sQLiteCursor;
-        long j2;
-        ?? r5 = 0;
-        switch (this.a) {
-            case 0:
-                xl7 xl7Var = this.b;
-                long j3 = this.c;
-                long j4 = this.d;
-                String str = this.e;
-                ArrayList arrayList = new ArrayList();
-                SQLiteCursor sQLiteCursor2 = 0;
-                sQLiteCursor2 = 0;
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = xl7Var.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = " + j3 + " ORDER BY date DESC LIMIT 20", new Object[0]);
-                        while (sQLiteCursor2.next()) {
-                            try {
-                                int intValue = sQLiteCursor2.intValue(r5);
-                                NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(1);
-                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r5), r5);
-                                if (TLdeserialize != null) {
-                                    j2 = j3;
-                                    try {
-                                        TLdeserialize.readAttachPath(byteBufferValue, b6f.h(xl7Var.currentAccount).n);
-                                    } catch (Exception e) {
-                                        e = e;
-                                        j = j2;
-                                        tg4.g(e, true);
-                                        sQLiteCursor = sQLiteCursor2;
-                                        break;
-                                    }
-                                } else {
-                                    j2 = j3;
-                                }
-                                if (fj3.n(TLdeserialize.from_id) == j4) {
-                                    TLdeserialize.flags2 |= TLObject.FLAG_12;
-                                    TLdeserialize.from_rank = str;
-                                    arrayList.add(new Pair(Integer.valueOf(intValue), TLdeserialize));
-                                }
-                                j3 = j2;
-                                r5 = 0;
-                            } catch (Exception e2) {
-                                e = e2;
-                                j2 = j3;
-                                j = j2;
-                                tg4.g(e, true);
-                                sQLiteCursor = sQLiteCursor2;
+    public final void a(final int i, final int i2) {
+        if (this.e || i2 <= 0 || i < 0) {
+            return;
+        }
+        if (i2 == this.g && i == this.f) {
+            return;
+        }
+        final byte b = 1;
+        this.e = true;
+        this.f = i;
+        this.g = i2;
+        long j = this.a;
+        final byte b2 = 0;
+        mk7 mk7Var = this.h;
+        if (j < 0) {
+            k5e k5eVar = new k5e();
+            k5eVar.filter = new tic((byte) 0);
+            k5eVar.add_offset = i;
+            k5eVar.limit = i2;
+            k5eVar.offset_id = 0;
+            k5eVar.q = "";
+            k5eVar.peer = mk7Var.n1(j);
+            mk7Var.getConnectionsManager().sendRequest(k5eVar, new RequestDelegate(this) { // from class: uj7
+                public final /* synthetic */ vj7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                    switch (b) {
+                        case 0:
+                            if (tL_error == null) {
+                                qjd qjdVar = (qjd) tLObject;
+                                vj7 vj7Var = this.b;
+                                vj7Var.h.getMessagesStorage().s1(qjdVar.users, null, true, true);
+                                nm.h3(new kr1(vj7Var, qjdVar, i, i2, (byte) 8));
+                                break;
                             }
-                        }
-                        j2 = j3;
-                        sQLiteCursor2.dispose();
-                        int i = 0;
-                        while (i < arrayList.size()) {
-                            int intValue2 = ((Integer) ((Pair) arrayList.get(i)).first).intValue();
-                            TLRPC.Message message = (TLRPC.Message) ((Pair) arrayList.get(i)).second;
-                            SQLitePreparedStatement executeFast = xl7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
-                            executeFast.requery();
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                            xa7.F5(message);
-                            message.serializeToStream(nativeByteBuffer);
-                            executeFast.bindByteBuffer(1, nativeByteBuffer);
-                            executeFast.bindInteger(2, intValue2);
-                            j = j2;
-                            try {
-                                executeFast.bindLong(3, j);
-                                executeFast.step();
-                                executeFast.dispose();
-                                nativeByteBuffer.reuse();
-                                i++;
-                                j2 = j;
-                            } catch (Exception e3) {
-                                e = e3;
-                                tg4.g(e, true);
-                                sQLiteCursor = sQLiteCursor2;
+                            break;
+                        default:
+                            if (tL_error == null) {
+                                ifd ifdVar = (ifd) tLObject;
+                                vj7 vj7Var2 = this.b;
+                                vj7Var2.h.getMessagesStorage().s1(ifdVar.users, ifdVar.chats, true, true);
+                                nm.h3(new kr1(vj7Var2, ifdVar, i, i2, (byte) 9));
+                                break;
                             }
-                        }
-                        j = j2;
-                        sQLiteCursor = sQLiteCursor2;
-                    } catch (Exception e4) {
-                        e = e4;
-                        j = j3;
+                            break;
                     }
-                    sQLiteCursor.dispose();
-                    if (arrayList.size() > 0) {
-                        nm.h3(new vj7(xl7Var, j, j4, str, (byte) 1));
+                }
+            });
+            return;
+        }
+        k2d b22 = mk7Var.b2(Long.valueOf(j));
+        if (b22 == null) {
+            this.e = false;
+            return;
+        }
+        ybe ybeVar = new ybe();
+        ybeVar.offset = i;
+        ybeVar.limit = i2;
+        ybeVar.max_id = 0L;
+        ybeVar.user_id = mk7Var.u1(b22);
+        mk7Var.getConnectionsManager().sendRequest(ybeVar, new RequestDelegate(this) { // from class: uj7
+            public final /* synthetic */ vj7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                switch (b2) {
+                    case 0:
+                        if (tL_error == null) {
+                            qjd qjdVar = (qjd) tLObject;
+                            vj7 vj7Var = this.b;
+                            vj7Var.h.getMessagesStorage().s1(qjdVar.users, null, true, true);
+                            nm.h3(new kr1(vj7Var, qjdVar, i, i2, (byte) 8));
+                            break;
+                        }
+                        break;
+                    default:
+                        if (tL_error == null) {
+                            ifd ifdVar = (ifd) tLObject;
+                            vj7 vj7Var2 = this.b;
+                            vj7Var2.h.getMessagesStorage().s1(ifdVar.users, ifdVar.chats, true, true);
+                            nm.h3(new kr1(vj7Var2, ifdVar, i, i2, (byte) 9));
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+    }
+
+    public final void b(int i, boolean z) {
+        ArrayList arrayList = this.b;
+        int i2 = 0;
+        if (arrayList.isEmpty()) {
+            a(0, 80);
+            return;
+        }
+        if (i < 0) {
+            i += arrayList.size();
+        }
+        if (i >= arrayList.size()) {
+            i -= arrayList.size();
+        }
+        if (i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            if (arrayList.get(i3) == null) {
+                if (z) {
+                    while (arrayList.get(i) != null) {
+                        i++;
+                        if (i >= arrayList.size()) {
+                            i = 0;
+                        }
+                    }
+                    while (i2 <= 80) {
+                        int i4 = i + i2;
+                        if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
+                            break;
+                        } else {
+                            i2++;
+                        }
+                    }
+                    if (i2 > 0) {
+                        a(i, i2);
                         return;
                     }
                     return;
-                } catch (Throwable th) {
-                    if (sQLiteCursor2 != 0) {
-                        sQLiteCursor2.dispose();
-                    }
-                    throw th;
                 }
-            default:
-                xl7 xl7Var2 = this.b;
-                yv7.f(xl7Var2.currentAccount).k(2, 0);
-                yv7.f(xl7Var2.currentAccount).k(yv7.d4, Long.valueOf(-this.c), Long.valueOf(this.d), this.e);
+                while (arrayList.get(i) != null) {
+                    i--;
+                    if (i < 0) {
+                        i = arrayList.size() - 1;
+                    }
+                }
+                while (i2 <= 80) {
+                    int i5 = i - i2;
+                    if (i5 < 0 || arrayList.get(i5) != null) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (i2 > 0) {
+                    a(i - i2, i2);
+                    return;
+                }
                 return;
+            }
         }
+    }
+
+    public final void c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
+                g();
+                this.h.getNotificationCenter().k(ex7.k3, this);
+            }
+        }
+    }
+
+    public final void d(int i, int i2, qjd qjdVar) {
+        boolean z = this.d;
+        this.e = false;
+        this.d = true;
+        this.c = false;
+        int max = Math.max(qjdVar.count, qjdVar.photos.size());
+        qjdVar.count = max;
+        ArrayList arrayList = this.b;
+        boolean z2 = max != arrayList.size() || i + i2 > arrayList.size();
+        if (!z2) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= qjdVar.photos.size()) {
+                    break;
+                }
+                int i4 = i + i3;
+                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != qjdVar.photos.get(i3).id) {
+                    z2 = true;
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (z2) {
+            arrayList.clear();
+            for (int i5 = 0; i5 < qjdVar.count; i5++) {
+                int i6 = i5 - i;
+                arrayList.add((i6 < 0 || i6 >= qjdVar.photos.size()) ? null : qjdVar.photos.get(i6));
+            }
+        } else {
+            for (int i7 = 0; i7 < qjdVar.photos.size(); i7++) {
+                arrayList.set(i + i7, qjdVar.photos.get(i7));
+            }
+        }
+        g();
+        this.h.getNotificationCenter().k(ex7.k3, this);
+        if (z || i != 0 || i2 >= arrayList.size() || arrayList.size() - i2 <= 80) {
+            return;
+        }
+        a(arrayList.size() - 80, 80);
+    }
+
+    public final void e(long j) {
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
+            if (photo != null && photo.id == j) {
+                arrayList.remove(i);
+                i--;
+                z = true;
+            }
+            i++;
+        }
+        if (z) {
+            g();
+            this.h.getNotificationCenter().k(ex7.k3, this);
+        }
+    }
+
+    public final void f() {
+        this.b.clear();
+        this.f = -1;
+        this.g = -1;
+        this.c = true;
+        g();
+    }
+
+    public final void g() {
+        this.h.getMessagesStorage().a.b(new tj7(this, (byte) 1));
     }
 }

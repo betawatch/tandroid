@@ -1,121 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.content.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum o7i implements zjg {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(yv7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(yv7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(yv7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yv7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yv7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(yv7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yv7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yv7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(yv7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yv7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yv7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yv7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yv7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yv7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yv7.A1),
-    c(yv7.e3),
-    d(yv7.f3),
-    e(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yv7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(yv7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(yv7.j3),
-    f(yv7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF452(yv7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF465(yv7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF478(yv7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF491(yv7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF504(yv7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF517(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF530(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF543(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF556(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF569(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF582(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF595(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF608(407),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF621(500),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF634(501),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF647(600),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF660(601),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF673(602),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF686(603),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF699(9999);
+public final class o7i implements j6i {
+    public final h96 a;
+    public final e6i b;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    o7i(int i) {
-        this.a = i;
+    public o7i(Context context, e6i e6iVar) {
+        this.b = e6iVar;
+        k71 k71Var = k71.e;
+        h4f.b(context);
+        f4f c = h4f.a().c(k71Var);
+        if (k71.d.contains(new w64("json"))) {
+            new h96(new e4i(c, (byte) 2));
+        }
+        this.a = new h96(new e4i(c, (byte) 3));
     }
 
-    @Override // zjg
-    public final int zza() {
-        return this.a;
+    @Override // j6i
+    public final void a(ul9 ul9Var) {
+        beg begVar;
+        s08 s08Var;
+        e6i e6iVar = this.b;
+        e6iVar.getClass();
+        g4f g4fVar = (g4f) this.a.get();
+        e6iVar.getClass();
+        yji yjiVar = yji.n;
+        sbg sbgVar = (sbg) ul9Var.b;
+        ((odf) ul9Var.c).i = false;
+        odf odfVar = (odf) ul9Var.c;
+        odfVar.g = Boolean.FALSE;
+        sbgVar.b = new k2i(odfVar);
+        try {
+            d8i.k();
+            ash ashVar = new ash(sbgVar);
+            b79 b79Var = new b79();
+            yjiVar.y(b79Var);
+            HashMap hashMap = new HashMap(b79Var.a);
+            HashMap hashMap2 = new HashMap(b79Var.b);
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            try {
+                begVar = new beg(byteArrayOutputStream, hashMap, hashMap2);
+                s08Var = (s08) hashMap.get(ash.class);
+            } catch (IOException unused) {
+            }
+            if (s08Var == null) {
+                throw new x64("No encoder for ".concat(String.valueOf(ash.class)));
+            }
+            s08Var.a(ashVar, begVar);
+            g4fVar.a(new rb0(null, byteArrayOutputStream.toByteArray(), ww8.b, null), new cze((byte) 10));
+        } catch (UnsupportedEncodingException e) {
+            throw new UnsupportedOperationException("Failed to covert logging to UTF-8 byte array", e);
+        }
     }
 }

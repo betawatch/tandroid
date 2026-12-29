@@ -1,18 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n39 implements re {
-    public final /* synthetic */ r39 a;
-    public final /* synthetic */ String b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.os.Build;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ n39(r39 r39Var, String str) {
-        this.a = r39Var;
-        this.b = str;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class n39 {
+    public static final int[][] c = {new int[]{0, 64}, new int[]{66, 32}, new int[]{100, 16}};
+    public final cn a;
+    public Bitmap b;
+
+    public n39(int i, TLRPC.Document document) {
+        this.a = cn.l(i, 13, document);
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        this.a.u0(this.b);
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0031, code lost:
+    
+        if (r0 == null) goto L24;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Bitmap a() {
+        Bitmap.Config config;
+        Bitmap bitmap = this.b;
+        if (bitmap != null) {
+            return bitmap;
+        }
+        tm tmVar = this.a.k;
+        Bitmap m = tmVar == null ? null : tmVar.m();
+        if (m != null && !m.isRecycled()) {
+            if (Build.VERSION.SDK_INT >= 26) {
+                Bitmap.Config config2 = m.getConfig();
+                config = Bitmap.Config.HARDWARE;
+                if (config2 == config) {
+                    m = m.copy(Bitmap.Config.ARGB_8888, false);
+                }
+            }
+            Bitmap createBitmap = Bitmap.createBitmap(ex7.C1, 64, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(createBitmap);
+            Paint paint = new Paint(2);
+            paint.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            Rect rect = new Rect(0, 0, m.getWidth(), m.getHeight());
+            Rect rect2 = new Rect();
+            for (int i = 0; i < 3; i++) {
+                int[] iArr = c[i];
+                int i2 = iArr[0];
+                int i3 = iArr[1];
+                rect2.set(i2, 0, i2 + i3, i3);
+                canvas.drawBitmap(m, rect, rect2, paint);
+                int i4 = iArr[0];
+                int i5 = iArr[1];
+                m = Bitmap.createBitmap(createBitmap, i4, 0, i5, i5);
+                int i6 = iArr[1];
+                rect.set(0, 0, i6, i6);
+                paint.setColorFilter(null);
+            }
+            this.b = createBitmap;
+            return createBitmap;
+        }
+        return null;
     }
 }

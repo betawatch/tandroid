@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class bb0 extends i13 {
+public final class bb0 extends j13 {
     public final String a;
     public final String b;
     public final long c;
@@ -17,8 +17,8 @@ public final class bb0 extends i13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof i13) {
-            bb0 bb0Var = (bb0) ((i13) obj);
+        if (obj instanceof j13) {
+            bb0 bb0Var = (bb0) ((j13) obj);
             if (this.a.equals(bb0Var.a) && this.b.equals(bb0Var.b) && this.c == bb0Var.c) {
                 return true;
             }
@@ -38,6 +38,6 @@ public final class bb0 extends i13 {
         sb.append(", code=");
         sb.append(this.b);
         sb.append(", address=");
-        return ss6.r(sb, this.c, "}");
+        return zt6.r(sb, this.c, "}");
     }
 }

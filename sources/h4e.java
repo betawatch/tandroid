@@ -5,28 +5,36 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class h4e extends TLMethod {
-    public p5c peer;
-    public boolean pinned;
-    public int topic_id;
+    public int flags;
+    public g8c peer;
+    public g8c saved_peer_id;
+    public int top_msg_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return qcd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.updatePinnedForumTopic";
+        return "messages.readReactions";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(392032849);
+        outputSerializedData.writeInt32(-1631301741);
+        int flag = TLObject.setFlag(this.flags, 2, this.saved_peer_id != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.topic_id);
-        outputSerializedData.writeBool(this.pinned);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.top_msg_id);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.saved_peer_id.serializeToStream(outputSerializedData);
+        }
     }
 }

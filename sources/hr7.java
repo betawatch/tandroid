@@ -1,267 +1,380 @@
 // default package
 
-import j$.util.DesugarTimeZone;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.Writer;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-import java.util.logging.Level;
-import java.util.zip.GZIPOutputStream;
+import android.content.ContentUris;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.provider.MediaStore;
+import android.text.TextUtils;
+import android.util.Size;
+import android.view.MotionEvent;
+import android.view.View;
+import java.io.File;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class hr7 implements Closeable {
-    public final int a;
-    public final String b;
-    public final InputStream c;
-    public final long d;
-    public final j02 e = new j02(this, (byte) 1);
-    public final HashMap f = new HashMap();
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class hr7 extends View implements rle {
+    public float H;
+    public final sn I;
+    public final sn J;
+    public final ule a;
+    public final ImageReceiver b;
+    public final Paint c;
+    public final Paint d;
+    public final uo e;
+    public boolean f;
+    public boolean h;
+    public View.OnClickListener n;
+    public final m61 r;
+    public int s;
+    public String w;
+    public float x;
+    public float y;
 
-    public hr7(int i, String str, InputStream inputStream, long j) {
-        this.a = i;
-        this.b = str;
-        this.c = inputStream;
-        this.d = j;
-        this.n = j < 0;
-        this.s = true;
+    public hr7(Context context, ule uleVar) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        uo uoVar = new uo(false, false, false);
+        this.e = uoVar;
+        this.r = new m61(this);
+        this.s = -1;
+        i63 i63Var = i63.h;
+        this.I = new sn(this, 0L, 320L, i63Var);
+        this.J = new sn(this, 0L, 320L, i63Var);
+        uoVar.setCallback(this);
+        uoVar.u(-1);
+        uoVar.b = 17;
+        uoVar.w(nm.M(16.0f));
+        uoVar.x(nm.r1("fonts/num.otf"));
+        uoVar.N = nm.q.x;
+        uoVar.n(0.65f, 480L, i63Var);
+        uoVar.B = 0.35f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
+        this.a = uleVar;
+        paint2.setColor(yle.u0(yle.xi, uleVar));
+        imageReceiver.o0(nm.M(6.0f));
+        u0i.a(this);
     }
 
-    public static void d(PrintWriter printWriter, String str, String str2) {
-        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
-    }
-
-    public final String a(String str) {
-        return (String) this.f.get(str.toLowerCase());
-    }
-
-    public final boolean b() {
-        return "close".equals(a("connection"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        InputStream inputStream = this.c;
-        if (inputStream != null) {
-            inputStream.close();
+    public final void a(int i, int i2, final fib fibVar) {
+        String str;
+        if (this.s != i) {
+            this.w = null;
+            this.b.f();
+            this.s = i;
         }
-    }
+        final byte b = 1;
+        final byte b2 = 0;
+        this.e.t(Integer.toString(i2 + 1), false, true);
+        File file = fibVar.O0;
+        if (file != null) {
+            if (TextUtils.equals(this.w, file.getPath())) {
+                return;
+            }
+            this.w = fibVar.O0.getPath();
+            Utilities.g.b(new Runnable(this) { // from class: er7
+                public final /* synthetic */ hr7 b;
 
-    public final void e(OutputStream outputStream) {
-        int i;
-        String str = this.b;
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
-        int i2 = this.a;
-        try {
-            if (i2 == 0) {
-                throw new Error("sendResponse(): Status can't be null.");
-            }
-            String str2 = new er7(str).b;
-            if (str2 == null) {
-                str2 = "US-ASCII";
-            }
-            PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str2)), false);
-            PrintWriter append = printWriter.append("HTTP/1.1 ");
-            StringBuilder sb = new StringBuilder("");
-            switch (i2) {
-                case 1:
-                    i = 101;
-                    break;
-                case 2:
-                    i = yv7.d3;
-                    break;
-                case 3:
-                    i = yv7.e3;
-                    break;
-                case 4:
-                    i = yv7.f3;
-                    break;
-                case 5:
-                    i = yv7.h3;
-                    break;
-                case 6:
-                    i = yv7.j3;
-                    break;
-                case 7:
-                    i = yv7.k3;
-                    break;
-                case 8:
-                    i = yv7.X4;
-                    break;
-                case 9:
-                    i = yv7.Y4;
-                    break;
-                case 10:
-                    i = yv7.Z4;
-                    break;
-                case 11:
-                    i = yv7.a5;
-                    break;
-                case 12:
-                    i = yv7.d5;
-                    break;
-                case 13:
-                    i = 400;
-                    break;
-                case 14:
-                    i = 401;
-                    break;
-                case 15:
-                    i = 403;
-                    break;
-                case 16:
-                    i = 404;
-                    break;
-                case 17:
-                    i = 405;
-                    break;
-                case 18:
-                    i = 406;
-                    break;
-                case 19:
-                    i = 408;
-                    break;
-                case 20:
-                    i = 409;
-                    break;
-                case 21:
-                    i = 410;
-                    break;
-                case 22:
-                    i = 411;
-                    break;
-                case 23:
-                    i = 412;
-                    break;
-                case 24:
-                    i = 413;
-                    break;
-                case 25:
-                    i = 415;
-                    break;
-                case 26:
-                    i = 416;
-                    break;
-                case 27:
-                    i = 417;
-                    break;
-                case 28:
-                    i = 429;
-                    break;
-                case 29:
-                    i = 500;
-                    break;
-                case yv7.S /* 30 */:
-                    i = 501;
-                    break;
-                case 31:
-                    i = 503;
-                    break;
-                case 32:
-                    i = 505;
-                    break;
-                default:
-                    throw null;
-            }
-            sb.append(i);
-            sb.append(" ");
-            sb.append(ss6.c(i2));
-            append.append(sb.toString()).append(" \r\n");
-            if (str != null) {
-                d(printWriter, "Content-Type", str);
-            }
-            if (a("date") == null) {
-                d(printWriter, "Date", simpleDateFormat.format(new Date()));
-            }
-            for (Map.Entry entry : this.e.entrySet()) {
-                d(printWriter, (String) entry.getKey(), (String) entry.getValue());
-            }
-            if (a("connection") == null) {
-                d(printWriter, "Connection", this.s ? "keep-alive" : "close");
-            }
-            if (a("content-length") != null) {
-                this.r = false;
-            }
-            if (this.r) {
-                d(printWriter, "Content-Encoding", "gzip");
-                this.n = true;
-            }
-            InputStream inputStream = this.c;
-            long j = inputStream != null ? this.d : 0L;
-            if (this.h != 5 && this.n) {
-                d(printWriter, "Transfer-Encoding", "chunked");
-            } else if (!this.r) {
-                j = i(printWriter, j);
-            }
-            printWriter.append("\r\n");
-            printWriter.flush();
-            if (this.h != 5 && this.n) {
-                gr7 gr7Var = new gr7(outputStream);
-                if (this.r) {
-                    GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(gr7Var);
-                    f(gZIPOutputStream, -1L);
-                    gZIPOutputStream.finish();
-                } else {
-                    f(gr7Var, -1L);
+                {
+                    this.b = this;
                 }
-                gr7Var.a();
-            } else if (this.r) {
-                GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
-                f(gZIPOutputStream2, -1L);
-                gZIPOutputStream2.finish();
-            } else {
-                f(outputStream, j);
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b3 = b2;
+                    fib fibVar2 = fibVar;
+                    final hr7 hr7Var = this.b;
+                    final byte b4 = 0;
+                    final byte b5 = 1;
+                    switch (b3) {
+                        case 0:
+                            BitmapFactory.Options options = new BitmapFactory.Options();
+                            options.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(fibVar2.O0.getPath(), options);
+                            fib.B(options, nm.M(94.0f));
+                            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options.inDither = true;
+                            options.inJustDecodeBounds = false;
+                            final Bitmap decodeFile = BitmapFactory.decodeFile(fibVar2.O0.getPath(), options);
+                            nm.h3(new Runnable() { // from class: fr7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b5;
+                                    Bitmap bitmap = decodeFile;
+                                    hr7 hr7Var2 = hr7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            hr7Var2.b.d0(bitmap);
+                                            break;
+                                        default:
+                                            hr7Var2.b.d0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        default:
+                            BitmapFactory.Options options2 = new BitmapFactory.Options();
+                            options2.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(fibVar2.L.getPath(), options2);
+                            fib.B(options2, nm.M(94.0f));
+                            options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options2.inDither = true;
+                            options2.inJustDecodeBounds = false;
+                            final Bitmap decodeFile2 = BitmapFactory.decodeFile(fibVar2.L.getPath(), options2);
+                            nm.h3(new Runnable() { // from class: fr7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b4;
+                                    Bitmap bitmap = decodeFile2;
+                                    hr7 hr7Var2 = hr7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            hr7Var2.b.d0(bitmap);
+                                            break;
+                                        default:
+                                            hr7Var2.b.d0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        if (!fibVar.K) {
+            File file2 = fibVar.L;
+            if (file2 == null || TextUtils.equals(this.w, file2.getPath())) {
+                return;
             }
-            outputStream.flush();
-            jr7.c(inputStream);
-        } catch (IOException e) {
-            jr7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
+            this.w = fibVar.L.getPath();
+            Utilities.g.b(new Runnable(this) { // from class: er7
+                public final /* synthetic */ hr7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b3 = b;
+                    fib fibVar2 = fibVar;
+                    final hr7 hr7Var = this.b;
+                    final byte b4 = 0;
+                    final byte b5 = 1;
+                    switch (b3) {
+                        case 0:
+                            BitmapFactory.Options options = new BitmapFactory.Options();
+                            options.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(fibVar2.O0.getPath(), options);
+                            fib.B(options, nm.M(94.0f));
+                            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options.inDither = true;
+                            options.inJustDecodeBounds = false;
+                            final Bitmap decodeFile = BitmapFactory.decodeFile(fibVar2.O0.getPath(), options);
+                            nm.h3(new Runnable() { // from class: fr7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b5;
+                                    Bitmap bitmap = decodeFile;
+                                    hr7 hr7Var2 = hr7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            hr7Var2.b.d0(bitmap);
+                                            break;
+                                        default:
+                                            hr7Var2.b.d0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        default:
+                            BitmapFactory.Options options2 = new BitmapFactory.Options();
+                            options2.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(fibVar2.L.getPath(), options2);
+                            fib.B(options2, nm.M(94.0f));
+                            options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options2.inDither = true;
+                            options2.inJustDecodeBounds = false;
+                            final Bitmap decodeFile2 = BitmapFactory.decodeFile(fibVar2.L.getPath(), options2);
+                            nm.h3(new Runnable() { // from class: fr7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b4;
+                                    Bitmap bitmap = decodeFile2;
+                                    hr7 hr7Var2 = hr7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            hr7Var2.b.d0(bitmap);
+                                            break;
+                                        default:
+                                            hr7Var2.b.d0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        Bitmap bitmap = fibVar.M0;
+        if (bitmap == null) {
+            bitmap = null;
+        }
+        if (bitmap == null && (str = fibVar.N) != null && str.startsWith("vthumb://")) {
+            if (TextUtils.equals(this.w, fibVar.N)) {
+                return;
+            }
+            String str2 = fibVar.N;
+            this.w = str2;
+            long parseLong = Long.parseLong(str2.substring(9));
+            if (bitmap == null && Build.VERSION.SDK_INT >= 29) {
+                try {
+                    bitmap = getContext().getContentResolver().loadThumbnail(fibVar.K ? ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, parseLong) : ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, parseLong), new Size(nm.M(94.0f), nm.M(112.0f)), null);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        this.b.d0(bitmap);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        if (!z2) {
+            this.I.a(z);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float M = nm.M(2.0f);
+        float M2 = nm.M(4.0f);
+        float M3 = nm.M(94.0f);
+        float M4 = nm.M(112.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.g0(M, M2, M3, M4);
+        imageReceiver.g(canvas);
+        float M5 = nm.M(1.5f);
+        Paint paint = this.c;
+        paint.setStrokeWidth(M5);
+        float e = this.I.e(this.f);
+        if (e > 0.0f) {
+            RectF rectF = nm.P;
+            rectF.set(nm.M(2.0f), nm.M(4.0f), nm.M(96.0f), nm.M(116.0f));
+            paint.setAlpha((int) (e * 255.0f));
+            canvas.drawRoundRect(rectF, nm.M(6.0f), nm.M(6.0f), paint);
+        }
+        this.x = (getWidth() - nm.M(17.163f)) - nm.M(3.0f);
+        this.y = nm.M(3.0f) + nm.M(17.833f);
+        this.H = nm.M(12.833f);
+        float e2 = this.J.e(this.h);
+        float a = this.r.a(0.075f);
+        canvas.save();
+        canvas.scale(a, a, this.x, this.y);
+        if (e2 > 0.0f) {
+            Paint paint2 = this.d;
+            paint2.setAlpha((int) (e2 * 255.0f));
+            canvas.drawCircle(this.x, this.y, this.H, paint2);
+        }
+        paint.setAlpha(ex7.d4);
+        canvas.drawCircle(this.x, this.y, this.H - nm.M(1.0f), paint);
+        if (e2 > 0.0f) {
+            float f = this.x;
+            float f2 = this.H;
+            float f3 = this.y;
+            uo uoVar = this.e;
+            uoVar.o(f - f2, f3, f + f2, f3);
+            uoVar.C = (int) (e2 * 255.0f);
+            uoVar.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.J();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(98.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(120.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        View.OnClickListener onClickListener;
+        boolean z = motionEvent.getX() >= this.x - ((float) nm.M(14.0f)) && motionEvent.getX() <= this.x + ((float) nm.M(14.0f)) && motionEvent.getY() >= this.y - ((float) nm.M(14.0f)) && motionEvent.getY() <= this.y + ((float) nm.M(14.0f));
+        int action = motionEvent.getAction();
+        m61 m61Var = this.r;
+        if (action == 0) {
+            m61Var.c(z);
+        } else if (motionEvent.getAction() == 1) {
+            if (m61Var.i && z && (onClickListener = this.n) != null) {
+                onClickListener.onClick(this);
+            }
+            m61Var.c(false);
+        } else if (motionEvent.getAction() == 3) {
+            m61Var.c(false);
+        }
+        return m61Var.i || super.onTouchEvent(motionEvent);
+    }
+
+    public void setOnCheckboxClick(View.OnClickListener onClickListener) {
+        this.n = onClickListener;
+    }
+
+    public void setPosition(int i) {
+        this.e.t(i < 0 ? "" : Integer.toString(i + 1), true, true);
+    }
+
+    @Override // rle
+    public final void updateColors() {
+        try {
+            this.d.setColor(yle.u0(yle.xi, this.a));
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
     }
 
-    public final void f(OutputStream outputStream, long j) {
-        byte[] bArr = new byte[TLObject.FLAG_14];
-        boolean z = j == -1;
-        while (true) {
-            if (j <= 0 && !z) {
-                return;
-            }
-            int read = this.c.read(bArr, 0, (int) (z ? 16384L : Math.min(j, 16384L)));
-            if (read <= 0) {
-                return;
-            }
-            outputStream.write(bArr, 0, read);
-            if (!z) {
-                j -= read;
-            }
-        }
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.e || super.verifyDrawable(drawable);
     }
 
-    public final long i(PrintWriter printWriter, long j) {
-        String a = a("content-length");
-        if (a != null) {
-            try {
-                j = Long.parseLong(a);
-            } catch (NumberFormatException unused) {
-                jr7.d.severe("content-length was no number ".concat(a));
-            }
-        }
-        printWriter.print("Content-Length: " + j + "\r\n");
-        return j;
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

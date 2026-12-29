@@ -3,16 +3,16 @@
 import android.os.Build;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class el {
     public final String a;
     public final String b;
     public final String c;
-    public final yw8 d;
+    public final py8 d;
     public final ArrayList e;
 
-    public el(String str, String str2, String str3, yw8 yw8Var, ArrayList arrayList) {
+    public el(String str, String str2, String str3, py8 py8Var, ArrayList arrayList) {
         String str4 = Build.MANUFACTURER;
         str2.getClass();
         str3.getClass();
@@ -20,7 +20,7 @@ public final class el {
         this.a = str;
         this.b = str2;
         this.c = str3;
-        this.d = yw8Var;
+        this.d = py8Var;
         this.e = arrayList;
     }
 
@@ -32,15 +32,15 @@ public final class el {
             return false;
         }
         el elVar = (el) obj;
-        if (!this.a.equals(elVar.a) || !uy5.a(this.b, elVar.b) || !uy5.a(this.c, elVar.c)) {
+        if (!this.a.equals(elVar.a) || !vy5.a(this.b, elVar.b) || !vy5.a(this.c, elVar.c)) {
             return false;
         }
         String str = Build.MANUFACTURER;
-        return uy5.a(str, str) && this.d.equals(elVar.d) && this.e.equals(elVar.e);
+        return vy5.a(str, str) && this.d.equals(elVar.d) && this.e.equals(elVar.e);
     }
 
     public final int hashCode() {
-        return this.e.hashCode() + ((this.d.hashCode() + du2.k(du2.k(du2.k(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER)) * 31);
+        return this.e.hashCode() + ((this.d.hashCode() + eu2.k(eu2.k(eu2.k(this.a.hashCode() * 31, 31, this.b), 31, this.c), 31, Build.MANUFACTURER)) * 31);
     }
 
     public final String toString() {

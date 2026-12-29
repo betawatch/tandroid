@@ -1,17 +1,13 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
+import java.io.ByteArrayOutputStream;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class gb4 extends BitmapDrawable {
-    public final int a;
-    public final int b;
-
-    public gb4(Bitmap bitmap, int i, int i2) {
-        super(bitmap);
-        this.a = i2;
-        this.b = i;
+public final class gb4 extends ByteArrayOutputStream {
+    public final byte[] a() {
+        byte[] bArr = ((ByteArrayOutputStream) this).buf;
+        bArr.getClass();
+        return bArr;
     }
 }

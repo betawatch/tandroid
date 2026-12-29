@@ -1,41 +1,41 @@
 // default package
 
-import android.graphics.SurfaceTexture;
 import org.telegram.messenger.camera.CameraView;
-import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fc1 implements SurfaceTexture.OnFrameAvailableListener {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fc1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ CameraView.CameraGLThread b;
 
-    public /* synthetic */ fc1(Object obj, byte b) {
+    public /* synthetic */ fc1(CameraView.CameraGLThread cameraGLThread, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = cameraGLThread;
     }
 
-    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        CameraView.CameraGLThread cameraGLThread = this.b;
         switch (b) {
             case 0:
-                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
-                return;
+                cameraGLThread.lambda$onDraw$4();
+                break;
             case 1:
-                ((lk4) obj).b(false, true, true);
-                return;
+                cameraGLThread.lambda$onDraw$5();
+                break;
             case 2:
-                yx9 yx9Var = (yx9) obj;
-                synchronized (yx9Var.c) {
-                    yx9Var.n = true;
-                    yx9Var.c.notifyAll();
-                }
-                return;
+                cameraGLThread.lambda$new$0();
+                break;
+            case 3:
+                cameraGLThread.lambda$new$1();
+                break;
+            case 4:
+                cameraGLThread.lambda$new$2();
+                break;
             default:
-                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
-                return;
+                cameraGLThread.lambda$new$3();
+                break;
         }
     }
 }

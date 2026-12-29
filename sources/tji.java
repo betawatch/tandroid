@@ -1,30 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class tji extends g9i {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public abstract class tji {
+    public static s4i a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tji(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        v5i.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    public static synchronized bji a(eii eiiVar) {
+        bji bjiVar;
+        synchronized (tji.class) {
+            s4i s4iVar = a;
+            if (s4iVar == null) {
+                s4iVar = new s4i((byte) 3);
+                a = s4iVar;
+            }
+            bjiVar = (bji) s4iVar.c(eiiVar);
+        }
+        return bjiVar;
     }
 }

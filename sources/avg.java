@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class avg implements mz7 {
-    public static final avg a = new avg();
+import java.util.Arrays;
 
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class avg {
+    public final syh a;
+    public final Boolean b;
+    public final f3i c;
+
+    public /* synthetic */ avg(sbg sbgVar) {
+        this.a = (syh) sbgVar.b;
+        this.b = (Boolean) sbgVar.c;
+        this.c = (f3i) sbgVar.d;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof avg)) {
+            return false;
+        }
+        avg avgVar = (avg) obj;
+        return kxh.a(this.a, avgVar.a) && kxh.a(this.b, avgVar.b) && kxh.a(null, null) && kxh.a(this.c, avgVar.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

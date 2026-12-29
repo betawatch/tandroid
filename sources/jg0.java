@@ -1,47 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jg0 extends mw5 {
+public final class jg0 extends ow5 {
     public final /* synthetic */ byte e;
 
-    @Override // mw5
-    public final wp6 b() {
+    @Override // ow5
+    public final rq6 b() {
         switch (this.e) {
             case 0:
                 int i = this.d + 1;
                 this.d = i;
-                as6 as6Var = this.a;
-                as6Var.g = i;
-                if (as6Var.d() != '[') {
+                ht6 ht6Var = this.a;
+                ht6Var.g = i;
+                if (ht6Var.d() != '[') {
                     return null;
                 }
                 this.d++;
-                rfe e = e("![");
-                as6 as6Var2 = this.a;
-                r01 r01Var = as6Var2.i;
-                r01 r01Var2 = new r01(e, i, r01Var, as6Var2.h, true);
-                if (r01Var != null) {
-                    r01Var.d = true;
+                nie e = e("![");
+                ht6 ht6Var2 = this.a;
+                s01 s01Var = ht6Var2.i;
+                s01 s01Var2 = new s01(e, i, s01Var, ht6Var2.h, true);
+                if (s01Var != null) {
+                    s01Var.d = true;
                 }
-                as6Var2.i = r01Var2;
+                ht6Var2.i = s01Var2;
                 return e;
             default:
                 int i2 = this.d;
                 this.d = i2 + 1;
-                rfe e2 = e("[");
-                as6 as6Var3 = this.a;
-                r01 r01Var3 = as6Var3.i;
-                r01 r01Var4 = new r01(e2, i2, r01Var3, as6Var3.h, false);
-                if (r01Var3 != null) {
-                    r01Var3.d = true;
+                nie e2 = e("[");
+                ht6 ht6Var3 = this.a;
+                s01 s01Var3 = ht6Var3.i;
+                s01 s01Var4 = new s01(e2, i2, s01Var3, ht6Var3.h, false);
+                if (s01Var3 != null) {
+                    s01Var3.d = true;
                 }
-                as6Var3.i = r01Var4;
+                ht6Var3.i = s01Var4;
                 return e2;
         }
     }
 
-    @Override // mw5
+    @Override // ow5
     public final char c() {
         switch (this.e) {
             case 0:

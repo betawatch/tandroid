@@ -1,66 +1,26 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.CharacterCodingException;
-import java.nio.charset.CharsetDecoder;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public enum es5 {
+    c(-15431455, "BLUE"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(-15497247, "BLUE_ALT"),
+    d(-13276952, "BLUE_DEEP"),
+    e(-15431455, "BLUE_LIGHT"),
+    f(-1996271, "ORANGE"),
+    h(-1940716, "ORANGE_DEEP"),
+    n(-14175180, "GREEN"),
+    r(-2148011, "RED"),
+    s(-14836538, "CYAN"),
+    w(-6335009, "PURPLE"),
+    x(-9534569, "GRAY");
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class es5 extends pxh {
-    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
-    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
-    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
+    public final int a;
+    public final int b;
 
-    @Override // pxh
-    public final jm7 b(lm7 lm7Var, ByteBuffer byteBuffer) {
-        String str;
-        CharsetDecoder charsetDecoder = this.b;
-        CharsetDecoder charsetDecoder2 = this.a;
-        String str2 = null;
-        try {
-            str = charsetDecoder2.decode(byteBuffer).toString();
-        } catch (CharacterCodingException unused) {
-            try {
-                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = charBuffer;
-            } catch (CharacterCodingException unused2) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = null;
-            } catch (Throwable th) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                throw th;
-            }
-        } finally {
-            charsetDecoder2.reset();
-            byteBuffer.rewind();
-        }
-        byte[] bArr = new byte[byteBuffer.limit()];
-        byteBuffer.get(bArr);
-        if (str == null) {
-            return new jm7(new gs5(bArr, null, null));
-        }
-        Matcher matcher = c.matcher(str);
-        String str3 = null;
-        for (int i = 0; matcher.find(i); i = matcher.end()) {
-            String group = matcher.group(1);
-            String group2 = matcher.group(2);
-            if (group != null) {
-                String c2 = iqg.c(group);
-                c2.getClass();
-                if (c2.equals("streamurl")) {
-                    str3 = group2;
-                } else if (c2.equals("streamtitle")) {
-                    str2 = group2;
-                }
-            }
-        }
-        return new jm7(new gs5(bArr, str2, str3));
+    es5(int i, String str) {
+        this.a = r2;
+        this.b = i;
     }
 }

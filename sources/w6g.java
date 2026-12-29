@@ -1,15 +1,39 @@
 // default package
 
-import java.util.Arrays;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class w6g implements jp {
-    public final boolean equals(Object obj) {
-        return obj instanceof w6g;
+public abstract class w6g implements Runnable {
+    private final TaskCompletionSource a;
+
+    public w6g() {
+        this.a = null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{w6g.class});
+    public void a(Exception exc) {
+        TaskCompletionSource taskCompletionSource = this.a;
+        if (taskCompletionSource != null) {
+            taskCompletionSource.trySetException(exc);
+        }
+    }
+
+    public abstract void b();
+
+    public final TaskCompletionSource c() {
+        return this.a;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            b();
+        } catch (Exception e) {
+            a(e);
+        }
+    }
+
+    public w6g(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
     }
 }

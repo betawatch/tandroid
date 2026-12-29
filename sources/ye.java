@@ -13,7 +13,7 @@ import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public abstract class ye {
     public AnimatorSet a;
@@ -96,12 +96,12 @@ public abstract class ye {
                 zeVar.c();
                 return;
             }
-            og2 og2Var = new og2(peekDecorView, new xe((Object) this, this.e, (byte) 0), (byte) 24);
+            pg2 pg2Var = new pg2(peekDecorView, new xe((Object) this, this.e, (byte) 0), (byte) 24);
             peekDecorView.invalidate();
             if (Build.VERSION.SDK_INT >= 29) {
-                pe.v(peekDecorView, og2Var);
+                pe.v(peekDecorView, pg2Var);
             } else {
-                peekDecorView.postOnAnimation(og2Var);
+                peekDecorView.postOnAnimation(pg2Var);
             }
         }
     }

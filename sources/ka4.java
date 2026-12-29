@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class ka4 {
-    public final int a;
-    public final int b;
+    public final ArrayList a;
+    public final xta b;
     public final int c;
-    public final esa d;
+    public final long d;
 
-    public ka4(int i, int i2, int i3, esa esaVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = esaVar;
+    public ka4(ArrayList arrayList, xta xtaVar, int i, long j) {
+        this.a = arrayList;
+        this.b = xtaVar;
+        this.c = i;
+        this.d = j;
     }
 }

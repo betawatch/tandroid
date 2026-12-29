@@ -1,16 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class qgg {
-    public static final sc4 a;
-    public static final sc4[] b;
-
-    static {
-        sc4 sc4Var = new sc4("sms_code_autofill", 2L);
-        sc4 sc4Var2 = new sc4("sms_code_browser", 2L);
-        sc4 sc4Var3 = new sc4("sms_retrieve", 1L);
-        a = sc4Var3;
-        b = new sc4[]{sc4Var, sc4Var2, sc4Var3, new sc4("user_consent", 3L)};
-    }
+public final class qgg extends i5g {
 }

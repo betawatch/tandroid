@@ -3,56 +3,30 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class bqc extends aqc {
-    public final /* synthetic */ byte b;
-
-    public /* synthetic */ bqc(byte b) {
-        this.b = b;
-    }
+public final class bqc extends ypc {
+    public byte[] file_hash;
+    public String text;
+    public jqc type;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        switch (this.b) {
-            case 0:
-                return "starGiftAuctionRound";
-            default:
-                return "starGiftAuctionRoundExtendable";
-        }
+        return "secureValueErrorFile";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        switch (this.b) {
-            case 0:
-                this.num = inputSerializedData.readInt32(z);
-                this.duration = inputSerializedData.readInt32(z);
-                break;
-            default:
-                this.num = inputSerializedData.readInt32(z);
-                this.duration = inputSerializedData.readInt32(z);
-                this.extend_top = inputSerializedData.readInt32(z);
-                this.current_window = inputSerializedData.readInt32(z);
-                break;
-        }
+        this.type = jqc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.file_hash = inputSerializedData.readByteArray(z);
+        this.text = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.b) {
-            case 0:
-                outputSerializedData.writeInt32(984483112);
-                outputSerializedData.writeInt32(this.num);
-                outputSerializedData.writeInt32(this.duration);
-                break;
-            default:
-                outputSerializedData.writeInt32(178266597);
-                outputSerializedData.writeInt32(this.num);
-                outputSerializedData.writeInt32(this.duration);
-                outputSerializedData.writeInt32(this.extend_top);
-                outputSerializedData.writeInt32(this.current_window);
-                break;
-        }
+        outputSerializedData.writeInt32(2054162547);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByteArray(this.file_hash);
+        outputSerializedData.writeString(this.text);
     }
 }

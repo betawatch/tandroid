@@ -1,552 +1,878 @@
 // default package
 
 import android.content.Context;
-import android.media.MediaCodec;
-import android.media.MediaCrypto;
-import android.media.MediaFormat;
-import android.os.Build;
-import android.os.Trace;
-import android.view.Surface;
-import j$.util.Objects;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.os.Handler;
+import android.os.SystemClock;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Executor;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class uc3 {
-    public final MediaCodec.BufferInfo a;
-    public final MediaFormat b;
-    public final dt4 c;
-    public final MediaCodec d;
-    public final Surface e;
-    public final int f;
-    public final boolean g;
-    public final boolean h;
-    public final AtomicBoolean i;
-    public dt4 j;
-    public ByteBuffer k;
-    public int l;
-    public int m;
-    public boolean n;
-    public boolean o;
+public final class uc3 implements b1f {
+    public static final gj9 p = fv5.t(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
+    public static final gj9 q = fv5.t(1500000L, 980000L, 750000L, 520000L, 290000L);
+    public static final gj9 r = fv5.t(2000000L, 1300000L, 1000000L, 860000L, 610000L);
+    public static final gj9 s = fv5.t(2500000L, 1700000L, 1200000L, 970000L, 680000L);
+    public static final gj9 t = fv5.t(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
+    public static final gj9 u = fv5.t(2700000L, 2000000L, 1600000L, 1300000L, 1000000L);
+    public static uc3 v;
+    public final Context a;
+    public final jv5 b;
+    public final j75 c;
+    public final irb d;
+    public final boolean e;
+    public final exa f;
+    public int g;
+    public long h;
+    public long i;
+    public long j;
+    public long k;
+    public volatile long l;
+    public long m;
+    public int n;
+    public String o;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public uc3(Context context, dt4 dt4Var, MediaFormat mediaFormat, String str, boolean z, Surface surface) {
-        MediaCodec mediaCodec;
-        this.c = dt4Var;
-        this.b = mediaFormat;
-        this.g = z;
-        String str2 = dt4Var.t;
-        str2.getClass();
-        boolean m = sm7.m(str2);
-        this.h = m;
-        this.a = new MediaCodec.BufferInfo();
-        this.l = -1;
-        this.m = -1;
-        this.i = new AtomicBoolean();
-        mb3.a(z, m);
-        int i = Build.VERSION.SDK_INT;
-        boolean z2 = false;
-        Object[] objArr = i >= 31 && pe.j(mediaFormat, "color-transfer-request", 0) == 3;
-        Surface surface2 = null;
-        try {
-            mediaCodec = MediaCodec.createByCodecName(str);
-        } catch (Exception e) {
-            e = e;
-            mediaCodec = null;
+    public uc3(Context context, HashMap hashMap) {
+        boolean z;
+        irb irbVar = irb.a;
+        this.a = context == null ? null : context.getApplicationContext();
+        this.b = jv5.b(hashMap);
+        this.c = new j75((byte) 10);
+        this.f = new exa();
+        this.d = irbVar;
+        this.e = true;
+        if (context == null) {
+            this.n = 0;
+            this.l = 1000000L;
+            return;
         }
-        try {
-            Trace.beginSection("configureCodec");
-            mediaCodec.configure(mediaFormat, surface, (MediaCrypto) null, !z ? 1 : 0);
-            Trace.endSection();
-            if (objArr != false) {
-                MediaFormat inputFormat = mediaCodec.getInputFormat();
-                if (i >= 31 && pe.j(inputFormat, "color-transfer-request", 0) == 3) {
-                    z2 = true;
-                }
-                evh.e("Tone-mapping requested but not supported by the decoder.", z2);
+        wx2 g = wx2.g(context);
+        int h = g.h();
+        this.n = h;
+        this.l = c(h);
+        tc3 tc3Var = new tc3(this);
+        Executor a = pf0.a();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) g.e;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            jt7 jt7Var = (jt7) it.next();
+            if (jt7Var.a.get() == null) {
+                copyOnWriteArrayList.remove(jt7Var);
             }
-            if (m && !z) {
-                surface2 = mediaCodec.createInputSurface();
-            }
-            Trace.beginSection("startCodec");
-            mediaCodec.start();
-            Trace.endSection();
-            this.d = mediaCodec;
-            this.e = surface2;
-            this.f = t7f.Q(context) ? 1 : 5;
-        } catch (Exception e2) {
-            e = e2;
-            cdg.c("DefaultCodec", "MediaCodec error", e);
-            if (surface2 != null) {
-                surface2.release();
-            }
-            if (mediaCodec != null) {
-                mediaCodec.release();
-            }
-            throw bb4.c(e, ((e instanceof IOException) || (e instanceof MediaCodec.CodecException)) ? z ? 3001 : 4001 : e instanceof IllegalArgumentException ? z ? 3003 : 4003 : 1001, new h64(mediaFormat.toString(), str, this.h, z));
+        }
+        jt7 jt7Var2 = new jt7(g, tc3Var, a);
+        synchronized (g.f) {
+            ((CopyOnWriteArrayList) g.e).add(jt7Var2);
+            z = g.d;
+        }
+        if (z) {
+            jt7Var2.b.execute(new yv6(jt7Var2, (byte) 23));
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0310  */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x038d  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x034f A[SYNTHETIC] */
+    public static synchronized uc3 d(Context context) {
+        uc3 uc3Var;
+        synchronized (uc3.class) {
+            uc3Var = v;
+            if (uc3Var == null) {
+                Context applicationContext = context == null ? null : context.getApplicationContext();
+                HashMap hashMap = new HashMap(8);
+                hashMap.put(0, 1000000L);
+                hashMap.put(2, -9223372036854775807L);
+                hashMap.put(3, -9223372036854775807L);
+                hashMap.put(4, -9223372036854775807L);
+                hashMap.put(5, -9223372036854775807L);
+                hashMap.put(10, -9223372036854775807L);
+                hashMap.put(9, -9223372036854775807L);
+                hashMap.put(7, -9223372036854775807L);
+                uc3Var = new uc3(applicationContext, hashMap);
+                v = uc3Var;
+            }
+        }
+        return uc3Var;
+    }
+
+    public final void a(Handler handler, jc3 jc3Var) {
+        jc3Var.getClass();
+        j75 j75Var = this.c;
+        j75Var.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) j75Var.b;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            ig0 ig0Var = (ig0) it.next();
+            if (ig0Var.b == jc3Var) {
+                ig0Var.c = true;
+                copyOnWriteArrayList.remove(ig0Var);
+            }
+        }
+        copyOnWriteArrayList.add(new ig0(handler, jc3Var));
+    }
+
+    public final synchronized long b() {
+        return this.l;
+    }
+
+    public final long c(int i) {
+        long longValue;
+        Integer valueOf = Integer.valueOf(i);
+        jv5 jv5Var = this.b;
+        Long l = (Long) jv5Var.get(valueOf);
+        int i2 = 0;
+        if (l == null) {
+            l = (Long) jv5Var.get(0);
+        } else if (l.longValue() == -9223372036854775807L) {
+            String str = this.o;
+            if (str == null) {
+                str = "";
+            }
+            switch (str) {
+                case "AD":
+                case "AI":
+                case "BB":
+                case "BQ":
+                case "CW":
+                case "DM":
+                case "KN":
+                case "KY":
+                case "SX":
+                case "VC":
+                    i2 = 73745;
+                    break;
+                case "AE":
+                    i2 = 50849;
+                    break;
+                case "AF":
+                case "SZ":
+                    i2 = 76004;
+                    break;
+                case "AG":
+                case "CI":
+                    i2 = 76002;
+                    break;
+                case "AL":
+                    i2 = 74825;
+                    break;
+                case "AM":
+                case "PA":
+                    i2 = 75418;
+                    break;
+                case "AO":
+                    i2 = 75555;
+                    break;
+                case "AQ":
+                case "ER":
+                case "NU":
+                case "SC":
+                case "SH":
+                    i2 = 74900;
+                    break;
+                case "AR":
+                    i2 = 70802;
+                    break;
+                case "AS":
+                    i2 = 75474;
+                    break;
+                case "AT":
+                case "EE":
+                case "HU":
+                case "IS":
+                case "LV":
+                case "MT":
+                case "SE":
+                    i2 = 65536;
+                    break;
+                case "AU":
+                    i2 = 12888;
+                    break;
+                case "AW":
+                    i2 = 75986;
+                    break;
+                case "AX":
+                case "CX":
+                case "LI":
+                case "MS":
+                case "PM":
+                case "SM":
+                case "VA":
+                    i2 = 74896;
+                    break;
+                case "AZ":
+                case "DJ":
+                case "LY":
+                case "SL":
+                    i2 = 75476;
+                    break;
+                case "BA":
+                case "JO":
+                case "TR":
+                    i2 = 74313;
+                    break;
+                case "BD":
+                    i2 = 83146;
+                    break;
+                case "BE":
+                    i2 = 69696;
+                    break;
+                case "BF":
+                case "SD":
+                case "SY":
+                case "TD":
+                    i2 = 76060;
+                    break;
+                case "BG":
+                case "PT":
+                case "SI":
+                    i2 = 69632;
+                    break;
+                case "BH":
+                    i2 = 83545;
+                    break;
+                case "BI":
+                case "GQ":
+                case "HT":
+                case "NE":
+                case "VE":
+                case "YE":
+                    i2 = 76068;
+                    break;
+                case "BJ":
+                    i2 = 75428;
+                    break;
+                case "BL":
+                case "MP":
+                case "PY":
+                    i2 = 74897;
+                    break;
+                case "BM":
+                    i2 = 73744;
+                    break;
+                case "BN":
+                    i2 = 73747;
+                    break;
+                case "BO":
+                    i2 = 76049;
+                    break;
+                case "BR":
+                    i2 = 139849;
+                    break;
+                case "BS":
+                    i2 = 74323;
+                    break;
+                case "BT":
+                    i2 = 78987;
+                    break;
+                case "BW":
+                    i2 = 73811;
+                    break;
+                case "BY":
+                    i2 = 75473;
+                    break;
+                case "BZ":
+                case "CK":
+                    i2 = 74386;
+                    break;
+                case "CA":
+                case "UA":
+                    i2 = 111696;
+                    break;
+                case "CD":
+                case "ML":
+                    i2 = 74907;
+                    break;
+                case "CF":
+                    i2 = 75028;
+                    break;
+                case "CG":
+                case "EG":
+                case "MG":
+                    i2 = 75491;
+                    break;
+                case "CH":
+                    i2 = 65544;
+                    break;
+                case "CL":
+                case "TH":
+                    i2 = 74888;
+                    break;
+                case "CM":
+                case "MR":
+                    i2 = 75996;
+                    break;
+                case "CN":
+                    i2 = 45634;
+                    break;
+                case "CO":
+                    i2 = 74970;
+                    break;
+                case "CR":
+                case "NI":
+                    i2 = 76066;
+                    break;
+                case "CU":
+                case "KI":
+                case "NR":
+                case "TL":
+                    i2 = 76052;
+                    break;
+                case "CV":
+                    i2 = 74266;
+                    break;
+                case "CY":
+                    i2 = 65601;
+                    break;
+                case "CZ":
+                    i2 = 69760;
+                    break;
+                case "DE":
+                    i2 = 42248;
+                    break;
+                case "DK":
+                    i2 = 65664;
+                    break;
+                case "DO":
+                case "LR":
+                    i2 = 76067;
+                    break;
+                case "DZ":
+                case "TJ":
+                    i2 = 76059;
+                    break;
+                case "EC":
+                    i2 = 74393;
+                    break;
+                case "ES":
+                    i2 = TLObject.FLAG_12;
+                    break;
+                case "ET":
+                    i2 = 84252;
+                    break;
+                case "FI":
+                    i2 = 66048;
+                    break;
+                case "FJ":
+                    i2 = 75411;
+                    break;
+                case "FK":
+                case "NF":
+                case "SJ":
+                    i2 = 74899;
+                    break;
+                case "FM":
+                    i2 = 74004;
+                    break;
+                case "FO":
+                    i2 = 73872;
+                    break;
+                case "FR":
+                    i2 = 66121;
+                    break;
+                case "GA":
+                    i2 = 73763;
+                    break;
+                case "GB":
+                    i2 = 74953;
+                    break;
+                case "GD":
+                    i2 = 73746;
+                    break;
+                case "GE":
+                    i2 = 74761;
+                    break;
+                case "GF":
+                    i2 = 75475;
+                    break;
+                case "GG":
+                    i2 = 74320;
+                    break;
+                case "GH":
+                    i2 = 74971;
+                    break;
+                case "GI":
+                case "IM":
+                case "JE":
+                    i2 = 74256;
+                    break;
+                case "GL":
+                case "MC":
+                    i2 = 73873;
+                    break;
+                case "GM":
+                case "SS":
+                    i2 = 75932;
+                    break;
+                case "GN":
+                    i2 = 75043;
+                    break;
+                case "GP":
+                    i2 = 75338;
+                    break;
+                case "GR":
+                    i2 = 69633;
+                    break;
+                case "GT":
+                    i2 = 74378;
+                    break;
+                case "GU":
+                    i2 = 79634;
+                    break;
+                case "GW":
+                    i2 = 74852;
+                    break;
+                case "GY":
+                    i2 = 75339;
+                    break;
+                case "HK":
+                    i2 = 4616;
+                    break;
+                case "HR":
+                case "KW":
+                    i2 = 65537;
+                    break;
+                case "ID":
+                    i2 = 141003;
+                    break;
+                case "IE":
+                    i2 = 70217;
+                    break;
+                case "IL":
+                    i2 = 83601;
+                    break;
+                case "IN":
+                    i2 = 107721;
+                    break;
+                case "IO":
+                    i2 = 73875;
+                    break;
+                case "IQ":
+                    i2 = 74963;
+                    break;
+                case "IR":
+                    i2 = 116436;
+                    break;
+                case "IT":
+                    i2 = 70728;
+                    break;
+                case "JM":
+                    i2 = 74466;
+                    break;
+                case "JP":
+                    i2 = 83608;
+                    break;
+                case "KE":
+                    i2 = 70227;
+                    break;
+                case "KG":
+                    i2 = 74826;
+                    break;
+                case "KH":
+                    i2 = 75009;
+                    break;
+                case "KM":
+                case "VU":
+                    i2 = 74972;
+                    break;
+                case "KR":
+                    i2 = 149648;
+                    break;
+                case "KZ":
+                    i2 = 78986;
+                    break;
+                case "LA":
+                    i2 = 75345;
+                    break;
+                case "LB":
+                    i2 = 74827;
+                    break;
+                case "LC":
+                    i2 = 74322;
+                    break;
+                case "LK":
+                case "MM":
+                    i2 = 83667;
+                    break;
+                case "LS":
+                case "PG":
+                    i2 = 75484;
+                    break;
+                case "LT":
+                    i2 = 66056;
+                    break;
+                case "LU":
+                    i2 = 103620;
+                    break;
+                case "MA":
+                    i2 = 74331;
+                    break;
+                case "MD":
+                    i2 = 73729;
+                    break;
+                case "ME":
+                    i2 = 78338;
+                    break;
+                case "MF":
+                    i2 = 75409;
+                    break;
+                case "MH":
+                case "TM":
+                case "TV":
+                case "WF":
+                    i2 = 75924;
+                    break;
+                case "MK":
+                    i2 = 78337;
+                    break;
+                case "MN":
+                    i2 = 74882;
+                    break;
+                case "MO":
+                    i2 = 47376;
+                    break;
+                case "MQ":
+                    i2 = 75402;
+                    break;
+                case "MU":
+                    i2 = 74763;
+                    break;
+                case "MV":
+                    i2 = 83539;
+                    break;
+                case "MW":
+                    i2 = 74387;
+                    break;
+                case "MX":
+                    i2 = 80162;
+                    break;
+                case "MY":
+                    i2 = 4865;
+                    break;
+                case "MZ":
+                case "WS":
+                    i2 = 74891;
+                    break;
+                case "NA":
+                    i2 = 74979;
+                    break;
+                case "NC":
+                case "YT":
+                    i2 = 75994;
+                    break;
+                case "NG":
+                    i2 = 74403;
+                    break;
+                case "NL":
+                    i2 = 132874;
+                    break;
+                case "NO":
+                    i2 = 65728;
+                    break;
+                case "NP":
+                    i2 = 75538;
+                    break;
+                case "NZ":
+                    i2 = 83008;
+                    break;
+                case "OM":
+                    i2 = 83034;
+                    break;
+                case "PE":
+                    i2 = 80145;
+                    break;
+                case "PF":
+                    i2 = 74450;
+                    break;
+                case "PH":
+                    i2 = 42634;
+                    break;
+                case "PK":
+                    i2 = 75483;
+                    break;
+                case "PL":
+                    i2 = 148609;
+                    break;
+                case "PR":
+                    i2 = 8834;
+                    break;
+                case "PS":
+                    i2 = 75363;
+                    break;
+                case "PW":
+                    i2 = 74514;
+                    break;
+                case "QA":
+                    i2 = 84257;
+                    break;
+                case "RE":
+                    i2 = 71320;
+                    break;
+                case "RO":
+                    i2 = 78400;
+                    break;
+                case "RS":
+                    i2 = 74241;
+                    break;
+                case "RU":
+                    i2 = 111105;
+                    break;
+                case "RW":
+                    i2 = 73883;
+                    break;
+                case "SA":
+                    i2 = 9291;
+                    break;
+                case "SB":
+                case "ZW":
+                    i2 = 75540;
+                    break;
+                case "SG":
+                    i2 = 38618;
+                    break;
+                case "SK":
+                    i2 = 74312;
+                    break;
+                case "SN":
+                    i2 = 74980;
+                    break;
+                case "SO":
+                    i2 = 84178;
+                    break;
+                case "SR":
+                    i2 = 74530;
+                    break;
+                case "ST":
+                    i2 = 74834;
+                    break;
+                case "SV":
+                    i2 = 74394;
+                    break;
+                case "TC":
+                    i2 = 74835;
+                    break;
+                case "TG":
+                    i2 = 73827;
+                    break;
+                case "TN":
+                    i2 = 74315;
+                    break;
+                case "TO":
+                    i2 = 75539;
+                    break;
+                case "TT":
+                    i2 = 73826;
+                    break;
+                case "TW":
+                    break;
+                case "TZ":
+                    i2 = 78499;
+                    break;
+                case "UG":
+                    i2 = 83611;
+                    break;
+                case "US":
+                    i2 = 45842;
+                    break;
+                case "UY":
+                    i2 = 70730;
+                    break;
+                case "UZ":
+                    i2 = 80081;
+                    break;
+                case "VG":
+                    i2 = 139858;
+                    break;
+                case "VI":
+                    i2 = 74832;
+                    break;
+                case "VN":
+                    i2 = 74816;
+                    break;
+                case "XK":
+                    i2 = 74321;
+                    break;
+                case "ZA":
+                    i2 = 70306;
+                    break;
+                case "ZM":
+                    i2 = 75556;
+                    break;
+                default:
+                    i2 = 74898;
+                    break;
+            }
+            if (i != 2) {
+                if (i == 3) {
+                    longValue = ((Long) q.get((i2 >> 3) & 7)).longValue();
+                } else if (i == 4) {
+                    longValue = ((Long) r.get((i2 >> 6) & 7)).longValue();
+                } else if (i == 5) {
+                    longValue = ((Long) s.get((i2 >> 9) & 7)).longValue();
+                } else if (i != 7) {
+                    if (i == 9) {
+                        longValue = ((Long) u.get((i2 >> 15) & 7)).longValue();
+                    } else if (i != 10) {
+                        longValue = 1000000;
+                    } else {
+                        longValue = ((Long) t.get((i2 >> 12) & 7)).longValue();
+                    }
+                }
+                l = Long.valueOf(longValue);
+            }
+            longValue = ((Long) p.get(i2 & 7)).longValue();
+            l = Long.valueOf(longValue);
+        }
+        if (l == null) {
+            l = 1000000L;
+        }
+        return l.longValue();
+    }
+
+    public final void e(long j, int i, long j2) {
+        long j3;
+        int i2;
+        long j4;
+        if (i == 0 && j == 0 && j2 == this.m) {
+            return;
+        }
+        this.m = j2;
+        Iterator it = ((CopyOnWriteArrayList) this.c.b).iterator();
+        while (it.hasNext()) {
+            ig0 ig0Var = (ig0) it.next();
+            if (ig0Var.c) {
+                j3 = j;
+                i2 = i;
+                j4 = j2;
+            } else {
+                j3 = j;
+                i2 = i;
+                j4 = j2;
+                ig0Var.a.post(new n50((Object) ig0Var, i2, j3, j4, (byte) 1));
+            }
+            i = i2;
+            j = j3;
+            j2 = j4;
+        }
+    }
+
+    public final synchronized void f(long j, long j2) {
+        this.d.getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        this.j += (int) (elapsedRealtime - this.h);
+        this.k += j;
+        if (j2 > 0 && j > 0) {
+            this.f.a((j * 8000.0f) / j2, (int) Math.sqrt(j));
+            if (this.j >= 2000 || this.k >= 524288) {
+                this.l = (long) this.f.b();
+            }
+            e(j, (int) j2, this.l);
+            this.h = elapsedRealtime;
+            this.i = 0L;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x005a, code lost:
+    
+        if (r10.k >= 524288) goto L30;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x000c, code lost:
+    
+        if ((r11.h & 8) != 8) goto L9;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0015 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0013 A[DONT_GENERATE] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static dt4 a(MediaFormat mediaFormat, boolean z, jm7 jm7Var) {
-        String string;
-        int i;
-        int i2;
-        wn2 wn2Var;
-        int j;
-        int j2;
-        int j3;
-        Object[] objArr;
-        int i3;
-        ByteBuffer byteBuffer;
-        byte[] bArr;
-        int i4;
-        ct4 ct4Var = new ct4();
-        ct4Var.s = sm7.n(mediaFormat.getString("mime"));
-        ct4Var.d = mediaFormat.getString("language");
-        ct4Var.j = pe.j(mediaFormat, "max-bitrate", -1);
-        ct4Var.i = pe.j(mediaFormat, "bitrate", -1);
-        if (Objects.equals(mediaFormat.getString("mime"), "video/3gpp") && mediaFormat.containsKey("profile") && mediaFormat.containsKey("level")) {
-            int integer = mediaFormat.getInteger("profile");
-            byte[] bArr2 = lm2.a;
-            int i5 = integer != 1 ? integer != 2 ? integer != 4 ? integer != 8 ? integer != 16 ? integer != 32 ? integer != 64 ? integer != 128 ? integer != 256 ? -1 : 8 : 7 : 6 : 5 : 4 : 3 : 2 : 1 : 0;
-            int integer2 = mediaFormat.getInteger("level");
-            int i6 = integer2 != 1 ? integer2 != 2 ? integer2 != 4 ? integer2 != 8 ? integer2 != 16 ? integer2 != 32 ? integer2 != 64 ? integer2 != 128 ? -1 : 70 : 60 : 50 : 45 : 40 : 30 : 20 : 10;
-            String str = t7f.a;
-            Locale locale = Locale.US;
-            string = h50.h(i5, i6, "s263.", ".");
-        } else if (Objects.equals(mediaFormat.getString("mime"), "video/dolby-vision") && mediaFormat.containsKey("profile")) {
-            int j4 = pe.j(mediaFormat, "level", -1);
-            if (j4 == -1) {
-                int j5 = pe.j(mediaFormat, "width", -1);
-                int j6 = pe.j(mediaFormat, "height", -1);
-                float i7 = pe.i(mediaFormat);
-                byte[] bArr3 = lm2.a;
-                int max = Math.max(j5, j6);
-                evh.q(max <= 7680);
-                float f = j5 * j6 * i7;
-                j4 = max <= 1280 ? f <= 2.21184E7f ? 1 : 2 : (max > 1920 || f > 4.97664E7f) ? (max > 2560 || f > 6.2208E7f) ? max <= 3840 ? f <= 1.24416E8f ? 16 : f <= 1.990656E8f ? 32 : f <= 2.48832E8f ? 64 : f <= 3.981312E8f ? 128 : f <= 4.97664E8f ? 256 : 512 : max <= 7680 ? f <= 9.95328E8f ? 1024 : 2048 : -1 : 8 : 4;
-            }
-            int integer3 = mediaFormat.getInteger("profile");
-            byte[] bArr4 = lm2.a;
-            if (integer3 == 1) {
-                i = 0;
-            } else if (integer3 == 2) {
-                i = 1;
-            } else if (integer3 == 4) {
-                i = 2;
-            } else if (integer3 == 8) {
-                i = 3;
-            } else if (integer3 == 16) {
-                i = 4;
-            } else if (integer3 == 32) {
-                i = 5;
-            } else if (integer3 == 64) {
-                i = 6;
-            } else if (integer3 == 128) {
-                i = 7;
-            } else if (integer3 == 256) {
-                i = 8;
-            } else if (integer3 == 512) {
-                i = 9;
-            } else {
-                if (integer3 != 1024) {
-                    ji6.l(emb.j(integer3, "Unknown Dolby Vision profile: "));
-                    return null;
-                }
-                i = 10;
-            }
-            if (j4 == 1) {
-                i2 = 1;
-            } else if (j4 != 2) {
-                switch (j4) {
-                    case 4:
-                        i2 = 3;
-                        break;
-                    case 8:
-                        i2 = 4;
-                        break;
-                    case 16:
-                        i2 = 5;
-                        break;
-                    case 32:
-                        i2 = 6;
-                        break;
-                    case 64:
-                        i2 = 7;
-                        break;
-                    case 128:
-                        i2 = 8;
-                        break;
-                    case 256:
-                        i2 = 9;
-                        break;
-                    case 512:
-                        i2 = 10;
-                        break;
-                    case 1024:
-                        i2 = 11;
-                        break;
-                    case 2048:
-                        i2 = 12;
-                        break;
-                    case TLObject.FLAG_12 /* 4096 */:
-                        i2 = 13;
-                        break;
-                    default:
-                        ji6.l(emb.j(j4, "Unknown Dolby Vision level: "));
-                        return null;
-                }
-            } else {
-                i2 = 2;
-            }
-            if (i > 9) {
-                Object[] objArr2 = {Integer.valueOf(i), Integer.valueOf(i2)};
-                String str2 = t7f.a;
-                string = String.format(Locale.US, "dvh1.%02d.%02d", objArr2);
-            } else if (i > 8) {
-                Object[] objArr3 = {Integer.valueOf(i), Integer.valueOf(i2)};
-                String str3 = t7f.a;
-                string = String.format(Locale.US, "dvav.%02d.%02d", objArr3);
-            } else {
-                Object[] objArr4 = {Integer.valueOf(i), Integer.valueOf(i2)};
-                String str4 = t7f.a;
-                string = String.format(Locale.US, "dvhe.%02d.%02d", objArr4);
-            }
-        } else {
-            string = mediaFormat.getString("codecs-string");
-        }
-        ct4Var.k = string;
-        float i8 = pe.i(mediaFormat);
-        if (i8 <= 0.0f) {
-            i8 = -1.0f;
-        }
-        ct4Var.a(i8);
-        ct4Var.z = pe.j(mediaFormat, "width", -1);
-        ct4Var.A = pe.j(mediaFormat, "height", -1);
-        ct4Var.H = (mediaFormat.containsKey("sar-width") && mediaFormat.containsKey("sar-height")) ? mediaFormat.getInteger("sar-width") / mediaFormat.getInteger("sar-height") : 1.0f;
-        ct4Var.t = pe.j(mediaFormat, "max-input-size", -1);
-        int i9 = 0;
-        ct4Var.F = pe.j(mediaFormat, "rotation-degrees", 0);
-        if (Build.VERSION.SDK_INT >= 24) {
-            int j7 = pe.j(mediaFormat, "color-standard", -1);
-            int j8 = pe.j(mediaFormat, "color-range", -1);
-            int j9 = pe.j(mediaFormat, "color-transfer", -1);
-            ByteBuffer byteBuffer2 = mediaFormat.getByteBuffer("hdr-static-info");
-            if (byteBuffer2 != null) {
-                byte[] bArr5 = new byte[byteBuffer2.remaining()];
-                byteBuffer2.get(bArr5);
-                bArr = bArr5;
-            } else {
-                bArr = null;
-            }
-            if (j7 == 2 || j7 == 1 || j7 == 6) {
-                i4 = -1;
-            } else {
-                i4 = -1;
-                if (j7 != -1) {
-                    j7 = -1;
-                }
-            }
-            if (j8 != 2 && j8 != 1 && j8 != i4) {
-                j8 = i4;
-            }
-            if (j9 != 1 && j9 != 3 && j9 != 2 && j9 != 6 && j9 != 7 && j9 != i4) {
-                j9 = i4;
-            }
-            if (j7 != i4 || j8 != i4 || j9 != i4 || bArr != null) {
-                wn2Var = new wn2(j7, j8, j9, bArr, -1, -1);
-                ct4Var.K = wn2Var;
-                ct4Var.O = pe.j(mediaFormat, "sample-rate", -1);
-                j = pe.j(mediaFormat, "exo-pcm-encoding-int", -1);
-                if (j == -1) {
-                    j = pe.j(mediaFormat, "pcm-encoding", -1);
-                }
-                ct4Var.P = j;
-                j2 = pe.j(mediaFormat, "channel-count", -1);
-                j3 = pe.j(mediaFormat, "channel-mask", -1);
-                if (j2 != -1 && j3 != -1 && Integer.bitCount(j3) != j2) {
-                    j3 = -1;
-                }
-                ct4Var.M = j2;
-                ct4Var.N = j3;
-                ebh.b(4, "initialCapacity");
-                objArr = new Object[4];
-                i3 = 0;
-                while (true) {
-                    byteBuffer = mediaFormat.getByteBuffer("csd-" + i9);
-                    if (byteBuffer != null) {
-                        ct4Var.v = dv5.o(i3, objArr);
-                        if (mediaFormat.containsKey("track-id")) {
-                            ct4Var.a = Integer.toString(mediaFormat.getInteger("track-id"));
-                        }
-                        dt4 dt4Var = new dt4(ct4Var);
-                        ct4 a = dt4Var.a();
-                        a.l = jm7Var;
-                        if (z && dt4Var.Q == -1 && Objects.equals(dt4Var.t, "audio/raw")) {
-                            a.P = 2;
-                        }
-                        return new dt4(a);
-                    }
-                    byte[] bArr6 = new byte[byteBuffer.remaining()];
-                    byteBuffer.get(bArr6);
-                    byteBuffer.rewind();
-                    int i10 = i3 + 1;
-                    int b = xu5.b(objArr.length, i10);
-                    if (b > objArr.length) {
-                        objArr = Arrays.copyOf(objArr, b);
-                    }
-                    objArr[i3] = bArr6;
-                    i9++;
-                    i3 = i10;
-                }
-            }
-        }
-        wn2Var = null;
-        ct4Var.K = wn2Var;
-        ct4Var.O = pe.j(mediaFormat, "sample-rate", -1);
-        j = pe.j(mediaFormat, "exo-pcm-encoding-int", -1);
-        if (j == -1) {
-        }
-        ct4Var.P = j;
-        j2 = pe.j(mediaFormat, "channel-count", -1);
-        j3 = pe.j(mediaFormat, "channel-mask", -1);
-        if (j2 != -1) {
-            j3 = -1;
-        }
-        ct4Var.M = j2;
-        ct4Var.N = j3;
-        ebh.b(4, "initialCapacity");
-        objArr = new Object[4];
-        i3 = 0;
-        while (true) {
-            byteBuffer = mediaFormat.getByteBuffer("csd-" + i9);
-            if (byteBuffer != null) {
-            }
-            objArr[i3] = bArr6;
-            i9++;
-            i3 = i10;
-        }
-    }
-
-    public final bb4 b(RuntimeException runtimeException) {
-        boolean z = this.g;
-        return bb4.c(runtimeException, z ? 3002 : 4002, new h64(this.b.toString(), c(), this.h, z));
-    }
-
-    public final String c() {
-        int i = Build.VERSION.SDK_INT;
-        MediaCodec mediaCodec = this.d;
-        return i >= 29 ? pe.f(mediaCodec) : mediaCodec.getName();
-    }
-
-    public final ByteBuffer d() {
-        if (!g(true)) {
-            return null;
-        }
-        long j = this.a.presentationTimeUs;
-        mb3.a(this.g, this.h);
-        return this.k;
-    }
-
-    public final boolean e() {
-        return this.o && this.m == -1;
-    }
-
-    public final boolean f(wb3 wb3Var) {
-        MediaCodec mediaCodec = this.d;
-        if (this.n) {
-            return false;
-        }
-        if (this.l < 0) {
-            try {
-                int dequeueInputBuffer = mediaCodec.dequeueInputBuffer(0L);
-                this.l = dequeueInputBuffer;
-                if (dequeueInputBuffer < 0) {
-                    return false;
-                }
-                try {
-                    wb3Var.c = mediaCodec.getInputBuffer(dequeueInputBuffer);
-                    wb3Var.clear();
-                } catch (RuntimeException e) {
-                    cdg.c("DefaultCodec", "MediaCodec error", e);
-                    throw b(e);
-                }
-            } catch (RuntimeException e2) {
-                cdg.c("DefaultCodec", "MediaCodec error", e2);
-                throw b(e2);
-            }
-        }
-        wb3Var.c.getClass();
-        return true;
-    }
-
-    public final boolean g(boolean z) {
-        MediaCodec mediaCodec = this.d;
-        MediaCodec.BufferInfo bufferInfo = this.a;
-        if (this.m < 0) {
-            if (!this.o) {
-                try {
-                    int dequeueOutputBuffer = mediaCodec.dequeueOutputBuffer(bufferInfo, 0L);
-                    this.m = dequeueOutputBuffer;
-                    boolean z2 = this.h;
-                    boolean z3 = this.g;
-                    if (dequeueOutputBuffer >= 0) {
-                        int i = bufferInfo.flags;
-                        if ((i & 4) != 0) {
-                            this.o = true;
-                            mb3.a(z3, z2);
-                            if (bufferInfo.size == 0) {
-                                j();
-                                return false;
-                            }
-                            i = bufferInfo.flags & (-5);
-                            bufferInfo.flags = i;
-                        }
-                        if ((i & 2) != 0) {
-                            j();
-                            return false;
-                        }
-                        if (z) {
-                            try {
-                                ByteBuffer outputBuffer = mediaCodec.getOutputBuffer(this.m);
-                                outputBuffer.getClass();
-                                this.k = outputBuffer;
-                                outputBuffer.position(bufferInfo.offset);
-                                this.k.limit(bufferInfo.offset + bufferInfo.size);
-                                return true;
-                            } catch (RuntimeException e) {
-                                cdg.c("DefaultCodec", "MediaCodec error", e);
-                                throw b(e);
-                            }
-                        }
-                    } else if (dequeueOutputBuffer == -2) {
-                        MediaFormat outputFormat = mediaCodec.getOutputFormat();
-                        dt4 dt4Var = this.c;
-                        this.j = a(outputFormat, z3, dt4Var.m);
-                        if (z3) {
-                            if (Objects.equals(dt4Var.t, "audio/raw")) {
-                                ct4 a = this.j.a();
-                                a.M = dt4Var.N;
-                                a.P = dt4Var.Q;
-                                this.j = new dt4(a);
-                            }
-                        } else if (z2) {
-                            this.i.set(true);
-                        } else if (Objects.equals(c(), "c2.android.aac.encoder")) {
-                            ct4 a2 = this.j.a();
-                            a2.Q = 1600;
-                            this.j = new dt4(a2);
-                        }
-                        long j = bufferInfo.presentationTimeUs;
-                        mb3.a(z3, z2);
-                    }
-                } catch (RuntimeException e2) {
-                    cdg.c("DefaultCodec", "MediaCodec error", e2);
-                    throw b(e2);
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    public final void h(wb3 wb3Var) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        long j;
-        boolean z = true;
-        evh.p("Input buffer can not be queued after the input stream has ended.", !this.n);
-        ByteBuffer byteBuffer = wb3Var.c;
-        if (byteBuffer == null || !byteBuffer.hasRemaining()) {
-            i = 0;
-            i2 = 0;
-        } else {
-            i = wb3Var.c.position();
-            i2 = wb3Var.c.remaining();
-        }
-        long j2 = wb3Var.e;
-        boolean isEndOfStream = wb3Var.isEndOfStream();
-        boolean z2 = this.h;
-        boolean z3 = this.g;
-        if (isEndOfStream) {
-            this.n = true;
-            mb3.a(z3, z2);
-            if (z3) {
-                ByteBuffer byteBuffer2 = wb3Var.c;
-                if (byteBuffer2 != null && byteBuffer2.hasRemaining()) {
-                    z = false;
-                }
-                evh.q(z);
-                j2 = 0;
-                i3 = 0;
-                i5 = 0;
-            } else {
-                i3 = i;
-                i5 = i2;
-            }
-            j = j2;
-            i4 = 4;
-        } else {
-            i3 = i;
-            i4 = 0;
-            i5 = i2;
-            j = j2;
-        }
+    public final synchronized void g(o93 o93Var, boolean z) {
+        Throwable th;
+        uc3 uc3Var;
+        boolean z2;
+        uc3 uc3Var2;
         try {
-            this.d.queueInputBuffer(this.l, i3, i5, j, i4);
-            mb3.a(z3, z2);
-            this.l = -1;
-            wb3Var.c = null;
-        } catch (RuntimeException e) {
-            cdg.c("DefaultCodec", "MediaCodec error", e);
-            throw b(e);
-        }
-    }
-
-    public final void i() {
-        this.k = null;
-        Surface surface = this.e;
-        if (surface != null) {
-            surface.release();
-        }
-        this.d.release();
-    }
-
-    public final void j() {
-        MediaCodec.BufferInfo bufferInfo = this.a;
-        bufferInfo.getClass();
-        k(bufferInfo.presentationTimeUs, false);
-    }
-
-    public final void k(long j, boolean z) {
-        this.k = null;
-        try {
-            MediaCodec mediaCodec = this.d;
-            int i = this.m;
             if (z) {
-                mediaCodec.releaseOutputBuffer(i, j * 1000);
-                mb3.a(this.g, this.h);
-            } else {
-                mediaCodec.releaseOutputBuffer(i, false);
+                if (o93Var != null) {
+                    try {
+                    } catch (Throwable th2) {
+                        th = th2;
+                        uc3Var = this;
+                        throw th;
+                    }
+                }
+                z2 = true;
+                if (!z2) {
+                    try {
+                        wyh.q(this.g > 0);
+                        try {
+                            this.d.getClass();
+                            long elapsedRealtime = SystemClock.elapsedRealtime();
+                            int i = (int) (elapsedRealtime - this.h);
+                            this.j += i;
+                            long j = this.k;
+                            long j2 = this.i;
+                            this.k = j + j2;
+                            if (i > 0) {
+                                this.f.a((j2 * 8000.0f) / i, (int) Math.sqrt(j2));
+                                if (this.j < 2000) {
+                                }
+                                this.l = (long) this.f.b();
+                                uc3Var2 = this;
+                                uc3Var2.e(this.i, i, this.l);
+                                uc3Var2.h = elapsedRealtime;
+                                uc3Var2.i = 0L;
+                            } else {
+                                uc3Var2 = this;
+                            }
+                            uc3Var2.g--;
+                            return;
+                        } catch (Throwable th3) {
+                            uc3Var = this;
+                            th = th3;
+                            throw th;
+                        }
+                    } catch (Throwable th4) {
+                        th = th4;
+                        uc3Var = this;
+                        th = th;
+                        throw th;
+                    }
+                }
             }
-            this.m = -1;
-        } catch (RuntimeException e) {
-            cdg.c("DefaultCodec", "MediaCodec error", e);
-            throw b(e);
+            z2 = false;
+            if (!z2) {
+            }
+        } catch (Throwable th5) {
+            th = th5;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x000b, code lost:
+    
+        if ((r2.h & 8) != 8) goto L9;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0014 A[Catch: all -> 0x002c, TRY_ENTER, TryCatch #0 {, blocks: (B:21:0x0006, B:10:0x0014, B:12:0x0018, B:13:0x0023), top: B:20:0x0006 }] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0012 A[DONT_GENERATE] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void h(o93 o93Var, boolean z) {
+        boolean z2;
+        if (z) {
+            if (o93Var != null) {
+            }
+            z2 = true;
+            if (z2) {
+                return;
+            }
+            if (this.g == 0) {
+                this.d.getClass();
+                this.h = SystemClock.elapsedRealtime();
+            }
+            this.g++;
+            return;
+        }
+        z2 = false;
+        if (z2) {
         }
     }
 }

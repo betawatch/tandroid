@@ -1,68 +1,80 @@
 // default package
 
 import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class p0f {
-    public static volatile u73 e;
-    public final il2 a;
-    public final il2 b;
-    public final kf3 c;
-    public final dc0 d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class p0f extends u6f {
+    public static final /* synthetic */ int b = 0;
 
-    public p0f(il2 il2Var, il2 il2Var2, kf3 kf3Var, dc0 dc0Var, ewf ewfVar) {
-        this.a = il2Var;
-        this.b = il2Var2;
-        this.c = kf3Var;
-        this.d = dc0Var;
-        ((Executor) ewfVar.b).execute(new uvf(ewfVar, (byte) 6));
+    static {
+        u6f.h(new p0f());
     }
 
-    public static p0f a() {
-        u73 u73Var = e;
-        if (u73Var != null) {
-            return (p0f) u73Var.f.get();
-        }
-        vce.b("Not initialized!");
-        return null;
+    public static v6f i(TL_wallet.walletTransaction wallettransaction, q0f q0fVar) {
+        v6f M = v6f.M(p0f.class);
+        o0f o0fVar = new o0f(wallettransaction);
+        o0fVar.set(wallettransaction);
+        o0fVar.id = wallettransaction.id;
+        o0fVar.random_id = wallettransaction.random_id;
+        o0fVar.gasless = wallettransaction.gasless;
+        o0fVar.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
+        o0fVar.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
+        o0fVar.nft = wallettransaction.nft;
+        M.H = o0fVar;
+        M.I = q0fVar;
+        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
+        M.m = walletTransactionPeer == null ? null : q0fVar.a(walletTransactionPeer.address);
+        return M;
     }
 
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (p0f.class) {
-                if (e == null) {
-                    sl0 sl0Var = new sl0();
-                    context.getClass();
-                    sl0Var.a = context;
-                    e = sl0Var.c();
-                }
-            }
-        }
+    public static boolean j(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
+        TL_wallet.walletTransaction wallettransaction3 = wallettransaction instanceof o0f ? ((o0f) wallettransaction).a : wallettransaction;
+        TL_wallet.walletTransaction wallettransaction4 = wallettransaction2 instanceof o0f ? ((o0f) wallettransaction2).a : wallettransaction2;
+        return wallettransaction3 == wallettransaction4 || c.D0(wallettransaction, wallettransaction2) || c.D0(wallettransaction3, wallettransaction4);
     }
 
-    public final n0f c(j71 j71Var) {
-        byte[] bytes;
-        Set unmodifiableSet = vs8.B(j71Var) ? DesugarCollections.unmodifiableSet(j71.d) : Collections.singleton(new v64("proto"));
-        w37 a = vc0.a();
-        j71Var.getClass();
-        a.b = "cct";
-        String str = j71Var.a;
-        String str2 = j71Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = ss6.p("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        ((r0f) view).h((TL_wallet.walletTransaction) v6fVar.H, (q0f) v6fVar.I, z);
+    }
+
+    @Override // u6f
+    public final boolean c(v6f v6fVar, v6f v6fVar2) {
+        Object obj = v6fVar.H;
+        if (!(obj instanceof TL_wallet.walletTransaction)) {
+            return false;
         }
-        a.c = bytes;
-        return new n0f(unmodifiableSet, a.u(), this);
+        Object obj2 = v6fVar2.H;
+        if (obj2 instanceof TL_wallet.walletTransaction) {
+            return ((TL_wallet.walletTransaction) obj).equals((TL_wallet.walletTransaction) obj2);
+        }
+        return false;
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new r0f(i, uleVar, context);
+    }
+
+    @Override // u6f
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        Object obj = v6fVar.H;
+        if (!(obj instanceof TL_wallet.walletTransaction)) {
+            return false;
+        }
+        Object obj2 = v6fVar2.H;
+        if (obj2 instanceof TL_wallet.walletTransaction) {
+            return j((TL_wallet.walletTransaction) obj, (TL_wallet.walletTransaction) obj2);
+        }
+        return false;
+    }
+
+    @Override // u6f
+    public final boolean f() {
+        return true;
     }
 }

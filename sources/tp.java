@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class tp {
     public final int a;
@@ -28,7 +28,7 @@ public final class tp {
             return false;
         }
         tp tpVar = (tp) obj;
-        return tth.a(this.b, tpVar.b) && tth.a(this.c, tpVar.c) && tth.a(this.d, tpVar.d);
+        return kxh.a(this.b, tpVar.b) && kxh.a(this.c, tpVar.c) && kxh.a(this.d, tpVar.d);
     }
 
     public final int hashCode() {

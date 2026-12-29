@@ -1,34 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class eqg {
-    public static final int a(du duVar, Object obj, int i) {
-        int i2 = duVar.c;
-        if (i2 == 0) {
-            return -1;
-        }
-        try {
-            int b = uy5.b(i2, i, duVar.a);
-            if (b < 0 || uy5.a(obj, duVar.b[b])) {
-                return b;
-            }
-            int i3 = b + 1;
-            while (i3 < i2 && duVar.a[i3] == i) {
-                if (uy5.a(obj, duVar.b[i3])) {
-                    return i3;
-                }
-                i3++;
-            }
-            for (int i4 = b - 1; i4 >= 0 && duVar.a[i4] == i; i4--) {
-                if (uy5.a(obj, duVar.b[i4])) {
-                    return i4;
-                }
-            }
-            return ~i3;
-        } catch (IndexOutOfBoundsException unused) {
-            sh.c();
-            return 0;
-        }
+public final class eqg {
+    public static final eqg a;
+    public static final /* synthetic */ eqg[] b;
+
+    static {
+        eqg eqgVar = new eqg("DEFAULT", 0);
+        a = eqgVar;
+        b = new eqg[]{eqgVar, new eqg("SIGNED", 1), new eqg("FIXED", 2)};
+    }
+
+    public static eqg[] values() {
+        return (eqg[]) b.clone();
     }
 }

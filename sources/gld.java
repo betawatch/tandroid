@@ -1,28 +1,37 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class gld extends TLMethod {
-    public i9c wallpaper;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class gld extends fld {
+    public NativeByteBuffer bytes;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return s1d.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (this.disableFree || (nativeByteBuffer = this.bytes) == null) {
+            return;
+        }
+        nativeByteBuffer.reuse();
+        this.bytes = null;
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.getWallPaper";
+        return "upload.cdnFile";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.bytes = inputSerializedData.readByteBuffer(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-57811990);
-        this.wallpaper.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1449145777);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

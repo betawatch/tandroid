@@ -1,76 +1,74 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.util.Log;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class spg extends n1g {
-    public hi0 b;
-    public final int c;
-
-    public spg(hi0 hi0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = hi0Var;
-        this.c = i;
+public final class spg extends a8i {
+    @Override // a8i
+    public final mpg a(rug rugVar) {
+        mpg mpgVar;
+        mpg mpgVar2 = mpg.d;
+        synchronized (rugVar) {
+            mpgVar = rugVar.b;
+            if (mpgVar != mpgVar2) {
+                rugVar.b = mpgVar2;
+            }
+        }
+        return mpgVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
-    
-        if (r5.a >= r9.a) goto L24;
-     */
-    @Override // n1g
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            int readInt = parcel.readInt();
-            IBinder readStrongBinder = parcel.readStrongBinder();
-            Bundle bundle = (Bundle) sig.a(parcel, Bundle.CREATOR);
-            sig.c(parcel);
-            dvh.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt, readStrongBinder, bundle, this.c);
-            this.b = null;
-        } else if (i == 2) {
-            parcel.readInt();
-            sig.c(parcel);
-            Log.wtf("GmsClient", "received deprecated onAccountValidationComplete callback, ignoring", new Exception());
-        } else {
-            if (i != 3) {
+    @Override // a8i
+    public final upg b(rug rugVar) {
+        upg upgVar;
+        upg upgVar2 = upg.c;
+        synchronized (rugVar) {
+            upgVar = rugVar.c;
+            if (upgVar != upgVar2) {
+                rugVar.c = upgVar2;
+            }
+        }
+        return upgVar;
+    }
+
+    @Override // a8i
+    public final void c(upg upgVar, upg upgVar2) {
+        upgVar.b = upgVar2;
+    }
+
+    @Override // a8i
+    public final void d(upg upgVar, Thread thread) {
+        upgVar.a = thread;
+    }
+
+    @Override // a8i
+    public final boolean e(rug rugVar, mpg mpgVar, mpg mpgVar2) {
+        synchronized (rugVar) {
+            if (rugVar.b != mpgVar) {
                 return false;
             }
-            int readInt2 = parcel.readInt();
-            IBinder readStrongBinder2 = parcel.readStrongBinder();
-            yoh yohVar = (yoh) sig.a(parcel, yoh.CREATOR);
-            sig.c(parcel);
-            hi0 hi0Var = this.b;
-            dvh.i(hi0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
-            dvh.h(yohVar);
-            hi0Var.B = yohVar;
-            if (hi0Var.x()) {
-                xu2 xu2Var = yohVar.d;
-                yu9 I0 = yu9.I0();
-                zu9 zu9Var = xu2Var == null ? null : xu2Var.a;
-                synchronized (I0) {
-                    if (zu9Var == null) {
-                        zu9Var = yu9.d;
-                    } else {
-                        zu9 zu9Var2 = (zu9) I0.b;
-                        if (zu9Var2 != null) {
-                        }
-                    }
-                    I0.b = zu9Var;
-                }
-            }
-            Bundle bundle2 = yohVar.a;
-            dvh.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
-            this.b = null;
+            rugVar.b = mpgVar2;
+            return true;
         }
-        parcel2.writeNoException();
-        return true;
+    }
+
+    @Override // a8i
+    public final boolean f(aqg aqgVar, Object obj, Object obj2) {
+        synchronized (aqgVar) {
+            if (aqgVar.a != obj) {
+                return false;
+            }
+            aqgVar.a = obj2;
+            return true;
+        }
+    }
+
+    @Override // a8i
+    public final boolean g(aqg aqgVar, upg upgVar, upg upgVar2) {
+        synchronized (aqgVar) {
+            if (aqgVar.c != upgVar) {
+                return false;
+            }
+            aqgVar.c = upgVar2;
+            return true;
+        }
     }
 }

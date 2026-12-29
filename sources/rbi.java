@@ -1,44 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class rbi extends vgi {
-    private static final rbi zzb;
-    private int zzd;
-    private dhi zze;
-    private dhi zzf;
-    private gci zzg;
-
-    static {
-        rbi rbiVar = new rbi();
-        zzb = rbiVar;
-        vgi.e(rbi.class, rbiVar);
-    }
-
-    public rbi() {
-        rii riiVar = rii.d;
-        this.zze = riiVar;
-        this.zzf = riiVar;
-    }
-
-    @Override // vgi
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class rbi {
+    public static String a(x0h x0hVar) {
+        StringBuilder sb = new StringBuilder(x0hVar.h());
+        for (int i = 0; i < x0hVar.h(); i++) {
+            byte c = x0hVar.c(i);
+            if (c == 34) {
+                sb.append("\\\"");
+            } else if (c == 39) {
+                sb.append("\\'");
+            } else if (c != 92) {
+                switch (c) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (c < 32 || c > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((c >>> 6) & 3) + 48));
+                            sb.append((char) (((c >>> 3) & 7) + 48));
+                            sb.append((char) ((c & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) c);
+                            break;
+                        }
+                        break;
+                }
+            } else {
+                sb.append("\\\\");
+            }
         }
-        if (i2 == 2) {
-            return new sii(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", pci.class, "zzf", e8i.class, "zzg"});
-        }
-        if (i2 == 3) {
-            return new rbi();
-        }
-        if (i2 == 4) {
-            return new wai(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return sb.toString();
     }
 }

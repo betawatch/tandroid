@@ -1,28 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.ViewGroup;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class oz1 extends t54 {
-    public final /* synthetic */ ChatActivityEnterView X2;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class oz1 extends yv1 {
+    public boolean je;
+    public final /* synthetic */ k2d ke;
+    public final /* synthetic */ k2d le;
+    public final /* synthetic */ long me;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oz1(ChatActivityEnterView chatActivityEnterView, e eVar, boolean z, Context context, vub vubVar, ViewGroup viewGroup, boolean z2, wie wieVar, boolean z3, boolean z4) {
-        super(eVar, z, true, true, context, true, vubVar, viewGroup, z2, wieVar, z3, z4);
-        this.X2 = chatActivityEnterView;
+    public oz1(Bundle bundle, k2d k2dVar, k2d k2dVar2, long j) {
+        super(bundle);
+        this.ke = k2dVar;
+        this.le = k2dVar2;
+        this.me = j;
     }
 
-    @Override // t54, android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        ChatActivityEnterView chatActivityEnterView = this.X2;
-        if (chatActivityEnterView.Z0 == null || chatActivityEnterView.g4 != 0) {
+    @Override // yv1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.je) {
             return;
         }
-        chatActivityEnterView.R3.i(f);
+        this.je = true;
+        v41.b0(this).I(R.raw.contact_check, fj6.a0(null, null, 2131751662, faf.r(this.ke)), nm.S2(fj6.a0(null, null, 2131751663, faf.r(this.le)), -1, 0, new tu(this, this.me, (byte) 6), null)).j();
     }
 }

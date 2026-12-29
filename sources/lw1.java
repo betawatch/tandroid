@@ -8,7 +8,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lw1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final /* synthetic */ class lw1 implements Runnable {
     */
     public final void run() {
         md mdVar;
-        uy1 uy1Var;
+        vy1 vy1Var;
         byte b = this.a;
         boolean z = false;
         ChatActivityEnterView chatActivityEnterView = this.b;
@@ -62,7 +62,7 @@ public final /* synthetic */ class lw1 implements Runnable {
                 String str = chatActivityEnterView.m0;
                 String str2 = chatActivityEnterView.n0;
                 yv1 yv1Var = chatActivityEnterView.H3;
-                zwf b2 = zwf.b(i, j, j, str, str2, 2, 0, yv1Var != null ? yv1Var.t7() : 0L, null, false, null, null, 0, false, false);
+                t0g b2 = t0g.b(i, j, j, str, str2, 2, 0, yv1Var != null ? yv1Var.t7() : 0L, null, false, null, null, 0, false, false);
                 LaunchActivity launchActivity = LaunchActivity.N1;
                 if (launchActivity != null && launchActivity.P() != null && LaunchActivity.N1.P().m(b2) != null) {
                     ar0 ar0Var = chatActivityEnterView.p0;
@@ -70,12 +70,12 @@ public final /* synthetic */ class lw1 implements Runnable {
                         ar0Var.setOpened(false);
                         break;
                     }
-                } else if (!zc6.r(chatActivityEnterView.n0)) {
-                    qzc b22 = gj7.w1(chatActivityEnterView.U).b2(Long.valueOf(chatActivityEnterView.I3));
-                    String I1 = gj7.w1(chatActivityEnterView.U).I1(b22 != null ? b22.restriction_reason : null);
+                } else if (!dd6.r(chatActivityEnterView.n0)) {
+                    k2d b22 = mk7.w1(chatActivityEnterView.U).b2(Long.valueOf(chatActivityEnterView.I3));
+                    String I1 = mk7.w1(chatActivityEnterView.U).I1(b22 != null ? b22.restriction_reason : null);
                     if (!TextUtils.isEmpty(I1)) {
-                        gj7.w1(chatActivityEnterView.U);
-                        gj7.m5(I1, yv1Var);
+                        mk7.w1(chatActivityEnterView.U);
+                        mk7.k5(I1, yv1Var);
                         break;
                     } else {
                         ny0 ny0Var = new ny0(chatActivityEnterView.getContext(), chatActivityEnterView.N4);
@@ -91,32 +91,32 @@ public final /* synthetic */ class lw1 implements Runnable {
                         }
                     }
                 } else {
-                    d21 d21Var = new d21();
-                    d21Var.c = new lw1(chatActivityEnterView, (byte) 14);
-                    e21.m(chatActivityEnterView.getContext(), chatActivityEnterView.n0, false, false, d21Var);
+                    e21 e21Var = new e21();
+                    e21Var.c = new lw1(chatActivityEnterView, (byte) 14);
+                    f21.m(chatActivityEnterView.getContext(), chatActivityEnterView.n0, false, false, e21Var);
                     break;
                 }
                 break;
             case 5:
                 float f6 = ChatActivityEnterView.s9;
-                if (chatActivityEnterView.p0 != null && !nxh.b(chatActivityEnterView.U, chatActivityEnterView.I3)) {
+                if (chatActivityEnterView.p0 != null && !f1i.b(chatActivityEnterView.U, chatActivityEnterView.I3)) {
                     chatActivityEnterView.p0.setOpened(false);
                     break;
                 }
                 break;
             case 6:
                 float f7 = ChatActivityEnterView.s9;
-                yz1 yz1Var = chatActivityEnterView.R3;
-                if (yz1Var != null) {
-                    yz1Var.z0();
+                zz1 zz1Var = chatActivityEnterView.R3;
+                if (zz1Var != null) {
+                    zz1Var.A0();
                     break;
                 }
                 break;
             case 7:
                 float f8 = ChatActivityEnterView.s9;
-                cy1 cy1Var = chatActivityEnterView.N0;
-                if (cy1Var != null) {
-                    cy1Var.setIconDimmed(chatActivityEnterView.M1 && chatActivityEnterView.W1 && !chatActivityEnterView.x3 && !chatActivityEnterView.B1());
+                dy1 dy1Var = chatActivityEnterView.N0;
+                if (dy1Var != null) {
+                    dy1Var.setIconDimmed(chatActivityEnterView.M1 && chatActivityEnterView.W1 && !chatActivityEnterView.x3 && !chatActivityEnterView.B1());
                     break;
                 }
                 break;
@@ -138,9 +138,9 @@ public final /* synthetic */ class lw1 implements Runnable {
                 break;
             case 12:
                 float f13 = ChatActivityEnterView.s9;
-                vc7 vc7Var = chatActivityEnterView.P0;
-                if (vc7Var != null) {
-                    vc7Var.f(chatActivityEnterView.q6);
+                be7 be7Var = chatActivityEnterView.P0;
+                if (be7Var != null) {
+                    be7Var.f(chatActivityEnterView.q6);
                     chatActivityEnterView.P0 = null;
                     break;
                 }
@@ -159,14 +159,14 @@ public final /* synthetic */ class lw1 implements Runnable {
                 break;
             case 15:
                 float f16 = ChatActivityEnterView.s9;
-                ey1 ey1Var = chatActivityEnterView.a7;
+                fy1 fy1Var = chatActivityEnterView.a7;
                 if (chatActivityEnterView.W6 == 1 && !chatActivityEnterView.Q2) {
                     chatActivityEnterView.W6 = (byte) 2;
                     if (chatActivityEnterView.x3) {
                         chatActivityEnterView.q0();
                         chatActivityEnterView.Y6 = 0;
-                        nm.r(ey1Var);
-                        nm.i3(ey1Var, 150L);
+                        nm.r(fy1Var);
+                        nm.i3(fy1Var, 150L);
                         break;
                     }
                 }
@@ -197,17 +197,17 @@ public final /* synthetic */ class lw1 implements Runnable {
                 break;
             case 20:
                 float f21 = ChatActivityEnterView.s9;
-                uy1 uy1Var2 = chatActivityEnterView.I0;
-                if (uy1Var2 != null) {
-                    uy1Var2.setText("");
+                vy1 vy1Var2 = chatActivityEnterView.I0;
+                if (vy1Var2 != null) {
+                    vy1Var2.setText("");
                     break;
                 }
                 break;
             case 21:
                 float f22 = ChatActivityEnterView.s9;
-                uy1 uy1Var3 = chatActivityEnterView.I0;
-                if (uy1Var3 != null) {
-                    uy1Var3.setText("");
+                vy1 vy1Var3 = chatActivityEnterView.I0;
+                if (vy1Var3 != null) {
+                    vy1Var3.setText("");
                 }
                 chatActivityEnterView.Q(true);
                 break;
@@ -239,10 +239,10 @@ public final /* synthetic */ class lw1 implements Runnable {
                 break;
             case 26:
                 float f26 = ChatActivityEnterView.s9;
-                if (chatActivityEnterView.J1 == er3.J) {
-                    er3 er3Var = chatActivityEnterView.B6;
-                    long j2 = er3Var.e;
-                    chatActivityEnterView.I1 = j2 != 0 ? j2 + er3Var.a : 0L;
+                if (chatActivityEnterView.J1 == fr3.J) {
+                    fr3 fr3Var = chatActivityEnterView.B6;
+                    long j2 = fr3Var.e;
+                    chatActivityEnterView.I1 = j2 != 0 ? j2 + fr3Var.a : 0L;
                     break;
                 }
                 break;
@@ -272,12 +272,12 @@ public final /* synthetic */ class lw1 implements Runnable {
                     }
                 }
                 z = true;
-                if (!chatActivityEnterView.b3 && z && (uy1Var = chatActivityEnterView.I0) != null) {
+                if (!chatActivityEnterView.b3 && z && (vy1Var = chatActivityEnterView.I0) != null) {
                     try {
-                        uy1Var.requestFocus();
+                        vy1Var.requestFocus();
                         break;
                     } catch (Exception e) {
-                        tg4.g(e, true);
+                        ug4.g(e, true);
                     }
                 }
                 break;

@@ -1,73 +1,46 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class mee extends TextView {
-    public static final /* synthetic */ int d = 0;
-    public final nee a;
-    public boolean b;
-    public boolean c;
+public final class mee extends TLMethod {
+    public long hash;
+    public sbc id;
+    public int limit;
+    public int offset;
 
-    public mee(nee neeVar, String str) {
-        super(neeVar.getContext());
-        this.a = neeVar;
-        wie wieVar = neeVar.a;
-        setPadding(nm.M(12.66f), nm.M(9.33f), nm.M(12.66f), nm.M(9.33f));
-        cke.X(this, aje.A6, wieVar);
-        setTypeface(nm.o());
-        setTextSize(1, 14.0f);
-        setText(str);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        old oldVar;
+        if (i == -477656412) {
+            oldVar = new old();
+        } else if (i != 883094167) {
+            oldVar = null;
+        } else {
+            nld nldVar = new nld();
+            nldVar.documents = new ArrayList<>();
+            oldVar = nldVar;
+        }
+        return (mld) TLObject.TLdeserialize("users.SavedMusic", oldVar, inputSerializedData, i, z);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        boolean z = this.b;
-        nee neeVar = this.a;
-        if (z || this.c) {
-            canvas2 = canvas;
-            float M = nm.M(10.0f);
-            float[] fArr = neeVar.c;
-            float f = neeVar.h;
-            float f2 = this.b ? M : 0.0f;
-            fArr[1] = f2;
-            fArr[0] = f2;
-            fArr[3] = 0.0f;
-            fArr[2] = 0.0f;
-            fArr[5] = 0.0f;
-            fArr[4] = 0.0f;
-            if (!this.c) {
-                M = 0.0f;
-            }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = neeVar.b;
-            path.rewind();
-            RectF rectF = nm.P;
-            rectF.set(f, f, getWidth() + f, ((this.c ? -1 : 1) * f) + getHeight());
-            path2 = neeVar.b;
-            path2.addRoundRect(rectF, neeVar.c, Path.Direction.CW);
-            path3 = neeVar.b;
-            canvas2.drawPath(path3, neeVar.d);
-            path4 = neeVar.b;
-            canvas2.drawPath(path4, neeVar.e);
-        } else {
-            float f3 = neeVar.h;
-            float f4 = neeVar.h;
-            canvas2 = canvas;
-            canvas2.drawRect(f3, f3, getWidth() + f4, getHeight() + f4, neeVar.d);
-            float f5 = neeVar.h;
-            canvas2.drawRect(f5, f5, getWidth() + f4, getHeight() + f4, neeVar.e);
-        }
-        super.onDraw(canvas2);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "users.getSavedMusic";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2022539235);
+        this.id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset);
+        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

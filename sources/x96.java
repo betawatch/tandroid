@@ -1,104 +1,61 @@
 // default package
 
-import android.app.Activity;
-import android.content.ContextWrapper;
-import android.content.Intent;
-import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.lang.ref.WeakReference;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class x96 {
-    protected final ba6 mLifecycleFragment;
+public final class x96 {
+    private static final /* synthetic */ x96[] $VALUES;
+    public static final v96 Companion;
+    public static final x96 ON_ANY;
+    public static final x96 ON_CREATE;
+    public static final x96 ON_DESTROY;
+    public static final x96 ON_PAUSE;
+    public static final x96 ON_RESUME;
+    public static final x96 ON_START;
+    public static final x96 ON_STOP;
 
-    public x96(ba6 ba6Var) {
-        this.mLifecycleFragment = ba6Var;
+    static {
+        x96 x96Var = new x96("ON_CREATE", 0);
+        ON_CREATE = x96Var;
+        x96 x96Var2 = new x96("ON_START", 1);
+        ON_START = x96Var2;
+        x96 x96Var3 = new x96("ON_RESUME", 2);
+        ON_RESUME = x96Var3;
+        x96 x96Var4 = new x96("ON_PAUSE", 3);
+        ON_PAUSE = x96Var4;
+        x96 x96Var5 = new x96("ON_STOP", 4);
+        ON_STOP = x96Var5;
+        x96 x96Var6 = new x96("ON_DESTROY", 5);
+        ON_DESTROY = x96Var6;
+        x96 x96Var7 = new x96("ON_ANY", 6);
+        ON_ANY = x96Var7;
+        $VALUES = new x96[]{x96Var, x96Var2, x96Var3, x96Var4, x96Var5, x96Var6, x96Var7};
+        Companion = new v96();
     }
 
-    public static ba6 getFragment(w96 w96Var) {
-        y6g y6gVar;
-        rpg rpgVar;
-        Activity activity = w96Var.a;
-        if (!(activity instanceof cu4)) {
-            WeakHashMap weakHashMap = y6g.b;
-            WeakReference weakReference = (WeakReference) weakHashMap.get(activity);
-            if (weakReference != null && (y6gVar = (y6g) weakReference.get()) != null) {
-                return y6gVar;
-            }
-            try {
-                y6g y6gVar2 = (y6g) activity.getFragmentManager().findFragmentByTag("LifecycleFragmentImpl");
-                if (y6gVar2 == null || y6gVar2.isRemoving()) {
-                    y6gVar2 = new y6g();
-                    activity.getFragmentManager().beginTransaction().add(y6gVar2, "LifecycleFragmentImpl").commitAllowingStateLoss();
-                }
-                weakHashMap.put(activity, new WeakReference(y6gVar2));
-                return y6gVar2;
-            } catch (ClassCastException e) {
-                as3.e("Fragment with tag LifecycleFragmentImpl is not a LifecycleFragmentImpl", e);
-                return null;
-            }
+    public static x96 valueOf(String str) {
+        return (x96) Enum.valueOf(x96.class, str);
+    }
+
+    public static x96[] values() {
+        return (x96[]) $VALUES.clone();
+    }
+
+    public final y96 a() {
+        switch (w96.a[ordinal()]) {
+            case 1:
+            case 2:
+                return y96.c;
+            case 3:
+            case 4:
+                return y96.d;
+            case 5:
+                return y96.e;
+            case 6:
+                return y96.a;
+            default:
+                throw new IllegalArgumentException(this + " has no target state");
         }
-        cu4 cu4Var = (cu4) activity;
-        WeakHashMap weakHashMap2 = rpg.p0;
-        cv4 s = cu4Var.s();
-        WeakHashMap weakHashMap3 = rpg.p0;
-        WeakReference weakReference2 = (WeakReference) weakHashMap3.get(cu4Var);
-        if (weakReference2 != null && (rpgVar = (rpg) weakReference2.get()) != null) {
-            return rpgVar;
-        }
-        try {
-            rpg rpgVar2 = (rpg) s.D("SLifecycleFragmentImpl");
-            if (rpgVar2 == null || rpgVar2.x) {
-                rpgVar2 = new rpg();
-                jf0 jf0Var = new jf0(s);
-                jf0Var.f(0, rpgVar2, "SLifecycleFragmentImpl");
-                jf0Var.e(true, true);
-            }
-            weakHashMap3.put(cu4Var, new WeakReference(rpgVar2));
-            return rpgVar2;
-        } catch (ClassCastException e2) {
-            as3.e("Fragment with tag SLifecycleFragmentImpl is not a SupportLifecycleFragmentImpl", e2);
-            return null;
-        }
-    }
-
-    public Activity getActivity() {
-        Activity e = this.mLifecycleFragment.e();
-        dvh.h(e);
-        return e;
-    }
-
-    public abstract void onStop();
-
-    public void onDestroy() {
-    }
-
-    public void onResume() {
-    }
-
-    public void onStart() {
-    }
-
-    public void onCreate(Bundle bundle) {
-    }
-
-    public void onSaveInstanceState(Bundle bundle) {
-    }
-
-    public void onActivityResult(int i, int i2, Intent intent) {
-    }
-
-    public static ba6 getFragment(Activity activity) {
-        return getFragment(new w96(activity));
-    }
-
-    public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-    }
-
-    public static ba6 getFragment(ContextWrapper contextWrapper) {
-        throw new UnsupportedOperationException();
     }
 }

@@ -1,29 +1,41 @@
 // default package
 
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import java.lang.reflect.InvocationTargetException;
-import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class rf3 extends vzh {
-    public final Object a = new Object();
-    public final ExecutorService b = Executors.newFixedThreadPool(4, new qf3());
-    public volatile Handler c;
+public final class rf3 implements ThreadFactory {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    public static Handler a(Looper looper) {
-        if (Build.VERSION.SDK_INT >= 28) {
-            return sp.c(looper);
+    public rf3() {
+        this.a = (byte) 0;
+        this.b = new AtomicInteger(0);
+    }
+
+    @Override // java.util.concurrent.ThreadFactory
+    public final Thread newThread(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Thread thread = new Thread(runnable);
+                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
+                return thread;
+            case 1:
+                Thread newThread = Executors.defaultThreadFactory().newThread(new y84(runnable, (byte) 0));
+                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
+                return newThread;
+            default:
+                return ((ThreadFactory) obj).newThread(new l2a(runnable, (byte) 4));
         }
-        try {
-            return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-        } catch (IllegalAccessException | InstantiationException | NoSuchMethodException unused) {
-            return new Handler(looper);
-        } catch (InvocationTargetException unused2) {
-            return new Handler(looper);
-        }
+    }
+
+    public /* synthetic */ rf3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

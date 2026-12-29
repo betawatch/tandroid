@@ -1,83 +1,64 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class y88 implements TextWatcher {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ Serializable c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ uv7 e;
+public final /* synthetic */ class y88 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasscodeActivity b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public y88(tcb tcbVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
-        this.e = tcbVar;
-        this.c = iArr;
-        this.d = textView;
-        this.b = editTextBoldCursor;
+    public /* synthetic */ y88(PasscodeActivity passcodeActivity, byte b) {
+        this.a = b;
+        this.b = passcodeActivity;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
+        switch (b) {
             case 0:
-                u98 u98Var = (u98) this.e;
-                String str = (String) this.c;
-                boolean z = ((HashMap) this.d) == u98Var.x1;
-                EditTextBoldCursor editTextBoldCursor = this.b;
-                u98Var.X0(editTextBoldCursor, str, editable, z);
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                EditTextBoldCursor editTextBoldCursor2 = u98Var.c0[intValue];
-                if (intValue == 6) {
-                    u98Var.Z0(true);
+                passcodeActivity.n.postDelayed(passcodeActivity.W, 3000L);
+                passcodeActivity.V = true;
+                break;
+            case 1:
+                nj4 nj4Var = passcodeActivity.Z;
+                if (nj4Var != null) {
+                    nm.h3(nj4Var);
+                    passcodeActivity.Z = null;
+                }
+                passcodeActivity.finishFragment();
+                break;
+            case 2:
+                passcodeActivity.presentFragment(new PasscodeActivity(0), true);
+                xc6 xc6Var = passcodeActivity.Y;
+                if (xc6Var != null) {
+                    nm.h3(xc6Var);
+                    passcodeActivity.Y = null;
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
+            case 3:
+                nm.i3(new y88(passcodeActivity, (byte) 4), passcodeActivity.y0() ? 150L : 1000L);
+                break;
+            case 4:
+                if (passcodeActivity.y0()) {
+                    for (im2 im2Var : passcodeActivity.n.f) {
+                        im2Var.B(0.0f);
+                    }
+                    break;
+                } else {
+                    passcodeActivity.f.a(0.0f);
+                    break;
+                }
+            case 5:
+                passcodeActivity.V = false;
+                nm.W3(passcodeActivity.r, false);
                 break;
             default:
-                if (((int[]) this.c)[0] == 2) {
-                    ((tcb) this.e).A0((TextView) this.d, this.b.getText().toString(), false);
-                    break;
-                }
+                passcodeActivity.F0();
                 break;
         }
-    }
-
-    public y88(u98 u98Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
-        this.e = u98Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
-        this.d = hashMap;
-    }
-
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

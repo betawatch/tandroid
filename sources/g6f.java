@@ -1,50 +1,114 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
+import android.view.KeyEvent;
+import android.widget.EditText;
 import android.widget.TextView;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class g6f extends c3f {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class g6f implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        c3f.h(new g6f());
+    public /* synthetic */ g6f(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        h6f h6fVar = (h6f) view;
-        int i = d3fVar.k;
-        CharSequence charSequence = d3fVar.m;
-        CharSequence charSequence2 = d3fVar.n;
-        boolean z2 = d3fVar.r;
-        boolean z3 = d3fVar.s;
-        int i2 = d3fVar.A;
-        TextView textView = h6fVar.e;
-        h6fVar.h = z2;
-        h6fVar.n = z3;
-        h6fVar.b.setImageResource(i);
-        ImageView imageView = h6fVar.f;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                i6f i6fVar = (i6f) obj;
+                if (i != 5 && i != 6) {
+                    return false;
+                }
+                i6fVar.K0();
+                return true;
+            case 1:
+                bbf bbfVar = (bbf) obj;
+                if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
+                    nm.x1(bbfVar.O);
+                }
+                return false;
+            case 2:
+                quf qufVar = (quf) obj;
+                if (i != 3) {
+                    return false;
+                }
+                nm.x1(qufVar.b);
+                return true;
+            case 3:
+                gvf gvfVar = (gvf) obj;
+                if (i == 6) {
+                    w61 w61Var = gvfVar.h0;
+                    if (w61Var.h0) {
+                        w61Var.performClick();
+                        return true;
+                    }
+                }
+                return false;
+            case 4:
+                xvf xvfVar = (xvf) obj;
+                if (i != 6) {
+                    return false;
+                }
+                xvfVar.w0();
+                return true;
+            default:
+                jwf jwfVar = (jwf) obj;
+                EditText editText = jwfVar.a;
+                boolean z = keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160);
+                if (i != 5 && !z) {
+                    return false;
+                }
+                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
+                    return true;
+                }
+                String lowerCase = editText.getText().toString().trim().toLowerCase();
+                if (!lowerCase.isEmpty() && jwfVar.b()) {
+                    jwfVar.setError(false);
+                    jwfVar.a();
+                    Runnable runnable = jwfVar.r;
+                    if (runnable == null) {
+                        return true;
+                    }
+                    editText.post(runnable);
+                    return true;
+                }
+                String str = null;
+                if (!lowerCase.isEmpty()) {
+                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
+                    int length = mnemonicWordlist.length;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < length) {
+                            String str2 = mnemonicWordlist[i2];
+                            if (str2.startsWith(lowerCase)) {
+                                str = str2;
+                            } else {
+                                i2++;
+                            }
+                        }
+                    }
+                }
+                if (str == null) {
+                    jwfVar.setError(true);
+                    return true;
+                }
+                editText.setText(str);
+                editText.setSelection(str.length());
+                jwfVar.setError(false);
+                jwfVar.a();
+                Runnable runnable2 = jwfVar.r;
+                if (runnable2 == null) {
+                    return true;
+                }
+                editText.post(runnable2);
+                return true;
         }
-        h6fVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
-        int M = nm.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
-        h6fVar.c.setPadding(0, M, 0, M);
-        h6fVar.updateColors();
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new h6f(context, wieVar);
     }
 }

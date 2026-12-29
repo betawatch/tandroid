@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum j9h {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4);
+public final class j9h implements s08 {
+    public static final j9h a = new j9h();
 
-    public final byte a;
+    static {
+        zkg.l(zkg.i(kqg.class, zkg.k(zkg.i(kqg.class, new cpg(1)), 2)));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    j9h(int i) {
-        this.a = i;
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

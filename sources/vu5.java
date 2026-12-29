@@ -1,83 +1,39 @@
 // default package
 
-import java.io.OutputStream;
-import java.util.Arrays;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vu5 extends OutputStream {
-    public byte[] a;
-    public int b;
-
-    public vu5(int i) {
-        this.a = new byte[i];
-    }
-
-    public final void a(int i) {
-        byte[] bArr = this.a;
-        if (i - bArr.length > 0) {
-            int length = bArr.length << 1;
-            if (length - i < 0) {
-                length = i;
-            }
-            if (length - 2147483639 > 0) {
-                if (i < 0) {
-                    throw new OutOfMemoryError();
-                }
-                length = i > 2147483639 ? Integer.MAX_VALUE : 2147483639;
-            }
-            this.a = Arrays.copyOf(bArr, length);
+public final class vu5 extends wq {
+    public final fj9 D() {
+        if (this.b == 0) {
+            return fj9.r;
         }
+        return new fj9(this.b, (Object[]) this.c);
     }
 
-    public final synchronized void b() {
-        this.b = 0;
+    public final void E(Object obj, Object obj2) {
+        super.x(obj, obj2);
     }
 
-    public final void d(int i) {
-        a(this.b + 4);
-        byte[] bArr = this.a;
-        int i2 = this.b;
-        bArr[i2] = (byte) (i >>> 24);
-        bArr[i2 + 1] = (byte) (i >>> 16);
-        bArr[i2 + 2] = (byte) (i >>> 8);
-        bArr[i2 + 3] = (byte) i;
-        this.b = i2 + 4;
+    public final void F(Set set) {
+        super.y(set);
     }
 
-    public final void e(long j) {
-        a(this.b + 8);
-        byte[] bArr = this.a;
-        int i = this.b;
-        bArr[i] = (byte) (j >>> 56);
-        bArr[i + 1] = (byte) (j >>> 48);
-        bArr[i + 2] = (byte) (j >>> 40);
-        bArr[i + 3] = (byte) (j >>> 32);
-        bArr[i + 4] = (byte) (j >>> 24);
-        bArr[i + 5] = (byte) (j >>> 16);
-        bArr[i + 6] = (byte) (j >>> 8);
-        bArr[i + 7] = (byte) j;
-        this.b = i + 8;
+    @Override // wq
+    public final jv5 e() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
     }
 
-    @Override // java.io.OutputStream
-    public final synchronized void write(byte[] bArr, int i, int i2) {
-        if (i >= 0) {
-            if (i <= bArr.length && i2 >= 0 && (i + i2) - bArr.length <= 0) {
-                a(this.b + i2);
-                System.arraycopy(bArr, i, this.a, this.b, i2);
-                this.b += i2;
-            }
-        }
-        throw new IndexOutOfBoundsException();
+    @Override // wq
+    public final wq x(Object obj, Object obj2) {
+        super.x(obj, obj2);
+        return this;
     }
 
-    @Override // java.io.OutputStream
-    public final synchronized void write(int i) {
-        a(this.b + 1);
-        byte[] bArr = this.a;
-        int i2 = this.b;
-        bArr[i2] = (byte) i;
-        this.b = i2 + 1;
+    @Override // wq
+    public final wq y(Set set) {
+        super.y(set);
+        return this;
     }
 }

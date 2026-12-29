@@ -1,13 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l85 {
-    public final /* synthetic */ un2 a;
-    public final /* synthetic */ ov2 b;
-
-    public /* synthetic */ l85(un2 un2Var, ov2 ov2Var) {
-        this.a = un2Var;
-        this.b = ov2Var;
-    }
+public final class l85 implements lq5 {
+    public ms6 a;
 }

@@ -1,6 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ffi {
+public final class ffi extends i5g {
+    public final pr5 Z(u08 u08Var, String str, int i, u08 u08Var2) {
+        Parcel R = R();
+        mmg.b(R, u08Var);
+        R.writeString(str);
+        R.writeInt(i);
+        mmg.b(R, u08Var2);
+        Parcel P = P(R, 2);
+        pr5 T = u08.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
+
+    public final pr5 a0(u08 u08Var, String str, int i, u08 u08Var2) {
+        Parcel R = R();
+        mmg.b(R, u08Var);
+        R.writeString(str);
+        R.writeInt(i);
+        mmg.b(R, u08Var2);
+        Parcel P = P(R, 3);
+        pr5 T = u08.T(P.readStrongBinder());
+        P.recycle();
+        return T;
+    }
 }

@@ -1,24 +1,30 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class pic extends cic {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "peerChannel";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1566230754);
-        outputSerializedData.writeInt64(this.channel_id);
+public final class pic extends oic {
+    @Override // oic, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.comments = TLObject.hasFlag(readInt32, 1);
+        this.replies = inputSerializedData.readInt32(z);
+        this.replies_pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.recent_repliers = Vector.deserialize(inputSerializedData, new r67((byte) 26), z);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.channel_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.max_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.read_max_id = inputSerializedData.readInt32(z);
+        }
     }
 }

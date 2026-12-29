@@ -1,52 +1,80 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class no6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ae3 b;
-    public final /* synthetic */ eo6 c;
+public final class no6 extends lm6 {
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ axa f;
 
-    public /* synthetic */ no6(byte b, ae3 ae3Var, eo6 eo6Var) {
-        this.a = b;
-        this.b = ae3Var;
-        this.c = eo6Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        eo6 eo6Var = this.c;
-        ae3 ae3Var = this.b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public no6(po6 po6Var, Context context, byte b) {
+        super(po6Var.y0, context);
+        this.e = b;
         switch (b) {
-            case 0:
-                int i = eo6.J;
-                eo6Var.a();
-                nm.i3(new no6((byte) 1, ae3Var, eo6Var), 150L);
+            case 1:
+                this.f = po6Var;
+                super(po6Var.y0, context);
                 break;
             default:
-                oo6 oo6Var = (oo6) ae3Var.b;
-                oo6Var.h(null);
-                RadialProgressView radialProgressView = oo6Var.m0.R.d;
-                RadialProgressView radialProgressView2 = eo6Var.h.d;
-                radialProgressView.getClass();
-                radialProgressView.a = radialProgressView2.a;
-                radialProgressView.b = radialProgressView2.b;
-                radialProgressView.L = radialProgressView2.L;
-                radialProgressView.M = radialProgressView2.M;
-                radialProgressView.N = radialProgressView2.N;
-                radialProgressView.c = radialProgressView2.c;
-                radialProgressView.n = radialProgressView2.n;
-                radialProgressView.e = radialProgressView2.e;
-                radialProgressView.H = radialProgressView2.H;
-                radialProgressView.J = radialProgressView2.J;
-                radialProgressView.K = radialProgressView2.K;
-                radialProgressView.d = radialProgressView2.d;
-                radialProgressView.I = radialProgressView2.I;
-                radialProgressView.b(85L);
+                this.f = po6Var;
                 break;
         }
+    }
+
+    @Override // lm6
+    public final boolean a() {
+        byte b = this.e;
+        axa axaVar = this.f;
+        switch (b) {
+            case 0:
+                return ((po6) axaVar).o0;
+            case 1:
+                return ((po6) axaVar).o0;
+            default:
+                return ((mn6) axaVar).Q;
+        }
+    }
+
+    @Override // lm6
+    public final boolean b() {
+        byte b = this.e;
+        axa axaVar = this.f;
+        switch (b) {
+            case 0:
+                if (getVisibility() == 0) {
+                    po6 po6Var = (po6) axaVar;
+                    if (po6Var.e0 <= 0 || po6Var.a0 == null) {
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                po6 po6Var2 = (po6) axaVar;
+                if (isClickable() && getVisibility() == 0 && !po6Var2.j0) {
+                    no6 no6Var = po6Var2.w;
+                    if ((no6Var == null || no6Var.getVisibility() == 8) && !po6Var2.o0) {
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (getVisibility() == 0) {
+                    mn6 mn6Var = (mn6) axaVar;
+                    if (mn6Var.T <= 0 || mn6Var.R == null) {
+                        break;
+                    }
+                }
+                break;
+        }
+        return true;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public no6(mn6 mn6Var, Context context) {
+        super(mn6Var.e0, context);
+        this.e = (byte) 2;
+        this.f = mn6Var;
     }
 }

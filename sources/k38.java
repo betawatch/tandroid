@@ -1,32 +1,117 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class k38 implements ck2 {
-    public final Class a;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.io.Serializable;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-    public k38(Class cls) {
-        cls.getClass();
-        this.a = cls;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k38 implements nbf {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ule f;
+    public final /* synthetic */ String g;
+    public final /* synthetic */ Runnable h;
+
+    public /* synthetic */ k38(long j, TL_stars.TL_starGiftUnique tL_starGiftUnique, Context context, int i, ule uleVar, String str, f1b f1bVar) {
+        this.b = j;
+        this.c = tL_starGiftUnique;
+        this.d = context;
+        this.e = i;
+        this.f = uleVar;
+        this.g = str;
+        this.h = f1bVar;
     }
 
-    @Override // ck2
-    public final Class a() {
-        return this.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof k38) {
-            return uy5.a(this.a, ((k38) obj).a);
+    @Override // nbf
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        Runnable runnable = this.h;
+        switch (b) {
+            case 0:
+                f1b f1bVar = (f1b) runnable;
+                na5 na5Var = (na5) obj;
+                Boolean bool = (Boolean) obj2;
+                TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = new TL_wallet.walletOnchainGiftActionChangePrice();
+                vk vkVar = vk.b;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+                long j = tL_starGiftUnique.getResellAmount(vkVar).b;
+                if (j > 0) {
+                    walletonchaingiftactionchangeprice.flags |= 1;
+                    walletonchaingiftactionchangeprice.old_price = j;
+                }
+                long j2 = this.b;
+                walletonchaingiftactionchangeprice.new_price = j2;
+                na5Var.h = walletonchaingiftactionchangeprice;
+                na5Var.i = tL_starGiftUnique;
+                Context context = this.d;
+                int i = this.e;
+                ule uleVar = this.f;
+                u28 u28Var = new u28(context, i, tL_starGiftUnique, uleVar);
+                String M0 = fj6.M0(2131750142, null);
+                String n = v38.n(j2);
+                String str = this.g;
+                u28Var.c1(nm.X2(fj6.a0(null, null, 2131749517, str, n)), M0);
+                String M02 = fj6.M0(2131749396, null);
+                SpannableStringBuilder o = v38.o(j2);
+                jhe jheVar = u28Var.X1;
+                jheVar.g(M02, o, null, null);
+                v38.c(u28Var, j2, v38.h(tL_starGiftUnique), uleVar);
+                jheVar.g(fj6.M0(2131749401, null), v38.l(na5Var.b), null, null);
+                u28Var.Z0(fj6.M0(2131750142, null));
+                u28Var.o2 = 2131749476;
+                u28Var.a1(na5Var);
+                u28Var.Y0(new v00((Object) f1bVar, (Object) tL_starGiftUnique, (Serializable) str, i, j2, (byte) 9), new i3f((Object) tL_starGiftUnique, (Object) str, j2, (byte) 6), new i38(context, i, uleVar, u28Var, bool, (byte) 3));
+                u28Var.show();
+                break;
+            default:
+                f1b f1bVar2 = (f1b) runnable;
+                na5 na5Var2 = (na5) obj;
+                Boolean bool2 = (Boolean) obj2;
+                TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice2 = new TL_wallet.walletOnchainGiftActionChangePrice();
+                long j3 = this.b;
+                walletonchaingiftactionchangeprice2.new_price = j3;
+                na5Var2.h = walletonchaingiftactionchangeprice2;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.c;
+                na5Var2.i = tL_starGiftUnique2;
+                Context context2 = this.d;
+                int i2 = this.e;
+                ule uleVar2 = this.f;
+                u28 u28Var2 = new u28(context2, i2, tL_starGiftUnique2, uleVar2);
+                String M03 = fj6.M0(bool2.booleanValue() ? 2131749390 : 2131749377, null);
+                int i3 = bool2.booleanValue() ? 2131749389 : 2131749391;
+                String n2 = v38.n(j3);
+                String str2 = this.g;
+                u28Var2.c1(nm.X2(fj6.a0(null, null, i3, str2, n2)), M03);
+                String M04 = fj6.M0(2131749396, null);
+                SpannableStringBuilder o2 = v38.o(j3);
+                jhe jheVar2 = u28Var2.X1;
+                jheVar2.g(M04, o2, null, null);
+                v38.c(u28Var2, j3, v38.h(tL_starGiftUnique2), uleVar2);
+                jheVar2.g(fj6.M0(2131749401, null), v38.l(na5Var2.b), null, null);
+                v38.b(u28Var2, tL_starGiftUnique2);
+                u28Var2.b1(fj6.M0(bool2.booleanValue() ? 2131749385 : 2131749388, null));
+                u28Var2.Z0(fj6.M0(2131749392, null));
+                u28Var2.o2 = 2131749476;
+                u28Var2.a1(na5Var2);
+                u28Var2.Y0(new tf(f1bVar2, tL_starGiftUnique2, bool2, str2, i2, j3, (byte) 4), new wy6((Object) tL_starGiftUnique2, (Object) bool2, (Object) str2, (byte) 4), new i38(context2, i2, uleVar2, u28Var2, bool2, (byte) 2));
+                u28Var2.show();
+                break;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    public /* synthetic */ k38(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Context context, int i, ule uleVar, String str, f1b f1bVar) {
+        this.c = tL_starGiftUnique;
+        this.b = j;
+        this.d = context;
+        this.e = i;
+        this.f = uleVar;
+        this.g = str;
+        this.h = f1bVar;
     }
 }

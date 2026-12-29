@@ -5,17 +5,17 @@ import android.util.Log;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class GcmPushListenerService extends FirebaseMessagingService {
     public static final /* synthetic */ int n = 0;
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
-    public final void c(bi9 bi9Var) {
+    public final void c(tj9 tj9Var) {
         long parseLong;
-        Bundle bundle = bi9Var.a;
+        Bundle bundle = tj9Var.a;
         String string = bundle.getString("from");
-        if (bi9Var.b == null) {
+        if (tj9Var.b == null) {
             bu buVar = new bu(0);
             for (String str : bundle.keySet()) {
                 Object obj = bundle.get(str);
@@ -26,9 +26,9 @@ public class GcmPushListenerService extends FirebaseMessagingService {
                     }
                 }
             }
-            bi9Var.b = buVar;
+            tj9Var.b = buVar;
         }
-        HashMap hashMap = new HashMap(bi9Var.b);
+        HashMap hashMap = new HashMap(tj9Var.b);
         Object obj2 = bundle.get("google.sent_time");
         if (obj2 instanceof Long) {
             parseLong = ((Long) obj2).longValue();
@@ -42,14 +42,14 @@ public class GcmPushListenerService extends FirebaseMessagingService {
             }
             parseLong = 0;
         }
-        if (y21.a) {
-            tg4.b("FCM received data: " + hashMap + " from: " + string);
+        if (z21.a) {
+            ug4.b("FCM received data: " + hashMap + " from: " + string);
         }
         PushListenerController.processRemoteMessage(2, (String) hashMap.get("p"), parseLong);
     }
 
     @Override // com.google.firebase.messaging.FirebaseMessagingService
     public final void d(String str) {
-        nm.h3(new nw2(str, (byte) 5));
+        nm.h3(new ow2(str, (byte) 5));
     }
 }

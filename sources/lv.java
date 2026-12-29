@@ -13,20 +13,20 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class lv extends View implements bhe, mx {
-    public final kp5 a;
+public final class lv extends View implements xje, mx {
+    public final mp5 a;
     public final my b;
     public kx c;
     public int d;
     public final int e;
     public TL_iv.pageBlockAuthorDate f;
 
-    public lv(Activity activity, kp5 kp5Var, my myVar) {
+    public lv(Activity activity, mp5 mp5Var, my myVar) {
         super(activity);
         this.e = nm.M(8.0f);
-        this.a = kp5Var;
+        this.a = mp5Var;
         this.b = myVar;
     }
 
@@ -36,7 +36,7 @@ public final class lv extends View implements bhe, mx {
         if (kxVar == null) {
             return -1;
         }
-        return vs8.i(this.a, 18.0f, kxVar.m() + kxVar.s);
+        return nu8.i(this.a, 18.0f, kxVar.m() + kxVar.s);
     }
 
     @Override // mx
@@ -45,7 +45,7 @@ public final class lv extends View implements bhe, mx {
         if (kxVar == null) {
             return -1;
         }
-        return vs8.D(this.a, 18.0f, kxVar.n() + kxVar.s);
+        return nu8.D(this.a, 18.0f, kxVar.n() + kxVar.s);
     }
 
     @Override // mx
@@ -54,14 +54,14 @@ public final class lv extends View implements bhe, mx {
         if (kxVar == null) {
             return -1;
         }
-        return vs8.D(this.a, 18.0f, kxVar.o() + kxVar.s);
+        return nu8.D(this.a, 18.0f, kxVar.o() + kxVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return vs8.a(this);
+        return nu8.a(this);
     }
 
-    @Override // bhe
+    @Override // xje
     public final void h(ArrayList arrayList) {
         kx kxVar = this.c;
         if (kxVar != null) {
@@ -143,7 +143,7 @@ public final class lv extends View implements bhe, mx {
                 spannable = null;
                 metricAffectingSpanArr = null;
             }
-            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? ki6.a0(null, null, 2131754009, z) : ki6.D0().h0().format(this.f.published_date * 1000) : ki6.a0(null, null, 2131753993, ki6.D0().h0().format(this.f.published_date * 1000), z);
+            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? fj6.a0(null, null, 2131754009, z) : fj6.D0().h0().format(this.f.published_date * 1000) : fj6.a0(null, null, 2131753993, fj6.D0().h0().format(this.f.published_date * 1000), z);
             if (metricAffectingSpanArr != null) {
                 try {
                     if (metricAffectingSpanArr.length > 0 && (indexOf = TextUtils.indexOf((CharSequence) a0, z)) != -1) {
@@ -154,7 +154,7 @@ public final class lv extends View implements bhe, mx {
                         }
                     }
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
             }
             kx m = l.m(this.a, this, a0, null, i3 - nm.M(36.0f), this.e, this.f, this.b);

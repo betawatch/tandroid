@@ -1,92 +1,57 @@
 // default package
 
-import android.util.Base64;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fwf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iwf b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class fwf extends FrameLayout implements rle {
+    public final ule a;
+    public final cg0 b;
+    public final TextView c;
+    public final TextView d;
 
-    public /* synthetic */ fwf(iwf iwfVar, byte b) {
-        this.a = b;
-        this.b = iwfVar;
+    public fwf(Context context, ule uleVar) {
+        super(context);
+        this.a = uleVar;
+        cg0 cg0Var = new cg0(context);
+        this.b = cg0Var;
+        cg0Var.setRoundRadius(nm.M(10.0f));
+        addView(cg0Var, euh.d(28, 28.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, euh.d(-1, -2.0f, 23, 62.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setTextSize(1, 16.0f);
+        TextView l = y69.l(linearLayout, textView, euh.k(0.0f, 0.0f, 0.0f, 2.0f, -1, -2), context);
+        this.d = l;
+        l.setTextSize(1, 14.0f);
+        linearLayout.addView(l, euh.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
+        updateColors();
     }
 
-    private final void a() {
-        iwf iwfVar = this.b;
-        iwfVar.g();
-        synchronized (iwfVar.a) {
-            if (iwfVar.u) {
-                return;
-            }
-            nm.i3(new fwf(iwfVar, (byte) 2), 1000L);
-        }
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(yle.A6));
+        hashSet.add(Integer.valueOf(yle.t6));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0087, code lost:
-    
-        return;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                iwf iwfVar = this.b;
-                f26 f26Var = iwfVar.p;
-                if (f26Var != null) {
-                    try {
-                        if (!vwf.c.b()) {
-                            throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                        }
-                        f26Var.a.postMessage("{\"t\":\"close\"}");
-                    } catch (Exception unused) {
-                    }
-                }
-                iwfVar.g();
-                return;
-            case 1:
-                this.b.c();
-                return;
-            case 2:
-                this.b.e();
-                return;
-            case 3:
-                a();
-                return;
-            default:
-                iwf iwfVar2 = this.b;
-                while (true) {
-                    synchronized (iwfVar2.a) {
-                        f26 f26Var2 = iwfVar2.p;
-                        if (!iwfVar2.u && f26Var2 != null && iwfVar2.r && !iwfVar2.n.isEmpty()) {
-                            byte[] bArr = (byte[]) iwfVar2.n.removeFirst();
-                            iwfVar2.w -= bArr.length;
-                            try {
-                                if (!iwfVar2.q) {
-                                    String str = "tproxy-base64:" + Base64.encodeToString(bArr, 2);
-                                    if (!vwf.c.b()) {
-                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                                    }
-                                    f26Var2.a.postMessage(str);
-                                } else {
-                                    if (!vwf.a.b()) {
-                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
-                                    }
-                                    f26Var2.a.postMessageWithPayload(new e01(new kvf(bArr)));
-                                }
-                            } catch (Exception e) {
-                                tg4.g(e, true);
-                                iwfVar2.h();
-                                return;
-                            }
-                        }
-                    }
-                }
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(58.0f), TLObject.FLAG_30));
+    }
+
+    @Override // rle
+    public final void updateColors() {
+        int i = yle.A6;
+        ule uleVar = this.a;
+        this.c.setTextColor(yle.u0(i, uleVar));
+        this.d.setTextColor(yle.u0(yle.t6, uleVar));
     }
 }

@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ou0 extends f38 {
+public final class ou0 extends w48 {
     public final /* synthetic */ byte P;
     public final /* synthetic */ Object Q;
 
@@ -36,16 +36,16 @@ public final class ou0 extends f38 {
                 }
                 break;
             default:
-                yk1 yk1Var = (yk1) obj;
-                t4f t4fVar = yk1Var.a1;
-                wc wcVar2 = yk1Var.R0;
+                zk1 zk1Var = (zk1) obj;
+                l8f l8fVar = zk1Var.a1;
+                wc wcVar2 = zk1Var.R0;
                 if (wcVar2 != null && !wcVar2.isFocusable()) {
                     wcVar2.setFocusable(true);
                     wcVar2.setFocusableInTouchMode(true);
-                    int J12 = t4fVar.J1(3);
-                    if (J12 >= 0 && J12 < t4fVar.j3.H.size()) {
-                        t4fVar.I0();
-                        t4fVar.E0(J12);
+                    int J12 = l8fVar.J1(3);
+                    if (J12 >= 0 && J12 < l8fVar.j3.H.size()) {
+                        l8fVar.I0();
+                        l8fVar.E0(J12);
                     }
                     wcVar2.requestFocus();
                 }

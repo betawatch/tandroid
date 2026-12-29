@@ -2,18 +2,18 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class f2 extends vy2 {
-    public j0a a;
+public final class f2 extends xy2 {
+    public c2a a;
     public /* synthetic */ Object b;
-    public final /* synthetic */ f98 c;
+    public final /* synthetic */ xa8 c;
     public int d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f2(f98 f98Var, uy2 uy2Var) {
-        super(uy2Var);
-        this.c = f98Var;
+    public f2(xa8 xa8Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.c = xa8Var;
     }
 
     @Override // oh0

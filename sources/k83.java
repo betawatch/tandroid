@@ -1,14 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class k83 extends n8b {
-    public final Object b;
-    public final int c;
+public interface k83 {
+    long C(long j, long j2);
 
-    public k83(int i, int i2, Object obj) {
-        super(i2);
-        this.b = obj;
-        this.c = i;
-    }
+    vc9 D(long j);
+
+    boolean K0();
+
+    long M0();
+
+    long N0(long j);
+
+    long b(long j);
+
+    long i1(long j, long j2);
+
+    long p0(long j, long j2);
+
+    long q(long j, long j2);
+
+    long x(long j, long j2);
 }

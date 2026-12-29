@@ -1,126 +1,45 @@
 // default package
 
-import java.io.Serializable;
-import java.nio.charset.Charset;
-import java.util.Iterator;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class xfi implements Iterable, Serializable {
-    public static final xfi c = new xfi(ehi.b);
-    public int a = 0;
-    public final byte[] b;
+public final class xfi extends pki {
+    private static final xfi zzb;
+    private int zzd;
+    private String zze = "";
+    private xki zzf;
+    private xki zzg;
+    private boolean zzh;
 
     static {
-        int i = nfi.a;
+        xfi xfiVar = new xfi();
+        zzb = xfiVar;
+        pki.e(xfi.class, xfiVar);
     }
 
-    public xfi(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
+    public xfi() {
+        lmi lmiVar = lmi.d;
+        this.zzf = lmiVar;
+        this.zzg = lmiVar;
     }
 
-    public static void k(int i) {
-        if ((47 | (i - 47)) >= 0) {
-            return;
-        }
-        as3.f(emb.j(i, "End index: 47 >= "));
-    }
-
-    public byte c(int i) {
-        return this.b[i];
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof xfi) && h() == ((xfi) obj).h()) {
-            if (h() == 0) {
-                return true;
-            }
-            if (!(obj instanceof xfi)) {
-                return obj.equals(this);
-            }
-            xfi xfiVar = (xfi) obj;
-            int i = this.a;
-            int i2 = xfiVar.a;
-            if (i == 0 || i2 == 0 || i == i2) {
-                int h = h();
-                if (h > xfiVar.h()) {
-                    i1g.b(h, h());
-                    return false;
-                }
-                if (h > xfiVar.h()) {
-                    ji6.l(h50.h(h, xfiVar.h(), "Ran off end of other: 0, ", ", "));
-                    return false;
-                }
-                byte[] bArr = xfiVar.b;
-                int i3 = 0;
-                int i4 = 0;
-                while (i3 < h) {
-                    if (this.b[i3] == bArr[i4]) {
-                        i3++;
-                        i4++;
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public byte g(int i) {
-        return this.b[i];
-    }
-
-    public int h() {
-        return this.b.length;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int h = h();
-        Charset charset = ehi.a;
-        int i2 = h;
-        for (int i3 = 0; i3 < h; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
-        }
+    @Override // pki
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
         if (i2 == 0) {
-            i2 = 1;
+            return (byte) 1;
         }
-        this.a = i2;
-        return i2;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new d71(this);
-    }
-
-    public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int h = h();
-        if (h() <= 50) {
-            concat = aai.a(this);
-        } else {
-            k(h());
-            byte[] bArr = this.b;
-            tfi tfiVar = new tfi(bArr);
-            k(bArr.length);
-            concat = aai.a(tfiVar).concat("...");
+        if (i2 == 2) {
+            return new mmi(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", yci.class, "zzg", cci.class, "zzh"});
         }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(h);
-        sb.append(" contents=\"");
-        return h50.k(sb, concat, "\">");
+        if (i2 == 3) {
+            return new xfi();
+        }
+        if (i2 == 4) {
+            return new pei(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

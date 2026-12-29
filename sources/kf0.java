@@ -5,10 +5,10 @@ import android.os.Parcelable;
 import android.text.TextUtils;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class kf0 implements Parcelable {
-    public static final Parcelable.Creator<kf0> CREATOR = new x41((byte) 4);
+    public static final Parcelable.Creator<kf0> CREATOR = new y41((byte) 4);
     public final boolean H;
     public final int[] a;
     public final ArrayList b;
@@ -28,7 +28,7 @@ public final class kf0 implements Parcelable {
         int size = jf0Var.a.size();
         this.a = new int[size * 6];
         if (!jf0Var.g) {
-            vce.b("Not on back stack");
+            rfe.b("Not on back stack");
             throw null;
         }
         this.b = new ArrayList(size);
@@ -36,22 +36,22 @@ public final class kf0 implements Parcelable {
         this.d = new int[size];
         int i = 0;
         for (int i2 = 0; i2 < size; i2++) {
-            rv4 rv4Var = (rv4) jf0Var.a.get(i2);
+            sv4 sv4Var = (sv4) jf0Var.a.get(i2);
             int i3 = i + 1;
-            this.a[i] = rv4Var.a;
+            this.a[i] = sv4Var.a;
             ArrayList arrayList = this.b;
-            zt4 zt4Var = rv4Var.b;
-            arrayList.add(zt4Var != null ? zt4Var.e : null);
+            au4 au4Var = sv4Var.b;
+            arrayList.add(au4Var != null ? au4Var.e : null);
             int[] iArr = this.a;
-            iArr[i3] = rv4Var.c ? 1 : 0;
-            iArr[i + 2] = rv4Var.d;
-            iArr[i + 3] = rv4Var.e;
+            iArr[i3] = sv4Var.c ? 1 : 0;
+            iArr[i + 2] = sv4Var.d;
+            iArr[i + 3] = sv4Var.e;
             int i4 = i + 5;
-            iArr[i + 4] = rv4Var.f;
+            iArr[i + 4] = sv4Var.f;
             i += 6;
-            iArr[i4] = rv4Var.g;
-            this.c[i2] = rv4Var.h.ordinal();
-            this.d[i2] = rv4Var.i.ordinal();
+            iArr[i4] = sv4Var.g;
+            this.c[i2] = sv4Var.h.ordinal();
+            this.d[i2] = sv4Var.i.ordinal();
         }
         this.e = jf0Var.f;
         this.f = jf0Var.h;

@@ -1,19 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class uqg implements mz7 {
-    public static final uqg a = new uqg();
+public abstract class uqg {
+    public static final tc4 a;
+    public static final tc4[] b;
 
     static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
-    }
-
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        tc4 tc4Var = new tc4("wallet", 1L);
+        tc4 tc4Var2 = new tc4("wallet_biometric_auth_keys", 1L);
+        tc4 tc4Var3 = new tc4("wallet_payment_dynamic_update", 2L);
+        a = tc4Var3;
+        b = new tc4[]{tc4Var, tc4Var2, tc4Var3, new tc4("wallet_1p_initialize_buyflow", 1L), new tc4("wallet_warm_up_ui_process", 1L), new tc4("wallet_get_setup_wizard_intent", 4L), new tc4("wallet_get_payment_card_recognition_intent", 1L)};
     }
 }

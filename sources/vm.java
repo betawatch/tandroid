@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vm implements Runnable {
     public final /* synthetic */ byte a;
@@ -33,9 +33,9 @@ public final /* synthetic */ class vm implements Runnable {
                 ymVar.d(arrayList);
                 if (!hashSet.isEmpty()) {
                     ArrayList<Long> arrayList2 = new ArrayList<>(hashSet);
-                    vxd vxdVar = new vxd();
-                    vxdVar.document_id = arrayList2;
-                    ConnectionsManager.getInstance(ymVar.e).sendRequest(vxdVar, new wm(ymVar, arrayList2, (byte) 0));
+                    q0e q0eVar = new q0e();
+                    q0eVar.document_id = arrayList2;
+                    ConnectionsManager.getInstance(ymVar.e).sendRequest(q0eVar, new wm(ymVar, arrayList2, (byte) 0));
                     break;
                 }
                 break;

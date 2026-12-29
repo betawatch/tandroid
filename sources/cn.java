@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public class cn extends Drawable {
     public static SparseArray r;
@@ -60,7 +60,7 @@ public class cn extends Drawable {
     }
 
     public static int f() {
-        return fna.o() == 0 ? 0 : 2;
+        return apa.o() == 0 ? 0 : 2;
     }
 
     public static ym g(int i) {
@@ -157,7 +157,7 @@ public class cn extends Drawable {
                             }
                             l.start();
                         } else {
-                            pa9 x2 = tmVar.x();
+                            ic9 x2 = tmVar.x();
                             if (x2 != null) {
                                 x2.start();
                             }
@@ -192,8 +192,8 @@ public class cn extends Drawable {
     }
 
     public static void v() {
-        t = crh.e(16388);
-        u = crh.e(8200);
+        t = tuh.e(16388);
+        u = tuh.e(8200);
     }
 
     public final void a(kn knVar) {
@@ -210,7 +210,7 @@ public class cn extends Drawable {
     }
 
     public final void b(View view) {
-        if (view instanceof y8a) {
+        if (view instanceof taa) {
             throw new RuntimeException();
         }
         this.m = false;
@@ -237,7 +237,7 @@ public class cn extends Drawable {
         if (this.e == null) {
             return false;
         }
-        if (!k() && !xa7.O4(this.e)) {
+        if (!k() && !dc7.P4(this.e)) {
             z = false;
         }
         this.n = Boolean.valueOf(z);
@@ -309,12 +309,12 @@ public class cn extends Drawable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void i(boolean z) {
-        lob d;
+        tqb d;
         String str;
-        yt5 yt5Var;
-        yt5 b;
-        et5 et5Var;
-        yt5 yt5Var2;
+        au5 au5Var;
+        au5 b;
+        gt5 gt5Var;
+        au5 au5Var2;
         Drawable g;
         Drawable drawable;
         tm tmVar;
@@ -343,10 +343,10 @@ public class cn extends Drawable {
                     this.k.r1 = this.p;
                 }
                 if (i2 != 0) {
-                    this.k.y1 = mq1.o(i2 == 12 ? 2 : i2, "_");
+                    this.k.y1 = oq1.o(i2 == 12 ? 2 : i2, "_");
                 }
                 this.k.B1 = true;
-                boolean z2 = (fna.o() == 0 && i2 == 5) || ((i2 == 2 || i2 == 25) && !t) || (i2 == 3 && !u);
+                boolean z2 = (apa.o() == 0 && i2 == 5) || ((i2 == 2 || i2 == 25) && !t) || (i2 == 3 && !u);
                 if (i2 == 13 || i2 == 16) {
                     z2 = true;
                 }
@@ -357,7 +357,7 @@ public class cn extends Drawable {
                 if (i2 == 12) {
                     str3 = str3.concat("_d_nostream");
                 }
-                if (i2 != 17 && i2 != 15 && i2 != 14 && i2 != 8 && ((i2 != 1 || fna.o() < 2) && i2 != 12)) {
+                if (i2 != 17 && i2 != 15 && i2 != 14 && i2 != 8 && ((i2 != 1 || apa.o() < 2) && i2 != 12)) {
                     str3 = str3.concat("_pcache");
                 }
                 if (i2 != 17 && i2 != 0 && i2 != 26 && i2 != 1 && i2 != 14 && i2 != 15 && i2 != 19 && i2 != 20 && i2 != 21) {
@@ -366,25 +366,25 @@ public class cn extends Drawable {
                 if (i2 == 8) {
                     str3 = str3.concat("firstframe");
                 }
-                TLRPC.PhotoSize y = og4.y(this.e.thumbs, 90, false, null, false);
+                TLRPC.PhotoSize y = pg4.y(this.e.thumbs, 90, false, null, false);
                 boolean equals = "video/webm".equals(this.e.mime_type);
                 TLRPC.Document document2 = this.e;
                 if (equals) {
-                    b = yt5.b(document2);
+                    b = au5.b(document2);
                     str3 = str3.concat("_g");
-                    d = at3.d(this.e.thumbs, aje.g6, 0.2f, true);
+                    d = bt3.d(this.e.thumbs, yle.g6, 0.2f, true);
                 } else {
                     if (!"application/x-tgsticker".equals(document2.mime_type)) {
-                        d = at3.d(this.e.thumbs, aje.g6, 0.2f, true);
-                        if (d != null && xa7.V2(this.e, true)) {
+                        d = bt3.d(this.e.thumbs, yle.g6, 0.2f, true);
+                        if (d != null && dc7.W2(this.e, true)) {
                             d.d = 512;
                             d.e = 512;
                         }
                         str = str3;
-                        yt5Var = null;
+                        au5Var = null;
                         if (i2 != 20 || i2 == 21) {
-                            yt5Var2 = null;
-                            g = nz3.g(xa7.W(this.e, null, null));
+                            au5Var2 = null;
+                            g = oz3.g(dc7.W(this.e, null, null));
                             if (g != null) {
                                 drawable = g;
                                 if (str2 != null) {
@@ -392,38 +392,38 @@ public class cn extends Drawable {
                                 } else if (i2 == 8) {
                                     tm tmVar4 = this.k;
                                     TLRPC.Document document3 = this.e;
-                                    tmVar4.W(null, null, yt5Var, str, null, null, drawable, document3.size, null, document3, 1);
+                                    tmVar4.W(null, null, au5Var, str, null, null, drawable, document3.size, null, document3, 1);
                                 } else {
                                     String str4 = str;
                                     if (z2 || !(t || i2 == 14)) {
-                                        yt5 c = i2 == 16 ? yt5.c(y, this.e) : yt5Var2;
+                                        au5 c = i2 == 16 ? au5.c(y, this.e) : au5Var2;
                                         if ("video/webm".equals(this.e.mime_type)) {
                                             tm tmVar5 = this.k;
-                                            yt5 c2 = yt5.c(y, this.e);
+                                            au5 c2 = au5.c(y, this.e);
                                             String str5 = this.d + "_" + this.d;
                                             TLRPC.Document document4 = this.e;
                                             tmVar5.W(null, null, c2, str5, c, null, drawable, document4.size, null, document4, 1);
                                         } else {
-                                            boolean V2 = xa7.V2(this.e, true);
+                                            boolean W2 = dc7.W2(this.e, true);
                                             tm tmVar6 = this.k;
-                                            if (V2) {
+                                            if (W2) {
                                                 String concat = str4.concat("_firstframe");
                                                 TLRPC.Document document5 = this.e;
-                                                tmVar6.X(yt5Var, concat, c, null, drawable, document5.size, null, document5, 1);
+                                                tmVar6.X(au5Var, concat, c, null, drawable, document5.size, null, document5, 1);
                                             } else {
-                                                yt5 c3 = yt5.c(y, this.e);
+                                                au5 c3 = au5.c(y, this.e);
                                                 String str6 = this.d + "_" + this.d;
                                                 TLRPC.Document document6 = this.e;
                                                 tmVar6.X(c3, str6, c, null, drawable, document6.size, null, document6, 1);
                                             }
                                         }
                                     } else {
-                                        yt5 c4 = i2 == 17 ? yt5.c(y, this.e) : yt5Var2;
+                                        au5 c4 = i2 == 17 ? au5.c(y, this.e) : au5Var2;
                                         tm tmVar7 = this.k;
-                                        yt5 c5 = yt5.c(y, this.e);
+                                        au5 c5 = au5.c(y, this.e);
                                         String str7 = this.d + "_" + this.d;
                                         TLRPC.Document document7 = this.e;
-                                        tmVar7.W(yt5Var, str4, c5, str7, c4, null, drawable, document7.size, null, document7, 1);
+                                        tmVar7.W(au5Var, str4, c5, str7, c4, null, drawable, document7.size, null, document7, 1);
                                     }
                                 }
                                 u(this.k);
@@ -452,7 +452,7 @@ public class cn extends Drawable {
                                 j();
                             }
                         } else {
-                            yt5Var2 = null;
+                            au5Var2 = null;
                         }
                         drawable = d;
                         if (str2 != null) {
@@ -477,10 +477,10 @@ public class cn extends Drawable {
                         t();
                         j();
                     }
-                    String str8 = (i2 != 0 ? mq1.o(i2, "_") : "") + this.f + "@" + str3;
-                    if (fna.o() != 0 || i2 == 2 || i2 == 25 || i2 == 22 || (et5Var = xt5.z().e) == null || !((LinkedHashMap) et5Var.c).containsKey(str8)) {
-                        lob d2 = at3.d(this.e.thumbs, aje.g6, i2 == 22 ? 0.8f : 0.2f, false);
-                        if (d2 != null && xa7.V2(this.e, true)) {
+                    String str8 = (i2 != 0 ? oq1.o(i2, "_") : "") + this.f + "@" + str3;
+                    if (apa.o() != 0 || i2 == 2 || i2 == 25 || i2 == 22 || (gt5Var = zt5.z().e) == null || !((LinkedHashMap) gt5Var.c).containsKey(str8)) {
+                        tqb d2 = bt3.d(this.e.thumbs, yle.g6, i2 == 22 ? 0.8f : 0.2f, false);
+                        if (d2 != null && dc7.W2(this.e, true)) {
                             d2.d = 512;
                             d2.e = 512;
                         }
@@ -488,14 +488,14 @@ public class cn extends Drawable {
                     } else {
                         d = null;
                     }
-                    b = yt5.b(this.e);
+                    b = au5.b(this.e);
                 }
-                yt5Var = b;
+                au5Var = b;
                 str = str3;
                 if (i2 != 20) {
                 }
-                yt5Var2 = null;
-                g = nz3.g(xa7.W(this.e, null, null));
+                au5Var2 = null;
+                g = oz3.g(dc7.W(this.e, null, null));
                 if (g != null) {
                 }
                 drawable = d;
@@ -558,9 +558,9 @@ public class cn extends Drawable {
         TLRPC.Document document = this.e;
         boolean z = false;
         if (document != null) {
-            x7c n1 = xa7.n1(document);
-            if (!(n1 instanceof b8c)) {
-                if (n1 instanceof f8c) {
+            oac n1 = dc7.n1(document);
+            if (!(n1 instanceof sac)) {
+                if (n1 instanceof wac) {
                     long j = n1.id;
                     if (j != 773947703670341676L) {
                     }
@@ -615,7 +615,7 @@ public class cn extends Drawable {
                 }
             }
             this.j = true;
-            tmVar.e0(nz3.g(str));
+            tmVar.e0(oz3.g(str));
             this.k.E0 = true;
         }
     }
@@ -666,7 +666,7 @@ public class cn extends Drawable {
     public final String toString() {
         StringBuilder sb = new StringBuilder("AnimatedEmojiDrawable{");
         TLRPC.Document document = this.e;
-        return h50.k(sb, document == null ? "null" : xa7.W(document, null, null), "}");
+        return h50.k(sb, document == null ? "null" : dc7.W(document, null, null), "}");
     }
 
     public final void u(tm tmVar) {
@@ -685,16 +685,16 @@ public class cn extends Drawable {
     public final void w() {
         int i = this.g;
         if (i == 0 || i == 26) {
-            this.d = (int) (((Math.abs(aje.i2.descent()) + Math.abs(aje.i2.ascent())) * 1.15f) / nm.p);
+            this.d = (int) (((Math.abs(yle.i2.descent()) + Math.abs(yle.i2.ascent())) * 1.15f) / nm.p);
             return;
         }
-        TextPaint[] textPaintArr = aje.s2;
+        TextPaint[] textPaintArr = yle.s2;
         if (textPaintArr != null && (i == 1 || i == 4 || i == 19 || i == 20)) {
-            this.d = (int) (((Math.abs(aje.s2[2].descent()) + Math.abs(textPaintArr[2].ascent())) * 1.15f) / nm.p);
+            this.d = (int) (((Math.abs(yle.s2[2].descent()) + Math.abs(textPaintArr[2].ascent())) * 1.15f) / nm.p);
             return;
         }
         if (textPaintArr != null && i == 8) {
-            this.d = (int) (((Math.abs(aje.s2[0].descent()) + Math.abs(textPaintArr[0].ascent())) * 1.15f) / nm.p);
+            this.d = (int) (((Math.abs(yle.s2[0].descent()) + Math.abs(textPaintArr[0].ascent())) * 1.15f) / nm.p);
             return;
         }
         if (i == 14 || i == 15 || i == 17) {
@@ -710,7 +710,7 @@ public class cn extends Drawable {
             return;
         }
         if (i == 24) {
-            this.d = yv7.V1;
+            this.d = ex7.V1;
             return;
         }
         if (i == 23) {

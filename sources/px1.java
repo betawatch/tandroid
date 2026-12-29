@@ -2,111 +2,72 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class px1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ ChatActivityEnterView c;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ FrameLayout c;
 
-    public /* synthetic */ px1(ChatActivityEnterView chatActivityEnterView, boolean z, byte b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ px1(FrameLayout frameLayout, int i, byte b) {
         this.a = b;
-        this.c = chatActivityEnterView;
-        this.b = z;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 2:
-                this.b = true;
-                break;
-            case 3:
-                ChatActivityEnterView chatActivityEnterView = this.c;
-                if (animator.equals(chatActivityEnterView.k3)) {
-                    chatActivityEnterView.k3 = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
+        this.c = frameLayout;
+        this.b = i;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        dy1 dy1Var;
         byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.c;
+        byte b2 = this.b;
+        FrameLayout frameLayout = this.c;
         switch (b) {
             case 0:
-                chatActivityEnterView.A0 = this.b ? 1.0f : 0.0f;
-                oz1 oz1Var = chatActivityEnterView.Y0;
-                if (oz1Var != null) {
-                    oz1Var.Y();
-                    break;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) frameLayout;
+                if (b2 == 0) {
+                    chatActivityEnterView.s3 = 0;
                 }
+                chatActivityEnterView.Z0 = null;
+                chatActivityEnterView.z2.setTranslationY(0.0f);
+                chatActivityEnterView.z2.setVisibility(8);
+                chatActivityEnterView.C4.e();
+                zz1 zz1Var = chatActivityEnterView.R3;
+                if (zz1Var != null) {
+                    zz1Var.i(0.0f);
+                }
+                chatActivityEnterView.requestLayout();
                 break;
             case 1:
-                if (chatActivityEnterView.o9) {
-                    chatActivityEnterView.o2.setVisibility(this.b ? 0 : 8);
-                    break;
-                }
-                break;
-            case 2:
-                if (!this.b) {
-                    float f = ChatActivityEnterView.s9;
-                    chatActivityEnterView.u(1.0f);
-                }
-                chatActivityEnterView.U0.setRotation(0.0f);
-                chatActivityEnterView.a6 = false;
-                h02 h02Var = chatActivityEnterView.c1;
-                if (h02Var != null) {
-                    h02Var.setScaleX(1.0f);
-                    chatActivityEnterView.c1.setScaleY(1.0f);
-                }
-                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.F2;
-                if (recordCircle != null) {
-                    recordCircle.S = false;
-                    recordCircle.invalidate();
-                }
-                r3b r3bVar = chatActivityEnterView.O5;
-                if (r3bVar != null) {
-                    r3bVar.a();
-                }
-                Bitmap bitmap = chatActivityEnterView.R5;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    chatActivityEnterView.R5 = null;
-                    break;
-                }
-                break;
-            case 3:
-                if (animator.equals(chatActivityEnterView.k3)) {
-                    chatActivityEnterView.h2.setVisibility(8);
-                    if (this.b && (dy1Var = chatActivityEnterView.B2) != null) {
-                        dy1Var.setVisibility(8);
-                    }
-                    chatActivityEnterView.k3 = null;
-                    break;
-                }
+                n44 n44Var = (n44) frameLayout;
+                n44Var.r.setVisibility(b2 == 1 ? 0 : 8);
+                n44Var.h.setVisibility(b2 == 2 ? 0 : 8);
+                n44Var.n.setVisibility(b2 != 3 ? 8 : 0);
                 break;
             default:
-                chatActivityEnterView.E2 = null;
-                if (!this.b) {
-                    chatActivityEnterView.B2.setVisibility(8);
-                    break;
+                ui5 ui5Var = (ui5) frameLayout;
+                if (!ui5Var.c()) {
+                    ui5Var.b(b2);
                 }
+                ui5Var.h0 = null;
                 break;
         }
     }
 
-    public px1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = (byte) 2;
-        this.c = chatActivityEnterView;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 1:
+                n44 n44Var = (n44) this.c;
+                n44Var.r.setVisibility(0);
+                n44Var.h.setVisibility(0);
+                n44Var.n.setVisibility(0);
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
     }
 }

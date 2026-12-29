@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public abstract class eu extends fqg {
+public abstract class eu extends ztg {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -66,7 +66,7 @@ public abstract class eu extends fqg {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            jlb.a(sb, obj, null);
+            jnb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -76,16 +76,16 @@ public abstract class eu extends fqg {
         jArr.getClass();
         int length = jArr.length;
         if (length == 0) {
-            return c64.a;
+            return d64.a;
         }
         int i = 0;
         if (length == 1) {
-            return nn2.a(Long.valueOf(jArr[0]));
+            return on2.a(Long.valueOf(jArr[0]));
         }
         ArrayList arrayList = new ArrayList(jArr.length);
         int length2 = jArr.length;
         while (i < length2) {
-            i = fhg.f(i, 1, jArr[i], arrayList);
+            i = zkg.f(i, 1, jArr[i], arrayList);
         }
         return arrayList;
     }
@@ -93,6 +93,6 @@ public abstract class eu extends fqg {
     public static List h(Object[] objArr) {
         objArr.getClass();
         int length = objArr.length;
-        return length != 0 ? length != 1 ? new ArrayList(new ut(objArr)) : nn2.a(objArr[0]) : c64.a;
+        return length != 0 ? length != 1 ? new ArrayList(new ut(objArr)) : on2.a(objArr[0]) : d64.a;
     }
 }

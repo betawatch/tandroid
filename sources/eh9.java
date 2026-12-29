@@ -1,79 +1,147 @@
 // default package
 
-import android.os.Bundle;
-import android.os.DeadObjectException;
-import android.os.IBinder;
-import android.os.Message;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class eh9 implements IBinder.DeathRecipient {
-    public final Messenger a;
-    public final zd b;
-    public final Messenger c;
-    public int f;
-    public int h;
-    public final /* synthetic */ kh9 r;
-    public int d = 1;
-    public int e = 1;
-    public final SparseArray n = new SparseArray();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public class eh9 extends qjf {
+    public final fua c0;
+    public boolean d0;
+    public View e0;
+    public View f0;
 
-    public eh9(kh9 kh9Var, Messenger messenger) {
-        this.r = kh9Var;
-        this.a = messenger;
-        zd zdVar = new zd(this);
-        this.b = zdVar;
-        this.c = new Messenger(zdVar);
+    public eh9(Context context, ule uleVar, fua fuaVar) {
+        super(context, uleVar);
+        this.c0 = fuaVar;
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    public final void a(int i) {
-        int i2 = this.d;
-        this.d = i2 + 1;
-        b(5, i2, i, null, null);
+    @Override // qjf
+    public final void A(int i) {
+        fua fuaVar = this.c0;
+        fuaVar.g("PAGER_TAB_END");
+        fuaVar.s();
     }
 
-    public final boolean b(int i, int i2, int i3, Object obj, Bundle bundle) {
-        Message obtain = Message.obtain();
-        obtain.what = i;
-        obtain.arg1 = i2;
-        obtain.arg2 = i3;
-        obtain.obj = obj;
-        obtain.setData(bundle);
-        obtain.replyTo = this.c;
-        try {
-            this.a.send(obtain);
-            return true;
-        } catch (DeadObjectException unused) {
-            return false;
-        } catch (RemoteException e) {
-            if (i == 2) {
-                return false;
+    @Override // qjf
+    public final boolean B(MotionEvent motionEvent) {
+        boolean z = this.L;
+        boolean B = super.B(motionEvent);
+        if (z && !this.L && motionEvent != null && motionEvent.getActionMasked() == 2) {
+            View[] viewPages = getViewPages();
+            View view = viewPages[0];
+            View view2 = viewPages[1];
+            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
+                this.e0 = view;
+                this.f0 = view2;
+                fua fuaVar = this.c0;
+                fuaVar.g("PAGER_DRAG_ABORTED");
+                fuaVar.s();
             }
-            Log.e("MediaRouteProviderProxy", "Could not send message to service.", e);
-            return false;
         }
+        return B;
     }
 
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.r.s.post(new dh9(this, (byte) 1));
+    @Override // qjf
+    public final void F(View view, float f) {
+        if (view.getTranslationX() == f) {
+            return;
+        }
+        super.F(view, f);
+        invalidate();
     }
 
-    public final void c(int i, int i2) {
-        Bundle i3 = g59.i(i2, "volume");
-        int i4 = this.d;
-        this.d = i4 + 1;
-        b(7, i4, i, null, i3);
+    public final void L(View view) {
+        this.e0 = null;
+        this.f0 = null;
+        fua fuaVar = this.c0;
+        fuaVar.f("PAGE_BOUND", view, 0, 0, true);
+        if (fuaVar.S == null) {
+            return;
+        }
+        if (fuaVar.h0) {
+            fuaVar.i("page_bound");
+        }
+        RecyclerView i = fuaVar.S.i(view);
+        fuaVar.b(i);
+        fuaVar.S.t(i);
+        fuaVar.s();
     }
 
-    public final void d(int i, int i2) {
-        Bundle i3 = g59.i(i2, "volume");
-        int i4 = this.d;
-        this.d = i4 + 1;
-        b(8, i4, i, null, i3);
+    public final void M(MotionEvent motionEvent) {
+        if (motionEvent == null || motionEvent.getActionMasked() != 0) {
+            return;
+        }
+        float x = motionEvent.getX();
+        float y = motionEvent.getY();
+        fua fuaVar = this.c0;
+        boolean o = fuaVar.o(x, y);
+        this.d0 = o;
+        fuaVar.g(o ? "PAGER_DOWN_COMMON" : "PAGER_DOWN_PAGE");
+    }
+
+    @Override // qjf
+    public final boolean d(MotionEvent motionEvent) {
+        return !this.d0 && this.c0.c();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int save = canvas.save();
+        float x = view.getX();
+        fua fuaVar = this.c0;
+        canvas.clipRect(x, -fuaVar.getTopBleed(), view.getX() + view.getWidth(), fuaVar.getBottomBleed() + getHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
+    }
+
+    @Override // qjf
+    public float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth());
+    }
+
+    @Override // qjf, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        M(motionEvent);
+        return !this.d0 && super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // qjf, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        fua fuaVar = this.c0;
+        if (motionEvent == null) {
+            fuaVar.g("PAGER_CANCEL_NULL");
+            this.d0 = false;
+            return B(null);
+        }
+        M(motionEvent);
+        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            fuaVar.g(motionEvent.getActionMasked() == 1 ? "PAGER_UP" : "PAGER_CANCEL");
+        }
+        return !this.d0 && B(motionEvent);
+    }
+
+    @Override // qjf
+    public final void u() {
+        fua fuaVar = this.c0;
+        fuaVar.g("PAGER_SCROLL_END");
+        fuaVar.s();
+    }
+
+    @Override // qjf
+    public final void v() {
+        this.e0 = null;
+        this.f0 = null;
+    }
+
+    @Override // qjf
+    public final void w(boolean z) {
+        this.c0.s();
     }
 }

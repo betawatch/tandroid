@@ -3,55 +3,65 @@
 import android.content.Context;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class l22 extends m22 {
-    public byte b;
-    public final /* synthetic */ v22 c;
+public final class l22 extends n22 {
+    public k2d b;
+    public wrb c;
+    public final /* synthetic */ w22 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l22(v22 v22Var, Context context) {
+    public l22(w22 w22Var, Context context) {
         super(context);
-        this.c = v22Var;
+        this.d = w22Var;
         setWillNotDraw(false);
         setFocusable(true);
-        wie wieVar = v22Var.a;
-        g75 g75Var = new g75(context);
-        g75Var.d = wieVar;
-        g75Var.U = true;
-        g75Var.a0 = true;
-        TextView textView = g75Var.a;
+        setFocusableInTouchMode(true);
+        ule uleVar = w22Var.a;
+        h75 h75Var = new h75(context);
+        h75Var.d = uleVar;
+        h75Var.a0 = true;
+        TextView textView = h75Var.a;
         textView.setTextSize(1, 11.0f);
         textView.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
-        g75Var.b(false);
-        g75Var.b.setLayoutParams(nqh.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        g75Var.x = aje.u0(aje.Ll, wieVar);
-        g75Var.s = aje.u0(aje.Jl, wieVar);
-        g75Var.w = aje.u0(aje.Kl, wieVar);
-        g75Var.a();
-        this.a = g75Var;
-        addView(g75Var, nqh.c(-1.0f, -1));
+        h75Var.b.setVisibility(8);
+        h75Var.b(false);
+        cg0 cg0Var = new cg0(context);
+        h75Var.c = cg0Var;
+        h75Var.addView(cg0Var, euh.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        h75Var.x = yle.u0(yle.Ll, uleVar);
+        h75Var.s = yle.u0(yle.Jl, uleVar);
+        h75Var.w = yle.u0(yle.Kl, uleVar);
+        h75Var.a();
+        this.a = h75Var;
+        h75Var.getBackupImageView().a.k1 = new ay1((byte) 2);
+        addView(this.a, euh.c(-1.0f, -1));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i, String str, f75 f75Var) {
-        this.a.setText(str);
-        this.a.setTabAnimation(f75Var);
-        this.b = i;
-    }
-
-    public final void b(boolean z) {
-        this.a.f(((long) this.b) == this.c.i2, z);
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
+    public final void a(boolean z) {
+        boolean z2 = this.c != null && (-this.b.id) == this.d.i2;
+        this.a.f(z2, z);
+        ic9 x = this.a.getBackupImageView().getImageReceiver().x();
+        if (!z) {
+            if (x != null) {
+                x.stop();
+                x.P(false, 0.0f);
+                return;
+            }
+            return;
+        }
+        if (!z2 || x == null) {
+            return;
+        }
+        x.G(0);
+        x.L(-1);
+        x.P(false, 0.0f);
+        x.start();
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        b(false);
+        a(false);
     }
 }

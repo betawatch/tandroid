@@ -1,23 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ikg extends c4 {
-    public static final Parcelable.Creator<ikg> CREATOR = new oig((byte) 10);
-    public final int a;
+public final class ikg extends dgg {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-    public ikg(int i) {
-        this.a = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ikg(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        wwh.s(parcel, r);
+    @Override // java.util.List
+    public final Object get(int i) {
+        bci.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

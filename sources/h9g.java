@@ -1,20 +1,63 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class h9g {
-    public static final h9g a;
-    public static final /* synthetic */ h9g[] b;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicInteger;
 
-    static {
-        h9g h9gVar = new h9g("DEFAULT", 0);
-        a = h9gVar;
-        b = new h9g[]{h9gVar, new h9g("SIGNED", 1), new h9g("FIXED", 2)};
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class h9g implements Handler.Callback {
+    public final whe a;
+    public final yi9 n;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public volatile boolean e = false;
+    public final AtomicInteger f = new AtomicInteger(0);
+    public boolean h = false;
+    public final Object r = new Object();
+
+    public h9g(Looper looper, whe wheVar) {
+        this.a = wheVar;
+        this.n = new yi9(looper, this);
     }
 
-    public static h9g[] values() {
-        return (h9g[]) b.clone();
+    public final void a(y75 y75Var) {
+        ryh.h(y75Var);
+        synchronized (this.r) {
+            ArrayList arrayList = this.d;
+            if (arrayList.contains(y75Var)) {
+                String valueOf = String.valueOf(y75Var);
+                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
+                sb.append("registerConnectionFailedListener(): listener ");
+                sb.append(valueOf);
+                sb.append(" is already registered");
+                Log.w("GmsClientEvents", sb.toString());
+            } else {
+                arrayList.add(y75Var);
+            }
+        }
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        int i = message.what;
+        if (i != 1) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
+            sb.append("Don't know how to handle message: ");
+            sb.append(i);
+            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
+            return false;
+        }
+        x75 x75Var = (x75) message.obj;
+        synchronized (this.r) {
+            if (this.e && this.a.c() && this.b.contains(x75Var)) {
+                x75Var.onConnected(null);
+            }
+        }
+        return true;
     }
 }

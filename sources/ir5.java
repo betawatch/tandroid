@@ -1,26 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class ir5 {
-    public final zie a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
+    public e a;
+    public boolean b;
+    public boolean c;
+    public boolean d = true;
     public boolean e;
-    public di h;
-    public tv1 i;
-    public tv1 j;
-    public yu9 k;
-    public wv1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+    public ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public boolean g;
 
-    public ir5(zie zieVar, int i, boolean z, boolean z2) {
-        this.a = zieVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+    public ir5(e eVar) {
+        this.a = eVar;
     }
 }

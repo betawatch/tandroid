@@ -1,66 +1,19 @@
 // default package
 
-import android.util.SparseArray;
-import android.util.SparseBooleanArray;
-import java.util.HashMap;
-import java.util.Map;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ag3 extends exe {
-    public final boolean J;
-    public final boolean K;
-    public final boolean L;
-    public final boolean M;
-    public boolean N;
-    public final boolean O;
-    public final boolean P;
-    public final SparseArray Q;
-    public final SparseBooleanArray R;
+public final class ag3 implements Comparable {
+    public final boolean a;
+    public final boolean b;
 
-    public ag3(bg3 bg3Var) {
-        d(bg3Var);
-        this.J = bg3Var.w0;
-        this.K = bg3Var.x0;
-        this.L = bg3Var.y0;
-        this.M = bg3Var.z0;
-        this.N = bg3Var.A0;
-        this.O = bg3Var.B0;
-        this.P = bg3Var.C0;
-        SparseArray sparseArray = bg3Var.D0;
-        SparseArray sparseArray2 = new SparseArray();
-        for (int i = 0; i < sparseArray.size(); i++) {
-            sparseArray2.put(sparseArray.keyAt(i), new HashMap((Map) sparseArray.valueAt(i)));
-        }
-        this.Q = sparseArray2;
-        this.R = bg3Var.E0.clone();
+    public ag3(int i, et4 et4Var) {
+        this.a = (et4Var.e & 1) != 0;
+        this.b = y69.c(i, false);
     }
 
-    @Override // exe
-    public final void a(cxe cxeVar) {
-        this.H.put(cxeVar.a, cxeVar);
-    }
-
-    @Override // exe
-    public final fxe b() {
-        return new bg3(this);
-    }
-
-    @Override // exe
-    public final exe c() {
-        super.c();
-        return this;
-    }
-
-    public ag3() {
-        this.Q = new SparseArray();
-        this.R = new SparseBooleanArray();
-        this.J = true;
-        this.K = true;
-        this.L = true;
-        this.M = true;
-        this.N = true;
-        this.O = true;
-        this.P = true;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        ag3 ag3Var = (ag3) obj;
+        return mr2.a.d(this.b, ag3Var.b).d(this.a, ag3Var.a).f();
     }
 }

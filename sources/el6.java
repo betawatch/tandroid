@@ -1,53 +1,32 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class el6 {
-    public final String a;
+public final class el6 extends c4 {
+    public static final Parcelable.Creator<el6> CREATOR = new rli((byte) 15);
+    public final ArrayList a;
     public final boolean b;
-    public final String c;
+    public final boolean c;
 
-    public el6(String str, String str2) {
-        dvh.g(str, "The log tag cannot be null or empty.");
-        this.a = str;
-        this.b = str.length() <= 23;
-        this.c = TextUtils.isEmpty(str2) ? null : ss6.o("[", str2, "] ");
+    public el6(ArrayList arrayList, boolean z, boolean z2) {
+        this.a = arrayList;
+        this.b = z;
+        this.c = z2;
     }
 
-    public final void a(Exception exc, String str, Object... objArr) {
-        if (Build.TYPE.equals("user") || !this.b) {
-            return;
-        }
-        String str2 = this.a;
-        if (Log.isLoggable(str2, 3)) {
-            Log.d(str2, d(str, objArr), exc);
-        }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (Build.TYPE.equals("user") || !this.b) {
-            return;
-        }
-        String str2 = this.a;
-        if (Log.isLoggable(str2, 3)) {
-            Log.d(str2, d(str, objArr));
-        }
-    }
-
-    public final void c(Object... objArr) {
-        Log.e(this.a, d("Bundle is null", objArr));
-    }
-
-    public final String d(String str, Object... objArr) {
-        if (objArr.length != 0) {
-            str = String.format(Locale.ROOT, str, objArr);
-        }
-        String str2 = this.c;
-        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

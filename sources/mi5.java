@@ -1,177 +1,383 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.os.SystemClock;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class mi5 extends FrameLayout implements tie {
-    public hua a;
-    public hua b;
-    public ImageView c;
-    public ImageView d;
-    public byte e;
+public final class mi5 {
+    public final ic9 a = new ic9(R.raw.voice_mini, nm.M(24.0f), nm.M(24.0f), true, null);
+    public final ic9 b = new ic9(R.raw.hand_2, nm.M(15.0f), nm.M(15.0f), true, null);
+    public lc9 c;
+    public boolean d;
+    public boolean e;
     public boolean f;
-    public int h;
-    public byte n;
-    public Paint r;
+    public li5 g;
+    public u3c h;
+    public final ki5 i;
+    public final ki5 j;
+    public boolean k;
+    public final ki5 l;
+    public final ki5 m;
 
-    public final void a(int i, int i2) {
-        hua huaVar = this.a;
-        cke.q(huaVar);
-        ImageView imageView = this.c;
-        cke.q(imageView);
-        huaVar.setTextColor(i2);
-        huaVar.setTag(null);
-        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
-        imageView.setTag(null);
+    /* JADX WARN: Type inference failed for: r0v0, types: [ki5] */
+    /* JADX WARN: Type inference failed for: r0v1, types: [ki5] */
+    /* JADX WARN: Type inference failed for: r0v2, types: [ki5] */
+    /* JADX WARN: Type inference failed for: r0v3, types: [ki5] */
+    public mi5() {
+        final byte b = 0;
+        this.i = new Runnable(this) { // from class: ki5
+            public final /* synthetic */ mi5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b2 = b;
+                int i = 0;
+                mi5 mi5Var = this.b;
+                switch (b2) {
+                    case 0:
+                        mi5Var.b.O(0, null);
+                        ic9 ic9Var = mi5Var.a;
+                        ic9Var.O(0, null);
+                        lc9 lc9Var = mi5Var.c;
+                        if (lc9Var != null) {
+                            lc9Var.setAnimation(ic9Var);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        ic9 ic9Var2 = mi5Var.b;
+                        int nextInt = Utilities.b.nextInt(100);
+                        int i2 = ex7.E1;
+                        if (nextInt >= 32) {
+                            int i3 = 240;
+                            if (nextInt >= 64) {
+                                if (nextInt >= 97) {
+                                    i3 = 540;
+                                    i2 = nextInt != 98 ? 720 : 420;
+                                }
+                                i = i3;
+                            }
+                            i = i2;
+                            i2 = i3;
+                        }
+                        ic9Var2.L(i2);
+                        ic9Var2.O(i2 - 1, mi5Var.i);
+                        ic9Var2.I(i);
+                        lc9 lc9Var2 = mi5Var.c;
+                        if (lc9Var2 != null) {
+                            lc9Var2.setAnimation(ic9Var2);
+                            mi5Var.c.d();
+                            break;
+                        }
+                        break;
+                    case 2:
+                        mi5Var.e = false;
+                        li5 li5Var = mi5Var.g;
+                        if (li5Var != null) {
+                            li5Var.a();
+                        }
+                        mi5Var.d = false;
+                        break;
+                    default:
+                        mi5Var.c(true);
+                        break;
+                }
+            }
+        };
+        final byte b2 = 1;
+        this.j = new Runnable(this) { // from class: ki5
+            public final /* synthetic */ mi5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b2;
+                int i = 0;
+                mi5 mi5Var = this.b;
+                switch (b22) {
+                    case 0:
+                        mi5Var.b.O(0, null);
+                        ic9 ic9Var = mi5Var.a;
+                        ic9Var.O(0, null);
+                        lc9 lc9Var = mi5Var.c;
+                        if (lc9Var != null) {
+                            lc9Var.setAnimation(ic9Var);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        ic9 ic9Var2 = mi5Var.b;
+                        int nextInt = Utilities.b.nextInt(100);
+                        int i2 = ex7.E1;
+                        if (nextInt >= 32) {
+                            int i3 = 240;
+                            if (nextInt >= 64) {
+                                if (nextInt >= 97) {
+                                    i3 = 540;
+                                    i2 = nextInt != 98 ? 720 : 420;
+                                }
+                                i = i3;
+                            }
+                            i = i2;
+                            i2 = i3;
+                        }
+                        ic9Var2.L(i2);
+                        ic9Var2.O(i2 - 1, mi5Var.i);
+                        ic9Var2.I(i);
+                        lc9 lc9Var2 = mi5Var.c;
+                        if (lc9Var2 != null) {
+                            lc9Var2.setAnimation(ic9Var2);
+                            mi5Var.c.d();
+                            break;
+                        }
+                        break;
+                    case 2:
+                        mi5Var.e = false;
+                        li5 li5Var = mi5Var.g;
+                        if (li5Var != null) {
+                            li5Var.a();
+                        }
+                        mi5Var.d = false;
+                        break;
+                    default:
+                        mi5Var.c(true);
+                        break;
+                }
+            }
+        };
+        final byte b3 = 2;
+        this.l = new Runnable(this) { // from class: ki5
+            public final /* synthetic */ mi5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b3;
+                int i = 0;
+                mi5 mi5Var = this.b;
+                switch (b22) {
+                    case 0:
+                        mi5Var.b.O(0, null);
+                        ic9 ic9Var = mi5Var.a;
+                        ic9Var.O(0, null);
+                        lc9 lc9Var = mi5Var.c;
+                        if (lc9Var != null) {
+                            lc9Var.setAnimation(ic9Var);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        ic9 ic9Var2 = mi5Var.b;
+                        int nextInt = Utilities.b.nextInt(100);
+                        int i2 = ex7.E1;
+                        if (nextInt >= 32) {
+                            int i3 = 240;
+                            if (nextInt >= 64) {
+                                if (nextInt >= 97) {
+                                    i3 = 540;
+                                    i2 = nextInt != 98 ? 720 : 420;
+                                }
+                                i = i3;
+                            }
+                            i = i2;
+                            i2 = i3;
+                        }
+                        ic9Var2.L(i2);
+                        ic9Var2.O(i2 - 1, mi5Var.i);
+                        ic9Var2.I(i);
+                        lc9 lc9Var2 = mi5Var.c;
+                        if (lc9Var2 != null) {
+                            lc9Var2.setAnimation(ic9Var2);
+                            mi5Var.c.d();
+                            break;
+                        }
+                        break;
+                    case 2:
+                        mi5Var.e = false;
+                        li5 li5Var = mi5Var.g;
+                        if (li5Var != null) {
+                            li5Var.a();
+                        }
+                        mi5Var.d = false;
+                        break;
+                    default:
+                        mi5Var.c(true);
+                        break;
+                }
+            }
+        };
+        final byte b4 = 3;
+        this.m = new Runnable(this) { // from class: ki5
+            public final /* synthetic */ mi5 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b22 = b4;
+                int i = 0;
+                mi5 mi5Var = this.b;
+                switch (b22) {
+                    case 0:
+                        mi5Var.b.O(0, null);
+                        ic9 ic9Var = mi5Var.a;
+                        ic9Var.O(0, null);
+                        lc9 lc9Var = mi5Var.c;
+                        if (lc9Var != null) {
+                            lc9Var.setAnimation(ic9Var);
+                            break;
+                        }
+                        break;
+                    case 1:
+                        ic9 ic9Var2 = mi5Var.b;
+                        int nextInt = Utilities.b.nextInt(100);
+                        int i2 = ex7.E1;
+                        if (nextInt >= 32) {
+                            int i3 = 240;
+                            if (nextInt >= 64) {
+                                if (nextInt >= 97) {
+                                    i3 = 540;
+                                    i2 = nextInt != 98 ? 720 : 420;
+                                }
+                                i = i3;
+                            }
+                            i = i2;
+                            i2 = i3;
+                        }
+                        ic9Var2.L(i2);
+                        ic9Var2.O(i2 - 1, mi5Var.i);
+                        ic9Var2.I(i);
+                        lc9 lc9Var2 = mi5Var.c;
+                        if (lc9Var2 != null) {
+                            lc9Var2.setAnimation(ic9Var2);
+                            mi5Var.c.d();
+                            break;
+                        }
+                        break;
+                    case 2:
+                        mi5Var.e = false;
+                        li5 li5Var = mi5Var.g;
+                        if (li5Var != null) {
+                            li5Var.a();
+                        }
+                        mi5Var.d = false;
+                        break;
+                    default:
+                        mi5Var.c(true);
+                        break;
+                }
+            }
+        };
     }
 
-    public final void b(int i, String str, boolean z) {
-        this.a.l(str, false);
-        hua huaVar = this.b;
-        huaVar.l(null, false);
-        ImageView imageView = this.c;
-        imageView.setImageResource(i);
-        imageView.setVisibility(0);
-        huaVar.setVisibility(8);
-        this.d.setVisibility(8);
-        imageView.setPadding(0, nm.M(7.0f), 0, 0);
-        this.f = z;
-        setWillNotDraw(!z);
+    public final void a(double d) {
+        if (d > 1.5d) {
+            boolean z = this.d;
+            ki5 ki5Var = this.l;
+            if (z) {
+                nm.r(ki5Var);
+            }
+            if (!this.e) {
+                this.e = true;
+                li5 li5Var = this.g;
+                if (li5Var != null) {
+                    li5Var.a();
+                }
+            }
+            nm.i3(ki5Var, 500L);
+            this.d = true;
+        }
     }
 
-    public hua getTextView() {
-        return this.a;
+    public final void b() {
+        this.g = null;
+        this.e = false;
+        nm.r(this.l);
+        nm.r(this.j);
+        nm.r(this.m);
+        this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
     }
 
-    public ImageView getValueImageView() {
-        return this.d;
-    }
-
-    public hua getValueTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float M;
+    public final void c(boolean z) {
+        u3c u3cVar;
+        ic9 ic9Var;
         int i;
-        ImageView imageView = this.c;
-        if (this.f) {
-            if (ki6.a0) {
-                M = 0.0f;
-            } else {
-                M = nm.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
-            }
-            float f = M;
-            float measuredHeight = getMeasuredHeight() - 1;
-            int measuredWidth = getMeasuredWidth();
-            if (ki6.a0) {
-                i = nm.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
-            } else {
-                i = 0;
-            }
-            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        CharSequence text = this.a.getText();
-        if (TextUtils.isEmpty(text)) {
+        boolean L;
+        if (this.c == null || (u3cVar = this.h) == null || (ic9Var = this.a) == null) {
             return;
         }
-        CharSequence text2 = this.b.getText();
-        if (TextUtils.isEmpty(text2)) {
-            accessibilityNodeInfo.setText(text);
-            return;
-        }
-        accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        byte b = this.n;
-        byte b2 = this.e;
-        hua huaVar = this.a;
-        ImageView imageView = this.d;
-        ImageView imageView2 = this.c;
-        int i5 = i4 - i2;
-        int i6 = i3 - i;
-        hua huaVar2 = this.b;
-        int textHeight = (i5 - huaVar2.getTextHeight()) / 2;
-        int M2 = ki6.a0 ? nm.M(b2) : 0;
-        huaVar2.layout(M2, textHeight, huaVar2.getMeasuredWidth() + M2, huaVar2.getMeasuredHeight() + textHeight);
-        int textHeight2 = (i5 - huaVar.getTextHeight()) / 2;
-        if (ki6.a0) {
-            M = (getMeasuredWidth() - huaVar.getMeasuredWidth()) - nm.M(imageView2.getVisibility() == 0 ? this.h : b2);
+        boolean z2 = u3cVar.muted_by_you && !u3cVar.self;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        u3c u3cVar2 = this.h;
+        boolean z3 = elapsedRealtime - u3cVar2.lastVoiceUpdateTime < 500 ? u3cVar2.hasVoiceDelayed : u3cVar2.hasVoice;
+        boolean z4 = !u3cVar2.self ? (!u3cVar2.muted || (this.e && z3)) && !z2 : VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute() || (this.e && z3);
+        u3c u3cVar3 = this.h;
+        boolean z5 = (((!u3cVar3.muted || this.e) && !z2) || u3cVar3.can_self_unmute || u3cVar3.raise_hand_rating == 0) ? false : true;
+        if (z5) {
+            long elapsedRealtime2 = SystemClock.elapsedRealtime();
+            long j = this.h.lastRaiseHandDate;
+            long j2 = elapsedRealtime2 - j;
+            if (j != 0 && j2 <= 5000) {
+                nm.i3(this.m, 5000 - j2);
+            }
+            L = ic9Var.L(136);
         } else {
-            M = nm.M(imageView2.getVisibility() == 0 ? this.h : b2);
+            this.c.setAnimation(ic9Var);
+            ic9Var.O(0, null);
+            if (!z4) {
+                i = 69;
+            } else if (this.f) {
+                L = ic9Var.L(36);
+            } else {
+                i = 99;
+            }
+            L = ic9Var.L(i);
         }
-        huaVar.layout(M, textHeight2, huaVar.getMeasuredWidth() + M, huaVar.getMeasuredHeight() + textHeight2);
-        if (imageView2.getVisibility() == 0) {
-            int M3 = nm.M(5.0f);
-            int M4 = !ki6.a0 ? nm.M(b) : (i6 - imageView2.getMeasuredWidth()) - nm.M(b);
-            imageView2.layout(M4, M3, imageView2.getMeasuredWidth() + M4, imageView2.getMeasuredHeight() + M3);
+        if (!z) {
+            ic9Var.J(ic9Var.f - 1, false, true);
+            this.c.invalidate();
+        } else if (L) {
+            if (z5) {
+                ic9Var.I(99);
+                ic9Var.L(136);
+            } else if (z4 && this.f && !z5) {
+                ic9Var.I(0);
+                ic9Var.L(36);
+            } else if (z4) {
+                ic9Var.I(69);
+                ic9Var.L(99);
+            } else {
+                ic9Var.I(36);
+                ic9Var.L(69);
+            }
+            this.c.d();
+            this.c.invalidate();
         }
-        if (imageView.getVisibility() == 0) {
-            int measuredHeight = (i5 - imageView.getMeasuredHeight()) / 2;
-            int M5 = ki6.a0 ? nm.M(23.0f) : (i6 - imageView.getMeasuredWidth()) - nm.M(23.0f);
-            imageView.layout(M5, measuredHeight, imageView.getMeasuredWidth() + M5, imageView.getMeasuredHeight() + measuredHeight);
+        this.c.setAnimation(ic9Var);
+        this.f = z5;
+        if (this.k != z2) {
+            this.k = z2;
+            li5 li5Var = this.g;
+            if (li5Var != null) {
+                li5Var.a();
+            }
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        ImageView imageView = this.d;
-        int size = View.MeasureSpec.getSize(i);
-        int M = nm.M(48.0f);
-        hua huaVar = this.b;
-        huaVar.measure(vs8.g(this.e, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - nm.M(r2 + 71)) - huaVar.getTextWidth(), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), TLObject.FLAG_30));
-        ImageView imageView2 = this.c;
-        if (imageView2.getVisibility() == 0) {
-            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
-        }
-        if (imageView.getVisibility() == 0) {
-            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
-        }
-        setMeasuredDimension(size, nm.M(50.0f) + (this.f ? 1 : 0));
-    }
-
-    public void setOffsetFromImage(int i) {
-        this.h = i;
-    }
-
-    public void setTextColor(int i) {
-        hua huaVar = this.a;
-        cke.q(huaVar);
-        huaVar.setTextColor(i);
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        try {
-            this.r.setColor(aje.v0(null, aje.Pg, false));
-            invalidate();
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

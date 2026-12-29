@@ -1,35 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class hi7 extends u81 {
-    public final /* synthetic */ gj7 e;
+public final /* synthetic */ class hi7 implements ubf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mk7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hi7(gj7 gj7Var) {
-        super(3600000);
-        this.e = gj7Var;
+    public /* synthetic */ hi7(mk7 mk7Var, byte b) {
+        this.a = b;
+        this.b = mk7Var;
     }
 
-    @Override // u81
-    public final void e(int i, Object obj, w7f w7fVar) {
-        xl7.b0(i).a.b(new k23(i, w7fVar, (byte) 28));
-    }
-
-    @Override // u81
-    public final void f(int i, Object obj, long j, t81 t81Var) {
-        ild ildVar = new ild();
-        ildVar.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(ildVar, new lc((byte) 0), new iz4(t81Var, (byte) 21));
-    }
-
-    @Override // u81
-    public final void g(int i, Object obj, Object obj2) {
-        xl7.b0(i).a.b(new k23(i, (v4d) obj2, (byte) 29));
-    }
-
-    @Override // u81
-    public final boolean j(Object obj) {
-        return false;
+    @Override // ubf
+    public final void a(Object obj) {
+        byte b = this.a;
+        mk7 mk7Var = this.b;
+        switch (b) {
+            case 0:
+                wcd wcdVar = (wcd) obj;
+                if (mk7Var.f5 != wcdVar) {
+                    mk7Var.f5 = wcdVar;
+                    if (wcdVar != null) {
+                        cn.g(mk7Var.currentAccount).f(mk7Var.f5.documents);
+                    }
+                    mk7Var.getNotificationCenter().k(ex7.A3, new Object[0]);
+                }
+                mk7Var.e5 = false;
+                break;
+            case 1:
+                nm.h3(new y57(mk7Var, (fbd) obj, (byte) 16));
+                break;
+            default:
+                nm.h3(new yf7(mk7Var, (p7d) obj, (byte) 1));
+                break;
+        }
     }
 }

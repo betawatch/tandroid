@@ -1,28 +1,52 @@
 // default package
 
-import android.graphics.Canvas;
 import android.view.View;
-import android.widget.TextView;
+import java.io.Serializable;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ll5 extends TextView {
-    public boolean a;
+public final /* synthetic */ class ll5 implements sbf, tbf {
+    public final /* synthetic */ ml5 a;
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.a) {
-            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, aje.h0);
+    public /* synthetic */ ll5(ml5 ml5Var) {
+        this.a = ml5Var;
+    }
+
+    @Override // tbf
+    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
+        int i = v6fVar.d;
+        boolean z = false;
+        if (i != 0) {
+            ml5 ml5Var = this.a;
+            String str = (String) ml5Var.c.get(i - 1);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ml5Var.b, ml5Var.getContext());
+            String M0 = fj6.M0(2131751977, null);
+            ze zeVar = alertDialog$Builder.a;
+            zeVar.V = M0;
+            zeVar.X = fj6.a0(null, null, 2131751975, str);
+            alertDialog$Builder.j(fj6.M0(2131751978, null), new jx3(ml5Var, str, (byte) 11));
+            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+            zeVar.show();
+            z = true;
         }
+        return Boolean.valueOf(z);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(48.0f) + 1);
-    }
-
-    public void setNeedDivider(boolean z) {
-        this.a = z;
+    @Override // sbf
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        int i = ((v6f) obj).d;
+        ml5 ml5Var = this.a;
+        if (i == 0) {
+            tl5 a = tl5.a(ml5Var.a);
+            a.f.clear();
+            a.d();
+            ml5Var.f.O(true);
+            return;
+        }
+        ubf ubfVar = ml5Var.h;
+        if (ubfVar != null) {
+            ubfVar.a((String) ml5Var.c.get(i - 1));
+        }
     }
 }

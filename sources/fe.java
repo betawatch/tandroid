@@ -2,7 +2,7 @@
 
 import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fe implements mn0, re {
     public final /* synthetic */ ze a;
@@ -12,10 +12,10 @@ public final /* synthetic */ class fe implements mn0, re {
     }
 
     @Override // mn0
-    public final int e(wie wieVar, boolean z) {
+    public final int e(ule uleVar, boolean z) {
         ze zeVar = this.a;
         ye yeVar = zeVar.j1;
-        return ro2.l(aje.q1(zeVar.E0, zeVar.V0), ro2.p(-16777216, (int) ((yeVar != null ? yeVar.h() : zeVar.R0) * 255.0f)));
+        return so2.l(yle.q1(zeVar.E0, zeVar.V0), so2.p(-16777216, (int) ((yeVar != null ? yeVar.h() : zeVar.R0) * 255.0f)));
     }
 
     @Override // re

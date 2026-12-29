@@ -1,29 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.util.SparseArray;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class sn9 extends c3f {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class sn9 {
+    public static final ThreadLocal a = new ThreadLocal();
+    public static final WeakHashMap b = new WeakHashMap(0);
+    public static final Object c = new Object();
 
-    static {
-        c3f.h(new sn9());
-    }
-
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((tn9) view).c = (nm0) d3fVar.H;
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new tn9(context, wieVar);
-    }
-
-    @Override // c3f
-    public final boolean f() {
-        return false;
+    public static void a(rn9 rn9Var, int i, ColorStateList colorStateList, Resources.Theme theme) {
+        synchronized (c) {
+            WeakHashMap weakHashMap = b;
+            SparseArray sparseArray = (SparseArray) weakHashMap.get(rn9Var);
+            if (sparseArray == null) {
+                sparseArray = new SparseArray();
+                weakHashMap.put(rn9Var, sparseArray);
+            }
+            sparseArray.append(i, new qn9(colorStateList, rn9Var.a.getConfiguration(), theme));
+        }
     }
 }

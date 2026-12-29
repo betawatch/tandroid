@@ -1,31 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class zee extends wee {
-    public final Runnable c;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-    public zee(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class zee extends TLMethod {
+    private int flags;
+    public boolean force;
+    public ArrayList<sbc> id = new ArrayList<>();
+    public ArrayList<String> addresses = new ArrayList<>();
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        gmd gmdVar;
+        if (-1836156075 != i) {
+            gmdVar = null;
+        } else {
+            gmdVar = new gmd();
+            gmdVar.addresses = new ArrayList<>();
+            gmdVar.users = new ArrayList<>();
+        }
+        return (gmd) TLObject.TLdeserialize("wallet.userAddresses", gmdVar, inputSerializedData, i, z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.run();
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.getUserAddresses";
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(lb3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.b ? "Blocking" : "Non-blocking");
-        sb.append(']');
-        return sb.toString();
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1383456733);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        Vector.serialize(outputSerializedData, this.id);
+        Vector.serializeString(outputSerializedData, this.addresses);
     }
 }

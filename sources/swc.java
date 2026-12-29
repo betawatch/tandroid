@@ -1,34 +1,35 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class swc extends zsc {
-    public cic peer;
-    public ArrayList<Long> recent_requesters;
-    public int requests_pending;
+public final class swc extends rvc {
+    public long chat_id;
+    public String rank;
+    public long user_id;
+    public int version;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updatePendingJoinRequests";
+        return "updateChatParticipantRank";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.requests_pending = inputSerializedData.readInt32(z);
-        this.recent_requesters = Vector.deserializeLong(inputSerializedData, z);
+        this.chat_id = inputSerializedData.readInt64(z);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.rank = inputSerializedData.readString(z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1885586395);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.requests_pending);
-        Vector.serializeLong(outputSerializedData, this.recent_requesters);
+        outputSerializedData.writeInt32(-1115461703);
+        outputSerializedData.writeInt64(this.chat_id);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeString(this.rank);
+        outputSerializedData.writeInt32(this.version);
     }
 }

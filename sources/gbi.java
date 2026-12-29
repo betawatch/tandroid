@@ -1,25 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.widget.RemoteViews;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class gbi extends c4 {
-    public static final Parcelable.Creator<gbi> CREATOR = new d2i((byte) 17);
-    public String[] a;
-    public int[] b;
-    public RemoteViews c;
-    public byte[] d;
+public abstract class gbi {
+    public static s4i a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.m(parcel, 1, this.a);
-        wwh.g(parcel, 2, this.b);
-        wwh.k(parcel, 3, this.c, i);
-        wwh.c(parcel, 4, this.d);
-        wwh.s(parcel, r);
+    public static synchronized v9i a(c9i c9iVar) {
+        v9i v9iVar;
+        synchronized (gbi.class) {
+            s4i s4iVar = a;
+            if (s4iVar == null) {
+                s4iVar = new s4i((byte) 2);
+                a = s4iVar;
+            }
+            v9iVar = (v9i) s4iVar.c(c9iVar);
+        }
+        return v9iVar;
+    }
+
+    public static byte[] b(byte[]... bArr) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            if (i >= bArr.length) {
+                break;
+            }
+            i2 += bArr[i].length;
+            i++;
+        }
+        byte[] bArr2 = new byte[i2];
+        int i3 = 0;
+        for (byte[] bArr3 : bArr) {
+            int length = bArr3.length;
+            System.arraycopy(bArr3, 0, bArr2, i3, length);
+            i3 += length;
+        }
+        return bArr2;
+    }
+
+    public static synchronized v9i c() {
+        v9i a2;
+        synchronized (gbi.class) {
+            a2 = a(new c9i());
+        }
+        return a2;
     }
 }

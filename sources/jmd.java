@@ -1,30 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class jmd extends TLMethod {
-    public String phone_number;
-    public lxb settings;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return r5d.a(inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.sendVerifyPhoneCode";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1516022023);
-        outputSerializedData.writeString(this.phone_number);
-        this.settings.serializeToStream(outputSerializedData);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public abstract class jmd {
+    public static TLRPC.Document a(TLRPC.MessageMedia messageMedia) {
+        if (!messageMedia.alt_documents.isEmpty()) {
+            mk7 w1 = mk7.w1(t9f.w0);
+            if (!w1.getUserConfig().p() || !w1.W3) {
+                return messageMedia.alt_documents.get(0);
+            }
+        }
+        return messageMedia.document;
     }
 }

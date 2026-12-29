@@ -1,34 +1,18 @@
 // default package
 
-import android.content.Context;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class yo7 extends zaa {
-    public final /* synthetic */ byte n;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class yo7 {
+    public float a;
+    public float[] b;
+    public int[] c;
+    public boolean d;
+    public int[] e;
+    public float f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yo7(Context context, wie wieVar, byte b) {
-        super(context, wieVar);
-        this.n = b;
-    }
-
-    @Override // zaa
-    public final int getHeaderHeight() {
-        switch (this.n) {
-            case 0:
-                if (getResources().getConfiguration().orientation != 2) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (getResources().getConfiguration().orientation != 2) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return nm.M(54.0f);
+    public final String toString() {
+        return (this.d ? "columns " : "rows ") + Arrays.toString(this.e) + " aspect=" + this.a + " cost=" + this.f + " order=" + Arrays.toString(this.c);
     }
 }

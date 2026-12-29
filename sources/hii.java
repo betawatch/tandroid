@@ -1,156 +1,85 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.List;
+import java.util.concurrent.AbstractExecutorService;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.RunnableFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class hii extends u8g {
-    public final AtomicReference c;
-    public final gh9 d;
+public class hii extends AbstractExecutorService implements AutoCloseable, ExecutorService {
+    public final ExecutorService a;
 
-    public hii(yii yiiVar) {
-        super((byte) 1);
-        this.c = new AtomicReference(yiiVar);
-        this.d = new gh9(yiiVar.i, (byte) 3);
+    public hii(ExecutorService executorService) {
+        executorService.getClass();
+        this.a = executorService;
     }
 
-    @Override // u8g
-    public final void T(ht htVar, String str, String str2, boolean z) {
-        yii yiiVar = (yii) this.c.get();
-        if (yiiVar == null) {
-            return;
-        }
-        yiiVar.F = htVar;
-        yiiVar.T = htVar.a;
-        yiiVar.U = str2;
-        yiiVar.L = str;
-        synchronized (yii.Y) {
-        }
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
     }
 
-    @Override // u8g
-    public final void V(int i) {
-        if (((yii) this.c.get()) == null) {
-            return;
-        }
-        synchronized (yii.Y) {
-        }
+    @Override // java.lang.AutoCloseable
+    public /* synthetic */ void close() {
+        a3.i(this);
     }
 
-    @Override // u8g
-    public final void W(int i) {
-        yii yiiVar = (yii) this.c.get();
-        if (yiiVar != null) {
-            yiiVar.T = null;
-            yiiVar.U = null;
-            yiiVar.D(i);
-            if (yiiVar.H != null) {
-                this.d.post(new fh0(yiiVar, i, (byte) 6));
-            }
-        }
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.a.execute(runnable);
     }
 
-    @Override // u8g
-    public final void X(int i) {
-        yii yiiVar = (yii) this.c.get();
-        if (yiiVar == null) {
-            return;
-        }
-        yiiVar.D(i);
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
     }
 
-    @Override // u8g
-    public final void Y(l7g l7gVar) {
-        yii yiiVar = (yii) this.c.get();
-        if (yiiVar == null) {
-            return;
-        }
-        yii.X.b("onApplicationStatusChanged", new Object[0]);
-        this.d.post(new zx4((Object) yiiVar, (Object) l7gVar, (byte) 25));
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
     }
 
-    @Override // u8g
-    public final void Z(int i) {
-        yii yiiVar = (yii) this.c.get();
-        if (yiiVar == null) {
-            return;
-        }
-        yiiVar.D(i);
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
+        return new yii(Executors.callable(runnable, obj));
     }
 
-    @Override // u8g
-    public final void a0(String str, byte[] bArr) {
-        if (((yii) this.c.get()) == null) {
-            return;
-        }
-        yii.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
     }
 
-    @Override // u8g
-    public final void c0(x7g x7gVar) {
-        yii yiiVar = (yii) this.c.get();
-        if (yiiVar == null) {
-            return;
-        }
-        yii.X.b("onDeviceStatusChanged", new Object[0]);
-        this.d.post(new zx4((Object) yiiVar, (Object) x7gVar, (byte) 24));
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
     }
 
-    @Override // u8g
-    public final void d0(int i) {
-        yii yiiVar = null;
-        yii yiiVar2 = (yii) this.c.getAndSet(null);
-        if (yiiVar2 != null) {
-            yiiVar2.R = -1;
-            yiiVar2.S = -1;
-            yiiVar2.F = null;
-            yiiVar2.L = null;
-            yiiVar2.P = 0.0d;
-            yiiVar2.E();
-            yiiVar2.M = false;
-            yiiVar2.Q = null;
-            yiiVar = yiiVar2;
-        }
-        if (yiiVar != null) {
-            yii.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
-            if (i != 0) {
-                int i2 = yiiVar.C.get();
-                xdg xdgVar = yiiVar.k;
-                xdgVar.sendMessage(xdgVar.obtainMessage(6, i2, 2));
-            }
-        }
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final /* synthetic */ Future submit(Runnable runnable) {
+        return (we6) super.submit(runnable);
     }
 
-    @Override // u8g
-    public final void e0(long j) {
-        yii yiiVar = (yii) this.c.get();
-        if (yiiVar == null) {
-            return;
-        }
-        yiiVar.C(0, j);
+    public final String toString() {
+        return super.toString() + "[" + String.valueOf(this.a) + "]";
     }
 
-    @Override // u8g
-    public final void f0(int i, long j) {
-        yii yiiVar = (yii) this.c.get();
-        if (yiiVar == null) {
-            return;
-        }
-        yiiVar.C(i, j);
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final /* synthetic */ Future submit(Runnable runnable, Object obj) {
+        return (we6) super.submit(runnable, obj);
     }
 
-    @Override // u8g
-    public final void g0() {
-        yii.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
+    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
+    public final /* synthetic */ Future submit(Callable callable) {
+        return (we6) super.submit(callable);
     }
 
-    @Override // u8g
-    public final void i0(String str, String str2) {
-        yii yiiVar = (yii) this.c.get();
-        if (yiiVar == null) {
-            return;
-        }
-        yii.X.b("Receive (type=text, ns=%s) %s", str, str2);
-        this.d.post(new vz1(yiiVar, str, str2, false, (byte) 10));
+    @Override // java.util.concurrent.AbstractExecutorService
+    public final RunnableFuture newTaskFor(Callable callable) {
+        return new yii(callable);
     }
 }

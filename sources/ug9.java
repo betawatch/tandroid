@@ -1,13 +1,55 @@
 // default package
 
-import java.io.Serializable;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ug9 implements Serializable {
-    public Object a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ug9 implements Runnable {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ vg9 e;
 
-    public final String toString() {
-        return String.valueOf(this.a);
+    public ug9(vg9 vg9Var, View view, int i, float f, float f2) {
+        this.e = vg9Var;
+        this.a = view;
+        this.b = i;
+        this.c = f;
+        this.d = f2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        i16 i16Var = this.e.b;
+        ch9 ch9Var = (ch9) i16Var.b;
+        if (this == ch9Var.U1) {
+            ch9Var.U1 = null;
+        }
+        View view = this.a;
+        if (view != null) {
+            ch9Var.s1(view, 0.0f, 0.0f, false);
+            if (((ch9) i16Var.b).T1) {
+                return;
+            }
+            try {
+                view.playSoundEffect(0);
+            } catch (Exception unused) {
+            }
+            view.sendAccessibilityEvent(1);
+            int i = this.b;
+            if (i != -1) {
+                ch9 ch9Var2 = (ch9) i16Var.b;
+                qg9 qg9Var = ch9Var2.X0;
+                if (qg9Var != null) {
+                    qg9Var.f(i, view);
+                    return;
+                }
+                rg9 rg9Var = ch9Var2.Y0;
+                if (rg9Var != null) {
+                    rg9Var.e(this.c - view.getX(), this.d - view.getY(), i, view);
+                }
+            }
+        }
     }
 }

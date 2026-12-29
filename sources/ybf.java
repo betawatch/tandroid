@@ -1,49 +1,25 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+import android.text.TextUtils;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ybf implements h93 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
+public final class ybf {
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static ybf c;
+    public final d8i a;
 
-    public ybf(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
+    public ybf(d8i d8iVar) {
+        this.a = d8iVar;
     }
 
-    @Override // h93
-    public final void addTransferListener(yxe yxeVar) {
-        this.a.addTransferListener(yxeVar);
-    }
-
-    @Override // h93
-    public final void close() {
-        this.a.close();
-    }
-
-    @Override // h93
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // h93
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // h93
-    public final long open(n93 n93Var) {
-        m93 a = n93Var.a();
-        a.e = n93Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override // z83
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    public final boolean a(kc0 kc0Var) {
+        if (TextUtils.isEmpty(kc0Var.c)) {
+            return true;
+        }
+        long j = kc0Var.f + kc0Var.e;
+        this.a.getClass();
+        return j < (System.currentTimeMillis() / 1000) + 3600;
     }
 }

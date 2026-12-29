@@ -1,48 +1,57 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class oa8 extends c4 {
-    public static final Parcelable.Creator<oa8> CREATOR = new f7g((byte) 9);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class oa8 implements TextWatcher {
     public boolean a;
-    public boolean b;
-    public se1 c;
-    public boolean d;
-    public sra e;
-    public ArrayList f;
-    public pb8 h;
-    public pxe n;
-    public boolean r;
-    public String s;
-    public Bundle w;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ mb8 d;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        boolean z = this.a;
-        wwh.q(parcel, 1, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.b;
-        wwh.q(parcel, 2, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        wwh.k(parcel, 3, this.c, i);
-        boolean z3 = this.d;
-        wwh.q(parcel, 4, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        wwh.k(parcel, 5, this.e, i);
-        wwh.h(parcel, 6, this.f);
-        wwh.k(parcel, 7, this.h, i);
-        wwh.k(parcel, 8, this.n, i);
-        boolean z4 = this.r;
-        wwh.q(parcel, 9, 4);
-        parcel.writeInt(z4 ? 1 : 0);
-        wwh.l(parcel, 10, this.s);
-        wwh.b(parcel, 11, this.w);
-        wwh.s(parcel, r);
+    public oa8(mb8 mb8Var, EditTextBoldCursor editTextBoldCursor, String str) {
+        this.d = mb8Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        if (this.a) {
+            return;
+        }
+        boolean z = true;
+        this.a = true;
+        int i = 0;
+        while (true) {
+            if (i >= editable.length()) {
+                z = false;
+                break;
+            }
+            char charAt = editable.charAt(i);
+            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && !((charAt >= '0' && charAt <= '9') || charAt == '-' || charAt == ' '))) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        this.a = false;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        if (z) {
+            editTextBoldCursor.setErrorText(fj6.M0(2131746981, null));
+        } else {
+            this.d.X0(editTextBoldCursor, this.c, editable, false);
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

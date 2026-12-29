@@ -1,66 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.beta.R;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ia1 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class ia1 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ ab1 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ ia1(View view, AtomicBoolean atomicBoolean, Object obj, Object obj2, byte b) {
+    public /* synthetic */ ia1(ab1 ab1Var, int i, byte b) {
         this.a = b;
-        this.c = view;
-        this.b = atomicBoolean;
-        this.d = obj;
-        this.e = obj2;
+        this.b = ab1Var;
+        this.c = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        AtomicBoolean atomicBoolean = this.b;
-        View view = this.c;
+        int i = this.c;
+        ab1 ab1Var = this.b;
         switch (b) {
             case 0:
-                FrameLayout frameLayout = (FrameLayout) view;
-                kd6 kd6Var = (kd6) obj2;
-                String str = (String) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float abs = (Math.abs(floatValue - 0.5f) / 5.0f) + 0.9f;
-                frameLayout.setScaleX(abs);
-                frameLayout.setScaleY(abs);
-                if (floatValue >= 0.5f && !atomicBoolean.get()) {
-                    atomicBoolean.set(true);
-                    kd6Var.setText(str);
-                    break;
-                }
+                ab1Var.getConnectionsManager().cancelRequest(i, true);
                 break;
             default:
-                ImageView imageView = (ImageView) view;
-                boolean[] zArr = (boolean[]) obj2;
-                wie wieVar = (wie) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float abs2 = ((Math.abs(floatValue2 - 0.5f) / 0.5f) * 0.25f) + 0.75f;
-                imageView.setScaleX(abs2);
-                imageView.setScaleY(abs2);
-                if (floatValue2 >= 0.5f && !atomicBoolean.get()) {
-                    atomicBoolean.set(true);
-                    cke.s(imageView, zArr[0] ? aje.xi : aje.t6, wieVar, PorterDuff.Mode.SRC_IN);
-                    imageView.setImageResource(zArr[0] ? R.drawable.wallet_comment_locked : R.drawable.wallet_comment_unlocked);
-                    break;
-                }
+                ab1Var.getConnectionsManager().cancelRequest(i, true);
                 break;
         }
     }

@@ -1,13 +1,35 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class pte implements RequestDelegate {
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+public enum pte extends wue {
+    public pte() {
+        super("AfterAttributeValue_quoted", 40);
+    }
+
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        hte hteVar = wue.a0;
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            gseVar.c = hteVar;
+            return;
+        }
+        if (d == '/') {
+            gseVar.c = wue.i0;
+            return;
+        }
+        rse rseVar = wue.a;
+        if (d == '>') {
+            gseVar.k();
+            gseVar.c = rseVar;
+        } else if (d == 65535) {
+            gseVar.l(this);
+            gseVar.c = rseVar;
+        } else {
+            gseVar.m(this);
+            yl1Var.q();
+            gseVar.c = hteVar;
+        }
     }
 }

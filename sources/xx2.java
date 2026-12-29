@@ -1,15 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class xx2 {
-    public final wx2 a;
+import android.content.ClipData;
+import android.view.ContentInfo;
 
-    public xx2(wx2 wx2Var) {
-        this.a = wx2Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class xx2 implements yx2 {
+    public final ContentInfo a;
+
+    public xx2(ContentInfo contentInfo) {
+        contentInfo.getClass();
+        this.a = contentInfo;
+    }
+
+    @Override // yx2
+    public final int a() {
+        return this.a.getFlags();
+    }
+
+    @Override // yx2
+    public final ClipData b() {
+        return this.a.getClip();
+    }
+
+    @Override // yx2
+    public final ContentInfo e() {
+        return this.a;
+    }
+
+    @Override // yx2
+    public final int f() {
+        return this.a.getSource();
     }
 
     public final String toString() {
-        return this.a.toString();
+        return "ContentInfoCompat{" + this.a + "}";
     }
 }

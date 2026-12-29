@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.ShortBuffer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class AudioBufferConverter {
     private static final int BYTES_PER_SHORT = 2;
@@ -14,8 +14,8 @@ public class AudioBufferConverter {
 
     public AudioBufferConverter() {
         byte b = 18;
-        this.mRemixer = new kl2(b);
-        this.mResampler = new dm5(b);
+        this.mRemixer = new ll2(b);
+        this.mResampler = new fm5(b);
     }
 
     private void checkChannels(int i, int i2) {
@@ -23,12 +23,12 @@ public class AudioBufferConverter {
             return;
         }
         if (i != 1 && i != 2) {
-            qwf.c(rh4.p(i, "Input channel count (", ") not supported."));
+            xwf.c(sh4.p(i, "Input channel count (", ") not supported."));
         } else {
             if (i2 == 1 || i2 == 2) {
                 return;
             }
-            qwf.c(rh4.p(i2, "Output channel count (", ") not supported."));
+            xwf.c(sh4.p(i2, "Output channel count (", ") not supported."));
         }
     }
 

@@ -1,13 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public interface f7a {
-    boolean d();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class f7a extends re3 {
+    public final /* synthetic */ im3 F;
 
-    boolean e();
+    public f7a(im3 im3Var) {
+        this.F = im3Var;
+    }
 
-    e7a f(long j);
-
-    long h();
+    @Override // re3
+    public final void P(ci9 ci9Var) {
+        this.F.invalidate();
+    }
 }

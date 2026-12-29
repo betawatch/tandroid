@@ -1,61 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class m4a extends EditTextBoldCursor {
-    public final rm Q1;
-    public int R1;
-    public final uo S1;
-    public final /* synthetic */ wie T1;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class m4a extends a43 {
+    public long b;
+    public long[] c;
+    public long[] d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m4a(Context context, wie wieVar) {
-        super(context);
-        this.T1 = wieVar;
-        this.Q1 = new rm(this);
-        uo uoVar = new uo(false, true, true);
-        this.S1 = uoVar;
-        uoVar.n(0.2f, 160L, h63.h);
-        uoVar.w(nm.M(15.33f));
-        uoVar.setCallback(this);
-        uoVar.b = 5;
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.Q1.a(aje.u0(this.R1 < 0 ? aje.j7 : aje.J5, this.T1), false);
-        uo uoVar = this.S1;
-        uoVar.u(a);
-        uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        uoVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), TLObject.FLAG_30));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, rx3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        uo uoVar = this.S1;
-        if (uoVar != null) {
-            this.R1 = 12 - charSequence.length();
-            uoVar.a();
-            uoVar.t(this.R1 > 4 ? "" : String.valueOf(this.R1), true, true);
+    public static Serializable h(int i, r88 r88Var) {
+        if (i == 0) {
+            return Double.valueOf(Double.longBitsToDouble(r88Var.u()));
+        }
+        if (i == 1) {
+            return Boolean.valueOf(r88Var.A() == 1);
+        }
+        if (i == 2) {
+            return j(r88Var);
+        }
+        if (i != 3) {
+            if (i == 8) {
+                return i(r88Var);
+            }
+            if (i != 10) {
+                if (i != 11) {
+                    return null;
+                }
+                Date date = new Date((long) Double.longBitsToDouble(r88Var.u()));
+                r88Var.O(2);
+                return date;
+            }
+            int E = r88Var.E();
+            ArrayList arrayList = new ArrayList(E);
+            for (int i2 = 0; i2 < E; i2++) {
+                Serializable h = h(r88Var.A(), r88Var);
+                if (h != null) {
+                    arrayList.add(h);
+                }
+            }
+            return arrayList;
+        }
+        HashMap hashMap = new HashMap();
+        while (true) {
+            String j = j(r88Var);
+            int A = r88Var.A();
+            if (A == 9) {
+                return hashMap;
+            }
+            Serializable h2 = h(A, r88Var);
+            if (h2 != null) {
+                hashMap.put(j, h2);
+            }
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.S1 || super.verifyDrawable(drawable);
+    public static HashMap i(r88 r88Var) {
+        int E = r88Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(r88Var);
+            Serializable h = h(r88Var.A(), r88Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
+        }
+        return hashMap;
+    }
+
+    public static String j(r88 r88Var) {
+        int H = r88Var.H();
+        int i = r88Var.b;
+        r88Var.O(H);
+        return new String(r88Var.a, i, H);
     }
 }

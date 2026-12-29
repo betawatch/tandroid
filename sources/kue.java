@@ -1,35 +1,39 @@
 // default package
 
-import android.os.Build;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class kue extends ag9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uue b;
-
-    public /* synthetic */ kue(uue uueVar, byte b) {
-        this.a = b;
-        this.b = uueVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum kue extends wue {
+    public kue() {
+        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
     }
 
-    @Override // ag9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        iu3 iu3Var;
-        byte b = this.a;
-        uue uueVar = this.b;
-        switch (b) {
-            case 0:
-                uueVar.H0();
-                break;
-            default:
-                if (Build.VERSION.SDK_INT >= 31 && (iu3Var = uueVar.l1) != null) {
-                    iu3Var.f(i, i2);
-                    uueVar.G0();
-                    break;
-                }
-                break;
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        if (d == '\"') {
+            gseVar.m(this);
+            gseVar.c = wue.D0;
+            return;
+        }
+        if (d == '\'') {
+            gseVar.m(this);
+            gseVar.c = wue.E0;
+            return;
+        }
+        rse rseVar = wue.a;
+        if (d == '>') {
+            gseVar.j();
+            gseVar.c = rseVar;
+        } else if (d != 65535) {
+            gseVar.m(this);
+            gseVar.c = wue.G0;
+        } else {
+            gseVar.l(this);
+            gseVar.j();
+            gseVar.c = rseVar;
         }
     }
 }

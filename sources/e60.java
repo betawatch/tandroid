@@ -2,12 +2,12 @@
 
 import android.media.AudioTrack;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class e60 {
     public final d60 a;
     public final int b;
-    public final pp6 c;
+    public final kq6 c;
     public byte d;
     public long e;
     public int f;
@@ -15,10 +15,10 @@ public final class e60 {
     public long h;
     public long i;
 
-    public e60(AudioTrack audioTrack, pp6 pp6Var) {
+    public e60(AudioTrack audioTrack, kq6 kq6Var) {
         this.a = new d60(audioTrack);
         this.b = audioTrack.getSampleRate();
-        this.c = pp6Var;
+        this.c = kq6Var;
         a(0);
     }
 
@@ -42,7 +42,7 @@ public final class e60 {
         } else if (i == 4) {
             this.f = 500000;
         } else {
-            vce.a();
+            rfe.a();
         }
     }
 }

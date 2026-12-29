@@ -3,133 +3,80 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class o56 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rk8 b;
+public final class o56 extends h74 {
+    public final Paint h;
+    public long n;
+    public float r;
+    public float s;
+    public final /* synthetic */ jm8 w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o56(rk8 rk8Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = rk8Var;
-                super(context);
-                setWillNotDraw(false);
-                break;
-            default:
-                this.b = rk8Var;
-                break;
-        }
+    public o56(jm8 jm8Var, Context context, zd3 zd3Var) {
+        super(context, zd3Var);
+        this.w = jm8Var;
+        Paint paint = new Paint();
+        this.h = paint;
+        setWillNotDraw(false);
+        paint.setStrokeWidth(nm.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.onDraw(canvas);
-                rk8 rk8Var = this.b;
-                Paint paint = rk8Var.g1;
-                g48 g48Var = rk8Var.Y0;
-                paint.setAlpha((int) ((1.0f - rk8Var.i1) * g48Var.getAlpha() * 102.0f));
-                RectF rectF = nm.P;
-                g48Var.b(rectF);
-                float translationY = g48Var.getTranslationY() + rk8Var.G0.getTranslationY() + g48Var.getTop() + r3.getTop();
-                float f = rectF.left;
-                r48 r48Var = rk8Var.Z0;
-                rectF.set(nm.V1(f, r48Var.getLeft(), rk8Var.i1), nm.V1(rectF.top + translationY, r48Var.getTop() - r48Var.getTranslationY(), rk8Var.i1), nm.V1(rectF.right, r48Var.getRight(), rk8Var.i1), nm.V1(translationY + rectF.bottom, r48Var.getBottom() - r48Var.getTranslationY(), rk8Var.i1));
-                float M = nm.M(nm.Y1(rk8Var.i1, 32, 16));
-                Paint paint2 = rk8Var.h1;
-                int alpha = paint2.getAlpha();
-                paint2.setAlpha((int) (alpha * rk8Var.i1));
-                canvas.drawRoundRect(rectF, M, M, paint2);
-                paint2.setAlpha(alpha);
-                canvas.drawRoundRect(rectF, M, M, paint);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+        int i;
+        int i2;
+        Canvas canvas2;
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.n);
+        this.n = System.currentTimeMillis();
+        jm8 jm8Var = this.w;
+        o74 o74Var = jm8Var.w0;
+        if (o74Var == null || o74Var.r || !o74Var.n) {
+            i = 0;
+            i2 = 0;
+        } else {
+            i = o74Var.getStickyX();
+            i2 = jm8Var.w0.getStickyY();
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                rk8 rk8Var = this.b;
-                LinearLayout linearLayout = rk8Var.b1;
-                if (((ViewGroup.MarginLayoutParams) linearLayout.getLayoutParams()).topMargin == 0) {
-                    int M = nm.M(52.0f) + getPaddingLeft();
-                    int width = ((getWidth() - getPaddingRight()) - nm.M(12.0f)) - rk8Var.d1.getMeasuredWidth();
-                    int measuredWidth = linearLayout.getMeasuredWidth();
-                    int left = linearLayout.getLeft();
-                    if (left + measuredWidth > width) {
-                        left = width - measuredWidth;
-                    }
-                    if (left >= M) {
-                        M = left;
-                    }
-                    if (M != linearLayout.getLeft()) {
-                        linearLayout.layout(M, linearLayout.getTop(), measuredWidth + M, linearLayout.getBottom());
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
+        float f = this.r;
+        if (i != 0) {
+            if (f != 1.0f) {
+                this.r = zt6.B(min, 150.0f, f, 1.0f);
+                invalidate();
+            }
+        } else if (f != 0.0f) {
+            this.r = oq1.v(min, 150.0f, f, 0.0f);
+            invalidate();
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - nm.M(52.0f);
-                rk8 rk8Var = this.b;
-                int measuredWidth2 = (measuredWidth - rk8Var.d1.getMeasuredWidth()) - nm.M(12.0f);
-                int M = nm.M(48.0f);
-                TextView textView = rk8Var.c1;
-                int ceil = M + ((int) Math.ceil(vs8.e(textView, textView.getPaint())));
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) rk8Var.b1.getLayoutParams();
-                int M2 = ceil <= measuredWidth2 ? 0 : nm.M(40.0f);
-                if (marginLayoutParams.topMargin != M2) {
-                    marginLayoutParams.topMargin = M2;
-                    super.onMeasure(i, i2);
-                    break;
-                }
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        float f2 = this.s;
+        if (i2 != 0) {
+            if (f2 != 1.0f) {
+                this.s = zt6.B(min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        } else if (f2 != 0.0f) {
+            this.s = oq1.v(min, 150.0f, f2, 0.0f);
+            invalidate();
         }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 1:
-                if (motionEvent.getActionMasked() == 0) {
-                    rk8 rk8Var = this.b;
-                    if (rk8Var.j1) {
-                        rk8Var.v0(false);
-                        return true;
-                    }
-                }
-                return super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
+        float f3 = this.s;
+        Paint paint = this.h;
+        if (f3 != 0.0f) {
+            paint.setAlpha((int) (f3 * 255.0f));
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            canvas2 = canvas;
+            canvas2.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, paint);
+        } else {
+            canvas2 = canvas;
+        }
+        float f4 = this.r;
+        if (f4 != 0.0f) {
+            paint.setAlpha((int) (f4 * 255.0f));
+            float measuredWidth = getMeasuredWidth() / 2.0f;
+            canvas2.drawLine(measuredWidth, 0.0f, measuredWidth, getMeasuredHeight(), paint);
         }
     }
 }

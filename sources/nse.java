@@ -1,36 +1,14 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class nse extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public ghb d;
-
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i2 += view2.getTop();
-            i += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
-        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - nm.M(16.0f) : width : 0);
-        setTranslationY(i2 - getMeasuredHeight());
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum nse extends wue {
+    public nse() {
+        super("RawtextEndTagName", 15);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        wue.b(gseVar, yl1Var, wue.e);
     }
 }

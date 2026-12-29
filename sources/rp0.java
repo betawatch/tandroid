@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rp0 implements d8f {
+public final /* synthetic */ class rp0 implements ubf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ yp0 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class rp0 implements d8f {
         this.b = yp0Var;
     }
 
-    @Override // d8f
+    @Override // ubf
     public final void a(Object obj) {
         byte b = this.a;
         byte b2 = 1;
@@ -36,7 +36,7 @@ public final /* synthetic */ class rp0 implements d8f {
                 xo0.j(yp0Var.getContext(), (TLRPC.TL_error) obj);
                 break;
             case 3:
-                yp0Var.h2 = yp0Var.S1.indexOf(Integer.valueOf(((ckc) obj).users));
+                yp0Var.h2 = yp0Var.S1.indexOf(Integer.valueOf(((umc) obj).users));
                 yp0Var.b1(true, true);
                 yp0Var.a1(true);
                 break;

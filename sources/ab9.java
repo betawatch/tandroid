@@ -1,59 +1,32 @@
 // default package
 
+import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ab9 implements cs8, Serializable {
-    public static final /* synthetic */ int c = 0;
-    public final q73 a;
-    public final q73 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ab9 implements sbf, tbf {
+    public final /* synthetic */ fb9 a;
 
-    static {
-        new ab9(o73.d, o73.c);
+    public /* synthetic */ ab9(fb9 fb9Var) {
+        this.a = fb9Var;
     }
 
-    public ab9(q73 q73Var, q73 q73Var2) {
-        this.a = q73Var;
-        this.b = q73Var2;
-        if (q73Var.compareTo(q73Var2) > 0 || q73Var == o73.c || q73Var2 == o73.d) {
-            StringBuilder sb = new StringBuilder(16);
-            q73Var.b(sb);
-            sb.append("..");
-            q73Var2.c(sb);
-            ji6.l("Invalid range: ".concat(sb.toString()));
-            throw null;
+    @Override // tbf
+    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
+        boolean z = false;
+        if (v6fVar.a == 16) {
+            Object obj = v6fVar.H;
+            if (!(obj instanceof ib9) || !((ib9) obj).g) {
+                this.a.q0(v6fVar, view);
+                z = true;
+            }
         }
+        return Boolean.valueOf(z);
     }
 
-    public static ab9 a(Long l, Long l2) {
-        return new ab9(new o73(l, (byte) 2), new p73(l2));
-    }
-
-    @Override // cs8
-    public final boolean apply(Object obj) {
-        Comparable comparable = (Comparable) obj;
-        comparable.getClass();
-        return this.a.e(comparable) && !this.b.e(comparable);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof ab9)) {
-            return false;
-        }
-        ab9 ab9Var = (ab9) obj;
-        return this.a.equals(ab9Var.a) && this.b.equals(ab9Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(16);
-        this.a.b(sb);
-        sb.append("..");
-        this.b.c(sb);
-        return sb.toString();
+    @Override // sbf
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.o0((v6f) obj, (View) obj2);
     }
 }

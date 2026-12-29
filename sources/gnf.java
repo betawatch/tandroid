@@ -1,43 +1,32 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class gnf implements TextWatcher {
-    public final /* synthetic */ String[] a;
-    public final /* synthetic */ qkf b;
-    public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ am0 d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gnf implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hnf b;
 
-    public gnf(String[] strArr, qkf qkfVar, Runnable[] runnableArr, am0 am0Var) {
-        this.a = strArr;
-        this.b = qkfVar;
-        this.c = runnableArr;
-        this.d = am0Var;
+    public /* synthetic */ gnf(hnf hnfVar, byte b) {
+        this.a = b;
+        this.b = hnfVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a[0] = editable.toString();
-        this.b.run();
-        Runnable[] runnableArr = this.c;
-        Runnable runnable = runnableArr[0];
-        if (runnable != null) {
-            runnable.run();
-            runnableArr[0] = null;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        hnf hnfVar = this.b;
+        switch (b) {
+            case 0:
+                hnfVar.getClass();
+                hnfVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hnfVar.a(hnfVar.V, hnfVar.W);
+                break;
+            default:
+                hnfVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hnfVar.invalidate();
+                break;
         }
-        am0 am0Var = this.d;
-        nm.r(am0Var);
-        nm.i3(am0Var, 1000L);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

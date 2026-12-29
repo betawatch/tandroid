@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ha0 extends x03 {
+public final class ha0 extends y03 {
     public final int a;
     public final String b;
     public final int c;
@@ -31,8 +31,8 @@ public final class ha0 extends x03 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof x03) {
-            ha0 ha0Var = (ha0) ((x03) obj);
+        if (obj instanceof y03) {
+            ha0 ha0Var = (ha0) ((y03) obj);
             if (this.a == ha0Var.a && this.b.equals(ha0Var.b) && this.c == ha0Var.c && this.d == ha0Var.d && this.e == ha0Var.e && this.f == ha0Var.f && this.g == ha0Var.g) {
                 String str = ha0Var.h;
                 String str2 = this.h;

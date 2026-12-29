@@ -3,7 +3,7 @@
 import org.json.JSONObject;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sv0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,33 +21,33 @@ public final /* synthetic */ class sv0 implements Runnable {
         hx0 hx0Var = this.b;
         switch (b) {
             case 0:
-                kw0 kw0Var = hx0Var.c;
-                if (kw0Var != null) {
-                    kw0Var.j();
+                lw0 lw0Var = hx0Var.c;
+                if (lw0Var != null) {
+                    lw0Var.j();
                 }
                 LaunchActivity.L();
                 break;
             case 1:
                 if (hx0Var.W) {
                     hx0Var.W = false;
-                    kw0 kw0Var2 = hx0Var.c;
-                    if (kw0Var2 != null) {
-                        kw0Var2.k0(false);
+                    lw0 lw0Var2 = hx0Var.c;
+                    if (lw0Var2 != null) {
+                        lw0Var2.k0(false);
                     }
                 }
                 hx0Var.a();
                 hx0Var.R = false;
                 hx0Var.T = 0L;
                 hx0Var.a0 = false;
-                cx0 cx0Var = hx0Var.a;
-                if (cx0Var != null) {
-                    cx0Var.onResume();
+                dx0 dx0Var = hx0Var.a;
+                if (dx0Var != null) {
+                    dx0Var.onResume();
                     hx0Var.a.reload();
                     break;
                 }
                 break;
             default:
-                ex0 ex0Var = hx0Var.N0;
+                fx0 fx0Var = hx0Var.N0;
                 ps0 ps0Var = hx0Var.o0;
                 ps0Var.getClass();
                 JSONObject jSONObject = new JSONObject();
@@ -63,9 +63,9 @@ public final /* synthetic */ class sv0 implements Runnable {
                         }
                     }
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
-                hx0Var.u(ex0Var, "location_checked", jSONObject);
+                hx0Var.u(fx0Var, "location_checked", jSONObject);
                 break;
         }
     }

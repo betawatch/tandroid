@@ -1,16 +1,77 @@
 // default package
 
-import android.graphics.Rect;
-import android.widget.PopupWindow;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ke6 {
-    public static void a(PopupWindow popupWindow, Rect rect) {
-        popupWindow.setEpicenterBounds(rect);
+public final class ke6 extends BaseAdapter {
+    public int a = -1;
+    public final /* synthetic */ le6 b;
+
+    public ke6(le6 le6Var) {
+        this.b = le6Var;
+        a();
     }
 
-    public static void b(PopupWindow popupWindow, boolean z) {
-        popupWindow.setIsClippedToScreen(z);
+    public final void a() {
+        p97 p97Var = this.b.c;
+        t97 t97Var = p97Var.v;
+        if (t97Var != null) {
+            p97Var.i();
+            ArrayList arrayList = p97Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((t97) arrayList.get(i)) == t97Var) {
+                    this.a = i;
+                    return;
+                }
+            }
+        }
+        this.a = -1;
+    }
+
+    @Override // android.widget.Adapter
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final t97 getItem(int i) {
+        p97 p97Var = this.b.c;
+        p97Var.i();
+        ArrayList arrayList = p97Var.j;
+        int i2 = this.a;
+        if (i2 >= 0 && i >= i2) {
+            i++;
+        }
+        return (t97) arrayList.get(i);
+    }
+
+    @Override // android.widget.Adapter
+    public final int getCount() {
+        p97 p97Var = this.b.c;
+        p97Var.i();
+        int size = p97Var.j.size();
+        return this.a < 0 ? size : size - 1;
+    }
+
+    @Override // android.widget.Adapter
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override // android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
+        }
+        ((la7) view).a(getItem(i));
+        return view;
+    }
+
+    @Override // android.widget.BaseAdapter
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

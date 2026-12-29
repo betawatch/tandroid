@@ -1,49 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hfb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zfb b;
-    public final /* synthetic */ bl2 c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ hfb(zfb zfbVar, bl2 bl2Var, byte b) {
-        this.a = b;
-        this.b = zfbVar;
-        this.c = bl2Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class hfb implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ ubf b;
+    public final /* synthetic */ xfb c;
+
+    public hfb(xfb xfbVar, long j, ubf ubfVar) {
+        this.c = xfbVar;
+        this.a = j;
+        this.b = ubfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Runnable runnable;
-        byte b = this.a;
-        bl2 bl2Var = this.c;
-        zfb zfbVar = this.b;
-        switch (b) {
-            case 0:
-                if (!zfbVar.i) {
-                    zfbVar.f = bl2Var;
-                    zfbVar.a();
-                    Runnable runnable2 = zfbVar.e;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (bl2Var != null) {
-                    zfb.M = zfbVar.b;
-                    zfb.N = bl2Var;
-                }
-                if (!zfbVar.i) {
-                    zfbVar.f = bl2Var;
-                    if (bl2Var != null && (runnable = zfbVar.e) != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        nm.h3(new hb9((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
     }
 }

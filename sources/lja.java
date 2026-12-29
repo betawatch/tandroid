@@ -1,103 +1,60 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class lja extends AbstractSet {
-    public final /* synthetic */ byte a;
+public final class lja {
+    public static final kja Companion = new kja();
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.add(obj);
+    public /* synthetic */ lja(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 != (i & 31)) {
+            lyh.a(i, 31, jja.a.d());
+            throw null;
         }
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.addAll(collection);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof lja)) {
+            return false;
+        }
+        lja ljaVar = (lja) obj;
+        return vy5.a(this.a, ljaVar.a) && vy5.a(this.b, ljaVar.b) && vy5.a(this.c, ljaVar.c) && vy5.a(this.d, ljaVar.d) && vy5.a(this.e, ljaVar.e);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public void clear() {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                super.clear();
-                return;
-        }
+    public final int hashCode() {
+        Boolean bool = this.a;
+        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
+        Double d = this.b;
+        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
+        Integer num = this.c;
+        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
+        Integer num2 = this.d;
+        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
+        Long l = this.e;
+        return hashCode4 + (l != null ? l.hashCode() : 0);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean remove(Object obj) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.remove(obj);
-        }
+    public final String toString() {
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
     }
 
-    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                if (collection instanceof nv5) {
-                    collection = ((uh9) ((nv5) collection)).o();
-                }
-                boolean z = false;
-                if (!(collection instanceof Set) || collection.size() <= size()) {
-                    Iterator it = collection.iterator();
-                    while (it.hasNext()) {
-                        z |= remove(it.next());
-                    }
-                } else {
-                    Iterator<E> it2 = iterator();
-                    while (it2.hasNext()) {
-                        if (collection.contains(it2.next())) {
-                            it2.remove();
-                            z = true;
-                        }
-                    }
-                }
-                return z;
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                return b4i.b(this, collection);
-            default:
-                return f4i.a(this, collection);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                return super.retainAll(collection);
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                collection.getClass();
-                return super.retainAll(collection);
-            default:
-                collection.getClass();
-                return super.retainAll(collection);
-        }
+    public lja(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

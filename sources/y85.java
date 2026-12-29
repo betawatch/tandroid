@@ -1,405 +1,330 @@
 // default package
 
 import android.app.Activity;
-import android.app.Dialog;
-import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.util.Pair;
-import android.util.SparseIntArray;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class y85 extends e {
-    public ys0 H;
-    public int I;
-    public tb6 J;
-    public boolean K;
-    public boolean L;
-    public int M;
-    public int N;
-    public final Paint O;
-    public int P;
-    public boolean Q;
-    public int R;
-    public int S;
-    public int T;
-    public int U;
-    public final v85 a;
-    public final v85 b;
-    public kf9 c;
-    public Drawable d;
-    public j3b e;
-    public boolean f;
-    public boolean h;
-    public float n;
-    public int r;
-    public x85 s;
-    public float w;
-    public final Canvas x;
-    public float y;
+public final class y85 extends et7 {
+    public boolean g0;
+    public boolean h0;
+    public boolean i0;
+    public boolean j0;
+    public final Paint k0;
+    public Boolean l0;
+    public final /* synthetic */ z85 m0;
 
-    public y85() {
-        super(null);
-        int i = aje.yk;
-        int i2 = aje.zk;
-        int i3 = aje.Ak;
-        int i4 = aje.Bk;
-        this.a = new v85(i, i2, i3, i4, null, (byte) 0);
-        v85 v85Var = new v85(i, i2, i3, i4, null, (byte) 1);
-        this.b = v85Var;
-        this.x = new Canvas(Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888));
-        this.I = -1;
-        this.K = true;
-        this.O = new Paint();
-        v85Var.n = true;
-        this.T = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y85(z85 z85Var, Activity activity) {
+        super(activity);
+        this.m0 = z85Var;
+        new Paint(1);
+        this.k0 = new Paint(1);
     }
 
-    public void C0() {
-        View view;
-        int i;
-        kf9 kf9Var = this.c;
-        if (kf9Var == null || kf9Var.getChildCount() <= 0) {
+    private void setLightStatusBar(int i) {
+        boolean z = nm.B(i) >= 0.721f;
+        Boolean bool = this.l0;
+        if (bool == null || bool.booleanValue() != z) {
+            View view = this.m0.fragmentView;
+            this.l0 = Boolean.valueOf(z);
+            nm.r3(view, z);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        ule uleVar;
+        lr5 lr5Var;
+        a aVar2;
+        z85 z85Var = this.m0;
+        Paint paint = z85Var.O;
+        ys0 ys0Var = z85Var.H;
+        if (!z85Var.f) {
+            boolean z = z85Var.h;
+            float f = z85Var.n;
+            if (z) {
+                float f2 = f + 0.016f;
+                z85Var.n = f2;
+                if (f2 > 3.0f) {
+                    z85Var.h = false;
+                }
+            } else {
+                float f3 = f - 0.016f;
+                z85Var.n = f3;
+                if (f3 < 1.0f) {
+                    z85Var.h = true;
+                }
+            }
+        }
+        z85Var.r = (z85Var.c.getLayoutManager() != null ? z85Var.c.getLayoutManager().m(0) : null) == null ? 0 : Math.round(z85Var.y0() + r3.getBottom());
+        FrameLayout x0 = z85Var.x0();
+        int M = nm.M(16.0f) + x0.getBottom();
+        float f4 = 1.0f - ((z85Var.r - M) / (z85Var.N - M));
+        z85Var.w = f4;
+        z85Var.w = Utilities.i(f4, 1.0f, 0.0f);
+        int M2 = nm.M(16.0f) + x0.getBottom();
+        int i = z85Var.r;
+        if (i < M2) {
+            z85Var.r = M2;
+            i = M2;
+        }
+        float f5 = z85Var.y;
+        z85Var.y = 0.0f;
+        if (i < nm.M(30.0f) + M2) {
+            z85Var.y = ((nm.M(30.0f) + M2) - z85Var.r) / nm.M(30.0f);
+        }
+        if (z85Var.L) {
+            z85Var.y = 1.0f;
+            z85Var.w = 1.0f;
+        }
+        if (f5 != z85Var.y) {
+            z85Var.c.invalidate();
+        }
+        z85Var.B0(z85Var.w);
+        int measuredHeight = x0.getMeasuredHeight();
+        int i2 = z85Var.r;
+        int measuredHeight2 = ys0Var.getMeasuredHeight();
+        od6 od6Var = (od6) ys0Var.c;
+        FrameLayout frameLayout = (FrameLayout) ys0Var.e;
+        TextView textView = (TextView) ys0Var.b;
+        FrameLayout frameLayout2 = (FrameLayout) ys0Var.d;
+        float max = Math.max((((((measuredHeight - z85Var.M) - textView.getMeasuredHeight()) / 2.0f) + z85Var.M) - ys0Var.getTop()) - textView.getTop(), nm.M(16.0f) + (i2 - ((measuredHeight2 + measuredHeight) - z85Var.M)));
+        ys0Var.setTranslationY(max);
+        frameLayout2.setTranslationY(((-max) / 4.0f) + nm.M(16.0f) + nm.M(16.0f));
+        float f6 = z85Var.w;
+        float z2 = sh4.z(1.0f, f6, 0.4f, 0.6f);
+        float f7 = 1.0f - (f6 > 0.5f ? (f6 - 0.5f) / 0.5f : 0.0f);
+        frameLayout2.setScaleX(z2);
+        frameLayout2.setScaleY(z2);
+        frameLayout2.setAlpha(f7);
+        frameLayout.setAlpha(f7);
+        od6Var.setAlpha(f7);
+        if (z85Var.H0()) {
+            int i3 = f7 > 0.0f ? 0 : 4;
+            frameLayout2.setVisibility(i3);
+            frameLayout.setVisibility(i3);
+            od6Var.setVisibility(i3);
+        }
+        z85Var.e.setAlpha(1.0f - z85Var.w);
+        z85Var.e.setTranslationY((frameLayout2.getY() + ys0Var.getY()) - nm.M(30.0f));
+        float M3 = nm.M(72.0f) - textView.getLeft();
+        float f8 = z85Var.w;
+        textView.setTranslationX(z85Var.H0() ? 0.0f : (1.0f - i63.h.getInterpolation(1.0f - (f8 > 0.3f ? (f8 - 0.3f) / 0.7f : 0.0f))) * M3);
+        if (!z85Var.f) {
+            invalidate();
+        }
+        z85Var.a.d(0, (-getMeasuredWidth()) * 0.1f * z85Var.n, 0, getMeasuredWidth(), 0.0f, getMeasuredHeight());
+        if (z85Var.Q) {
+            int themedColor = z85Var.getThemedColor(yle.U6);
+            Paint paint2 = this.k0;
+            paint2.setColor(themedColor);
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint2);
+        } else {
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), z85Var.a.f);
+        }
+        int f9 = so2.f(f7, z85Var.getThemedColor(yle.d5), z85Var.getThemedColor(z85Var.Q ? yle.A6 : yle.Ck));
+        aVar = ((e) z85Var).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) z85Var).actionBar;
+            aVar2.getBackButton().setColorFilter(f9);
+        }
+        textView.setTextColor(f9);
+        paint.setAlpha((int) ((1.0f - f7) * 255.0f));
+        z85Var.A0(paint.getAlpha() > 0);
+        int i4 = yle.Bk;
+        uleVar = ((e) z85Var).resourceProvider;
+        setLightStatusBar(yle.s(yle.u0(i4, uleVar), paint.getColor()));
+        if (!z85Var.H0()) {
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), x0.getMeasuredHeight(), paint);
+        }
+        super.dispatchDraw(canvas);
+        if (f7 > 0.01f || !z85Var.v0()) {
             return;
         }
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.c.getChildCount()) {
-                view = null;
-                i = -1;
-                break;
-            }
-            view = this.c.getChildAt(i2);
-            this.c.getClass();
-            i = RecyclerView.U(view);
-            if (i >= 0 && view.getTop() < Integer.MAX_VALUE) {
-                view.getTop();
-                break;
-            }
-            i2++;
-        }
-        if (view != null) {
-            this.T = i;
-            this.U = view.getTop();
-        }
+        lr5Var = ((e) z85Var).parentLayout;
+        ((ActionBarLayout) lr5Var).o(canvas, ex7.d4, x0.getMeasuredHeight());
     }
 
-    public final Paint D0(float f, float f2) {
-        int measuredWidth = this.s.getMeasuredWidth();
-        int measuredHeight = this.s.getMeasuredHeight();
-        v85 v85Var = this.b;
-        v85Var.d(0, (-f) - ((this.s.getMeasuredWidth() * 0.1f) * this.n), 0, measuredWidth, -f2, measuredHeight);
-        return v85Var.f;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        Layout layout;
+        float f;
+        a aVar2;
+        z85 z85Var = this.m0;
+        if (z85Var.H0()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        aVar = ((e) z85Var).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) z85Var).actionBar;
+            ImageView backButton = aVar2.getBackButton();
+            if (backButton != null && backButton.getVisibility() == 0) {
+                if (motionEvent.getAction() == 0) {
+                    RectF rectF = nm.P;
+                    if (tjf.c(backButton, this, rectF) && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                        this.j0 = true;
+                    }
+                }
+                if (this.j0) {
+                    boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+                    if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+                        return dispatchTouchEvent;
+                    }
+                    this.j0 = false;
+                    return dispatchTouchEvent;
+                }
+            }
+        }
+        ys0 ys0Var = z85Var.H;
+        float x = ys0Var.getX();
+        FrameLayout frameLayout = (FrameLayout) ys0Var.e;
+        FrameLayout frameLayout2 = (FrameLayout) ys0Var.d;
+        od6 od6Var = (od6) ys0Var.c;
+        float x2 = od6Var.getX() + x;
+        float y = od6Var.getY() + ys0Var.getY();
+        RectF rectF2 = nm.P;
+        rectF2.set(x2, y, od6Var.getMeasuredWidth() + x2, od6Var.getMeasuredHeight() + y);
+        if ((!rectF2.contains(motionEvent.getX(), motionEvent.getY()) && !this.h0) || z85Var.c.M1 || (layout = od6Var.getLayout()) == null) {
+            f = 1.0f;
+        } else {
+            CharSequence text = layout.getText();
+            f = 1.0f;
+            if (text instanceof Spanned) {
+                Spanned spanned = (Spanned) text;
+                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spanned.getSpans(0, spanned.length(), ClickableSpan.class);
+                if (clickableSpanArr != null && clickableSpanArr.length > 0 && z85Var.y < 1.0f) {
+                    motionEvent.offsetLocation(-x2, -y);
+                    if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+                        this.h0 = true;
+                    } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        this.h0 = false;
+                    }
+                    od6Var.dispatchTouchEvent(motionEvent);
+                    return true;
+                }
+            }
+        }
+        float x3 = frameLayout2.getX() + ys0Var.getX();
+        float y2 = frameLayout2.getY() + ys0Var.getY();
+        boolean isClickable = frameLayout2.isClickable();
+        rectF2.set(x3, y2, frameLayout2.getMeasuredWidth() + x3, frameLayout2.getMeasuredHeight() + y2);
+        if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.g0) && !z85Var.c.M1 && isClickable && z85Var.y < f) {
+            motionEvent.offsetLocation(-x3, -y2);
+            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+                this.g0 = true;
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.g0 = false;
+            }
+            frameLayout2.dispatchTouchEvent(motionEvent);
+            return true;
+        }
+        float x4 = frameLayout.getX() + ys0Var.getX();
+        float y3 = frameLayout.getY() + ys0Var.getY();
+        rectF2.set(x4, y3, frameLayout.getMeasuredWidth() + x4, frameLayout.getMeasuredHeight() + y3);
+        if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.i0) && !z85Var.c.M1 && z85Var.y < f) {
+            motionEvent.offsetLocation(-x4, -y3);
+            if (motionEvent.getAction() == 0) {
+                this.i0 = true;
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.i0 = false;
+            }
+            frameLayout.dispatchTouchEvent(motionEvent);
+            if (this.i0) {
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final void E0() {
-        if (this.s.getMeasuredWidth() == 0 || this.s.getMeasuredHeight() == 0 || this.H == null) {
-            return;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        z85 z85Var = this.m0;
+        if (view != z85Var.z0() || z85Var.H0()) {
+            return super.drawChild(canvas, view, j);
         }
-        int measuredWidth = this.s.getMeasuredWidth();
-        int measuredHeight = this.s.getMeasuredHeight();
-        v85 v85Var = this.a;
-        v85Var.d(0, 0.0f, 0, measuredWidth, 0.0f, measuredHeight);
-        Canvas canvas = this.x;
         canvas.save();
-        canvas.scale(100.0f / this.s.getMeasuredWidth(), 100.0f / this.s.getMeasuredHeight());
-        canvas.drawRect(0.0f, 0.0f, this.s.getMeasuredWidth(), this.s.getMeasuredHeight(), v85Var.f);
+        canvas.clipRect(0, z85Var.x0().getBottom(), getMeasuredWidth(), getMeasuredHeight());
+        super.drawChild(canvas, view, j);
         canvas.restore();
-    }
-
-    public final void F0() {
-        if (this.H != null) {
-            if (this.actionBar == null && this.simpleActionBar == null) {
-                return;
-            }
-            this.O.setColor(getThemedColor(aje.b5));
-            if (this.actionBar != null) {
-                int v0 = aje.v0(null, aje.Ck, false);
-                if (v0 != this.R) {
-                    this.R = v0;
-                    this.actionBar.M(v0, false);
-                }
-                int p = ro2.p(v0, 60);
-                a aVar = this.actionBar;
-                if (aVar.t0 != p) {
-                    aVar.L(p, false);
-                }
-            }
-            this.e.a.g();
-            ys0 ys0Var = this.H;
-            if (ys0Var != null) {
-                boolean z = this.Q;
-                TextView textView = (TextView) ys0Var.b;
-                if (z) {
-                    int i = aje.A6;
-                    textView.setTextColor(aje.v0(null, i, false));
-                    ((kd6) this.H.c).setTextColor(aje.v0(null, i, false));
-                    ((kd6) this.H.c).setLinkTextColor(aje.v0(null, aje.Rc, false));
-                } else {
-                    int i2 = aje.Ck;
-                    textView.setTextColor(aje.v0(null, i2, false));
-                    ((kd6) this.H.c).setTextColor(aje.v0(null, i2, false));
-                    ((kd6) this.H.c).setLinkTextColor(aje.v0(null, aje.Rc, false));
-                }
-            }
-            E0();
-        }
-    }
-
-    public final void G0(boolean z) {
-        if (z != this.f) {
-            this.f = z;
-            this.e.setPaused(z);
-            this.s.invalidate();
-        }
-    }
-
-    public boolean H0() {
-        return this instanceof s7b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public View createView(Context context) {
-        this.hasOwnBackground = true;
-        Rect rect = new Rect();
-        Drawable mutate = context.getDrawable(R.drawable.sheet_shadow_round).mutate();
-        this.d = mutate;
-        int themedColor = getThemedColor(aje.b5);
-        this.S = themedColor;
-        mutate.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-        this.d.getPadding(rect);
-        jr5 jr5Var = this.parentLayout;
-        this.M = (jr5Var == null || !((ActionBarLayout) jr5Var).W0) ? nm.m : 0;
-        this.s = new x85(this, getParentActivity());
-        if (this.simpleActionBar == null) {
-            jr5 jr5Var2 = this.parentLayout;
-            if (jr5Var2 != null && ((ActionBarLayout) jr5Var2).W0) {
-                this.actionBar.setOccupyStatusBar(false);
-            }
-            this.actionBar.setAddToContainer(false);
-        }
-        this.c = new kf9(context, null);
-        tb6 t0 = t0(context);
-        this.J = t0;
-        this.c.setLayoutManager(t0);
-        tb6 tb6Var = this.J;
-        if (tb6Var instanceof mi4) {
-            ((mi4) tb6Var).R = true;
-        }
-        of9 s0 = s0();
-        this.c.setAdapter(s0);
-        boolean z = s0 instanceof o4f;
-        kf9 kf9Var = this.c;
-        if (z) {
-            x22 x22Var = new x22(this, (byte) 2);
-            int M = nm.M(12.0f);
-            float M2 = nm.M(16.0f);
-            kf9Var.getClass();
-            SparseIntArray sparseIntArray = new SparseIntArray();
-            Pair pair = new Pair(new q(kf9Var, x22Var, sparseIntArray, (byte) 3), new x22(sparseIntArray, (byte) 8));
-            kf9Var.B1((e8f) pair.first, (e8f) pair.second, M, M2, true);
-        } else {
-            kf9Var.setSections(true);
-        }
-        this.c.setClipToPadding(false);
-        this.c.l(new eq2(this, (byte) 18));
-        this.H = new ys0(context);
-        x85 x85Var = this.s;
-        j3b u0 = u0();
-        this.e = u0;
-        x85Var.addView(u0, nqh.c(-2.0f, -1));
-        this.s.addView(this.H, nqh.c(-2.0f, -1));
-        q0();
-        this.s.addView(x0());
-        this.fragmentView = this.s;
-        fi2 fi2Var = new fi2(this, (byte) 22);
-        mta mtaVar = this.simpleActionBar;
-        if (mtaVar != null) {
-            mtaVar.setBackground(null);
-            this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-            this.simpleActionBar.setActionBarMenuOnItemClick(fi2Var);
-            this.simpleActionBar.setForceSkipTouches(true);
-        } else {
-            this.actionBar.setBackground(null);
-            this.actionBar.setCastShadows(false);
-            this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-            this.actionBar.setActionBarMenuOnItemClick(fi2Var);
-            this.actionBar.setForceSkipTouches(true);
-        }
-        F0();
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return sxh.a(new v20(this, (byte) 7), aje.uk, aje.vk, aje.wk, aje.xk, aje.yk, aje.zk, aje.Ak, aje.Bk, aje.Ck, aje.Ek, aje.Fk, aje.Dk, aje.Ik);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isActionBarCrossfadeEnabled() {
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return this.Q && !aje.I.o();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
         return true;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onDialogDismiss(Dialog dialog) {
-        super.onDialogDismiss(dialog);
-        G0(false);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public void onInsets(int i, int i2, int i3, int i4) {
-        this.c.setPadding(0, 0, 0, i4);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public void onPause() {
-        super.onPause();
-        j3b j3bVar = this.e;
-        if (j3bVar != null) {
-            j3bVar.setPaused(true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public void onResume() {
-        super.onResume();
-        this.e.setPaused(false);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            int themedColor = getThemedColor(aje.b5);
-            Drawable drawable = this.d;
-            if (drawable != null && themedColor != this.S) {
-                this.S = themedColor;
-                drawable.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-            }
-            j3b j3bVar = this.e;
-            if (j3bVar == null || j3bVar.a == null || this.s == null) {
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0037  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    @Override // et7, android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        lr5 lr5Var;
+        int i3;
+        int i4;
+        xb6 xb6Var;
+        lr5 lr5Var2;
+        z85 z85Var = this.m0;
+        ys0 ys0Var = z85Var.H;
+        z85Var.L = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
+        lr5Var = ((e) z85Var).parentLayout;
+        if (lr5Var != null) {
+            lr5Var2 = ((e) z85Var).parentLayout;
+            if (((ActionBarLayout) lr5Var2).W0) {
+                i3 = 0;
+                z85Var.M = i3;
+                ys0Var.measure(i, 0);
+                ViewGroup.LayoutParams layoutParams = z85Var.e.getLayoutParams();
+                i4 = z85Var.I;
+                if (i4 <= 0) {
+                    i4 = ys0Var.getMeasuredHeight();
+                }
+                layoutParams.height = i4;
+                xb6Var = z85Var.J;
+                if (xb6Var instanceof ni4) {
+                    ni4 ni4Var = (ni4) xb6Var;
+                    ni4Var.M = z85Var.x0().getMeasuredHeight();
+                    ni4Var.o1();
+                    ((ni4) z85Var.J).S = 0;
+                }
+                super.onMeasure(i, i2);
+                if (((getMeasuredWidth() + getMeasuredHeight()) << 16) == 0) {
+                    z85Var.E0();
+                    return;
+                }
                 return;
             }
-            F0();
-        } catch (Exception e) {
-            tg4.g(e, true);
         }
-    }
-
-    public void p0() {
-        kf9 kf9Var = this.c;
-        if (kf9Var == null || this.J == null || this.T < 0) {
-            return;
+        i3 = nm.m;
+        z85Var.M = i3;
+        ys0Var.measure(i, 0);
+        ViewGroup.LayoutParams layoutParams2 = z85Var.e.getLayoutParams();
+        i4 = z85Var.I;
+        if (i4 <= 0) {
         }
-        int i = this.U;
-        kf9Var.N(0);
-        this.J.g1(this.T, i);
-        this.T = -1;
-    }
-
-    public void q0() {
-        this.s.addView(this.c, nqh.c(-1.0f, -1));
-    }
-
-    public final void r0(String str, CharSequence charSequence, FrameLayout frameLayout, ie ieVar) {
-        ys0 ys0Var = this.H;
-        FrameLayout frameLayout2 = (FrameLayout) ys0Var.e;
-        ((TextView) ys0Var.b).setText(str);
-        kd6 kd6Var = (kd6) ys0Var.c;
-        kd6Var.setText(charSequence);
-        kd6Var.setMaxWidth(ym5.a(kd6Var.getText(), kd6Var.getPaint()));
-        FrameLayout frameLayout3 = (FrameLayout) ys0Var.d;
-        if (frameLayout != null) {
-            frameLayout3.removeAllViews();
-            frameLayout3.addView(frameLayout, nqh.e(-1, -2, 1));
-            frameLayout3.setClickable(frameLayout.isClickable());
-        } else {
-            frameLayout3.setClickable(false);
+        layoutParams2.height = i4;
+        xb6Var = z85Var.J;
+        if (xb6Var instanceof ni4) {
         }
-        if (ieVar != null) {
-            frameLayout2.removeAllViews();
-            frameLayout2.addView(ieVar, nqh.e(-1, -2, 1));
-            frameLayout2.setClickable(ieVar.isClickable());
-        } else {
-            frameLayout2.setClickable(false);
+        super.onMeasure(i, i2);
+        if (((getMeasuredWidth() + getMeasuredHeight()) << 16) == 0) {
         }
-        ys0Var.requestLayout();
-    }
-
-    public abstract of9 s0();
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Dialog showDialog(Dialog dialog) {
-        Dialog showDialog = super.showDialog(dialog);
-        G0(showDialog != null);
-        return showDialog;
-    }
-
-    public tb6 t0(Context context) {
-        return this.K ? new mi4((nm.M(68.0f) + this.M) - nm.M(16.0f), this.c) : new tb6();
-    }
-
-    public j3b u0() {
-        return new wb(getParentActivity(), (byte) 3);
-    }
-
-    public boolean v0() {
-        return !(this instanceof s7b);
-    }
-
-    public View w0(Context context) {
-        ub ubVar = new ub((byte) 14, (Activity) context, this);
-        ubVar.setTag(-33024);
-        return ubVar;
-    }
-
-    public final FrameLayout x0() {
-        mta mtaVar = this.simpleActionBar;
-        return mtaVar != null ? mtaVar : this.actionBar;
-    }
-
-    public float y0() {
-        return 0.0f;
-    }
-
-    public View z0() {
-        return this.c;
-    }
-
-    public void A0(boolean z) {
-    }
-
-    public void B0(float f) {
     }
 }

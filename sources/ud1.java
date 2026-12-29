@@ -1,31 +1,28 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public interface ud1 {
-    long E0();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ud1 implements hsf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TextPaint b;
 
-    void F0(ae1 ae1Var);
+    public /* synthetic */ ud1(TextPaint textPaint, byte b) {
+        this.a = b;
+        this.b = textPaint;
+    }
 
-    ae1 I();
+    @Override // hsf
+    public final void a(float f, float f2, int i) {
+        this.b.setShadowLayer(f, 0.0f, f2, i);
+    }
 
-    void K0(long j);
-
-    void M0(n74 n74Var);
-
-    long S();
-
-    FrameLayout V();
-
-    long g0();
-
-    void m(boolean z);
-
-    FrameLayout o();
-
-    wie x();
-
-    ae1 y();
+    public final float b(CharSequence charSequence) {
+        byte b = this.a;
+        TextPaint textPaint = this.b;
+        switch (b) {
+        }
+        return textPaint.measureText(charSequence, 0, charSequence.length());
+    }
 }

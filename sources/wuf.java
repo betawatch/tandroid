@@ -1,71 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
 import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class wuf extends c3f {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class wuf implements nbf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gvf b;
 
-    static {
-        c3f.h(new wuf());
+    public /* synthetic */ wuf(gvf gvfVar, byte b) {
+        this.a = b;
+        this.b = gvfVar;
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        xuf xufVar = (xuf) view;
-        String str = d3fVar.o;
-        String str2 = (String) d3fVar.m;
-        long j = d3fVar.C;
-        ImageView imageView = xufVar.a;
-        xufVar.b.setText(str);
-        vy0 vy0Var = xufVar.c;
-        vy0Var.setText(str2);
-        if (TextUtils.isEmpty(str)) {
-            vy0Var.setTranslationY(-nm.M(14.0f));
-            vy0Var.setScaleX(1.3f);
-            vy0Var.setScaleY(1.3f);
-        } else {
-            vy0Var.setTranslationY(0.0f);
-            vy0Var.setScaleX(1.0f);
-            vy0Var.setScaleY(1.0f);
+    @Override // nbf
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        gvf gvfVar = this.b;
+        switch (b) {
+            case 0:
+                gvfVar.y0((x4d) obj);
+                break;
+            case 1:
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                if (wallettransaction != null) {
+                    gvfVar.i0 = wallettransaction.fee;
+                    gvfVar.L0();
+                    break;
+                }
+                break;
+            case 2:
+                x4d x4dVar = (x4d) obj;
+                gvfVar.r = false;
+                if (!TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
+                    gvfVar.e = x4dVar;
+                    if (x4dVar != null) {
+                        gvfVar.h = x4dVar.address;
+                    }
+                    xa xaVar = gvfVar.a;
+                    if (xaVar != null) {
+                        xaVar.j3.O(true);
+                    }
+                    gvfVar.K0();
+                    gvfVar.A0();
+                    puf pufVar = gvfVar.w;
+                    if (pufVar != null) {
+                        pufVar.a(gvfVar.f, gvfVar.h);
+                        break;
+                    }
+                } else {
+                    gvfVar.finishFragment();
+                    break;
+                }
+                break;
+            case 3:
+                gvfVar.k0 = (String) obj;
+                gvfVar.l0 = ((Boolean) obj2).booleanValue();
+                gvfVar.T.setText(gvfVar.k0);
+                gvfVar.T.setVisibility(TextUtils.isEmpty(gvfVar.k0) ? 8 : 0);
+                gvfVar.M0();
+                break;
+            default:
+                gvfVar.k0 = (String) obj;
+                gvfVar.l0 = ((Boolean) obj2).booleanValue();
+                gvfVar.T.setText(gvfVar.k0);
+                gvfVar.T.setVisibility(TextUtils.isEmpty(gvfVar.k0) ? 8 : 0);
+                gvfVar.M0();
+                break;
         }
-        xufVar.e = str2;
-        if (TextUtils.isEmpty(str)) {
-            str = (str2.isEmpty() || TextUtils.isEmpty(str2)) ? "" : str2;
-        }
-        String charSequence = str.toString();
-        cn cnVar = xufVar.d;
-        if (cnVar != null) {
-            cnVar.o(imageView);
-            xufVar.d = null;
-        }
-        xufVar.h = null;
-        if (j != 0) {
-            cn m = cn.m(b6f.w0, j, null, 1);
-            xufVar.d = m;
-            m.b(imageView);
-            imageView.setImageDrawable(xufVar.d);
-        } else {
-            ShapeDrawable Z = aje.Z(nm.M(6.0f), aje.q1(0.1f, aje.v0(null, aje.A6, false)));
-            xufVar.h = Z;
-            vo2 vo2Var = new vo2(Z, new xm5(charSequence));
-            int M = nm.M(28.0f);
-            int M2 = nm.M(28.0f);
-            vo2Var.h = M;
-            vo2Var.n = M2;
-            imageView.setImageDrawable(vo2Var);
-        }
-        xufVar.f = z;
-        xufVar.invalidate();
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new xuf(context);
     }
 }

@@ -4,23 +4,23 @@ import android.view.KeyEvent;
 import android.view.View;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iu implements mm8, af9, k8 {
+public final /* synthetic */ class iu implements eo8, sg9, k8 {
     public final /* synthetic */ l a;
 
     public /* synthetic */ iu(l lVar) {
         this.a = lVar;
     }
 
-    @Override // mm8
+    @Override // eo8
     public final void b(float[] fArr) {
         l lVar = this.a;
         fArr[0] = lVar.N0;
         fArr[1] = lVar.y0[0].b.getMeasuredHeight();
     }
 
-    @Override // af9
+    @Override // sg9
     public final boolean f(int i, View view) {
         if (!(view instanceof rw)) {
             return false;

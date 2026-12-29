@@ -1,32 +1,14 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class a1g {
-    public static final a1g b;
-    public cl0 a;
+    public static final wxf c = new wxf((byte) 1);
+    public final b1g a;
+    public final int b;
 
-    static {
-        a1g a1gVar = new a1g();
-        a1gVar.a = null;
-        b = a1gVar;
-    }
-
-    public static cl0 a(Context context) {
-        cl0 cl0Var;
-        a1g a1gVar = b;
-        synchronized (a1gVar) {
-            cl0Var = a1gVar.a;
-            if (cl0Var == null) {
-                if (context.getApplicationContext() != null) {
-                    context = context.getApplicationContext();
-                }
-                cl0Var = new cl0(context, false);
-                a1gVar.a = cl0Var;
-            }
-        }
-        return cl0Var;
+    public a1g(b1g b1gVar, int i) {
+        this.a = b1gVar;
+        this.b = i;
     }
 }

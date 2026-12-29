@@ -1,25 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.media.MediaFormat;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class aa4 implements f67 {
-    public final Object a;
-    public final gs6 b;
-    public cne c;
+public final class aa4 implements gef, pq8 {
+    public gef a;
+    public aa4 b;
 
-    public aa4(Object obj, gs6 gs6Var) {
-        this.a = obj;
-        this.b = gs6Var;
-        this.c = gs6Var.o;
+    @Override // gef
+    public final void a(long j, long j2, et4 et4Var, MediaFormat mediaFormat) {
+        gef gefVar = this.a;
+        if (gefVar != null) {
+            gefVar.a(j, j2, et4Var, mediaFormat);
+        }
     }
 
-    @Override // f67
-    public final Object a() {
-        return this.a;
+    public final void b() {
+        aa4 aa4Var = this.b;
+        if (aa4Var != null) {
+            aa4Var.b();
+        }
     }
 
-    @Override // f67
-    public final cne b() {
-        return this.c;
+    public final void c() {
+        aa4 aa4Var = this.b;
+        if (aa4Var != null) {
+            aa4Var.c();
+        }
+    }
+
+    @Override // pq8
+    public final void d(int i, Object obj) {
+        if (i == 7) {
+            this.a = (gef) obj;
+            return;
+        }
+        if (i == 8) {
+            this.b = (aa4) obj;
+        } else {
+            if (i != 10000 || obj == null) {
+                return;
+            }
+            cze.e();
+        }
     }
 }

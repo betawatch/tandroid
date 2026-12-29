@@ -1,33 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jp9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mq9 b;
-    public final /* synthetic */ tf9 c;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public /* synthetic */ jp9(mq9 mq9Var, tf9 tf9Var, byte b) {
-        this.a = b;
-        this.b = mq9Var;
-        this.c = tf9Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class jp9 extends u6f {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        u6f.h(new jp9());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tf9 tf9Var = this.c;
-        mq9 mq9Var = this.b;
-        switch (b) {
-            case 0:
-                mq9Var.setItemAnimator(tf9Var);
-                break;
-            case 1:
-                mq9Var.setItemAnimator(tf9Var);
-                break;
-            default:
-                mq9Var.setItemAnimator(tf9Var);
-                break;
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        kp9 kp9Var = (kp9) view;
+        nm0 nm0Var = (nm0) v6fVar.H;
+        or9 or9Var = (or9) v6fVar.I;
+        wp9 wp9Var = kp9Var.d;
+        boolean z2 = kp9Var.f != nm0Var;
+        kp9Var.f = nm0Var;
+        kp9Var.h = or9Var;
+        TL_iv.PageBlock pageBlock = nm0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockDetails) {
+            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+            kp9Var.c.a(pageblockdetails.open ? 0.0f : 1.0f);
+            SpannableStringBuilder r = dw9.r(pageblockdetails.title, null, true);
+            if (!nm0Var.s) {
+                nm0Var.s = true;
+                nm0Var.r = r.length() == 0 || (dw9.q(0, r.length(), r) & 1) != 0;
+            }
+            wp9Var.setAutoBold(nm0Var.r);
+            if (z2 || !String.valueOf(wp9Var.getText()).equals(dw9.l(pageblockdetails.title))) {
+                wp9Var.setTextSilently(r);
+                wp9Var.f();
+            }
         }
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new kp9(context, uleVar);
+    }
+
+    @Override // u6f
+    public final boolean f() {
+        return false;
     }
 }

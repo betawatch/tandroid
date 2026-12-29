@@ -1,220 +1,53 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-import sun.misc.Unsafe;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class uk6 {
-    public static final lv2 e;
-    public static final /* synthetic */ long f;
-    public static final /* synthetic */ long g;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ long _state$volatile;
-    public final int a;
-    public final boolean b;
-    public final int c;
-    public final /* synthetic */ AtomicReferenceArray d;
+public final /* synthetic */ class uk6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zk6 b;
+    public final /* synthetic */ yk6 c;
 
-    static {
-        Unsafe unsafe = ny.a;
-        f = unsafe.objectFieldOffset(uk6.class.getDeclaredField("_next$volatile"));
-        g = unsafe.objectFieldOffset(uk6.class.getDeclaredField("_state$volatile"));
-        e = new lv2("REMOVE_FROZEN", (byte) 3);
+    public /* synthetic */ uk6(zk6 zk6Var, yk6 yk6Var, byte b) {
+        this.a = b;
+        this.b = zk6Var;
+        this.c = yk6Var;
     }
 
-    public uk6(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-        int i2 = i - 1;
-        this.c = i2;
-        this.d = new AtomicReferenceArray(i);
-        if (i2 > 1073741823) {
-            vce.b("Check failed.");
-            throw null;
-        }
-        if ((i & i2) == 0) {
-            return;
-        }
-        vce.b("Check failed.");
-        throw null;
-    }
-
-    public final int a(Runnable runnable) {
-        uk6 uk6Var = this;
-        while (true) {
-            Unsafe unsafe = ny.a;
-            long j = g;
-            long longVolatile = unsafe.getLongVolatile(uk6Var, j);
-            if ((3458764513820540928L & longVolatile) != 0) {
-                return (longVolatile & 2305843009213693952L) != 0 ? 2 : 1;
-            }
-            int i = (int) (1073741823 & longVolatile);
-            int i2 = (int) ((1152921503533105152L & longVolatile) >> 30);
-            int i3 = uk6Var.c;
-            if (((i2 + 2) & i3) == (i & i3)) {
-                return 1;
-            }
-            boolean z = uk6Var.b;
-            AtomicReferenceArray atomicReferenceArray = uk6Var.d;
-            if (z || atomicReferenceArray.get(i2 & i3) == null) {
-                if (unsafe.compareAndSwapLong(uk6Var, g, longVolatile, ((-1152921503533105153L) & longVolatile) | (((i2 + 1) & 1073741823) << 30))) {
-                    atomicReferenceArray.set(i3 & i2, runnable);
-                    uk6 uk6Var2 = this;
-                    while ((ny.a.getLongVolatile(uk6Var2, j) & 1152921504606846976L) != 0) {
-                        uk6Var2 = uk6Var2.c();
-                        AtomicReferenceArray atomicReferenceArray2 = uk6Var2.d;
-                        int i4 = uk6Var2.c & i2;
-                        Object obj = atomicReferenceArray2.get(i4);
-                        if ((obj instanceof tk6) && ((tk6) obj).a == i2) {
-                            atomicReferenceArray2.set(i4, runnable);
-                        } else {
-                            uk6Var2 = null;
-                        }
-                        if (uk6Var2 == null) {
-                            return 0;
-                        }
-                    }
-                    return 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yk6 yk6Var = this.c;
+        zk6 zk6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = zk6Var.M;
+                arrayList.remove(yk6Var);
+                zk6Var.N.l(yk6Var.a);
+                if (arrayList.isEmpty()) {
+                    zk6.s();
                 }
-                uk6Var = this;
-            } else {
-                int i5 = uk6Var.a;
-                if (i5 < 1024 || ((i2 - i) & 1073741823) > (i5 >> 1)) {
-                    return 1;
-                }
-            }
-        }
-    }
-
-    public final boolean b() {
-        while (true) {
-            long longVolatile = ny.a.getLongVolatile(this, g);
-            if ((longVolatile & 2305843009213693952L) != 0) {
-                return true;
-            }
-            if ((1152921504606846976L & longVolatile) != 0) {
-                return false;
-            }
-            uk6 uk6Var = this;
-            if (ny.a.compareAndSwapLong(uk6Var, g, longVolatile, longVolatile | 2305843009213693952L)) {
-                return true;
-            }
-            this = uk6Var;
-        }
-    }
-
-    public final uk6 c() {
-        long j;
-        Unsafe unsafe;
-        while (true) {
-            Unsafe unsafe2 = ny.a;
-            long j2 = g;
-            long longVolatile = unsafe2.getLongVolatile(this, j2);
-            if ((longVolatile & 1152921504606846976L) != 0) {
-                j = longVolatile;
+                ex7.e().k(ex7.M4, new Object[0]);
                 break;
-            }
-            j = 1152921504606846976L | longVolatile;
-            if (unsafe2.compareAndSwapLong(this, j2, longVolatile, j)) {
+            case 1:
+                ArrayList arrayList2 = zk6Var.M;
+                arrayList2.remove(yk6Var);
+                zk6Var.N.l(yk6Var.a);
+                if (arrayList2.isEmpty()) {
+                    zk6.s();
+                }
+                ex7.e().k(ex7.M4, new Object[0]);
                 break;
-            }
-        }
-        while (true) {
-            Unsafe unsafe3 = ny.a;
-            long j3 = f;
-            uk6 uk6Var = (uk6) unsafe3.getObjectVolatile(this, j3);
-            if (uk6Var != null) {
-                return uk6Var;
-            }
-            uk6 uk6Var2 = new uk6(this.a << 1, this.b);
-            int i = (int) (1073741823 & j);
-            int i2 = (int) ((1152921503533105152L & j) >> 30);
-            while (true) {
-                int i3 = this.c;
-                int i4 = i & i3;
-                if (i4 == (i3 & i2)) {
-                    break;
+            default:
+                ArrayList arrayList3 = zk6Var.M;
+                arrayList3.remove(yk6Var);
+                zk6Var.N.l(yk6Var.a);
+                if (arrayList3.isEmpty()) {
+                    zk6.s();
                 }
-                Object obj = this.d.get(i4);
-                if (obj == null) {
-                    obj = new tk6(i);
-                }
-                uk6Var2.d.set(uk6Var2.c & i, obj);
-                i++;
-            }
-            ny.a.putLongVolatile(uk6Var2, g, j & (-1152921504606846977L));
-            do {
-                unsafe = ny.a;
-                if (!unsafe.compareAndSwapObject(this, f, (Object) null, uk6Var2)) {
-                }
-            } while (unsafe.getObjectVolatile(this, j3) == null);
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0043, code lost:
-    
-        return null;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object d() {
-        uk6 uk6Var = this;
-        while (true) {
-            Unsafe unsafe = ny.a;
-            long j = g;
-            long longVolatile = unsafe.getLongVolatile(uk6Var, j);
-            if ((longVolatile & 1152921504606846976L) == 0) {
-                int i = (int) (longVolatile & 1073741823);
-                int i2 = uk6Var.c;
-                int i3 = ((int) ((1152921503533105152L & longVolatile) >> 30)) & i2;
-                int i4 = i2 & i;
-                if (i3 == i4) {
-                    break;
-                }
-                AtomicReferenceArray atomicReferenceArray = uk6Var.d;
-                Object obj = atomicReferenceArray.get(i4);
-                boolean z = uk6Var.b;
-                if (obj == null) {
-                    if (z) {
-                        break;
-                    }
-                } else {
-                    if (obj instanceof tk6) {
-                        break;
-                    }
-                    long j2 = (i + 1) & 1073741823;
-                    if (unsafe.compareAndSwapLong(uk6Var, j, longVolatile, (longVolatile & (-1073741824)) | j2)) {
-                        atomicReferenceArray.set(i4, null);
-                        return obj;
-                    }
-                    uk6Var = this;
-                    if (z) {
-                        while (true) {
-                            Unsafe unsafe2 = ny.a;
-                            long j3 = g;
-                            long longVolatile2 = unsafe2.getLongVolatile(uk6Var, j3);
-                            int i5 = (int) (longVolatile2 & 1073741823);
-                            if ((longVolatile2 & 1152921504606846976L) != 0) {
-                                uk6Var = uk6Var.c();
-                            } else {
-                                if (unsafe2.compareAndSwapLong(uk6Var, j3, longVolatile2, (longVolatile2 & (-1073741824)) | j2)) {
-                                    uk6Var.d.set(i5 & uk6Var.c, null);
-                                    uk6Var = null;
-                                } else {
-                                    continue;
-                                }
-                            }
-                            if (uk6Var == null) {
-                                return obj;
-                            }
-                        }
-                    }
-                }
-            } else {
-                return e;
-            }
+                ex7.e().k(ex7.M4, new Object[0]);
+                break;
         }
     }
 }

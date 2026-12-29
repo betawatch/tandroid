@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.CheckBox;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class w extends FrameLayout {
     public final /* synthetic */ PhotoViewer a;
@@ -67,8 +67,8 @@ public final class w extends FrameLayout {
             photoViewer.y(true);
             return false;
         }
-        if (my2.e().E) {
-            my2.e().c();
+        if (oy2.e().E) {
+            oy2.e().c();
             return false;
         }
         PhotoViewer.s0().A(true, false);
@@ -92,8 +92,8 @@ public final class w extends FrameLayout {
                     if (actionMasked != 5) {
                     }
                 }
-                xa7 xa7Var = photoViewer.V4;
-                if (xa7Var == null || !xa7Var.D4()) {
+                dc7 dc7Var = photoViewer.V4;
+                if (dc7Var == null || !dc7Var.E4()) {
                     photoViewer.B1();
                 }
             }
@@ -104,7 +104,7 @@ public final class w extends FrameLayout {
 
     @Override // android.view.View
     public final void draw(Canvas canvas) {
-        Drawable[] drawableArr = PhotoViewer.i9;
+        Drawable[] drawableArr = PhotoViewer.m9;
         super.draw(canvas);
     }
 
@@ -148,8 +148,8 @@ public final class w extends FrameLayout {
         Canvas canvas2;
         PhotoViewer photoViewer = this.a;
         Paint paint = photoViewer.Q0;
-        ak8 ak8Var = photoViewer.u5;
-        if (ak8Var != null && ak8Var.getVisibility() == 0) {
+        sl8 sl8Var = photoViewer.u5;
+        if (sl8Var != null && sl8Var.getVisibility() == 0) {
             View view = (View) photoViewer.u5.getParent();
             float min = Math.min(photoViewer.u5.getAlpha(), view != null ? view.getAlpha() : 1.0f);
             if (min > 0.0f) {
@@ -188,11 +188,11 @@ public final class w extends FrameLayout {
                 photoViewer.c6 = A1;
                 photoViewer.Z5 = 0.0f;
                 photoViewer.a6 = 0.0f;
-                photoViewer.J2(A1);
+                photoViewer.K2(A1);
             }
             CheckBox checkBox = photoViewer.R0;
             if (checkBox != null) {
-                checkBox.post(new hh8(this, (byte) 13));
+                checkBox.post(new zh8(this, (byte) 15));
             }
         }
         if (photoViewer.W5) {

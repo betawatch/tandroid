@@ -1,52 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class fr1 extends m8 {
-    public final /* synthetic */ vc9 p;
-    public final /* synthetic */ yv1 q;
+public final class fr1 implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final int[] b;
+    public final /* synthetic */ Rect c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fr1(yv1 yv1Var, xg1 xg1Var, vc9 vc9Var) {
-        super(xg1Var, -2, -2);
-        this.q = yv1Var;
-        this.p = vc9Var;
+    public fr1(og5 og5Var, Rect rect) {
+        this.a = (byte) 1;
+        this.d = og5Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 
-    @Override // m8
-    public final void d(boolean z) {
-        super.d(z);
-        vc9 vc9Var = this.p;
-        if (vc9Var != null) {
-            vc9Var.a(z);
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        vf5 vf5Var;
+        byte b = this.a;
+        Object obj = this.d;
+        int[] iArr = this.b;
+        Rect rect = this.c;
+        switch (b) {
+            case 0:
+                yv1 yv1Var = (yv1) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4) {
+                        yv1Var.T5(true);
+                        break;
+                    }
+                } else {
+                    m8 m8Var = yv1Var.p9;
+                    if (m8Var != null && m8Var.isShowing()) {
+                        View contentView = yv1Var.p9.getContentView();
+                        contentView.getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            yv1Var.T5(true);
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                og5 og5Var = (og5) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4 && (vf5Var = og5Var.T4) != null && vf5Var.isShowing()) {
+                        og5Var.T4.dismiss();
+                        break;
+                    }
+                } else {
+                    vf5 vf5Var2 = og5Var.T4;
+                    if (vf5Var2 != null && vf5Var2.isShowing()) {
+                        View contentView2 = og5Var.T4.getContentView();
+                        contentView2.getLocationInWindow(iArr);
+                        int i2 = iArr[0];
+                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            og5Var.T4.dismiss();
+                            break;
+                        }
+                    }
+                }
+                break;
         }
+        return false;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        yv1 yv1Var = this.q;
-        if (yv1Var.p9 == this) {
-            n41 n41Var = n41.x;
-            n41 n41Var2 = yv1Var.G1;
-            if (n41Var == n41Var2 && n41Var2 != null) {
-                n41Var2.b();
-                yv1Var.G1 = null;
-            }
-            yv1Var.p9 = null;
-            yv1Var.u9 = null;
-            yv1Var.t9 = null;
-            yv1Var.G0.R = true;
-            if (yv1Var.q9) {
-                yv1Var.F6(false, true, 0.0f);
-            } else {
-                yv1Var.q9 = true;
-            }
-            rs1 rs1Var = yv1Var.e0;
-            if (rs1Var == null || rs1Var.getEditField() == null) {
-                return;
-            }
-            yv1Var.e0.getEditField().setAllowDrawCursor(true);
-        }
+    public fr1(yv1 yv1Var, Rect rect) {
+        this.a = (byte) 0;
+        this.d = yv1Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 }

@@ -1,17 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class f69 {
-    public final yy3 a;
-    public final aoe b;
-    public final of1 c = new of1(64, new byte[64]);
-    public boolean d;
-    public boolean e;
-    public boolean f;
+public final /* synthetic */ class f69 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l69 b;
 
-    public f69(yy3 yy3Var, aoe aoeVar) {
-        this.a = yy3Var;
-        this.b = aoeVar;
+    public /* synthetic */ f69(l69 l69Var, byte b) {
+        this.a = b;
+        this.b = l69Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l69 l69Var = this.b;
+        switch (b) {
+            case 0:
+                l69Var.h0 = true;
+                break;
+            case 1:
+                l69Var.w();
+                break;
+            default:
+                if (!l69Var.n0) {
+                    l17 l17Var = l69Var.M;
+                    l17Var.getClass();
+                    l17Var.p(l69Var);
+                    break;
+                }
+                break;
+        }
     }
 }

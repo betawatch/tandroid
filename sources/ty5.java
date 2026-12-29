@@ -1,25 +1,19 @@
 // default package
 
-import java.util.concurrent.locks.AbstractOwnableSynchronizer;
+import android.os.IInterface;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ty5 extends AbstractOwnableSynchronizer implements Runnable {
-    public final k1f a;
+public final class ty5 extends h5g implements IInterface {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    public ty5(k1f k1fVar) {
-        this.a = k1fVar;
-    }
-
-    public final void a(Thread thread) {
-        setExclusiveOwnerThread(thread);
-    }
-
-    public final String toString() {
-        return this.a.toString();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ty5(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 7, false);
+        this.b = b;
+        this.c = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.identitycredentials.internal.IIdentityCredentialCallbacks");
     }
 }

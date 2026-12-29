@@ -1,20 +1,57 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class f2f extends q2f {
-    public final /* synthetic */ TwoStepVerificationActivity k0;
+public final class f2f extends ClickableSpan {
+    public static final /* synthetic */ int c = 0;
+    public final CharacterStyle a;
+    public final /* synthetic */ h2f b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f2f(TwoStepVerificationActivity twoStepVerificationActivity, int i, p3d p3dVar) {
-        super(i, 4, p3dVar);
-        this.k0 = twoStepVerificationActivity;
+    public f2f(h2f h2fVar, CharacterStyle characterStyle) {
+        this.b = h2fVar;
+        this.a = characterStyle;
     }
 
-    @Override // q2f
-    public final void J0() {
-        this.k0.M = true;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        String url;
+        CharacterStyle characterStyle = this.a;
+        boolean z = characterStyle instanceof y6f;
+        h2f h2fVar = this.b;
+        if (z) {
+            h2fVar.C0((y6f) characterStyle);
+            return;
+        }
+        if (h2fVar.L1 == null || (!(characterStyle instanceof ht4) && ((url = ((URLSpan) characterStyle).getURL()) == null || !(url.startsWith("tel:") || url.startsWith("card:") || url.startsWith("tonaddress:"))))) {
+            h2fVar.K0((URLSpan) characterStyle, view);
+            return;
+        }
+        v1f v1fVar = h2fVar.V1;
+        if (v1fVar == null) {
+            e eVar = h2fVar.L1;
+            v1fVar = new v1f(h2fVar, eVar, eVar.getResourceProvider(), new tlb(h2fVar, (byte) 15));
+            h2fVar.V1 = v1fVar;
+        }
+        v1fVar.i(h2fVar.y1, h2fVar.X1, h2fVar.Y1, characterStyle);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        CharacterStyle characterStyle = this.a;
+        if (characterStyle instanceof y6f) {
+            return;
+        }
+        int min = Math.min(textPaint.getAlpha(), (textPaint.getColor() >> 24) & ex7.d4);
+        characterStyle.updateDrawState(textPaint);
+        textPaint.setUnderlineText(false);
+        textPaint.setColor(yle.u0(yle.Rc, this.b.K0));
+        textPaint.setAlpha(min);
     }
 }

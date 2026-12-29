@@ -1,19 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class nlg implements mz7 {
-    public static final nlg a = new nlg();
+import android.os.Parcel;
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nlg {
+    public byte a;
+    public Object b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ nlg(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final String a(bdi bdiVar) {
+        log logVar = (log) this.b;
+        byte b = this.a;
+        try {
+            if (logVar.E == null) {
+                throw null;
+            }
+            cgg cggVar = logVar.E;
+            String packageName = logVar.C.getPackageName();
+            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
+            vng vngVar = new vng(bdiVar);
+            gfg gfgVar = (gfg) cggVar;
+            Parcel X = gfgVar.X();
+            X.writeString(packageName);
+            X.writeString(str);
+            int i = efg.a;
+            X.writeStrongBinder(vngVar);
+            try {
+                gfgVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
+            } catch (Throwable th) {
+                X.recycle();
+                throw th;
+            }
+        } catch (Exception e) {
+            logVar.E(95, 28, qpg.p);
+            xmg.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            bdiVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
-        throw null;
     }
 }

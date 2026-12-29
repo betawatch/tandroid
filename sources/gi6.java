@@ -1,21 +1,11 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class gi6 {
-    public boolean a;
-    public long b;
-    public int c;
-    public int d;
-    public ArrayList e;
+public interface gi6 {
+    void a(ii6 ii6Var);
 
-    public final void a() {
-        ArrayList arrayList = this.e;
-        this.e = new ArrayList();
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((Runnable) arrayList.get(i)).run();
-        }
-    }
+    void b(TLRPC.TL_textWithEntities tL_textWithEntities);
 }

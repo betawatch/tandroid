@@ -2,44 +2,36 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class w2b extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y2b b;
+    public final /* synthetic */ f18 b;
+    public final /* synthetic */ v4b c;
 
-    public /* synthetic */ w2b(y2b y2bVar, byte b) {
-        this.a = b;
-        this.b = y2bVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public w2b(v4b v4bVar, int i, f18 f18Var) {
+        this.c = v4bVar;
+        this.a = i;
+        this.b = f18Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
+        v4b v4bVar = this.c;
+        v4bVar.O1();
+        e3b e3bVar = v4bVar.a2;
         byte b = this.a;
-        y2b y2bVar = this.b;
-        switch (b) {
-            case 0:
-                y2bVar.o0 = false;
-                break;
-            case 1:
-                y2bVar.o0 = false;
-                break;
-            case 2:
-                y2bVar.T.setVisibility(4);
-                break;
-            case 3:
-                y2bVar.D0 = y2bVar.C0;
-                y2bVar.d(y2bVar.f0);
-                break;
-            default:
-                y2bVar.E0 = 1.0f;
-                FrameLayout frameLayout = y2bVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(y2bVar.E0);
-                y2bVar.invalidate();
-                break;
+        e3bVar.setVisibility(b == 0 ? 0 : 8);
+        v4bVar.p2.setVisibility(b == 1 ? 0 : 8);
+        v4bVar.y2.setVisibility(b == 2 ? 0 : 8);
+        v4bVar.A2.setVisibility(b == 3 ? 0 : 8);
+        v4bVar.F2();
+        v4bVar.d3 = null;
+        f18 f18Var = this.b;
+        if (f18Var != null) {
+            f18Var.run();
         }
     }
 }

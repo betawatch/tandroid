@@ -1,39 +1,38 @@
 // default package
 
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.List;
+import android.app.Activity;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class slf {
-    public static final av5 a = new av5(new int[]{0, 2, 1}, 3);
-    public static final av5 b = new av5(new int[]{0, 2, 1, 3, 4}, 5);
-    public static final av5 c = new av5(new int[]{0, 2, 1, 5, 3, 4}, 6);
-    public static final av5 d = av5.c(2, 1, 6, 5, 3, 4);
-    public static final av5 e = av5.c(2, 1, 7, 5, 6, 3, 4);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class slf extends b36 {
+    public final /* synthetic */ k2d l1;
+    public final /* synthetic */ bxb m1;
+    public final /* synthetic */ String n1;
+    public final /* synthetic */ g8c o1;
+    public final /* synthetic */ boolean p1;
+    public final /* synthetic */ boolean q1;
+    public final /* synthetic */ Activity r1;
+    public final /* synthetic */ e s1;
+    public final /* synthetic */ j5 t1;
 
-    public static jm7 a(List list) {
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list.size(); i++) {
-            String str = (String) list.get(i);
-            String str2 = t7f.a;
-            String[] split = str.split("=", 2);
-            if (split.length != 2) {
-                cdg.g("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
-            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
-                try {
-                    arrayList.add(bm8.d(new z68(Base64.decode(split[1], 0))));
-                } catch (RuntimeException e2) {
-                    cdg.h("VorbisUtil", "Failed to parse vorbis picture", e2);
-                }
-            } else {
-                arrayList.add(new olf(split[0], split[1]));
-            }
-        }
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        return new jm7(arrayList);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public slf(Context context, bxb bxbVar, k2d k2dVar, bxb bxbVar2, String str, g8c g8cVar, boolean z, boolean z2, Activity activity, e eVar, j5 j5Var) {
+        super(context, bxbVar);
+        this.l1 = k2dVar;
+        this.m1 = bxbVar2;
+        this.n1 = str;
+        this.o1 = g8cVar;
+        this.p1 = z;
+        this.q1 = z2;
+        this.r1 = activity;
+        this.s1 = eVar;
+        this.t1 = j5Var;
+    }
+
+    @Override // b36
+    public final void z0() {
+        ulf.b(this.l1, this.m1, this.n1, this.o1, true, this.p1, this.q1, false, this.r1, this.s1, this.t1, false, false, false);
     }
 }

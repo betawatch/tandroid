@@ -1,31 +1,40 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qh5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ ph5 a;
-    public final /* synthetic */ ie b;
-    public final /* synthetic */ WindowManager c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ s91 e;
-    public final /* synthetic */ rh5 f;
+public final class qh5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ th5 b;
 
-    public qh5(rh5 rh5Var, ph5 ph5Var, ie ieVar, WindowManager windowManager, FrameLayout frameLayout, s91 s91Var) {
-        this.f = rh5Var;
-        this.a = ph5Var;
-        this.b = ieVar;
-        this.c = windowManager;
-        this.d = frameLayout;
-        this.e = s91Var;
+    public /* synthetic */ qh5(th5 th5Var, byte b) {
+        this.a = b;
+        this.b = th5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        yv7.f(this.f.h).d(new i35((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (Object) this.e, (byte) 8));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        th5 th5Var = this.b;
+        switch (b) {
+            case 0:
+                th5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                th5Var.i();
+                rh5 rh5Var = th5Var.a;
+                if (rh5Var.getParent() != null) {
+                    th5Var.n.updateViewLayout(rh5Var, th5Var.s);
+                    break;
+                }
+                break;
+            default:
+                th5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rh5 rh5Var2 = th5Var.a;
+                if (rh5Var2.getParent() != null) {
+                    th5Var.n.updateViewLayout(rh5Var2, th5Var.s);
+                    break;
+                }
+                break;
+        }
     }
 }

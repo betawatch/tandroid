@@ -1,43 +1,18 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
+import android.content.Context;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class k81 extends View implements tie {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public sn d;
+public final class k81 extends h81 {
+    public final /* synthetic */ t81 d;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = nm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, nm.M(3.0f), nm.M(3.0f), this.b);
-        rectF.set(0.0f, 0.0f, this.d.f(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, nm.M(3.0f), nm.M(3.0f), this.a);
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        try {
-            Paint paint = this.a;
-            int i = aje.H6;
-            paint.setColor(aje.v0(null, i, false));
-            this.b.setColor(aje.q1(0.2f, aje.v0(null, i, false)));
-            invalidate();
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k81(t81 t81Var, Context context) {
+        super(context);
+        this.d = t81Var;
+        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = nm.M(5.0f);
+        this.a.setOnClickListener(new j1(this, (byte) 29));
     }
 }

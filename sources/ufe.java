@@ -1,54 +1,63 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.CheckBoxSquare;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ufe extends FrameLayout {
-    public TextView a;
-    public CheckBoxSquare b;
-    public boolean c;
+public final class ufe extends c5b {
+    public Paint[] r;
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ boolean w;
 
-    public final void a(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public ufe(Context context, int i, int i2) {
+        super(context);
+        this.s = i;
+        this.w = i2;
+        c();
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c) {
-            canvas.drawLine(ki6.a0 ? 0.0f : nm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? nm.M(20.0f) : 0), getMeasuredHeight() - 1, aje.h0);
+    @Override // c5b
+    public final void a() {
+        b5b b5bVar = new b5b(this.s);
+        this.a = b5bVar;
+        b5bVar.N = ex7.q1;
+        int i = 0;
+        b5bVar.L = false;
+        b5bVar.G = false;
+        b5bVar.J = true;
+        b5bVar.H = true;
+        b5bVar.I = false;
+        b5bVar.m = true;
+        b5bVar.h = true;
+        if (this.w) {
+            b5bVar.k = nm.M(24.0f);
+        }
+        this.r = new Paint[20];
+        while (true) {
+            Paint[] paintArr = this.r;
+            if (i >= paintArr.length) {
+                b5b b5bVar2 = this.a;
+                b5bVar2.l = new y22(this, (byte) 11);
+                b5bVar2.r = (byte) 17;
+                b5bVar2.s = (byte) 18;
+                b5bVar2.t = (byte) 19;
+                b5bVar2.P = yle.A6;
+                b5bVar2.c();
+                return;
+            }
+            paintArr[i] = new Paint(1);
+            this.r[i].setColorFilter(new PorterDuffColorFilter(so2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
+            i++;
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.h);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setChecked(boolean z) {
-        this.b.a(z, true);
+    @Override // c5b
+    public final int getStarsRectWidth() {
+        return getMeasuredWidth();
     }
 }

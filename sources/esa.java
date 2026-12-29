@@ -1,85 +1,128 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Random;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class esa {
-    public final Random a;
-    public final int[] b;
-    public final int[] c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public abstract class esa extends kra {
+    public TextPaint n3;
+    public StaticLayout o3;
+    public float p3;
+    public float q3;
+    public fs6 r3;
+    public vd5 s3;
+    public zd5 t3;
 
-    public esa(int[] iArr, Random random) {
-        this.b = iArr;
-        this.a = random;
-        this.c = new int[iArr.length];
-        for (int i = 0; i < iArr.length; i++) {
-            this.c[iArr[i]] = i;
-        }
-    }
-
-    public final esa a() {
-        return new esa(new Random(this.a.nextLong()));
-    }
-
-    public final esa b(int i, int i2) {
-        int[] iArr;
-        Random random;
-        int[] iArr2 = new int[i2];
-        int[] iArr3 = new int[i2];
-        int i3 = 0;
-        while (true) {
-            iArr = this.b;
-            random = this.a;
-            if (i3 >= i2) {
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void J1(View view) {
+        if (view instanceof sd5) {
+            vd5 vd5Var = this.s3;
+            if (vd5Var == null || !vd5Var.g()) {
+                ((sd5) view).a(1.0f, 1.0f);
+            } else if (view.getWidth() > 0) {
+                ((sd5) view).a(this.s3.c.B / view.getWidth(), 1.0f);
             }
-            iArr2[i3] = random.nextInt(iArr.length + 1);
-            int i4 = i3 + 1;
-            int nextInt = random.nextInt(i4);
-            iArr3[i3] = iArr3[nextInt];
-            iArr3[nextInt] = i3 + i;
-            i3 = i4;
         }
-        Arrays.sort(iArr2);
-        int[] iArr4 = new int[iArr.length + i2];
-        int i5 = 0;
-        int i6 = 0;
-        for (int i7 = 0; i7 < iArr.length + i2; i7++) {
-            if (i5 >= i2 || i6 != iArr2[i5]) {
-                int i8 = i6 + 1;
-                int i9 = iArr[i6];
-                iArr4[i7] = i9;
-                if (i9 >= i) {
-                    iArr4[i7] = i9 + i2;
+    }
+
+    public final void K1() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            J1(getChildAt(i));
+        }
+    }
+
+    @Override // ch9
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        vd5 vd5Var = this.s3;
+        if (vd5Var == null || !vd5Var.g()) {
+            super.Q0(canvas, rectF, j);
+            return;
+        }
+        int itemDecorationCount = getItemDecorationCount();
+        for (int i = 0; i < itemDecorationCount; i++) {
+            Object b0 = b0(i);
+            if (b0 instanceof np5) {
+                ((np5) b0).e(canvas, rectF);
+            }
+        }
+        this.t3.a(canvas, rectF, j);
+    }
+
+    @Override // ch9, np5
+    public final void a(epb epbVar, RectF rectF) {
+        vd5 vd5Var = this.s3;
+        if (vd5Var == null || !vd5Var.g()) {
+            super.a(epbVar, rectF);
+        } else {
+            epbVar.b = true;
+        }
+    }
+
+    @Override // ch9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        SparseArray<Float> messageAlphaEnter = getMessageAlphaEnter();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            int S = nsa.S(childAt);
+            float f = 1.0f;
+            if (S != 0 && messageAlphaEnter != null && messageAlphaEnter.get(S, null) != null) {
+                f = messageAlphaEnter.get(S, Float.valueOf(1.0f)).floatValue();
+            }
+            if (childAt instanceof qsa) {
+                qsa qsaVar = (qsa) childAt;
+                I1(qsaVar);
+                if (qsaVar.w != f) {
+                    qsaVar.w = f;
+                    qsaVar.invalidate();
                 }
-                i6 = i8;
-            } else {
-                iArr4[i7] = iArr3[i5];
-                i5++;
+            } else if (childAt instanceof cpa) {
+                ((cpa) childAt).setEnterAnimationAlpha(f);
+            } else if (childAt instanceof yoa) {
+                ((yoa) childAt).setEnterAnimationAlpha(f);
             }
         }
-        return new esa(iArr4, new Random(random.nextLong()));
-    }
-
-    public final int c() {
-        return this.b.length;
-    }
-
-    public final int d(int i) {
-        int i2 = this.c[i] - 1;
-        if (i2 >= 0) {
-            return this.b[i2];
+        super.dispatchDraw(canvas);
+        zd5 zd5Var = this.t3;
+        if (zd5Var != null) {
+            zd5Var.a(canvas, null, getDrawingTime());
         }
-        return -1;
     }
 
-    public esa() {
-        this(new Random());
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        zd5 zd5Var = this.t3;
+        if (zd5Var == null || zd5Var.d || !zd5Var.b.g() || !(view.getLayoutParams() instanceof oh9)) {
+            return super.drawChild(canvas, view, j);
+        }
+        return false;
     }
 
-    public esa(Random random) {
-        this(new int[0], random);
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
+    }
+
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView
+    public final void k0(View view) {
+        super.k0(view);
+        J1(view);
+    }
+
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        vd5 vd5Var = this.s3;
+        if (vd5Var != null) {
+            vd5Var.i();
+        }
+        K1();
+    }
+
+    public void I1(qsa qsaVar) {
     }
 }

@@ -1,79 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.ViewConfiguration;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class fd6 extends hua {
-    public final hd6 R0;
-    public final Paint S0;
-    public ld6 T0;
+public final class fd6 extends TLObject {
+    public static final /* synthetic */ int j = 0;
+    public int a;
+    public String b;
+    public String c;
+    public d5d d;
+    public boolean e;
+    public boolean f = true;
+    public int i;
 
-    public fd6(Context context) {
-        super(context);
-        this.R0 = new hd6(this);
-        this.S0 = new Paint(1);
-    }
-
-    private int getLinkColor() {
-        return ro2.p(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
-    }
-
-    @Override // hua, android.view.View
-    public void onDraw(Canvas canvas) {
-        if (isClickable()) {
-            RectF rectF = nm.P;
-            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
-            int linkColor = getLinkColor();
-            Paint paint = this.S0;
-            paint.setColor(linkColor);
-            canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), paint);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.a = readInt32;
+        this.e = (readInt32 & 8) != 0;
+        this.f = (readInt32 & 16) != 0;
+        this.c = inputSerializedData.readString(z);
+        if ((this.a & 1) != 0) {
+            this.d = d5d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        super.onDraw(canvas);
-        if (isClickable() && this.R0.g(canvas)) {
-            invalidate();
+        if ((this.a & 2) != 0) {
+            this.b = inputSerializedData.readString(z);
+        }
+        if ((this.a & 4) != 0) {
+            this.i = inputSerializedData.readInt32(z);
         }
     }
 
-    @Override // hua, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (!isClickable()) {
-            return super.onTouchEvent(motionEvent);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-625858389);
+        d5d d5dVar = this.d;
+        int i = this.a;
+        this.a = d5dVar != null ? i | 1 : i & (-2);
+        boolean isEmpty = TextUtils.isEmpty(this.b);
+        int i2 = this.a;
+        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
+        this.a = i3;
+        int i4 = this.e ? i3 | 8 : i3 & (-9);
+        this.a = i4;
+        int i5 = this.f ? i4 | 16 : i4 & (-17);
+        this.a = i5;
+        outputSerializedData.writeInt32(i5);
+        outputSerializedData.writeString(this.c);
+        if ((this.a & 1) != 0) {
+            this.d.serializeToStream(outputSerializedData);
         }
-        hd6 hd6Var = this.R0;
-        if (hd6Var != null) {
-            if (motionEvent.getAction() == 0) {
-                ld6 ld6Var = new ld6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
-                ld6Var.d(getLinkColor());
-                this.T0 = ld6Var;
-                hd6Var.a(ld6Var, null);
-                ad6 b = this.T0.b();
-                b.e(null, 0, 0.0f, 0.0f);
-                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
-                nm.i3(new j66(this, ld6Var, (byte) 16), ViewConfiguration.getLongPressTimeout());
-                return true;
-            }
-            if (motionEvent.getAction() == 1) {
-                hd6Var.e(true);
-                if (this.T0 != null) {
-                    performClick();
-                }
-                this.T0 = null;
-                return true;
-            }
-            if (motionEvent.getAction() == 3) {
-                hd6Var.e(true);
-                this.T0 = null;
-                return true;
-            }
+        if ((this.a & 2) != 0) {
+            outputSerializedData.writeString(this.b);
         }
-        return this.T0 != null || super.onTouchEvent(motionEvent);
+        if ((this.a & 4) != 0) {
+            outputSerializedData.writeInt32(this.i);
+        }
     }
 }

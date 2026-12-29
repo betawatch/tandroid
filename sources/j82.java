@@ -1,58 +1,77 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
+import android.R;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class j82 implements TextWatcher {
-    public final /* synthetic */ i82 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ m82 c;
+public final class j82 extends ds8 {
+    public final /* synthetic */ int J;
+    public final /* synthetic */ n82 K;
 
-    public j82(m82 m82Var, i82 i82Var, int i) {
-        this.c = m82Var;
-        this.a = i82Var;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j82(n82 n82Var, Context context, int i, ule uleVar, int i2) {
+        super(context, i, null, uleVar);
+        this.K = n82Var;
+        this.J = i2;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        o82 o82Var = (o82) this.c.e;
-        i82 i82Var = this.a;
-        if (i82Var.getTag() != null) {
-            return;
-        }
-        int i = this.b;
-        int i2 = i == 11 ? o82Var.C0 : o82Var.B0;
-        kg9 N = o82Var.O.N(i2);
-        if (N != null && o82Var.R != null) {
-            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                editable.removeSpan(imageSpan);
+    @Override // ds8
+    public final void h(p00 p00Var, ActionMode actionMode) {
+        p82 p82Var = (p82) this.K.e;
+        if (!p82Var.M && this.J == 11 && p00Var.isFocused() && p00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                yv1.M6(menu, ((yv1) p82Var.d.n1).h, false, true, true, true);
             }
-            nz3.l(editable, i82Var.getEditField().getPaint().getFontMetricsInt(), false);
-            o82Var.R.setDirection(1);
-            o82Var.R.setDelegate(i82Var);
-            o82Var.R.setTranslationY(N.a.getY());
-            o82Var.R.e();
         }
-        if (i == 11) {
-            o82Var.g0 = editable;
-        } else {
-            o82Var.f0 = editable;
-        }
-        if (N != null) {
-            o82Var.x0(i2, N.a);
-        }
-        o82Var.i0();
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // ds8
+    public final void j(boolean z) {
+        p82 p82Var = (p82) this.K.e;
+        i63 i63Var = p82.H1;
+        p82Var.q0(this, z);
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // ds8
+    public final void k(ds8 ds8Var) {
+        p82 p82Var = (p82) this.K.e;
+        i63 i63Var = p82.H1;
+        p82Var.r0(ds8Var);
+    }
+
+    @Override // ds8
+    public final void l(p00 p00Var) {
+        ((p82) this.K.e).d.A0(p00Var, true);
+    }
+
+    @Override // ds8
+    public final boolean m(ArrayList arrayList) {
+        p82 p82Var = (p82) this.K.e;
+        if (arrayList.isEmpty()) {
+            return false;
+        }
+        p00 p00Var = this.d;
+        p00Var.getText().replace(p00Var.getSelectionStart(), p00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+        int i = 0;
+        while (!arrayList.isEmpty() && i < p82Var.b0) {
+            for (int length = p82Var.c0.length - 1; length > i; length--) {
+                CharSequence[] charSequenceArr = p82Var.c0;
+                charSequenceArr[length] = charSequenceArr[length - 1];
+            }
+            p82Var.c0[i] = (CharSequence) arrayList.remove(0);
+            p82Var.e0++;
+            i++;
+        }
+        i63 i63Var = p82.H1;
+        p82Var.C0();
+        p82Var.z0 = (p82Var.I0 + i) - 1;
+        p82Var.O.setItemAnimator(p82Var.P);
+        p82Var.N.f();
+        return true;
     }
 }

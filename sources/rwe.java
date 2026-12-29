@@ -1,38 +1,36 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class rwe {
-    public final int a;
-    public final dt4 b;
-    public boolean i;
-    public byte[] j;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayDeque f = new ArrayDeque();
-    public final ArrayDeque g = new ArrayDeque();
-    public final HashMap h = new HashMap();
-    public long k = -9223372036854775807L;
+public final class rwe implements RequestDelegate {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ wwe c;
 
-    public rwe(int i, dt4 dt4Var) {
-        this.a = i;
-        this.b = dt4Var;
+    public rwe(wwe wweVar, long j, int i) {
+        this.c = wweVar;
+        this.a = j;
+        this.b = i;
     }
 
-    public final int a() {
-        dt4 dt4Var = this.b;
-        if (!sm7.i(dt4Var.t)) {
-            return 90000;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            qcd qcdVar = (qcd) tLObject;
+            wwe wweVar = this.c;
+            mk7 messagesController = wweVar.getMessagesController();
+            int i = qcdVar.pts;
+            int i2 = qcdVar.pts_count;
+            long j = this.a;
+            messagesController.a4(i, i2, j);
+            int i3 = qcdVar.offset;
+            if (i3 > 0) {
+                wweVar.d(this.b, i3, j);
+            }
         }
-        int i = dt4Var.P;
-        if (i != -1) {
-            return i;
-        }
-        return 48000;
     }
 }

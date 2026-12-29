@@ -1,85 +1,56 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class sla extends kf9 {
-    public final /* synthetic */ byte i3;
-    public final /* synthetic */ rma j3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sla(rma rmaVar, Context context, wie wieVar, byte b) {
-        super(context, wieVar);
-        this.i3 = b;
-        this.j3 = rmaVar;
+public final class sla extends u6f {
+    static {
+        u6f.h(new sla());
     }
 
-    @Override // kf9
-    public final boolean L0(float f) {
-        byte b = this.i3;
-        float f2 = 58.0f;
-        rma rmaVar = this.j3;
-        switch (b) {
-            case 0:
-                if (rmaVar.b2 && rmaVar.i2[1] != null) {
-                    f2 = 111.0f;
-                }
-                if (f >= nm.M(f2) + rmaVar.A2.b) {
-                    break;
-                }
-                break;
-            default:
-                if (rmaVar.b2 && rmaVar.i2[1] != null) {
-                    f2 = 111.0f;
-                }
-                if (f >= nm.M(f2) + rmaVar.A2.b) {
-                    break;
-                }
-                break;
-        }
-        return true;
+    public static v6f i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
+        v6f M = v6f.M(sla.class);
+        M.m = str;
+        M.n = charSequence;
+        M.o = str2;
+        M.E = onClickListener;
+        M.p = charSequence2;
+        M.F = onClickListener2;
+        return M;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        byte b = this.i3;
-        float f = 58.0f;
-        rma rmaVar = this.j3;
-        switch (b) {
-            case 0:
-                kf9 kf9Var = rmaVar.y1;
-                if (kf9Var.getVisibility() != 8) {
-                    canvas.save();
-                    int i = rmaVar.j2;
-                    if (rmaVar.b2 && rmaVar.i2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, nm.M(f) + i, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (kf9Var.getVisibility() != 8) {
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                kf9 kf9Var2 = rmaVar.y1;
-                if (kf9Var2.getVisibility() != 8) {
-                    canvas.save();
-                    int i2 = rmaVar.j2;
-                    if (rmaVar.b2 && rmaVar.i2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, nm.M(f) + i2, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (kf9Var2.getVisibility() != 8) {
-                    canvas.restore();
-                    break;
-                }
-                break;
-        }
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        tla tlaVar = (tla) view;
+        CharSequence charSequence = v6fVar.m;
+        CharSequence charSequence2 = v6fVar.n;
+        CharSequence charSequence3 = v6fVar.o;
+        View.OnClickListener onClickListener = v6fVar.E;
+        CharSequence charSequence4 = v6fVar.p;
+        View.OnClickListener onClickListener2 = v6fVar.F;
+        w61 w61Var = tlaVar.e;
+        od6 od6Var = tlaVar.b;
+        od6Var.setText(oz3.m(charSequence, od6Var.getPaint().getFontMetricsInt(), false, null, 0));
+        od6 od6Var2 = tlaVar.c;
+        od6Var2.setText(oz3.m(charSequence2, od6Var2.getPaint().getFontMetricsInt(), false, null, 0));
+        w61 w61Var2 = tlaVar.d;
+        w61Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
+        w61Var2.setText(charSequence3);
+        w61Var2.setOnClickListener(onClickListener);
+        w61Var.setText(charSequence4);
+        w61Var.setOnClickListener(onClickListener2);
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new tla(context, uleVar);
+    }
+
+    @Override // u6f
+    public final boolean f() {
+        return false;
     }
 }

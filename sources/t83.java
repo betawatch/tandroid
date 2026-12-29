@@ -1,36 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class t83 {
-    public final s83 a;
-    public final s83 b;
-    public final double c;
+public enum t83 implements e08 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    c(2),
+    d(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF43(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF51(5);
 
-    public t83(s83 s83Var, s83 s83Var2, double d) {
-        this.a = s83Var;
-        this.b = s83Var2;
-        this.c = d;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    t83(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof t83)) {
-            return false;
-        }
-        t83 t83Var = (t83) obj;
-        return this.a == t83Var.a && this.b == t83Var.b && Double.compare(this.c, t83Var.c) == 0;
-    }
-
-    public final int hashCode() {
-        int hashCode = (this.b.hashCode() + (this.a.hashCode() * 31)) * 31;
-        long doubleToLongBits = Double.doubleToLongBits(this.c);
-        return hashCode + ((int) (doubleToLongBits ^ (doubleToLongBits >>> 32)));
-    }
-
-    public final String toString() {
-        return "DataCollectionStatus(performance=" + this.a + ", crashlytics=" + this.b + ", sessionSamplingRate=" + this.c + ')';
+    @Override // e08
+    public final int a() {
+        return this.a;
     }
 }

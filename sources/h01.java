@@ -5,7 +5,7 @@ import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class h01 {
     public long a;
@@ -45,10 +45,10 @@ public final class h01 {
         long j4;
         long j5;
         String str;
-        ti2 ti2Var;
+        ui2 ui2Var;
         long j6;
         RandomAccessFile randomAccessFile;
-        oh9 oh9Var;
+        gj9 gj9Var;
         int i;
         int i2;
         long length = file.length();
@@ -116,21 +116,21 @@ public final class h01 {
                 try {
                     str = d(randomAccessFile2, byteBuffer, length);
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
                 randomAccessFile2.close();
                 if (str != 0) {
                     try {
-                        ti2Var = ggg.a(str);
-                    } catch (c78 | NumberFormatException | XmlPullParserException unused) {
-                        cdg.g("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
+                        ui2Var = zjg.a(str);
+                    } catch (NumberFormatException | XmlPullParserException | u88 unused) {
+                        tgg.g("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
                     }
-                    if (j5 <= j4 && ti2Var != 0) {
-                        oh9Var = (oh9) ti2Var.c;
-                        for (i = 0; i < oh9Var.d; i++) {
-                            xn7 xn7Var = (xn7) oh9Var.get(i);
-                            if ("MotionPhoto".equalsIgnoreCase(xn7Var.b)) {
-                                long j10 = xn7Var.c;
+                    if (j5 <= j4 && ui2Var != 0) {
+                        gj9Var = (gj9) ui2Var.c;
+                        for (i = 0; i < gj9Var.d; i++) {
+                            cp7 cp7Var = (cp7) gj9Var.get(i);
+                            if ("MotionPhoto".equalsIgnoreCase(cp7Var.b)) {
+                                long j10 = cp7Var.c;
                                 if (j10 > j4 && j10 < length) {
                                     j5 = length - j10;
                                 }
@@ -147,8 +147,8 @@ public final class h01 {
                         }
                     }
                     long j11 = j;
-                    if (ti2Var != 0) {
-                        long j12 = ti2Var.b;
+                    if (ui2Var != 0) {
+                        long j12 = ui2Var.b;
                         if (j12 >= j4) {
                             j6 = j12;
                             return new h01(j11, j6);
@@ -157,10 +157,10 @@ public final class h01 {
                     j6 = j4;
                     return new h01(j11, j6);
                 }
-                ti2Var = h01Var;
+                ui2Var = h01Var;
                 if (j5 <= j4) {
-                    oh9Var = (oh9) ti2Var.c;
-                    while (i < oh9Var.d) {
+                    gj9Var = (gj9) ui2Var.c;
+                    while (i < gj9Var.d) {
                     }
                 }
                 if (j5 > j4) {
@@ -171,7 +171,7 @@ public final class h01 {
                     randomAccessFile.close();
                 }
                 long j112 = j;
-                if (ti2Var != 0) {
+                if (ui2Var != 0) {
                 }
                 j6 = j4;
                 return new h01(j112, j6);
@@ -180,13 +180,13 @@ public final class h01 {
             randomAccessFile2.close();
             if (str != 0) {
             }
-            ti2Var = h01Var;
+            ui2Var = h01Var;
             if (j5 <= j4) {
             }
             if (j5 > j4) {
             }
             long j1122 = j;
-            if (ti2Var != 0) {
+            if (ui2Var != 0) {
             }
             j6 = j4;
             return new h01(j1122, j6);

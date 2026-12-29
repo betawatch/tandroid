@@ -1,16 +1,14 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class s9i {
-    public static /* synthetic */ boolean a(Unsafe unsafe, vdi vdiVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(vdiVar, j, obj, obj2)) {
-            if (unsafe.getObject(vdiVar, j) != obj && unsafe.getObject(vdiVar, j) != obj) {
-                return false;
-            }
-        }
-        return true;
+public final class s9i extends oki {
+    public final h9i d() {
+        return ((u9i) this.b).l();
+    }
+
+    public final void e(h9i h9iVar) {
+        c();
+        u9i.p((u9i) this.b, h9iVar);
     }
 }

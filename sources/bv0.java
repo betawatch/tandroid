@@ -6,7 +6,7 @@ import java.util.HashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class bv0 {
     public static volatile bv0[] m = new bv0[4];
@@ -53,19 +53,19 @@ public final class bv0 {
     }
 
     public final boolean a(long j) {
-        pqc pqcVar;
-        egd h = h(j, false);
-        return (h == null || (pqcVar = h.status) == null || (pqcVar.available_balance.amount <= 0 && pqcVar.overall_revenue.amount <= 0 && pqcVar.current_balance.amount <= 0)) ? false : true;
+        htc htcVar;
+        yid h = h(j, false);
+        return (h == null || (htcVar = h.status) == null || (htcVar.available_balance.amount <= 0 && htcVar.overall_revenue.amount <= 0 && htcVar.current_balance.amount <= 0)) ? false : true;
     }
 
     public final boolean b(long j) {
-        pqc pqcVar;
-        egd j2 = j(j, false);
-        return (j2 == null || (pqcVar = j2.status) == null || (pqcVar.current_balance.amount <= 0 && pqcVar.available_balance.amount <= 0 && pqcVar.overall_revenue.amount <= 0)) ? false : true;
+        htc htcVar;
+        yid j2 = j(j, false);
+        return (j2 == null || (htcVar = j2.status) == null || (htcVar.current_balance.amount <= 0 && htcVar.available_balance.amount <= 0 && htcVar.overall_revenue.amount <= 0)) ? false : true;
     }
 
     public final TL_stars.StarsAmount c(long j) {
-        egd h = h(j, false);
+        yid h = h(j, false);
         return h == null ? TL_stars.StarsAmount.ofStars(0L) : h.status.current_balance;
     }
 
@@ -95,67 +95,67 @@ public final class bv0 {
         return zu0Var2;
     }
 
-    public final void f(Context context, long j, long j2, d8f d8fVar) {
+    public final void f(Context context, long j, long j2, ubf ubfVar) {
         yu0 yu0Var = (yu0) this.g.get(Long.valueOf(j));
         byte b = 0;
         if (yu0Var != null) {
             ArrayList arrayList = yu0Var.e;
             for (int i = 0; i < arrayList.size(); i++) {
-                if (!((qxb) arrayList.get(i)).revoked && ((qxb) arrayList.get(i)).bot_id == j2) {
-                    d8fVar.a((qxb) arrayList.get(i));
+                if (!((yzb) arrayList.get(i)).revoked && ((yzb) arrayList.get(i)).bot_id == j2) {
+                    ubfVar.a((yzb) arrayList.get(i));
                     return;
                 }
             }
         }
         ze zeVar = new ze(3, null, context);
-        l5e l5eVar = new l5e();
+        i8e i8eVar = new i8e();
         int i2 = this.a;
-        l5eVar.peer = gj7.w1(i2).n1(j);
-        l5eVar.bot = gj7.w1(i2).s1(j2);
-        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(l5eVar, new wu0((Object) this, (Object) zeVar, j2, (Object) d8fVar, (byte) 0));
+        i8eVar.peer = mk7.w1(i2).n1(j);
+        i8eVar.bot = mk7.w1(i2).s1(j2);
+        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(i8eVar, new wu0((Object) this, (Object) zeVar, j2, (Object) ubfVar, (byte) 0));
         zeVar.m0 = true;
         zeVar.setOnCancelListener(new xu0(this, sendRequest, b));
         zeVar.r(200L);
     }
 
-    public final egd h(long j, boolean z) {
+    public final yid h(long j, boolean z) {
         Long l = (Long) this.b.get(Long.valueOf(j));
-        egd egdVar = (egd) this.c.get(Long.valueOf(j));
+        yid yidVar = (yid) this.c.get(Long.valueOf(j));
         if (l != null && System.currentTimeMillis() - l.longValue() <= 300000 && !z) {
-            return egdVar;
+            return yidVar;
         }
-        i6e i6eVar = new i6e();
-        i6eVar.dark = aje.I.o();
+        f9e f9eVar = new f9e();
+        f9eVar.dark = yle.I.o();
         int i = this.a;
-        i6eVar.peer = gj7.w1(i).n1(j);
-        ConnectionsManager.getInstance(i).sendRequest(i6eVar, new su0(this, j, (byte) 1));
-        return egdVar;
+        f9eVar.peer = mk7.w1(i).n1(j);
+        ConnectionsManager.getInstance(i).sendRequest(f9eVar, new su0(this, j, (byte) 1));
+        return yidVar;
     }
 
     public final long i(long j) {
-        pqc pqcVar;
+        htc htcVar;
         TL_stars.StarsAmount starsAmount;
-        egd j2 = j(j, false);
-        if (j2 == null || (pqcVar = j2.status) == null || (starsAmount = pqcVar.current_balance) == null) {
+        yid j2 = j(j, false);
+        if (j2 == null || (htcVar = j2.status) == null || (starsAmount = htcVar.current_balance) == null) {
             return 0L;
         }
         return starsAmount.amount;
     }
 
-    public final egd j(long j, boolean z) {
+    public final yid j(long j, boolean z) {
         Long l = (Long) this.d.get(Long.valueOf(j));
-        egd egdVar = (egd) this.e.get(Long.valueOf(j));
+        yid yidVar = (yid) this.e.get(Long.valueOf(j));
         if (l != null && System.currentTimeMillis() - l.longValue() <= 300000 && !z) {
-            return egdVar;
+            return yidVar;
         }
-        i6e i6eVar = new i6e();
-        i6eVar.ton = true;
-        i6eVar.dark = aje.I.o();
+        f9e f9eVar = new f9e();
+        f9eVar.ton = true;
+        f9eVar.dark = yle.I.o();
         int i = this.a;
-        i6eVar.peer = gj7.w1(i).n1(j);
-        vub P0 = gj7.w1(i).P0(-j);
-        ConnectionsManager.getInstance(i).sendRequest(i6eVar, new su0(this, j, (byte) 0), null, null, 0, P0 != null ? P0.stats_dc : ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
-        return egdVar;
+        f9eVar.peer = mk7.w1(i).n1(j);
+        dxb P0 = mk7.w1(i).P0(-j);
+        ConnectionsManager.getInstance(i).sendRequest(f9eVar, new su0(this, j, (byte) 0), null, null, 0, P0 != null ? P0.stats_dc : ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
+        return yidVar;
     }
 
     public final av0 k(long j) {
@@ -194,7 +194,7 @@ public final class bv0 {
             return;
         }
         this.i = true;
-        ConnectionsManager.getInstance(this.a).sendRequest(new kpd(), new vu0(this, (byte) 1));
+        ConnectionsManager.getInstance(this.a).sendRequest(new fsd(), new vu0(this, (byte) 1));
     }
 
     public final void o() {
@@ -202,7 +202,7 @@ public final class bv0 {
             return;
         }
         this.k = true;
-        ConnectionsManager.getInstance(this.a).sendRequest(new sqd(), new vu0(this, (byte) 0));
+        ConnectionsManager.getInstance(this.a).sendRequest(new ntd(), new vu0(this, (byte) 0));
     }
 
     public final void p(int i, long j) {
@@ -212,39 +212,39 @@ public final class bv0 {
             return;
         }
         zArr[i] = true;
-        n6e n6eVar = new n6e();
+        k9e k9eVar = new k9e();
         int i2 = this.a;
-        n6eVar.peer = gj7.w1(i2).n1(j);
-        n6eVar.inbound = i == 1;
-        n6eVar.outbound = i == 2;
+        k9eVar.peer = mk7.w1(i2).n1(j);
+        k9eVar.inbound = i == 1;
+        k9eVar.outbound = i == 2;
         String str = k.c[i];
-        n6eVar.offset = str;
+        k9eVar.offset = str;
         if (str == null) {
-            n6eVar.offset = "";
+            k9eVar.offset = "";
         }
-        n6eVar.limit = 50;
-        ConnectionsManager.getInstance(i2).sendRequest(n6eVar, new yh((Object) this, (Object) k, i, j, (byte) 1));
+        k9eVar.limit = 50;
+        ConnectionsManager.getInstance(i2).sendRequest(k9eVar, new yh((Object) this, (Object) k, i, j, (byte) 1));
     }
 
-    public final void q(hyc hycVar) {
-        long n2 = fj3.n(hycVar.peer);
+    public final void q(a1d a1dVar) {
+        long n2 = gj3.n(a1dVar.peer);
         if (n2 >= 0) {
-            egd h = h(n2, true);
+            yid h = h(n2, true);
             if (h != null) {
-                h.status = hycVar.status;
-                yv7.f(this.a).k(yv7.I3, Long.valueOf(n2));
+                h.status = a1dVar.status;
+                ex7.f(this.a).k(ex7.I3, Long.valueOf(n2));
             }
             l(n2);
             return;
         }
-        yk1 yk1Var = yk1.w1;
-        if (yk1Var == null || yk1Var.s0 != fj3.n(hycVar.peer)) {
+        zk1 zk1Var = zk1.w1;
+        if (zk1Var == null || zk1Var.s0 != gj3.n(a1dVar.peer)) {
             return;
         }
-        yk1 yk1Var2 = yk1.w1;
-        pqc pqcVar = hycVar.status;
-        yk1Var2.M(pqcVar.current_balance instanceof TL_stars.TL_starsTonAmount, pqcVar);
-        yk1.w1.K();
+        zk1 zk1Var2 = zk1.w1;
+        htc htcVar = a1dVar.status;
+        zk1Var2.M(htcVar.current_balance instanceof TL_stars.TL_starsTonAmount, htcVar);
+        zk1.w1.K();
     }
 
     public final void r(long j) {

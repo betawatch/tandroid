@@ -2,40 +2,32 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class i4e extends TLMethod {
-    private int flags;
-    public int id;
-    public p5c peer;
-    public boolean pm_oneside;
-    public boolean silent;
-    public boolean unpin;
+    public int max_id;
+    public g8c parent_peer;
+    public g8c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.updatePinnedMessage";
+        return "messages.readSavedHistory";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-760547348);
-        int flag = TLObject.setFlag(this.flags, 1, this.silent);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.unpin);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.pm_oneside);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeInt32(-1169540261);
+        this.parent_peer.serializeToStream(outputSerializedData);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.id);
+        outputSerializedData.writeInt32(this.max_id);
     }
 }

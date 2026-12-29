@@ -1,31 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class mc6 extends t1 {
-    public final /* synthetic */ byte b = 1;
+public final /* synthetic */ class mc6 implements ok, re, wwa {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wc6 b;
 
-    public /* synthetic */ mc6(Context context) {
-        super(context, (byte) 12);
+    public /* synthetic */ mc6(wc6 wc6Var, byte b) {
+        this.a = b;
+        this.b = wc6Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                break;
+    @Override // ok
+    public final void C(int i, int i2, boolean z) {
+        this.b.i0(i);
+    }
+
+    @Override // wwa
+    public final void m(int i) {
+        byte b = this.a;
+        wc6 wc6Var = this.b;
+        switch (b) {
+            case 2:
+                if (i >= wc6Var.S.size()) {
+                    wc6Var.x.setText("");
+                    break;
+                } else {
+                    wc6Var.x.setText(fj6.s(wc6Var.getConnectionsManager().getCurrentTime() + ((Integer) r0.get(i)).intValue(), false));
+                    break;
+                }
             default:
-                super.dispatchDraw(canvas);
-                invalidate();
+                wc6Var.J.clearFocus();
+                wc6Var.R = true;
+                ArrayList arrayList = wc6Var.U;
+                int size = arrayList.size();
+                rc6 rc6Var = wc6Var.J;
+                if (i < size) {
+                    rc6Var.setText(((Integer) arrayList.get(i)).toString());
+                } else {
+                    rc6Var.setText("");
+                }
+                wc6Var.R = false;
                 break;
         }
     }
 
-    public mc6(sc6 sc6Var, Context context) {
-        super(context, (byte) 12);
+    @Override // wwa
+    public final void o() {
+        byte b = this.a;
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        wc6 wc6Var = this.b;
+        wc6Var.W.a(wc6Var.e);
+        wc6Var.finishFragment();
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
     }
 }

@@ -2,19 +2,19 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class u50 {
-    public final dt4 a;
-    public final av5 b;
-    public final cne c;
-    public final a67 d;
+    public final et4 a;
+    public final cv5 b;
+    public final dqe c;
+    public final h77 d;
 
-    public u50(fha fhaVar) {
-        this.a = (dt4) fhaVar.b;
-        this.b = (av5) fhaVar.c;
-        this.c = (cne) fhaVar.d;
-        this.d = (a67) fhaVar.e;
+    public u50(zia ziaVar) {
+        this.a = (et4) ziaVar.b;
+        this.b = (cv5) ziaVar.c;
+        this.c = (dqe) ziaVar.d;
+        this.d = (h77) ziaVar.e;
     }
 
     public final boolean equals(Object obj) {
@@ -30,9 +30,9 @@ public final class u50 {
 
     public final int hashCode() {
         int hashCode = this.a.hashCode() * 961;
-        av5 av5Var = this.b;
-        int hashCode2 = (this.c.hashCode() + ((hashCode + (av5Var == null ? 0 : av5Var.hashCode())) * 31)) * 31;
-        a67 a67Var = this.d;
-        return hashCode2 + (a67Var != null ? a67Var.hashCode() : 0);
+        cv5 cv5Var = this.b;
+        int hashCode2 = (this.c.hashCode() + ((hashCode + (cv5Var == null ? 0 : cv5Var.hashCode())) * 31)) * 31;
+        h77 h77Var = this.d;
+        return hashCode2 + (h77Var != null ? h77Var.hashCode() : 0);
     }
 }

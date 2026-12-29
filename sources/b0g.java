@@ -1,39 +1,24 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
+import j$.util.function.IntUnaryOperator$-CC;
+import java.util.function.IntUnaryOperator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class b0g extends a0g {
-    public static final g0g r;
-
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = g0g.h(null, windowInsets);
+public final /* synthetic */ class b0g implements IntUnaryOperator {
+    public final /* synthetic */ IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$-CC.$default$andThen(this, intUnaryOperator);
     }
 
-    public b0g(g0g g0gVar, WindowInsets windowInsets) {
-        super(g0gVar, windowInsets);
+    @Override // java.util.function.IntUnaryOperator
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
     }
 
-    @Override // xzf, d0g
-    public dx5 f(int i) {
-        return dx5.c(this.c.getInsets(e0g.a(i)));
-    }
-
-    @Override // xzf, d0g
-    public dx5 g(int i) {
-        return dx5.c(this.c.getInsetsIgnoringVisibility(e0g.a(i)));
-    }
-
-    @Override // xzf, d0g
-    public boolean p(int i) {
-        return this.c.isVisible(e0g.a(i));
-    }
-
-    @Override // xzf, d0g
-    public final void d(View view) {
+    public final /* synthetic */ IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$-CC.$default$compose(this, intUnaryOperator);
     }
 }

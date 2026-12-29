@@ -1,25 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class xl2 {
-    public final String a;
-    public final String b;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
 
-    public xl2(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class xl2 implements AutoCloseable {
+    public final /* synthetic */ PrismaHighlighter a;
+
+    public xl2(PrismaHighlighter prismaHighlighter) {
+        this.a = prismaHighlighter;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof xl2)) {
-            return false;
-        }
-        xl2 xl2Var = (xl2) obj;
-        return this.a.equals(xl2Var.a) && this.b.equals(xl2Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        this.a.close();
     }
 }

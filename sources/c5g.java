@@ -1,138 +1,73 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Random;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class c5g extends m4g {
-    public final TaskCompletionSource b;
-    public final /* synthetic */ byte c;
-    public final Object d;
+public final class c5g extends Random {
+    public long a;
+    public long b;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public c5g(te6 te6Var, TaskCompletionSource taskCompletionSource) {
-        this(4, taskCompletionSource);
-        this.c = (byte) 1;
-        this.d = te6Var;
+    @Override // java.util.Random
+    public final int next(int i) {
+        return ((int) nextLong()) >>> (32 - i);
     }
 
-    @Override // h5g
-    public final void a(Status status) {
-        this.b.trySetException(new np(status));
+    @Override // java.util.Random
+    public final boolean nextBoolean() {
+        return nextLong() >= 0;
     }
 
-    @Override // h5g
-    public final void b(RuntimeException runtimeException) {
-        this.b.trySetException(runtimeException);
-    }
-
-    @Override // h5g
-    public final /* bridge */ /* synthetic */ void c(cj9 cj9Var, boolean z) {
-        byte b = this.c;
-    }
-
-    @Override // h5g
-    public final void d(e4g e4gVar) {
-        try {
-            k(e4gVar);
-        } catch (DeadObjectException e) {
-            a(h5g.e(e));
-            throw e;
-        } catch (RemoteException e2) {
-            a(h5g.e(e2));
-        } catch (RuntimeException e3) {
-            this.b.trySetException(e3);
-        }
-    }
-
-    @Override // m4g
-    public final sc4[] f(e4g e4gVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((q4g) obj).a.b;
-            default:
-                q4g q4gVar = (q4g) e4gVar.f.get((te6) obj);
-                if (q4gVar == null) {
-                    return null;
+    @Override // java.util.Random
+    public final void nextBytes(byte[] bArr) {
+        int length = bArr.length;
+        int i = 0;
+        while (i < length) {
+            long nextLong = (int) nextLong();
+            int min = Math.min(length - i, 8);
+            while (true) {
+                int i2 = min - 1;
+                if (min > 0) {
+                    bArr[i] = (byte) nextLong;
+                    nextLong >>>= 8;
+                    i++;
+                    min = i2;
                 }
-                return q4gVar.a.b;
+            }
         }
     }
 
-    @Override // m4g
-    public final boolean g(e4g e4gVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((q4g) obj).a.c;
-            default:
-                q4g q4gVar = (q4g) e4gVar.f.get((te6) obj);
-                return q4gVar != null && q4gVar.a.c;
+    @Override // java.util.Random
+    public final double nextDouble() {
+        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
+    }
+
+    @Override // java.util.Random
+    public final float nextFloat() {
+        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
+    }
+
+    @Override // java.util.Random
+    public final int nextInt() {
+        return (int) nextLong();
+    }
+
+    @Override // java.util.Random
+    public final long nextLong() {
+        long j = this.a;
+        long j2 = this.b;
+        long j3 = j + j2;
+        long j4 = j2 ^ j;
+        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
+        this.b = Long.rotateLeft(j4, 36);
+        return j3;
+    }
+
+    @Override // java.util.Random
+    public final void setSeed(long j) {
+        if (this.a == 0 && this.b == 0) {
+            return;
         }
-    }
-
-    @Override // m4g
-    public final int h(e4g e4gVar) {
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                return ((q4g) obj).a.d;
-            default:
-                q4g q4gVar = (q4g) e4gVar.f.get((te6) obj);
-                if (q4gVar != null) {
-                    return q4gVar.a.d;
-                }
-                return -1;
-        }
-    }
-
-    public final void k(e4g e4gVar) {
-        switch (this.c) {
-            case 0:
-                q4g q4gVar = (q4g) this.d;
-                r4g r4gVar = q4gVar.a;
-                r4gVar.e.a.accept(e4gVar.b, this.b);
-                te6 te6Var = r4gVar.a.b;
-                if (te6Var != null) {
-                    e4gVar.f.put(te6Var, q4gVar);
-                    break;
-                }
-                break;
-            default:
-                q4g q4gVar2 = (q4g) e4gVar.f.remove((te6) this.d);
-                if (q4gVar2 == null) {
-                    this.b.trySetResult(Boolean.FALSE);
-                    break;
-                } else {
-                    ((lh9) q4gVar2.b.c).b.accept(e4gVar.b, this.b);
-                    q4gVar2.a.a.b = null;
-                    break;
-                }
-        }
-    }
-
-    public c5g(int i, TaskCompletionSource taskCompletionSource) {
-        super(i);
-        this.b = taskCompletionSource;
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public c5g(q4g q4gVar, TaskCompletionSource taskCompletionSource) {
-        this(3, taskCompletionSource);
-        this.c = (byte) 0;
-        this.d = q4gVar;
-    }
-
-    private final /* bridge */ /* synthetic */ void i(cj9 cj9Var, boolean z) {
-    }
-
-    private final /* bridge */ /* synthetic */ void j(cj9 cj9Var, boolean z) {
+        gn4.h("No seed set");
     }
 }

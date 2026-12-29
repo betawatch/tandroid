@@ -3,45 +3,48 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class bkd extends TLMethod {
-    public h3c document;
+public final class bkd extends TLObject {
+    public int count;
     private int flags;
-    public ArrayList<x8c> settings;
-    public String slug;
-    public String title;
+    public String next_offset;
+    public ArrayList<qnc> forwards = new ArrayList<>();
+    public ArrayList<bxb> chats = new ArrayList<>();
+    public ArrayList<k2d> users = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stats.publicForwards";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.createTheme";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.forwards = Vector.deserialize(inputSerializedData, new akd((byte) 0), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.next_offset = inputSerializedData.readString(z);
+        }
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1697530880);
-        int flag = TLObject.setFlag(this.flags, 4, this.document != null);
+        outputSerializedData.writeInt32(-1828487648);
+        int flag = TLObject.setFlag(this.flags, 1, this.next_offset != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 8, this.settings != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.slug);
-        outputSerializedData.writeString(this.title);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.document.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.forwards);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.next_offset);
         }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serialize(outputSerializedData, this.settings);
-        }
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

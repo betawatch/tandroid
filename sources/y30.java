@@ -14,7 +14,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class y30 extends a {
     public final /* synthetic */ byte L1;
@@ -32,7 +32,7 @@ public final class y30 extends a {
         switch (this.L1) {
             case 1:
                 super.C();
-                ((zm3) this.M1).h.a(false, true);
+                ((an3) this.M1).h.a(false, true);
                 break;
             default:
                 super.C();
@@ -44,8 +44,8 @@ public final class y30 extends a {
     public final boolean F() {
         switch (this.L1) {
             case 1:
-                tl3 tl3Var = ((zm3) this.M1).K3;
-                return tl3Var != null && tl3Var.c();
+                ul3 ul3Var = ((an3) this.M1).K3;
+                return ul3Var != null && ul3Var.c();
             default:
                 return super.F();
         }
@@ -55,8 +55,8 @@ public final class y30 extends a {
     public final void H(boolean z) {
         switch (this.L1) {
             case 1:
-                tl3 tl3Var = ((zm3) this.M1).K3;
-                if (tl3Var != null && tl3Var.c() && getBackButton() != null) {
+                ul3 ul3Var = ((an3) this.M1).K3;
+                if (ul3Var != null && ul3Var.c() && getBackButton() != null) {
                     getBackButton().animate().alpha(z ? 1.0f : 0.0f).start();
                 }
                 super.H(z);
@@ -71,7 +71,7 @@ public final class y30 extends a {
     public final void J(String str) {
         switch (this.L1) {
             case 1:
-                ((zm3) this.M1).c0.b(true);
+                ((an3) this.M1).c0.b(true);
                 setSearchFieldText("");
                 break;
             default:
@@ -107,24 +107,24 @@ public final class y30 extends a {
     }
 
     @Override // org.telegram.ui.ActionBar.a
-    public final boolean V(View view) {
+    public final boolean W(View view) {
         switch (this.L1) {
             case 1:
-                return super.V(view) || view == ((zm3) this.M1).q0;
+                return super.W(view) || view == ((an3) this.M1).q0;
             default:
-                return super.V(view);
+                return super.W(view);
         }
     }
 
     @Override // org.telegram.ui.ActionBar.a
-    public final void W(View[] viewArr, boolean[] zArr) {
+    public final void X(View[] viewArr, boolean[] zArr) {
         switch (this.L1) {
             case 1:
-                super.W(viewArr, zArr);
-                ((zm3) this.M1).h.a(true, true);
+                super.X(viewArr, zArr);
+                ((an3) this.M1).h.a(true, true);
                 break;
             default:
-                super.W(viewArr, zArr);
+                super.X(viewArr, zArr);
                 break;
         }
     }
@@ -133,9 +133,9 @@ public final class y30 extends a {
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.L1) {
             case 1:
-                zm3 zm3Var = (zm3) this.M1;
-                mm3 mm3Var = zm3Var.b0;
-                if (mm3Var == null || mm3Var.getAlpha() <= 0.0f || !zm3Var.b.f) {
+                an3 an3Var = (an3) this.M1;
+                nm3 nm3Var = an3Var.b0;
+                if (nm3Var == null || nm3Var.getAlpha() <= 0.0f || !an3Var.b.f) {
                     break;
                 }
                 break;
@@ -163,9 +163,9 @@ public final class y30 extends a {
         switch (this.L1) {
             case 6:
                 ProfileActivity profileActivity = (ProfileActivity) this.M1;
-                sx5 sx5Var = profileActivity.b0;
+                tx5 tx5Var = profileActivity.b0;
                 Rect rect = profileActivity.P2;
-                sx5Var.getHitRect(rect);
+                tx5Var.getHitRect(rect);
                 if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                     break;
                 }
@@ -190,7 +190,7 @@ public final class y30 extends a {
                 break;
             case 2:
                 super.setAlpha(f);
-                ((zf8) obj).b.invalidate();
+                ((rh8) obj).b.invalidate();
                 break;
             case 3:
                 super.setAlpha(f);
@@ -198,12 +198,12 @@ public final class y30 extends a {
                 break;
             case 4:
                 super.setAlpha(f);
-                ((ir8) obj).b.invalidate();
+                ((at8) obj).b.invalidate();
                 break;
             case 5:
                 if (getAlpha() != f) {
                     super.setAlpha(f);
-                    ((lt8) obj).b.invalidate();
+                    ((dv8) obj).b.invalidate();
                     break;
                 }
                 break;
@@ -220,9 +220,9 @@ public final class y30 extends a {
     public final void setSearchFieldText(String str) {
         switch (this.L1) {
             case 1:
-                zm3 zm3Var = (zm3) this.M1;
-                zm3Var.b0.r.setText(str);
-                l7 l7Var = zm3Var.b0.r;
+                an3 an3Var = (an3) this.M1;
+                an3Var.b0.r.setText(str);
+                l7 l7Var = an3Var.b0.r;
                 l7Var.setSelection(l7Var.length());
                 break;
             default:
@@ -236,15 +236,15 @@ public final class y30 extends a {
         switch (this.L1) {
             case 5:
                 super.setTag(obj);
-                lt8 lt8Var = (lt8) this.M1;
-                y30 y30Var = lt8Var.G1;
+                dv8 dv8Var = (dv8) this.M1;
+                y30 y30Var = dv8Var.G1;
                 if (y30Var != null && y30Var.getTag() != null) {
-                    nm.q3(lt8Var, ro2.h(aje.u0(aje.b5, lt8Var.K0)) > 0.699999988079071d);
+                    nm.q3(dv8Var, so2.h(yle.u0(yle.b5, dv8Var.K0)) > 0.699999988079071d);
                     break;
                 } else {
-                    e eVar = lt8Var.k1;
+                    e eVar = dv8Var.k1;
                     if (eVar != null) {
-                        nm.q3(lt8Var, eVar.isLightStatusBar());
+                        nm.q3(dv8Var, eVar.isLightStatusBar());
                         break;
                     }
                 }
@@ -260,7 +260,7 @@ public final class y30 extends a {
         View view;
         switch (this.L1) {
             case 1:
-                if (f != getTranslationY() && (view = ((zm3) this.M1).fragmentView) != null) {
+                if (f != getTranslationY() && (view = ((an3) this.M1).fragmentView) != null) {
                     view.invalidate();
                 }
                 super.setTranslationY(f);
@@ -275,13 +275,13 @@ public final class y30 extends a {
     public final void t(boolean z) {
         switch (this.L1) {
             case 1:
-                zm3 zm3Var = (zm3) this.M1;
-                zm3Var.b0.r.getText().clear();
-                if (z && zm3Var.b0.r.isFocused()) {
-                    nm.x1(zm3Var.b0.r);
+                an3 an3Var = (an3) this.M1;
+                an3Var.b0.r.getText().clear();
+                if (z && an3Var.b0.r.isFocused()) {
+                    nm.x1(an3Var.b0.r);
                 }
-                zm3Var.b0.r.clearFocus();
-                zm3Var.c0.b(false);
+                an3Var.b0.r.clearFocus();
+                an3Var.c0.b(false);
                 break;
             default:
                 super.t(z);
@@ -290,9 +290,9 @@ public final class y30 extends a {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ y30(uv7 uv7Var, Context context, wie wieVar, byte b) {
-        super(context, wieVar);
+    public /* synthetic */ y30(ax7 ax7Var, Context context, ule uleVar, byte b) {
+        super(context, uleVar);
         this.L1 = b;
-        this.M1 = uv7Var;
+        this.M1 = ax7Var;
     }
 }

@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.k;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ru implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -21,8 +21,8 @@ public final /* synthetic */ class ru implements Runnable {
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object n;
 
-    public /* synthetic */ ru(d21 d21Var, ze[] zeVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
-        this.e = d21Var;
+    public /* synthetic */ ru(e21 e21Var, ze[] zeVarArr, TLObject tLObject, int i, Uri uri, Context context, boolean z) {
+        this.e = e21Var;
         this.f = zeVarArr;
         this.b = tLObject;
         this.c = i;
@@ -38,7 +38,7 @@ public final /* synthetic */ class ru implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        kg9 N;
+        ci9 N;
         boolean z = true;
         int i = 0;
         boolean z2 = false;
@@ -47,40 +47,40 @@ public final /* synthetic */ class ru implements Runnable {
                 l lVar = (l) this.e;
                 TLObject tLObject = this.b;
                 int i2 = this.c;
-                j2d j2dVar = (j2d) this.f;
-                xa7 xa7Var = (xa7) this.h;
+                d5d d5dVar = (d5d) this.f;
+                dc7 dc7Var = (dc7) this.h;
                 boolean z3 = this.d;
                 String str = (String) this.n;
-                boolean z4 = tLObject instanceof ked;
+                boolean z4 = tLObject instanceof ehd;
                 TLObject tLObject2 = tLObject;
                 if (z4) {
-                    ked kedVar = (ked) tLObject;
-                    gj7.w1(i2).q4(kedVar.users, false);
-                    gj7.w1(i2).j4(kedVar.chats, false);
-                    tLObject2 = kedVar.webpage;
+                    ehd ehdVar = (ehd) tLObject;
+                    mk7.w1(i2).o4(ehdVar.users, false);
+                    mk7.w1(i2).h4(ehdVar.chats, false);
+                    tLObject2 = ehdVar.webpage;
                 }
-                if (!(tLObject2 instanceof k2d)) {
-                    if (tLObject2 instanceof n2d) {
-                        n2d n2dVar = (n2d) tLObject2;
-                        fhc fhcVar = j2dVar.cached_page;
-                        if (fhcVar != null) {
-                            int i3 = fhcVar.views;
-                            int i4 = n2dVar.cached_page_views;
+                if (!(tLObject2 instanceof e5d)) {
+                    if (tLObject2 instanceof h5d) {
+                        h5d h5dVar = (h5d) tLObject2;
+                        xjc xjcVar = d5dVar.cached_page;
+                        if (xjcVar != null) {
+                            int i3 = xjcVar.views;
+                            int i4 = h5dVar.cached_page_views;
                             if (i3 != i4) {
-                                fhcVar.views = i4;
-                                fhcVar.flags |= 8;
+                                xjcVar.views = i4;
+                                xjcVar.flags |= 8;
                                 while (true) {
                                     k[] kVarArr = lVar.y0;
                                     if (i >= kVarArr.length) {
-                                        if (xa7Var != null) {
-                                            rcd rcdVar = new rcd();
-                                            rcdVar.messages.add(xa7Var.k);
-                                            xl7.b0(i2).m1(-2, 0, xa7Var.r1 ? 1 : 0, xa7.E0(xa7Var.k), 0L, rcdVar, false);
+                                        if (dc7Var != null) {
+                                            kfd kfdVar = new kfd();
+                                            kfdVar.messages.add(dc7Var.k);
+                                            cn7.c0(i2).n1(-2, 0, dc7Var.r1 ? 1 : 0, dc7.E0(dc7Var.k), 0L, kfdVar, false);
                                             break;
                                         }
                                     } else {
                                         my myVar = kVarArr[i].c;
-                                        if (myVar.I == j2dVar && (N = lVar.y0[i].b.N(myVar.b() - 1)) != null) {
+                                        if (myVar.I == d5dVar && (N = lVar.y0[i].b.N(myVar.b() - 1)) != null) {
                                             lVar.y0[i].c.y(N);
                                         }
                                         i++;
@@ -90,49 +90,49 @@ public final /* synthetic */ class ru implements Runnable {
                         }
                     }
                 } else {
-                    k2d k2dVar = (k2d) tLObject2;
-                    if (k2dVar.cached_page != null) {
-                        if (!lVar.h0.isEmpty() && lVar.h0.get(0) == j2dVar) {
-                            if (xa7Var != null) {
-                                xa7Var.k.media.webpage = k2dVar;
-                                rcd rcdVar2 = new rcd();
-                                rcdVar2.messages.add(xa7Var.k);
-                                xl7.b0(i2).m1(-2, 0, xa7Var.r1 ? 1 : 0, xa7.E0(xa7Var.k), 0L, rcdVar2, false);
+                    e5d e5dVar = (e5d) tLObject2;
+                    if (e5dVar.cached_page != null) {
+                        if (!lVar.h0.isEmpty() && lVar.h0.get(0) == d5dVar) {
+                            if (dc7Var != null) {
+                                dc7Var.k.media.webpage = e5dVar;
+                                kfd kfdVar2 = new kfd();
+                                kfdVar2.messages.add(dc7Var.k);
+                                cn7.c0(i2).n1(-2, 0, dc7Var.r1 ? 1 : 0, dc7.E0(dc7Var.k), 0L, kfdVar2, false);
                             }
                             ArrayList arrayList = lVar.h0;
                             if (z3) {
-                                arrayList.add(k2dVar);
+                                arrayList.add(e5dVar);
                             } else {
-                                arrayList.set(0, k2dVar);
+                                arrayList.set(0, e5dVar);
                             }
                             if (lVar.h0.size() == 1) {
-                                a.b.getSharedPreferences("articles", 0).edit().remove("article" + k2dVar.id).commit();
-                                lVar.c0(z3 ? 1 : 0, k2dVar, false);
+                                a.b.getSharedPreferences("articles", 0).edit().remove("article" + e5dVar.id).commit();
+                                lVar.c0(z3 ? 1 : 0, e5dVar, false);
                                 if (str != null) {
                                     lVar.T(str, false);
                                 }
                             }
                         }
-                        xo6 xo6Var = new xo6(1);
-                        xo6Var.k(k2dVar.id, k2dVar);
-                        xl7 b0 = xl7.b0(i2);
-                        if (!xl7.t0(xo6Var)) {
-                            b0.a.b(new oj7(b0, xo6Var, z2 ? 1 : 0));
+                        sp6 sp6Var = new sp6(1);
+                        sp6Var.k(e5dVar.id, e5dVar);
+                        cn7 c0 = cn7.c0(i2);
+                        if (!cn7.u0(sp6Var)) {
+                            c0.a.b(new uk7(c0, sp6Var, z2 ? 1 : 0));
                             break;
                         }
                     }
                 }
                 break;
             default:
-                d21 d21Var = (d21) this.e;
+                e21 e21Var = (e21) this.e;
                 ze[] zeVarArr = (ze[]) this.f;
                 TLObject tLObject3 = this.b;
                 int i5 = this.c;
                 Uri uri = (Uri) this.h;
                 Context context = (Context) this.n;
                 boolean z5 = this.d;
-                if (d21Var != null) {
-                    d21Var.b();
+                if (e21Var != null) {
+                    e21Var.b();
                 } else {
                     try {
                         zeVarArr[0].dismiss();
@@ -140,27 +140,27 @@ public final /* synthetic */ class ru implements Runnable {
                     }
                     zeVarArr[0] = null;
                 }
-                if (tLObject3 instanceof led) {
-                    led ledVar = (led) tLObject3;
-                    gj7.w1(i5).q4(ledVar.users, false);
-                    gj7.w1(i5).j4(ledVar.chats, false);
-                    TLRPC.MessageMedia messageMedia = ledVar.media;
+                if (tLObject3 instanceof fhd) {
+                    fhd fhdVar = (fhd) tLObject3;
+                    mk7.w1(i5).o4(fhdVar.users, false);
+                    mk7.w1(i5).h4(fhdVar.chats, false);
+                    TLRPC.MessageMedia messageMedia = fhdVar.media;
                     if (messageMedia instanceof TLRPC.TL_messageMediaWebPage) {
                         TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage = (TLRPC.TL_messageMediaWebPage) messageMedia;
-                        j2d j2dVar2 = tL_messageMediaWebPage.webpage;
-                        if ((j2dVar2 instanceof k2d) && j2dVar2.cached_page != null) {
-                            yv7.f(i5).k(94, tL_messageMediaWebPage.webpage, uri.toString());
+                        d5d d5dVar2 = tL_messageMediaWebPage.webpage;
+                        if ((d5dVar2 instanceof e5d) && d5dVar2.cached_page != null) {
+                            ex7.f(i5).k(94, tL_messageMediaWebPage.webpage, uri.toString());
                             String uri2 = uri.toString();
-                            if (ue4.i != null && uri2.equals(ue4.j)) {
-                                ue4.j = null;
+                            if (ve4.i != null && uri2.equals(ve4.j)) {
+                                ve4.j = null;
                                 if (!z) {
-                                    xe4 xe4Var = ue4.i;
-                                    xe4Var.g = "open_link";
-                                    xe4Var.h = "external";
+                                    ye4 ye4Var = ve4.i;
+                                    ye4Var.g = "open_link";
+                                    ye4Var.h = "external";
                                 }
                             }
                             if (z) {
-                                e21.r(context, uri, z5, false);
+                                f21.r(context, uri, z5, false);
                                 break;
                             }
                         }
@@ -168,8 +168,8 @@ public final /* synthetic */ class ru implements Runnable {
                 }
                 z = false;
                 String uri22 = uri.toString();
-                if (ue4.i != null) {
-                    ue4.j = null;
+                if (ve4.i != null) {
+                    ve4.j = null;
                     if (!z) {
                     }
                 }
@@ -179,12 +179,12 @@ public final /* synthetic */ class ru implements Runnable {
         }
     }
 
-    public /* synthetic */ ru(l lVar, TLObject tLObject, int i, j2d j2dVar, xa7 xa7Var, boolean z, String str) {
+    public /* synthetic */ ru(l lVar, TLObject tLObject, int i, d5d d5dVar, dc7 dc7Var, boolean z, String str) {
         this.e = lVar;
         this.b = tLObject;
         this.c = i;
-        this.f = j2dVar;
-        this.h = xa7Var;
+        this.f = d5dVar;
+        this.h = dc7Var;
         this.d = z;
         this.n = str;
     }

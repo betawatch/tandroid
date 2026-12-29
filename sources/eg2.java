@@ -5,24 +5,23 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class eg2 implements ResultCallback {
-    public final /* synthetic */ sg2 a;
-    public final /* synthetic */ hg2 b;
+    public final /* synthetic */ tg2 a;
+    public final /* synthetic */ ig2 b;
 
-    public eg2(hg2 hg2Var, sg2 sg2Var) {
-        this.b = hg2Var;
-        this.a = sg2Var;
+    public eg2(ig2 ig2Var, tg2 tg2Var) {
+        this.b = ig2Var;
+        this.a = tg2Var;
     }
 
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
-        sg2 sg2Var = this.a;
-        ArrayList d = sg2Var.d((sg2Var.f.c ? 2 : 0) | 5);
-        hg2 hg2Var = this.b;
-        yv7.f(hg2Var.a).d(new zb2(this, d, (byte) 10));
-        hg2Var.T1 = false;
+        ArrayList d = this.a.d(7);
+        ig2 ig2Var = this.b;
+        ex7.f(ig2Var.a).d(new ac2(this, d, (byte) 9));
+        ig2Var.T1 = false;
     }
 
     @Override // org.telegram.tgnet.ResultCallback

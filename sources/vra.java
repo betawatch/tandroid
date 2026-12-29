@@ -1,132 +1,60 @@
 // default package
 
-import android.app.Person;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ShortcutInfo;
-import android.os.Build;
-import android.os.PersistableBundle;
-import android.text.TextUtils;
-import androidx.core.graphics.drawable.IconCompat;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class vra {
-    public Context a;
-    public String b;
-    public Intent[] c;
-    public ComponentName d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public IconCompat h;
-    public of8[] i;
-    public Set j;
-    public vk6 k;
-    public boolean l;
-    public int m;
-    public PersistableBundle n;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class vra extends zm8 {
+    public final /* synthetic */ wra a;
 
-    public static ArrayList a(Context context, List list) {
-        ArrayList arrayList = new ArrayList(list.size());
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new ura(context, (ShortcutInfo) it.next()).a());
-        }
-        return arrayList;
+    public vra(wra wraVar) {
+        this.a = wraVar;
     }
 
-    public final Intent b() {
-        return this.c[r1.length - 1];
+    @Override // zm8, fn8
+    public final boolean K() {
+        return true;
     }
 
-    public final ShortcutInfo c() {
-        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
-        IconCompat iconCompat = this.h;
-        if (iconCompat != null) {
-            intents.setIcon(wnh.a(iconCompat, this.a));
-        }
-        if (!TextUtils.isEmpty(this.f)) {
-            intents.setLongLabel(this.f);
-        }
-        if (!TextUtils.isEmpty(this.g)) {
-            intents.setDisabledMessage(this.g);
-        }
-        ComponentName componentName = this.d;
-        if (componentName != null) {
-            intents.setActivity(componentName);
-        }
-        Set<String> set = this.j;
-        if (set != null) {
-            intents.setCategories(set);
-        }
-        intents.setRank(this.m);
-        PersistableBundle persistableBundle = this.n;
-        if (persistableBundle != null) {
-            intents.setExtras(persistableBundle);
-        }
-        int i = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            of8[] of8VarArr = this.i;
-            if (of8VarArr != null && of8VarArr.length > 0) {
-                int length = of8VarArr.length;
-                Person[] personArr = new Person[length];
-                while (i < length) {
-                    of8 of8Var = this.i[i];
-                    of8Var.getClass();
-                    personArr[i] = sp.G(of8Var);
-                    i++;
+    @Override // zm8, fn8
+    public final gn8 M(dc7 dc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        pd2 pd2Var;
+        dc7 messageObject;
+        xra xraVar = this.a.c;
+        kqa kqaVar = xraVar.r;
+        if (kqaVar != null) {
+            int childCount = kqaVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = xraVar.r.getChildAt(i2);
+                if (!(childAt instanceof pd2) || dc7Var == null || (messageObject = (pd2Var = (pd2) childAt).getMessageObject()) == null || messageObject.j1() != dc7Var.j1()) {
+                    imageReceiver = null;
+                } else {
+                    ArrayList arrayList = messageObject.s0;
+                    imageReceiver = (arrayList == null || i < 0 || i >= arrayList.size()) ? pd2Var.b2(i) : pd2Var.b2(((Integer) messageObject.s0.get(i)).intValue());
                 }
-                intents.setPersons(personArr);
-            }
-            vk6 vk6Var = this.k;
-            if (vk6Var != null) {
-                intents.setLocusId(vk6Var.b);
-            }
-            intents.setLongLived(this.l);
-        } else {
-            PersistableBundle persistableBundle2 = this.n;
-            if (persistableBundle2 == null) {
-                persistableBundle2 = new PersistableBundle();
-                this.n = persistableBundle2;
-            }
-            of8[] of8VarArr2 = this.i;
-            if (of8VarArr2 != null && of8VarArr2.length > 0) {
-                persistableBundle2.putInt("extraPersonCount", of8VarArr2.length);
-                while (i < this.i.length) {
-                    PersistableBundle persistableBundle3 = this.n;
-                    StringBuilder sb = new StringBuilder("extraPerson_");
-                    int i2 = i + 1;
-                    sb.append(i2);
-                    String sb2 = sb.toString();
-                    of8 of8Var2 = this.i[i];
-                    of8Var2.getClass();
-                    PersistableBundle persistableBundle4 = new PersistableBundle();
-                    CharSequence charSequence = of8Var2.a;
-                    persistableBundle4.putString("name", charSequence != null ? charSequence.toString() : null);
-                    persistableBundle4.putString("uri", of8Var2.c);
-                    persistableBundle4.putString("key", of8Var2.d);
-                    persistableBundle4.putBoolean("isBot", of8Var2.e);
-                    persistableBundle4.putBoolean("isImportant", of8Var2.f);
-                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
-                    i = i2;
+                if (imageReceiver != null) {
+                    int[] iArr = new int[2];
+                    childAt.getLocationInWindow(iArr);
+                    gn8 gn8Var = new gn8();
+                    gn8Var.b = iArr[0];
+                    gn8Var.c = childAt.getPaddingTop() + iArr[1];
+                    gn8Var.d = xraVar.r;
+                    gn8Var.m = null;
+                    gn8Var.a = imageReceiver;
+                    if (z) {
+                        gn8Var.e = imageReceiver.o();
+                    }
+                    gn8Var.h = imageReceiver.y();
+                    gn8Var.j = 0;
+                    gn8Var.i = 0;
+                    return gn8Var;
                 }
             }
-            vk6 vk6Var2 = this.k;
-            if (vk6Var2 != null) {
-                this.n.putString("extraLocusId", vk6Var2.a);
-            }
-            this.n.putBoolean("extraLongLived", this.l);
-            intents.setExtras(this.n);
         }
-        if (Build.VERSION.SDK_INT >= 33) {
-            t4.p(intents);
-        }
-        return intents.build();
+        return null;
     }
 }

@@ -1,9 +1,9 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class z96 {
-    public static final AtomicBoolean a = new AtomicBoolean(false);
+    public abstract void a(ga6 ga6Var);
+
+    public abstract void b(ga6 ga6Var);
 }

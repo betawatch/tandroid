@@ -1,115 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.lang.reflect.InvocationTargetException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class hsh {
-    public static vp a(z68 z68Var) {
-        int m = z68Var.m();
-        if (z68Var.m() != 1684108385) {
-            cdg.g("MetadataUtil", "Failed to parse cover art attribute");
-            return null;
-        }
-        int m2 = z68Var.m();
-        byte[] bArr = p01.a;
-        int i = m2 & 16777215;
-        String str = i == 13 ? "image/jpeg" : i == 14 ? "image/png" : null;
-        if (str == null) {
-            vs8.q(i, "Unrecognized cover art flags: ", "MetadataUtil");
-            return null;
-        }
-        z68Var.O(4);
-        int i2 = m - 16;
-        byte[] bArr2 = new byte[i2];
-        z68Var.k(0, i2, bArr2);
-        return new vp(3, str, null, bArr2);
-    }
+    public static final Logger a = Logger.getLogger(gph.class.getName());
+    public static final String b = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
 
-    public static kge b(int i, z68 z68Var, String str) {
-        int m = z68Var.m();
-        if (z68Var.m() == 1684108385 && m >= 22) {
-            z68Var.O(10);
-            int H = z68Var.H();
-            if (H > 0) {
-                String valueOf = String.valueOf(H);
-                int H2 = z68Var.H();
-                if (H2 > 0) {
-                    valueOf = valueOf + "/" + H2;
+    public static mqh a() {
+        String str;
+        ClassLoader classLoader = hsh.class.getClassLoader();
+        if (mqh.class.equals(mqh.class)) {
+            str = b;
+        } else {
+            if (!mqh.class.getPackage().equals(hsh.class.getPackage())) {
+                ej6.j(mqh.class.getName());
+                return null;
+            }
+            str = mqh.class.getPackage().getName() + ".BlazeGenerated" + mqh.class.getSimpleName() + "Loader";
+        }
+        try {
+            try {
+                try {
+                    eu2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
+                    throw null;
+                } catch (IllegalAccessException e) {
+                    throw new IllegalStateException(e);
+                } catch (InstantiationException e2) {
+                    throw new IllegalStateException(e2);
                 }
-                return new kge(str, null, dv5.u(valueOf));
+            } catch (NoSuchMethodException e3) {
+                throw new IllegalStateException(e3);
+            } catch (InvocationTargetException e4) {
+                throw new IllegalStateException(e4);
             }
-        }
-        cdg.g("MetadataUtil", "Failed to parse index/count attribute: ".concat(j16.e(i)));
-        return null;
-    }
-
-    public static int c(z68 z68Var) {
-        int m = z68Var.m();
-        if (z68Var.m() == 1684108385) {
-            z68Var.O(8);
-            int i = m - 16;
-            if (i == 1) {
-                return z68Var.A();
-            }
-            if (i == 2) {
-                return z68Var.H();
-            }
-            if (i == 3) {
-                return z68Var.D();
-            }
-            if (i == 4 && (z68Var.j() & 128) == 0) {
-                return z68Var.E();
-            }
-        }
-        cdg.g("MetadataUtil", "Failed to parse data atom to int");
-        return -1;
-    }
-
-    public static ks5 d(int i, String str, z68 z68Var, boolean z, boolean z2) {
-        int c = c(z68Var);
-        if (z2) {
-            c = Math.min(1, c);
-        }
-        if (c >= 0) {
-            return z ? new kge(str, null, dv5.u(Integer.toString(c))) : new zo2("und", str, Integer.toString(c));
-        }
-        cdg.g("MetadataUtil", "Failed to parse uint8 attribute: ".concat(j16.e(i)));
-        return null;
-    }
-
-    public static kge e(int i, z68 z68Var, String str) {
-        int m = z68Var.m();
-        if (z68Var.m() == 1684108385) {
-            z68Var.O(8);
-            return new kge(str, null, dv5.u(z68Var.w(m - 16)));
-        }
-        cdg.g("MetadataUtil", "Failed to parse text attribute: ".concat(j16.e(i)));
-        return null;
-    }
-
-    public static void f(int i, jm7 jm7Var, ct4 ct4Var, jm7 jm7Var2, jm7... jm7VarArr) {
-        if (jm7Var2 == null) {
-            jm7Var2 = new jm7(new hm7[0]);
-        }
-        if (jm7Var != null) {
-            bv5 p = dv5.p();
-            for (hm7 hm7Var : jm7Var.a) {
-                if (ts6.class.isAssignableFrom(hm7Var.getClass())) {
-                    p.c((hm7) ts6.class.cast(hm7Var));
+        } catch (ClassNotFoundException unused) {
+            try {
+                Iterator it = Arrays.asList(new hsh[0]).iterator();
+                ArrayList arrayList = new ArrayList();
+                while (it.hasNext()) {
+                    try {
+                        if (it.next() == null) {
+                            throw null;
+                        }
+                        throw new ClassCastException();
+                    } catch (ServiceConfigurationError e5) {
+                        Level level = Level.SEVERE;
+                        String simpleName = mqh.class.getSimpleName();
+                        a.logp(level, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", simpleName.length() != 0 ? "Unable to load ".concat(simpleName) : new String("Unable to load "), (Throwable) e5);
+                    }
                 }
-            }
-            xr4 listIterator = p.g().listIterator(0);
-            while (listIterator.hasNext()) {
-                ts6 ts6Var = (ts6) listIterator.next();
-                if (!ts6Var.a.equals("com.android.capture.fps") || i == 2) {
-                    jm7Var2 = jm7Var2.a(ts6Var);
+                if (arrayList.size() == 1) {
+                    return (mqh) arrayList.get(0);
                 }
+                if (arrayList.size() == 0) {
+                    return null;
+                }
+                try {
+                    return (mqh) mqh.class.getMethod("combine", Collection.class).invoke(null, arrayList);
+                } catch (IllegalAccessException e6) {
+                    xha.p(e6);
+                    return null;
+                } catch (NoSuchMethodException e7) {
+                    xha.p(e7);
+                    return null;
+                } catch (InvocationTargetException e8) {
+                    xha.p(e8);
+                    return null;
+                }
+            } catch (Throwable th) {
+                throw new ServiceConfigurationError(th.getMessage(), th);
             }
-        }
-        for (jm7 jm7Var3 : jm7VarArr) {
-            jm7Var2 = jm7Var2.b(jm7Var3);
-        }
-        if (jm7Var2.a.length > 0) {
-            ct4Var.l = jm7Var2;
         }
     }
 }

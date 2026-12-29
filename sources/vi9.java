@@ -1,30 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.util.SparseArray;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vi9 {
-    public static final vi9 c = new vi9(0, false);
-    public final byte a;
-    public final boolean b;
+public final class vi9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wi9 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vi9(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public /* synthetic */ vi9(wi9 wi9Var, byte b) {
+        this.a = b;
+        this.b = wi9Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wi9 wi9Var = this.b;
+        switch (b) {
+            case 0:
+                SparseArray sparseArray = wi9Var.n;
+                int size = sparseArray.size();
+                for (int i = 0; i < size; i++) {
+                    ((zi9) sparseArray.valueAt(i)).getClass();
+                    zi9.a(null, null);
+                }
+                sparseArray.clear();
+                break;
+            default:
+                cj9 cj9Var = wi9Var.r;
+                if (cj9Var.H == wi9Var) {
+                    cj9Var.p();
+                    break;
+                }
+                break;
         }
-        if (obj == null || vi9.class != obj.getClass()) {
-            return false;
-        }
-        vi9 vi9Var = (vi9) obj;
-        return this.a == vi9Var.a && this.b == vi9Var.b;
-    }
-
-    public final int hashCode() {
-        return (this.a << 1) + (this.b ? 1 : 0);
     }
 }

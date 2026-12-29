@@ -1,27 +1,24 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class ajd extends TLObject {
-    public byte[] data;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class ajd extends TLObject {
+    public int flags;
+    public String next_offset;
+    public long subscriptions_missing_balance;
+    public String subscriptions_next_offset;
+    public TL_stars.StarsAmount balance = TL_stars.StarsAmount.ofStars(0);
+    public ArrayList<itc> subscriptions = new ArrayList<>();
+    public ArrayList<TL_stars.StarsTransaction> history = new ArrayList<>();
+    public ArrayList<bxb> chats = new ArrayList<>();
+    public ArrayList<k2d> users = new ArrayList<>();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "wallet.encryptedSecretPhrasePart";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.data = inputSerializedData.readByteArray(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(417867063);
-        outputSerializedData.writeByteArray(this.data);
+    public static ajd TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (ajd) TLObject.TLdeserialize("payments.StarsStatus", i != -1141231252 ? i != 1822222573 ? null : new bjd() : new TL_stars.TL_payments_starsStatus_layer194(), inputSerializedData, i, z);
     }
 }

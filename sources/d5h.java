@@ -1,19 +1,92 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class d5h implements mz7 {
-    public static final d5h a = new d5h();
-    public static final kf4 b = new kf4("logEventKey", h50.o(fhg.h(mkg.class, new hig(1))));
-    public static final kf4 c = new kf4("eventCount", h50.o(fhg.h(mkg.class, new hig(2))));
-    public static final kf4 d = new kf4("inferenceDurationStats", h50.o(fhg.h(mkg.class, new hig(3))));
+import java.util.ListIterator;
 
-    @Override // r64
-    public final void a(Object obj, Object obj2) {
-        wug wugVar = (wug) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, wugVar.a);
-        nz7Var.a(c, wugVar.b);
-        nz7Var.a(d, wugVar.c);
+/* loaded from: classes.dex */
+public final class d5h implements ListIterator {
+    public final /* synthetic */ byte a;
+    public ListIterator b;
+
+    public d5h(ymi ymiVar, int i) {
+        this.a = (byte) 2;
+        this.b = ymiVar.a.listIterator(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final /* synthetic */ void add(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
+        }
+        return this.b.hasNext();
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        switch (this.a) {
+        }
+        return this.b.hasPrevious();
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final /* synthetic */ Object next() {
+        switch (this.a) {
+        }
+        return (String) this.b.next();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        switch (this.a) {
+        }
+        return this.b.nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final /* synthetic */ Object previous() {
+        switch (this.a) {
+        }
+        return (String) this.b.previous();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        switch (this.a) {
+        }
+        return this.b.previousIndex();
+    }
+
+    @Override // java.util.ListIterator, java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override // java.util.ListIterator
+    public final /* synthetic */ void set(Object obj) {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
     }
 }

@@ -1,31 +1,33 @@
 // default package
 
-import java.io.FilterOutputStream;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class gr7 extends FilterOutputStream {
-    public final void a() {
-        ((FilterOutputStream) this).out.write("0\r\n\r\n".getBytes());
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class gr7 extends u6f {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        u6f.h(new gr7());
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return;
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        hr7 hr7Var = (hr7) view;
+        hr7Var.a(v6fVar.d, v6fVar.A, (fib) v6fVar.H);
+        hr7Var.b(v6fVar.e, false);
+        boolean z2 = v6fVar.f;
+        if (hr7Var.h != z2) {
+            hr7Var.h = z2;
+            hr7Var.J.a(z2);
+            hr7Var.invalidate();
         }
-        ((FilterOutputStream) this).out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
-        ((FilterOutputStream) this).out.write(bArr, i, i2);
-        ((FilterOutputStream) this).out.write("\r\n".getBytes());
+        hr7Var.setOnCheckboxClick(v6fVar.E);
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
-    public final void write(byte[] bArr) {
-        write(bArr, 0, bArr.length);
-    }
-
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
-    public final void write(int i) {
-        write(new byte[]{(byte) i}, 0, 1);
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new hr7(context, uleVar);
     }
 }

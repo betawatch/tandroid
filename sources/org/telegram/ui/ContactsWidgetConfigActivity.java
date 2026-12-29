@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.content.Intent;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public class ContactsWidgetConfigActivity extends ExternalActionActivity {
     public static final /* synthetic */ int J = 0;
@@ -20,15 +20,15 @@ public class ContactsWidgetConfigActivity extends ExternalActionActivity {
                 finish();
                 return;
             }
-            rh4.k(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
-            hy3 hy3Var = new hy3(1, this.I);
-            hy3Var.H = new zn2(this, (byte) 3);
+            sh4.k(10, "onlySelect", "dialogsType", true).putBoolean("allowSwitchAccount", true);
+            iy3 iy3Var = new iy3(1, this.I);
+            iy3Var.H = new ao2(this, (byte) 3);
             if (nm.S1()) {
                 if (this.d.getFragmentStack().isEmpty()) {
-                    this.d.b(-1, hy3Var);
+                    this.d.b(-1, iy3Var);
                 }
             } else if (this.c.getFragmentStack().isEmpty()) {
-                this.c.b(-1, hy3Var);
+                this.c.b(-1, iy3Var);
             }
             if (!nm.S1()) {
                 this.e.setVisibility(8);

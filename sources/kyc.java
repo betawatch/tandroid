@@ -1,26 +1,36 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class kyc extends zsc {
-    public wrc stealth_mode;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class kyc extends rvc {
+    public final /* synthetic */ byte a;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateStoriesStealthMode";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.stealth_mode = wrc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        switch (this.a) {
+            case 0:
+                return "updateLoginToken";
+            case 1:
+                return "updateMasks";
+            default:
+                return "updateStarGiftCraftFail";
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(738741697);
-        this.stealth_mode.serializeToStream(outputSerializedData);
+        switch (this.a) {
+            case 0:
+                outputSerializedData.writeInt32(1448076945);
+                break;
+            case 1:
+                outputSerializedData.writeInt32(-1809079651);
+                break;
+            default:
+                outputSerializedData.writeInt32(-1408818108);
+                break;
+        }
     }
 }

@@ -1,36 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nye implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w7f b;
-    public final /* synthetic */ String c;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ nye(w7f w7fVar, String str, byte b) {
-        this.a = b;
-        this.b = w7fVar;
-        this.c = str;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class nye {
+    public TLRPC.TL_forumTopic a;
+    public m3a b;
+    public final /* synthetic */ rye c;
+
+    public nye(rye ryeVar) {
+        this.c = ryeVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        w7f w7fVar = this.b;
-        switch (b) {
-            case 0:
-                w7fVar.a(str, Boolean.FALSE);
-                break;
-            case 1:
-                w7fVar.a(null, str);
-                break;
-            case 2:
-                w7fVar.a(null, str);
-                break;
-            default:
-                w7fVar.a(null, str);
-                break;
+    public final long a() {
+        m3a m3aVar = this.b;
+        if (m3aVar != null) {
+            return m3aVar.a;
         }
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
+        }
+        int i = rye.u0;
+        return this.c.c ? gj3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
     }
 }

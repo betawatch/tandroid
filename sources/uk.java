@@ -5,7 +5,7 @@ import java.math.BigInteger;
 import java.math.MathContext;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class uk {
     public final vk a;
@@ -45,10 +45,10 @@ public final class uk {
     public static uk k(double d, vk vkVar) {
         vk vkVar2 = vk.b;
         if (vkVar == vkVar2) {
-            return new uk((long) ((d / gj7.w1(b6f.w0).r4.k.i) * 1.0E9d), vkVar2).o(2);
+            return new uk((long) ((d / mk7.w1(t9f.w0).r4.k.i) * 1.0E9d), vkVar2).o(2);
         }
         vk vkVar3 = vk.a;
-        return vkVar == vkVar3 ? new uk((long) (((d * 100000.0d) / gj7.w1(b6f.w0).r4.H3.i) * 1.0E9d), vkVar3).o(0) : h(0L, vkVar);
+        return vkVar == vkVar3 ? new uk((long) (((d * 100000.0d) / mk7.w1(t9f.w0).r4.J3.i) * 1.0E9d), vkVar3).o(0) : h(0L, vkVar);
     }
 
     public static uk m(TL_stars.StarsAmount starsAmount) {
@@ -80,7 +80,7 @@ public final class uk {
     }
 
     public final String d() {
-        StringBuilder sb = new StringBuilder(ki6.E(a(), ','));
+        StringBuilder sb = new StringBuilder(fj6.E(a(), ','));
         long j = this.b % 1000000000;
         if (j == 0) {
             return sb.toString();
@@ -114,10 +114,10 @@ public final class uk {
     public final double f() {
         vk vkVar = this.a;
         if (vkVar == vk.a) {
-            return ((c() / 1000.0d) * gj7.w1(b6f.w0).r4.H3.i) / 100.0d;
+            return ((c() / 1000.0d) * mk7.w1(t9f.w0).r4.J3.i) / 100.0d;
         }
         if (vkVar == vk.b) {
-            return c() * gj7.w1(b6f.w0).r4.k.i;
+            return c() * mk7.w1(t9f.w0).r4.k.i;
         }
         return 0.0d;
     }
@@ -127,10 +127,10 @@ public final class uk {
         vk vkVar = this.a;
         if (j == 0) {
             int ordinal = vkVar.ordinal();
-            return ordinal != 0 ? ordinal == 1 ? ki6.H(' ', "TonCount", (int) a()) : "" : ki6.H(' ', "StarsCount", (int) a());
+            return ordinal != 0 ? ordinal == 1 ? fj6.H(' ', "TonCount", (int) a()) : "" : fj6.H(' ', "StarsCount", (int) a());
         }
         int ordinal2 = vkVar.ordinal();
-        return ordinal2 != 0 ? ordinal2 != 1 ? "" : ki6.a0(null, null, 2131743497, b()) : ki6.a0(null, null, 2131744566, b());
+        return ordinal2 != 0 ? ordinal2 != 1 ? "" : fj6.a0(null, null, 2131743463, b()) : fj6.a0(null, null, 2131744533, b());
     }
 
     public final boolean l() {

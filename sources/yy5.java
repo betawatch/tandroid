@@ -1,22 +1,28 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.SharedPreferences;
 import android.graphics.SurfaceTexture;
-import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.Surface;
-import android.view.TextureView;
-import j$.util.Objects;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.Map;
+import java.util.TimeZone;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
 import org.telegram.messenger.Intro;
-import org.telegram.messenger.voip.VoIPService;
-import org.webrtc.EglRenderer;
-import org.webrtc.ThreadUtils;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.LocalTranslate.LocalTranslate;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class yy5 implements TextureView.SurfaceTextureListener {
+public final /* synthetic */ class yy5 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -25,452 +31,382 @@ public final class yy5 implements TextureView.SurfaceTextureListener {
         this.b = obj;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v0, types: [eie] */
-    /* JADX WARN: Type inference failed for: r7v0, types: [eie] */
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        final byte b = 1;
-        switch (this.a) {
-            case 0:
-                az5 az5Var = (az5) this.b;
-                if (az5Var.M == null && surfaceTexture != null) {
-                    az5Var.M = new zy5(az5Var, surfaceTexture);
-                    Intro.onSurfaceChanged(i, i2, Math.min(i / 150.0f, i2 / 150.0f), 0);
-                    az5Var.M.postRunnable(new xy5(this, objArr == true ? 1 : 0));
-                    zy5 zy5Var = az5Var.M;
-                    zy5Var.postRunnable(zy5Var.x);
-                    break;
-                }
-                break;
-            case 1:
-                vm8 vm8Var = (vm8) this.b;
-                EglRenderer eglRenderer = vm8Var.a;
-                if (!vm8Var.c && vm8Var.b != surfaceTexture) {
-                    vm8Var.b = surfaceTexture;
-                    if (i > 0 && i2 > 0) {
-                        eglRenderer.setLayoutAspectRatio(i / i2);
-                    }
-                    eglRenderer.createEglSurface(surfaceTexture);
-                    break;
-                }
-                break;
-            case 2:
-                ov9 ov9Var = (ov9) this.b;
-                ov9Var.j.b("preview surface available: view=" + i + "x" + i2);
-                Handler handler = ov9Var.n;
-                if (ov9Var.V && handler != null && ov9Var.c.isAvailable()) {
-                    handler.post(new cv9(ov9Var, b));
-                    break;
-                }
-                break;
-            case 3:
-                kz9 kz9Var = (kz9) this.b;
-                kz9Var.u0 = new Surface(surfaceTexture);
-                kz9Var.v();
-                break;
-            case 4:
-                oxa oxaVar = (oxa) this.b;
-                if (oxaVar.f == null) {
-                    nxa nxaVar = new nxa(oxaVar, surfaceTexture, i, i2, new mxa(oxaVar, (byte) 1));
-                    oxaVar.f = nxaVar;
-                    nxaVar.start();
-                    break;
-                }
-                break;
-            case 5:
-                ((die) this.b).c.a(surfaceTexture, true);
-                break;
-            case 6:
-                final jie jieVar = (jie) this.b;
-                ArrayList arrayList = jieVar.c;
-                hie hieVar = jieVar.a;
-                if (hieVar != null) {
-                    hieVar.g();
-                    jieVar.a = null;
-                }
-                final Object[] objArr3 = objArr2 == true ? 1 : 0;
-                hie hieVar2 = new hie(surfaceTexture, new Runnable() { // from class: eie
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = objArr3;
-                        jie jieVar2 = jieVar;
-                        switch (b2) {
-                            case 0:
-                                jieVar2.invalidate();
-                                break;
-                            default:
-                                Boolean bool = jie.f;
-                                Runnable runnable = jieVar2.d;
-                                if (runnable != null) {
-                                    jieVar2.e = true;
-                                    jieVar2.d = null;
-                                    jie.b(runnable);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, new Runnable() { // from class: eie
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        jie jieVar2 = jieVar;
-                        switch (b2) {
-                            case 0:
-                                jieVar2.invalidate();
-                                break;
-                            default:
-                                Boolean bool = jie.f;
-                                Runnable runnable = jieVar2.d;
-                                if (runnable != null) {
-                                    jieVar2.e = true;
-                                    jieVar2.d = null;
-                                    jie.b(runnable);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                }, i, i2);
-                jieVar.a = hieVar2;
-                hieVar2.a = h64.m(jieVar.getContext()).i();
-                if (!arrayList.isEmpty()) {
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        iie iieVar = (iie) arrayList.get(i3);
-                        Bitmap bitmap = iieVar.e;
-                        if (bitmap != null) {
-                            jieVar.a.c(iieVar.f, bitmap, iieVar.c, iieVar.d);
-                        } else {
-                            ArrayList arrayList2 = iieVar.b;
-                            hie hieVar3 = jieVar.a;
-                            if (arrayList2 != null) {
-                                hieVar3.d(arrayList2, iieVar.d);
-                            } else {
-                                hieVar3.b(iieVar.g, iieVar.a, iieVar.d);
-                            }
-                        }
-                    }
-                    arrayList.clear();
-                    Choreographer.getInstance().postFrameCallback(jieVar.b);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        az5 az5Var;
+        EGLDisplay eGLDisplay;
+        EGLSurface eGLSurface;
         byte b = 2;
         switch (this.a) {
             case 0:
-                az5 az5Var = (az5) this.b;
-                zy5 zy5Var = az5Var.M;
-                if (zy5Var != null) {
-                    zy5Var.postRunnable(new xy5(zy5Var, b));
-                    az5Var.M = null;
-                }
-                return true;
-            case 2:
-                ((ov9) this.b).j.b("preview surface destroyed: active=" + ((ov9) this.b).V + ", stopping=" + ((ov9) this.b).Z);
-                if (((ov9) this.b).V && !((ov9) this.b).Z) {
-                    ((ov9) this.b).R(new IllegalStateException("Preview SurfaceTexture was destroyed"));
-                }
-                break;
-            case 1:
-                return true;
-            case 3:
-                kz9 kz9Var = (kz9) this.b;
-                Surface surface = kz9Var.u0;
-                kz9Var.u0 = null;
-                xg6 xg6Var = new xg6(surface, surfaceTexture, (byte) 3);
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (!kz9Var.v0 || sharedInstance == null) {
-                    kz9Var.v0 = false;
-                    xg6Var.run();
-                } else {
-                    kz9Var.v0 = false;
-                    sharedInstance.setRtmpStreamVideoOutput(null, xg6Var);
-                }
-                return false;
-            case 4:
-                nxa nxaVar = ((oxa) this.b).f;
-                if (nxaVar != null) {
-                    nxaVar.a = false;
-                    ((oxa) this.b).f = null;
-                }
-                return true;
-            case 5:
-                ThreadUtils.checkIsOnMainThread();
-                ((die) this.b).c.f(null, true);
-                return false;
-            case 6:
-                jie jieVar = (jie) this.b;
-                hie hieVar = jieVar.a;
-                if (hieVar != null) {
-                    hieVar.g();
-                    jieVar.a = null;
-                }
-                Runnable runnable = jieVar.d;
-                if (runnable != null) {
-                    jieVar.d = null;
-                    jie.b(runnable);
-                }
-                return false;
-            default:
-                awf awfVar = (awf) this.b;
-                TextureView textureView = awfVar.d;
-                if (!awfVar.W) {
-                    return true;
-                }
-                if (awfVar.d0) {
-                    awfVar.r = (byte) 2;
-                }
-                textureView.setSurfaceTexture(surfaceTexture);
-                textureView.setVisibility(0);
-                awfVar.W = false;
-                return false;
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        Handler handler;
-        switch (this.a) {
-            case 0:
-                if (((az5) this.b).M != null) {
-                    Intro.onSurfaceChanged(i, i2, Math.min(i / 150.0f, i2 / 150.0f), 0);
+                zy5 zy5Var = (zy5) this.b;
+                long currentTimeMillis = System.currentTimeMillis();
+                bz5 bz5Var = (bz5) zy5Var.b;
+                Intro.setPage(bz5Var.L);
+                Intro.setDate((currentTimeMillis - bz5Var.N) / 1000.0f);
+                Intro.onDrawFrame(0);
+                az5 az5Var2 = bz5Var.M;
+                if (az5Var2 == null || !az5Var2.isAlive() || (eGLDisplay = (az5Var = bz5Var.M).c) == null || (eGLSurface = az5Var.f) == null) {
                     return;
                 }
-                return;
-            case 1:
-                vm8 vm8Var = (vm8) this.b;
-                if (i <= 0 || i2 <= 0) {
+                try {
+                    az5Var.b.eglSwapBuffers(eGLDisplay, eGLSurface);
+                    return;
+                } catch (Exception unused) {
                     return;
                 }
-                vm8Var.a.setLayoutAspectRatio(i / i2);
+            case 1:
+                bz5 bz5Var2 = (bz5) ((fw0) this.b).c;
+                bz5Var2.presentFragment(new kp6(), true);
+                bz5Var2.Q = true;
                 return;
             case 2:
-                ov9 ov9Var = (ov9) this.b;
-                ov9Var.j.b("preview surface size changed: view=" + i + "x" + i2);
-                ov9Var.f0();
+                ((az5) this.b).finish();
+                Looper myLooper = Looper.myLooper();
+                if (myLooper != null) {
+                    myLooper.quit();
+                    return;
+                }
                 return;
             case 3:
+                lz5 lz5Var = (lz5) this.b;
+                lz5Var.f.e.smoothScrollTo(0, lz5Var.getHeight());
                 return;
             case 4:
-                nxa nxaVar = ((oxa) this.b).f;
-                if (nxaVar != null) {
-                    synchronized (nxaVar.e) {
-                        nxaVar.f = true;
-                        nxaVar.h = i;
-                        nxaVar.n = i2;
-                    }
-                    return;
-                }
+                ((VideoFrame.I420Buffer) this.b).release();
                 return;
             case 5:
-                return;
-            case 6:
-                hie hieVar = ((jie) this.b).a;
-                if (hieVar == null || (handler = hieVar.getHandler()) == null || !hieVar.b.get()) {
+                ko4 ko4Var = (ko4) this.b;
+                p46 p46Var = (p46) ko4Var.c;
+                if (p46Var == p46.b) {
+                    ko4Var.a(p46.a, true);
+                    return;
+                } else {
+                    if (p46Var == p46.c) {
+                        ko4Var.a(p46.d, true);
+                        return;
+                    }
                     return;
                 }
-                handler.sendMessage(handler.obtainMessage(1, i, i2));
+            case 6:
+                j56 j56Var = ((jm8) this.b).F1;
+                if (j56Var != null) {
+                    j56Var.E0();
+                    return;
+                }
                 return;
-            default:
+            case 7:
+                ((e21) this.b).b();
                 return;
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        long j;
-        long j2;
-        float f;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            case 2:
-                ew9 ew9Var = ((ov9) this.b).v;
-                if (ew9Var != null) {
-                    long timestamp = surfaceTexture.getTimestamp();
-                    long j3 = ew9Var.I1;
-                    if (j3 != 0 && timestamp >= j3) {
-                        ew9Var.J1 = true;
-                    }
-                    if (ew9Var.D1) {
-                        ew9Var.Q1++;
-                        if (timestamp != ew9Var.S1) {
-                            ew9Var.R1++;
-                        }
-                        ew9Var.S1 = timestamp;
+            case 8:
+                ((LaunchActivity) ((be3) this.b).b).E0.setVisibility(8);
+                return;
+            case 9:
+                c96 c96Var = (c96) this.b;
+                LaunchActivity launchActivity = c96Var.c;
+                launchActivity.R0 = false;
+                boolean z = launchActivity.Q0;
+                launchActivity.F();
+                if (z != launchActivity.Q0) {
+                    c96Var.requestLayout();
+                    return;
+                }
+                return;
+            case 10:
+                kb6 kb6Var = (kb6) ((vc) this.b).d;
+                kb6Var.q1.presentFragment(sbb.m0(kb6Var.a1(), true));
+                return;
+            case 11:
+                cd6 cd6Var = (cd6) this.b;
+                pa9 pa9Var = cd6Var.d;
+                if (pa9Var != null) {
+                    cd6Var.q0(pa9Var.getCurrentLink());
+                    return;
+                }
+                return;
+            case 12:
+                vf6 vf6Var = (vf6) this.b;
+                long uptimeMillis = SystemClock.uptimeMillis();
+                ArrayList arrayList = vf6Var.a;
+                ArrayList arrayList2 = new ArrayList(arrayList);
+                int size = arrayList2.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList2.get(i);
+                    i++;
+                    uf6 uf6Var = (uf6) obj;
+                    if (uf6Var.b && uptimeMillis - uf6Var.c > 5000) {
+                        arrayList.remove(uf6Var);
+                        vf6Var.removeView(uf6Var);
                     }
                 }
-                if (((ov9) this.b).Y) {
-                    byte b2 = 0;
-                    ((ov9) this.b).Y = false;
-                    rv9 rv9Var = ((ov9) this.b).j;
-                    StringBuilder sb = new StringBuilder("camera switch first preview frame: path=");
-                    sb.append(((ov9) this.b).n0 ? "DUAL_ACTIVE" : "SEQUENTIAL");
-                    sb.append(", totalElapsedMs=");
-                    sb.append(ov9.y(((ov9) this.b).J0));
-                    rv9Var.b(sb.toString());
-                    ox9 ox9Var = (ox9) ((ov9) this.b).k.b;
-                    Handler handler = ox9Var.i;
-                    mk4 mk4Var = ox9Var.d;
-                    Objects.requireNonNull(mk4Var);
-                    handler.post(new fx9(mk4Var, b2));
+                yy5 yy5Var = vf6Var.h;
+                vf6Var.removeCallbacks(yy5Var);
+                if (arrayList.isEmpty()) {
+                    return;
                 }
-                long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                long timestamp2 = surfaceTexture.getTimestamp();
-                ov9 ov9Var = (ov9) this.b;
-                if (!ov9Var.C1 && ov9Var.e0) {
-                    ov9 ov9Var2 = (ov9) this.b;
-                    ov9Var2.C1 = true;
-                    ox9 ox9Var2 = (ox9) ov9Var2.k.b;
-                    Handler handler2 = ox9Var2.i;
-                    mk4 mk4Var2 = ox9Var2.d;
-                    Objects.requireNonNull(mk4Var2);
-                    handler2.post(new fx9(mk4Var2, b));
+                vf6Var.postDelayed(yy5Var, 500L);
+                return;
+            case 13:
+                og6 og6Var = (og6) this.b;
+                ArrayList arrayList3 = og6Var.s;
+                yy5 yy5Var2 = og6Var.I;
+                if (yy5Var2 != null) {
+                    nm.r(yy5Var2);
+                    og6Var.I = null;
                 }
-                ov9 ov9Var3 = (ov9) this.b;
-                if (ov9Var3.K0 == 0) {
-                    ov9Var3.K0 = elapsedRealtimeNanos;
-                    rv9 rv9Var2 = ov9Var3.j;
-                    StringBuilder sb2 = new StringBuilder("preview frame delivery started: thread=");
-                    sb2.append(Thread.currentThread().getName());
-                    sb2.append(", view=");
-                    sb2.append(((ov9) this.b).c.getWidth());
-                    sb2.append("x");
-                    sb2.append(((ov9) this.b).c.getHeight());
-                    sb2.append(", buffer=");
-                    rx5 rx5Var = ((ov9) this.b).c;
-                    sb2.append(Math.max(1, Math.min(1080, Math.min(rx5Var.getWidth(), rx5Var.getHeight()))));
-                    sb2.append(", attached=");
-                    sb2.append(((ov9) this.b).c.isAttachedToWindow());
-                    sb2.append(", shown=");
-                    sb2.append(((ov9) this.b).c.isShown());
-                    sb2.append(", alpha=");
-                    sb2.append(((ov9) this.b).c.getAlpha());
-                    sb2.append(", hardwareAccelerated=");
-                    sb2.append(((ov9) this.b).c.isHardwareAccelerated());
-                    sb2.append(", displayRefreshRate=");
-                    sb2.append(((ov9) this.b).c.getDisplay() == null ? "unknown" : Float.valueOf(((ov9) this.b).c.getDisplay().getRefreshRate()));
-                    rv9Var2.b(sb2.toString());
-                }
-                ov9 ov9Var4 = (ov9) this.b;
-                long j4 = ov9Var4.M0;
-                if (j4 != 0) {
-                    long j5 = elapsedRealtimeNanos - j4;
-                    j = 0;
-                    ov9Var4.O0++;
-                    ov9Var4.P0 += j5;
-                    j2 = 1;
-                    double d = j5;
-                    ov9Var4.Q0 = (d * d) + ov9Var4.Q0;
-                    long j6 = ov9Var4.R0;
-                    if (j6 == 0 || j5 < j6) {
-                        ov9Var4.R0 = j5;
-                    }
-                    ov9Var4.S0 = Math.max(ov9Var4.S0, j5);
-                    if (j5 > 50000000) {
-                        ov9Var4.T0++;
-                    }
-                    if (j5 > 100000000) {
-                        ov9Var4.U0++;
-                    }
-                } else {
-                    j = 0;
-                    j2 = 1;
-                }
-                ov9 ov9Var5 = (ov9) this.b;
-                ov9Var5.M0 = elapsedRealtimeNanos;
-                long j7 = ov9Var5.N0;
-                if (timestamp2 > j7) {
-                    if (ov9Var5.W0 == j) {
-                        ov9Var5.W0 = timestamp2;
-                    }
-                    ov9Var5.X0 = timestamp2;
-                    ov9Var5.V0 += j2;
-                } else if (j7 != j) {
-                    ov9Var5.Y0 += j2;
-                }
-                ov9Var5.N0 = timestamp2;
-                ov9Var5.L0 += j2;
-                long j8 = elapsedRealtimeNanos - ov9Var5.K0;
-                if (j8 >= 5000000000L) {
-                    rx5 rx5Var2 = ov9Var5.c;
-                    long j9 = ov9Var5.X0 - ov9Var5.W0;
-                    if (j9 > j) {
-                        if (ov9Var5.V0 > j2) {
-                            f = ((r11 - j2) * 1.0E9f) / j9;
-                            ov9Var5.j.b("preview frame delivery: callbackFps=" + ((ov9Var5.L0 * 1.0E9f) / j8) + ", timestampFps=" + f + ", callbackIntervalMs={avg=" + ov9.d(ov9Var5.P0, ov9Var5.O0) + ", min=" + (ov9Var5.R0 / 1000000.0f) + ", max=" + (ov9Var5.S0 / 1000000.0f) + ", jitter=" + ov9.Y(ov9Var5.Q0, ov9Var5.P0, ov9Var5.O0) + "}, gaps={over50ms=" + ov9Var5.T0 + ", over100ms=" + ov9Var5.U0 + "}, nonMonotonicTimestamps=" + ov9Var5.Y0 + ", viewState={shown=" + rx5Var2.isShown() + ", alpha=" + rx5Var2.getAlpha() + ", windowVisibility=" + rx5Var2.getWindowVisibility() + "}");
-                            ov9Var5.T();
-                            ov9Var5.K0 = elapsedRealtimeNanos;
-                            break;
+                int currentTime = ConnectionsManager.getInstance(og6Var.R).getCurrentTime();
+                for (int size2 = arrayList3.size() - 1; size2 >= 0; size2--) {
+                    ng6 ng6Var = (ng6) arrayList3.get(size2);
+                    ArrayList arrayList4 = ng6Var.f;
+                    int size3 = arrayList4.size();
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < size3) {
+                            Object obj2 = arrayList4.get(i2);
+                            i2++;
+                            mg6 mg6Var = (mg6) obj2;
+                            long j = mg6Var.g;
+                            if (j <= 0 || currentTime - mg6Var.d > tm5.b(ng6Var.a, (int) j, 0)) {
+                            }
+                        } else {
+                            arrayList3.remove(size2);
                         }
                     }
-                    f = 0.0f;
-                    ov9Var5.j.b("preview frame delivery: callbackFps=" + ((ov9Var5.L0 * 1.0E9f) / j8) + ", timestampFps=" + f + ", callbackIntervalMs={avg=" + ov9.d(ov9Var5.P0, ov9Var5.O0) + ", min=" + (ov9Var5.R0 / 1000000.0f) + ", max=" + (ov9Var5.S0 / 1000000.0f) + ", jitter=" + ov9.Y(ov9Var5.Q0, ov9Var5.P0, ov9Var5.O0) + "}, gaps={over50ms=" + ov9Var5.T0 + ", over100ms=" + ov9Var5.U0 + "}, nonMonotonicTimestamps=" + ov9Var5.Y0 + ", viewState={shown=" + rx5Var2.isShown() + ", alpha=" + rx5Var2.getAlpha() + ", windowVisibility=" + rx5Var2.getWindowVisibility() + "}");
-                    ov9Var5.T();
-                    ov9Var5.K0 = elapsedRealtimeNanos;
                 }
-                break;
-            case 3:
-                kz9 kz9Var = (kz9) this.b;
-                if (!kz9Var.x0) {
-                    kz9Var.x0 = true;
-                    nm.r(kz9Var.P0);
-                    kz9Var.w.setVisibility(8);
-                    kz9Var.x.setVisibility(8);
-                    kz9Var.p();
-                    kz9Var.j();
-                    break;
+                Collections.sort(arrayList3, new wf6(og6Var, b));
+                og6Var.n.O(true);
+                og6Var.t(true);
+                og6Var.l();
+                return;
+            case 14:
+                po8 po8Var = ((zg6) this.b).e.a;
+                if (po8Var != null) {
+                    po8Var.e();
+                    return;
                 }
-                break;
-            case 4:
-            case 5:
-            case 6:
-                break;
+                return;
+            case 15:
+                ((SurfaceTexture) this.b).release();
+                return;
+            case 16:
+                fi6 fi6Var = (fi6) this.b;
+                int i3 = LocalTranslate.a;
+                fi6Var.f = true;
+                LinkedList linkedList = LocalTranslate.b;
+                synchronized (linkedList) {
+                    linkedList.remove(fi6Var);
+                }
+                return;
+            case 17:
+                HashMap hashMap = (HashMap) this.b;
+                try {
+                    ArrayList arrayList5 = new ArrayList();
+                    for (Map.Entry entry : hashMap.entrySet()) {
+                        String str = (String) entry.getKey();
+                        if (qi6.i(str) && !qi6.j.containsKey(str)) {
+                            if (!((String) entry.getValue()).equals(mk7.g1().getString("ltr_stamp_" + str, null))) {
+                                arrayList5.add(str);
+                            }
+                        }
+                    }
+                    if (arrayList5.isEmpty()) {
+                        return;
+                    }
+                    ug4.b("LocalTranslate: new packs on the server, dropping " + arrayList5);
+                    LocalTranslate.j();
+                    SharedPreferences.Editor edit = mk7.g1().edit();
+                    int size4 = arrayList5.size();
+                    int i4 = 0;
+                    while (i4 < size4) {
+                        Object obj3 = arrayList5.get(i4);
+                        i4++;
+                        String str2 = (String) obj3;
+                        qi6.h(str2).delete();
+                        edit.remove("ltr_stamp_" + str2);
+                    }
+                    edit.apply();
+                    qi6.n();
+                    return;
+                } catch (Exception e) {
+                    ug4.g(e, true);
+                    return;
+                }
+            case 18:
+                if (((fj6) ((gl) this.b).b).p0().getTimeZone().equals(TimeZone.getDefault())) {
+                    return;
+                }
+                fj6.D0().Y0();
+                return;
+            case 19:
+                try {
+                    ch9 currentListView = ((jk6) this.b).c0.U0.getCurrentListView();
+                    if (currentListView == null || currentListView.getAdapter() == null) {
+                        return;
+                    }
+                    currentListView.getAdapter().f();
+                    return;
+                } catch (Throwable unused2) {
+                    return;
+                }
+            case 20:
+                EditTextBoldCursor[] editTextBoldCursorArr = ((an6) this.b).b;
+                if (editTextBoldCursorArr != null) {
+                    editTextBoldCursorArr[0].requestFocus();
+                    EditTextBoldCursor editTextBoldCursor = editTextBoldCursorArr[0];
+                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
+                    nm.J3(editTextBoldCursorArr[0]);
+                    return;
+                }
+                return;
+            case 21:
+                en6 en6Var = (en6) this.b;
+                lc9 lc9Var = en6Var.e;
+                EditTextBoldCursor editTextBoldCursor2 = en6Var.a;
+                if (editTextBoldCursor2 != null) {
+                    editTextBoldCursor2.requestFocus();
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.length());
+                    en6Var.H.d2(editTextBoldCursor2);
+                    lc9Var.getAnimatedDrawable().J(0, false, false);
+                    lc9Var.d();
+                    return;
+                }
+                return;
+            case 22:
+                ((lc9) this.b).d();
+                return;
+            case 23:
+                s04 s04Var = (s04) this.b;
+                double currentTimeMillis2 = System.currentTimeMillis();
+                mn6 mn6Var = (mn6) s04Var.b;
+                double d = mn6Var.U;
+                no6 no6Var = mn6Var.w;
+                mn6Var.U = currentTimeMillis2;
+                int i5 = (int) (mn6Var.T - (currentTimeMillis2 - d));
+                mn6Var.T = i5;
+                if (i5 >= 1000) {
+                    int i6 = i5 / 1000;
+                    int i7 = i6 / 60;
+                    int i8 = i6 - (i7 * 60);
+                    no6Var.setTextSize(1, 13.0f);
+                    int i9 = mn6Var.I;
+                    if (i9 == 4 || i9 == 3 || i9 == 11) {
+                        no6Var.setText(fj6.a0(null, null, 2131752572, Integer.valueOf(i7), Integer.valueOf(i8)));
+                        return;
+                    } else {
+                        if (i9 == 2) {
+                            no6Var.setText(fj6.a0(null, null, 2131744790, Integer.valueOf(i7), Integer.valueOf(i8)));
+                            return;
+                        }
+                        return;
+                    }
+                }
+                mn6Var.r();
+                int i10 = mn6Var.I;
+                if (i10 == 3 || i10 == 4 || i10 == 2 || i10 == 11) {
+                    no6Var.setTextSize(1, 15.0f);
+                    int i11 = mn6Var.I;
+                    if (i11 == 4) {
+                        no6Var.setText(fj6.M0(2131745706, null));
+                    } else if (i11 == 15) {
+                        no6Var.setText(fj6.M0(2131751370, null));
+                    } else if (i11 == 11 || i11 == 3) {
+                        no6Var.setText(fj6.M0(2131745705, null));
+                    } else {
+                        no6Var.setText(nm.J2(fj6.M0(2131745707, null), true, 0.0f, 0.0f));
+                    }
+                    int i12 = yle.J9;
+                    ane.X(no6Var, i12, null);
+                    no6Var.setTag(R.id.color_key_tag, Integer.valueOf(i12));
+                    return;
+                }
+                return;
+            case 24:
+                oo6 oo6Var = (oo6) this.b;
+                double currentTimeMillis3 = System.currentTimeMillis();
+                po6 po6Var = oo6Var.b;
+                double d2 = currentTimeMillis3 - po6Var.h0;
+                po6Var.h0 = currentTimeMillis3;
+                int i13 = (int) (po6Var.f0 - d2);
+                po6Var.f0 = i13;
+                if (i13 <= 1000) {
+                    po6Var.setProblemTextVisible(true);
+                    po6Var.w.setVisibility(8);
+                    no6 no6Var2 = po6Var.y;
+                    if (no6Var2 != null) {
+                        no6Var2.setVisibility(0);
+                    }
+                    po6Var.t();
+                    return;
+                }
+                return;
+            case 25:
+                oo6 oo6Var2 = (oo6) this.b;
+                double currentTimeMillis4 = System.currentTimeMillis();
+                po6 po6Var2 = oo6Var2.b;
+                double d3 = po6Var2.g0;
+                no6 no6Var3 = po6Var2.w;
+                po6Var2.g0 = currentTimeMillis4;
+                int i14 = (int) (po6Var2.e0 - (currentTimeMillis4 - d3));
+                po6Var2.e0 = i14;
+                if (i14 < 1000) {
+                    po6Var2.u();
+                    int i15 = po6Var2.m0;
+                    if (i15 == 3 || i15 == 4 || i15 == 2 || i15 == 17 || i15 == 16 || i15 == 11) {
+                        if (i15 == 4) {
+                            no6Var3.setText(fj6.M0(2131745706, "RequestCallButton"));
+                        } else if (i15 == 11 || i15 == 3) {
+                            no6Var3.setText(fj6.M0(2131745705, null));
+                        } else {
+                            no6Var3.setText(fj6.M0(2131745704, "RequestSmsButton"));
+                        }
+                        int i16 = yle.J9;
+                        ane.X(no6Var3, i16, null);
+                        no6Var3.setTag(R.id.color_key_tag, Integer.valueOf(i16));
+                        return;
+                    }
+                    return;
+                }
+                int i17 = i14 / 1000;
+                int i18 = i17 / 60;
+                int i19 = i17 - (i18 * 60);
+                int i20 = po6Var2.m0;
+                if (i20 == 4 || i20 == 3 || i20 == 11) {
+                    no6Var3.setText(fj6.a0("CallAvailableIn", null, 2131752573, Integer.valueOf(i18), Integer.valueOf(i19)));
+                    return;
+                }
+                if (po6Var2.l0 == 2 && (i20 == 2 || i20 == 17 || i20 == 16)) {
+                    no6Var3.setText(fj6.a0("ResendSmsAvailableIn", null, 2131745647, Integer.valueOf(i18), Integer.valueOf(i19)));
+                    return;
+                } else {
+                    if (i20 == 2 || i20 == 17 || i20 == 16) {
+                        no6Var3.setText(fj6.a0("SmsAvailableIn", null, 2131744791, Integer.valueOf(i18), Integer.valueOf(i19)));
+                        return;
+                    }
+                    return;
+                }
+            case 26:
+                ((me5) this.b).run();
+                return;
+            case 27:
+                ((ar6) this.b).q();
+                return;
+            case 28:
+                es6 es6Var = (es6) this.b;
+                es6Var.k = false;
+                es6Var.e();
+                return;
             default:
-                awf awfVar = (awf) this.b;
-                if (awfVar.r == 1) {
-                    awfVar.n.getViewTreeObserver().addOnPreDrawListener(new hb(this, (byte) 12));
-                    awfVar.n.invalidate();
-                    break;
+                it6 it6Var = (it6) this.b;
+                if (it6Var.d) {
+                    it6Var.e = true;
+                    it6Var.r = false;
+                    it6Var.f = 0.0f;
+                    it6Var.h = SystemClock.uptimeMillis();
+                    it6Var.invalidate();
+                    return;
                 }
-                break;
+                return;
         }
-    }
-
-    private final void e(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void f(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void g(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void h(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void i(SurfaceTexture surfaceTexture) {
-    }
-
-    private final void a(SurfaceTexture surfaceTexture, int i, int i2) {
-    }
-
-    private final void b(SurfaceTexture surfaceTexture, int i, int i2) {
-    }
-
-    private final void c(SurfaceTexture surfaceTexture, int i, int i2) {
-    }
-
-    private final void d(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

@@ -1,49 +1,34 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import androidx.appcompat.widget.Toolbar;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class gve extends Drawable {
-    public final Paint a = new Paint(1);
-    public final RectF b = new RectF();
-    public final /* synthetic */ int c;
-    public final /* synthetic */ nve d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gve implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Toolbar b;
 
-    public gve(nve nveVar, int i) {
-        this.d = nveVar;
-        this.c = i;
+    public /* synthetic */ gve(Toolbar toolbar, byte b) {
+        this.a = b;
+        this.b = toolbar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float f = this.c;
-        rectF.inset(f, f);
-        float height = rectF.height() / 2.0f;
-        int u0 = aje.u0(aje.I5, this.d.e);
-        Paint paint = this.a;
-        paint.setColor(u0);
-        canvas.drawRoundRect(rectF, height, height, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Toolbar toolbar = this.b;
+        switch (b) {
+            case 0:
+                ive iveVar = toolbar.i0;
+                t97 t97Var = iveVar == null ? null : iveVar.b;
+                if (t97Var != null) {
+                    t97Var.collapseActionView();
+                    break;
+                }
+                break;
+            default:
+                toolbar.m();
+                break;
+        }
     }
 }

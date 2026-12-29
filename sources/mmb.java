@@ -1,24 +1,14 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.StaticLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class mmb {
-    public final EditTextBoldCursor a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public StaticLayout d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public float h;
-    public float i;
-    public ValueAnimator j;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public abstract class mmb {
+    public abstract void a(Canvas canvas, float f);
 
-    public mmb(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
-    }
+    public abstract void b(boolean z);
+
+    public abstract void c(View view);
 }

@@ -1,89 +1,105 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class j32 extends View implements tie {
-    public final eua a;
-    public final Paint b;
-    public float c;
-    public xxa d;
-    public final wie e;
+public final /* synthetic */ class j32 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public j32(Context context, wie wieVar) {
-        super(context);
-        eua euaVar = new eua(new zx1((byte) 3), new zx1((byte) 4));
-        euaVar.c = 100.0f;
-        this.a = euaVar;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.e = wieVar;
-        paint.setColor(aje.u0(aje.xi, wieVar));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(nm.M(2.0f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public /* synthetic */ j32(int i, wq2 wq2Var) {
+        this.a = (byte) 7;
+        this.b = i;
+        this.c = wq2Var;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        if (this.c > 0.0f) {
-            float height = getHeight();
-            Paint paint = this.b;
-            float strokeWidth = height - (paint.getStrokeWidth() / 2.0f);
-            canvas.drawLine(0.0f, strokeWidth, getWidth() * this.c, strokeWidth, paint);
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00ab  */
+    @Override // org.telegram.tgnet.RequestDelegate
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        dc7 dc7Var;
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                nm.h3(new qm7(obj, (Object) tLObject, i, (byte) 14));
+                break;
+            case 1:
+                nm.h3(new ww6(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 17));
+                break;
+            case 2:
+                nm.h3(new ww6(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 0));
+                break;
+            case 3:
+                nm.h3(new nb5(obj, (Object) tLObject, i, (byte) 11));
+                break;
+            case 4:
+                nm.h3(new n19(obj, (Object) tLObject, i, (byte) 13));
+                break;
+            case 5:
+                v4b v4bVar = (v4b) obj;
+                if (tLObject instanceof ifd) {
+                    ifd ifdVar = (ifd) tLObject;
+                    for (int i2 = 0; i2 < ifdVar.messages.size(); i2++) {
+                        TLRPC.Message message = ifdVar.messages.get(i2);
+                        if (message != null && message.id == i) {
+                            aec aecVar = message.action;
+                            if ((aecVar instanceof ugc) || (aecVar instanceof ygc)) {
+                                dc7Var = new dc7(v4bVar.a, message, false, false);
+                                dc7Var.b6();
+                                if (dc7Var == null) {
+                                    nm.h3(new uka((Object) v4bVar, (Object) tLObject, (Object) dc7Var, (byte) 16));
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                dc7Var = null;
+                if (dc7Var == null) {
+                }
+                break;
+            case 6:
+                nm.h3(new n19(obj, i, (Object) tLObject, (byte) 17));
+                break;
+            case 7:
+                nm.h3(new n19((Object) tLObject, i, obj, (byte) 22));
+                break;
+            case 8:
+                pfb pfbVar = (pfb) obj;
+                if (tLObject instanceof okd) {
+                    ArrayList arrayList = new ArrayList();
+                    okd okdVar = (okd) tLObject;
+                    for (int i3 = 0; i3 < okdVar.stories.size(); i3++) {
+                        arrayList.add(pfbVar.y(okdVar.stories.get(i3)));
+                    }
+                    nm.h3(new xma(pfbVar, arrayList, okdVar, i));
+                    break;
+                } else {
+                    nm.h3(new mfb(pfbVar, (byte) 0));
+                    break;
+                }
+            case 9:
+                ((VoIPService) obj).lambda$startScreenCapture$63(i, tLObject, tL_error);
+                break;
+            default:
+                nm.h3(new mre(obj, i, (Object) tLObject, (byte) 12));
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        xxa xxaVar = new xxa(this, this.a);
-        yxa yxaVar = new yxa();
-        yxaVar.b(400.0f);
-        yxaVar.a(1.0f);
-        xxaVar.m = yxaVar;
-        this.d = xxaVar;
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.d.d();
-        this.d = null;
-    }
-
-    public void setLoadProgress(float f) {
-        this.c = f;
-        invalidate();
-    }
-
-    public void setLoadProgressAnimated(float f) {
-        xxa xxaVar = this.d;
-        if (xxaVar == null) {
-            setLoadProgress(f);
-            return;
-        }
-        xxaVar.m.i = f * 100.0f;
-        xxaVar.h();
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        try {
-            this.b.setColor(aje.u0(aje.xi, this.e));
-            invalidate();
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
+    public /* synthetic */ j32(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 }

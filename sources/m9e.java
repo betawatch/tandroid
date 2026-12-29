@@ -1,35 +1,37 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class m9e extends TLMethod {
-    public boolean dark;
-    private int flags;
-    public int msg_id;
-    public p5c peer;
+    public String slug;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ghd) TLObject.TLdeserialize("stats.pollStats", 697941741 != i ? null : new ghd(), inputSerializedData, i, z);
+        djd djdVar;
+        if (1097619176 != i) {
+            djdVar = null;
+        } else {
+            djdVar = new djd();
+            djdVar.chats = new ArrayList<>();
+            djdVar.users = new ArrayList<>();
+        }
+        return (djd) TLObject.TLdeserialize("payments.uniqueStarGift", djdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stats.getPollStats";
+        return "payments.getUniqueStarGift";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1031931288);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+        outputSerializedData.writeInt32(-1583919758);
+        outputSerializedData.writeString(this.slug);
     }
 }

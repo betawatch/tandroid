@@ -1,34 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.app.Notification;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mx7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xx7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+public final class mx7 extends ay7 {
+    public final /* synthetic */ byte e;
+    public Object f;
 
-    public /* synthetic */ mx7(xx7 xx7Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = xx7Var;
-        this.c = j;
-        this.d = j2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
-        xx7 xx7Var = this.b;
+    public mx7(byte b) {
+        this.e = b;
         switch (b) {
-            case 0:
-                xx7Var.J = j2;
-                xx7Var.K = j;
-                break;
-            default:
-                xx7Var.i(j2, j);
+            case 1:
+                this.f = new ArrayList();
                 break;
         }
+    }
+
+    @Override // ay7
+    public final void b(i51 i51Var) {
+        switch (this.e) {
+            case 0:
+                Notification.BigTextStyle bigText = new Notification.BigTextStyle((Notification.Builder) i51Var.c).setBigContentTitle(this.b).bigText((CharSequence) this.f);
+                if (this.d) {
+                    bigText.setSummaryText(this.c);
+                    break;
+                }
+                break;
+            default:
+                Notification.InboxStyle bigContentTitle = new Notification.InboxStyle((Notification.Builder) i51Var.c).setBigContentTitle(this.b);
+                if (this.d) {
+                    bigContentTitle.setSummaryText(this.c);
+                }
+                ArrayList arrayList = (ArrayList) this.f;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    bigContentTitle.addLine((CharSequence) obj);
+                }
+                break;
+        }
+    }
+
+    @Override // ay7
+    public final String c() {
+        switch (this.e) {
+            case 0:
+                return "androidx.core.app.NotificationCompat$BigTextStyle";
+            default:
+                return "androidx.core.app.NotificationCompat$InboxStyle";
+        }
+    }
+
+    public final void d(String str) {
+        if (str != null) {
+            ((ArrayList) this.f).add(rx7.c(str));
+        }
+    }
+
+    public final void e(String str) {
+        this.f = rx7.c(str);
+    }
+
+    public final void f(String str) {
+        this.b = rx7.c(str);
+    }
+
+    public final void g(String str) {
+        this.c = rx7.c(str);
+        this.d = true;
     }
 }

@@ -1,25 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class xaa extends ReplacementSpan {
-    public final byte a;
+public final /* synthetic */ class xaa implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aba b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xaa(int i) {
-        this.a = i;
+    public /* synthetic */ xaa(aba abaVar, byte b) {
+        this.a = b;
+        this.b = abaVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return nm.M(this.a);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        aba abaVar = this.b;
+        switch (b) {
+            case 0:
+                abaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                abaVar.a0.l0.invalidate();
+                break;
+            case 1:
+                abaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                abaVar.a0.l0.invalidate();
+                break;
+            default:
+                abaVar.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                abaVar.a0.l0.invalidate();
+                break;
+        }
     }
 }

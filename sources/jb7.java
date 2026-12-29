@@ -1,85 +1,87 @@
 // default package
 
 import android.content.Context;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jb7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ FrameLayout c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class jb7 extends bh9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ tn0 d;
+    public final /* synthetic */ p20 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ i78 h;
 
-    public /* synthetic */ jb7(FrameLayout frameLayout, boolean z, Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = z;
-        this.d = obj;
-        this.e = obj2;
-        this.f = obj3;
+    public jb7(i78 i78Var, Context context, tn0 tn0Var, p20 p20Var, boolean z) {
+        this.h = i78Var;
+        this.c = context;
+        this.d = tn0Var;
+        this.e = p20Var;
+        this.f = z;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.c;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                qb7 qb7Var = (qb7) frameLayout;
-                Context context = (Context) obj3;
-                vb7 vb7Var = (vb7) obj2;
-                vb7 vb7Var2 = (vb7) obj;
-                wb7 wb7Var = qb7Var.g0;
-                bb7 bb7Var = wb7Var.d;
-                if (!z) {
-                    new u41(wb7Var, wb7Var.J).Q(R.raw.star_premium_2, 36, nm.S2(ki6.M0(2131750501, null), -1, 0, new hb7(qb7Var, context, b2), null)).j();
-                    break;
-                } else {
-                    boolean z2 = bb7Var.k;
-                    bb7Var.k = !z2;
-                    wb7Var.y = false;
-                    if (z2) {
-                        bb7Var.l = false;
-                        if (vb7Var != null) {
-                            vb7Var.a(false, true);
-                        }
-                    }
-                    vb7Var2.a(bb7Var.k, true);
-                    qb7Var.i();
-                    qb7Var.l(true);
-                    break;
-                }
-            default:
-                iqc iqcVar = (iqc) obj3;
-                dmc dmcVar = (dmc) obj2;
-                g16 g16Var = (g16) obj;
-                loa loaVar = ((q29) frameLayout).a;
-                if (z) {
-                    loaVar.e.k(iqcVar.collection_id, dmcVar);
-                    u41.b0(loaVar.a).R(dmcVar.gift.getDocument(), nm.X2(ki6.a0(null, null, 2131749914, c3b.s1(dmcVar.gift), iqcVar.title))).j();
-                } else {
-                    e5b e5bVar = loaVar.e;
-                    int i = iqcVar.collection_id;
-                    e5bVar.getClass();
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(dmcVar);
-                    e5bVar.a(i, arrayList);
-                    u41.b0(loaVar.a).R(dmcVar.gift.getDocument(), nm.X2(ki6.a0(null, null, 2131750273, c3b.s1(dmcVar.gift), iqcVar.title))).j();
-                }
-                g16Var.v();
-                loaVar.r();
-                break;
+    @Override // bh9
+    public final boolean D(ci9 ci9Var) {
+        return true;
+    }
+
+    @Override // gh9
+    public final int b() {
+        return this.h.x0.size();
+    }
+
+    @Override // gh9
+    public final int d(int i) {
+        return vb2.c((dc7) this.h.x0.get((r1.size() - 1) - i)).ordinal();
+    }
+
+    @Override // gh9
+    public final void t(ci9 ci9Var, int i) {
+        boolean z;
+        ub7 e;
+        i78 i78Var = this.h;
+        ArrayList arrayList = i78Var.x0;
+        dc7 dc7Var = (dc7) arrayList.get((arrayList.size() - 1) - i);
+        View view = ci9Var.a;
+        if (!(view instanceof pd2)) {
+            if (view instanceof pm1) {
+                ((pm1) view).setMessageObject(dc7Var);
+                return;
+            }
+            return;
         }
+        pd2 pd2Var = (pd2) view;
+        xb7 xb7Var = i78Var.y0;
+        if (xb7Var == null || (e = xb7Var.e(dc7Var)) == null) {
+            z = false;
+        } else {
+            z = e.c != 0;
+        }
+        xb7 xb7Var2 = i78Var.y0;
+        pd2Var.O3(dc7Var, xb7Var2, xb7Var2 != null, z, false);
+    }
+
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        lb7 lb7Var = this.h.I0;
+        vb2 vb2Var = vb2.P[i];
+        boolean b = vb2Var.b();
+        Context context = this.c;
+        if (!b) {
+            ib7 ib7Var = new ib7(this, context, t9f.w0, lb7Var);
+            ib7Var.l6 = true;
+            return new mg9(ib7Var);
+        }
+        pm1 z = pm1.z(context, vb2Var, false, lb7Var);
+        xn0 xn0Var = new xn0(this.d, z, 10, false);
+        TextPaint textPaint = new TextPaint(1);
+        textPaint.setTypeface(nm.o());
+        textPaint.setTextSize(nm.M(Math.max(16, apa.S0) - 2));
+        textPaint.setColor(-1);
+        z.setPaintsOverride(new cl2(this, textPaint, xn0Var));
+        return new mg9(z);
     }
 }

@@ -1,54 +1,57 @@
 // default package
 
+import android.content.ClipData;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spanned;
+import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class uke extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final RectF b;
-    public final dha c;
-    public final /* synthetic */ ple d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uke(ple pleVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = pleVar;
-                super(context);
-                this.b = new RectF();
-                this.c = new dha(pleVar.a);
-                break;
-            default:
-                this.d = pleVar;
-                this.b = new RectF();
-                this.c = new dha(pleVar.a);
-                break;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class uke {
+    public static zx2 a(View view, zx2 zx2Var) {
+        CharSequence coerceToStyledText;
+        if (Log.isLoggable("ReceiveContent", 3)) {
+            Log.d("ReceiveContent", "onReceive: " + zx2Var);
         }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        dha dhaVar = this.c;
-        ple pleVar = this.d;
-        RectF rectF = this.b;
-        switch (b) {
-            case 0:
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                aje.H1(pleVar.I0, pleVar.C0, dhaVar);
-                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, dhaVar.b(1.0f, 1));
-                break;
-            default:
-                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                aje.H1(pleVar.J0, pleVar.C0, dhaVar);
-                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, dhaVar.b(1.0f, 1));
-                break;
+        yx2 yx2Var = zx2Var.a;
+        if (yx2Var.f() == 2) {
+            return zx2Var;
         }
+        ClipData b = yx2Var.b();
+        int a = yx2Var.a();
+        TextView textView = (TextView) view;
+        Editable editable = (Editable) textView.getText();
+        Context context = textView.getContext();
+        boolean z = false;
+        for (int i = 0; i < b.getItemCount(); i++) {
+            ClipData.Item itemAt = b.getItemAt(i);
+            if ((a & 1) != 0) {
+                coerceToStyledText = itemAt.coerceToText(context);
+                if (coerceToStyledText instanceof Spanned) {
+                    coerceToStyledText = coerceToStyledText.toString();
+                }
+            } else {
+                coerceToStyledText = itemAt.coerceToStyledText(context);
+            }
+            if (coerceToStyledText != null) {
+                if (z) {
+                    editable.insert(Selection.getSelectionEnd(editable), "\n");
+                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
+                } else {
+                    int selectionStart = Selection.getSelectionStart(editable);
+                    int selectionEnd = Selection.getSelectionEnd(editable);
+                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
+                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
+                    Selection.setSelection(editable, max2);
+                    editable.replace(max, max2, coerceToStyledText);
+                    z = true;
+                }
+            }
+        }
+        return null;
     }
 }

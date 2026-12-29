@@ -1,93 +1,32 @@
 // default package
 
 import java.lang.reflect.Method;
-import java.util.HashMap;
-import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class hk2 {
-    public static final hk2 c = new hk2();
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
+    public final byte a;
+    public final Method b;
 
-    public static void b(HashMap hashMap, gk2 gk2Var, t96 t96Var, Class cls) {
-        t96 t96Var2 = (t96) hashMap.get(gk2Var);
-        if (t96Var2 == null) {
-            hashMap.put(gk2Var, t96Var);
-            return;
-        }
-        if (t96Var == t96Var2) {
-            return;
-        }
-        throw new IllegalArgumentException("Method " + gk2Var.b.getName() + " in " + cls.getName() + " already declared with different @OnLifecycleEvent value: previous value " + t96Var2 + ", new value " + t96Var);
+    /* JADX WARN: Multi-variable type inference failed */
+    public hk2(int i, Method method) {
+        this.a = i;
+        this.b = method;
+        method.setAccessible(true);
     }
 
-    public final fk2 a(Class cls, Method[] methodArr) {
-        int i;
-        Class superclass = cls.getSuperclass();
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = this.a;
-        if (superclass != null) {
-            fk2 fk2Var = (fk2) hashMap2.get(superclass);
-            if (fk2Var == null) {
-                fk2Var = a(superclass, null);
-            }
-            hashMap.putAll(fk2Var.b);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        for (Class<?> cls2 : cls.getInterfaces()) {
-            fk2 fk2Var2 = (fk2) hashMap2.get(cls2);
-            if (fk2Var2 == null) {
-                fk2Var2 = a(cls2, null);
-            }
-            for (Map.Entry entry : fk2Var2.b.entrySet()) {
-                b(hashMap, (gk2) entry.getKey(), (t96) entry.getValue(), cls);
-            }
+        if (!(obj instanceof hk2)) {
+            return false;
         }
-        if (methodArr == null) {
-            try {
-                methodArr = cls.getDeclaredMethods();
-            } catch (NoClassDefFoundError e) {
-                throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e);
-            }
-        }
-        boolean z = false;
-        for (Method method : methodArr) {
-            t08 t08Var = (t08) method.getAnnotation(t08.class);
-            if (t08Var != null) {
-                Class<?>[] parameterTypes = method.getParameterTypes();
-                if (parameterTypes.length <= 0) {
-                    i = 0;
-                } else {
-                    if (!da6.class.isAssignableFrom(parameterTypes[0])) {
-                        ji6.l("invalid parameter type. Must be one and instanceof LifecycleOwner");
-                        return null;
-                    }
-                    i = 1;
-                }
-                t96 value = t08Var.value();
-                if (parameterTypes.length > 1) {
-                    if (!t96.class.isAssignableFrom(parameterTypes[1])) {
-                        ji6.l("invalid parameter type. second arg must be an event");
-                        return null;
-                    }
-                    if (value != t96.ON_ANY) {
-                        ji6.l("Second arg is supported only for ON_ANY value");
-                        return null;
-                    }
-                    i = 2;
-                }
-                if (parameterTypes.length > 2) {
-                    ji6.l("cannot have more than 2 params");
-                    return null;
-                }
-                b(hashMap, new gk2(i, method), value, cls);
-                z = true;
-            }
-        }
-        fk2 fk2Var3 = new fk2(hashMap);
-        hashMap2.put(cls, fk2Var3);
-        this.b.put(cls, Boolean.valueOf(z));
-        return fk2Var3;
+        hk2 hk2Var = (hk2) obj;
+        return this.a == hk2Var.a && this.b.getName().equals(hk2Var.b.getName());
+    }
+
+    public final int hashCode() {
+        return this.b.getName().hashCode() + (this.a * 31);
     }
 }

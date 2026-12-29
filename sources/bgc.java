@@ -1,65 +1,43 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class bgc extends agc {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ bgc(byte b) {
-        this.a = b;
-    }
+public final class bgc extends aec {
+    public qkc charge;
+    public byte[] payload;
+    public ukc peer;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        switch (this.a) {
-            case 0:
-                return "inputMessagesFilterChatPhotos";
-            case 1:
-                return "inputMessagesFilterContacts";
-            case 2:
-                return "inputMessagesFilterEmpty";
-            case 3:
-                return "inputMessagesFilterGeo";
-            case 4:
-                return "inputMessagesFilterMyMentions";
-            case 5:
-                return "inputMessagesFilterPinned";
-            case 6:
-                return "inputMessagesFilterRoundVideo";
-            default:
-                return "inputMessagesFilterVoice";
+        return "messageActionPaymentRefunded";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.currency = inputSerializedData.readString(z);
+        this.total_amount = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.payload = inputSerializedData.readByteArray(z);
         }
+        this.charge = qkc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        switch (this.a) {
-            case 0:
-                outputSerializedData.writeInt32(975236280);
-                break;
-            case 1:
-                outputSerializedData.writeInt32(-530392189);
-                break;
-            case 2:
-                outputSerializedData.writeInt32(1474492012);
-                break;
-            case 3:
-                outputSerializedData.writeInt32(-419271411);
-                break;
-            case 4:
-                outputSerializedData.writeInt32(-1040652646);
-                break;
-            case 5:
-                outputSerializedData.writeInt32(464520273);
-                break;
-            case 6:
-                outputSerializedData.writeInt32(-1253451181);
-                break;
-            default:
-                outputSerializedData.writeInt32(1358283666);
-                break;
+        outputSerializedData.writeInt32(1102307842);
+        outputSerializedData.writeInt32(this.flags);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.total_amount);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeByteArray(this.payload);
         }
+        this.charge.serializeToStream(outputSerializedData);
     }
 }

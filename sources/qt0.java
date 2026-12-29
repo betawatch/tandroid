@@ -4,7 +4,7 @@ import android.content.Context;
 import android.hardware.Sensor;
 import android.hardware.SensorManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class qt0 {
     public final SensorManager a;
@@ -17,7 +17,7 @@ public final class qt0 {
     public long h;
     public Sensor i;
     public long j;
-    public cx0 k;
+    public dx0 k;
     public boolean l;
     public qz m;
     public nt0 o;

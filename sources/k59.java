@@ -1,102 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class k59 implements n8f {
-    public final /* synthetic */ byte a;
-    public boolean b = false;
-    public boolean c = false;
-    public kf4 d;
-    public final nz7 e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-    public /* synthetic */ k59(nz7 nz7Var, byte b) {
-        this.a = b;
-        this.e = nz7Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class k59 extends pie {
+    public final w9b e0;
+    public final int f0;
+    public final gz8 g0;
+
+    public k59(int i, ule uleVar, Context context) {
+        super(context, uleVar);
+        this.e0 = new w9b(1, 15);
+        this.g0 = new gz8(this, (byte) 9);
+        this.f0 = i == 1 ? yle.Ok : yle.vk;
     }
 
-    @Override // n8f
-    public final n8f b(String str) {
-        byte b = this.a;
-        nz7 nz7Var = this.e;
-        switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new w64("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((i59) nz7Var).i(this.d, str, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new w64("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((hag) nz7Var).c(this.d, str, this.c);
-                return this;
-            case 2:
-                if (this.b) {
-                    throw new w64("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((xag) nz7Var).c(this.d, str, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new w64("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((vkg) nz7Var).c(this.d, str, this.c);
-                return this;
-            default:
-                if (this.b) {
-                    throw new w64("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((zmg) nz7Var).c(this.d, str, this.c);
-                return this;
+    @Override // pie, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean e = tuh.e(131072);
+        gz8 gz8Var = this.g0;
+        if (e) {
+            w9b w9bVar = this.e0;
+            w9bVar.d();
+            w9bVar.a(canvas, yle.v0(null, this.f0, false));
+            ej2.e().a(15, gz8Var);
+        } else {
+            ej2.e().h(gz8Var);
         }
+        super.dispatchDraw(canvas);
     }
 
-    @Override // n8f
-    public final n8f c(boolean z) {
-        byte b = this.a;
-        nz7 nz7Var = this.e;
-        switch (b) {
-            case 0:
-                if (this.b) {
-                    throw new w64("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((i59) nz7Var).c(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 1:
-                if (this.b) {
-                    throw new w64("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((hag) nz7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 2:
-                if (this.b) {
-                    throw new w64("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((xag) nz7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            case 3:
-                if (this.b) {
-                    throw new w64("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((vkg) nz7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-            default:
-                if (this.b) {
-                    throw new w64("Cannot encode a second value in the ValueEncoderContext");
-                }
-                this.b = true;
-                ((zmg) nz7Var).h(this.d, z ? 1 : 0, this.c);
-                return this;
-        }
+    @Override // pie, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ej2.e().h(this.g0);
+    }
+
+    @Override // pie, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        lc9 lc9Var = this.e;
+        float width = (lc9Var.getWidth() / 2.0f) + lc9Var.getX();
+        float height = ((lc9Var.getHeight() / 2.0f) + (lc9Var.getY() + lc9Var.getPaddingTop())) - nm.M(3.0f);
+        RectF rectF = nm.P;
+        rectF.set(width - nm.M(16.0f), height - nm.M(16.0f), width + nm.M(16.0f), height + nm.M(16.0f));
+        this.e0.g(rectF);
     }
 }

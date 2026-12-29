@@ -1,30 +1,22 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class o3c extends TLObject {
-    public int msg_id;
-    public p5c peer;
+public abstract class o3c extends TLObject {
+    public boolean archive_and_mute_new_noncontact_peers;
+    public t0c disallowed_stargifts;
+    public boolean display_gifts_button;
+    public int flags;
+    public boolean hide_read_marks;
+    public boolean keep_archived_folders;
+    public boolean keep_archived_unmuted;
+    public boolean new_noncontact_peers_require_premium;
+    public long noncontact_peers_paid_stars;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputFeedPost";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = p5c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.msg_id = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2046282663);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
+    public static o3c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (o3c) TLObject.TLdeserialize("GlobalPrivacySettings", i != -908533988 ? i != -29248689 ? null : new p3c() : new q3c(), inputSerializedData, i, z);
     }
 }

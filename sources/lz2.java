@@ -1,23 +1,14 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class lz2 {
-    public static final Collection a;
+public final class lz2 implements iz2 {
+    public final xw4 a;
+    public final iz2 b;
 
-    static {
-        try {
-            byte b = 1;
-            Iterator it = Arrays.asList(new kl()).iterator();
-            it.getClass();
-            a = qga.a(new kv2(new rga(it, b)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    public lz2(iz2 iz2Var, xw4 xw4Var) {
+        iz2Var.getClass();
+        this.a = xw4Var;
+        this.b = iz2Var instanceof lz2 ? ((lz2) iz2Var).b : iz2Var;
     }
 }

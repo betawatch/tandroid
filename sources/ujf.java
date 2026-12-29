@@ -1,47 +1,53 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ujf implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vjf b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ujf {
+    public final WeakReference a;
 
-    public /* synthetic */ ujf(vjf vjfVar, byte b) {
-        this.a = b;
-        this.b = vjfVar;
+    public ujf(View view) {
+        this.a = new WeakReference(view);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        vjf vjfVar = this.b;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                vjfVar.d = intValue;
-                vjfVar.e = intValue;
-                vjfVar.f = intValue;
-                vjfVar.h = intValue;
-                vjfVar.n = intValue;
-                vjfVar.invalidate();
-                break;
-            default:
-                vjfVar.getClass();
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vjfVar.d = nm.Y1(floatValue, vjfVar.J, nm.M(56.0f));
-                vjfVar.e = nm.Y1(floatValue, vjfVar.J, nm.M(36.0f));
-                vjfVar.f = nm.Y1(floatValue, vjfVar.J, nm.M(60.0f));
-                vjfVar.h = nm.Y1(floatValue, vjfVar.J, nm.M(36.0f));
-                vjfVar.n = nm.Y1(floatValue, vjfVar.J, nm.M(64.0f));
-                vjfVar.r = nm.Y1(floatValue, 0, nm.M(50.0f));
-                vjfVar.s = nm.Y1(floatValue, 0, nm.M(20.0f));
-                vjfVar.w = nm.Y1(floatValue, 0, 0);
-                vjfVar.x = nm.Y1(floatValue, 0, nm.M(-20.0f));
-                vjfVar.y = nm.Y1(floatValue, 0, nm.M(-40.0f));
-                vjfVar.invalidate();
-                break;
+    public final void a(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().alpha(f);
+        }
+    }
+
+    public final void b() {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().cancel();
+        }
+    }
+
+    public final void c(long j) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().setDuration(j);
+        }
+    }
+
+    public final void d(xjf xjfVar) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            if (xjfVar != null) {
+                view.animate().setListener(new wa8((Object) xjfVar, view, (byte) 24));
+            } else {
+                view.animate().setListener(null);
+            }
+        }
+    }
+
+    public final void e(float f) {
+        View view = (View) this.a.get();
+        if (view != null) {
+            view.animate().translationY(f);
         }
     }
 }

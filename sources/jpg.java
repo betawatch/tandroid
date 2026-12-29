@@ -1,13 +1,23 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class jpg {
-    public static final int a;
+public final class jpg implements Runnable {
+    public final rug a;
+    public final xsg b;
 
-    static {
-        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
+    public jpg(rug rugVar, xsg xsgVar) {
+        this.a = rugVar;
+        this.b = xsgVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            xsg xsgVar = this.b;
+            if (aqg.h.f(this.a, this, rug.h(xsgVar))) {
+                rug.j(this.a);
+            }
+        }
     }
 }

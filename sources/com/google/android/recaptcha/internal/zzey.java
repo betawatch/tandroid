@@ -3,28 +3,28 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import android.os.Build;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzey extends dob implements kx4 {
+final class zzey extends lqb implements lx4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ zzhk zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzey(zzfp zzfpVar, zzhk zzhkVar, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzey(zzfp zzfpVar, zzhk zzhkVar, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzb = zzfpVar;
         this.zzc = zzhkVar;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        return new zzey(this.zzb, this.zzc, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzey(this.zzb, this.zzc, wy2Var);
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzey) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzey) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     @Override // oh0
@@ -33,7 +33,7 @@ final class zzey extends dob implements kx4 {
         Application zzs;
         Application zzs2;
         int i = this.zza;
-        gwh.b(obj);
+        wzh.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -67,7 +67,7 @@ final class zzey extends dob implements kx4 {
         String zzb = zzfp.zzg(zzfpVar).zzb();
         this.zza = 1;
         Object zzc = zzi.zzc(zzb, zzzdVar2, this);
-        qz2 qz2Var = qz2.a;
-        return zzc == qz2Var ? qz2Var : zzc;
+        sz2 sz2Var = sz2.a;
+        return zzc == sz2Var ? sz2Var : zzc;
     }
 }

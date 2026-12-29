@@ -8,10 +8,10 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ov1 extends TextView implements tie {
-    public final wu9 a;
+public final class ov1 extends TextView implements rle {
+    public final qw9 a;
     public int b;
     public boolean c;
     public final /* synthetic */ yv1 d;
@@ -24,10 +24,10 @@ public final class ov1 extends TextView implements tie {
         setLines(1);
         setMaxLines(1);
         setEllipsize(TextUtils.TruncateAt.END);
-        cke.X(this, aje.Bi, yv1Var.getResourceProvider());
-        int themedColor = yv1Var.getThemedColor(aje.xi);
+        ane.X(this, yle.Bi, yv1Var.getResourceProvider());
+        int themedColor = yv1Var.getThemedColor(yle.xi);
         this.b = themedColor;
-        wu9 e = sie.e(themedColor, 16.0f);
+        qw9 e = qle.e(themedColor, 16.0f);
         this.a = e;
         setBackground(e);
         setTextSize(1, 14.0f);
@@ -41,28 +41,28 @@ public final class ov1 extends TextView implements tie {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), (int) (nm.q.x * 0.45f)), TLObject.FLAG_31), i2);
     }
 
-    @Override // tie
+    @Override // rle
     public final void updateColors() {
         try {
-            int themedColor = this.d.getThemedColor(aje.xi);
-            if (themedColor == this.b && this.c == aje.I.o()) {
+            int themedColor = this.d.getThemedColor(yle.xi);
+            if (themedColor == this.b && this.c == yle.I.o()) {
                 return;
             }
             Drawable background = getBackground();
-            wu9 wu9Var = this.a;
-            if (background == wu9Var) {
-                this.c = aje.I.o();
-                aje.G1(wu9Var, themedColor, false);
-                aje.G1(wu9Var, sie.b(themedColor), true);
+            qw9 qw9Var = this.a;
+            if (background == qw9Var) {
+                this.c = yle.I.o();
+                yle.G1(qw9Var, themedColor, false);
+                yle.G1(qw9Var, qle.b(themedColor), true);
                 this.b = themedColor;
                 invalidate();
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
     }
 }

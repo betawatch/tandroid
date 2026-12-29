@@ -1,79 +1,177 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import org.telegram.ui.Components.RadialProgressView;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class oi5 extends RadialProgressView {
-    public final /* synthetic */ byte R = 1;
-    public final Paint S;
-    public final /* synthetic */ Object T;
+public abstract class oi5 extends FrameLayout implements rle {
+    public bwa a;
+    public bwa b;
+    public ImageView c;
+    public ImageView d;
+    public byte e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public Paint r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oi5(si5 si5Var, Context context) {
-        super(context, null);
-        this.T = si5Var;
-        Paint paint = new Paint(1);
-        this.S = paint;
-        paint.setColor(1426063360);
+    public final void a(int i, int i2) {
+        bwa bwaVar = this.a;
+        ane.q(bwaVar);
+        ImageView imageView = this.c;
+        ane.q(imageView);
+        bwaVar.setTextColor(i2);
+        bwaVar.setTag(null);
+        imageView.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        imageView.setTag(null);
     }
 
-    @Override // org.telegram.ui.Components.RadialProgressView, android.view.View
+    public final void b(int i, String str, boolean z) {
+        this.a.l(str, false);
+        bwa bwaVar = this.b;
+        bwaVar.l(null, false);
+        ImageView imageView = this.c;
+        imageView.setImageResource(i);
+        imageView.setVisibility(0);
+        bwaVar.setVisibility(8);
+        this.d.setVisibility(8);
+        imageView.setPadding(0, nm.M(7.0f), 0, 0);
+        this.f = z;
+        setWillNotDraw(!z);
+    }
+
+    public bwa getTextView() {
+        return this.a;
+    }
+
+    public ImageView getValueImageView() {
+        return this.d;
+    }
+
+    public bwa getValueTextView() {
+        return this.b;
+    }
+
+    @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        byte b = this.R;
-        Object obj = this.T;
-        Paint paint = this.S;
-        switch (b) {
-            case 0:
-                si5 si5Var = (si5) obj;
-                cg0 cg0Var = si5Var.b;
-                if (cg0Var.getImageReceiver().D() && cg0Var.getAlpha() > 0.0f) {
-                    paint.setAlpha((int) (cg0Var.getAlpha() * cg0Var.getImageReceiver().l1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
-                }
-                si5Var.y.setProgressColor(ro2.p(-1, (int) (cg0Var.getAlpha() * cg0Var.getImageReceiver().l1 * 255.0f)));
-                super.onDraw(canvas);
-                break;
-            case 1:
-                ProfileActivity profileActivity = (ProfileActivity) obj;
-                yy8 yy8Var = profileActivity.i0;
-                if (yy8Var != null && yy8Var.getImageReceiver().D()) {
-                    paint.setAlpha((int) (profileActivity.i0.getImageReceiver().l1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
-                }
-                super.onDraw(canvas);
-                break;
-            default:
-                zja zjaVar = (zja) obj;
-                cg0 cg0Var2 = zjaVar.K;
-                if (cg0Var2 != null && cg0Var2.getImageReceiver().D()) {
-                    paint.setAlpha((int) (zjaVar.K.getImageReceiver().l1 * 85.0f));
-                    canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint);
-                }
-                super.onDraw(canvas);
-                break;
+        float M;
+        int i;
+        ImageView imageView = this.c;
+        if (this.f) {
+            if (fj6.a0) {
+                M = 0.0f;
+            } else {
+                M = nm.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
+            }
+            float f = M;
+            float measuredHeight = getMeasuredHeight() - 1;
+            int measuredWidth = getMeasuredWidth();
+            if (fj6.a0) {
+                i = nm.M(imageView.getVisibility() == 0 ? 68.0f : 20.0f);
+            } else {
+                i = 0;
+            }
+            canvas.drawLine(f, measuredHeight, measuredWidth - i, getMeasuredHeight() - 1, this.r);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oi5(zja zjaVar, Context context) {
-        super(context, null);
-        this.T = zjaVar;
-        Paint paint = new Paint(1);
-        this.S = paint;
-        paint.setColor(1426063360);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        CharSequence text = this.a.getText();
+        if (TextUtils.isEmpty(text)) {
+            return;
+        }
+        CharSequence text2 = this.b.getText();
+        if (TextUtils.isEmpty(text2)) {
+            accessibilityNodeInfo.setText(text);
+            return;
+        }
+        accessibilityNodeInfo.setText(((Object) text) + ": " + ((Object) text2));
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oi5(ProfileActivity profileActivity, Context context) {
-        super(context, null);
-        this.T = profileActivity;
-        Paint paint = new Paint(1);
-        this.S = paint;
-        paint.setColor(1426063360);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        byte b = this.n;
+        byte b2 = this.e;
+        bwa bwaVar = this.a;
+        ImageView imageView = this.d;
+        ImageView imageView2 = this.c;
+        int i5 = i4 - i2;
+        int i6 = i3 - i;
+        bwa bwaVar2 = this.b;
+        int textHeight = (i5 - bwaVar2.getTextHeight()) / 2;
+        int M2 = fj6.a0 ? nm.M(b2) : 0;
+        bwaVar2.layout(M2, textHeight, bwaVar2.getMeasuredWidth() + M2, bwaVar2.getMeasuredHeight() + textHeight);
+        int textHeight2 = (i5 - bwaVar.getTextHeight()) / 2;
+        if (fj6.a0) {
+            M = (getMeasuredWidth() - bwaVar.getMeasuredWidth()) - nm.M(imageView2.getVisibility() == 0 ? this.h : b2);
+        } else {
+            M = nm.M(imageView2.getVisibility() == 0 ? this.h : b2);
+        }
+        bwaVar.layout(M, textHeight2, bwaVar.getMeasuredWidth() + M, bwaVar.getMeasuredHeight() + textHeight2);
+        if (imageView2.getVisibility() == 0) {
+            int M3 = nm.M(5.0f);
+            int M4 = !fj6.a0 ? nm.M(b) : (i6 - imageView2.getMeasuredWidth()) - nm.M(b);
+            imageView2.layout(M4, M3, imageView2.getMeasuredWidth() + M4, imageView2.getMeasuredHeight() + M3);
+        }
+        if (imageView.getVisibility() == 0) {
+            int measuredHeight = (i5 - imageView.getMeasuredHeight()) / 2;
+            int M5 = fj6.a0 ? nm.M(23.0f) : (i6 - imageView.getMeasuredWidth()) - nm.M(23.0f);
+            imageView.layout(M5, measuredHeight, imageView.getMeasuredWidth() + M5, imageView.getMeasuredHeight() + measuredHeight);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        ImageView imageView = this.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = nm.M(48.0f);
+        bwa bwaVar = this.b;
+        bwaVar.measure(nu8.g(this.e, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((size - nm.M(r2 + 71)) - bwaVar.getTextWidth(), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), TLObject.FLAG_30));
+        ImageView imageView2 = this.c;
+        if (imageView2.getVisibility() == 0) {
+            imageView2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        }
+        if (imageView.getVisibility() == 0) {
+            imageView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
+        }
+        setMeasuredDimension(size, nm.M(50.0f) + (this.f ? 1 : 0));
+    }
+
+    public void setOffsetFromImage(int i) {
+        this.h = i;
+    }
+
+    public void setTextColor(int i) {
+        bwa bwaVar = this.a;
+        ane.q(bwaVar);
+        bwaVar.setTextColor(i);
+    }
+
+    @Override // rle
+    public final void updateColors() {
+        try {
+            this.r.setColor(yle.v0(null, yle.Pg, false));
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+    }
+
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

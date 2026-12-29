@@ -1,39 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class rf4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zf4 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ ag4 b;
+    public final /* synthetic */ bg4 c;
 
-    public /* synthetic */ rf4(zf4 zf4Var, int i, byte b) {
+    public /* synthetic */ rf4(ag4 ag4Var, bg4 bg4Var, byte b) {
         this.a = b;
-        this.b = zf4Var;
-        this.c = i;
+        this.b = ag4Var;
+        this.c = bg4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        zf4 zf4Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                mg4 mg4Var = zf4Var.f0;
-                if (mg4Var != null) {
-                    mg4Var.b(zf4Var, i);
+                ag4 ag4Var = this.b;
+                bg4 bg4Var = this.c;
+                ArrayList arrayList = ag4Var.n;
+                if (arrayList == null) {
+                    arrayList = new ArrayList();
+                    ag4Var.n = arrayList;
                 }
-                zf4Var.i();
-                break;
-            case 1:
-                zf4Var.C0.add(Integer.valueOf(i));
-                break;
-            case 2:
-                zf4Var.C0.remove(Integer.valueOf(i));
+                if (bg4Var != null && !arrayList.contains(bg4Var)) {
+                    ag4Var.n.add(bg4Var);
+                }
+                if (!ag4Var.n.isEmpty()) {
+                    Utilities.d.a(ag4Var.c1);
+                }
+                if (bg4Var != null && ag4Var.X != 1 && ag4Var.X != 0) {
+                    bg4Var.a();
+                    break;
+                }
                 break;
             default:
-                zf4Var.C0.remove(Integer.valueOf(i));
+                ag4 ag4Var2 = this.b;
+                bg4 bg4Var2 = this.c;
+                if (ag4Var2.n != null) {
+                    ug4.d("FileLoadOperation " + ag4Var2.r + " removing stream listener " + bg4Var2);
+                    ag4Var2.n.remove(bg4Var2);
+                    break;
+                }
                 break;
         }
     }

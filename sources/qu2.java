@@ -1,65 +1,50 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qu2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d47 b;
-    public final /* synthetic */ c37 c;
+public final class qu2 extends k0g {
+    public final /* synthetic */ byte b;
 
-    public /* synthetic */ qu2(d47 d47Var, c37 c37Var, byte b) {
-        this.a = b;
-        this.b = d47Var;
-        this.c = c37Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qu2(String str, e0g e0gVar, int i, byte b) {
+        super(str, e0gVar, i);
+        this.b = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        c37 c37Var = this.c;
-        d47 d47Var = this.b;
+    @Override // k0g
+    public final void a() {
+        byte b = this.b;
+        e0g e0gVar = this.a;
         switch (b) {
             case 0:
-                if (!d47Var.i()) {
-                    if (d47Var.x) {
-                        if (!d47.j(c37Var)) {
-                            if (d47Var.h(c37Var)) {
-                                d47Var.x = false;
+                try {
+                    e0gVar.b();
+                    break;
+                } catch (f0g e) {
+                    tm4 tm4Var = e0gVar.d;
+                    tm4Var.e(e);
+                    ArrayList arrayList = (ArrayList) tm4Var.u();
+                    int size = arrayList.size();
+                    int i = 0;
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ob5 ob5Var = (ob5) obj;
+                        try {
+                            try {
+                                nm.h3(new ww6((Object) ob5Var.c, tm4Var.c, ob5Var.a, (Object) "connect error: ".concat(pb5.b(e)), (byte) 25));
+                            } catch (Throwable unused) {
                             }
+                        } catch (Throwable unused2) {
+                            ob5Var.getClass();
                         }
                     }
-                    d47Var.e.getClass();
-                    break;
+                    return;
                 }
-                break;
-            case 1:
-                d47Var.g.S(c37Var, TLObject.FLAG_31, 1, x57.X(new j57((byte) 12)));
-                break;
-            case 2:
-                d47Var.g.S(c37Var, TLObject.FLAG_31, 9, x57.X(new j57((byte) 17)));
-                break;
-            case 3:
-                d47Var.g.S(c37Var, TLObject.FLAG_31, 7, x57.X(new j57((byte) 14)));
-                break;
-            case 4:
-                d47Var.g.S(c37Var, TLObject.FLAG_31, 12, x57.X(new j57((byte) 16)));
-                break;
-            case 5:
-                d47Var.g.S(c37Var, TLObject.FLAG_31, 11, x57.X(new j57((byte) 13)));
-                break;
-            case 6:
-                d47Var.g.S(c37Var, TLObject.FLAG_31, 3, x57.X(new j57((byte) 18)));
-                break;
-            case 7:
-                d47Var.g.S(c37Var, TLObject.FLAG_31, 1, x57.X(new j57((byte) 12)));
-                break;
-            case 8:
-                d47Var.g.Q(c37Var, TLObject.FLAG_31);
-                break;
             default:
-                d47Var.g.Q(c37Var, TLObject.FLAG_31);
+                e0gVar.d();
                 break;
         }
     }

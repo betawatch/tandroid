@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class bt implements hm7 {
+public final class bt implements mn7 {
     public final int a;
     public final String b;
 
@@ -11,12 +11,12 @@ public final class bt implements hm7 {
         this.b = str;
     }
 
-    @Override // hm7
-    public final dt4 a() {
+    @Override // mn7
+    public final et4 a() {
         return null;
     }
 
-    @Override // hm7
+    @Override // mn7
     public final byte[] c() {
         return null;
     }
@@ -28,7 +28,7 @@ public final class bt implements hm7 {
         return h50.k(sb, this.b, ")");
     }
 
-    @Override // hm7
-    public final void b(tz6 tz6Var) {
+    @Override // mn7
+    public final void b(a17 a17Var) {
     }
 }

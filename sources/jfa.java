@@ -1,22 +1,30 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jfa implements RequestDelegate {
-    public final /* synthetic */ w0e a;
-    public final /* synthetic */ mfa b;
+public final /* synthetic */ class jfa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oha b;
+    public final /* synthetic */ y1d c;
 
-    public jfa(mfa mfaVar, w0e w0eVar) {
-        this.b = mfaVar;
-        this.a = w0eVar;
+    public /* synthetic */ jfa(oha ohaVar, y1d y1dVar, byte b) {
+        this.a = b;
+        this.b = ohaVar;
+        this.c = y1dVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        nm.h3(new xx8((Object) this, (Object) tLObject, (Object) this.a, (Object) tL_error, (byte) 17));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y1d y1dVar = this.c;
+        oha ohaVar = this.b;
+        switch (b) {
+            case 0:
+                ohaVar.getMessagesController().d4(y1dVar, false);
+                break;
+            default:
+                ohaVar.getMessagesController().d4(y1dVar, false);
+                break;
+        }
     }
 }

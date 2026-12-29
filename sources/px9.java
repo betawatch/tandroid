@@ -1,110 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Locale;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import java.io.File;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class px9 extends e {
-    public static final int[] d = {750000, 1000000, 1200000, 2000000};
-    public final /* synthetic */ byte a;
-    public kf9 b;
-    public jf9 c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class px9 implements f55 {
+    public volatile qz9 a;
+    public volatile long b;
+    public final boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ px9(Bundle bundle, byte b) {
-        super(bundle);
-        this.a = b;
+    public px9(qz9 qz9Var, long j, boolean z) {
+        this.a = qz9Var;
+        this.b = j;
+        this.c = z;
     }
 
-    public static String h0(int i) {
-        if (i % 1000000 == 0) {
-            return (i / 1000000) + " Mbps";
+    public static px9 h(dc7 dc7Var, File file) {
+        long j;
+        long j2;
+        if (dc7Var == null || !dc7Var.u4() || dc7Var.I0() == null) {
+            return null;
         }
-        if (i > 1000000) {
-            return String.format(Locale.US, "%.1f Mbps", Float.valueOf(i / 1000000.0f));
+        long j3 = dc7Var.I0().id;
+        qz9 W1 = dc7Var.W1(pz9.a(j3));
+        if (W1 == null) {
+            return null;
         }
-        return (i / 1000) + " kbps";
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        switch (this.a) {
-            case 0:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(ki6.M0(2131745546, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new uv8(this, (byte) 12));
-                FrameLayout frameLayout = new FrameLayout(context);
-                this.fragmentView = frameLayout;
-                kf9 kf9Var = new kf9(context, null);
-                this.b = kf9Var;
-                kf9Var.z1();
-                this.b.setSectionsDrawBackground(true);
-                this.b.setLayoutManager(new tb6());
-                this.b.setVerticalScrollBarEnabled(false);
-                kf9 kf9Var2 = this.b;
-                t40 t40Var = new t40(context, (byte) 1);
-                this.c = t40Var;
-                kf9Var2.setAdapter(t40Var);
-                this.b.setOnItemClickListener(new i79(this, (byte) 5));
-                frameLayout.addView(this.b, nqh.c(-1.0f, -1));
-                break;
-            default:
-                setHasOwnBackground(true);
-                this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                this.simpleActionBar.setTitle(ki6.M0(2131753872, null));
-                this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, (byte) 4));
-                FrameLayout frameLayout2 = new FrameLayout(context);
-                this.fragmentView = frameLayout2;
-                kf9 kf9Var3 = new kf9(context, null);
-                this.b = kf9Var3;
-                kf9Var3.setSectionsDrawBackground(true);
-                this.b.z1();
-                this.b.setLayoutManager(new tb6());
-                this.b.setVerticalScrollBarEnabled(false);
-                kf9 kf9Var4 = this.b;
-                t40 t40Var2 = new t40(context, (byte) 0);
-                this.c = t40Var2;
-                kf9Var4.setAdapter(t40Var2);
-                this.b.setOnItemClickListener(new t(this, (byte) 6));
-                frameLayout2.addView(this.b, nqh.c(-1.0f, -1));
-                break;
+        long[] jArr = (long[]) pz9.a.get(Long.valueOf(j3));
+        if (jArr != null) {
+            j = jArr[1];
+            j2 = 0;
+        } else {
+            j = 0;
+            j2 = 0;
         }
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final kf9 getListViewForSimpleGlass() {
-        switch (this.a) {
+        if (j <= j2) {
+            j = (long) (dc7Var.P0() * 1000.0d);
         }
-        return this.b;
+        px9 px9Var = new px9(W1, j, false);
+        if (pz9.a(j3) <= 0) {
+            pz9.b(j3, file, new oj6((Object) px9Var, (Object) dc7Var, j3, (byte) 27));
+        }
+        return px9Var;
     }
 
-    public final void i0(int i, CharSequence[] charSequenceArr, dm9 dm9Var) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ki6.M0(i, null);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M0;
-        alertDialog$Builder.e(charSequenceArr, new zi((Object) this, (Object) dm9Var, (byte) 10));
-        showDialog(zeVar);
+    @Override // f55
+    public final boolean d(int i, int i2) {
+        return false;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        byte b = this.a;
-        return true;
+    @Override // f55
+    public final m55 f(Context context, boolean z) {
+        return new ox9(this);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        byte b = this.a;
-        return true;
+    @Override // qy3
+    public final long g(long j) {
+        return j;
     }
 }

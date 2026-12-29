@@ -1,49 +1,35 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Paint;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class sy1 extends wq0 {
-    public boolean s;
-    public final /* synthetic */ ChatActivityEnterView w;
+public final class sy1 extends be7 {
+    public final /* synthetic */ byte H0;
+    public final /* synthetic */ Object I0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sy1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.w = chatActivityEnterView;
-        this.a = null;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.f = true;
-        this.b = new b99((byte) 3);
-        ov ovVar = new ov((byte) 1, context, (Object) this);
-        this.c = ovVar;
-        ovVar.setOverScrollMode(2);
-        ovVar.setClipToPadding(false);
-        ovVar.setClipToOutline(true);
-        ovVar.l(new x(this, (byte) 8));
-        addView(ovVar);
-        paint.setColor(aje.v0(null, aje.rj, false));
-        in0 in0Var = this.r;
-        if (in0Var != null) {
-            in0Var.updateColors();
-        }
-        invalidate();
-        setClipChildren(false);
-        this.s = false;
+    public /* synthetic */ sy1(Object obj, Context context, ule uleVar, byte b) {
+        super(context, uleVar);
+        this.H0 = b;
+        this.I0 = obj;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.s) {
-            return;
+    @Override // be7
+    public final void m(long j) {
+        byte b = this.H0;
+        Object obj = this.I0;
+        switch (b) {
+            case 0:
+                ((ChatActivityEnterView) obj).setEffectId(j);
+                break;
+            default:
+                w22 w22Var = (w22) obj;
+                a22 a22Var = w22Var.U1;
+                w22Var.Z1 = j;
+                a22Var.setEffect(j);
+                break;
         }
-        this.s = true;
-        float f = ChatActivityEnterView.s9;
-        this.w.B2();
     }
 }

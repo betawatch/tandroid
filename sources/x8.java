@@ -3,9 +3,9 @@
 import android.view.View;
 import androidx.appcompat.view.menu.ActionMenuItemView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class x8 extends nt4 {
+public final class x8 extends ot4 {
     public final /* synthetic */ byte s = 0;
     public final /* synthetic */ View w;
 
@@ -15,8 +15,8 @@ public final class x8 extends nt4 {
         this.w = actionMenuItemView;
     }
 
-    @Override // nt4
-    public final csa b() {
+    @Override // ot4
+    public final vta b() {
         z8 z8Var;
         byte b = this.s;
         View view = this.w;
@@ -36,16 +36,16 @@ public final class x8 extends nt4 {
         }
     }
 
-    @Override // nt4
+    @Override // ot4
     public final boolean c() {
-        csa b;
+        vta b;
         byte b2 = this.s;
         View view = this.w;
         switch (b2) {
             case 0:
                 ActionMenuItemView actionMenuItemView = (ActionMenuItemView) view;
-                i87 i87Var = actionMenuItemView.w;
-                if (i87Var == null || !i87Var.a(actionMenuItemView.n) || (b = b()) == null || !b.a()) {
+                o97 o97Var = actionMenuItemView.w;
+                if (o97Var == null || !o97Var.a(actionMenuItemView.n) || (b = b()) == null || !b.a()) {
                 }
                 break;
             default:
@@ -55,7 +55,7 @@ public final class x8 extends nt4 {
         return true;
     }
 
-    @Override // nt4
+    @Override // ot4
     public final boolean d() {
         switch (this.s) {
             case 1:

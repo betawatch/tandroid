@@ -1,108 +1,139 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class lg1 extends FrameLayout {
-    public static final /* synthetic */ int f = 0;
-    public final kd6 a;
-    public final kg1 b;
-    public Integer c;
-    public ValueAnimator d;
-    public final /* synthetic */ mg1 e;
+public final class lg1 extends od6 {
+    public final /* synthetic */ byte P;
+    public final /* synthetic */ Object Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lg1(mg1 mg1Var, Activity activity) {
-        super(activity);
-        this.e = mg1Var;
-        mg1Var.J = this;
-        setPadding(nm.M(18.0f), nm.M(10.0f), nm.M(18.0f), nm.M(17.0f));
-        byte b = 0;
-        setClipChildren(false);
-        kd6 kd6Var = new kd6(activity, null);
-        this.a = kd6Var;
-        kd6Var.setTextSize(1, 15.0f);
-        int i = aje.z6;
-        cke.X(kd6Var, i, null);
-        kd6Var.setGravity(ki6.a0 ? 5 : 3);
-        int i2 = aje.D6;
-        cke.G(kd6Var, i2, null);
-        int i3 = aje.E6;
-        cke.C(kd6Var, i3, null);
-        kd6Var.setPadding(nm.M(3.0f), 0, nm.M(3.0f), 0);
-        kg1 kg1Var = new kg1(b, activity, this);
-        mg1Var.K = kg1Var;
-        this.b = kg1Var;
-        kg1Var.setTextSize(1, 15.0f);
-        cke.X(kg1Var, i, null);
-        kg1Var.setGravity(ki6.a0 ? 5 : 3);
-        cke.G(kg1Var, i2, null);
-        cke.C(kg1Var, i3, null);
-        kg1Var.setPadding(nm.M(3.0f), 0, nm.M(3.0f), 0);
-        addView(kd6Var, nqh.e(-1, -2, 48));
-        addView(kg1Var, nqh.e(-1, -2, 48));
-        if (mg1Var.y == 0) {
-            kd6Var.setText(nm.X2(ki6.M0(2131743109, null)));
-            return;
-        }
-        String M0 = ki6.M0(2131752881, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf(42);
-        int lastIndexOf = M0.lastIndexOf(42);
-        if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-            spannableStringBuilder.setSpan(new h3f("https://fragment.com", (she) null), indexOf, lastIndexOf - 1, 33);
-        }
-        kd6Var.setText(spannableStringBuilder);
+    public /* synthetic */ lg1(byte b, Context context, Object obj) {
+        super(context, null);
+        this.P = b;
+        this.Q = obj;
     }
 
-    public final void a() {
-        kg1 kg1Var = this.b;
-        if (kg1Var.getVisibility() == 0) {
-            kg1Var.measure(View.MeasureSpec.makeMeasureSpec((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30), -2137483649);
+    @Override // od6
+    public final int a() {
+        switch (this.P) {
+            case 4:
+                return ((UndoView) this.Q).a;
+            default:
+                return super.a();
         }
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        Integer num = this.c;
-        final int measuredHeight = num == null ? getMeasuredHeight() : num.intValue();
-        int M = nm.M(27.0f);
-        kd6 kd6Var = this.a;
-        final int height = kd6Var.getHeight() + M + ((kg1Var.getVisibility() != 0 || TextUtils.isEmpty(kg1Var.getText())) ? 0 : nm.M(8.0f) + kg1Var.getMeasuredHeight());
-        final float translationY = kd6Var.getTranslationY();
-        final float M2 = (kg1Var.getVisibility() != 0 || TextUtils.isEmpty(kg1Var.getText())) ? 0.0f : nm.M(8.0f) + kg1Var.getMeasuredHeight();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.d = ofFloat;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: jg1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                lg1 lg1Var = lg1.this;
-                lg1Var.a.setTranslationY(nm.V1(translationY, M2, floatValue));
-                lg1Var.c = Integer.valueOf(nm.Y1(floatValue, measuredHeight, height));
-                lg1Var.requestLayout();
-            }
-        });
-        this.d.setDuration(200L);
-        this.d.setInterpolator(h63.h);
-        this.d.start();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        Integer num = this.c;
-        if (num != null) {
-            i2 = View.MeasureSpec.makeMeasureSpec(num.intValue(), TLObject.FLAG_30);
+    @Override // od6
+    public final int c() {
+        switch (this.P) {
+            case 3:
+                Integer num = ((fje) this.Q).d;
+                if (num == null) {
+                    break;
+                } else {
+                    break;
+                }
         }
-        super.onMeasure(i, i2);
+        return super.c();
+    }
+
+    @Override // od6, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.P;
+        Object obj = this.Q;
+        switch (b) {
+            case 2:
+                super.onDraw(canvas);
+                ((oi2) obj).f();
+                break;
+            case 3:
+                fje fjeVar = (fje) obj;
+                fjeVar.b();
+                super.onDraw(canvas);
+                fjeVar.a();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v0, types: [android.widget.TextView, java.lang.Object, lg1, od6] */
+    /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
+    @Override // od6, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        byte b = this.P;
+        Object obj = this.Q;
+        int i = 0;
+        switch (b) {
+            case 0:
+                if (charSequence != 0) {
+                    charSequence = nm.X2(charSequence.toString());
+                    int indexOf = charSequence.toString().indexOf(10);
+                    if (indexOf >= 0) {
+                        charSequence.replace(indexOf, indexOf + 1, " ");
+                        charSequence.setSpan(new bt4(yle.j7, ((mg1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                    }
+                    s6f[] s6fVarArr = (s6f[]) charSequence.getSpans(0, charSequence.length(), s6f.class);
+                    while (i < s6fVarArr.length) {
+                        charSequence.setSpan(new s41(this, (byte) 1), charSequence.getSpanStart(s6fVarArr[i]), charSequence.getSpanEnd(s6fVarArr[i]), 33);
+                        charSequence.removeSpan(s6fVarArr[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
+                break;
+            case 1:
+                vj1 vj1Var = (vj1) obj;
+                if (charSequence != 0) {
+                    charSequence = nm.X2(charSequence.toString());
+                    int indexOf2 = charSequence.toString().indexOf(10);
+                    if (indexOf2 >= 0) {
+                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
+                        charSequence.setSpan(new bt4(yle.j7, vj1Var.getResourceProvider()), 0, indexOf2, 33);
+                    }
+                    s6f[] s6fVarArr2 = (s6f[]) charSequence.getSpans(0, charSequence.length(), s6f.class);
+                    EditTextBoldCursor editTextBoldCursor = vj1Var.x;
+                    String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : vj1Var.x.getText().toString();
+                    while (i < s6fVarArr2.length) {
+                        charSequence.setSpan(new q1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(s6fVarArr2[i]), charSequence.getSpanEnd(s6fVarArr2[i]), 33);
+                        charSequence.removeSpan(s6fVarArr2[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
+                break;
+            case 2:
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lg1(fje fjeVar, Context context, ld6 ld6Var, ule uleVar) {
+        super(context, ld6Var, uleVar);
+        this.P = (byte) 3;
+        this.Q = fjeVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lg1(UndoView undoView, Context context, ule uleVar) {
+        super(context, uleVar);
+        this.P = (byte) 4;
+        this.Q = undoView;
     }
 }

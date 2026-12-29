@@ -1,80 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class cb9 {
-    public final long a;
-    public final long b;
-    public final String c;
-    public int d;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 
-    public cb9(long j, long j2, String str) {
-        this.c = str == null ? "" : str;
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class cb9 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ c61 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ib9 c;
+    public final /* synthetic */ TextView d;
+    public final /* synthetic */ bw0 e;
+    public final /* synthetic */ ubf f;
+    public final /* synthetic */ ze[] g;
+    public final /* synthetic */ View h;
+
+    public cb9(c61 c61Var, int i, ib9 ib9Var, TextView textView, bw0 bw0Var, ubf ubfVar, ze[] zeVarArr, View view) {
+        this.a = c61Var;
+        this.b = i;
+        this.c = ib9Var;
+        this.d = textView;
+        this.e = bw0Var;
+        this.f = ubfVar;
+        this.g = zeVarArr;
+        this.h = view;
     }
 
-    public final cb9 a(cb9 cb9Var, String str) {
-        cb9 cb9Var2;
-        long j;
-        String c = m1i.c(str, this.c);
-        if (cb9Var == null) {
-            return null;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
-        long j2 = cb9Var.b;
-        if (!c.equals(m1i.c(str, cb9Var.c))) {
-            return null;
-        }
-        long j3 = this.b;
-        if (j3 != -1) {
-            j = j2;
-            long j4 = this.a;
-            cb9Var2 = null;
-            if (j4 + j3 == cb9Var.a) {
-                return new cb9(j4, j != -1 ? j3 + j : -1L, c);
-            }
-        } else {
-            cb9Var2 = null;
-            j = j2;
-        }
-        if (j != -1) {
-            long j5 = cb9Var.a;
-            if (j5 + j == this.a) {
-                return new cb9(j5, j3 != -1 ? j + j3 : -1L, c);
-            }
-        }
-        return cb9Var2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+        c61 c61Var = this.a;
+        String obj = c61Var.getText().toString();
+        if (obj.length() <= 0 || obj.length() > 32) {
+            nm.E3(c61Var);
             return true;
         }
-        if (obj != null && cb9.class == obj.getClass()) {
-            cb9 cb9Var = (cb9) obj;
-            if (this.a == cb9Var.a && this.b == cb9Var.b && this.c.equals(cb9Var.c)) {
-                return true;
-            }
+        jb9 f = jb9.f(this.b);
+        ib9 ib9Var = this.c;
+        int i2 = ib9Var == null ? -1 : ib9Var.a;
+        ib9 d = f.d(obj);
+        if (d != null && d.a != i2) {
+            nm.E3(c61Var);
+            this.d.setText(fj6.M0(2131752605, null));
+            this.e.a(Boolean.TRUE);
+            return true;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.d;
-        if (i != 0) {
-            return i;
+        this.f.a(obj);
+        ze[] zeVarArr = this.g;
+        ze zeVar = zeVarArr[0];
+        if (zeVar != null) {
+            zeVar.dismiss();
         }
-        int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
-        this.d = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
-        sb.append(this.c);
-        sb.append(", start=");
-        sb.append(this.a);
-        sb.append(", length=");
-        return ss6.r(sb, this.b, ")");
+        if (zeVarArr[0] == fb9.f) {
+            fb9.f = null;
+        }
+        View view = this.h;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

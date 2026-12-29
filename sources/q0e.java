@@ -5,35 +5,26 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class q0e extends TLMethod {
-    public int hash;
-    public String url;
+    public ArrayList<Long> document_id = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ked kedVar;
-        if (-44166467 != i) {
-            kedVar = null;
-        } else {
-            kedVar = new ked();
-            kedVar.chats = new ArrayList<>();
-            kedVar.users = new ArrayList<>();
-        }
-        return (ked) TLObject.TLdeserialize("messages.webPage", kedVar, inputSerializedData, i, z);
+        return Vector.TLDeserialize(inputSerializedData, i, z, new nfe((byte) 10));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getWebPage";
+        return "messages.getCustomEmojiDocuments";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1919511901);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-643100844);
+        Vector.serializeLong(outputSerializedData, this.document_id);
     }
 }

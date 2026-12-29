@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class on0 implements mn0 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wie b;
+    public final /* synthetic */ ule b;
 
-    public /* synthetic */ on0(wie wieVar, byte b) {
+    public /* synthetic */ on0(ule uleVar, byte b) {
         this.a = b;
-        this.b = wieVar;
+        this.b = uleVar;
     }
 
     @Override // mn0
-    public final int e(wie wieVar, boolean z) {
+    public final int e(ule uleVar, boolean z) {
         byte b = this.a;
-        wie wieVar2 = this.b;
+        ule uleVar2 = this.b;
         switch (b) {
             case 0:
-                if (ksg.d(b6f.w0, wieVar2)) {
-                    return aje.q1(crh.e(262144) ? 0.85f : 0.76f, aje.u0(aje.De, wieVar));
+                if (awg.d(t9f.w0, uleVar2)) {
+                    return yle.q1(tuh.e(262144) ? 0.85f : 0.76f, yle.u0(yle.De, uleVar));
                 }
-                return ro2.p(aje.u0(aje.De, wieVar), yv7.d4);
+                return so2.p(yle.u0(yle.De, uleVar), ex7.d4);
             case 1:
-                if (ksg.d(b6f.w0, wieVar2)) {
-                    return aje.q1(crh.e(262144) ? 0.85f : 0.76f, aje.u0(aje.Ne, wieVar));
+                if (awg.d(t9f.w0, uleVar2)) {
+                    return yle.q1(tuh.e(262144) ? 0.85f : 0.76f, yle.u0(yle.Ne, uleVar));
                 }
-                return ro2.p(aje.u0(z ? aje.m8 : aje.Ne, wieVar), yv7.d4);
+                return so2.p(yle.u0(z ? yle.m8 : yle.Ne, uleVar), ex7.d4);
             default:
-                if (ksg.d(b6f.w0, wieVar2)) {
-                    return aje.E(aje.q1(crh.e(262144) ? 0.85f : 0.76f, aje.u0(aje.Ne, wieVar)), wieVar);
+                if (awg.d(t9f.w0, uleVar2)) {
+                    return yle.E(yle.q1(tuh.e(262144) ? 0.85f : 0.76f, yle.u0(yle.Ne, uleVar)), uleVar);
                 }
-                return aje.E(ro2.p(aje.u0(z ? aje.m8 : aje.Ne, wieVar), yv7.d4), wieVar);
+                return yle.E(so2.p(yle.u0(z ? yle.m8 : yle.Ne, uleVar), ex7.d4), uleVar);
         }
     }
 }

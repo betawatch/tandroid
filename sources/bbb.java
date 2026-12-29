@@ -1,71 +1,66 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ContextThemeWrapper;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.Window;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class bbb extends View {
-    public final Paint a;
-    private final Path b;
+public final class bbb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dbb b;
 
-    public bbb(ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new Path();
-        paint.setColor(-1);
-        paint.setAlpha(40);
-        setLayerType(2, null);
+    public /* synthetic */ bbb(dbb dbbVar, byte b) {
+        this.a = b;
+        this.b = dbbVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M = nm.M(10.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        canvas.save();
-        RectF rectF = nm.P;
-        float f2 = M + measuredWidth;
-        rectF.set(M, M, f2, f2);
-        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
-        float f3 = measuredWidth / 7.0f;
-        this.b.rewind();
-        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        int M2 = nm.M(10.0f);
-        canvas.save();
-        canvas.translate(rectF.left, rectF.top);
-        float f4 = M2;
-        int width = ((int) (rectF.width() / f4)) + 1;
-        int height = ((int) (rectF.height() / f4)) + 1;
-        for (int i = 0; i < height; i++) {
-            canvas.save();
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = i2 % 2;
-                if (!(i3 == 0 && i % 2 == 0) && (i3 == 0 || i % 2 == 0)) {
-                    canvas2 = canvas;
-                } else {
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        dbb dbbVar = this.b;
+        switch (b) {
+            case 0:
+                nh0 nh0Var = dbbVar.b;
+                nh0Var.setVisibility(4);
+                nh0Var.N = false;
+                nh0 nh0Var2 = dbbVar.c;
+                nh0Var2.N = true;
+                nh0Var.C0 = (byte) 0;
+                nh0Var2.C0 = (byte) 0;
+                Window window = dbbVar.a;
+                if (window != null) {
+                    window.clearFlags(16);
+                    break;
                 }
-                canvas2.translate(f4, 0.0f);
-                i2++;
-                canvas = canvas2;
-            }
-            Canvas canvas3 = canvas;
-            canvas3.restore();
-            canvas3.translate(0.0f, f4);
+                break;
+            case 1:
+                nh0 nh0Var3 = dbbVar.c;
+                nh0Var3.setVisibility(4);
+                nh0 nh0Var4 = dbbVar.b;
+                nh0Var4.C0 = (byte) 0;
+                nh0Var3.C0 = (byte) 0;
+                nh0Var4.N = true;
+                nh0Var3.N = false;
+                if (nh0Var4 instanceof g0b) {
+                    nh0Var4.y0 = false;
+                    nh0Var4.d();
+                } else {
+                    nh0Var4.y0 = true;
+                    nh0Var4.x((nh0Var4.K0 * nh0Var4.k0.k) - nh0.o1);
+                    nh0Var4.c(true);
+                    nh0Var4.invalidate();
+                }
+                Window window2 = dbbVar.a;
+                if (window2 != null) {
+                    window2.clearFlags(16);
+                    break;
+                }
+                break;
+            default:
+                dbbVar.b.C0 = (byte) 0;
+                dbbVar.e.setVisibility(8);
+                break;
         }
-        Canvas canvas4 = canvas;
-        canvas4.restore();
-        canvas4.restore();
     }
 }

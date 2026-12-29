@@ -1,13 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class r11 {
-    public final byte[] a;
-    public final int b;
+import android.media.MediaDataSource;
 
-    public r11(int i, byte[] bArr) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class r11 extends MediaDataSource {
+    public final byte[] a;
+
+    public r11(byte[] bArr) {
         this.a = bArr;
-        this.b = i;
+    }
+
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return this.a.length;
+    }
+
+    @Override // android.media.MediaDataSource
+    public final int readAt(long j, byte[] bArr, int i, int i2) {
+        byte[] bArr2 = this.a;
+        if (j >= bArr2.length) {
+            return -1;
+        }
+        int min = (int) Math.min(i2, bArr2.length - j);
+        System.arraycopy(bArr2, (int) j, bArr, i, min);
+        return min;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

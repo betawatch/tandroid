@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class iz0 extends Dialog {
     public final uz0 a;
@@ -30,11 +30,11 @@ public final class iz0 extends Dialog {
         vz0 d = uz0Var.d();
         gz0 gz0Var = new gz0(this, getContext());
         this.c = gz0Var;
-        paint.setColor(aje.v0(null, aje.U6, false));
+        paint.setColor(yle.v0(null, yle.U6, false));
         hz0 hz0Var = new hz0(d);
         this.b = hz0Var;
         setContentView(hz0Var, new ViewGroup.LayoutParams(-1, -1));
-        hz0Var.addView(gz0Var, nqh.e(-1, -2, 80));
+        hz0Var.addView(gz0Var, euh.e(-1, -2, 80));
         hz0Var.setClipToPadding(false);
     }
 
@@ -47,7 +47,7 @@ public final class iz0 extends Dialog {
                     hz0 hz0Var = iz0Var.b;
                     View view = (View) hz0Var.a;
                     nm.F2(view);
-                    hz0Var.addView(view, nqh.e(-1, -1, yv7.D1));
+                    hz0Var.addView(view, euh.e(-1, -1, ex7.D1));
                 }
             }
         }
@@ -70,7 +70,7 @@ public final class iz0 extends Dialog {
             try {
                 super.dismiss();
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
         }
     }

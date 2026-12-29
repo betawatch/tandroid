@@ -1,57 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
+import android.os.Looper;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class sq6 extends LinearLayout implements uv7 {
-    public final cg0 a;
-    public final int b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class sq6 {
+    public static final bl5 a;
 
-    public sq6(Context context) {
-        super(context);
-        this.b = b6f.w0;
-        setPadding(0, nm.M(12.0f), 0, nm.M(12.0f));
-        setOrientation(1);
-        cg0 cg0Var = new cg0(context);
-        this.a = cg0Var;
-        addView(cg0Var, nqh.t(yv7.o1, yv7.o1, 49, 0, 2, 0, 0));
-    }
-
-    public final void a() {
-        int i = this.b;
-        TLRPC.TL_messages_stickerSet r0 = sy6.e0(i).r0("tg_placeholders_android");
-        if (r0 == null) {
-            r0 = sy6.e0(i).p0("tg_placeholders_android");
+    static {
+        Object obj;
+        int i = prb.a;
+        try {
+            System.getProperty("kotlinx.coroutines.fast.service.loader");
+        } catch (SecurityException unused) {
         }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = r0;
-        if (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() < 4) {
-            sy6.e0(i).f1("tg_placeholders_android", false, tL_messages_stickerSet == null);
-        } else {
-            TLRPC.Document document = tL_messages_stickerSet.documents.get(3);
-            this.a.o(yt5.b(document), "104_104", "tgs", at3.f(document, aje.U6, 1.0f, null), tL_messages_stickerSet);
+        try {
+            byte b = 1;
+            Iterator it = Arrays.asList(new jl()).iterator();
+            it.getClass();
+            Iterator it2 = kia.a(new lv2(new lia(it, b))).iterator();
+            if (it2.hasNext()) {
+                Object next = it2.next();
+                if (it2.hasNext()) {
+                    ((jl) next).getClass();
+                    do {
+                        ((jl) it2.next()).getClass();
+                    } while (it2.hasNext());
+                }
+                obj = next;
+            } else {
+                obj = null;
+            }
+            if (((jl) obj) == null) {
+                rfe.b("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
+                return;
+            }
+            Looper mainLooper = Looper.getMainLooper();
+            if (mainLooper != null) {
+                a = new bl5(cl5.a(mainLooper), false);
+            } else {
+                rfe.b("The main looper is not available");
+            }
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
         }
-    }
-
-    @Override // uv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        yv7.f(this.b).b(this, yv7.A0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yv7.f(this.b).n(this, yv7.A0);
     }
 }

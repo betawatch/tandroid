@@ -1,195 +1,181 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import j$.util.Objects;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Bitmap;
+import android.text.TextUtils;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class hc9 extends n74 {
-    public id9 A0;
-    public sn B0;
-    public sn C0;
-    public boolean D0;
-    public float E0;
-    public uua v0;
-    public eib w0;
-    public eib x0;
-    public ec9 y0;
-    public ec9 z0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public class hc9 extends ic9 {
+    public volatile RLottieNative W0;
+    public boolean X0;
+    public boolean Y0;
+    public volatile boolean Z0;
+    public boolean a1;
+    public final int b1;
+    public int c1;
 
-    @Override // n74, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        uua uuaVar = this.v0;
-        int padding = getPadding();
-        float f = this.C0.f(false, 1.0f);
-        if (f == 1.0f) {
-            this.x0 = null;
-        }
-        canvas.save();
-        float f2 = this.E0;
-        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        eib eibVar = this.x0;
-        if (eibVar != null) {
-            eibVar.e = (int) ((1.0f - f) * 255.0f);
-            eibVar.setBounds(padding, padding, ((int) uuaVar.a) - padding, ((int) uuaVar.b) - padding);
-            this.x0.draw(canvas);
-        }
-        eib eibVar2 = this.w0;
-        eibVar2.e = (int) (f * 255.0f);
-        eibVar2.setBounds(padding, padding, ((int) uuaVar.a) - padding, ((int) uuaVar.b) - padding);
-        this.w0.draw(canvas);
-        Rect rect = nm.Q;
-        float width = (this.w0.getBounds().width() * 0.61f) / 2.0f;
-        rect.set((int) (this.w0.getBounds().centerX() - width), (int) (this.w0.getBounds().centerY() - width), (int) (this.w0.getBounds().centerX() + width), (int) (this.w0.getBounds().centerY() + width));
-        float f3 = this.B0.f(false, 1.0f);
-        this.y0.c(rect);
-        this.z0.c(rect);
-        this.y0.d(this.w0.a == 1 ? -1 : -16777216);
-        if (f3 == 1.0f) {
-            this.y0.a(canvas);
+    public hc9(String str, int i, int i2) {
+        super(i, i2);
+        String z2;
+        this.b1 = -1;
+        this.N = (byte) 1;
+        if ("🎲".equals(str)) {
+            z2 = nm.z2(null, R.raw.diceloop);
+            this.b1 = 60;
         } else {
-            canvas.save();
-            float f4 = 1.0f - f3;
-            canvas.scale(f4, f4, rect.centerX(), rect.top);
-            ec9 ec9Var = this.z0;
-            ec9Var.h = f4;
-            ec9Var.a(canvas);
-            canvas.restore();
-            canvas.save();
-            canvas.scale(f3, f3, rect.centerX(), rect.bottom);
-            ec9 ec9Var2 = this.y0;
-            ec9Var2.h = f3;
-            ec9Var2.a(canvas);
-            canvas.restore();
+            z2 = "🎯".equals(str) ? nm.z2(null, R.raw.dartloop) : null;
         }
-        canvas.restore();
-    }
-
-    public id9 getCurrentReaction() {
-        return this.A0;
-    }
-
-    @Override // n74
-    public float getMaxScale() {
-        return 1.8f;
-    }
-
-    @Override // n74
-    public float getMinScale() {
-        return 0.5f;
-    }
-
-    public int getPadding() {
-        return (int) ((this.v0.b - nm.M(84.0f)) / 2.0f);
-    }
-
-    @Override // n74
-    public ie9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new ie9();
+        getPaint().setFlags(2);
+        if (TextUtils.isEmpty(z2)) {
+            return;
         }
-        float scaleX = viewGroup.getScaleX();
-        float scale = (getScale() + 0.4f) * getMeasuredWidth();
-        float f = scale / 2.0f;
-        float f2 = scale * scaleX;
-        return new ie9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
+        this.o0 = RLottieNative.b(z2, this.e, null, null);
     }
 
-    @Override // n74
-    public final void k() {
-        uua uuaVar = this.v0;
-        float f = uuaVar.a / 2.0f;
-        float f2 = uuaVar.b / 2.0f;
-        setX(getPositionX() - f);
-        setY(getPositionY() - f2);
-        m();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.y0.b(true);
-        this.z0.b(true);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.y0.b(false);
-        this.z0.b(false);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        uua uuaVar = this.v0;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) uuaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) uuaVar.b, TLObject.FLAG_30));
-    }
-
-    public final void q(boolean z) {
-        eib eibVar = this.w0;
-        if (z) {
-            this.x0 = eibVar;
-            eib eibVar2 = new eib(this);
-            this.w0 = eibVar2;
-            if (this.x0.a != 1) {
-                eibVar2.a();
+    @Override // ic9
+    public void d() {
+        byte b = this.N;
+        if (b != 1) {
+            if (b == 2) {
+                int i = this.e0 + 1;
+                if (i < this.c1) {
+                    this.e0 = i;
+                    return;
+                } else {
+                    this.R = true;
+                    this.Q++;
+                    return;
+                }
             }
-            this.w0.b(this.D0, false);
-            this.w0.c(getScaleX());
-            this.C0.f(true, 0.0f);
+            return;
+        }
+        int i2 = this.e0 + 1;
+        int i3 = this.b1;
+        if (i3 == -1) {
+            i3 = this.e[0];
+        }
+        if (i2 < i3) {
+            this.e0 = i2;
+            return;
+        }
+        this.e0 = 0;
+        this.R = false;
+        if (this.W0 != null) {
+            this.N = (byte) 2;
+        }
+        if (this.H) {
+            this.y = null;
+            this.H = false;
+        }
+    }
+
+    @Override // ic9
+    public int e() {
+        if (this.n0) {
+            return 3;
+        }
+        return (this.o0 == null || (this.N == 2 && this.W0 == null)) ? 2 : 1;
+    }
+
+    @Override // ic9
+    public void l() {
+        if (this.Z) {
+            i();
+            if (this.T == null && this.o0 != null) {
+                z(true);
+            }
+        }
+        if (this.o0 == null && this.W0 == null && this.D0 == null) {
+            A();
+            return;
+        }
+        this.X = true;
+        if (!r()) {
+            stop();
+        }
+        if (this.m0) {
+            E();
+        }
+    }
+
+    @Override // ic9
+    public final boolean s() {
+        return this.a1;
+    }
+
+    @Override // ic9
+    public final boolean v() {
+        return false;
+    }
+
+    @Override // ic9
+    public int x(Bitmap bitmap, boolean z) {
+        RLottieNative rLottieNative;
+        byte b = this.N;
+        if (b == 1) {
+            rLottieNative = this.o0;
+        } else if (b == 2) {
+            rLottieNative = this.W0;
+            if (this.Z0) {
+                this.e0 = this.c1 - 1;
+            }
         } else {
-            eibVar.a();
+            rLottieNative = this.o0;
         }
-        invalidate();
+        return rLottieNative.c(this.e0, bitmap, z) < 0 ? 2 : 1;
     }
 
-    public final void r(boolean z) {
-        boolean z2 = !this.D0;
-        this.D0 = z2;
-        if (!z) {
-            this.w0.b(z2, z);
+    @Override // ic9
+    public void y(boolean z) {
+        this.m0 = false;
+        this.n0 = true;
+        i();
+        g();
+        if (this.a1 || this.X0) {
+            this.Y0 = true;
             return;
         }
-        boolean[] zArr = {false};
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new rl(this, zArr, (byte) 26));
-        ofFloat.addListener(new e98((Object) this, (Object) zArr, (byte) 7));
-        ofFloat.setInterpolator(h63.g);
-        ofFloat.setDuration(350L);
-        ofFloat.start();
+        if (this.T != null || this.z0) {
+            this.Z = true;
+            return;
+        }
+        z(z);
+        fm0 fm0Var = this.D0;
+        if (fm0Var != null) {
+            RandomAccessFile randomAccessFile = fm0Var.s;
+            if (randomAccessFile != null) {
+                try {
+                    randomAccessFile.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                fm0Var.s = null;
+            }
+            fm0Var.r = true;
+            this.D0 = null;
+        }
+        A();
     }
 
-    public final void s(id9 id9Var, boolean z) {
-        if (Objects.equals(this.A0, id9Var)) {
+    @Override // ic9
+    public final void z(boolean z) {
+        RLottieNative rLottieNative = this.o0;
+        RLottieNative rLottieNative2 = this.W0;
+        this.o0 = null;
+        this.W0 = null;
+        if (rLottieNative == null && rLottieNative2 == null) {
             return;
         }
-        if (!z) {
-            this.A0 = id9Var;
-            this.y0.e(id9Var);
-            invalidate();
-            return;
-        }
-        this.A0 = id9Var;
-        this.z0.e(id9Var);
-        ec9 ec9Var = this.y0;
-        this.y0 = this.z0;
-        this.z0 = ec9Var;
-        this.B0.f(true, 0.0f);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public void setScaleX(float f) {
-        if (getScaleX() != f) {
-            super.setScaleX(f);
-            this.w0.c(f);
-            invalidate();
+        n99 n99Var = new n99(rLottieNative, rLottieNative2, (byte) 14);
+        if (z) {
+            ls3.a(n99Var);
+        } else {
+            Utilities.e.b(n99Var);
         }
     }
 }

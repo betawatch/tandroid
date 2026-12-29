@@ -1,187 +1,69 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import java.nio.charset.StandardCharsets;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class zqf extends e {
-    public final ArrayList a;
-    public ScrollView b;
-    public ImageView c;
-    public LinearLayout d;
-    public v61 e;
-    public Runnable f;
-    public boolean h;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class zqf extends EditTextBoldCursor {
+    public int Q1;
+    public final rm R1;
+    public final uo S1;
+    public final /* synthetic */ ule T1;
 
-    public zqf() {
-        super(null);
-        this.a = new ArrayList();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zqf(Context context, ule uleVar) {
+        super(context);
+        this.T1 = uleVar;
+        this.Q1 = 960;
+        this.R1 = new rm(this);
+        uo uoVar = new uo(false, true, true);
+        this.S1 = uoVar;
+        uoVar.n(0.2f, 160L, i63.h);
+        uoVar.w(nm.M(15.33f));
+        uoVar.b = 5;
+        uoVar.setCallback(this);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        final byte b = 0;
-        this.actionBar.setAddToContainer(false);
-        this.actionBar.setOccupyStatusBar(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        cke.h(aje.X5, this.resourceProvider, frameLayout);
-        this.fragmentView = frameLayout;
-        ScrollView scrollView = new ScrollView(context);
-        this.b = scrollView;
-        final byte b2 = 1;
-        scrollView.setFillViewport(true);
-        this.b.setVerticalScrollBarEnabled(false);
-        this.b.setClipToPadding(false);
-        this.b.setPadding(0, nm.M(96.0f), 0, 0);
-        frameLayout.addView(this.b, nqh.c(-1.0f, -1));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(nm.M(36.0f), 0, nm.M(36.0f), nm.M(24.0f));
-        linearLayout.setClipToPadding(false);
-        this.b.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        ImageView imageView2 = this.c;
-        int i = aje.A6;
-        cke.s(imageView2, i, this.resourceProvider, PorterDuff.Mode.SRC_IN);
-        this.c.setImageResource(R.drawable.ic_ab_close);
-        ImageView imageView3 = this.c;
-        int i2 = aje.c6;
-        cke.R(imageView3, aje.d0(aje.u0(i2, this.resourceProvider), 3, -1), null, cke.M(i2), this.resourceProvider);
-        this.c.setOnClickListener(new View.OnClickListener(this) { // from class: yqf
-            public final /* synthetic */ zqf b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                zqf zqfVar = this.b;
-                switch (b3) {
-                    case 0:
-                        zqfVar.finishFragment();
-                        break;
-                    default:
-                        zqfVar.h0();
-                        break;
-                }
-            }
-        });
-        frameLayout.addView(this.c, nqh.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
-        cg0 cg0Var = new cg0(context);
-        cg0Var.setAspectFit(true);
-        cg0Var.getImageReceiver().d = nm.u0();
-        sy6.e0(nm.u0()).g2(cg0Var, "RestrictedEmoji", "📝", "100_100");
-        cg0Var.getImageReceiver().M(1);
-        linearLayout.addView(cg0Var, nqh.t(100, 100, 1, 0, 0, 0, 12));
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(nm.o());
-        textView.setGravity(1);
-        cke.X(textView, i, this.resourceProvider);
-        textView.setText(ki6.M0(this.h ? 2131742589 : 2131742512, null));
-        TextView l = g59.l(linearLayout, textView, nqh.t(-1, -2, 1, 32, 0, 32, 10), context);
-        l.setTextSize(1, 14.0f);
-        l.setGravity(1);
-        cke.X(l, aje.t6, this.resourceProvider);
-        l.setText(ki6.M0(this.h ? 2131742588 : 2131742511, null));
-        linearLayout.addView(l, nqh.t(-1, -2, 1, 32, 0, 32, 8));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        this.d = linearLayout2;
-        linearLayout2.setOrientation(0);
-        this.d.setGravity(1);
-        linearLayout.addView(this.d, nqh.t(-1, -2, 1, 4, 24, 4, 0));
-        linearLayout.addView(new View(context), nqh.l(1.0f, -1, 0));
-        v61 v61Var = new v61(this.resourceProvider, context, true);
-        this.e = v61Var;
-        v61Var.f();
-        this.e.setText(ki6.M0(2131742597, null));
-        this.e.setOnClickListener(new View.OnClickListener(this) { // from class: yqf
-            public final /* synthetic */ zqf b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                zqf zqfVar = this.b;
-                switch (b3) {
-                    case 0:
-                        zqfVar.finishFragment();
-                        break;
-                    default:
-                        zqfVar.h0();
-                        break;
-                }
-            }
-        });
-        linearLayout.addView(this.e, nqh.t(-1, 48, 1, 0, 24, 0, 0));
-        i0();
-        return this.fragmentView;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.R1.a(yle.u0(this.Q1 <= 0 ? yle.j7 : yle.J5, this.T1), false);
+        uo uoVar = this.S1;
+        uoVar.u(a);
+        int M = nm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+        int height = getHeight() + getScrollY();
+        uoVar.setBounds(M - nm.M(48.0f), height - Math.min(nm.M(44.0f), getHeight()), M, height);
+        uoVar.draw(canvas);
     }
 
-    public final void h0() {
-        ArrayList arrayList = this.a;
-        if (arrayList.size() == 12 || arrayList.size() == 24) {
-            jsf jsfVar = new jsf(arrayList, new ehf(this, (byte) 20));
-            jsfVar.setCurrentAccount(this.currentAccount);
-            presentFragment(jsfVar);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, sx3, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
+        super.onDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, sx3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        uo uoVar = this.S1;
+        if (uoVar == null) {
+            return;
         }
+        this.Q1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+        uoVar.a();
+        int i4 = this.Q1;
+        uoVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
+        invalidate();
     }
 
-    public final void i0() {
-        LinearLayout linearLayout = this.d;
-        if (linearLayout != null) {
-            linearLayout.removeAllViews();
-            Context context = this.d.getContext();
-            ArrayList arrayList = this.a;
-            boolean z = true;
-            int size = (arrayList.size() + 1) / 2;
-            this.d.addView(sqf.r0(0, size, this.resourceProvider, context, arrayList), nqh.p(0, -2, 1.0f, 48));
-            this.d.addView(new View(context), nqh.o(10, 0));
-            this.d.addView(sqf.r0(size, arrayList.size(), this.resourceProvider, context, arrayList), nqh.p(0, -2, 1.0f, 48));
-            v61 v61Var = this.e;
-            if (v61Var != null) {
-                if (arrayList.size() != 12 && arrayList.size() != 24) {
-                    z = false;
-                }
-                v61Var.setEnabled(z);
-            }
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onInsets(int i, int i2, int i3, int i4) {
-        ScrollView scrollView = this.b;
-        if (scrollView != null) {
-            scrollView.setPadding(i, nm.M(96.0f) + i2, i3, i4);
-        }
-        ImageView imageView = this.c;
-        if (imageView != null) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
-            layoutParams.leftMargin = nm.M(4.0f) + i;
-            layoutParams.topMargin = nm.M(12.0f) + i2;
-            this.c.setLayoutParams(layoutParams);
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.S1 || super.verifyDrawable(drawable);
     }
 }

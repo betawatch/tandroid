@@ -1,241 +1,185 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class icb implements ky2 {
-    public final /* synthetic */ tcb a;
+public final class icb extends lc9 implements rle {
+    public float H;
+    public float I;
+    public ValueAnimator J;
+    public ValueAnimator K;
+    public final /* synthetic */ mcb L;
+    public int r;
+    public float s;
+    public ValueAnimator w;
+    public boolean x;
+    public long y;
 
-    public icb(tcb tcbVar) {
-        this.a = tcbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public icb(mcb mcbVar, Context context) {
+        super(context);
+        ule uleVar = mcbVar.r2;
+        this.L = mcbVar;
+        this.x = false;
+        this.H = 1.0f;
+        k(mcbVar.H3 ? so2.p(yle.u0(yle.Fl, uleVar), ex7.m1) : yle.u0(yle.yf, uleVar));
+        setScaleType(ImageView.ScaleType.CENTER);
+        setLayerNum(null);
     }
 
-    @Override // ky2
-    public final boolean A0() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean C1() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean F0() {
-        return true;
-    }
-
-    @Override // ky2
-    public final void G(TLRPC.Document document) {
-        tcb tcbVar = this.a;
-        tcb.C0(tcbVar.E1, tcbVar.L1, document);
-    }
-
-    @Override // ky2
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean J0(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ky2
-    public final void X0(TLRPC.Document document) {
-        tcb tcbVar = this.a;
-        tcbVar.L1.documents.remove(document);
-        boolean isEmpty = tcbVar.L1.documents.isEmpty();
-        if (isEmpty) {
-            tcbVar.dismiss();
+    @Override // lc9
+    public final void c() {
+        this.x = true;
+        if (this.H < 1.0f) {
+            ValueAnimator valueAnimator = this.K;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.K = null;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, 1.0f);
+            this.K = ofFloat;
+            ofFloat.addUpdateListener(new fcb(this, (byte) 2));
+            this.K.addListener(new hcb(this, (byte) 0));
+            this.K.setDuration(320L);
+            this.K.setInterpolator(i63.h);
+            this.K.start();
         }
-        tcbVar.m1.f();
-        ze zeVar = new ze(3, tcbVar.K0, tcbVar.getContext());
-        zeVar.r(350L);
-        v9e v9eVar = new v9e();
-        v9eVar.sticker = sy6.d0(document, "").document;
-        ConnectionsManager.getInstance(tcbVar.a).sendRequest(v9eVar, new lk1((Object) this, isEmpty, (Object) zeVar, (byte) 16));
     }
 
-    @Override // ky2
-    public final String Z0(boolean z) {
-        return null;
-    }
-
-    @Override // ky2
-    public final long a() {
-        e eVar = this.a.E1;
-        if (eVar instanceof yv1) {
-            return ((yv1) eVar).a();
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        if (isPressed()) {
+            float f = this.I;
+            if (f != 1.0f) {
+                this.I = Utilities.i(((1000.0f / nm.r) / 100.0f) + f, 1.0f, 0.0f);
+                invalidate();
+                this.L.invalidate();
+            }
         }
-        return 0L;
-    }
-
-    @Override // ky2
-    public final boolean a2(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean b() {
-        qcb qcbVar = this.a.U1;
-        return qcbVar != null && qcbVar.b();
-    }
-
-    @Override // ky2
-    public final boolean e() {
-        qcb qcbVar = this.a.U1;
-        return qcbVar != null && qcbVar.e();
-    }
-
-    @Override // ky2
-    public final TLRPC.TL_messageMediaPoll g() {
-        return null;
-    }
-
-    @Override // ky2
-    public final boolean i(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean i1() {
-        return true;
-    }
-
-    @Override // ky2
-    public final Boolean j2(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // ky2
-    public final g16 l1(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // ky2
-    public final boolean m() {
-        return this.a.Q1 != null;
-    }
-
-    @Override // ky2
-    public final boolean m2() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean n0() {
-        return true;
-    }
-
-    @Override // ky2
-    public final TLRPC.PollAnswer o() {
-        return null;
-    }
-
-    @Override // ky2
-    public final boolean q() {
-        TLRPC.StickerSet stickerSet;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.a.L1;
-        return tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || !stickerSet.emojis;
-    }
-
-    @Override // ky2
-    public final void q1(ofa ofaVar) {
-        this.a.I0(ofaVar);
-    }
-
-    @Override // ky2
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean v(int i) {
-        return this.a.U1 != null;
-    }
-
-    @Override // ky2
-    public final void x(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
-        tcb tcbVar = this.a;
-        qcb qcbVar = tcbVar.U1;
-        if (qcbVar == null) {
-            return;
+        float z = sh4.z(1.0f, this.I, 0.15f, 0.85f) * this.H;
+        if (z != 1.0f) {
+            canvas.save();
+            canvas.scale(z, z, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
         }
-        qcbVar.d(document, str, obj, null, tcbVar.b2, z, i, 0);
-        tcbVar.dismiss();
+        super.draw(canvas);
+        if (z != 1.0f) {
+            canvas.restore();
+        }
     }
 
-    @Override // ky2
-    public final xa7 z0() {
-        return null;
+    public final void j() {
+        if (System.currentTimeMillis() - this.y > 250) {
+            this.y = System.currentTimeMillis();
+            ic9 animatedDrawable = getAnimatedDrawable();
+            if (animatedDrawable == null && getImageReceiver() != null) {
+                animatedDrawable = getImageReceiver().x();
+            }
+            if (animatedDrawable != null) {
+                animatedDrawable.stop();
+                animatedDrawable.I(0);
+                animatedDrawable.D(true);
+            } else if (animatedDrawable == null) {
+                setProgress(0.0f);
+                d();
+            }
+        }
     }
 
-    @Override // ky2
-    public final void H1() {
+    public final void k(int i) {
+        if (this.r != i) {
+            this.r = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+        }
     }
 
-    @Override // ky2
-    public final void S() {
+    public final void l(boolean z, boolean z2) {
+        if (Math.abs(this.s - (z ? 1.0f : 0.0f)) > 0.01f) {
+            ValueAnimator valueAnimator = this.w;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.w = null;
+            }
+            if (!z2) {
+                m(z ? 1.0f : 0.0f);
+                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, z ? 1.0f : 0.0f);
+            this.w = ofFloat;
+            ofFloat.addUpdateListener(new fcb(this, (byte) 1));
+            this.w.addListener(new hcb(this, (byte) 1));
+            this.w.setDuration(350L);
+            this.w.setInterpolator(i63.h);
+            this.w.start();
+        }
     }
 
-    @Override // ky2
-    public final void T1() {
+    public final void m(float f) {
+        this.s = f;
+        mcb mcbVar = this.L;
+        ule uleVar = mcbVar.r2;
+        if (mcbVar.H3) {
+            k(so2.p(yle.u0(yle.Fl, uleVar), (int) (nm.V1(0.4f, 0.8f, f) * 255.0f)));
+        } else {
+            k(so2.f(this.s, yle.u0(yle.yf, uleVar), yle.u0(yle.Af, uleVar)));
+        }
+        invalidate();
     }
 
-    @Override // ky2
-    public final void V() {
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        super.onMeasure(nu8.g(4.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
     }
 
-    @Override // ky2
-    public final void B(String str) {
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            this.L.invalidate();
+            if (z && (valueAnimator = this.J) != null) {
+                valueAnimator.removeAllListeners();
+                this.J.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.I;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.J = ofFloat;
+                ofFloat.addUpdateListener(new fcb(this, (byte) 0));
+                this.J.addListener(new hcb(this, (byte) 2));
+                h50.p(3.0f, this.J);
+                this.J.setDuration(350L);
+                this.J.start();
+            }
+        }
     }
 
-    @Override // ky2
-    public final void E0(TLRPC.Document document) {
+    @Override // rle
+    public final void updateColors() {
+        try {
+            if (this.w == null) {
+                m(this.s);
+            }
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
     }
 
-    @Override // ky2
-    public final void M(TLRPC.Document document) {
-    }
-
-    @Override // ky2
-    public final void c2(String str) {
-    }
-
-    @Override // ky2
-    public final void g0(TLRPC.Document document) {
-    }
-
-    @Override // ky2
-    public final void h1(TLRPC.Document document) {
-    }
-
-    @Override // ky2
-    public final void u0(String str) {
-    }
-
-    @Override // ky2
-    public final void j0(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // ky2
-    public final void w1(Object obj, Object obj2) {
-    }
-
-    @Override // ky2
-    public final void y(x7c x7cVar, boolean z) {
-    }
-
-    @Override // ky2
-    public final void C(CharSequence charSequence, String str, av1 av1Var) {
-    }
-
-    @Override // ky2
-    public final void q0(Object obj, Object obj2, boolean z, int i, int i2) {
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

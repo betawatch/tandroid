@@ -1,41 +1,22 @@
 // default package
 
-import android.database.Observable;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class pf9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class pf9 extends u6f {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        u6f.h(new pf9());
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((qf9) ((Observable) this).mObservers.get(size)).a();
-        }
-    }
-
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((qf9) ((Observable) this).mObservers.get(size)).e(i, i2);
-        }
-    }
-
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((qf9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
-        }
-    }
-
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((qf9) ((Observable) this).mObservers.get(size)).d(i, i2);
-        }
-    }
-
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((qf9) ((Observable) this).mObservers.get(size)).f(i, i2);
-        }
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        lp4 lp4Var = new lp4(context, null);
+        lp4Var.setViewType(16);
+        lp4Var.setMinimumHeight(nm.M(48.0f));
+        return lp4Var;
     }
 }

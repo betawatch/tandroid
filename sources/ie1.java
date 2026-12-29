@@ -1,6 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ie1 {
+public final class ie1 {
+    public static final ie1 b = new ie1(new int[]{0, 1, 2, 3, 4, 5, 6, 7});
+    public final HashSet a = new HashSet();
+
+    static {
+        new ie1(new int[]{1, 2, 3, 4, 5, 6, 7});
+    }
+
+    public ie1(int[] iArr) {
+        for (int i : iArr) {
+            this.a.add(Integer.valueOf(i));
+        }
+    }
 }

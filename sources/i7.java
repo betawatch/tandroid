@@ -2,7 +2,7 @@
 
 import android.transition.Transition;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class i7 implements Transition.TransitionListener {
     public final /* synthetic */ byte a;
@@ -22,7 +22,7 @@ public final class i7 implements Transition.TransitionListener {
                 ((r7) obj).m0.e();
                 break;
             case 1:
-                ((iv4) obj).J.e();
+                ((jv4) obj).J.e();
                 break;
         }
     }
@@ -36,10 +36,10 @@ public final class i7 implements Transition.TransitionListener {
                 ((r7) obj).m0.e();
                 break;
             case 1:
-                ((iv4) obj).J.e();
+                ((jv4) obj).J.e();
                 break;
             default:
-                ((sk7) obj).run();
+                ((yl7) obj).run();
                 break;
         }
     }
@@ -63,7 +63,7 @@ public final class i7 implements Transition.TransitionListener {
                 ((r7) obj).m0.d();
                 break;
             case 1:
-                ((iv4) obj).J.d();
+                ((jv4) obj).J.d();
                 break;
         }
     }

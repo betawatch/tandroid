@@ -1,27 +1,25 @@
 // default package
 
-import android.media.AudioAttributes;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class kw7 {
-    public static AudioAttributes a(AudioAttributes.Builder builder) {
-        return builder.build();
+public final class kw7 extends ml6 implements zv5 {
+    @Override // ml6
+    public final boolean i() {
+        return false;
     }
 
-    public static AudioAttributes.Builder b() {
-        return new AudioAttributes.Builder();
+    @Override // zv5
+    public final boolean isActive() {
+        return true;
     }
 
-    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
-        return builder.setContentType(i);
+    @Override // ml6
+    public final String toString() {
+        return super.toString();
     }
 
-    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
-        return builder.setLegacyStreamType(i);
-    }
-
-    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
-        return builder.setUsage(i);
+    @Override // zv5
+    public final kw7 b() {
+        return this;
     }
 }

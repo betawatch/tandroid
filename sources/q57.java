@@ -1,194 +1,135 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.os.Parcel;
-import j$.util.Objects;
+import android.text.TextUtils;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class q57 implements b37 {
-    public final tq5 a;
-    public final int b;
+public final /* synthetic */ class q57 implements c67 {
+    public final /* synthetic */ d67 a;
+    public final /* synthetic */ c07 b;
+    public final /* synthetic */ int c;
 
-    public q57(tq5 tq5Var, int i) {
-        this.a = tq5Var;
-        this.b = i;
+    public /* synthetic */ q57(d67 d67Var, c07 c07Var, int i) {
+        this.a = d67Var;
+        this.b = c07Var;
+        this.c = i;
     }
 
-    @Override // b37
-    public final void a(int i, nha nhaVar) {
-        Bundle bundle = Bundle.EMPTY;
-        Bundle a = nhaVar.a();
-        sq5 sq5Var = (sq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            knh.a(obtain, a);
-            knh.a(obtain, bundle);
-            sq5Var.a.transact(3005, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    @Override // c67
+    public final void a(j47 j47Var) {
+        byte[] bArr;
+        int i;
+        c07 c07Var = this.b;
+        if (TextUtils.isEmpty(c07Var.a)) {
+            tgg.g("MediaSessionLegacyStub", "onAddQueueItem(): Media ID shouldn't be empty");
+            return;
         }
-    }
-
-    @Override // b37
-    public final void b(int i) {
-        sq5 sq5Var = (sq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            sq5Var.a.transact(3011, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+        int i2 = m96.a;
+        String str = c07Var.a;
+        i07 i07Var = new i07();
+        l07 l07Var = new l07();
+        List list = Collections.EMPTY_LIST;
+        yr4 yr4Var = fv5.b;
+        gj9 gj9Var = gj9.e;
+        n07 n07Var = new n07();
+        q07 q07Var = q07.d;
+        if (str == null) {
+            str = "";
         }
-    }
-
-    @Override // b37
-    public final void c(int i, int i2, int i3) {
-        sq5 sq5Var = (sq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            obtain.writeInt(i2);
-            obtain.writeInt(i3);
-            sq5Var.a.transact(3018, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override // b37
-    public final void d(int i, p96 p96Var) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(p96.d, p96Var.a);
-        bundle.putLong(p96.e, p96Var.b);
-        bundle.putBundle(p96.g, p96Var.c.a());
-        bundle.putInt(p96.f, 4);
-        sq5 sq5Var = (sq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            knh.a(obtain, bundle);
-            sq5Var.a.transact(3003, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    @Override // b37
-    public final void e() {
-        ixh.a(this.a);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || obj.getClass() != q57.class) {
-            return false;
-        }
-        return Objects.equals(this.a.asBinder(), ((q57) obj).a.asBinder());
-    }
-
-    @Override // b37
-    public final void f(int i, lo8 lo8Var) {
-        Bundle b = lo8Var.b();
-        sq5 sq5Var = (sq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            knh.a(obtain, b);
-            sq5Var.a.transact(3009, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a.asBinder());
-    }
-
-    @Override // b37
-    public final void i(int i, mia miaVar) {
-        Bundle bundle = new Bundle();
-        bundle.putInt(mia.e, miaVar.a);
-        bundle.putBundle(mia.f, miaVar.b);
-        bundle.putLong(mia.g, miaVar.c);
-        zha zhaVar = miaVar.d;
-        if (zhaVar != null) {
-            bundle.putBundle(mia.h, zhaVar.a());
-        }
-        sq5 sq5Var = (sq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            knh.a(obtain, bundle);
-            sq5Var.a.transact(3002, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v2 */
-    /* JADX WARN: Type inference failed for: r3v3, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v6 */
-    @Override // b37
-    public final void n(int i, wo8 wo8Var, lo8 lo8Var, boolean z, boolean z2) {
-        Parcel obtain;
-        int i2 = this.b;
-        evh.q(i2 != 0);
-        ?? r3 = (z || !lo8Var.a(17)) ? 1 : 0;
-        boolean z3 = z2 || !lo8Var.a(30);
-        tq5 tq5Var = this.a;
-        if (i2 < 2) {
-            Bundle f = wo8Var.e(lo8Var, z, true).f(i2);
-            sq5 sq5Var = (sq5) tq5Var;
-            obtain = Parcel.obtain();
-            try {
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(i);
-                knh.a(obtain, f);
-                obtain.writeInt(r3);
-                sq5Var.a.transact(3007, obtain, null, 1);
-                return;
-            } finally {
+        String str2 = str;
+        cl2 cl2Var = new cl2((byte) 26, false);
+        cl2Var.b = c07Var.r;
+        q07 q07Var2 = new q07(cl2Var);
+        CharSequence charSequence = c07Var.b;
+        a17 a17Var = new a17();
+        a17Var.f = c07Var.c;
+        a17Var.g = c07Var.d;
+        a17Var.n = c07Var.h;
+        a17Var.i = m96.c(null);
+        Bitmap bitmap = c07Var.e;
+        if (bitmap == null) {
+            bArr = null;
+        } else {
+            if (c07Var.f == null) {
+                try {
+                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                    try {
+                        bitmap.compress(Bitmap.CompressFormat.PNG, 0, byteArrayOutputStream);
+                        c07Var.f = byteArrayOutputStream.toByteArray();
+                        byteArrayOutputStream.close();
+                    } finally {
+                    }
+                } catch (IOException e) {
+                    tgg.h("MediaDescriptionCompat", "Failed to compress MediaDescriptionCompat artwork", e);
+                }
             }
+            bArr = c07Var.f;
         }
-        Bundle f2 = wo8Var.e(lo8Var, z, z2).f(i2);
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(vo8.a, r3);
-        bundle.putBoolean(vo8.b, z3);
-        sq5 sq5Var2 = (sq5) tq5Var;
-        obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            knh.a(obtain, f2);
-            knh.a(obtain, bundle);
-            sq5Var2.a.transact(3013, obtain, null, 1);
-        } finally {
+        if (bArr != null) {
+            a17Var.b(bArr, 3);
         }
-    }
-
-    @Override // b37
-    public final void o(int i, jia jiaVar, boolean z, boolean z2, int i2) {
-        Bundle b = jiaVar.a(z, z2).b(i2);
-        sq5 sq5Var = (sq5) this.a;
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            knh.a(obtain, b);
-            sq5Var.a.transact(3008, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+        Bundle bundle = c07Var.n;
+        Bundle bundle2 = bundle != null ? new Bundle(bundle) : null;
+        boolean z = true;
+        if (bundle2 != null && bundle2.containsKey("android.media.extra.BT_FOLDER_TYPE")) {
+            long j = bundle2.getLong("android.media.extra.BT_FOLDER_TYPE");
+            if (j != 0) {
+                if (j == 1) {
+                    i = 1;
+                } else if (j == 2) {
+                    i = 2;
+                } else if (j == 3) {
+                    i = 3;
+                } else if (j == 4) {
+                    i = 4;
+                } else if (j == 5) {
+                    i = 5;
+                } else if (j == 6) {
+                    i = 6;
+                }
+                a17Var.q = Integer.valueOf(i);
+                bundle2.remove("android.media.extra.BT_FOLDER_TYPE");
+            }
+            i = 0;
+            a17Var.q = Integer.valueOf(i);
+            bundle2.remove("android.media.extra.BT_FOLDER_TYPE");
         }
+        a17Var.r = Boolean.FALSE;
+        if (bundle2 != null && bundle2.containsKey("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT")) {
+            a17Var.I = Integer.valueOf((int) bundle2.getLong("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT"));
+            bundle2.remove("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
+        }
+        if (bundle2 != null && bundle2.containsKey("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST")) {
+            ArrayList<String> stringArrayList = bundle2.getStringArrayList("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST");
+            stringArrayList.getClass();
+            a17Var.K = fv5.q(fv5.q(stringArrayList));
+        }
+        if (bundle2 == null || !bundle2.containsKey("androidx.media3.mediadescriptioncompat.title")) {
+            a17Var.a = charSequence;
+        } else {
+            a17Var.a = bundle2.getCharSequence("androidx.media3.mediadescriptioncompat.title");
+            a17Var.e = charSequence;
+            bundle2.remove("androidx.media3.mediadescriptioncompat.title");
+        }
+        if (bundle2 != null && !bundle2.isEmpty()) {
+            a17Var.J = bundle2;
+        }
+        a17Var.s = Boolean.TRUE;
+        c17 c17Var = new c17(a17Var);
+        if (l07Var.b != null && l07Var.a == null) {
+            z = false;
+        }
+        wyh.q(z);
+        u07 u07Var = new u07(str2, new k07(i07Var), null, new o07(n07Var), c17Var, q07Var2);
+        d67 d67Var = this.a;
+        we6 k = d67Var.j.k(j47Var, fv5.u(u07Var));
+        k.b(new ay4(k, new wq(d67Var, j47Var, this.c), (byte) 0), new jg2(d67Var, (byte) 3));
     }
 }

@@ -16,21 +16,21 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class a8 extends FrameLayout implements tie {
+public class a8 extends FrameLayout implements rle {
     public int H;
     public int I;
     public int J;
     public int K;
     public boolean L;
     public PorterDuffColorFilter M;
-    public wu9 N;
+    public qw9 N;
     public int O;
     public boolean P;
     public boolean Q;
     public int R;
-    public final wie S;
+    public final ule S;
     public Runnable T;
     public int U;
     public int V;
@@ -39,11 +39,11 @@ public class a8 extends FrameLayout implements tie {
     public ValueAnimator a0;
     public TextView b;
     public boolean b0;
-    public final sa9 c;
+    public final lc9 c;
     public int c0;
     public boolean d;
     public float d0;
-    public ji2 e;
+    public ki2 e;
     public ImageView f;
     public cg0 h;
     public int n;
@@ -53,37 +53,37 @@ public class a8 extends FrameLayout implements tie {
     public int x;
     public int y;
 
-    public a8(int i, wie wieVar, Context context, boolean z, boolean z2) {
+    public a8(int i, ule uleVar, Context context, boolean z, boolean z2) {
         super(context);
-        int i2 = aje.y8;
+        int i2 = yle.y8;
         this.x = i2;
-        int i3 = aje.z8;
+        int i3 = yle.z8;
         this.y = i3;
-        int i4 = aje.C5;
+        int i4 = yle.C5;
         this.H = i4;
         this.O = 12;
         this.R = 48;
         this.d0 = 1.0f;
-        this.S = wieVar;
+        this.S = uleVar;
         this.P = z;
         this.Q = z2;
-        this.n = aje.u0(i2, wieVar);
-        this.r = aje.u0(i3, wieVar);
+        this.n = yle.u0(i2, uleVar);
+        this.r = yle.u0(i3, uleVar);
         this.s = PorterDuff.Mode.MULTIPLY;
-        int u0 = aje.u0(i4, wieVar);
+        int u0 = yle.u0(i4, uleVar);
         this.w = u0;
         this.I = this.n;
         this.J = this.r;
         this.K = u0;
         m();
         setPadding(nm.M(18.0f), 0, nm.M(18.0f), 0);
-        sa9 sa9Var = new sa9(context);
-        this.c = sa9Var;
-        sa9Var.setScaleType(ImageView.ScaleType.CENTER);
+        lc9 lc9Var = new lc9(context);
+        this.c = lc9Var;
+        lc9Var.setScaleType(ImageView.ScaleType.CENTER);
         PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(this.r, PorterDuff.Mode.SRC_IN);
         this.M = porterDuffColorFilter;
-        sa9Var.setColorFilter(porterDuffColorFilter);
-        addView(sa9Var, nqh.e(-2, 40, (ki6.a0 ? 5 : 3) | 16));
+        lc9Var.setColorFilter(porterDuffColorFilter);
+        addView(lc9Var, euh.e(-2, 40, (fj6.a0 ? 5 : 3) | 16));
         mn mnVar = new mn(context);
         this.a = mnVar;
         mnVar.setLines(1);
@@ -92,32 +92,32 @@ public class a8 extends FrameLayout implements tie {
         mnVar.setEllipsize(TextUtils.TruncateAt.END);
         mnVar.setTextColor(this.n);
         mnVar.setTextSize(1, 16.0f);
-        addView(mnVar, nqh.e(-2, -2, (ki6.a0 ? 5 : 3) | 16));
-        this.d = ki6.a0;
+        addView(mnVar, euh.e(-2, -2, (fj6.a0 ? 5 : 3) | 16));
+        this.d = fj6.a0;
         a(i);
     }
 
     public final void a(int i) {
         if (i > 0) {
-            ji2 ji2Var = new ji2(26, this.S, getContext());
-            this.e = ji2Var;
-            ji2Var.setDrawUnchecked(false);
-            this.e.b(-1, -1, aje.y8);
+            ki2 ki2Var = new ki2(26, this.S, getContext());
+            this.e = ki2Var;
+            ki2Var.setDrawUnchecked(false);
+            this.e.b(-1, -1, yle.y8);
             this.e.setDrawBackgroundAsArc(-1);
             mn mnVar = this.a;
             if (i != 1) {
-                addView(this.e, nqh.e(26, -1, (ki6.a0 ? 3 : 5) | 16));
-                mnVar.setPadding(ki6.a0 ? nm.M(34.0f) : 0, 0, ki6.a0 ? 0 : nm.M(34.0f), 0);
+                addView(this.e, euh.e(26, -1, (fj6.a0 ? 3 : 5) | 16));
+                mnVar.setPadding(fj6.a0 ? nm.M(34.0f) : 0, 0, fj6.a0 ? 0 : nm.M(34.0f), 0);
             } else {
-                boolean z = ki6.a0;
+                boolean z = fj6.a0;
                 this.d = !z;
-                addView(this.e, nqh.e(26, -1, (z ? 5 : 3) | 16));
-                mnVar.setPadding(!ki6.a0 ? nm.M(34.0f) : 0, 0, !ki6.a0 ? 0 : nm.M(34.0f), 0);
+                addView(this.e, euh.e(26, -1, (z ? 5 : 3) | 16));
+                mnVar.setPadding(!fj6.a0 ? nm.M(34.0f) : 0, 0, !fj6.a0 ? 0 : nm.M(34.0f), 0);
             }
         }
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
         int i = this.x;
         if (i >= 0) {
@@ -141,8 +141,8 @@ public class a8 extends FrameLayout implements tie {
     }
 
     public final void c(int i, int i2) {
-        wie wieVar = this.S;
-        d(aje.u0(i, wieVar), aje.u0(i2, wieVar));
+        ule uleVar = this.S;
+        d(yle.u0(i, uleVar), yle.u0(i2, uleVar));
         this.x = i;
         this.y = i2;
         this.I = this.n;
@@ -180,14 +180,14 @@ public class a8 extends FrameLayout implements tie {
                 float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
                 int i4 = i;
                 int i5 = i3;
-                int f = ro2.f(floatValue, i4, i5);
+                int f = so2.f(floatValue, i4, i5);
                 a8 a8Var = a8.this;
                 a8Var.setTextColor(f);
-                a8Var.setIconColor(ro2.f(floatValue, i2, i5));
+                a8Var.setIconColor(so2.f(floatValue, i2, i5));
             }
         });
         this.a0.addListener(new z7(this, z, i, i3, i2));
-        this.a0.setInterpolator(h63.h);
+        this.a0.setInterpolator(i63.h);
         this.a0.start();
     }
 
@@ -201,11 +201,11 @@ public class a8 extends FrameLayout implements tie {
         this.b0 = z;
         ofFloat.addUpdateListener(new f0(this, (byte) 2));
         this.a0.addListener(new y7((Object) this, z, (byte) 0));
-        this.a0.setInterpolator(h63.h);
+        this.a0.setInterpolator(i63.h);
         this.a0.start();
     }
 
-    public ji2 getCheckView() {
+    public ki2 getCheckView() {
         return this.e;
     }
 
@@ -243,7 +243,7 @@ public class a8 extends FrameLayout implements tie {
 
     public final void i(float f, int i) {
         this.d0 = f;
-        setSelectorColor(aje.q1(f, aje.u0(i, this.S)));
+        setSelectorColor(yle.q1(f, yle.u0(i, this.S)));
         this.H = i;
         this.K = this.w;
     }
@@ -257,21 +257,21 @@ public class a8 extends FrameLayout implements tie {
         int M2;
         mn mnVar = this.a;
         mnVar.setText(charSequence);
-        sa9 sa9Var = this.c;
+        lc9 lc9Var = this.c;
         if (i == 0 && drawable == null && this.e == null) {
             this.c0 = 0;
-            sa9Var.setVisibility(4);
+            lc9Var.setVisibility(4);
             mnVar.setPadding(0, 0, 0, 0);
             return;
         }
         if (drawable != null) {
             this.c0 = 0;
-            sa9Var.setImageDrawable(drawable);
+            lc9Var.setImageDrawable(drawable);
         } else {
             this.c0 = i;
-            sa9Var.setImageResource(i);
+            lc9Var.setImageResource(i);
         }
-        sa9Var.setVisibility(0);
+        lc9Var.setVisibility(0);
         if (this.d) {
             M = this.e != null ? nm.M(43.0f) : 0;
         } else {
@@ -285,7 +285,7 @@ public class a8 extends FrameLayout implements tie {
         mnVar.setPadding(M, 0, M2, 0);
     }
 
-    public final void l(CharSequence charSequence, yt5 yt5Var, String str, lob lobVar, ppb ppbVar) {
+    public final void l(CharSequence charSequence, au5 au5Var, String str, tqb tqbVar, wrb wrbVar) {
         mn mnVar = this.a;
         mnVar.setText(charSequence);
         mnVar.setPadding((this.d && this.e == null) ? 0 : nm.M(43.0f), 0, (this.d || this.e != null) ? nm.M(43.0f) : 0, 0);
@@ -293,14 +293,14 @@ public class a8 extends FrameLayout implements tie {
             cg0 cg0Var = new cg0(getContext());
             this.h = cg0Var;
             cg0Var.setRoundRadius(nm.M(5.0f));
-            addView(this.h, nqh.e(28, 28, (ki6.a0 ? 5 : 3) | 16));
+            addView(this.h, euh.e(28, 28, (fj6.a0 ? 5 : 3) | 16));
         }
         this.c.setVisibility(4);
-        this.h.m(yt5Var, str, lobVar, ppbVar);
+        this.h.m(au5Var, str, tqbVar, wrbVar);
     }
 
     public void m() {
-        wu9 W = aje.W(this.w, this.P ? this.O : 0, this.Q ? this.O : 0);
+        qw9 W = yle.W(this.w, this.P ? this.O : 0, this.Q ? this.O : 0);
         this.N = W;
         setBackground(W);
     }
@@ -328,8 +328,8 @@ public class a8 extends FrameLayout implements tie {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(isEnabled());
-        ji2 ji2Var = this.e;
-        if (ji2Var == null || !ji2Var.a.q) {
+        ki2 ki2Var = this.e;
+        if (ki2Var == null || !ki2Var.a.q) {
             return;
         }
         accessibilityNodeInfo.setCheckable(true);
@@ -357,11 +357,11 @@ public class a8 extends FrameLayout implements tie {
     }
 
     public void setChecked(boolean z) {
-        ji2 ji2Var = this.e;
-        if (ji2Var == null) {
+        ki2 ki2Var = this.e;
+        if (ki2Var == null) {
             return;
         }
-        ji2Var.a(z, true);
+        ki2Var.a(z, true);
     }
 
     public void setEmojiCacheType(int i) {
@@ -411,14 +411,14 @@ public class a8 extends FrameLayout implements tie {
             this.f = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
             this.f.setColorFilter(this.r, PorterDuff.Mode.MULTIPLY);
-            if (ki6.a0) {
+            if (fj6.a0) {
                 this.f.setScaleX(-1.0f);
             }
-            addView(this.f, nqh.e(24, -1, (ki6.a0 ? 3 : 5) | 16));
+            addView(this.f, euh.e(24, -1, (fj6.a0 ? 3 : 5) | 16));
         }
         mn mnVar = this.a;
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) mnVar.getLayoutParams();
-        boolean z = ki6.a0;
+        boolean z = fj6.a0;
         ImageView imageView2 = this.f;
         if (z) {
             layoutParams.leftMargin = imageView2 != null ? nm.M(32.0f) : 0;
@@ -426,7 +426,7 @@ public class a8 extends FrameLayout implements tie {
             layoutParams.rightMargin = imageView2 != null ? nm.M(32.0f) : 0;
         }
         mnVar.setLayoutParams(layoutParams);
-        setPadding(nm.M(ki6.a0 ? 8.0f : 18.0f), 0, nm.M(ki6.a0 ? 18.0f : 8.0f), 0);
+        setPadding(nm.M(fj6.a0 ? 8.0f : 18.0f), 0, nm.M(fj6.a0 ? 18.0f : 8.0f), 0);
         ImageView imageView3 = this.f;
         if (i == 0) {
             imageView3.setVisibility(8);
@@ -441,9 +441,9 @@ public class a8 extends FrameLayout implements tie {
             this.w = i;
             if (this.N != null) {
                 Drawable background = getBackground();
-                wu9 wu9Var = this.N;
-                if (background == wu9Var) {
-                    aje.G1(wu9Var, i, true);
+                qw9 qw9Var = this.N;
+                if (background == qw9Var) {
+                    yle.G1(qw9Var, i, true);
                     return;
                 }
             }
@@ -459,11 +459,11 @@ public class a8 extends FrameLayout implements tie {
             this.b.setSingleLine(true);
             this.b.setGravity(3);
             this.b.setEllipsize(TextUtils.TruncateAt.END);
-            cke.X(this.b, aje.Ji, this.S);
+            ane.X(this.b, yle.Ji, this.S);
             this.b.setVisibility(8);
             this.b.setTextSize(1, 13.0f);
-            this.b.setPadding(ki6.a0 ? 0 : nm.M(43.0f), 0, ki6.a0 ? nm.M(43.0f) : 0, 0);
-            addView(this.b, nqh.d(-2, -2.0f, (ki6.a0 ? 5 : 3) | 16, 0.0f, 10.0f, 0.0f, 0.0f));
+            this.b.setPadding(fj6.a0 ? 0 : nm.M(43.0f), 0, fj6.a0 ? nm.M(43.0f) : 0, 0);
+            addView(this.b, euh.d(-2, -2.0f, (fj6.a0 ? 5 : 3) | 16, 0.0f, 10.0f, 0.0f, 0.0f));
         }
         boolean isEmpty = TextUtils.isEmpty(charSequence);
         if ((!isEmpty) != (this.b.getVisibility() == 0)) {
@@ -479,7 +479,7 @@ public class a8 extends FrameLayout implements tie {
     public void setSubtextColor(int i) {
         TextView textView = this.b;
         if (textView != null) {
-            cke.q(textView);
+            ane.q(textView);
             this.b.setTextColor(i);
         }
     }
@@ -495,21 +495,21 @@ public class a8 extends FrameLayout implements tie {
         }
     }
 
-    @Override // tie
+    @Override // rle
     public final void updateColors() {
-        sa9 sa9Var;
+        lc9 lc9Var;
         PorterDuff.Mode mode;
         mn mnVar;
         try {
             int i = this.x;
-            wie wieVar = this.S;
+            ule uleVar = this.S;
             if (i >= 0 && this.n == this.I && (mnVar = this.a) != null && mnVar.getCurrentTextColor() == this.n) {
-                int u0 = aje.u0(this.x, wieVar);
+                int u0 = yle.u0(this.x, uleVar);
                 setTextColor(u0);
                 this.I = u0;
             }
-            if (this.y >= 0 && this.r == this.J && (sa9Var = this.c) != null && sa9Var.getColorFilter() == this.M) {
-                int u02 = aje.u0(this.y, wieVar);
+            if (this.y >= 0 && this.r == this.J && (lc9Var = this.c) != null && lc9Var.getColorFilter() == this.M) {
+                int u02 = yle.u0(this.y, uleVar);
                 if (u02 != this.r) {
                     this.r = u02;
                     if (!this.L || (mode = this.s) == null) {
@@ -517,7 +517,7 @@ public class a8 extends FrameLayout implements tie {
                     }
                     PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(u02, mode);
                     this.M = porterDuffColorFilter;
-                    sa9Var.setColorFilter(porterDuffColorFilter);
+                    lc9Var.setColorFilter(porterDuffColorFilter);
                     ImageView imageView = this.f;
                     if (imageView != null) {
                         imageView.setColorFilter(u02, PorterDuff.Mode.MULTIPLY);
@@ -529,7 +529,7 @@ public class a8 extends FrameLayout implements tie {
             if (i2 < 0 || this.w != this.K) {
                 return;
             }
-            int q1 = aje.q1(this.d0, aje.u0(i2, wieVar));
+            int q1 = yle.q1(this.d0, yle.u0(i2, uleVar));
             if (q1 != this.w) {
                 this.w = q1;
                 Drawable background = getBackground();
@@ -539,7 +539,7 @@ public class a8 extends FrameLayout implements tie {
             }
             this.K = q1;
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
@@ -548,8 +548,8 @@ public class a8 extends FrameLayout implements tie {
         this.c.setImageResource(i);
     }
 
-    public a8(wie wieVar, Context context, boolean z, boolean z2) {
-        this(0, wieVar, context, z, z2);
+    public a8(ule uleVar, Context context, boolean z, boolean z2) {
+        this(0, uleVar, context, z, z2);
     }
 
     public a8(Context context, boolean z, boolean z2) {

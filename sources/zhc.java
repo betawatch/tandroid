@@ -1,31 +1,55 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class zhc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public String title;
-    public String url;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class zhc extends TLObject {
+    public int channel_post;
+    public int date;
+    public int flags;
+    public ukc from_id;
+    public String from_name;
+    public boolean imported;
+    public String post_author;
+    public String psa_type;
+    public int saved_date;
+    public ukc saved_from_id;
+    public int saved_from_msg_id;
+    public String saved_from_name;
+    public ukc saved_from_peer;
+    public boolean saved_out;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "paymentFormMethod";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.url = inputSerializedData.readString(z);
-        this.title = inputSerializedData.readString(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1996951013);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeString(this.title);
+    public static zhc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_messageFwdHeader_layer68;
+        switch (i) {
+            case TLRPC.TL_messageFwdHeader_layer68.constructor /* -947462709 */:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer68();
+                break;
+            case TLRPC.TL_messageFwdHeader_layer112.constructor /* -332168592 */:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer112();
+                break;
+            case TLRPC.TL_messageFwdHeader_layer72.constructor /* -85986132 */:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer72();
+                break;
+            case TLRPC.TL_messageFwdHeader_layer118.constructor /* 893020267 */:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer118();
+                break;
+            case aic.constructor /* 1313731771 */:
+                tL_messageFwdHeader_layer68 = new aic();
+                break;
+            case TLRPC.TL_messageFwdHeader_layer96.constructor /* 1436466797 */:
+                tL_messageFwdHeader_layer68 = new TLRPC.TL_messageFwdHeader_layer96();
+                break;
+            case 1601666510:
+                tL_messageFwdHeader_layer68 = new bic();
+                break;
+            default:
+                tL_messageFwdHeader_layer68 = null;
+                break;
+        }
+        return (zhc) TLObject.TLdeserialize("MessageFwdHeader", tL_messageFwdHeader_layer68, inputSerializedData, i, z);
     }
 }

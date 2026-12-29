@@ -2,78 +2,36 @@
 
 import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ln2 extends kp4 {
-    public static int c0;
-    public final /* synthetic */ byte b0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class ln2 extends u6f {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ln2(Context context, wie wieVar, byte b) {
-        super(context, wieVar);
-        this.b0 = b;
+    static {
+        u6f.h(new ln2());
     }
 
-    public static int g(View view) {
-        int i = 0;
-        if (view.getParent() instanceof ViewGroup) {
-            ViewGroup viewGroup = (ViewGroup) view.getParent();
-            int i2 = 0;
-            while (i < viewGroup.getChildCount()) {
-                View childAt = viewGroup.getChildAt(i);
-                if ((childAt instanceof upf) && childAt.getMeasuredHeight() > 0) {
-                    i2 = Math.max(i2, childAt.getMeasuredHeight());
-                }
-                i++;
-            }
-            i = i2;
-        }
-        return i > 0 ? i : c0;
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        view.requestLayout();
     }
 
-    @Override // kp4
-    public final int getColumnsCount() {
-        switch (this.b0) {
-            case 1:
-            case 3:
-                return 3;
-            case 2:
-            default:
-                return super.getColumnsCount();
-        }
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        mn2 mn2Var = new mn2(context, uleVar, (byte) 0);
+        mn2Var.setIsSingleCell(true);
+        mn2Var.setViewType(35);
+        return mn2Var;
     }
 
-    @Override // kp4
-    public final int getViewType() {
-        switch (this.b0) {
-            case 3:
-                return 2;
-            default:
-                return super.getViewType();
-        }
+    @Override // u6f
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        return v6fVar.d == v6fVar2.d;
     }
 
-    @Override // kp4, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.b0) {
-            case 0:
-                int g = g(this);
-                if (g > 0) {
-                    setMeasuredDimension(View.MeasureSpec.getSize(i), g);
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            case 1:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 2:
-                setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(104.0f));
-                break;
-        }
+    @Override // u6f
+    public final boolean f() {
+        return false;
     }
 }

@@ -1,84 +1,54 @@
 // default package
 
-import android.view.View;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class um1 implements Runnable {
+public final /* synthetic */ class um1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ yv1 b;
-    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ um1(yv1 yv1Var, int i) {
-        this.a = (byte) 3;
+    public /* synthetic */ um1(yv1 yv1Var, byte b) {
+        this.a = b;
         this.b = yv1Var;
-        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        od2 od2Var;
-        xa7 messageObject;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        boolean z = this.c;
         yv1 yv1Var = this.b;
         switch (b) {
             case 0:
-                yv1Var.e = yv1Var.getMessagesController().O0(Long.valueOf(yv1Var.e.id));
-                if (yv1Var.h8()) {
-                    tub tubVar = yv1Var.e;
-                    if (tubVar.in_news || !pe2.r0(tubVar)) {
-                        yv1Var.Eb = false;
-                        if (z && !yv1Var.e.in_news) {
-                            yv1Var.W4(true, false, true);
-                            break;
-                        } else {
-                            yv1Var.nc(yv1Var.e.in_news ? 2131752458 : 2131752460);
-                            if (z && yv1Var.e.in_news) {
-                                gn1 gn1Var = yv1Var.Jb;
-                                if (yv1Var.h8() && !yv1Var.isFinishing()) {
-                                    yv1Var.Fb = true;
-                                    nm.r(gn1Var);
-                                    nm.i3(gn1Var, 3000L);
-                                }
-                            }
-                        }
-                    }
+                ns1 ns1Var = yv1Var.q2;
+                if (ns1Var != null) {
+                    ns1Var.c(false);
+                    break;
                 }
-                yv1Var.fd(yv1Var.Fb);
                 break;
             case 1:
-                yv1Var.getNotificationsController().G(yv1Var.q6, 0L, !z);
-                yv1Var.fd(false);
-                yv1Var.nc(z ? 2131752269 : 2131752347);
+                yv1Var.O9();
                 break;
             case 2:
-                yv1Var.getMessagesController().b(!z ? 1 : 0, 0, yv1Var.q6);
-                yv1Var.nc(z ? 2131752199 : 2131752395);
+                yv1Var.F6(false, true, 0.0f);
                 break;
             case 3:
-                cs1 cs1Var = yv1Var.E0;
-                if (cs1Var != null) {
-                    int childCount = cs1Var.getChildCount();
-                    for (int i = 0; i < childCount; i++) {
-                        View childAt = yv1Var.E0.getChildAt(i);
-                        if ((childAt instanceof od2) && (messageObject = (od2Var = (od2) childAt).getMessageObject()) != null && messageObject.U(yv1Var.Z3)) {
-                            od2Var.a4(z ? 1 : 0, true, true);
-                        }
-                    }
-                }
-                yv1Var.Z3 = null;
+                yv1Var.F6(false, true, 0.0f);
+                break;
+            case 4:
+                yv1Var.F6(false, true, 0.0f);
+                break;
+            case 5:
+                yv1Var.F6(false, true, 0.0f);
+                break;
+            case 6:
+                yv1Var.F6(false, true, 0.0f);
+                break;
+            case 7:
+                yv1Var.Qc = null;
                 break;
             default:
-                yv1Var.zd(0, z);
+                yv1Var.F6(false, true, 0.0f);
                 break;
         }
-    }
-
-    public /* synthetic */ um1(yv1 yv1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = yv1Var;
-        this.c = z;
     }
 }

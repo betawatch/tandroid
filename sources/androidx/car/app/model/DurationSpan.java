@@ -2,7 +2,7 @@ package androidx.car.app.model;
 
 import j$.time.Duration;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class DurationSpan extends CarSpan {
     private final long mDurationSeconds;
@@ -32,11 +32,11 @@ public final class DurationSpan extends CarSpan {
     }
 
     public String toString() {
-        return ss6.r(new StringBuilder("[seconds: "), this.mDurationSeconds, "]");
+        return zt6.r(new StringBuilder("[seconds: "), this.mDurationSeconds, "]");
     }
 
     public static DurationSpan create(Duration duration) {
-        return tv3.a(duration);
+        return uv3.a(duration);
     }
 
     public DurationSpan(long j) {

@@ -1,19 +1,23 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class ja4 {
-    public final ArrayList a;
-    public final esa b;
-    public final int c;
-    public final long d;
+    public final /* synthetic */ pa4 a;
 
-    public ja4(ArrayList arrayList, esa esaVar, int i, long j) {
-        this.a = arrayList;
-        this.b = esaVar;
-        this.c = i;
-        this.d = j;
+    public ja4(pa4 pa4Var) {
+        this.a = pa4Var;
+    }
+
+    public final void a() {
+        pa4 pa4Var = this.a;
+        if (!pa4Var.P) {
+            if (pa4Var.X) {
+                pa4Var.W.getClass();
+            } else if (!pa4Var.n0) {
+                return;
+            }
+        }
+        pa4Var.h.j(2);
     }
 }

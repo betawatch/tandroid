@@ -1,19 +1,19 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ba implements b2g {
-    private final f2g a;
-    private final f2g b;
+public final class ba implements v5g {
+    private final z5g a;
+    private final z5g b;
 
-    public ba(f2g f2gVar, f2g f2gVar2) {
-        this.a = f2gVar;
-        this.b = f2gVar2;
+    public ba(z5g z5gVar, z5g z5gVar2) {
+        this.a = z5gVar;
+        this.b = z5gVar2;
     }
 
-    @Override // f2g
+    @Override // z5g
     public final /* bridge */ /* synthetic */ Object a() {
-        f2g f2gVar = this.b;
-        return new az((bn) this.a.a(), (bt) f2gVar.a());
+        z5g z5gVar = this.b;
+        return new az((bn) this.a.a(), (bt) z5gVar.a());
     }
 }

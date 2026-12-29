@@ -1,33 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class e4b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jg2 b;
+public final class e4b extends c4b {
+    public final Paint c;
+    public final Matrix d;
+    public final RadialGradient e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    public /* synthetic */ e4b(jg2 jg2Var, byte b) {
-        this.a = b;
-        this.b = jg2Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jg2 jg2Var = this.b;
-        switch (b) {
-            case 0:
-                jg2Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                break;
-            case 1:
-                jg2Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 2:
-                jg2Var.a(Boolean.FALSE, null);
-                break;
-            default:
-                nm.h3(new e4b(jg2Var, (byte) 2));
-                break;
-        }
+    public e4b(jsc jscVar) {
+        this.a = jscVar.name;
+        this.b = h3i.a(jscVar);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = new Matrix();
+        RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, nm.M(200.0f), new int[]{jscVar.center_color | (-16777216), jscVar.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.e = radialGradient;
+        paint.setShader(radialGradient);
+        this.g = jscVar.text_color | (-16777216);
+        int i = jscVar.pattern_color;
+        this.h = i | (-16777216);
+        this.f = so2.f(0.25f, jscVar.edge_color | (-16777216), i | (-16777216));
     }
 }

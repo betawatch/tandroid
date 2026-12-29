@@ -1,47 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ae2 implements d8f {
-    public final /* synthetic */ g16 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ yv1 e;
-    public final /* synthetic */ wie f;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ ae2(g16 g16Var, int i, long j, long j2, yv1 yv1Var, wie wieVar) {
-        this.a = g16Var;
-        this.b = i;
-        this.c = j;
-        this.d = j2;
-        this.e = yv1Var;
-        this.f = wieVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ae2 extends z92 {
+    @Override // pm1
+    public final void e0(dc7 dc7Var, boolean z) {
+        super.e0(dc7Var, z || (dc7Var != null && dc7Var.D == 21));
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        Integer num = (Integer) obj;
-        this.a.v();
-        int intValue = num.intValue();
-        int i = this.b;
-        long j = this.c;
-        long j2 = this.d;
-        yv1 yv1Var = this.e;
-        wie wieVar = this.f;
-        if (intValue != 0) {
-            xx7.n(i).H(j, num.intValue(), j2);
-            if (u41.a(yv1Var)) {
-                u41.z(yv1Var, 5, num.intValue(), wieVar).j();
-                return;
-            }
+    @Override // z92, aa2, pm1
+    public ImageReceiver getAvatarImage() {
+        return null;
+    }
+
+    @Override // z92, aa2, pm1, er5
+    public float getCheckBoxTranslation() {
+        return 0.0f;
+    }
+
+    @Override // z92, aa2, pm1
+    public ub7 getCurrentPosition() {
+        return null;
+    }
+
+    @Override // pm1
+    public vb2 getItemType() {
+        return vb2.J;
+    }
+
+    @Override // z92, aa2, pm1
+    public int getLayoutHeight() {
+        return getMeasuredHeight();
+    }
+
+    @Override // z92, aa2, pm1, er5
+    public float getSlidingOffsetX() {
+        return 0.0f;
+    }
+
+    @Override // z92
+    public final p61 m0() {
+        return new pw7(this, getCurrentAccount(), getResourcesProvider());
+    }
+
+    @Override // z92, aa2, pm1, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        dc7 messageObject = getMessageObject();
+        if (messageObject == null || messageObject.D != 21) {
             return;
         }
-        if (gj7.w1(i).t2(j, j2, null)) {
-            xx7.n(i).G(j, j2, false);
-        }
-        if (u41.a(yv1Var)) {
-            u41.z(yv1Var, 4, num.intValue(), wieVar).j();
-        }
+        super.e0(messageObject, true);
     }
 }

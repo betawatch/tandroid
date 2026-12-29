@@ -1,33 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jf3 extends u84 {
-    public static final jf3 d;
-    public oz2 c;
+public final class jf3 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    static {
-        int i = bfe.c;
-        int i2 = bfe.d;
-        long j = bfe.e;
-        String str = bfe.a;
-        jf3 jf3Var = new jf3();
-        jf3Var.c = new oz2(i, j, str, i2);
-        d = jf3Var;
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
-    }
-
-    @Override // kz2
-    public final void d(hz2 hz2Var, Runnable runnable) {
-        this.c.b(runnable, false);
-    }
-
-    @Override // kz2
-    public final String toString() {
-        return "Dispatchers.Default";
+    public jf3(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 }

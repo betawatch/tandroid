@@ -2,23 +2,33 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class kad extends TLObject {
-    public int cache_time;
-    public int flags;
-    public boolean gallery;
-    public String next_offset;
-    public long query_id;
-    public n1c switch_pm;
-    public o1c switch_webview;
-    public ArrayList<frb> results = new ArrayList<>();
-    public ArrayList<qzc> users = new ArrayList<>();
+public final class kad extends jad {
+    public ArrayList<ovc> categories;
+    public ArrayList<bxb> chats;
+    public ArrayList<k2d> users;
 
-    public static kad TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (kad) TLObject.TLdeserialize("messages.BotResults", i != -1803769784 ? i != -858565059 ? i != -534646026 ? null : new lad() : new TLRPC.TL_messages_botResults_layer71() : new mad(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "contacts.topPeers";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.categories = Vector.deserialize(inputSerializedData, new u9d((byte) 7), z);
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1891070632);
+        Vector.serialize(outputSerializedData, this.categories);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

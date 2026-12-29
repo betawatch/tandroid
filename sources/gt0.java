@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gt0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final /* synthetic */ class gt0 implements Runnable {
                 kt0Var.t0();
                 break;
             default:
-                kt0Var.getSendMessagesHelper().q0(tfa.c("/start", kt0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                kt0Var.getSendMessagesHelper().q0(mha.c("/start", kt0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
                 break;
         }
     }

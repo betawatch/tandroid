@@ -1,50 +1,34 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class o44 extends p38 {
-    public final /* synthetic */ t54 c;
+public final class o44 {
+    public final juc a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final TLRPC.StickerSet c;
+    public final ArrayList d;
+    public final TLRPC.Document e;
 
-    public o44(t54 t54Var) {
-        this.c = t54Var;
-    }
-
-    @Override // p38
-    public final void a(dff dffVar, Object obj) {
-        dffVar.removeView((View) obj);
-    }
-
-    @Override // p38
-    public final int b() {
-        return this.c.e.size();
-    }
-
-    @Override // p38
-    public final CharSequence d(int i) {
-        if (i == 0) {
-            return ki6.M0(2131751119, null);
+    public o44(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
+        TLRPC.Document document = null;
+        this.a = null;
+        this.b = tL_messages_stickerSet;
+        this.c = tL_messages_stickerSet.set;
+        this.d = arrayList;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            document = (TLRPC.Document) arrayList.get(0);
         }
-        if (i == 1) {
-            return ki6.M0(2131754875, null);
-        }
-        if (i != 2) {
-            return null;
-        }
-        return ki6.M0(2131754751, null);
+        this.e = document;
     }
 
-    @Override // p38
-    public final Object e(dff dffVar, int i) {
-        FrameLayout frameLayout = ((p54) this.c.e.get(i)).b;
-        dffVar.addView(frameLayout);
-        return frameLayout;
-    }
-
-    @Override // p38
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+    public o44(juc jucVar, ArrayList arrayList) {
+        this.a = jucVar;
+        this.b = null;
+        this.c = jucVar.set;
+        this.d = arrayList;
+        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
     }
 }

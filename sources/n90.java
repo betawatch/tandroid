@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class n90 implements mz7 {
+public final class n90 implements s08 {
     public static final n90 a = new n90();
-    public static final kf4 b = new kf4("currentCacheSizeBytes", h50.o(h50.n(e59.class, new hz(1))));
-    public static final kf4 c = new kf4("maxCacheSizeBytes", h50.o(h50.n(e59.class, new hz(2))));
+    public static final lf4 b = new lf4("currentCacheSizeBytes", h50.o(h50.n(w69.class, new hz(1))));
+    public static final lf4 c = new lf4("maxCacheSizeBytes", h50.o(h50.n(w69.class, new hz(2))));
 
-    @Override // r64
+    @Override // s64
     public final void a(Object obj, Object obj2) {
-        ddb ddbVar = (ddb) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.g(b, ddbVar.a);
-        nz7Var.g(c, ddbVar.b);
+        web webVar = (web) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.g(b, webVar.a);
+        t08Var.g(c, webVar.b);
     }
 }

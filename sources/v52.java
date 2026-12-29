@@ -1,28 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.location.Location;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class v52 extends ub6 {
-    public final /* synthetic */ x32 r;
+public final /* synthetic */ class v52 implements pv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b62 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v52(x32 x32Var, Context context) {
-        super(context);
-        this.r = x32Var;
+    public /* synthetic */ v52(b62 b62Var, byte b) {
+        this.a = b;
+        this.b = b62Var;
     }
 
-    @Override // ub6
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        a62 a62Var = (a62) this.r.V;
-        return k - (a62Var.j0.getPaddingTop() - (a62Var.L0 - a62Var.K0));
-    }
-
-    @Override // ub6
-    public final int m(int i) {
-        return super.m(i) << 2;
+    @Override // pv2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        b62 b62Var = this.b;
+        switch (b) {
+            case 0:
+                b62Var.i0((k85) obj);
+                break;
+            default:
+                b62Var.p0((Location) obj);
+                break;
+        }
     }
 }

@@ -1,9 +1,10 @@
 // default package
 
-import android.database.Cursor;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class a5i {
-    public Cursor a;
+public abstract class a5i {
+    public static byte a(long j) {
+        wyh.d(j, "out of range: %s", (j >> 8) == 0);
+        return (byte) j;
+    }
 }

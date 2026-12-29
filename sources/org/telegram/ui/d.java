@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class d extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -33,11 +33,11 @@ public final class d extends AnimatorListenerAdapter {
                     if (ayVar != null) {
                         ayVar.z();
                     }
-                    Object n = rh4.n(1, lVar.h0);
+                    Object n = sh4.n(1, lVar.h0);
                     lVar.T0.Q(lVar.y0[0].b);
-                    che cheVar = lVar.T0;
-                    cheVar.z0 = lVar.y0[0].d;
-                    cheVar.e(true);
+                    yje yjeVar = lVar.T0;
+                    yjeVar.z0 = lVar.y0[0].d;
+                    yjeVar.e(true);
                     lVar.g0(false);
                     lVar.d0();
                     lVar.y0[1].a();
@@ -45,8 +45,8 @@ public final class d extends AnimatorListenerAdapter {
                     if (n instanceof ix) {
                         ((ix) n).a();
                     }
-                    if (n instanceof j2d) {
-                        jvf.o((j2d) n);
+                    if (n instanceof d5d) {
+                        fzf.o((d5d) n);
                     }
                 } else if (ayVar != null) {
                     ayVar.release();
@@ -74,11 +74,11 @@ public final class d extends AnimatorListenerAdapter {
                     if (ayVar2 != null) {
                         ayVar2.z();
                     }
-                    Object n2 = rh4.n(1, lVar.h0);
+                    Object n2 = sh4.n(1, lVar.h0);
                     lVar.T0.Q(lVar.y0[0].b);
-                    che cheVar2 = lVar.T0;
-                    cheVar2.z0 = lVar.y0[0].d;
-                    cheVar2.e(true);
+                    yje yjeVar2 = lVar.T0;
+                    yjeVar2.z0 = lVar.y0[0].d;
+                    yjeVar2.e(true);
                     lVar.g0(false);
                     lVar.d0();
                     lVar.y0[1].a();
@@ -86,8 +86,8 @@ public final class d extends AnimatorListenerAdapter {
                     if (n2 instanceof ix) {
                         ((ix) n2).a();
                     }
-                    if (n2 instanceof j2d) {
-                        jvf.o((j2d) n2);
+                    if (n2 instanceof d5d) {
+                        fzf.o((d5d) n2);
                     }
                 } else {
                     lVar.S();
@@ -113,11 +113,11 @@ public final class d extends AnimatorListenerAdapter {
                     if (ayVar3 != null) {
                         ayVar3.z();
                     }
-                    Object n3 = rh4.n(1, lVar.h0);
+                    Object n3 = sh4.n(1, lVar.h0);
                     lVar.T0.Q(lVar.y0[0].b);
-                    che cheVar3 = lVar.T0;
-                    cheVar3.z0 = lVar.y0[0].d;
-                    cheVar3.e(true);
+                    yje yjeVar3 = lVar.T0;
+                    yjeVar3.z0 = lVar.y0[0].d;
+                    yjeVar3.e(true);
                     lVar.g0(false);
                     lVar.d0();
                     lVar.y0[1].a();
@@ -125,8 +125,8 @@ public final class d extends AnimatorListenerAdapter {
                     if (n3 instanceof ix) {
                         ((ix) n3).a();
                     }
-                    if (n3 instanceof j2d) {
-                        jvf.o((j2d) n3);
+                    if (n3 instanceof d5d) {
+                        fzf.o((d5d) n3);
                     }
                 } else if (ayVar3 != null) {
                     ayVar3.release();

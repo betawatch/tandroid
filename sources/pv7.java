@@ -1,31 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pv7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yv7 b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ pv7(yv7 yv7Var, byte b) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pv7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ubf c;
+
+    public /* synthetic */ pv7(int i, ubf ubfVar, byte b) {
         this.a = b;
-        this.b = yv7Var;
+        this.b = i;
+        this.c = ubfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        yv7 yv7Var = this.b;
+        final ubf ubfVar = this.c;
+        final int i = this.b;
         switch (b) {
             case 0:
-            case 2:
-                yv7Var.c();
-                break;
-            case 1:
-                yv7Var.getClass();
-                yv7Var.i = new pv7(yv7Var, (byte) 2);
+                final byte b2 = 0;
+                nm.h3(new Runnable() { // from class: qv7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        ubf ubfVar2 = ubfVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b3) {
+                            case 0:
+                                d3c p = tLObject2 instanceof qad ? rv7.p((qad) tLObject2) : null;
+                                rv7.a(i2, p);
+                                ubfVar2.a(Boolean.valueOf(p != null));
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof d3c;
+                                if (z) {
+                                    rv7.a(i2, (d3c) tLObject2);
+                                }
+                                if (ubfVar2 != null) {
+                                    ubfVar2.a(Boolean.valueOf(z));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
             default:
-                yv7Var.o();
+                final byte b3 = 1;
+                nm.h3(new Runnable() { // from class: qv7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        ubf ubfVar2 = ubfVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b32) {
+                            case 0:
+                                d3c p = tLObject2 instanceof qad ? rv7.p((qad) tLObject2) : null;
+                                rv7.a(i2, p);
+                                ubfVar2.a(Boolean.valueOf(p != null));
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof d3c;
+                                if (z) {
+                                    rv7.a(i2, (d3c) tLObject2);
+                                }
+                                if (ubfVar2 != null) {
+                                    ubfVar2.a(Boolean.valueOf(z));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

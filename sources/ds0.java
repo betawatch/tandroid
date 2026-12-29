@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class ds0 extends cs0 {
     public final TL_keyboard.KeyboardInlineButton a;
@@ -13,24 +13,24 @@ public final class ds0 extends cs0 {
 
     @Override // cs0
     public final int a() {
-        lac lacVar = this.a.style;
-        if (lacVar == null) {
+        cdc cdcVar = this.a.style;
+        if (cdcVar == null) {
             return 1;
         }
-        if (lacVar.bg_success) {
+        if (cdcVar.bg_success) {
             return 3;
         }
-        if (lacVar.bg_danger) {
+        if (cdcVar.bg_danger) {
             return 4;
         }
-        return lacVar.bg_primary ? 2 : 1;
+        return cdcVar.bg_primary ? 2 : 1;
     }
 
     @Override // cs0
     public final long b() {
-        lac lacVar = this.a.style;
-        if (lacVar != null) {
-            return lacVar.icon;
+        cdc cdcVar = this.a.style;
+        if (cdcVar != null) {
+            return cdcVar.icon;
         }
         return 0L;
     }

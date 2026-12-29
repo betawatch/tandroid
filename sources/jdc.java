@@ -4,40 +4,58 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class jdc extends ibc {
-    public yhc charge;
-    public byte[] payload;
-    public cic peer;
+public final class jdc extends gdc {
+    private int flags;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messageActionPaymentRefunded";
+        return "langPackStringPluralized";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.flags = inputSerializedData.readInt32(z);
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.currency = inputSerializedData.readString(z);
-        this.total_amount = inputSerializedData.readInt64(z);
+        this.key = inputSerializedData.readString(z);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.payload = inputSerializedData.readByteArray(z);
+            this.zero_value = inputSerializedData.readString(z);
         }
-        this.charge = yhc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.one_value = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.two_value = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.few_value = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.many_value = inputSerializedData.readString(z);
+        }
+        this.other_value = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1102307842);
+        outputSerializedData.writeInt32(1816636575);
         outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.total_amount);
+        outputSerializedData.writeString(this.key);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeByteArray(this.payload);
+            outputSerializedData.writeString(this.zero_value);
         }
-        this.charge.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.one_value);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.two_value);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeString(this.few_value);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeString(this.many_value);
+        }
+        outputSerializedData.writeString(this.other_value);
     }
 }

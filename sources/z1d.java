@@ -1,29 +1,26 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public enum z1d implements TLEnum {
-    a(1438248251),
-    b(253279603),
-    c(887385256);
-
-    private final int constructor;
-
-    z1d(int i) {
-        this.constructor = i;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class z1d extends y1d {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateShort";
     }
 
-    @Override // org.telegram.tgnet.TLEnum
-    public final /* synthetic */ boolean is(TLObject tLObject) {
-        return emb.d(this, tLObject);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.update = rvc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
     }
 
-    @Override // org.telegram.tgnet.TLEnum
+    @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(2027216577);
+        this.update.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
     }
 }

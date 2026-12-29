@@ -1,56 +1,47 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a3f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x3f b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ dc7 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ int f;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class a3f extends MetricAffectingSpan {
-    public Typeface a;
-    public int b;
-    public int c;
-
-    public a3f() {
-        Typeface typeface = Typeface.DEFAULT;
-        this.c = -1;
-        this.a = typeface;
+    public /* synthetic */ a3f(x3f x3fVar, String str, dc7 dc7Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = x3fVar;
+        this.c = str;
+        this.d = dc7Var;
+        this.e = j;
+        this.f = i;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.c;
-        if (i >= 0) {
-            this.b = aje.v0(null, i, false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        switch (b) {
+            case 0:
+                x3f x3fVar = this.b;
+                dc7 dc7Var = this.d;
+                long j = this.e;
+                int i = this.f;
+                e66.b(str, new g3f(x3fVar, dc7Var, j, i), new g3f(x3fVar, dc7Var, j, i), false);
+                break;
+            default:
+                if (str == null) {
+                    str = "und";
+                }
+                dc7 dc7Var2 = this.d;
+                dc7Var2.k.originalLanguage = str;
+                x3f x3fVar2 = this.b;
+                x3fVar2.getMessagesStorage().e2(this.e, dc7Var2.k);
+                x3fVar2.y.remove(Integer.valueOf(this.f));
+                x3fVar2.h(dc7Var2);
+                break;
         }
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        int i2 = this.b;
-        if (i2 != 0) {
-            textPaint.setColor(i2);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        Typeface typeface = this.a;
-        if (typeface != null) {
-            textPaint.setTypeface(typeface);
-        }
-        textPaint.setFlags(textPaint.getFlags() | 128);
-    }
-
-    public a3f(Typeface typeface) {
-        this.c = -1;
-        this.a = typeface;
-    }
-
-    public a3f(Typeface typeface, int i) {
-        this.c = -1;
-        this.a = typeface;
-        this.b = i;
     }
 }

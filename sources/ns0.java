@@ -4,19 +4,19 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class ns0 implements LocationListener {
     public final /* synthetic */ LocationManager a;
     public final /* synthetic */ LocationListener[] b;
-    public final /* synthetic */ d8f c;
+    public final /* synthetic */ ubf c;
     public final /* synthetic */ ps0 d;
 
-    public ns0(ps0 ps0Var, LocationManager locationManager, LocationListener[] locationListenerArr, d8f d8fVar) {
+    public ns0(ps0 ps0Var, LocationManager locationManager, LocationListener[] locationListenerArr, ubf ubfVar) {
         this.d = ps0Var;
         this.a = locationManager;
         this.b = locationListenerArr;
-        this.c = d8fVar;
+        this.c = ubfVar;
     }
 
     @Override // android.location.LocationListener

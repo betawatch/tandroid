@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class fb0 extends m13 {
+public final class fb0 extends n13 {
     public final String a;
     public final int b;
     public final int c;
@@ -19,8 +19,8 @@ public final class fb0 extends m13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof m13) {
-            fb0 fb0Var = (fb0) ((m13) obj);
+        if (obj instanceof n13) {
+            fb0 fb0Var = (fb0) ((n13) obj);
             if (this.a.equals(fb0Var.a) && this.b == fb0Var.b && this.c == fb0Var.c && this.d == fb0Var.d) {
                 return true;
             }

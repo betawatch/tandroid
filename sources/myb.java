@@ -1,58 +1,57 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class myb extends TLObject {
-    public q1c ai_style;
+public final class myb extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public String about;
+    public long approved_by;
     public int date;
-    public long effect;
-    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
-    public int flags;
-    public String message;
-    public boolean no_webpage;
-    public t6c reply_to;
-    public ylc rich_message;
-    public gsc suggested_post;
+    private int flags;
+    public boolean requested;
+    public long user_id;
+    public boolean via_chatlist;
 
-    public static myb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject sybVar;
-        switch (i) {
-            case -1763006997:
-                sybVar = new syb();
-                break;
-            case nyb.constructor /* -1666067206 */:
-                sybVar = new nyb();
-                break;
-            case -1169445179:
-                sybVar = new pyb((byte) 1);
-                break;
-            case TLRPC.TL_draftMessage_layer165.constructor /* -40996577 */:
-                sybVar = new TLRPC.TL_draftMessage_layer165();
-                break;
-            case 453805082:
-                sybVar = new pyb((byte) 0);
-                break;
-            case 583289800:
-                sybVar = new oyb();
-                break;
-            case 761606687:
-                sybVar = new ryb();
-                break;
-            case 1070397423:
-                sybVar = new qyb();
-                break;
-            case 1627271828:
-                sybVar = new tyb();
-                break;
-            default:
-                sybVar = null;
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "chatInviteImporter";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.requested = TLObject.hasFlag(readInt32, 1);
+        this.via_chatlist = TLObject.hasFlag(this.flags, 8);
+        this.user_id = inputSerializedData.readInt64(z);
+        this.date = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.about = inputSerializedData.readString(z);
         }
-        return (myb) TLObject.TLdeserialize("DraftMessage", sybVar, inputSerializedData, i, z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.approved_by = inputSerializedData.readInt64(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1940201511);
+        int flag = TLObject.setFlag(this.flags, 1, this.requested);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.via_chatlist);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.date);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.about);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.approved_by);
+        }
     }
 }

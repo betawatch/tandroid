@@ -1,100 +1,72 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class tt4 extends FrameLayout implements kc4, tie {
-    public ShapeDrawable a;
-    public final wie b;
-    public final xab c;
-    public final TextView d;
-    public final fo0 e;
+public final class tt4 extends w61 implements lc4 {
+    public final fo0 p0;
+    public final ule q0;
+    public boolean r0;
 
-    public tt4(Context context, wie wieVar) {
-        super(context);
-        this.e = new fo0(0, this, h63.h, 380L, false);
-        this.b = wieVar;
-        xab xabVar = new xab(wieVar, context, false);
-        this.c = xabVar;
-        addView(xabVar, nqh.d(45, 45.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 10.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine();
-        addView(textView, nqh.d(-1, -2.0f, 80, 6.0f, 0.0f, 6.0f, 5.0f));
-        updateColors();
+    public tt4(Context context, ule uleVar) {
+        super(uleVar, context, true);
+        this.p0 = new fo0(0, this, i63.h, 320L, true);
+        this.q0 = uleVar;
+        f();
+        setOutlineProvider(uif.b);
     }
 
-    @Override // kc4
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            shapeDrawable.setAlpha((int) (f * 255.0f));
-        }
-        invalidate();
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z && this.a == null) {
-            this.a = aje.Z(nm.M(10.0f), ro2.p(aje.u0(aje.Fl, this.b), 25));
-        }
-        fo0 fo0Var = this.e;
-        if (fo0Var.f != z || z2) {
-            fo0Var.a(z, z2);
-        }
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.Fl));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            fo0 fo0Var = this.e;
-            if (fo0Var.e > 0.0f) {
-                shapeDrawable.setBounds(0, 0, getWidth(), getHeight());
-                ru3.b(canvas, this.a, nm.V1(0.9f, 1.0f, fo0Var.e));
+    @Override // lc4
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
+        this.r0 = true;
+        ule uleVar = this.q0;
+        boolean a = uleVar != null ? uleVar.a() : yle.I.o();
+        float f3 = this.p0.e;
+        setElevation((1.0f - f3) * nm.M(1.0f));
+        setColor(so2.f(f3, m(yle.X5), m(yle.xi)));
+        setTextColor(so2.f(f3, m(yle.k7), m(yle.Bi)));
+        if (Build.VERSION.SDK_INT >= 28) {
+            if (a) {
+                setOutlineAmbientShadowColor(553648127);
+                setOutlineSpotShadowColor(553648127);
+            } else {
+                setOutlineAmbientShadowColor(1610612736);
+                setOutlineSpotShadowColor(1610612736);
             }
         }
-        super.dispatchDraw(canvas);
     }
 
-    @Override // android.view.View
-    public final boolean isSelected() {
-        return this.e.f;
+    public final int m(int i) {
+        ule uleVar = this.q0;
+        return uleVar != null ? uleVar.h(i) : yle.v0(null, i, false);
     }
 
-    public void setPack(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        this.d.setText(tL_messages_stickerSet.set.short_name);
-        this.c.d(!tL_messages_stickerSet.documents.isEmpty() ? tL_messages_stickerSet.documents.get(0) : null, null, null, null, false, false);
-    }
-
-    @Override // tie
+    @Override // w61, rle
     public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.a;
-        wie wieVar = this.b;
-        if (shapeDrawable != null) {
-            aje.B1(ro2.p(aje.u0(aje.Fl, wieVar), 25), shapeDrawable);
-            this.a.setAlpha((int) (this.e.e * 255.0f));
-            invalidate();
+        super.updateColors();
+        fo0 fo0Var = this.p0;
+        if (fo0Var == null || !this.r0) {
+            return;
         }
-        this.d.setTextColor(ro2.p(aje.u0(aje.Fl, wieVar), yv7.F3));
+        try {
+            float f = fo0Var.e;
+            int f2 = so2.f(f, m(yle.X5), m(yle.xi));
+            Drawable background = getBackground();
+            if ((background instanceof ShapeDrawable) && ((ShapeDrawable) background).getPaint().getColor() != f2) {
+                ((ShapeDrawable) background).getPaint().setColor(f2);
+                background.invalidateSelf();
+            }
+            setTextColor(so2.f(f, m(yle.k7), m(yle.Bi)));
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
     }
 
-    @Override // kc4
-    public final void a0(float f, int i) {
+    @Override // lc4
+    public final void V(float f, int i) {
     }
 }

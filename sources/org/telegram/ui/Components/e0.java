@@ -9,14 +9,14 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class e0 extends jf9 {
+public final class e0 extends bh9 {
     public final Context c;
     public int d;
     public ArrayList e = new ArrayList();
     public ArrayList f = new ArrayList();
-    public wz8 h;
+    public n19 h;
     public String n;
     public final /* synthetic */ ThemeEditorView.EditorAlert r;
 
@@ -62,12 +62,12 @@ public final class e0 extends jf9 {
         return spannableStringBuilder;
     }
 
-    @Override // jf9
-    public final boolean D(kg9 kg9Var) {
+    @Override // bh9
+    public final boolean D(ci9 ci9Var) {
         return true;
     }
 
-    @Override // of9
+    @Override // gh9
     public final int b() {
         if (this.e.isEmpty()) {
             return 0;
@@ -75,36 +75,36 @@ public final class e0 extends jf9 {
         return this.e.size() + 1;
     }
 
-    @Override // of9
+    @Override // gh9
     public final int d(int i) {
         return i == 0 ? 1 : 0;
     }
 
-    @Override // of9
-    public final void t(kg9 kg9Var, int i) {
-        if (kg9Var.f == 0) {
+    @Override // gh9
+    public final void t(ci9 ci9Var, int i) {
+        if (ci9Var.f == 0) {
             int i2 = i - 1;
-            eke ekeVar = (eke) ((ArrayList) this.e.get(i2)).get(0);
-            int c = ekeVar.e == aje.ye ? 0 : ekeVar.c();
-            age ageVar = (age) kg9Var.a;
-            ageVar.a.setText((CharSequence) this.f.get(i2));
-            ageVar.b = c;
-            ageVar.setWillNotDraw(c == 0);
-            ageVar.invalidate();
+            cne cneVar = (cne) ((ArrayList) this.e.get(i2)).get(0);
+            int c = cneVar.e == yle.ye ? 0 : cneVar.c();
+            wie wieVar = (wie) ci9Var.a;
+            wieVar.a.setText((CharSequence) this.f.get(i2));
+            wieVar.b = c;
+            wieVar.setWillNotDraw(c == 0);
+            wieVar.invalidate();
         }
     }
 
-    @Override // of9
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        View ageVar;
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        View wieVar;
         Context context = this.c;
         if (i != 0) {
-            ageVar = new View(context);
-            ageVar.setLayoutParams(new wf9(-1, nm.M(56.0f)));
+            wieVar = new View(context);
+            wieVar.setLayoutParams(new oh9(-1, nm.M(56.0f)));
         } else {
-            ageVar = new age(context);
-            ageVar.setLayoutParams(new wf9(-1, -2));
+            wieVar = new wie(context);
+            wieVar.setLayoutParams(new oh9(-1, -2));
         }
-        return new ue9(ageVar);
+        return new mg9(wieVar);
     }
 }

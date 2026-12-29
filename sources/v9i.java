@@ -1,44 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class v9i {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = y9i.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ji6.l(emb.j(i2, "negative size: "));
-                    return;
-                }
-                a = y9i.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class v9i {
+    public static hlg k;
+    public static final gmg l;
+    public final String a;
+    public final String b;
+    public final j9i c;
+    public final ssa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new gmg(objArr);
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            as3.f(d(i, i2, "index"));
-        }
+    public v9i(Context context, ssa ssaVar, j9i j9iVar) {
+        this.a = context.getPackageName();
+        this.b = ep2.a(context);
+        this.d = ssaVar;
+        this.c = j9iVar;
+        jbi.I1();
+        this.g = "play-services-mlkit-image-labeling";
+        kq6.w();
+        this.e = kq6.F(new mo7(this, (byte) 7));
+        kq6.w();
+        ssaVar.getClass();
+        this.f = kq6.F(new d3i(ssaVar, (byte) 2));
+        gmg gmgVar = l;
+        this.h = gmgVar.containsKey("play-services-mlkit-image-labeling") ? lw3.d(context, (String) gmgVar.get("play-services-mlkit-image-labeling"), false) : -1;
     }
 
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : y9i.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
     }
 
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return y9i.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return y9i.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ji6.l(emb.j(i2, "negative size: "));
-        return null;
+    public final String b() {
+        Task task = this.e;
+        return task.isSuccessful() ? (String) task.getResult() : u96.c.a(this.g);
+    }
+
+    public final boolean c(yyh yyhVar, long j) {
+        HashMap hashMap = this.i;
+        return hashMap.get(yyhVar) == null || j - ((Long) hashMap.get(yyhVar)).longValue() > 30000;
     }
 }

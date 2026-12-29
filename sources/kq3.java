@@ -1,45 +1,34 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.style.ReplacementSpan;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class kq3 extends ReplacementSpan {
-    public final Paint a;
-    private final Path b;
-    public final float c;
+public final /* synthetic */ class kq3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ ubf c;
 
-    public kq3() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = 3.25f;
-        mq1.r(paint, Paint.Style.STROKE, 1.25f);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public /* synthetic */ kq3(ubf ubfVar, String str) {
+        this.c = ubfVar;
+        this.b = str;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + nm.M(3.0f);
-        float textSize = i4 - (paint.getTextSize() * 0.36f);
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        paint2.setColor(color);
-        this.b.rewind();
-        Path path = this.b;
-        float f2 = this.c;
-        path.moveTo(M, textSize - nm.M(f2));
-        this.b.lineTo(nm.M(f2) + M, textSize);
-        this.b.lineTo(M, textSize + nm.M(f2));
-        canvas.drawPath(this.b, paint2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ubf ubfVar = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                ubfVar.a(str);
+                break;
+            default:
+                nm.h3(new n99(ubfVar, a99.c(str, nm.M(240.0f), y74.c, 0.75f, null), (byte) 9));
+                break;
+        }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return nm.M(this.c + 3.0f + 1.0f);
+    public /* synthetic */ kq3(String str, ubf ubfVar) {
+        this.b = str;
+        this.c = ubfVar;
     }
 }

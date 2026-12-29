@@ -5,31 +5,31 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class d8e extends TLMethod {
     private int flags;
-    public boolean live_story;
-    public p5c peer;
-    public boolean revoke;
+    public boolean hide_sender;
+    public g8c peer;
+    public String slug;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (rgd) TLObject.TLdeserialize("phone.groupCallStreamRtmpUrl", 767505458 != i ? null : new rgd(), inputSerializedData, i, z);
+        return (lid) TLObject.TLdeserialize("payments.starGiftDepositPayload", 1918612715 != i ? null : new lid(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "phone.getGroupCallStreamRtmpUrl";
+        return "payments.depositStarGift";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1525991226);
-        int flag = TLObject.setFlag(this.flags, 1, this.live_story);
+        outputSerializedData.writeInt32(-1063064929);
+        int flag = TLObject.setFlag(this.flags, 1, this.hide_sender);
         this.flags = flag;
         outputSerializedData.writeInt32(flag);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.revoke);
+        outputSerializedData.writeString(this.slug);
     }
 }

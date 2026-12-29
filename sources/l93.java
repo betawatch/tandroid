@@ -1,57 +1,28 @@
 // default package
 
-import java.io.InputStream;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class l93 extends InputStream {
-    public final h93 a;
-    public final n93 b;
-    public boolean d = false;
-    public boolean e = false;
-    public final byte[] c = new byte[1];
+public class l93 extends IOException {
+    public final int a;
 
-    public l93(h93 h93Var, n93 n93Var) {
-        this.a = h93Var;
-        this.b = n93Var;
+    public l93(int i) {
+        this.a = i;
     }
 
-    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        if (this.e) {
-            return;
-        }
-        this.a.close();
-        this.e = true;
+    public l93(Exception exc, int i) {
+        super(exc);
+        this.a = i;
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        evh.q(!this.e);
-        boolean z = this.d;
-        h93 h93Var = this.a;
-        if (!z) {
-            h93Var.open(this.b);
-            this.d = true;
-        }
-        int read = h93Var.read(bArr, i, i2);
-        if (read == -1) {
-            return -1;
-        }
-        return read;
+    public l93(String str, int i) {
+        super(str);
+        this.a = i;
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr) {
-        return read(bArr, 0, bArr.length);
-    }
-
-    @Override // java.io.InputStream
-    public final int read() {
-        byte[] bArr = this.c;
-        if (read(bArr, 0, bArr.length) == -1) {
-            return -1;
-        }
-        return bArr[0] & 255;
+    public l93(String str, Exception exc, int i) {
+        super(str, exc);
+        this.a = i;
     }
 }

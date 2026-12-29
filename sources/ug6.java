@@ -1,9 +1,6 @@
 // default package
 
-import android.provider.Settings;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ug6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -16,24 +13,41 @@ public final /* synthetic */ class ug6 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        xm8 xm8Var;
-        LaunchActivity launchActivity;
         byte b = this.a;
         wg6 wg6Var = this.b;
         switch (b) {
             case 0:
-                xm8 xm8Var2 = wg6Var.a;
-                if (xm8Var2 != null) {
-                    xm8Var2.e();
+                wg6Var.u();
+                ex7.f(wg6Var.e).k(ex7.H2, Long.valueOf(wg6Var.s.id));
+                wg6Var.E(true);
+                break;
+            case 1:
+                wg6Var.A();
+                break;
+            case 2:
+                wg6Var.B();
+                break;
+            case 3:
+                ex7.f(wg6Var.e).k(ex7.H2, Long.valueOf(wg6Var.j()));
+                break;
+            case 4:
+            case 7:
+                wg6Var.G();
+                break;
+            case 5:
+                wg6Var.B();
+                break;
+            case 6:
+                if (!wg6Var.w) {
+                    wg6Var.x();
                     break;
                 }
                 break;
+            case 8:
+                wg6Var.A();
+                break;
             default:
-                qkb qkbVar = wg6Var.c;
-                if (qkbVar != null && wg6Var.H() && (xm8Var = wg6Var.a) != null && xm8Var.c == 0 && (launchActivity = LaunchActivity.N1) != null && Settings.canDrawOverlays(launchActivity)) {
-                    qkbVar.S();
-                    break;
-                }
+                wg6Var.f();
                 break;
         }
     }

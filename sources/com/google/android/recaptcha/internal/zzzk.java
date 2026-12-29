@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public enum zzzk implements zzsp {
     zza(0),
@@ -58,7 +58,7 @@ public enum zzzk implements zzsp {
         if (this != zzk) {
             return this.zzm;
         }
-        ji6.l("Can't get the number of an unknown enum value.");
+        ej6.j("Can't get the number of an unknown enum value.");
         return 0;
     }
 }

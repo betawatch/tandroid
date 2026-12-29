@@ -1,53 +1,35 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class nxe {
-    public final HashSet a = new HashSet();
-    public final HashMap b = new HashMap();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class nxe extends sh9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xxe b;
 
-    public static String c(int i, String str) {
-        if (str.length() <= (i << 1) + 1) {
-            return str;
-        }
-        return str.substring(0, i) + "…" + str.substring(str.length() - i);
+    public /* synthetic */ nxe(xxe xxeVar, byte b) {
+        this.a = b;
+        this.b = xxeVar;
     }
 
-    public final String a(String str) {
-        if (str == null) {
-            return null;
-        }
-        String str2 = (String) this.b.get(str);
-        return str2 == null ? str : str2;
-    }
-
-    public final void b(int i, ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            String str = (String) obj;
-            String c = c(i, str);
-            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                hashMap.put(c, arrayList2);
-            }
-            arrayList2.add(str);
-        }
-        for (ArrayList arrayList3 : hashMap.values()) {
-            if (arrayList3.size() == 1) {
-                String str2 = (String) arrayList3.get(0);
-                this.b.put(str2, c(i, str2));
-            } else {
-                b(i + 1, arrayList3);
-            }
+    @Override // sh9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ju3 ju3Var;
+        byte b = this.a;
+        xxe xxeVar = this.b;
+        switch (b) {
+            case 0:
+                xxeVar.H0();
+                break;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (ju3Var = xxeVar.l1) != null) {
+                    ju3Var.f(i, i2);
+                    xxeVar.G0();
+                    break;
+                }
+                break;
         }
     }
 }

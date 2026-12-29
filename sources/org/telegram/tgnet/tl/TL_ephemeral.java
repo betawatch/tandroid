@@ -6,24 +6,24 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class TL_ephemeral {
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-    public static class TL_editMessage extends cxd {
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    public static class TL_editMessage extends xzd {
         public static final int constructor = 582672693;
         public int flags;
         public boolean invert_media;
-        public b9c receiver_id;
+        public sbc receiver_id;
         public boolean welcome;
 
-        @Override // cxd, org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+        @Override // xzd, org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
         public String getName() {
             return "ephemeral.editMessage";
         }
 
-        @Override // cxd, org.telegram.tgnet.TLObject
+        @Override // xzd, org.telegram.tgnet.TLObject
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(constructor);
             int flag = TLObject.setFlag(this.flags, 1, this.message != null);
@@ -73,11 +73,11 @@ public class TL_ephemeral {
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-    public static class TL_ephemeralMessage_layer229_old extends uzb {
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    public static class TL_ephemeralMessage_layer229_old extends l2c {
         public static final int constructor = -1896618863;
 
-        @Override // uzb, org.telegram.tgnet.TLObject
+        @Override // l2c, org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
@@ -85,8 +85,8 @@ public class TL_ephemeral {
             this.welcome = TLObject.hasFlag(this.flags, 32);
             this.invert_media = TLObject.hasFlag(this.flags, 128);
             this.id = inputSerializedData.readInt32(z);
-            this.from_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-            this.peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.from_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.peer_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             this.receiver_id = inputSerializedData.readInt64(z);
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.top_msg_id = inputSerializedData.readInt32(z);
@@ -94,7 +94,7 @@ public class TL_ephemeral {
             this.date = inputSerializedData.readInt32(z);
             this.message = inputSerializedData.readString(z);
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
+                this.entities = Vector.deserialize(inputSerializedData, new r67((byte) 28), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.media = TLRPC.MessageMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -106,11 +106,11 @@ public class TL_ephemeral {
                 this.reply_to = TLRPC.MessageReplyHeader.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 256)) {
-                this.rich_message = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+                this.rich_message = qoc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
         }
 
-        @Override // uzb, org.telegram.tgnet.TLObject
+        @Override // l2c, org.telegram.tgnet.TLObject
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(constructor);
             int flag = TLObject.setFlag(this.flags, 1, this.out);

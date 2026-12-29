@@ -1,259 +1,198 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.os.Process;
 import android.view.View;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import java.util.Arrays;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBox;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hk3 implements ze9, af9, ll4, re, y55, c08, z55, zma, oe9 {
+public final /* synthetic */ class hk3 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zm3 b;
+    public final /* synthetic */ an3 b;
 
-    public /* synthetic */ hk3(zm3 zm3Var, byte b) {
+    public /* synthetic */ hk3(an3 an3Var, byte b) {
         this.a = b;
-        this.b = zm3Var;
+        this.b = an3Var;
     }
 
-    @Override // oe9
-    public final void c() {
-        zm3 zm3Var = this.b;
-        zm3Var.U = true;
-        zm3Var.fragmentView.invalidate();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00b7 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x009b A[SYNTHETIC] */
-    @Override // ze9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void e(float f, float f2, int i, View view) {
-        tub tubVar;
-        byte b = this.a;
-        zm3 zm3Var = this.b;
-        switch (b) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        rl3 rl3Var;
+        rl3 rl3Var2;
+        ArrayList arrayList;
+        int i = 0;
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                d3f G = zm3Var.G0.p0.G(i);
-                Object obj = G != null ? G.H : null;
-                if (!(obj instanceof tub)) {
-                    if (obj instanceof xa7) {
-                        xa7 xa7Var = (xa7) obj;
-                        Bundle bundle = new Bundle();
-                        long E0 = xa7.E0(xa7Var.k);
-                        TLRPC.Message message = xa7Var.k;
-                        if (E0 >= 0) {
-                            bundle.putLong("user_id", xa7.E0(message));
-                        } else {
-                            bundle.putLong("chat_id", -xa7.E0(message));
-                        }
-                        bundle.putInt("message_id", xa7Var.j1());
-                        yv1 yv1Var = new yv1(bundle);
-                        zm3.J3(yv1Var, xa7Var);
-                        zm3Var.presentFragment(yv1Var);
-                        break;
-                    }
-                } else {
-                    Bundle bundle2 = new Bundle();
-                    bundle2.putLong("chat_id", ((tub) obj).id);
-                    yv1 yv1Var2 = new yv1(bundle2);
-                    k5a k5aVar = zm3Var.G0.p0;
-                    k5aVar.getClass();
-                    ArrayList arrayList = new ArrayList();
-                    while (true) {
-                        i++;
-                        if (i >= k5aVar.H.size()) {
-                            yv1Var2.jc = arrayList;
-                            zm3Var.presentFragment(yv1Var2);
-                            break;
-                        } else {
-                            d3f G2 = k5aVar.G(i);
-                            if (G2 != null) {
-                                Object obj2 = G2.H;
-                                if (obj2 instanceof tub) {
-                                    tubVar = (tub) obj2;
-                                    if (tubVar == null) {
-                                        arrayList.add(tubVar);
-                                    }
-                                }
-                            }
-                            tubVar = null;
-                            if (tubVar == null) {
-                            }
-                        }
-                    }
-                }
+                an3 an3Var = this.b;
+                an3Var.s5(true, false, true, false);
+                an3Var.c0.b(true);
+                nm.i3(new ck3(an3Var, (byte) 24), 100L);
                 break;
             case 1:
-                zm3Var.U3(i);
+                an3 an3Var2 = this.b;
+                Bundle bundle = new Bundle();
+                bundle.putLong("community_id", an3Var2.d3);
+                an3Var2.presentFragment(new gq2(bundle));
                 break;
-            default:
-                Object I = zm3Var.G0.h0.I(i);
-                if (!(I instanceof dpc)) {
-                    if (view instanceof t39) {
-                        t39 t39Var = (t39) view;
-                        if (t39Var.r0) {
-                            zm3Var.q5(t39Var.getDialogId(), view);
-                            break;
-                        }
-                    }
-                    int i2 = zm3Var.W0;
-                    hm3 hm3Var = zm3Var.G0;
-                    if (i2 != 10) {
-                        zm3Var.K4(view, i, hm3Var.h0);
-                        break;
-                    } else {
-                        sc8 sc8Var = hm3Var.e0;
-                        zm3Var.L4(view, i, f, hm3Var.h0);
-                        break;
-                    }
+            case 2:
+                an3 an3Var3 = this.b;
+                if (an3Var3.K0 && (rl3Var = an3Var3.I0) != null && !rl3Var.g()) {
+                    an3Var3.Z4(true, true);
+                    break;
                 } else {
-                    dpc dpcVar = (dpc) I;
-                    zm3Var.presentFragment(yv1.ra(fj3.n(dpcVar.peer)));
-                    i5a i5aVar = zm3Var.G0.h0;
-                    i5aVar.getClass();
-                    wvd wvdVar = new wvd();
-                    wvdVar.random_id = dpcVar.random_id;
-                    ConnectionsManager.getInstance(i5aVar.w0).sendRequest(wvdVar, null);
+                    an3Var3.t5();
                     break;
                 }
-        }
-    }
-
-    @Override // af9
-    public final boolean f(int i, View view) {
-        this.b.V3(i);
-        return false;
-    }
-
-    public final void g(int i) {
-        jl3 jl3Var = this.b.G1;
-        if (jl3Var == null) {
-            return;
-        }
-        if (i == 0) {
-            jl3Var.U0(true);
-        } else {
-            jl3Var.s2(true, false);
-        }
-    }
-
-    public final void h(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
-        this.b.B5(z, arrayList, arrayList2, z2, true);
-    }
-
-    @Override // z55
-    public final int k() {
-        return this.b.getThemedColor(aje.X5);
-    }
-
-    @Override // y55
-    public final void q(int i) {
-        this.b.K3(i);
-    }
-
-    @Override // c08
-    public final g0g q1(View view, g0g g0gVar) {
-        zm3 zm3Var = this.b;
-        zm3Var.w.j(g0gVar);
-        dx5 J0 = nm.J0(g0gVar, false);
-        zm3Var.o4 = J0.b;
-        zm3Var.p4 = J0.d;
-        int i = g0gVar.a.f(8).d;
-        if (zm3Var.q4 != i) {
-            zm3Var.q4 = i;
-            zm3Var.fragmentView.requestLayout();
-        }
-        zm3Var.J0.setPadding(0, zm3Var.o4, 0, 0);
-        zm3Var.C5();
-        for (UndoView undoView : zm3Var.C0) {
-            if (undoView != null) {
-                int i2 = zm3Var.p4 + zm3Var.r4;
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) undoView.getLayoutParams();
-                if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
-                    marginLayoutParams.bottomMargin = i2;
-                    undoView.setLayoutParams(marginLayoutParams);
+                break;
+            case 3:
+                an3 an3Var4 = this.b;
+                if (an3Var4.K0 && (rl3Var2 = an3Var4.I0) != null && !rl3Var2.g()) {
+                    an3Var4.Z4(true, true);
+                    break;
+                } else {
+                    an3Var4.t5();
+                    break;
                 }
-            }
-        }
-        tl3 tl3Var = zm3Var.K3;
-        if (tl3Var != null) {
-            fef.b(tl3Var, g0gVar);
-        }
-        return g0g.b;
-    }
-
-    @Override // ze9
-    public final void r(View view, float f, float f2) {
-        byte b = this.a;
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        zm3 zm3Var = this.b;
-        switch (b) {
+                break;
+            case 4:
+                an3 an3Var5 = this.b;
+                ArrayList arrayList2 = an3Var5.N2;
+                if (an3Var5.H2 != null && !arrayList2.isEmpty()) {
+                    an3Var5.R2 = false;
+                    ArrayList arrayList3 = new ArrayList();
+                    while (i < arrayList2.size()) {
+                        arrayList3.add(bn7.a(((Long) arrayList2.get(i)).longValue(), 0L));
+                        i++;
+                    }
+                    an3Var5.H2.t(an3Var5, arrayList3, an3Var5.G1.getFieldText(), false, an3Var5.O2, an3Var5.P2, an3Var5.Q2, null);
+                    break;
+                }
+                break;
             case 5:
-                zm3Var.o4();
+                this.b.H3(true);
                 break;
             case 6:
+                this.b.finishPreviewFragment();
+                break;
             case 7:
-            default:
-                zm3Var.getMessagesController().k2();
-                zm3Var.H3(false);
+                an3 an3Var6 = this.b;
+                an3Var6.D0.setIsEditing(false);
+                an3Var6.l5(false);
                 break;
             case 8:
-                Intent intent = new Intent("miui.intent.action.APP_PERM_EDITOR");
-                intent.setPackage("com.miui.securitycenter");
-                intent.putExtra("extra_package_uid", Process.myUid());
-                intent.putExtra("extra_pkgname", a.b.getPackageName());
-                try {
-                    try {
-                        zm3Var.getParentActivity().startActivity(intent);
-                        break;
-                    } catch (Exception unused) {
-                        Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                        intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
-                        zm3Var.getParentActivity().startActivity(intent2);
-                        return;
-                    }
-                } catch (Exception e) {
-                    tg4.g(e, true);
-                    return;
-                }
+                an3 an3Var7 = this.b;
+                an3Var7.showDialog(new dv8((e) an3Var7, 2, true));
+                break;
             case 9:
-                Intent intent3 = new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT");
-                intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
-                try {
-                    zm3Var.getParentActivity().startActivity(intent3);
-                    break;
-                } catch (Exception e2) {
-                    tg4.g(e2, true);
-                    return;
+                an3 an3Var8 = this.b;
+                an3Var8.getContactsController().B();
+                an3Var8.n5();
+                break;
+            case 10:
+                this.b.M4(view);
+                break;
+            case 11:
+                an3 an3Var9 = this.b;
+                if (an3Var9.G3() && (arrayList = an3Var9.I2) != null && !arrayList.isEmpty() && an3Var9.getParentActivity() != null) {
+                    bw6 bw6Var = (bw6) an3Var9.I2.get(0);
+                    kl3 kl3Var = an3Var9.G1;
+                    CharSequence fieldText = kl3Var != null ? kl3Var.getFieldText() : bw6Var.a;
+                    ArrayList arrayList4 = an3Var9.I2;
+                    int size = arrayList4.size();
+                    while (i < size) {
+                        Object obj = arrayList4.get(i);
+                        i++;
+                        ((bw6) obj).a = fieldText;
+                    }
+                    PhotoViewer.s0().U1(null, an3Var9, an3Var9.getResourceProvider());
+                    PhotoViewer.s0().D7 = true;
+                    PhotoViewer.s0().E7 = fieldText;
+                    ArrayList arrayList5 = new ArrayList(an3Var9.I2);
+                    boolean[] zArr = new boolean[an3Var9.I2.size()];
+                    Arrays.fill(zArr, true);
+                    PhotoViewer.s0().p1(arrayList5, 0, 0, false, new em3(an3Var9, zArr), null);
+                    PhotoViewer s0 = PhotoViewer.s0();
+                    s0.i4 = true;
+                    CheckBox checkBox = s0.R0;
+                    if (checkBox != null) {
+                        checkBox.setVisibility(8);
+                    }
+                    PhotoViewer.CounterView counterView = s0.S0;
+                    if (counterView != null) {
+                        counterView.setVisibility(8);
+                        break;
+                    }
                 }
+                break;
+            case 12:
+                this.b.p4();
+                break;
+            case 13:
+                this.b.u4();
+                break;
+            case 14:
+                this.b.w4();
+                break;
+            case 15:
+                an3 an3Var10 = this.b;
+                an3Var10.showDialog((dz0) qk.l(an3Var10.getParentActivity(), fj6.M0(2131751161, null), fj6.M0(2131751166, null), null, new dk3(an3Var10, (byte) 1), new ck3(an3Var10, (byte) 6), false, false, an3Var10.getResourceProvider()).b);
+                break;
+            case 16:
+                this.b.z4();
+                break;
+            case 17:
+                this.b.A4();
+                break;
+            case 18:
+                an3 an3Var11 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment.n0 = true;
+                an3Var11.presentFragment(premiumPreviewFragment);
+                nm.i3(new ck3(an3Var11, (byte) 20), 250L);
+                break;
+            case 19:
+                this.b.O4();
+                break;
+            case 20:
+                this.b.q4();
+                break;
+            case 21:
+                an3 an3Var12 = this.b;
+                PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, "dialogs_hint");
+                premiumPreviewFragment2.n0 = true;
+                an3Var12.presentFragment(premiumPreviewFragment2);
+                nm.i3(new ck3(an3Var12, (byte) 3), 250L);
+                break;
+            case 22:
+                an3 an3Var13 = this.b;
+                an3Var13.presentFragment(new t81());
+                nm.i3(new ck3(an3Var13, b), 250L);
+                break;
+            case 23:
+                this.b.N4();
+                break;
+            case 24:
+                this.b.D4();
+                break;
+            case 25:
+                this.b.r4();
+                break;
+            case 26:
+                an3 an3Var14 = this.b;
+                f21.u(an3Var14.getParentActivity(), (String) an3Var14.getMessagesController().r4.G2.g);
+                break;
+            case 27:
+                this.b.s4();
+                break;
+            default:
+                this.b.X3();
+                break;
         }
-    }
-
-    @Override // ze9
-    public final boolean z(View view) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(View view, float f, float f2) {
-    }
-
-    private final void b(View view, float f, float f2) {
-    }
-
-    private final void d(View view, float f, float f2) {
     }
 }

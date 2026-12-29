@@ -2,14 +2,14 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class zl implements View.OnLayoutChangeListener {
-    public final /* synthetic */ kf9 a;
+    public final /* synthetic */ ch9 a;
     public final /* synthetic */ Runnable b;
 
-    public zl(kf9 kf9Var, Runnable runnable) {
-        this.a = kf9Var;
+    public zl(ch9 ch9Var, Runnable runnable) {
+        this.a = ch9Var;
         this.b = runnable;
     }
 

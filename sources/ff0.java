@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class ff0 extends Drawable {
     public final Paint a;
@@ -97,7 +97,7 @@ public final class ff0 extends Drawable {
             this.c = System.currentTimeMillis();
             invalidateSelf();
         }
-        int f6 = ro2.f(this.e, this.i, this.j);
+        int f6 = so2.f(this.e, this.i, this.j);
         Paint paint = this.a;
         paint.setColor(f6);
         canvas.save();
@@ -111,10 +111,10 @@ public final class ff0 extends Drawable {
         float f8 = this.e;
         boolean z = this.b;
         if (this.g) {
-            canvas.rotate((f8 * (z ? -180 : yv7.J2)) + 135.0f);
+            canvas.rotate((f8 * (z ? -180 : ex7.J2)) + 135.0f);
             f7 = 1.0f;
         } else {
-            canvas.rotate(f8 * (z ? -225 : yv7.S1));
+            canvas.rotate(f8 * (z ? -225 : ex7.S1));
         }
         float f9 = 1.0f - f7;
         canvas.drawLine(nm.M(nm.V1(-6.75f, -8.0f, f7)), 0.0f, nm.M(8.0f) - ((paint.getStrokeWidth() / 2.0f) * f9), 0.0f, paint);

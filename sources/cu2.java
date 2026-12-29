@@ -1,69 +1,15 @@
 // default package
 
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class cu2 extends au2 {
-    public final float d;
-    public final int e;
-    public volatile float f;
+public final class cu2 extends yt2 {
+    public float d;
 
-    public cu2(String str, int i, float f) {
-        super(str);
-        this.d = f;
-        this.e = i;
-        this.f = f;
-    }
-
-    @Override // au2
-    public final boolean b(SharedPreferences.Editor editor, y9c y9cVar) {
-        if (!(y9cVar instanceof cac)) {
-            return false;
-        }
-        float f = (float) ((cac) y9cVar).value;
-        if (Float.isNaN(f) || Float.isInfinite(f)) {
-            return false;
-        }
-        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
-        if (max == this.f) {
-            return false;
-        }
-        this.f = max;
-        editor.putFloat(e(), max);
-        return true;
-    }
-
-    @Override // au2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2) {
-            return false;
-        }
-        float f = this.f;
-        float f2 = this.d;
-        if (f == f2) {
-            return false;
-        }
-        this.f = f2;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // au2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
-        } catch (ClassCastException e) {
-            tg4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final float f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
+    public final du2 u(cl2 cl2Var) {
+        float f = this.d;
+        r(f >= -3.4028235E38f && f <= Float.MAX_VALUE, Float.valueOf(f));
+        du2 du2Var = new du2(s(), this.a, this.d);
+        q(cl2Var, du2Var);
+        return du2Var;
     }
 }

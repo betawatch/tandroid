@@ -1,47 +1,244 @@
 // default package
 
-import java.util.Comparator;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.AssetFileDescriptor;
+import android.content.res.Resources;
+import android.net.Uri;
+import android.text.TextUtils;
+import java.io.EOFException;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class fd9 implements Comparator {
-    public long a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class fd9 extends qh0 {
+    public final Context a;
+    public o93 b;
+    public AssetFileDescriptor c;
+    public FileInputStream d;
+    public long e;
+    public boolean f;
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        gd9 gd9Var = (gd9) obj;
-        gd9 gd9Var2 = (gd9) obj2;
-        if (this.a >= 0) {
-            boolean z = gd9Var.l;
-            if (z != gd9Var2.l) {
-                return z ? -1 : 1;
+    public fd9(Context context) {
+        super(false);
+        this.a = context.getApplicationContext();
+    }
+
+    @Deprecated
+    public static Uri buildRawResourceUri(int i) {
+        return Uri.parse("rawresource:///" + i);
+    }
+
+    @Override // i93
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                FileInputStream fileInputStream = this.d;
+                if (fileInputStream != null) {
+                    fileInputStream.close();
+                }
+                this.d = null;
+                try {
+                    try {
+                        AssetFileDescriptor assetFileDescriptor = this.c;
+                        if (assetFileDescriptor != null) {
+                            assetFileDescriptor.close();
+                        }
+                    } catch (IOException e) {
+                        throw new ed9(null, e, 2000);
+                    }
+                } finally {
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                }
+            } catch (IOException e2) {
+                throw new ed9(null, e2, 2000);
             }
-            boolean z2 = gd9Var.P;
-            if (z2 != gd9Var2.P) {
-                return z2 ? -1 : 1;
+        } catch (Throwable th) {
+            this.d = null;
+            try {
+                try {
+                    AssetFileDescriptor assetFileDescriptor2 = this.c;
+                    if (assetFileDescriptor2 != null) {
+                        assetFileDescriptor2.close();
+                    }
+                    this.c = null;
+                    if (this.f) {
+                        this.f = false;
+                        transferEnded();
+                    }
+                    throw th;
+                } catch (IOException e3) {
+                    throw new ed9(null, e3, 2000);
+                }
+            } finally {
+                this.c = null;
+                if (this.f) {
+                    this.f = false;
+                    transferEnded();
+                }
             }
-            if (z2 && (i3 = gd9Var.j) != (i4 = gd9Var2.j)) {
-                return i3 - i4;
-            }
-            i = gd9Var.a.lastDrawnPosition;
-            i2 = gd9Var2.a.lastDrawnPosition;
-        } else {
-            boolean z3 = gd9Var.l;
-            if (z3 != gd9Var2.l) {
-                return z3 ? -1 : 1;
-            }
-            int i5 = gd9Var.i;
-            int i6 = gd9Var2.i;
-            if (i5 != i6) {
-                return i6 - i5;
-            }
-            i = gd9Var.a.lastDrawnPosition;
-            i2 = gd9Var2.a.lastDrawnPosition;
         }
-        return i - i2;
+    }
+
+    @Override // i93
+    public final Uri getUri() {
+        o93 o93Var = this.b;
+        if (o93Var != null) {
+            return o93Var.a;
+        }
+        return null;
+    }
+
+    @Override // i93
+    public final long open(o93 o93Var) {
+        Resources resourcesForApplication;
+        int parseInt;
+        int i;
+        Resources resources;
+        long j;
+        this.b = o93Var;
+        transferInitializing(o93Var);
+        Uri uri = o93Var.a;
+        long j2 = o93Var.f;
+        long j3 = o93Var.e;
+        Uri normalizeScheme = uri.normalizeScheme();
+        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
+        Context context = this.a;
+        if (equals) {
+            resources = context.getResources();
+            List<String> pathSegments = normalizeScheme.getPathSegments();
+            if (pathSegments.size() != 1) {
+                throw new ed9("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
+            }
+            try {
+                i = Integer.parseInt(pathSegments.get(0));
+            } catch (NumberFormatException unused) {
+                throw new ed9("Resource identifier must be an integer.", null, 1004);
+            }
+        } else {
+            if (!TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
+                throw new ed9("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
+            }
+            String path = normalizeScheme.getPath();
+            path.getClass();
+            if (path.startsWith("/")) {
+                path = path.substring(1);
+            }
+            String packageName = TextUtils.isEmpty(normalizeScheme.getHost()) ? context.getPackageName() : normalizeScheme.getHost();
+            if (packageName.equals(context.getPackageName())) {
+                resourcesForApplication = context.getResources();
+            } else {
+                try {
+                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(packageName);
+                } catch (PackageManager.NameNotFoundException e) {
+                    throw new ed9("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
+                }
+            }
+            if (path.matches("\\d+")) {
+                try {
+                    parseInt = Integer.parseInt(path);
+                } catch (NumberFormatException unused2) {
+                    throw new ed9("Resource identifier must be an integer.", null, 1004);
+                }
+            } else {
+                parseInt = resourcesForApplication.getIdentifier(zt6.o(packageName, ":", path), "raw", null);
+                if (parseInt == 0) {
+                    throw new ed9("Resource not found.", null, 2005);
+                }
+            }
+            i = parseInt;
+            resources = resourcesForApplication;
+        }
+        try {
+            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
+            if (openRawResourceFd == null) {
+                throw new ed9("Resource is compressed: " + normalizeScheme, null, 2000);
+            }
+            this.c = openRawResourceFd;
+            long length = openRawResourceFd.getLength();
+            FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
+            this.d = fileInputStream;
+            try {
+                if (length != -1 && j3 > length) {
+                    throw new ed9(null, null, 2008);
+                }
+                long startOffset = this.c.getStartOffset();
+                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
+                if (skip != j3) {
+                    throw new ed9(null, null, 2008);
+                }
+                if (length == -1) {
+                    FileChannel channel = fileInputStream.getChannel();
+                    if (channel.size() == 0) {
+                        this.e = -1L;
+                        j = -1;
+                    } else {
+                        j = channel.size() - channel.position();
+                        this.e = j;
+                        if (j < 0) {
+                            throw new ed9(null, null, 2008);
+                        }
+                    }
+                } else {
+                    j = length - skip;
+                    this.e = j;
+                    if (j < 0) {
+                        throw new l93(2008);
+                    }
+                }
+                if (j2 != -1) {
+                    this.e = j == -1 ? j2 : Math.min(j, j2);
+                }
+                this.f = true;
+                transferStarted(o93Var);
+                return j2 != -1 ? j2 : this.e;
+            } catch (ed9 e2) {
+                throw e2;
+            } catch (IOException e3) {
+                throw new ed9(null, e3, 2000);
+            }
+        } catch (Resources.NotFoundException e4) {
+            throw new ed9(null, e4, 2005);
+        }
+    }
+
+    @Override // a93
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.e;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new ed9(null, e, 2000);
+                }
+            }
+            FileInputStream fileInputStream = this.d;
+            String str = lbf.a;
+            int read = fileInputStream.read(bArr, i, i2);
+            long j2 = this.e;
+            if (read != -1) {
+                if (j2 != -1) {
+                    this.e = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+            if (j2 != -1) {
+                throw new ed9("End of stream reached having not read sufficient data.", new EOFException(), 2000);
+            }
+        }
+        return -1;
     }
 }

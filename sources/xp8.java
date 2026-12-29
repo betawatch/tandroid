@@ -1,49 +1,30 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xp8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wgf b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public abstract class xp8 extends Drawable {
-    public final wu9 a;
-    public int b;
-    public int c = yv7.d4;
-
-    public xp8(wie wieVar) {
-        int u0 = aje.u0(aje.c6, wieVar);
-        this.b = u0;
-        this.a = aje.W(u0, 0, 0);
+    public /* synthetic */ xp8(wgf wgfVar, byte b) {
+        this.a = b;
+        this.b = wgfVar;
     }
 
-    public abstract void a(int i);
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.setBounds(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a(i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wgf wgfVar = this.b;
+        switch (b) {
+            case 0:
+                wgfVar.E0();
+                break;
+            case 1:
+                wgfVar.p0();
+                break;
+            default:
+                wgfVar.onFirstFrameRendered();
+                break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

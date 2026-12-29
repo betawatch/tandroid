@@ -1,37 +1,49 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ald extends TLMethod {
-    public long hash;
+public final class ald extends zkd {
+    private int flags;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        a4d a4dVar;
-        if (i != -1718786506) {
-            a4dVar = i != 1338514798 ? null : new c4d();
-        } else {
-            b4d b4dVar = new b4d();
-            b4dVar.ids = new ArrayList<>();
-            a4dVar = b4dVar;
-        }
-        return (a4d) TLObject.TLdeserialize("account.SavedMusicIds", a4dVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updates.difference";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.getSavedMusicIds";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.topics = Vector.deserialize(inputSerializedData, new u9d((byte) 23), z);
+        }
+        this.new_messages = Vector.deserialize(inputSerializedData, new nfe((byte) 22), z);
+        this.new_encrypted_messages = Vector.deserialize(inputSerializedData, new akd((byte) 6), z);
+        this.other_updates = Vector.deserialize(inputSerializedData, new wxc((byte) 5), z);
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        this.state = eld.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-526557265);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-1215313344);
+        int flag = TLObject.setFlag(this.flags, 1, this.topics != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            Vector.serialize(outputSerializedData, this.topics);
+        }
+        Vector.serialize(outputSerializedData, this.new_messages);
+        Vector.serialize(outputSerializedData, this.new_encrypted_messages);
+        Vector.serialize(outputSerializedData, this.other_updates);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
+        this.state.serializeToStream(outputSerializedData);
     }
 }

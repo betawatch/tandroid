@@ -1,137 +1,352 @@
 // default package
 
-import android.widget.LinearLayout;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestTimeDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import android.util.SparseArray;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class djf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public abstract class djf extends e {
+    public final SparseArray a;
+    public tx5 b;
+    public cjf c;
+    public int d;
+    public float e;
+    public boolean f;
+    public boolean h;
+    public String n;
+    public int r;
+    public Runnable s;
 
-    public /* synthetic */ djf(ctf ctfVar, TLObject tLObject, btf btfVar, TLRPC.TL_error tL_error) {
-        this.a = (byte) 9;
-        this.b = ctfVar;
-        this.c = tLObject;
-        this.e = btfVar;
-        this.d = tL_error;
+    public djf() {
+        super(null);
+        this.a = new SparseArray();
+        this.d = -1;
+        this.e = 0.0f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        qsf g;
-        Object putIfAbsent;
-        w1d w1dVar;
-        TLRPC.Document document;
-        switch (this.a) {
-            case 0:
-                ((VoIPService) this.b).lambda$startGroupCheckShortpoll$66((TLRPC.TL_error) this.d, (TLObject) this.c, (l7e) this.e);
-                return;
-            case 1:
-                ((VoIPService) this.b).lambda$startConferenceGroupCall$47((TLObject) this.c, (wic) this.d, (x7e) this.e);
-                return;
-            case 2:
-                ((cof) this.b).O0((LinearLayout) this.d, (c) this.c, (g16) this.e);
-                return;
-            case 3:
-                c cVar = (c) this.b;
-                boolean[] zArr = (boolean[]) this.d;
-                a8 a8Var = (a8) this.c;
-                djf djfVar = (djf) this.e;
-                p63 p63Var = cVar.h;
-                if (p63Var.f() == null || zArr[0]) {
-                    return;
+    @Override // org.telegram.ui.ActionBar.e
+    public void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            bjf bjfVar = (bjf) sparseArray.valueAt(i);
+            if (bjfVar != null) {
+                e eVar = bjfVar.a;
+                if (eVar.fragmentView != null) {
+                    eVar.addThemeColorKeys(hashSet);
                 }
-                a8Var.setSubtext(p63Var.i());
-                djfVar.run();
-                zArr[0] = true;
-                return;
-            case 4:
-                ((WalletEngine2) this.b).lambda$signMessage$13((w7f) this.d, (String) this.c, (String) this.e);
-                return;
-            case 5:
-                ((WalletEngine2) this.b).lambda$decryptTransactionComment$48((String) this.d, (byte[]) this.c, (w7f) this.e);
-                return;
-            case 6:
-                ((WalletEngine2) this.b).lambda$prepareRotateKey$38((byte[]) this.d, (String) this.c, (a8f) this.e);
-                return;
-            case 7:
-                WalletEngine2.lambda$emulateSend$18((AtomicBoolean) this.b, (w7f) this.d, (TL_wallet.walletTransaction) this.c, (String) this.e);
-                return;
-            case 8:
-                ctf ctfVar = (ctf) this.b;
-                String str = (String) this.d;
-                cp5 cp5Var = (cp5) this.c;
-                btf btfVar = (btf) this.e;
-                ConcurrentHashMap concurrentHashMap = etf.a;
-                if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
-                    g = etf.c();
-                } else {
-                    String a = cp5Var.a();
-                    ConcurrentHashMap concurrentHashMap2 = etf.a;
-                    Object obj = concurrentHashMap2.get(a);
-                    if (obj == null && (putIfAbsent = concurrentHashMap2.putIfAbsent(a, (obj = new Object()))) != null) {
-                        obj = putIfAbsent;
-                    }
-                    synchronized (obj) {
-                        g = etf.g(etf.b(cp5Var));
-                    }
-                }
-                nm.h3(new atf(ctfVar, g, btfVar));
-                return;
-            case 9:
-                ctf ctfVar2 = (ctf) this.b;
-                TLObject tLObject = (TLObject) this.c;
-                btf btfVar2 = (btf) this.e;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
-                if ((tLObject instanceof w1d) && (document = (w1dVar = (w1d) tLObject).document) != null) {
-                    btfVar2.e = document;
-                    btfVar2.f = w1dVar;
-                    ctfVar2.c(btfVar2);
-                    return;
-                } else {
-                    if (tL_error != null) {
-                        String str2 = btfVar2.b;
-                        a.b.getSharedPreferences(ConnectionsManager.getInstance(ctfVar2.a).isTestBackend() ? "wallpaper_patterns_test" : "wallpaper_patterns", 0).edit().putLong(h50.i("rejected_", str2), System.currentTimeMillis()).apply();
-                    }
-                    ctfVar2.a(btfVar2, null);
-                    return;
-                }
-            default:
-                ewf ewfVar = (ewf) this.b;
-                ((ArrayDeque) ewfVar.b).addLast(new dwf((zn2) this.d, (y59) this.c, (RequestTimeDelegate) this.e));
-                ewfVar.z();
-                return;
+            }
         }
     }
 
-    public /* synthetic */ djf(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.d = obj2;
-        this.c = obj3;
-        this.e = obj4;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void clearViews() {
+        cjf cjfVar = this.c;
+        if (cjfVar != null) {
+            this.d = cjfVar.getCurrentPosition();
+        }
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            bjf bjfVar = (bjf) sparseArray.valueAt(i);
+            if (bjfVar != null) {
+                e eVar = bjfVar.a;
+                if (bjfVar.d) {
+                    eVar.onPause();
+                    bjfVar.d = false;
+                }
+                eVar.clearViews();
+            }
+        }
+        super.clearViews();
     }
 
-    public /* synthetic */ djf(VoIPService voIPService, TLObject tLObject, wic wicVar, x7e x7eVar) {
-        this.a = (byte) 1;
-        this.b = voIPService;
-        this.c = tLObject;
-        this.d = wicVar;
-        this.e = x7eVar;
+    @Override // org.telegram.ui.ActionBar.e
+    public final a createActionBar(Context context) {
+        return null;
+    }
+
+    /* JADX WARN: Type inference failed for: r3v4, types: [boolean, int] */
+    @Override // org.telegram.ui.ActionBar.e
+    public View createView(Context context) {
+        byte b = 1;
+        this.hasOwnBackground = true;
+        yq6 yq6Var = (yq6) this;
+        this.b = new tx5((byte) 5, context, yq6Var);
+        cjf cjfVar = new cjf(this, context);
+        this.c = cjfVar;
+        int i = this.d;
+        int i2 = i;
+        if (i == -1) {
+            ?? r3 = yq6Var.w;
+            this.d = r3;
+            i2 = r3;
+        }
+        cjfVar.setPosition(i2);
+        this.c.setAdapter(new ap0((byte) 11, context, this));
+        this.b.addView(this.c, euh.c(-1.0f, -1));
+        tx5 tx5Var = this.b;
+        this.fragmentView = tx5Var;
+        nhf nhfVar = new nhf(this, b);
+        WeakHashMap weakHashMap = cif.a;
+        uhf.i(tx5Var, nhfVar);
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean drawEdgeNavigationBar() {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            bjf bjfVar = (bjf) sparseArray.valueAt(i);
+            if (bjfVar != null) {
+                e eVar = bjfVar.a;
+                if (eVar.fragmentView != null) {
+                    arrayList.addAll(eVar.getThemeDescriptions());
+                }
+            }
+        }
+        return arrayList;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void h0() {
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            bjf bjfVar = (bjf) sparseArray.valueAt(i);
+            int keyAt = sparseArray.keyAt(i);
+            if (bjfVar != null) {
+                e eVar = bjfVar.a;
+                if (eVar.fragmentView != null) {
+                    float p = this.c.p(keyAt);
+                    boolean z = this.f;
+                    float f = z ? this.e : 0.0f;
+                    boolean z2 = this.h;
+                    if (bjfVar.g <= 0.0f && p > 0.0f && z) {
+                        ((xq6) eVar).L();
+                    }
+                    bjfVar.g = p;
+                    float f2 = bjfVar.f;
+                    float f3 = f * p;
+                    bjfVar.f = f3;
+                    boolean z3 = true;
+                    boolean z4 = f3 > f2;
+                    if (!bjfVar.d && p > 0.0f && z && eVar.fragmentView != null) {
+                        eVar.onResume();
+                        bjfVar.d = true;
+                    }
+                    if (!bjfVar.e && ((f2 == 0.0f || f2 == 1.0f) && f2 != f3 && Math.abs(f2 - f3) != 1.0f)) {
+                        eVar.onTransitionAnimationStart(z4, false);
+                        bjfVar.e = true;
+                    }
+                    if (bjfVar.e && f2 != f3) {
+                        eVar.onTransitionAnimationProgress(z4, z4 ? f3 : 1.0f - f3);
+                    }
+                    if (bjfVar.e && (f3 == 0.0f || f3 == 1.0f)) {
+                        eVar.onTransitionAnimationEnd(z4, false);
+                        bjfVar.e = false;
+                    }
+                    boolean z5 = bjfVar.c;
+                    if (z5 || f3 < 1.0f) {
+                        z3 = z5;
+                    } else {
+                        eVar.onBecomeFullyVisible();
+                        bjfVar.c = true;
+                    }
+                    if (z3 && ((f3 == 0.0f && !z2) || p == 0.0f)) {
+                        eVar.onBecomeFullyHidden();
+                        bjfVar.c = false;
+                    }
+                    if (bjfVar.d && ((f3 == 0.0f && !z) || p == 0.0f)) {
+                        eVar.onPause();
+                        bjfVar.d = false;
+                    }
+                }
+            }
+        }
+    }
+
+    public abstract e i0(int i);
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        e k0 = k0();
+        return (k0 == null || k0.fragmentView == null) ? super.isLightStatusBar() : k0.isLightStatusBar();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    public final void j0(int i) {
+        SparseArray sparseArray = this.a;
+        bjf bjfVar = (bjf) sparseArray.get(i);
+        if (bjfVar != null) {
+            e eVar = bjfVar.a;
+            if (bjfVar.c) {
+                eVar.onBecomeFullyHidden();
+            }
+            if (bjfVar.d) {
+                eVar.onPause();
+            }
+            eVar.onFragmentDestroy();
+            eVar.setParentLayout(null);
+        }
+        sparseArray.remove(i);
+    }
+
+    public final e k0() {
+        cjf cjfVar = this.c;
+        if (cjfVar == null) {
+            return null;
+        }
+        bjf bjfVar = (bjf) this.a.get(cjfVar.getCurrentPosition());
+        if (bjfVar != null) {
+            return bjfVar.a;
+        }
+        return null;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public boolean onBackPressed(boolean z) {
+        if (!hasShownSheet()) {
+            e k0 = k0();
+            gva simpleActionBar = k0 != null ? k0.getSimpleActionBar() : null;
+            if (simpleActionBar == null || (simpleActionBar.i0 == null && (simpleActionBar.R || !simpleActionBar.Q))) {
+                if (k0 == null || k0.onBackPressed(z)) {
+                    return super.onBackPressed(z);
+                }
+            } else if (z) {
+                simpleActionBar.S();
+                return false;
+            }
+        } else if (z) {
+            closeSheet();
+            return false;
+        }
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyHidden() {
+        super.onBecomeFullyHidden();
+        this.e = 0.0f;
+        this.h = false;
+        h0();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        this.e = 1.0f;
+        this.h = true;
+        h0();
+        checkSystemBarColors();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            bjf bjfVar = (bjf) sparseArray.valueAt(i);
+            boolean z = bjfVar.b;
+            e eVar = bjfVar.a;
+            if (z) {
+                eVar.onFragmentDestroy();
+                eVar.setParentLayout(null);
+            }
+        }
+        sparseArray.clear();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onPause() {
+        super.onPause();
+        this.f = false;
+        h0();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onRequestPermissionsResultFragment(int i, String[] strArr, int[] iArr) {
+        e k0 = k0();
+        if (k0 != null) {
+            k0.onRequestPermissionsResultFragment(i, strArr, iArr);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onResume() {
+        super.onResume();
+        this.f = true;
+        checkSystemBarColors();
+        h0();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i = 0; i < size; i++) {
+            bjf bjfVar = (bjf) sparseArray.valueAt(i);
+            if (bjfVar != null) {
+                e eVar = bjfVar.a;
+                if (eVar.fragmentView != null) {
+                    try {
+                        eVar.onThemeColorsChanged();
+                    } catch (Exception e) {
+                        ug4.g(e, true);
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationProgress(boolean z, float f) {
+        super.onTransitionAnimationProgress(z, f);
+        if (!z) {
+            f = 1.0f - f;
+        }
+        this.e = f;
+        h0();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void setTitleOverlayText(String str, int i, Runnable runnable) {
+        super.setTitleOverlayText(str, i, runnable);
+        this.n = str;
+        this.r = i;
+        this.s = runnable;
+        SparseArray sparseArray = this.a;
+        int size = sparseArray.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            bjf bjfVar = (bjf) sparseArray.valueAt(i2);
+            if (bjfVar != null) {
+                bjfVar.a.setTitleOverlayText(str, i, runnable);
+            }
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void setTitleOverlayTextIfActionBarAttached(String str, int i, Runnable runnable) {
+        setTitleOverlayText(str, i, runnable);
     }
 }

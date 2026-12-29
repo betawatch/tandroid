@@ -1,145 +1,107 @@
 // default package
 
-import android.animation.LayoutTransition;
-import android.animation.ObjectAnimator;
-import android.animation.PropertyValuesHolder;
-import android.graphics.Canvas;
-import android.graphics.RenderNode;
-import android.os.SystemClock;
-import android.text.SpannableStringBuilder;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import java.io.ByteArrayOutputStream;
+import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class rf6 extends LinearLayout {
-    public final ArrayList a;
-    public RenderNode b;
-    public float c;
-    public vf5 d;
-    public Runnable e;
-    public int f;
-    public final xy5 h;
+public final class rf6 {
+    public final int a;
+    public int c;
+    public dq3 d;
+    public long e;
+    public long f;
+    public int g;
+    public int h;
+    public boolean i;
+    public String k;
+    public int l;
+    public String m;
+    public int n;
+    public int o;
+    public int r;
+    public int s;
+    public int t;
+    public boolean u;
+    public boolean v;
+    public int w;
+    public final /* synthetic */ sf6 x;
+    public final byte[] b = new byte[fe1.AUDIO_CONTENT_SAMPLING_RATE];
+    public String j = "";
+    public final ByteArrayOutputStream p = new ByteArrayOutputStream();
+    public final ByteArrayOutputStream q = new ByteArrayOutputStream();
 
-    public rf6(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new ArrayList();
-        this.h = new xy5(this, (byte) 12);
-        setOrientation(1);
-        setGravity(80);
-        setPadding(nm.M(22.0f), 0, nm.M(22.0f), 0);
-        setClipToPadding(false);
-        LayoutTransition layoutTransition = new LayoutTransition();
-        layoutTransition.enableTransitionType(4);
-        layoutTransition.setDuration(320L);
-        h63 h63Var = h63.h;
-        layoutTransition.setInterpolator(4, h63Var);
-        layoutTransition.setInterpolator(0, h63Var);
-        layoutTransition.setInterpolator(1, h63Var);
-        Property property = View.ALPHA;
-        layoutTransition.setAnimator(2, ObjectAnimator.ofPropertyValuesHolder(null, PropertyValuesHolder.ofFloat((Property<?, Float>) property, 0.0f, 1.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_X, 0.6f, 1.0f), PropertyValuesHolder.ofFloat((Property<?, Float>) View.SCALE_Y, 0.6f, 1.0f)));
-        layoutTransition.setInterpolator(2, h63Var);
-        layoutTransition.setAnimator(3, ObjectAnimator.ofFloat((Object) null, (Property<Object, Float>) property, 1.0f, 0.0f));
-        layoutTransition.setStartDelay(2, 0L);
-        layoutTransition.setStartDelay(0, 0L);
-        layoutTransition.setStartDelay(3, 0L);
-        layoutTransition.setStartDelay(1, 0L);
-        setLayoutTransition(layoutTransition);
+    public rf6(sf6 sf6Var, int i) {
+        this.x = sf6Var;
+        this.a = i;
     }
 
-    public final void a(int i, long j, long j2, String str, boolean z) {
-        qf6 qf6Var;
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (true) {
-            if (i2 >= size) {
-                qf6Var = null;
-                break;
-            }
-            Object obj = arrayList.get(i2);
-            i2++;
-            qf6Var = (qf6) obj;
-            if (qf6Var.a == j2) {
-                break;
-            }
-        }
-        if (qf6Var == null) {
-            if (str.trim().isEmpty()) {
-                return;
-            }
-            qf6Var = new qf6(this, getContext(), j2);
-            TLObject f2 = gj7.w1(i).f2(j);
-            String k = f2 instanceof qzc ? n6f.k((qzc) f2, true) : f2 instanceof tub ? ((tub) f2).title : "";
-            sd0 sd0Var = new sd0((wie) null);
-            sd0Var.q(f2);
-            qf6Var.d.S(f2, sd0Var, null);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k);
-            spannableStringBuilder.setSpan(new a3f(nm.o()), 0, spannableStringBuilder.length(), 33);
-            spannableStringBuilder.append((CharSequence) "  ");
-            qf6Var.x = spannableStringBuilder.length();
-            qf6Var.e.setText(spannableStringBuilder, TextView.BufferType.EDITABLE);
-            arrayList.add(qf6Var);
-            addView(qf6Var, nqh.k(0.0f, 6.0f, 0.0f, 0.0f, -1, -2));
-            while (arrayList.size() > 3) {
-                View view = (qf6) arrayList.get(0);
-                arrayList.remove(view);
-                removeView(view);
-            }
-        }
-        qf6Var.f.e(qf6Var.x, -1, str.trim());
-        qf6Var.b = z;
-        qf6Var.c = SystemClock.uptimeMillis();
-        Runnable runnable = this.h;
-        removeCallbacks(runnable);
-        if (arrayList.isEmpty()) {
+    public final void a() {
+        ByteArrayOutputStream byteArrayOutputStream = this.p;
+        if (this.s < 0 || this.u || this.d == null || DictationLid.c == 0) {
             return;
         }
-        postDelayed(runnable, 500L);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float height = getHeight();
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (childAt.getVisibility() == 0 && childAt.getAlpha() > 0.0f) {
-                height = Math.min(height, childAt.getY() - nm.M(6.0f));
-            }
-        }
-        int max = Math.max(0, Math.round(getHeight() - height));
-        if (max != this.f) {
-            this.f = max;
-            Runnable runnable = this.e;
-            if (runnable != null) {
-                post(runnable);
-            }
+        int size = byteArrayOutputStream.size();
+        if (size - this.t >= 16000) {
+            this.t = size;
+            this.u = true;
+            int i = this.r;
+            DictationLid.j(DictationLid.m[this.s], new oi((Object) this, i, (byte) 12), null, byteArrayOutputStream.toByteArray());
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final void b() {
+        rf6 rf6Var;
+        if (this.j.isEmpty()) {
+            rf6Var = this;
+        } else {
+            rf6Var = this;
+            nm.h3(new c81((Object) rf6Var, this.f, (Object) this.j, true, (byte) 2));
+            rf6Var.j = "";
+        }
+        sf6 sf6Var = rf6Var.x;
+        long j = sf6Var.f;
+        sf6Var.f = 1 + j;
+        rf6Var.f = j;
+        rf6Var.q.reset();
     }
 
-    public int getContentHeight() {
-        return this.f;
+    public final void c(int i, int i2, byte[] bArr) {
+        ByteArrayOutputStream byteArrayOutputStream = this.q;
+        ByteArrayOutputStream byteArrayOutputStream2 = this.p;
+        if (this.s < 0 || DictationLid.c == 0) {
+            return;
+        }
+        if (byteArrayOutputStream2.size() <= 1920000) {
+            byteArrayOutputStream2.write(bArr, i, i2);
+            byteArrayOutputStream.write(bArr, i, i2);
+        } else {
+            this.s = -1;
+            byteArrayOutputStream2.reset();
+            byteArrayOutputStream.reset();
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        removeCallbacks(this.h);
+    public final void d(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = this.b;
+        if (i2 >= 16000) {
+            System.arraycopy(bArr, (i + i2) - fe1.AUDIO_CONTENT_SAMPLING_RATE, bArr2, 0, fe1.AUDIO_CONTENT_SAMPLING_RATE);
+            this.c = fe1.AUDIO_CONTENT_SAMPLING_RATE;
+        } else {
+            int min = Math.min(this.c, 16000 - i2);
+            System.arraycopy(bArr2, this.c - min, bArr2, 0, min);
+            System.arraycopy(bArr, i, bArr2, min, i2);
+            this.c = min + i2;
+        }
     }
 
-    public void setOnContentHeightChanged(Runnable runnable) {
-        this.e = runnable;
+    public final void e() {
+        this.r++;
+        this.p.reset();
+        this.q.reset();
+        this.s = this.x.c ? 0 : -1;
+        this.t = 0;
+        this.o = 0;
+        this.v = false;
     }
 }

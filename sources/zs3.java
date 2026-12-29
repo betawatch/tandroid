@@ -1,46 +1,70 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class zs3 extends x1 {
+    public final /* synthetic */ byte a;
+    public final im0 b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class zs3 extends TLRPC.TL_document {
-    public final hsc a;
-    public final TLRPC.Document b;
-    public final zie c;
-    public final yie d;
-
-    public zs3(hsc hscVar) {
-        this.a = hscVar;
-        zie Q0 = aje.Q0(aje.p0(hscVar));
-        this.c = Q0;
-        Q0.getClass();
-        yie yieVar = new yie();
-        zie.g(yieVar, hscVar);
-        yieVar.b = Q0;
-        this.d = yieVar;
-        s1d s1dVar = hscVar.wallpaper;
-        if (!(s1dVar instanceof w1d)) {
-            this.id = -2147483648L;
-            this.dc_id = TLObject.FLAG_31;
-            return;
+    public zs3(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new ile();
+                break;
+            default:
+                this.b = new ys3();
+                break;
         }
-        TLRPC.Document document = ((w1d) s1dVar).document;
-        this.b = document;
-        this.id = document.id;
-        this.access_hash = document.access_hash;
-        this.file_reference = document.file_reference;
-        this.user_id = document.user_id;
-        this.date = document.date;
-        this.file_name = document.file_name;
-        this.mime_type = document.mime_type;
-        this.size = document.size;
-        this.thumbs = document.thumbs;
-        this.version = document.version;
-        this.dc_id = document.dc_id;
-        this.key = document.key;
-        this.iv = document.iv;
-        this.attributes = document.attributes;
+    }
+
+    @Override // x1
+    public final void a(CharSequence charSequence) {
+        byte b = this.a;
+    }
+
+    @Override // x1
+    public final boolean b(im0 im0Var) {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.b(im0Var);
+        }
+    }
+
+    @Override // x1
+    public final im0 e() {
+        byte b = this.a;
+        im0 im0Var = this.b;
+        switch (b) {
+            case 0:
+                return (ys3) im0Var;
+            default:
+                return (ile) im0Var;
+        }
+    }
+
+    @Override // x1
+    public final boolean f() {
+        switch (this.a) {
+            case 0:
+                return true;
+            default:
+                return super.f();
+        }
+    }
+
+    @Override // x1
+    public final lm2 h(ct3 ct3Var) {
+        switch (this.a) {
+            case 0:
+                return lm2.a(ct3Var.b);
+            default:
+                return null;
+        }
+    }
+
+    private final void i(CharSequence charSequence) {
     }
 }

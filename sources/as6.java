@@ -1,352 +1,76 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.BitSet;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.security.MessageDigest;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class as6 implements jw5 {
-    public static final Pattern j = Pattern.compile("^[!\"#\\$%&'\\(\\)\\*\\+,\\-\\./:;<=>\\?@\\[\\\\\\]\\^_`\\{\\|\\}~\\p{Pc}\\p{Pd}\\p{Pe}\\p{Pf}\\p{Pi}\\p{Po}\\p{Ps}]");
-    public static final Pattern k = Pattern.compile("^ *(?:\n *)?");
-    public static final Pattern l = Pattern.compile("^[\\p{Zs}\t\r\n\f]");
-    public static final Pattern m = Pattern.compile("^[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]");
-    public static final Pattern n = Pattern.compile("\\s+");
-    public final dy3 a;
-    public final BitSet b;
-    public final HashMap c;
-    public final HashMap d;
-    public wp6 e;
-    public String f;
-    public int g;
-    public zh3 h;
-    public r01 i;
+public final /* synthetic */ class as6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ds6 b;
+    public final /* synthetic */ bs6 c;
+    public final /* synthetic */ byte[] d;
 
-    public as6(dy3 dy3Var, ArrayList arrayList, ArrayList arrayList2) {
-        qya qyaVar;
-        this.a = dy3Var;
-        HashMap hashMap = new HashMap(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            mw5 mw5Var = (mw5) obj;
-            char c = mw5Var.c();
-            List list = (List) hashMap.get(Character.valueOf(c));
-            if (list == null) {
-                list = new ArrayList(1);
-                hashMap.put(Character.valueOf(c), list);
-            }
-            list.add(mw5Var);
-        }
-        this.c = hashMap;
-        HashMap hashMap2 = new HashMap();
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            ai3 ai3Var = (ai3) obj2;
-            char e = ai3Var.e();
-            char b = ai3Var.b();
-            if (e == b) {
-                ai3 ai3Var2 = (ai3) hashMap2.get(Character.valueOf(e));
-                if (ai3Var2 == null || ai3Var2.e() != ai3Var2.b()) {
-                    b(e, ai3Var, hashMap2);
+    public /* synthetic */ as6(ds6 ds6Var, bs6 bs6Var, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = ds6Var;
+        this.c = bs6Var;
+        this.d = bArr;
+    }
+
+    private final void a() {
+        byte[] bArr;
+        ds6 ds6Var = this.b;
+        bs6 bs6Var = this.c;
+        byte[] bArr2 = this.d;
+        synchronized (ds6Var) {
+            if (bs6Var.e) {
+                byte[] bArr3 = (byte[]) ds6Var.p.get(Long.valueOf(bs6Var.c));
+                try {
+                    bArr = MessageDigest.getInstance("SHA-256").digest(bArr2);
+                } catch (Exception unused) {
+                    bArr = new byte[0];
+                }
+                if (Arrays.equals(bArr3, bArr)) {
+                    ds6Var.m(bs6Var, bArr2);
                 } else {
-                    if (ai3Var2 instanceof qya) {
-                        qyaVar = (qya) ai3Var2;
-                    } else {
-                        qya qyaVar2 = new qya(e);
-                        qyaVar2.f(ai3Var2);
-                        qyaVar = qyaVar2;
-                    }
-                    qyaVar.f(ai3Var);
-                    hashMap2.put(Character.valueOf(e), qyaVar);
-                }
-            } else {
-                b(e, ai3Var, hashMap2);
-                b(b, ai3Var, hashMap2);
-            }
-        }
-        this.d = hashMap2;
-        Set keySet = this.c.keySet();
-        Set keySet2 = hashMap2.keySet();
-        BitSet bitSet = new BitSet();
-        Iterator it = keySet.iterator();
-        while (it.hasNext()) {
-            bitSet.set(((Character) it.next()).charValue());
-        }
-        Iterator it2 = keySet2.iterator();
-        while (it2.hasNext()) {
-            bitSet.set(((Character) it2.next()).charValue());
-        }
-        this.b = bitSet;
-    }
-
-    public static void b(char c, ai3 ai3Var, HashMap hashMap) {
-        if (((ai3) hashMap.put(Character.valueOf(c), ai3Var)) == null) {
-            return;
-        }
-        throw new IllegalArgumentException("Delimiter processor conflict with delimiter char '" + c + "'");
-    }
-
-    @Override // jw5
-    public final void a(String str, wp6 wp6Var) {
-        wp6 rfeVar;
-        boolean z;
-        boolean z2;
-        y02 y02Var;
-        this.f = str.trim();
-        this.g = 0;
-        this.h = null;
-        this.i = null;
-        this.e = wp6Var;
-        while (true) {
-            char d = d();
-            if (d == 0) {
-                rfeVar = null;
-            } else {
-                List list = (List) this.c.get(Character.valueOf(d));
-                if (list != null) {
-                    int i = this.g;
-                    Iterator it = list.iterator();
-                    rfeVar = null;
-                    while (true) {
-                        if (!it.hasNext()) {
-                            break;
-                        }
-                        mw5 mw5Var = (mw5) it.next();
-                        mw5Var.a = this;
-                        mw5Var.b = this.e;
-                        mw5Var.c = this.f;
-                        mw5Var.d = this.g;
-                        wp6 b = mw5Var.b();
-                        this.g = mw5Var.d;
-                        if (b != null) {
-                            rfeVar = b;
-                            break;
-                        } else {
-                            this.g = i;
-                            rfeVar = b;
-                        }
-                    }
-                } else {
-                    ai3 ai3Var = (ai3) this.d.get(Character.valueOf(d));
-                    int i2 = this.g;
-                    if (ai3Var != null) {
-                        int i3 = 0;
-                        while (d() == d) {
-                            i3++;
-                            this.g++;
-                        }
-                        if (i3 < ai3Var.c()) {
-                            this.g = i2;
-                            y02Var = null;
-                        } else {
-                            String substring = i2 == 0 ? "\n" : this.f.substring(i2 - 1, i2);
-                            char d2 = d();
-                            String valueOf = d2 != 0 ? String.valueOf(d2) : "\n";
-                            Pattern pattern = j;
-                            boolean matches = pattern.matcher(substring).matches();
-                            Pattern pattern2 = l;
-                            boolean matches2 = pattern2.matcher(substring).matches();
-                            boolean matches3 = pattern.matcher(valueOf).matches();
-                            boolean matches4 = pattern2.matcher(valueOf).matches();
-                            boolean z3 = !matches4 && (!matches3 || matches2 || matches);
-                            boolean z4 = !matches2 && (!matches || matches4 || matches3);
-                            if (d == '_') {
-                                z2 = z3 && (!z4 || matches);
-                                z = z4 && (!z3 || matches3);
-                            } else {
-                                boolean z5 = z3 && d == ai3Var.e();
-                                z = z4 && d == ai3Var.b();
-                                z2 = z5;
-                            }
-                            this.g = i2;
-                            y02Var = new y02(i3, z2, z);
-                        }
-                        if (y02Var != null) {
-                            int i4 = y02Var.a;
-                            int i5 = i2 + i4;
-                            this.g = i5;
-                            rfe rfeVar2 = new rfe(this.f.substring(i2, i5));
-                            boolean z6 = y02Var.c;
-                            boolean z7 = y02Var.b;
-                            zh3 zh3Var = this.h;
-                            zh3 zh3Var2 = new zh3(rfeVar2, d, z6, z7, zh3Var);
-                            this.h = zh3Var2;
-                            zh3Var2.g = i4;
-                            zh3Var2.h = i4;
-                            if (zh3Var != null) {
-                                zh3Var.f = zh3Var2;
-                            }
-                            rfeVar = rfeVar2;
-                        }
-                        rfeVar = null;
-                    } else {
-                        int length = this.f.length();
-                        while (true) {
-                            int i6 = this.g;
-                            if (i6 == length) {
-                                break;
-                            }
-                            if (this.b.get(this.f.charAt(i6))) {
-                                break;
-                            } else {
-                                this.g++;
-                            }
-                        }
-                        int i7 = this.g;
-                        if (i2 != i7) {
-                            rfeVar = new rfe(this.f.substring(i2, i7));
-                        }
-                        rfeVar = null;
-                    }
-                }
-                if (rfeVar == null) {
-                    this.g++;
-                    rfeVar = new rfe(String.valueOf(d));
-                }
-            }
-            if (rfeVar == null) {
-                break;
-            } else {
-                wp6Var.b(rfeVar);
-            }
-        }
-        e(null);
-        wp6 wp6Var2 = (wp6) wp6Var.c;
-        wp6 wp6Var3 = (wp6) wp6Var.d;
-        if (wp6Var2 == wp6Var3) {
-            return;
-        }
-        hoh.b(wp6Var2, wp6Var3);
-    }
-
-    public final String c(Pattern pattern) {
-        if (this.g >= this.f.length()) {
-            return null;
-        }
-        Matcher matcher = pattern.matcher(this.f);
-        matcher.region(this.g, this.f.length());
-        if (!matcher.find()) {
-            return null;
-        }
-        this.g = matcher.end();
-        return matcher.group();
-    }
-
-    public final char d() {
-        if (this.g < this.f.length()) {
-            return this.f.charAt(this.g);
-        }
-        return (char) 0;
-    }
-
-    public final void e(zh3 zh3Var) {
-        boolean z;
-        wp6 wp6Var;
-        HashMap hashMap = new HashMap();
-        zh3 zh3Var2 = this.h;
-        while (zh3Var2 != null) {
-            zh3 zh3Var3 = zh3Var2.e;
-            if (zh3Var3 == zh3Var) {
-                break;
-            } else {
-                zh3Var2 = zh3Var3;
-            }
-        }
-        while (zh3Var2 != null) {
-            rfe rfeVar = zh3Var2.a;
-            char c = zh3Var2.b;
-            ai3 ai3Var = (ai3) this.d.get(Character.valueOf(c));
-            if (!zh3Var2.d || ai3Var == null) {
-                zh3Var2 = zh3Var2.f;
-            } else {
-                char e = ai3Var.e();
-                zh3 zh3Var4 = zh3Var2;
-                int i = 0;
-                boolean z2 = false;
-                while (true) {
-                    zh3Var4 = zh3Var4.e;
-                    if (zh3Var4 == null || zh3Var4 == zh3Var || zh3Var4 == hashMap.get(Character.valueOf(c))) {
-                        break;
-                    }
-                    if (zh3Var4.c && zh3Var4.b == e) {
-                        i = ai3Var.d(zh3Var4, zh3Var2);
-                        z2 = true;
-                        if (i > 0) {
-                            z = true;
-                            break;
-                        }
-                    }
-                }
-                z = z2;
-                z2 = false;
-                if (z2) {
-                    rfe rfeVar2 = zh3Var4.a;
-                    zh3Var4.g -= i;
-                    zh3Var2.g -= i;
-                    rfeVar2.g = du2.n(i, 0, rfeVar2.g);
-                    rfeVar.g = du2.n(i, 0, rfeVar.g);
-                    zh3 zh3Var5 = zh3Var2.e;
-                    while (zh3Var5 != null && zh3Var5 != zh3Var4) {
-                        zh3 zh3Var6 = zh3Var5.e;
-                        f(zh3Var5);
-                        zh3Var5 = zh3Var6;
-                    }
-                    if (rfeVar2 != rfeVar && (wp6Var = (wp6) rfeVar2.f) != rfeVar) {
-                        hoh.b(wp6Var, (wp6) rfeVar.e);
-                    }
-                    ai3Var.a(rfeVar2, rfeVar, i);
-                    if (zh3Var4.g == 0) {
-                        zh3Var4.a.g();
-                        f(zh3Var4);
-                    }
-                    if (zh3Var2.g == 0) {
-                        zh3 zh3Var7 = zh3Var2.f;
-                        rfeVar.g();
-                        f(zh3Var2);
-                        zh3Var2 = zh3Var7;
-                    }
-                } else {
-                    if (!z) {
-                        hashMap.put(Character.valueOf(c), zh3Var2.e);
-                        if (!zh3Var2.c) {
-                            f(zh3Var2);
-                        }
-                    }
-                    zh3Var2 = zh3Var2.f;
+                    ds6Var.k = false;
+                    ds6Var.d(bs6Var, "RETRY_CDN_HASH");
                 }
             }
         }
-        while (true) {
-            zh3 zh3Var8 = this.h;
-            if (zh3Var8 == null || zh3Var8 == zh3Var) {
+    }
+
+    private final void b() {
+        ds6 ds6Var = this.b;
+        bs6 bs6Var = this.c;
+        byte[] bArr = this.d;
+        synchronized (ds6Var) {
+            if (bs6Var.e) {
+                ds6Var.i(bs6Var, bArr, false);
+            }
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a();
                 return;
-            } else {
-                f(zh3Var8);
-            }
-        }
-    }
-
-    public final void f(zh3 zh3Var) {
-        zh3 zh3Var2 = zh3Var.e;
-        if (zh3Var2 != null) {
-            zh3Var2.f = zh3Var.f;
-        }
-        zh3 zh3Var3 = zh3Var.f;
-        if (zh3Var3 == null) {
-            this.h = zh3Var2;
-        } else {
-            zh3Var3.e = zh3Var2;
+            case 1:
+                b();
+                return;
+            default:
+                ds6 ds6Var = this.b;
+                bs6 bs6Var = this.c;
+                byte[] bArr = this.d;
+                synchronized (ds6Var) {
+                    if (bs6Var.e) {
+                        ds6Var.i(bs6Var, bArr, true);
+                    }
+                }
+                return;
         }
     }
 }

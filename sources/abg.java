@@ -1,32 +1,27 @@
 // default package
 
-import j$.util.Objects;
+import android.graphics.PointF;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class abg extends a9g {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+public final class abg extends c4 {
+    public static final Parcelable.Creator<abg> CREATOR = new img((byte) 4);
+    public final PointF[] a;
+    public final int b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public abg(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    public abg(PointF[] pointFArr, int i) {
+        this.a = pointFArr;
+        this.b = i;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        v9i.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.w;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.o(parcel, 2, this.a, i);
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        n0i.s(parcel, r);
     }
 }

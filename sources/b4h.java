@@ -1,66 +1,93 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.Arrays;
+
 /* loaded from: classes.dex */
-public final class b4h extends oph {
-    private static final b4h zzi;
-    private static volatile eyh zzj;
-    private int zzc;
-    private i3h zzd;
-    private w3h zze;
-    private s3h zzf;
-    private int zzg;
-    private boolean zzh;
+public final class b4h {
+    public static final b4h e = new b4h(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public boolean d;
 
-    static {
-        b4h b4hVar = new b4h();
-        zzi = b4hVar;
-        oph.g(b4h.class, b4hVar);
+    public b4h(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.d = z;
     }
 
-    public static a4h k() {
-        return (a4h) ((kph) zzi.d(5));
+    public static b4h b() {
+        return new b4h(0, new int[8], new Object[8], true);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [eyh, java.lang.Object] */
-    @Override // oph
-    public final Object d(int i) {
-        eyh eyhVar;
-        switch (p4h.a[i - 1]) {
-            case 1:
-                return new b4h();
-            case 2:
-                return new a4h(zzi);
-            case 3:
-                return new tyh(zzi, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003ဉ\u0002\u0004င\u0003\u0005ဇ\u0004", new Object[]{"zzc", "zzd", "zze", "zzf", "zzg", "zzh"});
-            case 4:
-                return zzi;
-            case 5:
-                eyh eyhVar2 = zzj;
-                if (eyhVar2 != null) {
-                    return eyhVar2;
-                }
-                synchronized (b4h.class) {
-                    eyh eyhVar3 = zzj;
-                    eyhVar = eyhVar3;
-                    if (eyhVar3 == null) {
-                        ?? jphVar = new jph();
-                        zzj = jphVar;
-                        eyhVar = jphVar;
-                    }
-                }
-                return eyhVar;
-            case 6:
-                return (byte) 1;
-            default:
-                i1g.a();
-            case 7:
-                return null;
+    public final void a(int i, Object obj) {
+        if (!this.d) {
+            i3g.b();
+            return;
         }
+        int i2 = this.a;
+        int[] iArr = this.b;
+        if (i2 == iArr.length) {
+            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
+            this.b = Arrays.copyOf(iArr, i3);
+            this.c = Arrays.copyOf(this.c, i3);
+        }
+        int[] iArr2 = this.b;
+        int i4 = this.a;
+        iArr2[i4] = i;
+        this.c[i4] = obj;
+        this.a = i4 + 1;
     }
 
-    public final void j(s3h s3hVar) {
-        this.zzf = s3hVar;
-        this.zzc |= 4;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof b4h)) {
+            return false;
+        }
+        b4h b4hVar = (b4h) obj;
+        int i = this.a;
+        if (i == b4hVar.a) {
+            int[] iArr = this.b;
+            int[] iArr2 = b4hVar.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= i) {
+                    Object[] objArr = this.c;
+                    Object[] objArr2 = b4hVar.c;
+                    int i3 = this.a;
+                    for (int i4 = 0; i4 < i3; i4++) {
+                        if (objArr[i4].equals(objArr2[i4])) {
+                        }
+                    }
+                    return true;
+                }
+                if (iArr[i2] != iArr2[i2]) {
+                    break;
+                }
+                i2++;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        int i2 = (i + 527) * 31;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
+        }
+        int i6 = (i2 + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
+        }
+        return i6 + i3;
     }
 }

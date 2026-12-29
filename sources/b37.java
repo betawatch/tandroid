@@ -1,23 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface b37 {
-    void a(int i, nha nhaVar);
+public final class b37 extends ci9 {
+    public v37 A;
+    public final /* synthetic */ g37 B;
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final float z;
 
-    void b(int i);
-
-    void c(int i, int i2, int i3);
-
-    void d(int i, p96 p96Var);
-
-    void e();
-
-    void f(int i, lo8 lo8Var);
-
-    void i(int i, mia miaVar);
-
-    void n(int i, wo8 wo8Var, lo8 lo8Var, boolean z, boolean z2);
-
-    void o(int i, jia jiaVar, boolean z, boolean z2, int i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b37(g37 g37Var, View view) {
+        super(view);
+        this.B = g37Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(R.id.mr_cast_group_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_group_progress_bar);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(R.id.mr_cast_group_name);
+        i37 i37Var = g37Var.x;
+        this.z = vvh.c(i37Var.H);
+        vvh.i(i37Var.H, progressBar);
+    }
 }

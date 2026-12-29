@@ -1,18 +1,28 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public abstract class sxh {
-    public static ArrayList a(dke dkeVar, int... iArr) {
-        ArrayList arrayList = new ArrayList(iArr.length);
-        for (int i : iArr) {
-            arrayList.add(new eke((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, dkeVar, i));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class sxh extends uwh {
+    @Override // uwh
+    public final void a(ith ithVar, ith ithVar2, long j) {
+        fvh fvhVar = (fvh) d6i.l(ithVar, j);
+        fvh fvhVar2 = (fvh) d6i.l(ithVar2, j);
+        int size = fvhVar.size();
+        int size2 = fvhVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!fvhVar.zza()) {
+                fvhVar = fvhVar.zza(size2 + size);
+            }
+            fvhVar.addAll(fvhVar2);
         }
-        return arrayList;
+        if (size > 0) {
+            fvhVar2 = fvhVar;
+        }
+        d6i.d(j, ithVar, fvhVar2);
+    }
+
+    @Override // uwh
+    public final void b(long j, Object obj) {
+        ((fvh) d6i.l(obj, j)).zzb();
     }
 }

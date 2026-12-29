@@ -1,27 +1,26 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class qqc extends TLObject {
-    public boolean bot_canceled;
-    public boolean can_refulfill;
-    public boolean canceled;
-    public String chat_invite_hash;
-    public int flags;
-    public String id;
-    public String invoice_slug;
-    public boolean missing_balance;
-    public cic peer;
-    public f2d photo;
-    public rqc pricing;
-    public String title;
-    public int until_date;
+public final class qqc extends lqc {
+    public String emoticon;
 
-    public static qqc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (qqc) TLObject.TLdeserialize("StarsSubscription", i != -797707802 ? i != 779004698 ? i != 1401868056 ? null : new tqc() : new sqc() : new TL_stars.TL_starsSubscription_old(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "sendMessageEmojiInteractionSeen";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.emoticon = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1234857938);
+        outputSerializedData.writeString(this.emoticon);
     }
 }

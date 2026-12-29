@@ -1,8 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public abstract class xyb extends TLObject {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class xyb extends uyb {
+    @Override // uyb, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.chat_id = inputSerializedData.readInt32(z);
+        this.participants = Vector.deserialize(inputSerializedData, new nfe((byte) 6), z);
+        this.version = inputSerializedData.readInt32(z);
+    }
 }

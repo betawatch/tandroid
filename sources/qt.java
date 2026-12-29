@@ -2,27 +2,27 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qt implements rcb {
+public final class qt implements keb {
     public final /* synthetic */ View a;
-    public final /* synthetic */ rrc b;
+    public final /* synthetic */ juc b;
     public final /* synthetic */ st c;
 
-    public qt(st stVar, View view, rrc rrcVar) {
+    public qt(st stVar, View view, juc jucVar) {
         this.c = stVar;
         this.a = view;
-        this.b = rrcVar;
+        this.b = jucVar;
     }
 
-    @Override // rcb
+    @Override // keb
     public final void a() {
-        l49 l49Var = ((pt) this.a).f;
-        if (l49Var != null) {
-            l49Var.a(true, true);
+        d69 d69Var = ((pt) this.a).f;
+        if (d69Var != null) {
+            d69Var.a(true, true);
         }
-        xo6 xo6Var = this.c.a;
-        rrc rrcVar = this.b;
-        xo6Var.k(rrcVar.set.id, rrcVar);
+        sp6 sp6Var = this.c.a;
+        juc jucVar = this.b;
+        sp6Var.k(jucVar.set.id, jucVar);
     }
 }

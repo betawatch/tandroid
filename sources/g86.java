@@ -1,45 +1,41 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g86 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
+public final /* synthetic */ class g86 implements re {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
 
-    public /* synthetic */ g86(int i, long j, d8f d8fVar, boolean z) {
-        this.b = z;
+    public /* synthetic */ g86(LaunchActivity launchActivity, int i, byte b) {
+        this.a = b;
+        this.b = launchActivity;
         this.c = i;
-        this.d = j;
-        this.e = d8fVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // re
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
-        Object obj = this.e;
+        int i2 = this.c;
+        LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
                 String str = LaunchActivity.I1;
-                nm.h3(new uq3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
+                ArrayList arrayList = launchActivity.h0;
+                if (!arrayList.isEmpty()) {
+                    mk7.w1(i2).M3("spambot", (e) h50.g(1, arrayList), 1, null);
+                    break;
+                }
                 break;
             default:
-                nm.h3(new uq3(tL_error, this.b, this.c, this.d, (d8f) obj));
+                String str2 = LaunchActivity.I1;
+                launchActivity.q1 = i2;
+                launchActivity.requestPermissions(new String[]{t4.l()}, 240);
                 break;
         }
-    }
-
-    public /* synthetic */ g86(LaunchActivity launchActivity, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.c = i;
-        this.d = j;
-        this.b = z;
     }
 }

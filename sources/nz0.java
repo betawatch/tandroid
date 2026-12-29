@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import org.telegram.ui.k;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public class nz0 {
     public boolean A;
@@ -20,8 +20,8 @@ public class nz0 {
     public l J;
     public qt0 K;
     public boolean L;
-    public zwf a;
-    public cx0 b;
+    public t0g a;
+    public dx0 b;
     public k c;
     public Object d;
     public boolean e;
@@ -49,9 +49,9 @@ public class nz0 {
 
     public final void a() {
         try {
-            cx0 cx0Var = this.b;
-            if (cx0Var != null) {
-                cx0Var.destroy();
+            dx0 dx0Var = this.b;
+            if (dx0Var != null) {
+                dx0Var.destroy();
                 this.b = null;
             }
             l lVar = this.J;
@@ -59,15 +59,15 @@ public class nz0 {
                 lVar.p();
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
     public String b() {
         if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? ki6.M0(2131742272, null) : this.E;
+            return TextUtils.isEmpty(this.E) ? fj6.M0(2131742237, null) : this.E;
         }
-        zwf zwfVar = this.a;
-        return zwfVar == null ? "" : zwfVar.g == 6 ? zwfVar.e : n6f.r(gj7.w1(zwfVar.a).b2(Long.valueOf(this.a.c)));
+        t0g t0gVar = this.a;
+        return t0gVar == null ? "" : t0gVar.g == 6 ? t0gVar.e : faf.r(mk7.w1(t0gVar.a).b2(Long.valueOf(this.a.c)));
     }
 }

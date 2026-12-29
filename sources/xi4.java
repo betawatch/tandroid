@@ -1,41 +1,61 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xi4 implements re {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+public abstract class xi4 extends FrameLayout {
+    public float[] H;
+    public FrameLayout a;
+    public bwa b;
+    public bwa c;
+    public ImageView d;
+    public wi4 e;
+    public yb f;
+    public yb h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public m8 y;
 
-    public /* synthetic */ xi4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v0, types: [android.widget.FrameLayout] */
+    /* JADX WARN: Type inference failed for: r3v1, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r3v9, types: [android.view.View] */
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        while (frameLayout != frameLayout2) {
+            float y = frameLayout.getY() + f;
+            f2 += frameLayout.getX();
+            if (frameLayout instanceof ScrollView) {
+                y -= frameLayout.getScrollY();
+            }
+            f = y;
+            if (!(frameLayout.getParent() instanceof View)) {
+                break;
+            }
+            frameLayout = (View) frameLayout.getParent();
+            if (!(frameLayout instanceof ViewGroup)) {
+                return;
+            }
+        }
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        switch (b) {
-            case 0:
-                nm.x1(editTextBoldCursor);
-                break;
-            case 1:
-                nm.x1(editTextBoldCursor);
-                break;
-            case 2:
-                nm.x1(editTextBoldCursor);
-                break;
-            case 3:
-                nm.x1(editTextBoldCursor);
-                break;
-            case 4:
-                nm.x1(editTextBoldCursor);
-                break;
-            default:
-                nm.x1(editTextBoldCursor);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(127.0f), TLObject.FLAG_30));
     }
 }

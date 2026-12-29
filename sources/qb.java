@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qb implements Runnable {
     public final /* synthetic */ byte a;
@@ -18,33 +18,33 @@ public final /* synthetic */ class qb implements Runnable {
         dc dcVar = this.b;
         switch (b) {
             case 0:
-                e21.u(dcVar.getParentActivity(), ki6.M0((dcVar.c0 || dcVar.e0.end_date != 0) ? 2131754299 : 2131754312, null));
+                f21.u(dcVar.getParentActivity(), fj6.M0((dcVar.c0 || dcVar.e0.end_date != 0) ? 2131754299 : 2131754312, null));
                 break;
             case 1:
-                dcVar.Z.g(dcVar.e0.end_date != 0 ? hba.f((r3 - dcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
+                dcVar.Z.g(dcVar.e0.end_date != 0 ? bda.f((r3 - dcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
                 if (dcVar.e0.end_date != 0 && dcVar.h0) {
                     nm.i3(dcVar.b0, 1000L);
                     break;
                 }
                 break;
             default:
-                zpd zpdVar = new zpd();
-                zpdVar.bot = dcVar.getMessagesController().s1(dcVar.V);
-                kqc kqcVar = dcVar.e0;
-                zpdVar.commission_permille = kqcVar.commission_permille;
-                int i = kqcVar.duration_months;
-                zpdVar.duration_months = i;
-                int i2 = zpdVar.flags;
+                usd usdVar = new usd();
+                usdVar.bot = dcVar.getMessagesController().s1(dcVar.V);
+                ctc ctcVar = dcVar.e0;
+                usdVar.commission_permille = ctcVar.commission_permille;
+                int i = ctcVar.duration_months;
+                usdVar.duration_months = i;
+                int i2 = usdVar.flags;
                 if (i > 0) {
-                    zpdVar.flags = i2 | 1;
-                    kqcVar.duration_months = i | 1;
+                    usdVar.flags = i2 | 1;
+                    ctcVar.duration_months = i | 1;
                 } else {
-                    zpdVar.flags = i2 & (-2);
-                    kqcVar.duration_months = i & (-2);
+                    usdVar.flags = i2 & (-2);
+                    ctcVar.duration_months = i & (-2);
                 }
                 ze zeVar = new ze(3, null, dcVar.getParentActivity());
                 zeVar.r(150L);
-                dcVar.getConnectionsManager().sendRequest(zpdVar, new rb(dcVar, zeVar, b2));
+                dcVar.getConnectionsManager().sendRequest(usdVar, new rb(dcVar, zeVar, b2));
                 break;
         }
     }

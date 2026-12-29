@@ -1,66 +1,128 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class d41 extends FrameLayout {
-    public final sn a;
-    public final sn b;
-    public final Paint c;
-    public final RectF d;
-    public final long e;
-    public final /* synthetic */ e41 f;
+public final class d41 extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ t31 a;
+    public final /* synthetic */ f31 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d41(e41 e41Var, Activity activity) {
-        super(activity);
-        this.f = e41Var;
-        h63 h63Var = h63.h;
-        this.a = new sn(320L, this, h63Var);
-        this.b = new sn(320L, this, h63Var);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(268435455);
-        paint.setStrokeWidth(nm.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        this.d = new RectF();
-        this.e = System.currentTimeMillis();
+    public d41(f31 f31Var, t31 t31Var) {
+        this.b = f31Var;
+        this.a = t31Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        e41 e41Var = this.f;
-        float f = this.a.f(false, e41Var.a);
-        float e = this.b.e(e41Var.a >= 1.0f);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float O = width - nm.O(13.0f);
-        float O2 = height - nm.O(13.0f);
-        float O3 = nm.O(13.0f) + width;
-        float O4 = nm.O(13.0f) + height;
-        RectF rectF = this.d;
-        rectF.set(O, O2, O3, O4);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.e) * 0.45f) % 5400.0f;
-        float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
-        for (int i = 0; i < 4; i++) {
-            pc4 pc4Var = xj2.h;
-            pc4Var.getInterpolation((currentTimeMillis - (i * 1350)) / 667.0f);
-            max += pc4Var.getInterpolation((currentTimeMillis - (r8 + 667)) / 667.0f) * 250.0f;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        f31 f31Var = this.b;
+        if (f31Var.s) {
+            return false;
         }
-        int q1 = aje.q1((1.0f - e) * 1.0f, -1);
-        Paint paint = this.c;
-        paint.setColor(q1);
-        canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, f) * (-360.0f), false, paint);
-        if (f < 1.0f && e < 1.0f) {
-            invalidate();
+        np4 np4Var = t31.IN_OUT_OFFSET_Y;
+        t31 t31Var = this.a;
+        f31Var.w = t31Var.c(true);
+        f31Var.x = t31Var.c(false);
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        final byte b = 0;
+        if (Math.abs(f) <= 2000.0f) {
+            return false;
         }
-        super.onDraw(canvas);
+        final byte b2 = 1;
+        f31 f31Var = this.b;
+        boolean z = (f < 0.0f && f31Var.w) || (f > 0.0f && f31Var.x);
+        float signum = Math.signum(f);
+        t31 t31Var = this.a;
+        sza szaVar = new sza(t31Var, sza.o, signum * t31Var.getWidth() * 2.0f);
+        if (!z) {
+            szaVar.a(new fw3(this) { // from class: b41
+                public final /* synthetic */ d41 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // fw3
+                public final void a(sza szaVar2, boolean z2, float f3, float f4) {
+                    byte b3 = b;
+                    d41 d41Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            d41Var.b.H.b();
+                            break;
+                        default:
+                            d41Var.b.H.b();
+                            break;
+                    }
+                }
+            });
+            szaVar.b(new j30(t31Var, (byte) 2));
+        }
+        szaVar.m.a(1.0f);
+        szaVar.m.b(100.0f);
+        szaVar.a = f;
+        szaVar.h();
+        if (z) {
+            sza szaVar2 = new sza((Object) t31Var, (np4) sza.v, 0.0f);
+            szaVar2.a(new fw3(this) { // from class: b41
+                public final /* synthetic */ d41 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // fw3
+                public final void a(sza szaVar22, boolean z2, float f3, float f4) {
+                    byte b3 = b2;
+                    d41 d41Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            d41Var.b.H.b();
+                            break;
+                        default:
+                            d41Var.b.H.b();
+                            break;
+                    }
+                }
+            });
+            szaVar2.b(new c41());
+            szaVar.m.a(1.0f);
+            szaVar.m.b(10.0f);
+            szaVar.a = f;
+            szaVar2.h();
+        }
+        f31Var.s = true;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        f31 f31Var = this.b;
+        float f3 = f31Var.h + f;
+        f31Var.h = f3;
+        float f4 = f31Var.n + f2;
+        f31Var.n = f4;
+        if (Utilities.u(0.0f, 0.0f, f3, f4) > nm.e) {
+            f31Var.r = true;
+        }
+        if (!f31Var.d) {
+            return false;
+        }
+        float f5 = f31Var.f - f;
+        f31Var.f = f5;
+        t31 t31Var = this.a;
+        t31Var.setTranslationX(f5);
+        float f6 = f31Var.f;
+        if (f6 != 0.0f && ((f6 >= 0.0f || !f31Var.w) && (f6 <= 0.0f || !f31Var.x))) {
+            return true;
+        }
+        t31Var.setAlpha(1.0f - (Math.abs(f6) / t31Var.getWidth()));
+        return true;
     }
 }

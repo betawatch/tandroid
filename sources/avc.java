@@ -1,32 +1,22 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class avc extends zsc {
-    public int chat_id;
-    public int date;
-    public int max_date;
+public abstract class avc extends TLObject {
+    public int accent_color;
+    public nsb base_theme;
+    public int flags;
+    public ArrayList<Integer> message_colors = new ArrayList<>();
+    public boolean message_colors_animated;
+    public int outbox_accent_color;
+    public m4d wallpaper;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "updateEncryptedMessagesRead";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chat_id = inputSerializedData.readInt32(z);
-        this.max_date = inputSerializedData.readInt32(z);
-        this.date = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(956179895);
-        outputSerializedData.writeInt32(this.chat_id);
-        outputSerializedData.writeInt32(this.max_date);
-        outputSerializedData.writeInt32(this.date);
+    public static avc TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (avc) TLObject.TLdeserialize("ThemeSettings", i != -1917524116 ? i != -1676371894 ? i != -94849324 ? null : new bvc() : new TLRPC.TL_themeSettings_layer131() : new cvc(), inputSerializedData, i, z);
     }
 }

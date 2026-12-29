@@ -1,21 +1,23 @@
 // default package
 
-import android.util.Base64;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class grg {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        return Base64.decode(str, 11);
-    }
+public enum grg {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(cjg.class, cjg.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    public static String b(byte[] bArr) {
-        if (bArr == null) {
-            return null;
-        }
-        return Base64.encodeToString(bArr, 11);
+    public final Class a;
+
+    grg(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

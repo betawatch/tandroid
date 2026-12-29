@@ -1,23 +1,14 @@
 // default package
 
-import java.util.UUID;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface yu3 {
-    UUID a();
+public final class yu3 extends IOException {
+    public final int a;
 
-    boolean b();
-
-    void c(bv3 bv3Var);
-
-    void d(bv3 bv3Var);
-
-    int e();
-
-    boolean f(String str);
-
-    xu3 g();
-
-    pw4 h();
+    public yu3(int i, Throwable th) {
+        super(th);
+        this.a = i;
+    }
 }

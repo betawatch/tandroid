@@ -1,27 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class gba extends c3f {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class gba implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hba b;
 
-    static {
-        c3f.h(new gba());
+    public /* synthetic */ gba(hba hbaVar, byte b) {
+        this.a = b;
+        this.b = hbaVar;
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        hba hbaVar = (hba) view;
-        hbaVar.setUser((qzc) d3fVar.H);
-        hbaVar.c(d3fVar.e, false);
-        hbaVar.setDivider(z);
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new hba(context, true, false, wieVar, false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hba hbaVar = this.b;
+        switch (b) {
+            case 0:
+                hbaVar.dismiss();
+                break;
+            default:
+                hbaVar.b();
+                break;
+        }
     }
 }

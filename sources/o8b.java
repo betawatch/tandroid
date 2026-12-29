@@ -1,30 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class o8b extends vy2 {
-    public p8b a;
-    public fr4 b;
-    public q8b c;
-    public h26 d;
-    public Object e;
-    public /* synthetic */ Object f;
-    public final /* synthetic */ p8b h;
-    public int n;
+public final class o8b extends ReplacementSpan {
+    public final Paint a;
+    public final mie b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o8b(p8b p8bVar, uy2 uy2Var) {
-        super(uy2Var);
-        this.h = p8bVar;
+    public o8b(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(yle.q1(0.1f, i));
+        this.b = new mie(str, 13.0f, nm.o());
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= TLObject.FLAG_31;
-        this.h.f(null, this);
-        return qz2.a;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = nm.P;
+        rectF.set(f, (r12 - nm.M(20.0f)) / 2.0f, nm.M(12.0f) + f + this.b.c, (nm.M(20.0f) + r12) / 2.0f);
+        canvas.drawRoundRect(rectF, nm.M(4.0f), nm.M(4.0f), this.a);
+        int i6 = this.c;
+        this.b.c(f + nm.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (nm.M(12.0f) + this.b.c);
     }
 }

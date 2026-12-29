@@ -1,114 +1,14 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.util.Size;
-import java.util.concurrent.CountDownLatch;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cw9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ew9 b;
-    public final /* synthetic */ Size c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ RuntimeException[] f;
-    public final /* synthetic */ CountDownLatch h;
-
-    public /* synthetic */ cw9(ew9 ew9Var, Size size, int i, boolean z, RuntimeException[] runtimeExceptionArr, CountDownLatch countDownLatch, byte b) {
-        this.a = b;
-        this.b = ew9Var;
-        this.c = size;
-        this.d = i;
-        this.e = z;
-        this.f = runtimeExceptionArr;
-        this.h = countDownLatch;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CountDownLatch countDownLatch = this.h;
-        RuntimeException[] runtimeExceptionArr = this.f;
-        boolean z = this.e;
-        int i = this.d;
-        Size size = this.c;
-        ew9 ew9Var = this.b;
-        switch (b) {
-            case 0:
-                ew9Var.getClass();
-                try {
-                    try {
-                        ew9Var.m = size;
-                        ew9Var.v = i;
-                        ew9Var.y = z;
-                        SurfaceTexture surfaceTexture = ew9Var.H;
-                        if (surfaceTexture != null) {
-                            surfaceTexture.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        int i2 = ew9Var.O;
-                        if (i2 != 0) {
-                            ew9Var.B(i2, i);
-                        }
-                        rv9 rv9Var = ew9Var.s;
-                        StringBuilder sb = new StringBuilder("GL secondary input configured: input=");
-                        sb.append(size);
-                        sb.append(", crop=");
-                        sb.append(i);
-                        sb.append(", filter=");
-                        sb.append(i == ew9Var.q ? "NEAREST" : "LINEAR");
-                        sb.append(", timestampRealtime=");
-                        sb.append(z);
-                        rv9Var.b(sb.toString());
-                    } catch (RuntimeException e) {
-                        runtimeExceptionArr[0] = e;
-                    }
-                    return;
-                } finally {
-                }
-            default:
-                try {
-                    try {
-                        ew9Var.k = size;
-                        ew9Var.l = size;
-                        ew9Var.m = size;
-                        ew9Var.t = i;
-                        ew9Var.u = i;
-                        ew9Var.v = i;
-                        ew9Var.w = z;
-                        ew9Var.x = z;
-                        ew9Var.y = z;
-                        SurfaceTexture surfaceTexture2 = ew9Var.F;
-                        if (surfaceTexture2 != null) {
-                            surfaceTexture2.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        SurfaceTexture surfaceTexture3 = ew9Var.H;
-                        if (surfaceTexture3 != null) {
-                            surfaceTexture3.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        ew9Var.B(ew9Var.N, ew9Var.u);
-                        int i3 = ew9Var.O;
-                        if (i3 != 0) {
-                            ew9Var.B(i3, ew9Var.v);
-                        }
-                        nw9 nw9Var = ew9Var.X;
-                        if (nw9Var != null) {
-                            nw9Var.D(size, i);
-                        }
-                        rv9 rv9Var2 = ew9Var.s;
-                        StringBuilder sb2 = new StringBuilder("GL input updated: input=");
-                        sb2.append(size);
-                        sb2.append(", crop=");
-                        sb2.append(i);
-                        sb2.append(", filter=");
-                        sb2.append(ew9Var.t == ew9Var.q ? "NEAREST" : "LINEAR");
-                        rv9Var2.b(sb2.toString());
-                    } catch (RuntimeException e2) {
-                        runtimeExceptionArr[0] = e2;
-                    }
-                    return;
-                } finally {
-                }
-        }
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class cw9 {
+    public int a;
+    public long b;
+    public Object c;
+    public Serializable d;
+    public Object e;
+    public Object f;
 }

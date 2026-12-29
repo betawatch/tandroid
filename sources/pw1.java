@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pw1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -17,7 +17,7 @@ public final /* synthetic */ class pw1 implements ValueAnimator.AnimatorUpdateLi
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        tb2 I0;
+        ub2 I0;
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
@@ -75,21 +75,21 @@ public final /* synthetic */ class pw1 implements ValueAnimator.AnimatorUpdateLi
                 float f8 = ChatActivityEnterView.s9;
                 float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 chatActivityEnterView.R1 = floatValue;
-                tb2 I02 = chatActivityEnterView.I0();
+                ub2 I02 = chatActivityEnterView.I0();
                 if (I02 != null) {
                     I02.setInputBubbleExtraAlpha(1.0f - floatValue);
                 }
-                sx1 sx1Var = chatActivityEnterView.i1;
-                if (sx1Var != null) {
-                    sx1Var.invalidate();
+                tx1 tx1Var = chatActivityEnterView.i1;
+                if (tx1Var != null) {
+                    tx1Var.invalidate();
                     break;
                 }
                 break;
             case 8:
                 float f9 = ChatActivityEnterView.s9;
-                dy1 dy1Var = chatActivityEnterView.B2;
-                if (dy1Var != null) {
-                    dy1Var.setTranslationX(dy1Var.a);
+                ey1 ey1Var = chatActivityEnterView.B2;
+                if (ey1Var != null) {
+                    ey1Var.setTranslationX(ey1Var.a);
                     break;
                 }
                 break;
@@ -104,9 +104,9 @@ public final /* synthetic */ class pw1 implements ValueAnimator.AnimatorUpdateLi
             case 11:
                 float f12 = ChatActivityEnterView.s9;
                 chatActivityEnterView.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oz1 oz1Var = chatActivityEnterView.Y0;
-                if (oz1Var != null) {
-                    oz1Var.Y();
+                pz1 pz1Var = chatActivityEnterView.Y0;
+                if (pz1Var != null) {
+                    pz1Var.Z();
                     break;
                 }
                 break;
@@ -116,9 +116,9 @@ public final /* synthetic */ class pw1 implements ValueAnimator.AnimatorUpdateLi
                 break;
             case 13:
                 float f14 = ChatActivityEnterView.s9;
-                dy1 dy1Var2 = chatActivityEnterView.B2;
-                if (dy1Var2 != null) {
-                    dy1Var2.setTranslationX(dy1Var2.a);
+                ey1 ey1Var2 = chatActivityEnterView.B2;
+                if (ey1Var2 != null) {
+                    ey1Var2.setTranslationX(ey1Var2.a);
                     break;
                 }
                 break;

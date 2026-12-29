@@ -2,7 +2,7 @@
 
 import android.os.Handler;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class m60 {
     public final Handler a;
@@ -11,7 +11,7 @@ public final class m60 {
 
     public m60(n60 n60Var) {
         this.c = n60Var;
-        Handler r = t7f.r(null);
+        Handler r = lbf.r(null);
         this.a = r;
         l60 l60Var = new l60(this);
         this.b = l60Var;

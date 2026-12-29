@@ -1,121 +1,73 @@
 // default package
 
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.security.keystore.KeyGenParameterSpec;
-import java.io.File;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.KeyPairGenerator;
-import java.util.Iterator;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.ui.Dictation.DictationAsr;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ip3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ip3 {
+    public static final hp3 c = new hp3(null, 0, null, true);
+    public final int a;
+    public int b = -1;
 
-    public /* synthetic */ ip3(byte b, boolean z) {
-        this.a = b;
-        this.b = z;
+    public ip3(int i) {
+        this.a = i;
+        try {
+            mk7.w1(i).U1().b();
+        } catch (Exception unused) {
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        CountDownLatch e;
-        byte b = this.a;
-        KeyPairGenerator keyPairGenerator = null;
-        byte b2 = 2;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                if (DictationAsr.X()) {
-                    if (cr3.d() && (e = cr3.e()) != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    xsc f = cr3.f(cr3.a(), "tinypar");
-                    if (f != null) {
-                        DictationAsr.D().mkdirs();
-                        if (cr3.c(f, new File(DictationAsr.D(), "tinypar.tpar"), z, null) > 0) {
-                            for (xp3 xp3Var : DictationAsr.k0()) {
-                                synchronized (xp3Var) {
-                                    DictationAsr.u0(xp3Var);
-                                }
-                            }
-                            return;
-                        }
-                        return;
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                KeyPairGenerator keyPairGenerator2 = ykh.b;
-                if (keyPairGenerator2 == null) {
-                    try {
-                        keyPairGenerator2 = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
-                        ykh.b = keyPairGenerator2;
-                    } catch (Exception e2) {
-                        tg4.g(e2, true);
-                    }
-                }
-                keyPairGenerator = keyPairGenerator2;
-                if (keyPairGenerator != null) {
-                    try {
-                        Locale locale = Locale.getDefault();
-                        Locale locale2 = Locale.ENGLISH;
-                        Locale.setDefault(locale2);
-                        Resources resources = a.b.getResources();
-                        Configuration configuration = resources.getConfiguration();
-                        configuration.setLocale(locale2);
-                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
-                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
-                        keyPairGenerator.generateKeyPair();
-                        Locale.setDefault(locale);
-                        Resources resources2 = a.b.getResources();
-                        Configuration configuration2 = resources2.getConfiguration();
-                        configuration2.setLocale(locale);
-                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
-                        nm.h3(new ip3(b2, z));
-                        return;
-                    } catch (InvalidAlgorithmParameterException e3) {
-                        tg4.g(e3, true);
-                        return;
-                    } catch (Exception e4) {
-                        if (e4.getClass().getName().equals("android.security.KeyStoreException")) {
-                            return;
-                        }
-                        tg4.g(e4, true);
-                        return;
-                    }
-                }
-                return;
-            case 2:
-                yv7.e().k(yv7.S1, Boolean.valueOf(z));
-                return;
-            case 3:
-                Iterator it = crh.n.iterator();
-                while (it.hasNext()) {
-                    d8f d8fVar = (d8f) it.next();
-                    if (d8fVar != null) {
-                        d8fVar.a(Boolean.valueOf(z));
-                    }
-                }
-                return;
-            case 4:
-                OpusDred.lambda$loadDocument$9(z);
-                return;
-            default:
-                yv7.e().k(yv7.w4, Boolean.FALSE, Boolean.valueOf(z));
-                return;
+    public final void a(hp3 hp3Var, String str, gp3 gp3Var) {
+        b();
+        boolean z = hp3Var.d;
+        srb srbVar = hp3Var.c;
+        if (!z && srbVar == null && hp3Var.e == null) {
+            nm.h3(new fd3(gp3Var, (byte) 20));
+            return;
         }
+        long currentTimeMillis = System.currentTimeMillis();
+        syd sydVar = new syd();
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        sydVar.text = tL_textWithEntities;
+        String str2 = hp3Var.e;
+        if (str2 != null) {
+            sydVar.translate_to_lang = str2;
+        } else if (hp3Var.d) {
+            j4c j4cVar = new j4c();
+            j4cVar.tone = "voice";
+            sydVar.tone = j4cVar;
+        } else {
+            sydVar.tone = e3i.b(srbVar);
+        }
+        boolean[] zArr = new boolean[1];
+        nm.i3(new ex2(this, zArr, gp3Var, (byte) 9), 25000L);
+        this.b = ConnectionsManager.getInstance(this.a).sendRequestTyped(sydVar, new lc((byte) 0), new fp3(this, zArr, currentTimeMillis, gp3Var));
+    }
+
+    public final void b() {
+        if (this.b >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.b, true);
+            this.b = -1;
+        }
+    }
+
+    public final ArrayList c() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = mk7.w1(this.a).U1().b;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            srb srbVar = (srb) obj;
+            if (srbVar != null && !TextUtils.isEmpty(srbVar.title)) {
+                arrayList.add(new hp3(srbVar.title, srbVar.emoji_id, srbVar, false));
+            }
+        }
+        return arrayList;
     }
 }

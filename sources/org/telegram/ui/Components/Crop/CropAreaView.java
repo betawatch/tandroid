@@ -17,7 +17,7 @@ import android.view.ViewGroup;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public class CropAreaView extends ViewGroup {
     public RectF H;
@@ -50,7 +50,7 @@ public class CropAreaView extends ViewGroup {
     public float f0;
     public ObjectAnimator g0;
     public RectF h;
-    public d53 h0;
+    public e53 h0;
     public boolean i0;
     public boolean j0;
     public Bitmap k0;
@@ -207,7 +207,7 @@ public class CropAreaView extends ViewGroup {
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "gridProgress", this.f0, f);
         this.g0 = ofFloat;
         ofFloat.setDuration(200L);
-        this.g0.addListener(new ch2((Object) this, (byte) 6));
+        this.g0.addListener(new dh2((Object) this, (byte) 6));
         if (i == 1) {
             this.g0.setStartDelay(200L);
         }
@@ -287,7 +287,7 @@ public class CropAreaView extends ViewGroup {
         if (this.q0 == null) {
             TextPaint textPaint = new TextPaint();
             this.q0 = textPaint;
-            textPaint.setColor(ro2.p(-1, yv7.E1));
+            textPaint.setColor(so2.p(-1, ex7.E1));
             this.q0.setTextSize(nm.M(13.0f));
             this.q0.setTextAlign(Paint.Align.CENTER);
         }
@@ -586,8 +586,8 @@ public class CropAreaView extends ViewGroup {
                     paint7.setAlpha((int) (this.P * 255.0f));
                     paint12.setAlpha((int) (this.P * 127.0f));
                     float f45 = this.a;
-                    this.b = mq1.x(measuredWidth, f45, f, f2);
-                    float x = mq1.x(measuredHeight, f45, f, f2) + (z ? 0 : nm.m);
+                    this.b = oq1.x(measuredWidth, f45, f, f2);
+                    float x = oq1.x(measuredHeight, f45, f, f2) + (z ? 0 : nm.m);
                     this.c = x;
                     float f46 = x + f45;
                     canvas.drawRect(0.0f, 0.0f, getWidth(), (int) this.c, paint12);
@@ -652,12 +652,12 @@ public class CropAreaView extends ViewGroup {
                 h(false);
                 if (this.v0 != 1) {
                     this.v0 = 1;
-                    d53 d53Var = this.h0;
-                    if (d53Var != null) {
-                        y53 y53Var = (y53) d53Var;
-                        CropAreaView cropAreaView = y53Var.a;
+                    e53 e53Var = this.h0;
+                    if (e53Var != null) {
+                        z53 z53Var = (z53) e53Var;
+                        CropAreaView cropAreaView = z53Var.a;
                         cropAreaView.g(1, true);
-                        y53Var.c(cropAreaView.getTargetRectToFill());
+                        z53Var.c(cropAreaView.getTargetRectToFill());
                     }
                 }
                 return false;
@@ -669,7 +669,7 @@ public class CropAreaView extends ViewGroup {
                 this.I = x;
                 this.J = y;
                 boolean z = Math.abs(f3) > Math.abs(f4);
-                switch (vs8.F(this.v0)) {
+                switch (nu8.F(this.v0)) {
                     case 1:
                         rectF.left += f3;
                         rectF.top += f4;
@@ -767,7 +767,7 @@ public class CropAreaView extends ViewGroup {
                 if (rectF.left < f) {
                     float f13 = this.x;
                     if (f13 > 0.0f) {
-                        rectF.bottom = mq1.x(rectF.right, f, f13, rectF.top);
+                        rectF.bottom = oq1.x(rectF.right, f, f13, rectF.top);
                     }
                     rectF.left = f;
                 } else if (rectF.right > getWidth() - f) {
@@ -781,7 +781,7 @@ public class CropAreaView extends ViewGroup {
                 if (rectF.top < f14) {
                     float f16 = this.x;
                     if (f16 > 0.0f) {
-                        rectF.right = rh4.z(rectF.bottom, f14, f16, rectF.left);
+                        rectF.right = sh4.z(rectF.bottom, f14, f16, rectF.left);
                     }
                     rectF.top = f14;
                 } else if (rectF.bottom > getHeight() - f15) {
@@ -819,21 +819,21 @@ public class CropAreaView extends ViewGroup {
                     }
                 }
                 setActualRect(rectF);
-                d53 d53Var2 = this.h0;
-                if (d53Var2 != null) {
-                    y53 y53Var2 = (y53) d53Var2;
-                    CropAreaView cropAreaView2 = y53Var2.a;
+                e53 e53Var2 = this.h0;
+                if (e53Var2 != null) {
+                    z53 z53Var2 = (z53) e53Var2;
+                    CropAreaView cropAreaView2 = z53Var2.a;
                     cropAreaView2.g(3, false);
-                    RectF rectF2 = y53Var2.f;
+                    RectF rectF2 = z53Var2.f;
                     float centerX = rectF2.centerX() - cropAreaView2.getCropCenterX();
                     float centerY = rectF2.centerY() - cropAreaView2.getCropCenterY();
-                    w53 w53Var = y53Var2.P;
-                    if (w53Var != null) {
-                        w53Var.g(centerX, centerY);
+                    x53 x53Var = z53Var2.P;
+                    if (x53Var != null) {
+                        x53Var.g(centerX, centerY);
                     }
-                    y53Var2.r(false);
+                    z53Var2.r(false);
                     rectF2.set(cropAreaView2.y);
-                    y53Var2.d(true, false, false, false);
+                    z53Var2.d(true, false, false, false);
                     return true;
                 }
             }
@@ -871,14 +871,14 @@ public class CropAreaView extends ViewGroup {
         g(3, false);
         this.i0 = true;
         h(true);
-        d53 d53Var3 = this.h0;
-        if (d53Var3 != null) {
-            y53 y53Var3 = (y53) d53Var3;
-            y53Var3.a.d(y53Var3.f);
-            y53Var3.n = 0.0f;
-            x53 x53Var = y53Var3.Q;
-            if (x53Var != null) {
-                x53Var.Q0(false);
+        e53 e53Var3 = this.h0;
+        if (e53Var3 != null) {
+            z53 z53Var3 = (z53) e53Var3;
+            z53Var3.a.d(z53Var3.f);
+            z53Var3.n = 0.0f;
+            y53 y53Var = z53Var3.Q;
+            if (y53Var != null) {
+                y53Var.Q0(false);
                 return true;
             }
         }
@@ -915,8 +915,8 @@ public class CropAreaView extends ViewGroup {
         this.d0 = nm.M(z ? 64.0f : 32.0f);
     }
 
-    public void setListener(d53 d53Var) {
-        this.h0 = d53Var;
+    public void setListener(e53 e53Var) {
+        this.h0 = e53Var;
     }
 
     public void setLockedAspectRatio(float f) {

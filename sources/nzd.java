@@ -1,39 +1,34 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class nzd extends TLMethod {
-    public b9c bot;
-    public String id;
+    public int chat_id;
+    public boolean delete_history;
+    private int flags;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        xcd xcdVar;
-        if (-11046771 != i) {
-            xcdVar = null;
-        } else {
-            xcdVar = new xcd();
-            xcdVar.peer_types = new ArrayList<>();
-            xcdVar.users = new ArrayList<>();
-        }
-        return (xcd) TLObject.TLdeserialize("messages.preparedInlineMessage", xcdVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getPreparedInlineMessage";
+        return "messages.discardEncryption";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2055291464);
-        this.bot.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.id);
+        outputSerializedData.writeInt32(-208425312);
+        int flag = TLObject.setFlag(this.flags, 1, this.delete_history);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.chat_id);
     }
 }

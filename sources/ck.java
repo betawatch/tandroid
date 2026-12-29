@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class ck extends vo {
     public final /* synthetic */ byte s;
@@ -44,7 +44,7 @@ public final class ck extends vo {
     public final void invalidate() {
         switch (this.s) {
             case 3:
-                if (!ep5.b(this)) {
+                if (!gp5.b(this)) {
                     super.invalidate();
                     break;
                 }
@@ -97,7 +97,7 @@ public final class ck extends vo {
     public final void invalidate(int i, int i2, int i3, int i4) {
         switch (this.s) {
             case 3:
-                if (!ep5.b(this)) {
+                if (!gp5.b(this)) {
                     super.invalidate(i, i2, i3, i4);
                     break;
                 }

@@ -1,52 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class x9b {
-    public zjc a;
-    public xa7 b;
-
-    public final int a() {
-        zjc zjcVar = this.a;
-        if (zjcVar instanceof akc) {
-            return ((akc) zjcVar).forwards;
-        }
-        if (zjcVar instanceof bkc) {
-            return ((bkc) zjcVar).forwards;
-        }
-        return 0;
-    }
-
-    public final int b() {
-        zjc zjcVar = this.a;
-        if (zjcVar instanceof akc) {
-            return ((akc) zjcVar).msg_id;
-        }
-        if (zjcVar instanceof bkc) {
-            return ((bkc) zjcVar).story_id;
-        }
-        return 0;
-    }
-
-    public final int c() {
-        zjc zjcVar = this.a;
-        if (zjcVar instanceof akc) {
-            return ((akc) zjcVar).reactions;
-        }
-        if (zjcVar instanceof bkc) {
-            return ((bkc) zjcVar).reactions;
-        }
-        return 0;
-    }
-
-    public final int d() {
-        zjc zjcVar = this.a;
-        if (zjcVar instanceof akc) {
-            return ((akc) zjcVar).views;
-        }
-        if (zjcVar instanceof bkc) {
-            return ((bkc) zjcVar).views;
-        }
-        return 0;
-    }
+    public boolean a;
+    public boolean b;
+    public long c;
+    public long d;
 }

@@ -1,21 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface tii {
-    void a(Object obj);
+public final class tii extends phi implements Runnable {
+    public final Runnable n;
 
-    boolean b(vgi vgiVar, vgi vgiVar2);
+    public tii(Runnable runnable) {
+        runnable.getClass();
+        this.n = runnable;
+    }
 
-    void c(Object obj, Object obj2);
+    @Override // phi
+    public final String a() {
+        return zt6.o("task=[", this.n.toString(), "]");
+    }
 
-    void d(Object obj, vrf vrfVar);
-
-    int e(vgi vgiVar);
-
-    int f(vgi vgiVar);
-
-    boolean g(Object obj);
-
-    vgi zzc();
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            this.n.run();
+        } catch (Error | RuntimeException e) {
+            if (phi.f.f(this, null, new ihi(e))) {
+                phi.g(this);
+            }
+            throw e;
+        }
+    }
 }

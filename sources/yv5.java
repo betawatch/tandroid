@@ -1,11 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class yv5 {
-    public final xv5 a;
+public final class yv5 implements zv5 {
+    public final kw7 a;
 
-    public yv5(xv5 xv5Var) {
-        this.a = xv5Var;
+    public yv5(kw7 kw7Var) {
+        this.a = kw7Var;
+    }
+
+    @Override // zv5
+    public final kw7 b() {
+        return this.a;
+    }
+
+    @Override // zv5
+    public final boolean isActive() {
+        return false;
     }
 }

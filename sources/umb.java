@@ -1,44 +1,52 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class umb extends yb3 implements nmb {
-    public nmb a;
-    public long b;
+public abstract class umb {
+    public e0f b;
+    public zb4 c;
+    public r18 d;
+    public long e;
+    public long f;
+    public long g;
+    public byte h;
+    public int i;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public final p18 a = new p18();
+    public ul9 j = new ul9((byte) 8, false);
 
-    @Override // nmb
-    public final long G(int i) {
-        nmb nmbVar = this.a;
-        nmbVar.getClass();
-        return nmbVar.G(i) + this.b;
+    public void a(long j) {
+        this.g = j;
     }
 
-    @Override // nmb
-    public final List S(long j) {
-        nmb nmbVar = this.a;
-        nmbVar.getClass();
-        return nmbVar.S(j - this.b);
+    public long b(r88 r88Var) {
+        byte[] bArr = r88Var.a;
+        if (bArr[0] != -1) {
+            return -1L;
+        }
+        int i = (bArr[2] & 255) >> 4;
+        if (i == 6 || i == 7) {
+            r88Var.O(4);
+            r88Var.I();
+        }
+        int b = soh.b(i, r88Var);
+        r88Var.N(0);
+        return b;
     }
 
-    @Override // yb3, o21
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
+    public abstract boolean c(r88 r88Var, long j, ul9 ul9Var);
 
-    @Override // nmb
-    public final int g(long j) {
-        nmb nmbVar = this.a;
-        nmbVar.getClass();
-        return nmbVar.g(j - this.b);
-    }
-
-    @Override // nmb
-    public final int n0() {
-        nmb nmbVar = this.a;
-        nmbVar.getClass();
-        return nmbVar.n0();
+    public void d(boolean z) {
+        if (z) {
+            this.j = new ul9((byte) 8, false);
+            this.f = 0L;
+            this.h = (byte) 0;
+        } else {
+            this.h = (byte) 1;
+        }
+        this.e = -1L;
+        this.g = 0L;
     }
 }

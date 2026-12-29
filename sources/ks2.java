@@ -1,56 +1,70 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.KeyEvent;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ks2 extends Activity implements da6, l46 {
-    public final fa6 a = new fa6(this);
+public final class ks2 implements ViewTreeObserver.OnDrawListener, Runnable, Executor {
+    public Runnable b;
+    public final /* synthetic */ ms2 d;
+    public final long a = SystemClock.uptimeMillis() + 10000;
+    public boolean c = false;
 
-    @Override // android.app.Activity, android.view.Window.Callback
-    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (fef.d(decorView, keyEvent)) {
-            return true;
+    public ks2(ms2 ms2Var) {
+        this.d = ms2Var;
+    }
+
+    public final void a(View view) {
+        if (this.c) {
+            return;
         }
-        return aqh.a(this, decorView, this, keyEvent);
+        this.c = true;
+        view.getViewTreeObserver().addOnDrawListener(this);
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
-    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (fef.d(decorView, keyEvent)) {
-            return true;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        this.b = runnable;
+        View decorView = this.d.getWindow().getDecorView();
+        if (!this.c) {
+            decorView.postOnAnimation(new wa2(this, (byte) 14));
+        } else if (Looper.myLooper() == Looper.getMainLooper()) {
+            decorView.invalidate();
+        } else {
+            decorView.postInvalidate();
         }
-        return super.dispatchKeyShortcutEvent(keyEvent);
     }
 
-    @Override // l46
-    public final boolean i(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        return super.dispatchKeyEvent(keyEvent);
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        boolean z;
+        Runnable runnable = this.b;
+        if (runnable == null) {
+            if (SystemClock.uptimeMillis() > this.a) {
+                this.c = false;
+                this.d.getWindow().getDecorView().post(this);
+                return;
+            }
+            return;
+        }
+        runnable.run();
+        this.b = null;
+        cz czVar = this.d.s;
+        synchronized (czVar.c) {
+            z = czVar.b;
+        }
+        if (z) {
+            this.c = false;
+            this.d.getWindow().getDecorView().post(this);
+        }
     }
 
-    @Override // android.app.Activity
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        int i = xj9.b;
-        vj9.b(this);
-    }
-
-    @Override // android.app.Activity
-    public void onSaveInstanceState(Bundle bundle) {
-        bundle.getClass();
-        fa6 fa6Var = this.a;
-        fa6Var.d("setCurrentState");
-        fa6Var.f(u96.c);
-        super.onSaveInstanceState(bundle);
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.d.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(this);
     }
 }

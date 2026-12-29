@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class ym {
     public HashMap a;
@@ -23,8 +23,8 @@ public final class ym {
         if (Thread.currentThread() == Looper.getMainLooper().getThread()) {
             return true;
         }
-        boolean z = y21.a;
-        tg4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
+        boolean z = z21.a;
+        ug4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
         return false;
     }
 
@@ -70,7 +70,7 @@ public final class ym {
         }
     }
 
-    public final x7c c(long j) {
+    public final oac c(long j) {
         synchronized (this) {
             HashMap hashMap = this.a;
             if (hashMap == null) {
@@ -80,7 +80,7 @@ public final class ym {
             if (document == null) {
                 return null;
             }
-            return xa7.n1(document);
+            return dc7.n1(document);
         }
     }
 

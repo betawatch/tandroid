@@ -1,11 +1,10 @@
 // default package
 
-import android.content.DialogInterface;
 import android.webkit.JsResult;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ww0 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class ww0 implements re {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean[] b;
     public final /* synthetic */ JsResult c;
@@ -16,8 +15,8 @@ public final /* synthetic */ class ww0 implements DialogInterface.OnDismissListe
         this.c = jsResult;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // re
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
         JsResult jsResult = this.c;
         boolean[] zArr = this.b;
@@ -29,10 +28,17 @@ public final /* synthetic */ class ww0 implements DialogInterface.OnDismissListe
                     break;
                 }
                 break;
+            case 1:
+                if (!zArr[0]) {
+                    zArr[0] = true;
+                    jsResult.confirm();
+                    break;
+                }
+                break;
             default:
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    jsResult.cancel();
+                    jsResult.confirm();
                     break;
                 }
                 break;

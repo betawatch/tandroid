@@ -1,7 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.app.Activity;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface aa6 extends ca6 {
-    void b(da6 da6Var, t96 t96Var);
+public final class aa6 {
+    public final Activity a;
+
+    public aa6(Activity activity) {
+        ryh.i(activity, "Activity must not be null");
+        this.a = activity;
+    }
 }

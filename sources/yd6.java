@@ -1,13 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class yd6 {
-    public final xd6 a;
-    public final int b;
+public interface yd6 {
+    int b(boolean z);
 
-    public /* synthetic */ yd6(xd6 xd6Var, int i) {
-        this.a = xd6Var;
-        this.b = i;
-    }
+    int getHeight();
+
+    int getWidth();
 }

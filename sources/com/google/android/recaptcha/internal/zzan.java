@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzan extends dob implements kx4 {
+final class zzan extends lqb implements lx4 {
     int zza;
     final /* synthetic */ zzar zzb;
     final /* synthetic */ String zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzan(zzar zzarVar, String str, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzan(zzar zzarVar, String str, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzb = zzarVar;
         this.zzc = str;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        zzan zzanVar = new zzan(this.zzb, this.zzc, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        zzan zzanVar = new zzan(this.zzb, this.zzc, wy2Var);
         zzanVar.zzd = obj;
         return zzanVar;
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzan) create((zzgr) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzan) create((zzgr) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0029, code lost:
@@ -38,9 +38,9 @@ final class zzan extends dob implements kx4 {
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zza;
-        qz2 qz2Var = qz2.a;
+        sz2 sz2Var = sz2.a;
         if (i == 0) {
-            gwh.b(obj);
+            wzh.b(obj);
             zzgrVar = (zzgr) this.zzd;
             zzar zzarVar = this.zzb;
             String str = this.zzc;
@@ -49,15 +49,15 @@ final class zzan extends dob implements kx4 {
             obj = zzarVar.zze(str, this);
         } else {
             if (i != 1) {
-                gwh.b(obj);
+                wzh.b(obj);
                 return obj;
             }
             zzgrVar = (zzgr) this.zzd;
-            gwh.b(obj);
+            wzh.b(obj);
         }
         this.zzd = null;
         this.zza = 2;
         Object zza = ((zzhg) obj).zza(zzgrVar.zza(), this);
-        return zza != qz2Var ? zza : qz2Var;
+        return zza != sz2Var ? zza : sz2Var;
     }
 }

@@ -2,7 +2,7 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class m40 {
     public static final m40 e = new m40(-1, -1, -1);
@@ -15,7 +15,7 @@ public final class m40 {
         this.a = i;
         this.b = i2;
         this.c = i3;
-        this.d = t7f.P(i3) ? t7f.w(i3) * i2 : -1;
+        this.d = lbf.P(i3) ? lbf.w(i3) * i2 : -1;
     }
 
     public final boolean equals(Object obj) {
@@ -37,7 +37,7 @@ public final class m40 {
         return "AudioFormat[sampleRate=" + this.a + ", channelCount=" + this.b + ", encoding=" + this.c + ']';
     }
 
-    public m40(dt4 dt4Var) {
-        this(dt4Var.P, dt4Var.N, dt4Var.Q);
+    public m40(et4 et4Var) {
+        this(et4Var.P, et4Var.N, et4Var.Q);
     }
 }

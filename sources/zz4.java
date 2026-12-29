@@ -1,58 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class zz4 implements Cloneable {
-    public final b05 a;
-    public b05 b;
+public final class zz4 implements pb7 {
+    public static final zz4 b = new zz4(0);
+    public final /* synthetic */ byte a;
 
-    public zz4(b05 b05Var) {
-        this.a = b05Var;
-        if (b05Var.g()) {
-            ji6.l("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = b05Var.i();
+    public /* synthetic */ zz4(byte b2) {
+        this.a = b2;
     }
 
-    public final b05 a() {
-        b05 b = b();
-        b.getClass();
-        if (b05.f(b, true)) {
-            return b;
+    @Override // pb7
+    public final dd9 a(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!c05.class.isAssignableFrom(cls)) {
+                    ej6.j("Unsupported message type: ".concat(cls.getName()));
+                    return null;
+                }
+                try {
+                    return (dd9) c05.d(cls.asSubclass(c05.class)).c(3);
+                } catch (Exception e) {
+                    cze.g("Unable to get message info for ".concat(cls.getName()), e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        throw new i4f();
     }
 
-    public final b05 b() {
-        boolean g = this.b.g();
-        b05 b05Var = this.b;
-        if (!g) {
-            return b05Var;
+    @Override // pb7
+    public final boolean b(Class cls) {
+        switch (this.a) {
+            case 0:
+                return c05.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        b05Var.getClass();
-        f59 f59Var = f59.c;
-        f59Var.getClass();
-        f59Var.a(b05Var.getClass()).c(b05Var);
-        b05Var.h();
-        return this.b;
-    }
-
-    public final void c() {
-        if (this.b.g()) {
-            return;
-        }
-        b05 i = this.a.i();
-        b05 b05Var = this.b;
-        f59 f59Var = f59.c;
-        f59Var.getClass();
-        f59Var.a(i.getClass()).b(i, b05Var);
-        this.b = i;
-    }
-
-    public final Object clone() {
-        zz4 zz4Var = (zz4) this.a.c(5);
-        zz4Var.b = b();
-        return zz4Var;
     }
 }

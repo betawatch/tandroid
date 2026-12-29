@@ -1,35 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import org.telegram.ui.LocalTranslate.LocalTranslate;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ai6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ki6 b;
+    public final /* synthetic */ fi6 b;
     public final /* synthetic */ String c;
-    public final /* synthetic */ g66 d;
 
-    public /* synthetic */ ai6(ki6 ki6Var, String str, g66 g66Var, byte b) {
+    public /* synthetic */ ai6(fi6 fi6Var, String str, byte b) {
         this.a = b;
-        this.b = ki6Var;
+        this.b = fi6Var;
         this.c = str;
-        this.d = g66Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        g66 g66Var = this.d;
-        String str = this.c;
-        ki6 ki6Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                nm.h3(new ai6(ki6Var, str, g66Var, b2));
+                fi6 fi6Var = this.b;
+                String str = this.c;
+                int i = LocalTranslate.a;
+                if (!fi6Var.f) {
+                    fi6Var.e.b(str);
+                    break;
+                }
                 break;
             default:
-                gj7.g1().edit().putBoolean("langpack_patched" + str, true).apply();
-                g66Var.run();
-                ki6Var.Q = false;
+                fi6 fi6Var2 = this.b;
+                String str2 = this.c;
+                int i2 = LocalTranslate.a;
+                if (!fi6Var2.f) {
+                    fi6Var2.e.a(str2);
+                    break;
+                }
                 break;
         }
     }

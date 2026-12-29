@@ -1,7 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class f5 extends n1g implements jp5 {
+public abstract class f5 extends h5g implements lp5 {
     public static final /* synthetic */ int b = 0;
 }

@@ -1,185 +1,89 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.text.Layout;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class hze extends FrameLayout implements tie {
-    public final wie a;
-    public boolean b;
-    public final eze c;
-    public final TextView d;
-    public final FrameLayout.LayoutParams e;
-    public final fze f;
-    public boolean h;
-    public final ImageView n;
-    public int r;
-    public final sn s;
+public final class hze extends l8f {
+    public final cl2 q3;
+    public final sn r3;
+    public Drawable s3;
+    public int t3;
+    public final Paint u3;
 
-    public hze(Context context, wie wieVar) {
-        super(context);
-        this.r = -1;
-        this.s = new sn(this, 0L, 320L, h63.h);
-        this.a = wieVar;
-        setClipToPadding(false);
-        setPadding(nm.M(20.0f), 0, nm.M(20.0f), nm.M(16.0f));
-        eze ezeVar = new eze(this, context);
-        this.c = ezeVar;
-        yv7.i(ezeVar);
-        ezeVar.setTextSize(1, 16.0f);
-        ezeVar.setMaxLines(1);
-        ezeVar.setSingleLine();
-        ezeVar.setEllipsize(TextUtils.TruncateAt.END);
-        addView(ezeVar, nqh.c(-2.0f, -1));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        rh4.u(14.0f, 2131751384, 1, textView, null);
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(17);
-        Rect rect = new Rect();
-        Paint.FontMetrics fontMetrics = textView.getPaint().getFontMetrics();
-        textView.getPaint().getTextBounds("x", 0, 1, rect);
-        float B = du2.B(fontMetrics.ascent, fontMetrics.descent, 2.0f, rect.top / 2.0f);
-        int round = Math.round(Math.abs(B) * 2.0f);
-        textView.setPadding(nm.M(8.0f), B < 0.0f ? round : 0, nm.M(8.0f), B <= 0.0f ? 0 : round);
-        cxh.a(textView);
-        Paint.FontMetrics fontMetrics2 = ezeVar.getPaint().getFontMetrics();
-        ezeVar.getPaint().getTextBounds("x", 0, 1, rect);
-        addView(textView, nqh.d(-2, 18.0f, 53, 0.0f, Math.max(0.0f, (((rect.top / 2.0f) + (-(ezeVar.getIncludeFontPadding() ? fontMetrics2.top : fontMetrics2.ascent))) - nm.M(9.0f)) / nm.p), 0.0f, 0.0f));
-        fze fzeVar = new fze(context);
-        this.f = fzeVar;
-        yv7.i(fzeVar);
-        fzeVar.setTextSize(1, 16.0f);
-        fzeVar.setTextIsSelectable(true);
-        FrameLayout.LayoutParams c = nqh.c(-2.0f, -1);
-        this.e = c;
-        addView(fzeVar, c);
-        ImageView imageView = new ImageView(context);
-        this.n = imageView;
-        imageView.setImageResource(R.drawable.msg_copy);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setContentDescription(ki6.M0(2131751690, null));
-        cxh.a(imageView);
-        addView(imageView, nqh.d(38, 38.0f, 85, 0.0f, 0.0f, -16.0f, -12.0f));
-        imageView.setVisibility(8);
-        updateColors();
+    public hze(Activity activity, int i, eze ezeVar, xye xyeVar, xye xyeVar2, ule uleVar) {
+        super(activity, i, 0, false, ezeVar, xyeVar, xyeVar2, uleVar);
+        this.q3 = new cl2((byte) 17);
+        this.r3 = new sn(320L, this, i63.h);
+        this.u3 = new Paint(1);
     }
 
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.A6));
-        hashSet.add(Integer.valueOf(aje.F6));
-        hashSet.add(Integer.valueOf(aje.fg));
-        hashSet.add(Integer.valueOf(aje.gg));
-        hashSet.add(Integer.valueOf(aje.xi));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // l8f, ch9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth(), this.s.f(false, this.r));
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.b) {
-            View view = this.h ? this.c : this.f;
-            Paint V0 = aje.V0(this.a);
-            if (V0 == null) {
-                V0 = aje.h0;
-            }
-            Paint paint = V0;
-            if (ki6.a0) {
-                canvas.drawRect(0.0f, getMeasuredHeight() - 1, view.getRight(), getMeasuredHeight(), paint);
-            } else {
-                canvas.drawRect(view.getLeft(), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), paint);
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.r = getMeasuredHeight();
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        FrameLayout.LayoutParams layoutParams = this.e;
-        layoutParams.bottomMargin = 0;
-        super.onMeasure(makeMeasureSpec, i2);
-        if (this.n.getVisibility() == 0) {
-            Layout layout = this.f.getLayout();
-            if (layout.getLineCount() > 0 && layout.getLineRight(layout.getLineCount() - 1) > layout.getWidth() - nm.M(42.0f)) {
-                layoutParams.bottomMargin = nm.M(26.0f);
-                super.onMeasure(makeMeasureSpec, i2);
-            }
-        }
-        if (getMeasuredHeight() > this.r && !this.h) {
-            this.r = getMeasuredHeight();
-            invalidate();
+        Canvas canvas2;
+        float e = this.r3.e(canScrollVertically(-1));
+        if (e > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ex7.d4, 31);
         } else {
-            int measuredHeight = getMeasuredHeight();
-            this.r = measuredHeight;
-            this.s.f(true, measuredHeight);
+            canvas2 = canvas;
         }
-    }
-
-    public void setHandlesColor(int i) {
-        fze fzeVar = this.f;
-        if (Build.VERSION.SDK_INT < 29 || v2i.b()) {
-            return;
+        float height = getHeight();
+        float f = 0.0f;
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof qze) {
+                qze qzeVar = (qze) childAt;
+                if (qzeVar.I) {
+                    if (height > qzeVar.getY()) {
+                        height = qzeVar.getY();
+                        RecyclerView.U(qzeVar);
+                    }
+                    if (f < qzeVar.getY() + qzeVar.getHeight()) {
+                        f = qzeVar.getY() + qzeVar.getHeight();
+                        RecyclerView.U(qzeVar);
+                    }
+                }
+            }
         }
-        try {
-            Drawable textSelectHandleLeft = fzeVar.getTextSelectHandleLeft();
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            textSelectHandleLeft.setColorFilter(i, mode);
-            fzeVar.setTextSelectHandleLeft(textSelectHandleLeft);
-            Drawable textSelectHandle = fzeVar.getTextSelectHandle();
-            textSelectHandle.setColorFilter(i, mode);
-            fzeVar.setTextSelectHandle(textSelectHandle);
-            Drawable textSelectHandleRight = fzeVar.getTextSelectHandleRight();
-            textSelectHandleRight.setColorFilter(i, mode);
-            fzeVar.setTextSelectHandleRight(textSelectHandleRight);
-        } catch (Exception unused) {
+        if (f > height) {
+            int i2 = yle.m9;
+            ule uleVar = this.r2;
+            int u0 = yle.u0(i2, uleVar);
+            Paint paint = this.u3;
+            paint.setColor(u0);
+            RectF rectF = nm.P;
+            rectF.set((getWidth() - nm.M(56.0f)) / 2.0f, height, (nm.M(56.0f) + getWidth()) / 2.0f, f);
+            canvas2.drawRoundRect(rectF, nm.M(6.0f), nm.M(6.0f), paint);
+            if (this.s3 == null) {
+                this.s3 = getContext().getResources().getDrawable(R.drawable.msg_limit_pin).mutate();
+            }
+            int u02 = yle.u0(yle.V8, uleVar);
+            if (this.t3 != u02) {
+                Drawable drawable = this.s3;
+                this.t3 = u02;
+                drawable.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+            }
+            this.s3.setBounds((int) (rectF.left + nm.M(4.0f)), (int) (rectF.top + nm.M(2.66f)), (int) (rectF.left + nm.M(13.66f)), (int) (rectF.top + nm.M(12.32f)));
+            this.s3.draw(canvas2);
         }
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        int i = aje.A6;
-        wie wieVar = this.a;
-        this.c.setTextColor(aje.u0(i, wieVar));
-        int i2 = aje.F6;
-        int u0 = aje.u0(i2, wieVar);
-        TextView textView = this.d;
-        textView.setTextColor(u0);
-        textView.setBackground(aje.Z(nm.M(9.0f), aje.q1(0.1f, aje.u0(i2, wieVar))));
-        int u02 = aje.u0(i, wieVar);
-        fze fzeVar = this.f;
-        fzeVar.setTextColor(u02);
-        fzeVar.setLinkTextColor(aje.u0(i2, wieVar));
-        fzeVar.setHighlightColor(aje.u0(aje.fg, wieVar));
-        setHandlesColor(aje.u0(aje.gg, wieVar));
-        int i3 = aje.xi;
-        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(aje.u0(i3, wieVar), PorterDuff.Mode.SRC_IN);
-        ImageView imageView = this.n;
-        imageView.setColorFilter(porterDuffColorFilter);
-        imageView.setBackground(aje.d0(aje.q1(0.1f, aje.u0(i3, wieVar)), 1, -1));
+        super.dispatchDraw(canvas2);
+        if (e > 0.0f) {
+            canvas2.save();
+            RectF rectF2 = nm.P;
+            rectF2.set(0.0f, 0.0f, getWidth(), nm.M(12.0f));
+            this.q3.l(canvas2, rectF2, 1, e);
+            canvas2.restore();
+            canvas2.restore();
+        }
     }
 }

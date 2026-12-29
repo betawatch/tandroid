@@ -1,37 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
 public abstract class j0i {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
-        }
+    public static boolean a(int i, String str) {
+        int i2;
         int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case yv7.u0 /* 58 */:
-                    case yv7.v0 /* 59 */:
-                    case yv7.w0 /* 60 */:
-                    case yv7.x0 /* 61 */:
-                    case yv7.y0 /* 62 */:
-                    case yv7.z0 /* 63 */:
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case yv7.b1 /* 91 */:
-                            case yv7.c1 /* 92 */:
-                            case yv7.d1 /* 93 */:
-                                break;
-                            default:
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < length) {
+            int i5 = i3 + 1;
+            char charAt = str.charAt(i3);
+            if (charAt != '\"') {
+                if (charAt == '#') {
+                    while (i5 < str.length()) {
+                        i2 = i5 + 1;
+                        char charAt2 = str.charAt(i5);
+                        if (charAt2 != '\n' && charAt2 != '\r') {
+                            i5 = i2;
                         }
+                        i5 = i2;
+                    }
+                } else if (charAt != '\'') {
+                    if (charAt != '/') {
+                        if (charAt != ':' && charAt != '=') {
+                            if (charAt != '[') {
+                                if (charAt != ']') {
+                                    if (charAt != '{') {
+                                        if (charAt != '}') {
+                                            if (charAt != '\r' && charAt != '\n' && "{}[]/\\:,=;# \t\f".indexOf(charAt) < 0) {
+                                                while (i5 < length) {
+                                                    char charAt3 = str.charAt(i5);
+                                                    if (charAt3 == '\r' || charAt3 == '\n' || "{}[]/\\:,=;# \t\f".indexOf(charAt3) >= 0) {
+                                                        break;
+                                                    }
+                                                    i5++;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                i4--;
+                                if (i4 <= 0) {
+                                    break;
+                                }
+                            }
+                            i4++;
+                            if (i4 > i) {
+                                return true;
+                            }
+                        } else if (i5 < length && str.charAt(i5) == '>') {
+                            i3 += 2;
+                        }
+                    } else if (i5 < length) {
+                        if (str.charAt(i5) == '/') {
+                            i3 += 2;
+                            while (i3 < str.length()) {
+                                i5 = i3 + 1;
+                                char charAt4 = str.charAt(i3);
+                                if (charAt4 != '\n' && charAt4 != '\r') {
+                                    i3 = i5;
+                                }
+                            }
+                        } else if (str.charAt(i5) == '*') {
+                            i3 = str.indexOf("*/", i3 + 2);
+                            if (i3 < 0) {
+                                break;
+                            }
+                            i3 += 2;
+                        }
+                    }
                 }
+                i3 = i5;
             }
-            return false;
+            while (i5 < str.length()) {
+                i2 = i5 + 1;
+                char charAt5 = str.charAt(i5);
+                if (charAt5 == charAt) {
+                    i5 = i2;
+                    break;
+                }
+                i5 = charAt5 == '\\' ? i5 + 2 : i2;
+            }
+            i3 = i5;
         }
-        return true;
+        return false;
+    }
+
+    public static JSONArray b(String str) {
+        if (str == null || !a(512, str)) {
+            return new JSONArray(str);
+        }
+        throw new JSONException("JSON nests too deep");
+    }
+
+    public static JSONObject c(String str) {
+        if (str == null || !a(512, str)) {
+            return new JSONObject(str);
+        }
+        throw new JSONException("JSON nests too deep");
     }
 }

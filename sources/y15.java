@@ -1,20 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class y15 {
-    public long a;
-    public String b;
-    public TL_stars.StarGift d;
-    public TLRPC.Document e;
-    public rpc f;
-    public String g;
-    public Integer h;
-    public int j;
-    public boolean k;
-    public int c = -1;
-    public double i = -1.0d;
+public final class y15 extends View {
+    public final /* synthetic */ c25 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y15(c25 c25Var, Context context) {
+        super(context);
+        this.a = c25Var;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int M;
+        int size = View.MeasureSpec.getSize(i);
+        int i3 = c25.U1;
+        c25 c25Var = this.a;
+        ArrayList arrayList = c25Var.m1;
+        ov ovVar = c25Var.q1;
+        int measuredHeight = ovVar.getMeasuredHeight();
+        int i4 = 0;
+        if (measuredHeight > 0) {
+            if (arrayList.isEmpty()) {
+                M = 0;
+            } else {
+                M = nm.M(44.0f) * (arrayList.size() + 1);
+            }
+            i4 = Math.max(0, (((measuredHeight + c25Var.C1) - ovVar.getPaddingTop()) - M) - ovVar.getPaddingBottom());
+        }
+        setMeasuredDimension(size, i4);
+    }
 }

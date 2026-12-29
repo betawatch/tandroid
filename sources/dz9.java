@@ -1,15 +1,30 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class dz9 extends kn0 {
-    @Override // kn0
-    public final in0 c(View view, an0 an0Var, boolean z) {
-        in0 c = super.c(view, an0Var, z);
-        c.S = new p65(nm.O(1.1f), (Math.round(68.85f) << 24) | 16777215, nm.O(1.05f), (Math.round(58.65f) << 24) | 16777215, nm.O(1.15f), -16777216, 0.02f, 0.03f, 0.33f, 3.8f);
-        c.invalidateSelf();
-        return c;
+public final class dz9 {
+    public static final dz9 a;
+    public static final dz9 b;
+    public static final dz9 c;
+    public static final /* synthetic */ dz9[] d;
+
+    static {
+        dz9 dz9Var = new dz9("HIGH", 0);
+        a = dz9Var;
+        dz9 dz9Var2 = new dz9("MEDIUM", 1);
+        b = dz9Var2;
+        dz9 dz9Var3 = new dz9("LOW", 2);
+        c = dz9Var3;
+        d = new dz9[]{dz9Var, dz9Var2, dz9Var3};
+    }
+
+    public static dz9 valueOf(String str) {
+        return (dz9) Enum.valueOf(dz9.class, str);
+    }
+
+    public static dz9[] values() {
+        return (dz9[]) d.clone();
     }
 }

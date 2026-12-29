@@ -1,11 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.util.Base64;
+import java.util.LinkedHashMap;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class lzh {
-    public static vwb a(String str) {
-        vwb vwbVar = new vwb();
-        vwbVar.emoticon = str;
-        return vwbVar;
+    public static byte[] a(JSONObject jSONObject) {
+        LinkedHashMap linkedHashMap = c89.a;
+        String optString = jSONObject.optString("challenge", "");
+        optString.getClass();
+        if (optString.length() == 0) {
+            throw new JSONException("Challenge not found in request or is unexpectedly empty");
+        }
+        byte[] decode = Base64.decode(optString, 11);
+        decode.getClass();
+        return decode;
     }
 }

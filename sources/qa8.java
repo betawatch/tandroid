@@ -1,52 +1,83 @@
 // default package
 
-import org.telegram.ui.m;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import java.io.Serializable;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qa8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m b;
+public final class qa8 implements TextWatcher {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ Serializable c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ ax7 e;
 
-    public /* synthetic */ qa8(m mVar, byte b) {
-        this.a = b;
-        this.b = mVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public qa8(meb mebVar, int[] iArr, TextView textView, EditTextBoldCursor editTextBoldCursor) {
+        this.e = mebVar;
+        this.c = iArr;
+        this.d = textView;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m mVar = this.b;
-        switch (b) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        switch (this.a) {
             case 0:
-                mVar.f[0].requestFocus();
-                nm.J3(mVar.f[0]);
-                break;
-            case 1:
-                if (mVar.h0 != null) {
-                    mVar.I0();
-                    mVar.h0 = null;
-                    break;
-                }
-                break;
-            case 2:
-                mVar.q0();
-                break;
-            default:
-                mVar.getMessagesController().h4 = null;
-                if (mVar.j1 == 3 && !mVar.isFinishing()) {
-                    mVar.j1 = 4;
-                    mb8 mb8Var = mVar.d1;
-                    if (mb8Var != null) {
-                        mb8Var.d(4);
-                    }
-                    mVar.finishFragment();
-                    break;
-                } else if (mVar.j1 == 1 && !mVar.isFinishing()) {
-                    mVar.finishFragment();
+                mb8 mb8Var = (mb8) this.e;
+                String str = (String) this.c;
+                boolean z = ((HashMap) this.d) == mb8Var.x1;
+                EditTextBoldCursor editTextBoldCursor = this.b;
+                mb8Var.X0(editTextBoldCursor, str, editable, z);
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                EditTextBoldCursor editTextBoldCursor2 = mb8Var.c0[intValue];
+                if (intValue == 6) {
+                    mb8Var.Z0(true);
                     break;
                 }
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                if (((int[]) this.c)[0] == 2) {
+                    ((meb) this.e).A0((TextView) this.d, this.b.getText().toString(), false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public qa8(mb8 mb8Var, EditTextBoldCursor editTextBoldCursor, String str, HashMap hashMap) {
+        this.e = mb8Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
+        this.d = hashMap;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

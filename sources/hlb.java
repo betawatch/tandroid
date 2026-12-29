@@ -1,13 +1,65 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.app.Activity;
+import android.graphics.Matrix;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class hlb {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class hlb extends tw8 {
+    public final /* synthetic */ rlb G0;
 
-    static {
-        Pattern.compile("\\$\\{(.*?)\\}");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hlb(rlb rlbVar, Activity activity, tn0 tn0Var, p20 p20Var) {
+        super(activity, tn0Var, p20Var);
+        this.G0 = rlbVar;
+    }
+
+    @Override // tw8
+    public final void a() {
+        fib fibVar = this.d;
+        if (fibVar != null && !fibVar.u) {
+            if (this.n != null) {
+                Matrix matrix = fibVar.n0;
+                Matrix matrix2 = this.d0;
+                matrix2.set(matrix);
+                float width = 1.0f / getWidth();
+                int i = this.d.k0;
+                if (i < 0) {
+                    i = this.f;
+                }
+                float f = width * i;
+                float height = 1.0f / getHeight();
+                int i2 = this.d.l0;
+                if (i2 < 0) {
+                    i2 = this.h;
+                }
+                matrix2.preScale(f, height * i2);
+                matrix2.postScale(getWidth() / this.d.i0, getHeight() / this.d.j0);
+                Matrix matrix3 = this.n0;
+                matrix3.reset();
+                this.m0.invert(matrix3);
+                this.n.setTransform(matrix2);
+                this.n.invalidate();
+            }
+            invalidate();
+        }
+        this.G0.h();
+    }
+
+    @Override // tw8
+    public final void h() {
+        wkb wkbVar;
+        rlb rlbVar = this.G0;
+        fib fibVar = rlbVar.O1;
+        if (fibVar == null || !fibVar.u || !fibVar.K || (wkbVar = rlbVar.z1) == null || wkbVar.v0 == null) {
+            return;
+        }
+        for (int i = 0; i < rlbVar.z1.v0.getChildCount(); i++) {
+            View childAt = rlbVar.z1.v0.getChildAt(i);
+            if (childAt instanceof nb7) {
+                ((nb7) childAt).s();
+            }
+        }
     }
 }

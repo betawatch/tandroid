@@ -11,7 +11,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class kz extends View {
     public final ImageReceiver a;
@@ -69,10 +69,10 @@ public final class kz extends View {
         drawable.draw(canvas);
     }
 
-    public void setAttachBot(ppb ppbVar) {
-        qpb m0 = sy6.m0(ppbVar);
+    public void setAttachBot(wrb wrbVar) {
+        yrb m0 = zz6.m0(wrbVar);
         if (m0 != null) {
-            this.a.b0(yt5.b(m0.icon), "42_42", at3.f(m0.icon, aje.k5, 1.0f, null), "svg", ppbVar, 0);
+            this.a.b0(au5.b(m0.icon), "42_42", bt3.f(m0.icon, yle.k5, 1.0f, null), "svg", wrbVar, 0);
         }
     }
 

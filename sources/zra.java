@@ -1,40 +1,180 @@
 // default package
 
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.concurrent.Callable;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class zra implements Callable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class zra extends bh9 {
+    public final Context c;
+    public final n3a d;
+    public boolean h;
+    public kqa s;
+    public final /* synthetic */ nsa y;
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final l8a n = new l8a(this, 25);
+    public final uh9 r = new uh9();
+    public final n16 w = new n16(new t30(this, 7));
+    public final HashSet x = new HashSet();
 
-    public /* synthetic */ zra(dn7 dn7Var, zw5 zw5Var) {
-        this.b = dn7Var;
-        this.c = zw5Var;
+    public zra(nsa nsaVar, Context context) {
+        this.y = nsaVar;
+        this.c = context;
+        n3a J1 = nsaVar.k1.getMessagesController().J1();
+        this.d = J1;
+        if (nsaVar.l0()) {
+            J1.g(false);
+        }
+        C(true);
+        F(false);
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                return (bsa) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
-            default:
-                int i = l1i.a;
-                k4i.k();
-                int i2 = g4i.a;
-                k4i.k();
-                int i3 = l1i.a;
-                return ((dn7) obj2).b.u((zw5) obj);
+    @Override // bh9
+    public final boolean D(ci9 ci9Var) {
+        return true;
+    }
+
+    public final void E(View view) {
+        ArrayList arrayList;
+        m3a m3aVar;
+        if (view instanceof yi3) {
+            yi3 yi3Var = (yi3) view;
+            long dialogId = yi3Var.getDialogId();
+            int i = 0;
+            while (true) {
+                arrayList = this.f;
+                if (i >= arrayList.size()) {
+                    m3aVar = null;
+                    break;
+                } else {
+                    if (((m3a) arrayList.get(i)).a == dialogId) {
+                        m3aVar = (m3a) arrayList.get(i);
+                        break;
+                    }
+                    i++;
+                }
+            }
+            if (m3aVar == null) {
+                return;
+            }
+            Long valueOf = Long.valueOf(m3aVar.a);
+            HashSet hashSet = this.x;
+            boolean contains = hashSet.contains(valueOf);
+            long j = m3aVar.a;
+            nsa nsaVar = this.y;
+            if (contains) {
+                hashSet.remove(Long.valueOf(j));
+                if (hashSet.size() <= 0 && nsaVar.r1) {
+                    nsaVar.s1(false);
+                }
+            } else {
+                hashSet.add(Long.valueOf(j));
+                if (hashSet.size() > 0 && !nsaVar.r1) {
+                    nsaVar.s1(true);
+                    r7 r7Var = nsaVar.l0;
+                    if (r7Var != null) {
+                        r7Var.setVisibility(8);
+                    }
+                    r7 r7Var2 = nsaVar.k0;
+                    if (r7Var2 != null) {
+                        r7Var2.setVisibility(8);
+                    }
+                }
+            }
+            nsaVar.q1(hashSet.size(), true);
+            boolean z = hashSet.size() > 0;
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                long longValue = ((Long) it.next()).longValue();
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= arrayList.size()) {
+                        break;
+                    }
+                    m3a m3aVar2 = (m3a) arrayList.get(i2);
+                    if (m3aVar2.a != longValue) {
+                        i2++;
+                    } else if (!m3aVar2.b) {
+                        z = false;
+                    }
+                }
+                if (!z) {
+                    break;
+                }
+            }
+            r7 r7Var3 = nsaVar.m0;
+            if (r7Var3 != null) {
+                r7Var3.setVisibility(z ? 8 : 0);
+            }
+            r7 r7Var4 = nsaVar.n0;
+            if (r7Var4 != null) {
+                r7Var4.setVisibility(z ? 0 : 8);
+            }
+            yi3Var.c0(hashSet.contains(Long.valueOf(m3aVar.a)), true);
         }
     }
 
-    public zra(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
-        this.c = shortcutInfoCompatSaverImpl;
-        this.b = str;
+    public final void F(boolean z) {
+        ArrayList arrayList = this.e;
+        arrayList.clear();
+        ArrayList arrayList2 = this.f;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        arrayList2.addAll(this.d.j);
+        if (z) {
+            f();
+        }
+    }
+
+    @Override // gh9
+    public final int b() {
+        return this.f.size();
+    }
+
+    @Override // gh9
+    public final long c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.f;
+            if (i < arrayList.size()) {
+                return ((m3a) arrayList.get(i)).a;
+            }
+        }
+        return i;
+    }
+
+    @Override // gh9
+    public final int d(int i) {
+        return 13;
+    }
+
+    @Override // gh9
+    public final void t(ci9 ci9Var, int i) {
+        View view = ci9Var.a;
+        if (view instanceof yi3) {
+            yi3 yi3Var = (yi3) view;
+            ArrayList arrayList = this.f;
+            m3a m3aVar = (m3a) arrayList.get(i);
+            yi3Var.d0(m3aVar.a, m3aVar.d, m3aVar.c(), false, false);
+            yi3Var.v0 = true;
+            yi3Var.c0(this.x.contains(Long.valueOf(m3aVar.a)), false);
+            yi3Var.w2 = i + 1 < arrayList.size();
+        }
+    }
+
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        nsa nsaVar = this.y;
+        int currentAccount = nsaVar.k1.getCurrentAccount();
+        ule uleVar = nsaVar.u1;
+        yra yraVar = new yra(this, this.c, currentAccount, uleVar);
+        yraVar.setDialogCellDelegate(nsaVar);
+        yraVar.u0 = true;
+        ane.h(yle.X5, uleVar, yraVar);
+        return new mg9(yraVar);
     }
 }

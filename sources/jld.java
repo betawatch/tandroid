@@ -1,50 +1,43 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class jld extends TLMethod {
-    public fqb base_theme;
-    public boolean dark;
-    private int flags;
-    public String format;
-    public w8c theme;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class jld extends ild {
+    public NativeByteBuffer bytes;
+    public int mtime;
+    public ekd type;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+    @Override // org.telegram.tgnet.TLObject
+    public final void freeResources() {
+        NativeByteBuffer nativeByteBuffer;
+        if (this.disableFree || (nativeByteBuffer = this.bytes) == null) {
+            return;
+        }
+        nativeByteBuffer.reuse();
+        this.bytes = null;
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "account.installTheme";
+        return "upload.file";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.type = ekd.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.mtime = inputSerializedData.readInt32(z);
+        this.bytes = inputSerializedData.readByteBuffer(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-953697477);
-        int flag = TLObject.setFlag(this.flags, 1, this.dark);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.theme != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.format != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.base_theme != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.theme.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeString(this.format);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.base_theme.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(157948117);
+        this.type.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.mtime);
+        outputSerializedData.writeByteBuffer(this.bytes);
     }
 }

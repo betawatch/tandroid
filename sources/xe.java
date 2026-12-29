@@ -13,7 +13,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xe implements Runnable {
     public final /* synthetic */ byte a;
@@ -65,62 +65,62 @@ public final /* synthetic */ class xe implements Runnable {
                 }
                 break;
             case 1:
-                kd6 kd6Var = (kd6) obj;
-                ArrayList v = hx2.r(i10).v(11);
-                String M0 = ki6.M0(2131751164, null);
+                od6 od6Var = (od6) obj;
+                ArrayList v = jx2.r(i10).v(11);
+                String M0 = fj6.M0(2131751164, null);
                 if (v != null && !v.isEmpty()) {
                     int i12 = 0;
                     while (true) {
                         if (i12 < v.size()) {
-                            if (v.get(i12) instanceof pkc) {
-                                M0 = ki6.M0(2131751164, null);
+                            if (v.get(i12) instanceof hnc) {
+                                M0 = fj6.M0(2131751164, null);
                             } else {
-                                if ((v.get(i12) instanceof lkc) || (v.get(i12) instanceof skc)) {
-                                    M0 = ki6.M0(2131751165, null);
+                                if ((v.get(i12) instanceof dnc) || (v.get(i12) instanceof knc)) {
+                                    M0 = fj6.M0(2131751165, null);
                                 }
                                 i12++;
                             }
                         }
                     }
                 }
-                kd6Var.setText(nm.J2(nm.S2(M0, -1, 0, new kg(v, (byte) 0), null), true, nm.M(2.6666667f), nm.M(0.66f)));
+                od6Var.setText(nm.J2(nm.S2(M0, -1, 0, new kg(v, (byte) 0), null), true, nm.M(2.6666667f), nm.M(0.66f)));
                 break;
             case 2:
-                yv7.f(i10).k(4, new Object[0]);
-                nm.i3(new rg((ol7) obj, (byte) 1), 250L);
+                ex7.f(i10).k(4, new Object[0]);
+                nm.i3(new rg((tm7) obj, (byte) 1), 250L);
                 break;
             case 3:
-                gj7.w1(i10).j3(0, ((tub) obj).id, true);
+                mk7.w1(i10).h3(0, ((bxb) obj).id, true);
                 break;
             case 4:
                 ((a20) obj).b.onAudioFocusChange(i10);
                 break;
             case 5:
-                q50 q50Var = (q50) ((v37) obj).c;
-                String str = t7f.a;
-                sz4 sz4Var = ((y94) q50Var).a.C;
-                x94 x94Var = new x94(i10);
-                sz4Var.getClass();
-                evh.q(Looper.myLooper() == ((cpb) sz4Var.c).a.getLooper());
-                sz4Var.a++;
-                sz4Var.m(new j20(sz4Var, x94Var, (byte) 7));
-                sz4Var.t(Integer.valueOf(i10));
+                q50 q50Var = (q50) ((c57) obj).c;
+                String str = lbf.a;
+                tz4 tz4Var = ((z94) q50Var).a.C;
+                y94 y94Var = new y94(i10);
+                tz4Var.getClass();
+                wyh.q(Looper.myLooper() == ((krb) tz4Var.c).a.getLooper());
+                tz4Var.a++;
+                tz4Var.m(new j20(tz4Var, y94Var, (byte) 7));
+                tz4Var.t(Integer.valueOf(i10));
                 break;
             case 6:
                 File file2 = (File) obj;
                 Set set = v80.a;
                 long currentTimeMillis = System.currentTimeMillis();
-                if (y21.a) {
-                    tg4.b("checkKeepMedia start task");
+                if (z21.a) {
+                    ug4.b("checkKeepMedia start task");
                 }
                 ArrayList arrayList = new ArrayList();
                 int i13 = 0;
                 boolean z3 = false;
                 while (i13 < 4) {
-                    if (b6f.h(i13).o()) {
-                        p71 p71Var = b6f.h(i13).getMessagesController().n4;
-                        arrayList.add(p71Var);
-                        if (p71Var.e().size() > 0) {
+                    if (t9f.h(i13).o()) {
+                        q71 q71Var = t9f.h(i13).getMessagesController().n4;
+                        arrayList.add(q71Var);
+                        if (q71Var.e().size() > 0) {
                             z3 = true;
                         }
                     }
@@ -131,12 +131,12 @@ public final /* synthetic */ class xe implements Runnable {
                 boolean z4 = true;
                 long j6 = Long.MAX_VALUE;
                 for (int i14 = 0; i14 < 4; i14++) {
-                    int i15 = fna.q().getInt(emb.j(i14, "keep_media_type_"), p71.b(i14));
+                    int i15 = apa.q().getInt(mob.j(i14, "keep_media_type_"), q71.b(i14));
                     iArr[i14] = i15;
                     if (i15 != 2) {
                         z4 = false;
                     }
-                    long a = p71.a(i15);
+                    long a = q71.a(i15);
                     if (a < j6) {
                         j6 = a;
                     }
@@ -144,7 +144,7 @@ public final /* synthetic */ class xe implements Runnable {
                 if (z3) {
                     z4 = false;
                 }
-                SparseArray h = xt5.z().h();
+                SparseArray h = zt5.z().h();
                 long j7 = 0;
                 int i16 = 0;
                 int i17 = 0;
@@ -163,34 +163,34 @@ public final /* synthetic */ class xe implements Runnable {
                                 if (listFiles != null) {
                                     for (int i19 = 0; i19 < listFiles.length; i19++) {
                                         if (!listFiles[i19].isDirectory() && !set.contains(listFiles[i19].getAbsolutePath())) {
-                                            arrayList2.add(new o71(listFiles[i19]));
+                                            arrayList2.add(new p71(listFiles[i19]));
                                         }
                                     }
                                 }
                                 for (int i20 = 0; i20 < arrayList.size(); i20++) {
-                                    ((p71) arrayList.get(i20)).g(arrayList2);
+                                    ((q71) arrayList.get(i20)).g(arrayList2);
                                 }
                                 int i21 = 0;
                                 while (i21 < arrayList2.size()) {
-                                    o71 o71Var = (o71) arrayList2.get(i21);
-                                    boolean z5 = o71Var.d;
-                                    File file3 = o71Var.a;
+                                    p71 p71Var = (p71) arrayList2.get(i21);
+                                    boolean z5 = p71Var.d;
+                                    File file3 = p71Var.a;
                                     try {
                                         if (z5) {
-                                            j4 = p71.a(iArr[i4]);
+                                            j4 = q71.a(iArr[i4]);
                                             j2 = currentTimeMillis;
                                         } else {
                                             j2 = currentTimeMillis;
-                                            int i22 = o71Var.b;
+                                            int i22 = p71Var.b;
                                             if (i22 == 2) {
                                                 continue;
                                             } else {
                                                 if (i22 >= 0) {
-                                                    j3 = p71.a(i22);
+                                                    j3 = q71.a(i22);
                                                 } else {
-                                                    int i23 = o71Var.c;
+                                                    int i23 = p71Var.c;
                                                     if (i23 >= 0) {
-                                                        j3 = p71.a(iArr[i23]);
+                                                        j3 = q71.a(iArr[i23]);
                                                     } else if (i18 == 0) {
                                                         j3 = j6;
                                                     } else {
@@ -209,13 +209,13 @@ public final /* synthetic */ class xe implements Runnable {
                                         long lastUsageFileTime = Utilities.getLastUsageFileTime(file3.getAbsolutePath());
                                         if (lastUsageFileTime > 316000000 && lastUsageFileTime < j5 && !set.contains(file3.getPath())) {
                                             try {
-                                                if (y21.a) {
+                                                if (z21.a) {
                                                     i17++;
                                                     j7 += file3.length();
                                                 }
                                                 file3.delete();
                                             } catch (Exception e) {
-                                                tg4.g(e, true);
+                                                ug4.g(e, true);
                                             }
                                         }
                                         i21++;
@@ -223,7 +223,7 @@ public final /* synthetic */ class xe implements Runnable {
                                     } catch (Throwable th) {
                                         th = th;
                                         i5 = 1;
-                                        tg4.g(th, true);
+                                        ug4.g(th, true);
                                         i16++;
                                         i9 = i5;
                                         i7 = i4;
@@ -238,7 +238,7 @@ public final /* synthetic */ class xe implements Runnable {
                                 th = th2;
                                 j2 = currentTimeMillis;
                                 i5 = 1;
-                                tg4.g(th, true);
+                                ug4.g(th, true);
                                 i16++;
                                 i9 = i5;
                                 i7 = i4;
@@ -258,7 +258,7 @@ public final /* synthetic */ class xe implements Runnable {
                 }
                 long j8 = currentTimeMillis;
                 int i24 = i9;
-                int i25 = fna.q().getInt("cache_limit", ConnectionsManager.DEFAULT_DATACENTER_ID);
+                int i25 = apa.q().getInt("cache_limit", ConnectionsManager.DEFAULT_DATACENTER_ID);
                 if (i25 != Integer.MAX_VALUE) {
                     long j9 = i25 == i24 ? 314572800L : (i25 << 20) * 1000;
                     long j10 = 0;
@@ -271,7 +271,7 @@ public final /* synthetic */ class xe implements Runnable {
                             v80.a((File) h.valueAt(i27), arrayList3);
                         }
                         for (int i28 = 0; i28 < arrayList.size(); i28++) {
-                            ((p71) arrayList.get(i28)).g(arrayList3);
+                            ((q71) arrayList.get(i28)).g(arrayList3);
                         }
                         Collections.sort(arrayList3, new ua((byte) 4));
                         j = 0;
@@ -310,12 +310,12 @@ public final /* synthetic */ class xe implements Runnable {
                             try {
                                 Utilities.clearDir(file.getAbsolutePath(), 0, i10 - 86400, false);
                             } catch (Throwable th4) {
-                                tg4.g(th4, true);
+                                ug4.g(th4, true);
                             }
                         }
-                        gj7.g1().edit().putInt("lastKeepMediaCheckTime", fna.F).apply();
-                        if (!y21.a) {
-                            tg4.b("checkKeepMedia task end time " + (System.currentTimeMillis() - j8) + " auto deleted info: files " + i + " size " + nm.j0(j7, false, false) + "   deleted by size limit info: files " + i3 + " size " + nm.j0(j, false, false) + " unknownTimeFiles " + i2);
+                        mk7.g1().edit().putInt("lastKeepMediaCheckTime", apa.F).apply();
+                        if (!z21.a) {
+                            ug4.b("checkKeepMedia task end time " + (System.currentTimeMillis() - j8) + " auto deleted info: files " + i + " size " + nm.j0(j7, false, false) + "   deleted by size limit info: files " + i3 + " size " + nm.j0(j, false, false) + " unknownTimeFiles " + i2);
                             break;
                         }
                     }
@@ -327,12 +327,12 @@ public final /* synthetic */ class xe implements Runnable {
                 file = new File(file2, "acache");
                 if (file.exists()) {
                 }
-                gj7.g1().edit().putInt("lastKeepMediaCheckTime", fna.F).apply();
-                if (!y21.a) {
+                mk7.g1().edit().putInt("lastKeepMediaCheckTime", apa.F).apply();
+                if (!z21.a) {
                 }
                 break;
             case 7:
-                ((y80) ((i75) obj).b).i0(i10, true);
+                ((y80) ((j75) obj).b).i0(i10, true);
                 break;
             case 8:
                 ((c90) obj).F(i10);
@@ -340,9 +340,9 @@ public final /* synthetic */ class xe implements Runnable {
             case 9:
                 if0 if0Var = (if0) obj;
                 if (if0Var.b) {
-                    d8f d8fVar = if0Var.d;
-                    if (d8fVar != null) {
-                        d8fVar.a(Boolean.valueOf(i10 < 300));
+                    ubf ubfVar = if0Var.d;
+                    if (ubfVar != null) {
+                        ubfVar.a(Boolean.valueOf(i10 < 300));
                         try {
                             if0Var.a.performHapticFeedback(3);
                         } catch (Exception unused2) {
@@ -359,7 +359,7 @@ public final /* synthetic */ class xe implements Runnable {
                 ze zeVar2 = zeVarArr[0];
                 if (zeVar2 != null) {
                     try {
-                        zeVar2.setOnCancelListener(new b21(i10, z ? 1 : 0));
+                        zeVar2.setOnCancelListener(new c21(i10, z ? 1 : 0));
                         zeVarArr[0].show();
                         break;
                     } catch (Exception unused3) {
@@ -368,97 +368,97 @@ public final /* synthetic */ class xe implements Runnable {
                 }
                 break;
             case 11:
-                id1 id1Var = (id1) obj;
-                ym5 ym5Var = id1Var.g1;
-                if (id1Var.e1 != i10) {
-                    id1Var.setTimer(i10);
-                    d8f d8fVar2 = id1Var.u1;
-                    if (d8fVar2 != null) {
-                        d8fVar2.a(Integer.valueOf(i10));
+                jd1 jd1Var = (jd1) obj;
+                an5 an5Var = jd1Var.g1;
+                if (jd1Var.e1 != i10) {
+                    jd1Var.setTimer(i10);
+                    ubf ubfVar2 = jd1Var.u1;
+                    if (ubfVar2 != null) {
+                        ubfVar2.a(Integer.valueOf(i10));
                     }
                     if (i10 == 0) {
-                        X2 = ki6.M0(id1Var.t1 ? 2131743575 : 2131743580, null);
-                        ym5Var.h = id1Var.getMeasuredWidth();
-                        ym5Var.r(false);
-                        ym5Var.o(13.0f, 4.0f, 10.0f, 4.0f);
-                        ym5Var.i0 = nm.M(0.0f);
-                        ym5Var.h0 = -nm.M(1.0f);
+                        X2 = fj6.M0(jd1Var.t1 ? 2131743541 : 2131743546, null);
+                        an5Var.h = jd1Var.getMeasuredWidth();
+                        an5Var.r(false);
+                        an5Var.o(13.0f, 4.0f, 10.0f, 4.0f);
+                        an5Var.i0 = nm.M(0.0f);
+                        an5Var.h0 = -nm.M(1.0f);
                     } else if (i10 == Integer.MAX_VALUE) {
-                        X2 = ki6.M0(id1Var.t1 ? 2131743574 : 2131743579, null);
-                        ym5Var.h = id1Var.getMeasuredWidth();
-                        ym5Var.r(false);
-                        ym5Var.o(13.0f, 4.0f, 10.0f, 4.0f);
-                        ym5Var.i0 = nm.M(0.0f);
-                        ym5Var.h0 = -nm.M(1.0f);
+                        X2 = fj6.M0(jd1Var.t1 ? 2131743540 : 2131743545, null);
+                        an5Var.h = jd1Var.getMeasuredWidth();
+                        an5Var.r(false);
+                        an5Var.o(13.0f, 4.0f, 10.0f, 4.0f);
+                        an5Var.i0 = nm.M(0.0f);
+                        an5Var.h0 = -nm.M(1.0f);
                     } else if (i10 > 0) {
-                        X2 = nm.X2(ki6.G(i10, id1Var.t1 ? "TimerPeriodVideoSetSeconds" : "TimerPeriodPhotoSetSeconds", new Object[0]));
-                        ym5Var.r(true);
-                        ym5Var.h = ym5.a(X2, ym5Var.getTextPaint());
-                        ym5Var.o(12.0f, 7.0f, 11.0f, 7.0f);
-                        ym5Var.i0 = nm.M(2.0f);
-                        ym5Var.h0 = 0.0f;
+                        X2 = nm.X2(fj6.G(i10, jd1Var.t1 ? "TimerPeriodVideoSetSeconds" : "TimerPeriodPhotoSetSeconds", new Object[0]));
+                        an5Var.r(true);
+                        an5Var.h = an5.a(X2, an5Var.getTextPaint());
+                        an5Var.o(12.0f, 7.0f, 11.0f, 7.0f);
+                        an5Var.i0 = nm.M(2.0f);
+                        an5Var.h0 = 0.0f;
                     }
-                    ym5Var.setTranslationY(((-Math.min(nm.M(34.0f), id1Var.getEditTextHeight())) - nm.M(14.0f)) * (id1Var instanceof zj8 ? -1.0f : 1.0f));
-                    ym5Var.v(X2);
-                    pa9 pa9Var = new pa9(i10 > 0 ? R.raw.fire_on : R.raw.fire_off, nm.M(34.0f), nm.M(34.0f));
-                    pa9Var.start();
-                    ym5Var.n(pa9Var);
-                    ym5Var.y();
-                    id1Var.r1 = false;
-                    nm.r(id1Var.s1);
-                    id1Var.invalidate();
+                    an5Var.setTranslationY(((-Math.min(nm.M(34.0f), jd1Var.getEditTextHeight())) - nm.M(14.0f)) * (jd1Var instanceof rl8 ? -1.0f : 1.0f));
+                    an5Var.v(X2);
+                    ic9 ic9Var = new ic9(i10 > 0 ? R.raw.fire_on : R.raw.fire_off, nm.M(34.0f), nm.M(34.0f));
+                    ic9Var.start();
+                    an5Var.n(ic9Var);
+                    an5Var.y();
+                    jd1Var.r1 = false;
+                    nm.r(jd1Var.s1);
+                    jd1Var.invalidate();
                     break;
                 }
                 break;
             case 12:
-                ((kd1) obj).a(Integer.valueOf(i10));
+                ((ld1) obj).a(Integer.valueOf(i10));
                 break;
             case 13:
-                ((kd1) obj).a(Integer.valueOf(i10));
+                ((ld1) obj).a(Integer.valueOf(i10));
                 break;
             case 14:
-                ((tk1) obj).f.c(i10);
+                ((uk1) obj).f.c(i10);
                 break;
             case 15:
-                yv1 yv1Var = ((kr1) obj).g;
+                yv1 yv1Var = ((mr1) obj).g;
                 if (yv1Var.Gc == i10) {
                     yv1Var.sb();
                     break;
                 }
                 break;
             case 16:
-                yv1 yv1Var2 = ((lr1) obj).g;
+                yv1 yv1Var2 = ((nr1) obj).g;
                 if (yv1Var2.Gc == i10) {
                     yv1Var2.sb();
                     break;
                 }
                 break;
             case 17:
-                ((rr1) obj).a.l(this.b, 0, true, 0, true, 0);
+                ((tr1) obj).a.l(this.b, 0, true, 0, true, 0);
                 break;
             case 18:
-                yv1 yv1Var3 = ((kr1) obj).g;
+                yv1 yv1Var3 = ((mr1) obj).g;
                 if (yv1Var3.Gc == i10) {
                     yv1Var3.sb();
                     break;
                 }
                 break;
             case 19:
-                yv1 yv1Var4 = ((lr1) obj).g;
+                yv1 yv1Var4 = ((nr1) obj).g;
                 if (yv1Var4.Gc == i10) {
                     yv1Var4.sb();
                     break;
                 }
                 break;
             case 20:
-                yv1 yv1Var5 = ((lr1) obj).g;
+                yv1 yv1Var5 = ((nr1) obj).g;
                 if (yv1Var5.Gc == i10) {
                     yv1Var5.sb();
                     break;
                 }
                 break;
             case 21:
-                yv1 yv1Var6 = ((pu1) obj).s0;
+                yv1 yv1Var6 = ((qu1) obj).s0;
                 yv1Var6.G0.g1(i10, yv1Var6.T4);
                 break;
             case 22:
@@ -466,67 +466,67 @@ public final /* synthetic */ class xe implements Runnable {
                 ConnectionsManager.getInstance(i6).cancelRequest(i10, true);
                 break;
             case 23:
-                ((rkf) obj).a(Integer.valueOf(i10));
+                ((lof) obj).a(Integer.valueOf(i10));
                 break;
             case 24:
-                ((rkf) obj).a(Integer.valueOf(i10));
+                ((lof) obj).a(Integer.valueOf(i10));
                 break;
             case 25:
-                xe4 xe4Var = (xe4) obj;
-                String i30 = ue4.i(i10);
+                ye4 ye4Var = (ye4) obj;
+                String i30 = ve4.i(i10);
                 if (i30 != null) {
-                    ue4.e.postRunnable(new oe4(i30, xe4Var, z2 ? 1 : 0));
+                    ve4.e.postRunnable(new pe4(i30, ye4Var, z2 ? 1 : 0));
                     break;
                 }
                 break;
             case 26:
-                n72 n72Var = (n72) obj;
-                UndoView undoView = n72Var.T.Q;
-                if (i10 == n72Var.S && undoView.isShown()) {
+                o72 o72Var = (o72) obj;
+                UndoView undoView = o72Var.T.Q;
+                if (i10 == o72Var.S && undoView.isShown()) {
                     undoView.d(1, true);
                     break;
                 }
                 break;
             case 27:
-                pp6 pp6Var = (pp6) obj;
-                pp6Var.getClass();
+                kq6 kq6Var = (kq6) obj;
+                kq6Var.getClass();
                 try {
-                    ((cs1) pp6Var.b).scrollBy(0, i10);
+                    ((es1) kq6Var.b).scrollBy(0, i10);
                     break;
                 } catch (Throwable th5) {
-                    tg4.g(th5, true);
+                    ug4.g(th5, true);
                     return;
                 }
             case 28:
-                od2 od2Var = ((yc2) obj).a;
-                int i31 = od2Var.T5;
+                pd2 pd2Var = ((zc2) obj).a;
+                int i31 = pd2Var.T5;
                 if (i10 == i31) {
-                    sq0 sq0Var = (sq0) od2Var.O5.get(i31);
+                    sq0 sq0Var = (sq0) pd2Var.O5.get(i31);
                     if (sq0Var != null) {
-                        wu9 wu9Var = sq0Var.s;
-                        if (wu9Var != null) {
-                            wu9Var.setState(StateSet.NOTHING);
+                        qw9 qw9Var = sq0Var.s;
+                        if (qw9Var != null) {
+                            qw9Var.setState(StateSet.NOTHING);
                         }
                         sq0Var.c(false);
-                        if (!od2Var.W5.r1) {
+                        if (!pd2Var.W5.r1) {
                             if (sq0Var.j != null) {
-                                od2Var.m();
+                                pd2Var.m();
                             } else if (sq0Var.i != null) {
-                                od2Var.m();
-                                hd2 hd2Var = od2Var.rb;
-                                if (hd2Var != null) {
-                                    hd2Var.k0(od2Var, sq0Var.i);
+                                pd2Var.m();
+                                id2 id2Var = pd2Var.Eb;
+                                if (id2Var != null) {
+                                    id2Var.j0(pd2Var, sq0Var.i);
                                 }
                             }
                         }
                     }
-                    od2Var.T5 = -1;
-                    od2Var.z2();
+                    pd2Var.T5 = -1;
+                    pd2Var.B2();
                     break;
                 }
                 break;
             default:
-                ConnectionsManager.lambda$onUpdateConfig$18(i10, (oxb) obj);
+                ConnectionsManager.lambda$onUpdateConfig$18(i10, (wzb) obj);
                 break;
         }
     }

@@ -1,35 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.graphics.Bitmap;
+import android.graphics.NinePatch;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class r65 {
-    public byte a;
-    public final int[] b = new int[8];
-    public float c;
-    public float d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
+    public final NinePatch a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
 
-    public static long b(int i, long j) {
-        return (j ^ i) * 1099511628211L;
-    }
-
-    public final long a() {
-        long b = b(this.a, -3750763034362895579L);
-        for (int i : this.b) {
-            b = b(i, b);
-        }
-        return b(this.q, b(this.p, b(this.o, b(this.n, b(this.m, b(this.l, b(this.k ? -1 : this.i, b(this.j ? -1 : this.h, b(Float.floatToIntBits(this.d), b(Float.floatToIntBits(this.c), b))))))))));
+    public r65(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
+        this.a = ninePatch;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
     }
 }

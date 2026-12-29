@@ -5,7 +5,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class pf0 {
     public static ExecutorService a;
@@ -26,8 +26,8 @@ public abstract class pf0 {
         synchronized (pf0.class) {
             executorService = a;
             if (executorService == null) {
-                String str = t7f.a;
-                executorService = Executors.newSingleThreadExecutor(new nt2("ExoPlayer:BackgroundExecutor", (byte) 1));
+                String str = lbf.a;
+                executorService = Executors.newSingleThreadExecutor(new ot2("ExoPlayer:BackgroundExecutor", (byte) 1));
                 a = executorService;
             }
         }

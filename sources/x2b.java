@@ -1,34 +1,55 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class x2b extends AnimatorListenerAdapter {
-    public final /* synthetic */ y2b a;
+public final class x2b extends ClickableSpan {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ ule d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ String h;
 
-    public x2b(y2b y2bVar) {
-        this.a = y2bVar;
+    public x2b(boolean[] zArr, int i, Context context, ule uleVar, long j, String str, String str2) {
+        this.a = zArr;
+        this.b = i;
+        this.c = context;
+        this.d = uleVar;
+        this.e = j;
+        this.f = str;
+        this.h = str2;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        y2b y2bVar = this.a;
-        zya zyaVar = y2bVar.t0;
-        y2bVar.D0 = y2bVar.C0;
-        y2bVar.d(y2bVar.f0);
-        tpc[] tpcVarArr = y2bVar.e;
-        int i = 2 - y2bVar.C0;
-        tpcVarArr[i] = (tpc) y2bVar.h0.f;
-        s7b.m1(y2bVar.d[i].getImageReceiver(), tpcVarArr[2 - y2bVar.C0].document, yv7.p2);
-        xpc xpcVar = (xpc) y2bVar.i0.f;
-        if (xpcVar != null) {
-            cn l = cn.l(b6f.w0, 7, xpcVar.document);
-            l.m = true;
-            l.t();
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
-        nm.r(zyaVar);
-        nm.i3(zyaVar, 2500L);
+        zArr[0] = true;
+        int i = this.b;
+        e eVar = new e(zArr, i, this.c, this.d, (byte) 9);
+        long j = this.e;
+        String str = this.f;
+        if (j != 0) {
+            eVar.a(Long.valueOf(j), str);
+            return;
+        }
+        m9e m9eVar = new m9e();
+        m9eVar.slug = this.h.concat("-1");
+        ConnectionsManager.getInstance(i).sendRequest(m9eVar, new sua(eVar, str, (byte) 5));
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
+        textPaint.setUnderlineText(false);
     }
 }

@@ -5,7 +5,7 @@ import android.app.Application;
 import android.os.Bundle;
 import android.util.Log;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class p9 implements Application.ActivityLifecycleCallbacks {
     public Object a;
@@ -37,7 +37,7 @@ public final class p9 implements Application.ActivityLifecycleCallbacks {
         try {
             Object obj2 = q9.c.get(activity);
             if (obj2 == obj && activity.hashCode() == this.c) {
-                q9.g.postAtFrontOfQueue(new zng(q9.b.get(activity), obj2, (byte) 2));
+                q9.g.postAtFrontOfQueue(new trg(q9.b.get(activity), obj2, (byte) 2));
                 this.f = true;
                 this.a = null;
             }

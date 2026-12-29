@@ -2,32 +2,33 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class wtc extends zsc {
-    public TLRPC.TL_chatBannedRights default_banned_rights;
-    public cic peer;
-    public int version;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class wtc extends TLObject {
+    public double current;
+    public double previous;
+
+    public static wtc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (wtc) TLObject.TLdeserialize("statsAbsValueAndPrev", -884757282 != i ? null : new wtc(), inputSerializedData, i, z);
+    }
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateChatDefaultBannedRights";
+        return "statsAbsValueAndPrev";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.default_banned_rights = TLRPC.TL_chatBannedRights.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.version = inputSerializedData.readInt32(z);
+        this.current = inputSerializedData.readDouble(z);
+        this.previous = inputSerializedData.readDouble(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1421875280);
-        this.peer.serializeToStream(outputSerializedData);
-        this.default_banned_rights.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.version);
+        outputSerializedData.writeInt32(-884757282);
+        outputSerializedData.writeDouble(this.current);
+        outputSerializedData.writeDouble(this.previous);
     }
 }

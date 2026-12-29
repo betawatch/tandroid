@@ -1,52 +1,19 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class yxh {
-    public static String a(String str, Object... objArr) {
-        int indexOf;
-        String sb;
-        String valueOf = String.valueOf(str);
-        int i = 0;
-        for (int i2 = 0; i2 < objArr.length; i2++) {
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = vs8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
-        }
-        StringBuilder sb2 = new StringBuilder(valueOf.length() + (objArr.length << 4));
-        int i3 = 0;
-        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i3)) != -1) {
-            sb2.append((CharSequence) valueOf, i3, indexOf);
-            sb2.append(objArr[i]);
-            i3 = indexOf + 2;
-            i++;
-        }
-        sb2.append((CharSequence) valueOf, i3, valueOf.length());
-        if (i < objArr.length) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
-        }
-        return sb2.toString();
+public final class yxh extends rsh {
+    public final byte[] c;
+
+    public yxh(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
+    }
+
+    @Override // rsh
+    public final byte[] T() {
+        return this.c;
     }
 }

@@ -1,28 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class fof implements Runnable {
+public final class fof extends CharacterStyle implements UpdateAppearance {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ iof b;
 
-    public /* synthetic */ fof(iof iofVar, byte b) {
-        this.a = b;
-        this.b = iofVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        iof iofVar = this.b;
-        switch (b) {
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
             case 0:
-                iofVar.performClick();
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(iof.S3);
+                textPaint.setAlpha((int) (alpha * 1.0f));
                 break;
             default:
-                iofVar.h.invalidate();
-                iofVar.n.invalidate();
-                iofVar.e.invalidate();
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(vof.e2);
+                textPaint.setAlpha(alpha2 / 2);
+                textPaint.clearShadowLayer();
                 break;
         }
     }

@@ -1,26 +1,34 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class mhf implements Continuation, dye, zgi {
-    public static final /* synthetic */ mhf a = new mhf();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mhf implements NativeLifecycleLock.NativePointerRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoTrack b;
+    public final /* synthetic */ VideoSink c;
 
-    @Override // dye
-    public final Object apply(Object obj) {
-        return ((vqh) obj).a();
+    public /* synthetic */ mhf(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final /* synthetic */ Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new pl2(intent);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                videoTrack.lambda$removeSink$1(videoSink, j);
+                break;
+            default:
+                videoTrack.lambda$addSink$0(videoSink, j);
+                break;
         }
-        return null;
     }
 }

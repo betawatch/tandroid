@@ -1,158 +1,1416 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.graphics.Rect;
-import android.view.View;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.provider.MediaStore;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.RLottieNative;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class fib extends ahb {
-    public final id9 M;
-    public final eib N;
-    public final ec9 O;
-    public final ImageReceiver P;
-    public final sn Q;
-    public final uo R;
-    public boolean S;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class fib {
+    public String A;
+    public int A0;
+    public String B;
+    public int B0;
+    public long C;
+    public CharSequence C0;
+    public long D;
+    public float E;
+    public vjb E0;
+    public long H;
+    public boolean H0;
+    public long I;
+    public long J;
+    public long J0;
+    public boolean K;
+    public File L;
+    public TLRPC.InputMedia L0;
+    public boolean M;
+    public Bitmap M0;
+    public String N;
+    public File N0;
+    public Bitmap O;
+    public File O0;
+    public File P0;
+    public int Q;
+    public File Q0;
+    public int R;
+    public File R0;
+    public vm2 S;
+    public ArrayList T;
+    public ArrayList T0;
+    public ArrayList U0;
+    public ArrayList V0;
+    public File W0;
+    public long X;
+    public File X0;
+    public boolean Y;
+    public File Y0;
+    public float Z;
+    public File Z0;
+    public dw6 a1;
+    public long b;
+    public boolean b0;
+    public Bitmap b1;
+    public boolean c;
+    public TLRPC.Document c0;
+    public boolean c1;
+    public long d;
+    public wy6 d0;
+    public eib d1;
+    public long e;
+    public int f;
+    public boolean f0;
+    public boolean g;
+    public Bitmap g0;
+    public boolean h;
+    public long h0;
+    public boolean j;
+    public boolean k;
+    public int k0;
+    public boolean l;
+    public int l0;
+    public ArrayList m;
+    public tv6 m0;
+    public boolean n;
+    public boolean o;
+    public File o0;
+    public SpannableStringBuilder p;
+    public String p0;
+    public ukc q;
+    public long q0;
+    public int r;
+    public long r0;
+    public String s;
+    public float s0;
+    public TLRPC.MessageMedia t;
+    public boolean u;
+    public ArrayList v;
+    public g8c v0;
+    public boolean w;
+    public HashSet w0;
+    public TLRPC.TL_error x;
+    public Drawable x0;
+    public String y;
+    public y5c z;
+    public final int a = t9f.w0;
+    public double i = -1.0d;
+    public float F = 1.0f;
+    public float G = 1.0f;
+    public float P = 1.0f;
+    public boolean U = false;
+    public float V = 0.0f;
+    public float W = 1.0f;
+    public float a0 = 1.0f;
+    public long e0 = -1;
+    public int i0 = 720;
+    public int j0 = 1280;
+    public final Matrix n0 = new Matrix();
+    public float t0 = 1.0f;
+    public float u0 = 1.0f;
+    public boolean y0 = yle.I.o();
+    public long z0 = Long.MIN_VALUE;
+    public boolean D0 = true;
+    public final ArrayList F0 = new ArrayList();
+    public boolean G0 = true;
+    public int I0 = 86400;
+    public String K0 = "";
+    public long S0 = 5000;
+    public int e1 = 0;
 
-    public fib(Context context, chb chbVar, ebc ebcVar, rz3 rz3Var) {
-        super(context, chbVar, ebcVar);
-        dqb dqbVar;
-        ArrayList arrayList;
-        eib eibVar = new eib(this);
-        this.N = eibVar;
-        ec9 ec9Var = new ec9(this);
-        this.O = ec9Var;
-        this.P = new ImageReceiver(this);
-        this.Q = new sn(this);
-        this.R = new uo(false, false, false);
-        id9 e = id9.e(ebcVar.reaction);
-        this.M = e;
-        if (ebcVar.flipped) {
-            eibVar.b(true, false);
+    public static void B(BitmapFactory.Options options, int i) {
+        Runtime runtime = Runtime.getRuntime();
+        long maxMemory = runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory());
+        int i2 = options.outWidth;
+        int i3 = options.outHeight;
+        if (((i2 * i3) << 3) > maxMemory || Math.max(i2, i3) > 4200 || apa.o() <= 0) {
+            options.inScaled = true;
+            options.inDensity = options.outWidth;
+            options.inTargetDensity = i;
         }
-        eibVar.c(getScaleX());
-        ec9Var.e(e);
-        rz3Var.getClass();
-        String str = e.f;
-        str = str == null ? xa7.V(cn.e(rz3Var.b, e.g)) : str;
-        if (str != null && (arrayList = (ArrayList) rz3Var.e.get(str)) != null && !arrayList.isEmpty()) {
-            int min = Math.min(1, arrayList.size());
-            for (int i = 0; i < min; i++) {
-                rz3Var.m((TLRPC.Document) arrayList.get(i));
+    }
+
+    public static Boolean C(dc7 dc7Var) {
+        ukc ukcVar;
+        if (dc7Var != null) {
+            int i = dc7Var.K1;
+            TLRPC.Message message = dc7Var.k;
+            if (message != null) {
+                bxb O0 = mk7.w1(i).O0(Long.valueOf(-gj3.n(message.peer_id)));
+                if ((O0 == null || !O0.noforwards) && qe2.V(O0)) {
+                    return Boolean.FALSE;
+                }
+                zhc zhcVar = dc7Var.k.fwd_from;
+                if (zhcVar != null && (ukcVar = zhcVar.from_id) != null && (zhcVar.flags & 4) != 0) {
+                    long n = gj3.n(ukcVar);
+                    bxb O02 = mk7.w1(i).O0(Long.valueOf(-n));
+                    if (n < 0 && ((O02 == null || !O02.noforwards) && qe2.V(O02))) {
+                        return Boolean.TRUE;
+                    }
+                }
+                return null;
             }
         }
-        if (this.M.f != null && (dqbVar = (dqb) sy6.e0(b6f.w0).r.get(this.M.f)) != null) {
-            this.P.b0(yt5.b(dqbVar.center_icon), "40_40_lastreactframe", null, "webp", dqbVar, 1);
-        }
-        uo uoVar = this.R;
-        uoVar.b = 17;
-        uoVar.x(nm.r1("fonts/rcondensedbold.ttf"));
-        this.R.w(nm.M(18.0f));
-        this.R.N = nm.q.x;
-        if (ebcVar.dark) {
-            this.N.a();
-            this.R.u(-1);
-        }
+        return null;
     }
 
-    @Override // ahb
-    public final void a(Canvas canvas) {
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        eib eibVar = this.N;
-        eibVar.setBounds(0, 0, measuredWidth, measuredHeight);
-        eibVar.draw(canvas);
-        float measuredWidth2 = ((int) (getMeasuredWidth() * 0.61f)) / 2.0f;
-        float centerX = eibVar.getBounds().centerX() - measuredWidth2;
-        float centerY = eibVar.getBounds().centerY() - measuredWidth2;
-        float centerX2 = eibVar.getBounds().centerX() + measuredWidth2;
-        float centerY2 = eibVar.getBounds().centerY() + measuredWidth2;
-        float height = (eibVar.getBounds().height() * 0.427f) + eibVar.getBounds().top;
-        float f = height - measuredWidth2;
-        float f2 = height + measuredWidth2;
-        float f3 = this.Q.f(false, this.S ? 1.0f : 0.0f);
-        Rect rect = nm.Q;
-        rect.set((int) centerX, (int) nm.V1(centerY, f, f3), (int) centerX2, (int) nm.V1(centerY2, f2, f3));
-        int i = eibVar.a == 1 ? -1 : -16777216;
-        ec9 ec9Var = this.O;
-        ec9Var.d(i);
-        ec9Var.c(rect);
-        ec9Var.a(canvas);
-        float height2 = (eibVar.getBounds().height() * 0.839f) + eibVar.getBounds().top;
-        uo uoVar = this.R;
-        uoVar.setBounds(eibVar.getBounds().left, (int) (height2 - nm.M(10.0f)), eibVar.getBounds().right, (int) (nm.M(10.0f) + height2));
-        canvas.save();
-        canvas.scale(f3, f3, eibVar.getBounds().centerX(), height2);
-        uoVar.draw(canvas);
-        canvas.restore();
+    public static fib a(vm2 vm2Var, ArrayList arrayList) {
+        fib fibVar = new fib();
+        fibVar.S = vm2Var;
+        fibVar.T = arrayList;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            fib fibVar2 = (fib) obj;
+            if (fibVar2.K) {
+                fibVar.K = true;
+                fibVar2.V = 0.0f;
+                fibVar2.W = Math.min(1.0f, 59000.0f / fibVar2.h0);
+            }
+        }
+        if (fibVar.K) {
+            fibVar.k0 = 720;
+            fibVar.l0 = 1280;
+            fibVar.i0 = 720;
+            fibVar.j0 = 1280;
+        } else {
+            fibVar.k0 = 1080;
+            fibVar.l0 = 1920;
+            fibVar.i0 = 1080;
+            fibVar.j0 = 1920;
+        }
+        fibVar.z();
+        return fibVar;
     }
 
-    public final void c(dsc dscVar, boolean z) {
-        sn snVar = this.Q;
-        if (dscVar != null) {
-            for (int i = 0; i < dscVar.reactions.size(); i++) {
-                if (ld9.c(dscVar.reactions.get(i).reaction, this.M)) {
-                    boolean z2 = z && this.S;
-                    this.S = dscVar.reactions.get(i).count > 0;
-                    this.R.t(nm.p0(dscVar.reactions.get(i).count, 0), z2, true);
-                    if (z) {
-                        return;
+    public static int d(BitmapFactory.Options options, int i, int i2) {
+        double min = (options.outHeight > i2 || options.outWidth > i) ? Math.min((int) Math.ceil(r0 / i2), (int) Math.ceil(r6 / i)) : 1;
+        return Math.max(1, (int) Math.pow(min, Math.floor(Math.log(min) / 0.6931471805599453d)));
+    }
+
+    public static void j(Canvas canvas, Drawable drawable, int i, int i2) {
+        if (drawable == null) {
+            return;
+        }
+        Rect rect = new Rect(drawable.getBounds());
+        Drawable.Callback callback = drawable.getCallback();
+        drawable.setCallback(null);
+        if (drawable instanceof BitmapDrawable) {
+            BitmapDrawable bitmapDrawable = (BitmapDrawable) drawable;
+            float width = bitmapDrawable.getBitmap().getWidth();
+            float height = bitmapDrawable.getBitmap().getHeight();
+            float max = Math.max(i / width, i2 / height);
+            drawable.setBounds(0, 0, (int) (width * max), (int) (height * max));
+            drawable.draw(canvas);
+        } else {
+            drawable.setBounds(0, 0, i, i2);
+            drawable.draw(canvas);
+        }
+        drawable.setBounds(rect);
+        drawable.setCallback(callback);
+    }
+
+    public static String k(File file) {
+        String path;
+        int lastIndexOf;
+        if (file == null || (lastIndexOf = (path = file.getPath()).lastIndexOf(46)) <= 0) {
+            return null;
+        }
+        return path.substring(lastIndexOf + 1);
+    }
+
+    public static fib l(bw6 bw6Var) {
+        int i;
+        fib fibVar = new fib();
+        fibVar.L = new File(bw6Var.I);
+        fibVar.Q = bw6Var.J;
+        fibVar.R = bw6Var.K;
+        fibVar.K = !bw6Var.d() && bw6Var.b;
+        fibVar.N = bw6Var.c;
+        long j = bw6Var.E * 1000;
+        fibVar.h0 = j;
+        fibVar.Z = 0.0f;
+        fibVar.a0 = Math.min(1.0f, 59000.0f / j);
+        if (fibVar.K && fibVar.N == null) {
+            fibVar.N = "vthumb://" + bw6Var.C;
+        }
+        fibVar.A0 = bw6Var.T;
+        fibVar.B0 = bw6Var.U;
+        fibVar.h(fibVar.L.getAbsolutePath());
+        int i2 = bw6Var.F;
+        if (i2 > 0 && (i = bw6Var.G) > 0) {
+            fibVar.k0 = i2;
+            fibVar.l0 = i;
+        }
+        fibVar.z();
+        return fibVar;
+    }
+
+    public static fib m(File file, int i) {
+        fib fibVar = new fib();
+        fibVar.L = file;
+        fibVar.M = true;
+        fibVar.Q = i;
+        fibVar.R = 0;
+        fibVar.K = false;
+        if (file != null) {
+            fibVar.h(file.getAbsolutePath());
+        }
+        fibVar.z();
+        return fibVar;
+    }
+
+    public static fib n(File file, TL_stories.StoryItem storyItem) {
+        fib fibVar = new fib();
+        fibVar.g = true;
+        fibVar.f = storyItem.id;
+        fibVar.L = file;
+        fibVar.M = false;
+        fibVar.k0 = 720;
+        fibVar.l0 = 1280;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        boolean z = messageMedia instanceof TLRPC.TL_messageMediaPhoto;
+        int i = fibVar.a;
+        if (z) {
+            fibVar.K = false;
+            if (file != null) {
+                fibVar.h(file.getAbsolutePath());
+            }
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaDocument) {
+            fibVar.K = true;
+            TLRPC.Document document = messageMedia.document;
+            if (document != null && document.attributes != null) {
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= storyItem.media.document.attributes.size()) {
+                        break;
                     }
-                    snVar.f(true, this.S ? 1.0f : 0.0f);
-                    return;
+                    u0c u0cVar = storyItem.media.document.attributes.get(i2);
+                    if (u0cVar instanceof b1c) {
+                        fibVar.k0 = u0cVar.w;
+                        fibVar.l0 = u0cVar.h;
+                        fibVar.i = u0cVar.duration;
+                        break;
+                    }
+                    i2++;
+                }
+            }
+            TLRPC.Document document2 = storyItem.media.document;
+            if (document2 != null) {
+                String str = storyItem.firstFramePath;
+                if (str != null) {
+                    fibVar.N = str;
+                } else if (document2.thumbs != null) {
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= storyItem.media.document.thumbs.size()) {
+                            break;
+                        }
+                        TLRPC.PhotoSize photoSize = storyItem.media.document.thumbs.get(i3);
+                        if (photoSize instanceof TLRPC.TL_photoStrippedSize) {
+                            fibVar.O = zt5.B(null, photoSize.bytes);
+                            break;
+                        }
+                        pg4.I(i);
+                        File M = pg4.M(photoSize, null, true, true);
+                        if (M != null && M.exists()) {
+                            fibVar.N = M.getAbsolutePath();
+                            break;
+                        }
+                        i3++;
+                    }
                 }
             }
         }
-        this.S = false;
-        invalidate();
-        if (z) {
+        ArrayList arrayList = fibVar.F0;
+        arrayList.clear();
+        ArrayList<cnc> arrayList2 = storyItem.privacy;
+        mk7 w1 = mk7.w1(i);
+        ArrayList arrayList3 = new ArrayList();
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            cnc cncVar = arrayList2.get(i4);
+            if (cncVar != null) {
+                if (cncVar instanceof dnc) {
+                    arrayList3.add(new z8c());
+                } else if (cncVar instanceof gnc) {
+                    arrayList3.add(new c9c());
+                } else if (cncVar instanceof hnc) {
+                    arrayList3.add(new d9c());
+                } else if (cncVar instanceof onc) {
+                    onc oncVar = (onc) cncVar;
+                    g9c g9cVar = new g9c();
+                    for (int i5 = 0; i5 < oncVar.users.size(); i5++) {
+                        Long l = oncVar.users.get(i5);
+                        l.getClass();
+                        sbc u1 = w1.u1(w1.b2(l));
+                        if (!(u1 instanceof ubc)) {
+                            g9cVar.users.add(u1);
+                        }
+                    }
+                    arrayList3.add(g9cVar);
+                } else if (cncVar instanceof jnc) {
+                    jnc jncVar = (jnc) cncVar;
+                    e9c e9cVar = new e9c();
+                    for (int i6 = 0; i6 < jncVar.users.size(); i6++) {
+                        Long l2 = jncVar.users.get(i6);
+                        l2.getClass();
+                        sbc u12 = w1.u1(w1.b2(l2));
+                        if (!(u12 instanceof ubc)) {
+                            e9cVar.users.add(u12);
+                        }
+                    }
+                    arrayList3.add(e9cVar);
+                }
+            }
+        }
+        arrayList.addAll(arrayList3);
+        fibVar.I0 = storyItem.expire_date - storyItem.date;
+        try {
+            CharSequence m = oz3.m(new SpannableString(storyItem.caption), yle.i2.getFontMetricsInt(), true, null, 0);
+            dc7.b(m, storyItem.entities, true, false, true, false, 0);
+            fibVar.C0 = dc7.Q5(m, storyItem.entities, yle.i2.getFontMetricsInt(), false);
+        } catch (Exception unused) {
+        }
+        fibVar.z();
+        fibVar.e(storyItem);
+        fibVar.m = storyItem.media_areas;
+        fibVar.v0 = mk7.w1(i).n1(storyItem.dialogId);
+        return fibVar;
+    }
+
+    public static fib o(File file, String str, long j) {
+        fib fibVar = new fib();
+        fibVar.c1 = true;
+        fibVar.L = file;
+        fibVar.M = true;
+        fibVar.Q = 0;
+        fibVar.R = 0;
+        fibVar.K = true;
+        fibVar.h0 = j;
+        fibVar.N = str;
+        fibVar.Z = 0.0f;
+        fibVar.a0 = Math.min(1.0f, 59500.0f / j);
+        return fibVar;
+    }
+
+    public static long p(dc7 dc7Var) {
+        Boolean C = C(dc7Var);
+        if (C == null) {
+            return 0L;
+        }
+        return C.booleanValue() ? gj3.n(dc7Var.k.fwd_from.from_id) : dc7.E0(dc7Var.k);
+    }
+
+    public static Bitmap q(dib dibVar, int i, int i2, int i3, boolean z) {
+        int i4;
+        int i5;
+        if (i3 == 90 || i3 == 270) {
+            i4 = i;
+            i5 = i2;
+        } else {
+            i5 = i;
+            i4 = i2;
+        }
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        dibVar.k(options);
+        options.inJustDecodeBounds = false;
+        options.inScaled = false;
+        Runtime runtime = Runtime.getRuntime();
+        long maxMemory = runtime.maxMemory() - (runtime.totalMemory() - runtime.freeMemory());
+        int i6 = options.outWidth;
+        int i7 = options.outHeight;
+        boolean z2 = ((double) ((((long) (i6 * i7)) << 2) + (((long) (i5 * i4)) << 2))) * 1.1d <= ((double) maxMemory);
+        if (i6 <= i5 && i7 <= i4) {
+            return dibVar.k(options);
+        }
+        if (z && z2 && apa.o() >= 1) {
+            Bitmap k = dibVar.k(options);
+            float max = Math.max(i5 / k.getWidth(), i4 / k.getHeight());
+            Bitmap createBitmap = Bitmap.createBitmap((int) (k.getWidth() * max), (int) (k.getHeight() * max), Bitmap.Config.ARGB_8888);
+            Utilities.z(k, createBitmap);
+            return createBitmap;
+        }
+        options.inScaled = true;
+        int i8 = options.outWidth;
+        float f = i5 / i8;
+        int i9 = options.outHeight;
+        if (f > i4 / i9) {
+            options.inDensity = i8;
+            options.inTargetDensity = i5;
+        } else {
+            options.inDensity = i9;
+            options.inTargetDensity = i4;
+        }
+        return dibVar.k(options);
+    }
+
+    public static boolean u(TLRPC.Document document, String str) {
+        long j;
+        if (document != null) {
+            if (!"video/webm".equals(document.mime_type) && !"video/mp4".equals(document.mime_type)) {
+                if (dc7.W2(document, true)) {
+                    RLottieNative a = RLottieNative.a(str, null, null, null, 0, null);
+                    if (a != null) {
+                        int i = a.a[0];
+                        a.d();
+                        j = i;
+                    } else {
+                        j = 0;
+                    }
+                    if (j > 1) {
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v11, types: [org.telegram.tgnet.TLRPC$PhotoSize, org.telegram.tgnet.TLRPC$TL_photoSize_layer127] */
+    public static File w(int i, String str) {
+        TLRPC.TL_videoSize_layer127 tL_videoSize_layer127;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = new TLRPC.TL_fileLocationToBeDeprecated();
+        tL_fileLocationToBeDeprecated.volume_id = -2147483648L;
+        tL_fileLocationToBeDeprecated.dc_id = TLObject.FLAG_31;
+        tL_fileLocationToBeDeprecated.local_id = apa.p();
+        tL_fileLocationToBeDeprecated.file_reference = new byte[0];
+        if ("mp4".equals(str) || "webm".equals(str)) {
+            TLRPC.TL_videoSize_layer127 tL_videoSize_layer1272 = new TLRPC.TL_videoSize_layer127();
+            tL_videoSize_layer1272.location = tL_fileLocationToBeDeprecated;
+            tL_videoSize_layer127 = tL_videoSize_layer1272;
+        } else {
+            ?? tL_photoSize_layer127 = new TLRPC.TL_photoSize_layer127();
+            tL_photoSize_layer127.location = tL_fileLocationToBeDeprecated;
+            tL_videoSize_layer127 = tL_photoSize_layer127;
+        }
+        pg4.I(i);
+        return pg4.M(tL_videoSize_layer127, str, true, true);
+    }
+
+    public static fib x(ArrayList arrayList) {
+        dc7 dc7Var;
+        int i;
+        fib fibVar = new fib();
+        fibVar.u = true;
+        fibVar.v = arrayList;
+        fibVar.i0 = 1080;
+        fibVar.j0 = 1920;
+        fibVar.z0 = p((dc7) arrayList.get(0));
+        wdf wdfVar = new wdf();
+        wdfVar.a = (byte) 6;
+        wdfVar.c = 0.5f;
+        wdfVar.d = 0.5f;
+        ArrayList arrayList2 = new ArrayList();
+        fibVar.T0 = arrayList2;
+        arrayList2.add(wdfVar);
+        if (arrayList.size() == 1 && (dc7Var = (dc7) arrayList.get(0)) != null && ((i = dc7Var.D) == 8 || i == 3 || i == 5)) {
+            TLRPC.Message message = dc7Var.k;
+            if (message != null && message.attachPath != null) {
+                fibVar.L = new File(dc7Var.k.attachPath);
+            }
+            File file = fibVar.L;
+            if (file == null || !file.exists()) {
+                pg4.I(fibVar.a);
+                fibVar.L = pg4.P(dc7Var.k, false, true);
+            }
+            File file2 = fibVar.L;
+            if (file2 != null && file2.exists()) {
+                fibVar.K = true;
+                fibVar.M = false;
+                long P0 = (long) (dc7Var.P0() * 1000.0d);
+                fibVar.h0 = P0;
+                fibVar.Z = 0.0f;
+                fibVar.a0 = Math.min(1.0f, 59500.0f / P0);
+                return fibVar;
+            }
+            fibVar.L = null;
+        }
+        return fibVar;
+    }
+
+    public final void A() {
+        if (!this.K || v() || this.g || this.n || this.h0 <= 69000 || !t9f.h(this.a).p()) {
             return;
         }
-        snVar.f(true, this.S ? 1.0f : 0.0f);
+        long j = this.h0 - 59000;
+        long min = j > 10000 ? Math.min(59000L, j) + 59000 : 59000L;
+        long j2 = this.h0 - min;
+        if (j2 > 10000) {
+            min += Math.min(59000L, j2);
+        }
+        this.a0 = Math.min(1.0f, min / this.h0);
     }
 
-    public cn getAnimatedEmojiDrawable() {
-        return this.O.b;
+    public final boolean D() {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        dc7 dc7Var;
+        TLRPC.Message message;
+        ArrayList arrayList3 = this.T0;
+        if (!this.K && this.y == null && this.o0 == null && ((arrayList = this.v) == null || arrayList.size() != 1 || (dc7Var = (dc7) this.v.get(0)) == null || (message = dc7Var.k) == null || !(message.action instanceof ygc))) {
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                for (int i = 0; i < arrayList3.size(); i++) {
+                    wdf wdfVar = (wdf) arrayList3.get(i);
+                    byte b = wdfVar.a;
+                    if (b != 0) {
+                        if (b == 1 && (arrayList2 = wdfVar.k) != null && !arrayList2.isEmpty()) {
+                            for (int i2 = 0; i2 < wdfVar.k.size(); i2++) {
+                                vdf vdfVar = (vdf) wdfVar.k.get(i2);
+                                if (!u(vdfVar.document, vdfVar.a)) {
+                                }
+                            }
+                        }
+                    } else if (!u(wdfVar.B, wdfVar.j)) {
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        if (getParent() instanceof View) {
-            ((View) getParent()).invalidate();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00c3  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x00d9  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x02a7 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:78:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:79:0x0276 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x0244 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r0v48, types: [int] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Bitmap b(float f, Bitmap bitmap) {
+        byte b;
+        byte b2;
+        Bitmap bitmap2;
+        float f2;
+        Paint paint;
+        boolean z;
+        Bitmap q;
+        Paint paint2;
+        Bitmap bitmap3;
+        byte b3;
+        boolean z2;
+        boolean z3;
+        Matrix matrix = new Matrix();
+        Paint paint3 = new Paint(7);
+        int i = (int) (this.i0 * f);
+        int i2 = (int) (this.j0 * f);
+        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        final byte b4 = 1;
+        if (this.Y0 != null) {
+            try {
+                Bitmap q2 = q(new dib(this) { // from class: aib
+                    public final /* synthetic */ fib b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // dib
+                    public final Bitmap k(BitmapFactory.Options options) {
+                        byte b5 = b4;
+                        fib fibVar = this.b;
+                        switch (b5) {
+                            case 0:
+                                return BitmapFactory.decodeFile(fibVar.R0.getPath(), options);
+                            case 1:
+                                return BitmapFactory.decodeFile(fibVar.Y0.getPath(), options);
+                            case 2:
+                                return BitmapFactory.decodeFile(fibVar.P0.getPath(), options);
+                            default:
+                                return BitmapFactory.decodeFile(fibVar.W0.getPath(), options);
+                        }
+                    }
+                }, i, i2, 0, true);
+                canvas.save();
+                float width = this.i0 / q2.getWidth();
+                canvas.scale(width, width);
+                matrix.postScale(f, f);
+                canvas.drawBitmap(q2, 0.0f, 0.0f, paint3);
+                canvas.restore();
+                q2.recycle();
+            } catch (Exception e) {
+                ug4.g(e, true);
+            }
+        } else {
+            long j = this.z0;
+            if (j == Long.MIN_VALUE) {
+                Paint paint4 = new Paint(1);
+                paint4.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, canvas.getHeight(), new int[]{this.A0, this.B0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                b = 2;
+                b2 = 0;
+                canvas.drawRect(0.0f, 0.0f, canvas.getWidth(), canvas.getHeight(), paint4);
+                matrix.set(this.n0);
+                if (bitmap == null) {
+                    float width2 = this.k0 / bitmap.getWidth();
+                    matrix.preScale(width2, width2);
+                    matrix.postScale(f, f);
+                    canvas.drawBitmap(bitmap, matrix, paint3);
+                    return createBitmap;
+                }
+                if (v()) {
+                    byte b5 = b2;
+                    while (b5 < this.T.size()) {
+                        fib fibVar = (fib) this.T.get(b5);
+                        File file = fibVar.Z0;
+                        if (file == null) {
+                            file = fibVar.L;
+                        }
+                        if (file != null) {
+                            try {
+                                z3 = true;
+                            } catch (Exception e2) {
+                                e = e2;
+                                paint2 = paint3;
+                                bitmap3 = createBitmap;
+                                b3 = b5;
+                                z2 = true;
+                            }
+                            try {
+                                Bitmap q3 = q(new cib(file, b2), i, i2, b2, true);
+                                canvas.save();
+                                RectF rectF = new RectF();
+                                int width3 = q3.getWidth();
+                                int height = q3.getHeight();
+                                if ((((Integer) nm.N0(file).first).intValue() / 90) % 2 == 1) {
+                                    width3 = q3.getHeight();
+                                    height = q3.getWidth();
+                                }
+                                um2 um2Var = (um2) this.S.e.get(b5);
+                                z2 = true;
+                                float f3 = i;
+                                bitmap3 = createBitmap;
+                                float f4 = i2;
+                                try {
+                                    b3 = b5;
+                                    try {
+                                        paint2 = paint3;
+                                    } catch (Exception e3) {
+                                        e = e3;
+                                        paint2 = paint3;
+                                    }
+                                } catch (Exception e4) {
+                                    e = e4;
+                                    paint2 = paint3;
+                                    b3 = b5;
+                                }
+                                try {
+                                    rectF.set(um2Var.a(f3), um2Var.c * (f4 / um2Var.a.c), um2Var.b(f3), (f4 / um2Var.a.c) * (um2Var.c + 1));
+                                    canvas.translate(rectF.centerX(), rectF.centerY());
+                                    canvas.clipRect((-rectF.width()) / 2.0f, (-rectF.height()) / 2.0f, rectF.width() / 2.0f, rectF.height() / 2.0f);
+                                    float max = Math.max(rectF.width() / width3, rectF.height() / height);
+                                    canvas.scale(max, max);
+                                    canvas.rotate(((Integer) r3.first).intValue());
+                                    canvas.translate((-q3.getWidth()) / 2.0f, (-q3.getHeight()) / 2.0f);
+                                    canvas.drawBitmap(q3, 0.0f, 0.0f, (Paint) null);
+                                    canvas.restore();
+                                } catch (Exception e5) {
+                                    e = e5;
+                                    z3 = z2;
+                                    ug4.g(e, z3);
+                                    b5 = b3 + 1;
+                                    createBitmap = bitmap3;
+                                    paint3 = paint2;
+                                    b2 = 0;
+                                }
+                            } catch (Exception e6) {
+                                e = e6;
+                                paint2 = paint3;
+                                bitmap3 = createBitmap;
+                                b3 = b5;
+                                ug4.g(e, z3);
+                                b5 = b3 + 1;
+                                createBitmap = bitmap3;
+                                paint3 = paint2;
+                                b2 = 0;
+                            }
+                        } else {
+                            paint2 = paint3;
+                            bitmap3 = createBitmap;
+                            b3 = b5;
+                        }
+                        b5 = b3 + 1;
+                        createBitmap = bitmap3;
+                        paint3 = paint2;
+                        b2 = 0;
+                    }
+                    bitmap2 = createBitmap;
+                    f2 = 0.0f;
+                    paint = paint3;
+                } else {
+                    bitmap2 = createBitmap;
+                    f2 = 0.0f;
+                    File file2 = this.Z0;
+                    if (file2 == null) {
+                        file2 = this.L;
+                    }
+                    if (file2 != null) {
+                        try {
+                            q = q(new cib(file2, (byte) 1), i, i2, this.Q, true);
+                            float width4 = this.k0 / q.getWidth();
+                            matrix.preScale(width4, width4);
+                            matrix.postScale(f, f);
+                            paint = paint3;
+                        } catch (Exception e7) {
+                            e = e7;
+                            paint = paint3;
+                        }
+                        try {
+                            canvas.drawBitmap(q, matrix, paint);
+                            q.recycle();
+                        } catch (Exception e8) {
+                            e = e8;
+                            z = true;
+                            ug4.g(e, true);
+                            if (this.P0 != null) {
+                            }
+                            if (this.W0 != null) {
+                            }
+                            if (this.R0 != null) {
+                            }
+                        }
+                    } else {
+                        paint = paint3;
+                    }
+                }
+                z = true;
+                if (this.P0 != null) {
+                    try {
+                        final byte b6 = b;
+                        Bitmap q4 = q(new dib(this) { // from class: aib
+                            public final /* synthetic */ fib b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // dib
+                            public final Bitmap k(BitmapFactory.Options options) {
+                                byte b52 = b6;
+                                fib fibVar2 = this.b;
+                                switch (b52) {
+                                    case 0:
+                                        return BitmapFactory.decodeFile(fibVar2.R0.getPath(), options);
+                                    case 1:
+                                        return BitmapFactory.decodeFile(fibVar2.Y0.getPath(), options);
+                                    case 2:
+                                        return BitmapFactory.decodeFile(fibVar2.P0.getPath(), options);
+                                    default:
+                                        return BitmapFactory.decodeFile(fibVar2.W0.getPath(), options);
+                                }
+                            }
+                        }, i, i2, 0, z);
+                        canvas.save();
+                        float width5 = this.i0 / q4.getWidth();
+                        canvas.scale(width5, width5);
+                        matrix.postScale(f, f);
+                        canvas.drawBitmap(q4, f2, f2, paint);
+                        canvas.restore();
+                        q4.recycle();
+                        z = true;
+                    } catch (Exception e9) {
+                        z = true;
+                        ug4.g(e9, true);
+                    }
+                }
+                if (this.W0 != null) {
+                    try {
+                        final byte b7 = 3;
+                        Bitmap q5 = q(new dib(this) { // from class: aib
+                            public final /* synthetic */ fib b;
+
+                            {
+                                this.b = this;
+                            }
+
+                            @Override // dib
+                            public final Bitmap k(BitmapFactory.Options options) {
+                                byte b52 = b7;
+                                fib fibVar2 = this.b;
+                                switch (b52) {
+                                    case 0:
+                                        return BitmapFactory.decodeFile(fibVar2.R0.getPath(), options);
+                                    case 1:
+                                        return BitmapFactory.decodeFile(fibVar2.Y0.getPath(), options);
+                                    case 2:
+                                        return BitmapFactory.decodeFile(fibVar2.P0.getPath(), options);
+                                    default:
+                                        return BitmapFactory.decodeFile(fibVar2.W0.getPath(), options);
+                                }
+                            }
+                        }, i, i2, 0, z);
+                        canvas.save();
+                        float width6 = this.i0 / q5.getWidth();
+                        canvas.scale(width6, width6);
+                        matrix.postScale(f, f);
+                        canvas.drawBitmap(q5, f2, f2, paint);
+                        canvas.restore();
+                        q5.recycle();
+                        z = true;
+                    } catch (Exception e10) {
+                        z = true;
+                        ug4.g(e10, true);
+                    }
+                }
+                if (this.R0 != null) {
+                    return bitmap2;
+                }
+                try {
+                    final byte b8 = 0;
+                    Bitmap q6 = q(new dib(this) { // from class: aib
+                        public final /* synthetic */ fib b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // dib
+                        public final Bitmap k(BitmapFactory.Options options) {
+                            byte b52 = b8;
+                            fib fibVar2 = this.b;
+                            switch (b52) {
+                                case 0:
+                                    return BitmapFactory.decodeFile(fibVar2.R0.getPath(), options);
+                                case 1:
+                                    return BitmapFactory.decodeFile(fibVar2.Y0.getPath(), options);
+                                case 2:
+                                    return BitmapFactory.decodeFile(fibVar2.P0.getPath(), options);
+                                default:
+                                    return BitmapFactory.decodeFile(fibVar2.W0.getPath(), options);
+                            }
+                        }
+                    }, i, i2, 0, z);
+                    canvas.save();
+                    float width7 = this.i0 / q6.getWidth();
+                    canvas.scale(width7, width7);
+                    matrix.postScale(f, f);
+                    canvas.drawBitmap(q6, f2, f2, paint);
+                    canvas.restore();
+                    q6.recycle();
+                    return bitmap2;
+                } catch (Exception e11) {
+                    ug4.g(e11, true);
+                    return bitmap2;
+                }
+            }
+            Drawable drawable = this.x0;
+            if (drawable == null) {
+                drawable = tw8.d(null, this.a, j, this.y0);
+            }
+            j(canvas, drawable, canvas.getWidth(), canvas.getHeight());
+        }
+        b = 2;
+        b2 = 0;
+        matrix.set(this.n0);
+        if (bitmap == null) {
         }
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.O.b(true);
-        this.P.H();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.O.b(false);
-        this.P.J();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.R.w(Math.min(nm.M(18.0f), getMeasuredHeight() * 0.156f));
-    }
-
-    @Override // android.view.View
-    public void setScaleX(float f) {
-        if (getScaleX() != f) {
-            this.N.c(f);
-            super.setScaleX(f);
+    public final void c(File file) {
+        Bitmap b = b(1.0f, null);
+        Bitmap bitmap = this.b1;
+        if (bitmap != null) {
+            bitmap.recycle();
+            this.b1 = null;
         }
+        this.b1 = Bitmap.createScaledBitmap(b, 40, 22, true);
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            b.compress(Bitmap.CompressFormat.JPEG, 95, fileOutputStream);
+            fileOutputStream.close();
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+        b.recycle();
+    }
+
+    public final void e(TL_stories.StoryItem storyItem) {
+        if (storyItem == null || storyItem.media == null) {
+            return;
+        }
+        h0e h0eVar = new h0e();
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        TLRPC.Photo photo = messageMedia.photo;
+        byte b = 0;
+        if (photo == null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document == null || !dc7.j3(document)) {
+                return;
+            }
+            bbc bbcVar = new bbc();
+            z5c z5cVar = new z5c(b);
+            bbcVar.id = z5cVar;
+            z5cVar.id = document.id;
+            z5cVar.access_hash = document.access_hash;
+            byte[] bArr = document.file_reference;
+            z5cVar.file_reference = bArr;
+            if (bArr == null) {
+                z5cVar.file_reference = new byte[0];
+            }
+            h0eVar.media = bbcVar;
+        } else {
+            if (!photo.has_stickers) {
+                return;
+            }
+            cbc cbcVar = new cbc();
+            w8c w8cVar = new w8c(b);
+            cbcVar.id = w8cVar;
+            w8cVar.id = photo.id;
+            w8cVar.access_hash = photo.access_hash;
+            byte[] bArr2 = photo.file_reference;
+            w8cVar.file_reference = bArr2;
+            if (bArr2 == null) {
+                w8cVar.file_reference = new byte[0];
+            }
+            h0eVar.media = cbcVar;
+        }
+        this.e1 = ConnectionsManager.getInstance(this.a).sendRequest(h0eVar, new rv0((Object) this, (Object) storyItem, (Object) h0eVar, (Object) new dra(this, (byte) 10), (byte) 27));
+    }
+
+    public final void f() {
+        File file = this.P0;
+        if (file != null) {
+            file.delete();
+            this.P0 = null;
+        }
+        File file2 = this.Y0;
+        if (file2 != null) {
+            file2.delete();
+            this.Y0 = null;
+        }
+        File file3 = this.W0;
+        if (file3 != null) {
+            file3.delete();
+            this.W0 = null;
+        }
+        File file4 = this.X0;
+        if (file4 != null) {
+            file4.delete();
+            this.X0 = null;
+        }
+        File file5 = this.R0;
+        if (file5 != null) {
+            file5.delete();
+            this.R0 = null;
+        }
+    }
+
+    public final fib g() {
+        fib fibVar = new fib();
+        fibVar.b = this.b;
+        fibVar.c = this.c;
+        fibVar.d = this.d;
+        fibVar.e = this.e;
+        fibVar.f = this.f;
+        fibVar.g = this.g;
+        fibVar.h = this.h;
+        fibVar.i = this.i;
+        fibVar.j = this.j;
+        fibVar.k = this.k;
+        fibVar.l = this.l;
+        fibVar.m = this.m;
+        fibVar.w = this.w;
+        fibVar.x = this.x;
+        fibVar.y = this.y;
+        fibVar.z = this.z;
+        fibVar.A = this.A;
+        fibVar.B = this.B;
+        fibVar.C = this.C;
+        fibVar.D = this.D;
+        fibVar.E = this.E;
+        fibVar.F = this.F;
+        fibVar.G = this.G;
+        fibVar.H = this.H;
+        fibVar.I = this.I;
+        fibVar.J = this.J;
+        fibVar.K = this.K;
+        fibVar.L = this.L;
+        fibVar.M = this.M;
+        boolean z = this.M;
+        int i = this.a;
+        if (z) {
+            File w = w(i, k(this.L));
+            fibVar.L = w;
+            nm.F(this.L, w);
+        }
+        fibVar.N = this.N;
+        fibVar.Y = this.Y;
+        fibVar.Z = this.Z;
+        fibVar.a0 = this.a0;
+        fibVar.h0 = this.h0;
+        fibVar.k0 = this.k0;
+        fibVar.l0 = this.l0;
+        fibVar.i0 = this.i0;
+        fibVar.j0 = this.j0;
+        fibVar.v0 = this.v0;
+        fibVar.R = this.R;
+        fibVar.n0.set(this.n0);
+        fibVar.A0 = this.A0;
+        fibVar.B0 = this.B0;
+        fibVar.C0 = this.C0;
+        fibVar.D0 = this.D0;
+        fibVar.E0 = this.E0;
+        ArrayList arrayList = fibVar.F0;
+        arrayList.clear();
+        arrayList.addAll(this.F0);
+        fibVar.G0 = this.G0;
+        fibVar.H0 = this.H0;
+        fibVar.I0 = this.I0;
+        fibVar.M0 = this.M0;
+        fibVar.N0 = this.N0;
+        fibVar.w0 = this.w0;
+        File file = this.N0;
+        if (file != null && file.exists()) {
+            File w2 = w(i, k(this.N0));
+            fibVar.N0 = w2;
+            nm.F(this.N0, w2);
+        }
+        fibVar.O0 = this.O0;
+        File file2 = this.O0;
+        if (file2 != null && file2.exists()) {
+            File w3 = w(i, k(this.O0));
+            fibVar.O0 = w3;
+            nm.F(this.O0, w3);
+        }
+        fibVar.P0 = this.P0;
+        File file3 = this.P0;
+        if (file3 != null && file3.exists()) {
+            File w4 = w(i, k(this.P0));
+            fibVar.P0 = w4;
+            nm.F(this.P0, w4);
+        }
+        fibVar.W0 = this.W0;
+        File file4 = this.W0;
+        if (file4 != null && file4.exists()) {
+            File w5 = w(i, k(this.W0));
+            fibVar.W0 = w5;
+            nm.F(this.W0, w5);
+        }
+        fibVar.Y0 = this.Y0;
+        File file5 = this.Y0;
+        if (file5 != null && file5.exists()) {
+            File w6 = w(i, k(this.Y0));
+            fibVar.Y0 = w6;
+            nm.F(this.Y0, w6);
+        }
+        fibVar.Q0 = this.Q0;
+        File file6 = this.Q0;
+        if (file6 != null && file6.exists()) {
+            File w7 = w(i, k(this.Q0));
+            fibVar.Q0 = w7;
+            nm.F(this.Q0, w7);
+        }
+        fibVar.R0 = this.R0;
+        File file7 = this.R0;
+        if (file7 != null && file7.exists()) {
+            File w8 = w(i, k(this.R0));
+            fibVar.R0 = w8;
+            nm.F(this.R0, w8);
+        }
+        fibVar.S0 = this.S0;
+        fibVar.T0 = new ArrayList();
+        if (this.T0 != null) {
+            for (int i2 = 0; i2 < this.T0.size(); i2++) {
+                fibVar.T0.add(((wdf) this.T0.get(i2)).a());
+            }
+        }
+        fibVar.U0 = this.U0;
+        fibVar.V0 = this.V0;
+        fibVar.Z0 = this.Z0;
+        File file8 = this.Z0;
+        if (file8 != null && file8.exists()) {
+            File w9 = w(i, k(this.Z0));
+            fibVar.Z0 = w9;
+            nm.F(this.Z0, w9);
+        }
+        fibVar.a1 = this.a1;
+        fibVar.b1 = this.b1;
+        fibVar.c1 = this.c1;
+        fibVar.O = this.O;
+        fibVar.n = this.n;
+        fibVar.o = this.o;
+        fibVar.o0 = this.o0;
+        fibVar.s0 = this.s0;
+        fibVar.t0 = this.t0;
+        fibVar.q0 = this.q0;
+        fibVar.p0 = this.p0;
+        fibVar.r0 = this.r0;
+        fibVar.u0 = this.u0;
+        fibVar.b0 = this.b0;
+        fibVar.J0 = this.J0;
+        fibVar.K0 = this.K0;
+        fibVar.L0 = this.L0;
+        fibVar.e0 = this.e0;
+        fibVar.T = this.T;
+        fibVar.S = this.S;
+        fibVar.U = this.U;
+        fibVar.X = this.X;
+        fibVar.P = this.P;
+        return fibVar;
+    }
+
+    public final void h(String str) {
+        if (str != null) {
+            try {
+                BitmapFactory.Options options = new BitmapFactory.Options();
+                options.inJustDecodeBounds = true;
+                BitmapFactory.decodeFile(str, options);
+                this.k0 = options.outWidth;
+                this.l0 = options.outHeight;
+            } catch (Exception unused) {
+            }
+        }
+        if (this.K) {
+            return;
+        }
+        if (((int) Math.max(this.k0, (this.l0 / 16.0f) * 9.0f)) <= 900) {
+            this.i0 = 720;
+            this.j0 = 1280;
+        } else {
+            this.i0 = 1080;
+            this.j0 = 1920;
+        }
+    }
+
+    public final void i(boolean z) {
+        if (this.M0 != null) {
+            this.M0 = null;
+        }
+        File file = this.N0;
+        if (file != null) {
+            file.delete();
+            this.N0 = null;
+        }
+        if (!z) {
+            f();
+            File file2 = this.Z0;
+            if (file2 != null) {
+                file2.delete();
+                this.Z0 = null;
+            }
+            File file3 = this.L;
+            if (file3 != null) {
+                if (this.M && (!this.g || this.j)) {
+                    file3.delete();
+                }
+                this.L = null;
+            }
+            if (this.N != null) {
+                if (this.M) {
+                    new File(this.N).delete();
+                }
+                this.N = null;
+            }
+            ArrayList arrayList = this.T0;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    wdf wdfVar = (wdf) obj;
+                    if (wdfVar.a == 2 && !TextUtils.isEmpty(wdfVar.t)) {
+                        try {
+                            new File(wdfVar.t).delete();
+                        } catch (Exception e) {
+                            ug4.g(e, true);
+                        }
+                        wdfVar.t = "";
+                    }
+                }
+            }
+            File file4 = this.o0;
+            if (file4 != null && (!this.g || this.j)) {
+                file4.delete();
+                this.o0 = null;
+            }
+            if (this.p0 != null && (!this.g || this.j)) {
+                try {
+                    new File(this.p0).delete();
+                } catch (Exception unused) {
+                }
+                this.p0 = null;
+            }
+        }
+        this.O = null;
+        if (this.T != null) {
+            for (int i2 = 0; i2 < this.T.size(); i2++) {
+                ((fib) this.T.get(i2)).i(z);
+            }
+        }
+        if (this.e1 != 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.e1, true);
+        }
+    }
+
+    public final int r() {
+        if (!this.K || v() || this.g) {
+            return 1;
+        }
+        long j = this.h0;
+        if (j <= 0 || this.n) {
+            return 1;
+        }
+        if (((long) ((this.a0 - this.Z) * j)) >= 68999) {
+            return (int) Math.ceil(r0 / 59000.0f);
+        }
+        return 1;
+    }
+
+    public final void s(ubf ubfVar) {
+        int i;
+        if (!D()) {
+            ubfVar.a(null);
+            return;
+        }
+        if (!this.K && ((i = this.i0) > 720 || this.j0 > 1280)) {
+            float f = 720.0f / i;
+            this.n0.postScale(f, f, 0.0f, 0.0f);
+            this.i0 = 720;
+            this.j0 = 1280;
+        }
+        File file = this.L;
+        String absolutePath = file == null ? null : file.getAbsolutePath();
+        int[][] iArr = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, Math.max(1, v() ? this.T.size() : 0), 11);
+        iArr[0] = new int[11];
+        p1b p1bVar = new p1b(this, absolutePath, iArr, ubfVar, (byte) 13);
+        if (!v()) {
+            if (this.L == null) {
+                p1bVar.run();
+                return;
+            } else {
+                Utilities.e.b(new bfb((Object) absolutePath, (Object) iArr, (Object) p1bVar, (byte) 5));
+                return;
+            }
+        }
+        String[] strArr = new String[this.T.size()];
+        for (int i2 = 0; i2 < this.T.size(); i2++) {
+            strArr[i2] = ((fib) this.T.get(i2)).L == null ? null : ((fib) this.T.get(i2)).L.getAbsolutePath();
+            iArr[i2] = new int[11];
+        }
+        Utilities.e.b(new bfb((Object) strArr, (Object) iArr, (Object) p1bVar, (byte) 4));
+    }
+
+    public final boolean t() {
+        if (v()) {
+            for (int i = 0; i < this.T.size(); i++) {
+                if (((fib) this.T.get(i)).K) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final boolean v() {
+        return (this.S == null || this.T == null) ? false : true;
+    }
+
+    public final void y(Runnable runnable) {
+        Bitmap bitmap;
+        if (this.K && this.A0 == 0 && this.B0 == 0) {
+            if (this.N == null) {
+                Bitmap bitmap2 = this.O;
+                if (bitmap2 != null) {
+                    int[] b = tlh.b(bitmap2, true);
+                    this.A0 = b[0];
+                    this.B0 = b[1];
+                    runnable.run();
+                    return;
+                }
+                return;
+            }
+            try {
+                BitmapFactory.Options options = new BitmapFactory.Options();
+                if (this.N.startsWith("vthumb://")) {
+                    long parseInt = Integer.parseInt(this.N.substring(9));
+                    options.inJustDecodeBounds = true;
+                    MediaStore.Video.Thumbnails.getThumbnail(a.b.getContentResolver(), parseInt, 1, options);
+                    options.inSampleSize = d(options, 240, 240);
+                    options.inJustDecodeBounds = false;
+                    options.inPreferredConfig = Bitmap.Config.RGB_565;
+                    options.inDither = true;
+                    bitmap = MediaStore.Video.Thumbnails.getThumbnail(a.b.getContentResolver(), parseInt, 1, options);
+                } else {
+                    options.inJustDecodeBounds = true;
+                    BitmapFactory.decodeFile(this.N);
+                    options.inSampleSize = d(options, 240, 240);
+                    options.inJustDecodeBounds = false;
+                    options.inPreferredConfig = Bitmap.Config.RGB_565;
+                    options.inDither = true;
+                    bitmap = BitmapFactory.decodeFile(this.N);
+                }
+            } catch (Exception unused) {
+                bitmap = null;
+            }
+            if (bitmap != null) {
+                int[] b2 = tlh.b(bitmap, true);
+                this.A0 = b2[0];
+                this.B0 = b2[1];
+                bitmap.recycle();
+                runnable.run();
+            }
+        }
+    }
+
+    public final void z() {
+        Matrix matrix = this.n0;
+        matrix.reset();
+        int i = this.k0;
+        int i2 = this.l0;
+        int i3 = this.Q;
+        int i4 = this.R;
+        matrix.postScale(i4 == 1 ? -1.0f : 1.0f, i4 == 2 ? -1.0f : 1.0f, i / 2.0f, i2 / 2.0f);
+        if (i3 != 0) {
+            matrix.postTranslate((-i) / 2.0f, (-i2) / 2.0f);
+            matrix.postRotate(i3);
+            if (i3 == 90 || i3 == 270) {
+                i2 = i;
+                i = i2;
+            }
+            matrix.postTranslate(i / 2.0f, i2 / 2.0f);
+        }
+        float f = i;
+        float f2 = this.i0 / f;
+        if (this.J0 != 0) {
+            f2 = Math.min(f2, this.j0 / i2);
+        } else {
+            float f3 = i2;
+            if (f3 / f > 1.29f) {
+                f2 = Math.max(f2, this.j0 / f3);
+            }
+        }
+        matrix.postScale(f2, f2);
+        matrix.postTranslate(h50.c(f, f2, this.i0, 2.0f), h50.c(i2, f2, this.j0, 2.0f));
     }
 }

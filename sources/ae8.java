@@ -1,53 +1,52 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class ae8 implements r42 {
-    public final /* synthetic */ bf8 a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ae8 extends toe {
+    public final /* synthetic */ byte N = 1;
 
-    public ae8(bf8 bf8Var) {
-        this.a = bf8Var;
+    public /* synthetic */ ae8(Context context, lr5 lr5Var, int i) {
+        super(context, lr5Var, i);
     }
 
-    @Override // r42
-    public final void E() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-            intent.setType("*/*");
-            e eVar = this.a.n0.f;
-            if (eVar.getParentActivity() == null) {
-                return;
-            }
-            eVar.getParentActivity().startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            tg4.g(e, true);
+    public final /* synthetic */ void c(Canvas canvas) {
+        super.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.N) {
+            case 0:
+                if (!canvas.isHardwareAccelerated()) {
+                    uif.a(canvas, this, new mc7(this, (byte) 12));
+                    break;
+                } else {
+                    super.draw(canvas);
+                    break;
+                }
+            default:
+                super.draw(canvas);
+                break;
         }
     }
 
-    @Override // r42
-    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        j5 accountInstance;
-        bf8 bf8Var = this.a;
-        TL_stories.StoryItem storyItem = bf8Var.s1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
+    @Override // toe, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.N) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
         }
-        accountInstance = bf8Var.getAccountInstance();
-        vfa.U(i, bf8Var.f1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
-        bf8Var.U(j2 <= 0);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // r42
-    public final void Z() {
-    }
-
-    @Override // r42
-    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+    public /* synthetic */ ae8(Context context, lr5 lr5Var, int i, long j, ule uleVar) {
+        super(context, lr5Var, i, j, uleVar);
     }
 }

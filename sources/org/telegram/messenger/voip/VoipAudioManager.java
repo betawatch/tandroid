@@ -6,12 +6,12 @@ import android.os.Build;
 import org.telegram.messenger.Utilities;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class VoipAudioManager {
     private Boolean isSpeakerphoneOn;
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     private static final class InstanceHolder {
         static final VoipAudioManager instance = new VoipAudioManager(0);
 
@@ -47,13 +47,13 @@ public class VoipAudioManager {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$isBluetoothAndSpeakerOnAsync$3(w7f w7fVar, boolean z, boolean z2) {
-        w7fVar.a(Boolean.valueOf(z), Boolean.valueOf(z2));
+    public static /* synthetic */ void lambda$isBluetoothAndSpeakerOnAsync$3(nbf nbfVar, boolean z, boolean z2) {
+        nbfVar.a(Boolean.valueOf(z), Boolean.valueOf(z2));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$isBluetoothAndSpeakerOnAsync$4(w7f w7fVar) {
-        nm.h3(new f34(w7fVar, isBluetoothOn(), getAudioManager().isSpeakerphoneOn(), (byte) 4));
+    public /* synthetic */ void lambda$isBluetoothAndSpeakerOnAsync$4(nbf nbfVar) {
+        nm.h3(new g34(nbfVar, isBluetoothOn(), getAudioManager().isSpeakerphoneOn(), (byte) 4));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -75,8 +75,8 @@ public class VoipAudioManager {
         return null;
     }
 
-    public void isBluetoothAndSpeakerOnAsync(w7f w7fVar) {
-        Utilities.e.b(new qkf(this, w7fVar, (byte) 3));
+    public void isBluetoothAndSpeakerOnAsync(nbf nbfVar) {
+        Utilities.e.b(new lkf(this, nbfVar, (byte) 10));
     }
 
     public boolean isBluetoothOn() {
@@ -101,7 +101,7 @@ public class VoipAudioManager {
 
     public void setSpeakerphoneOn(boolean z) {
         this.isSpeakerphoneOn = Boolean.valueOf(z);
-        Utilities.e.b(new dc8((Object) getAudioManager(), z, (byte) 24));
+        Utilities.e.b(new f18((Object) getAudioManager(), z, (byte) 26));
     }
 
     public void startBluetooth() {
@@ -115,13 +115,13 @@ public class VoipAudioManager {
             return;
         }
         this.isSpeakerphoneOn = Boolean.FALSE;
-        Utilities.e.b(new qkf(audioManager, findBluetoothDevice, (byte) 2));
+        Utilities.e.b(new lkf(audioManager, findBluetoothDevice, (byte) 9));
     }
 
     public void stopBluetooth() {
         AudioManager audioManager = getAudioManager();
         if (Build.VERSION.SDK_INT >= 31) {
-            Utilities.e.b(new ajf(audioManager, (byte) 1));
+            Utilities.e.b(new wmf(audioManager, (byte) 1));
         } else {
             audioManager.stopBluetoothSco();
         }

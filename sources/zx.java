@@ -11,9 +11,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class zx extends zua implements vz0 {
+public final class zx extends uwa implements vz0 {
     public final Paint a0;
     public final Paint b0;
     public final Paint c0;
@@ -36,7 +36,7 @@ public final class zx extends zua implements vz0 {
         this.c0 = new Paint(1);
         this.d0 = new Paint(1);
         new Paint(1);
-        this.e0 = new sn(this, 0L, 420L, h63.h);
+        this.e0 = new sn(this, 0L, 420L, i63.h);
         this.g0 = new Path();
         this.h0 = new RectF();
         this.i0 = new RectF();
@@ -90,7 +90,7 @@ public final class zx extends zua implements vz0 {
             i = 0;
             z = z2;
             f = 0.0f;
-            paint2.setShadowLayer(nm.M(18.0f), 0.0f, -nm.M(3.0f), aje.q1(min * 0.26f, -16777216));
+            paint2.setShadowLayer(nm.M(18.0f), 0.0f, -nm.M(3.0f), yle.q1(min * 0.26f, -16777216));
             canvas.drawRoundRect(rectF, M2, M2, paint2);
         } else {
             z = z2;
@@ -118,7 +118,7 @@ public final class zx extends zua implements vz0 {
             canvas.save();
             float Y12 = nm.Y1(e, nm.M(20.0f) + y + 1, i);
             canvas.translate(0.0f, Y12);
-            lVar.l0.a(g59.v(20.0f, y, 1) - Y12, e, canvas, true);
+            lVar.l0.a(y69.v(20.0f, y, 1) - Y12, e, canvas, true);
             canvas.restore();
         }
         canvas.translate(0.0f, -max);
@@ -127,7 +127,7 @@ public final class zx extends zua implements vz0 {
         }
         canvas.translate(0.0f, max);
         if (e < 1.0f) {
-            int f4 = ro2.f(e, aje.q1(0.15f, nm.B(ayVar.v()) < 0.721f ? -1 : -16777216), -16777216);
+            int f4 = so2.f(e, yle.q1(0.15f, nm.B(ayVar.v()) < 0.721f ? -1 : -16777216), -16777216);
             Paint paint4 = this.d0;
             paint4.setColor(f4);
             paint4.setAlpha((int) (paint4.getAlpha() * f3));
@@ -183,9 +183,9 @@ public final class zx extends zua implements vz0 {
             }
         }
         if (f != 0.0f || f2 != 0.0f) {
-            che cheVar = lVar.T0;
-            nm.r(cheVar.f0);
-            cheVar.z = false;
+            yje yjeVar = lVar.T0;
+            nm.r(yjeVar.f0);
+            yjeVar.z = false;
         }
         this.k0 = true;
         return onNestedPreFling;
@@ -207,9 +207,9 @@ public final class zx extends zua implements vz0 {
         if (i == 0 && i2 == 0) {
             return;
         }
-        che cheVar = lVar.T0;
-        nm.r(cheVar.f0);
-        cheVar.z = false;
+        yje yjeVar = lVar.T0;
+        nm.r(yjeVar.f0);
+        yjeVar.z = false;
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent
@@ -253,7 +253,7 @@ public final class zx extends zua implements vz0 {
         paint.setAlpha((int) ((1.0f - ayVar.M) * min * f3 * 96.0f));
         canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         float Y1 = nm.Y1(f, nm.M(16.0f), nm.M(18.0f));
-        int v0 = aje.v0(null, aje.X5, false);
+        int v0 = yle.v0(null, yle.X5, false);
         Paint paint2 = this.c0;
         paint2.setColor(v0);
         this.j0.rewind();

@@ -1,23 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public interface iia {
-    void B(gha ghaVar);
+    boolean f();
 
-    void C(gha ghaVar, boolean z);
+    long j();
 
-    void D(gha ghaVar, int i);
+    boolean t(wh6 wh6Var);
 
-    void S(gha ghaVar, int i);
+    long u();
 
-    void g(gha ghaVar, int i);
-
-    void k(gha ghaVar);
-
-    void l0(gha ghaVar, String str);
-
-    void o0(gha ghaVar, String str);
-
-    void s(gha ghaVar, int i);
+    void v(long j);
 }

@@ -1,48 +1,36 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.HashSet;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rmf implements d8f {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rmf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v61 b;
-    public final /* synthetic */ dz0 c;
-    public final /* synthetic */ wie d;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ HashSet c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ rmf(v61 v61Var, dz0 dz0Var, wie wieVar, byte b) {
+    public /* synthetic */ rmf(VoIPService voIPService, HashSet hashSet, String str, byte b) {
         this.a = b;
-        this.b = v61Var;
-        this.c = dz0Var;
-        this.d = wieVar;
+        this.b = voIPService;
+        this.c = hashSet;
+        this.d = str;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        wie wieVar = this.d;
-        dz0 dz0Var = this.c;
-        v61 v61Var = this.b;
-        String str = (String) obj;
+        String str = this.d;
+        HashSet hashSet = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                v61Var.setLoading(false);
-                if (!TextUtils.isEmpty(str)) {
-                    new u41(dz0Var.H, wieVar).f0(str, false);
-                    break;
-                } else {
-                    dz0Var.dismiss();
-                    break;
-                }
+                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                break;
             default:
-                v61Var.setLoading(false);
-                if (str == null) {
-                    dz0Var.dismiss();
-                    break;
-                } else {
-                    new u41(dz0Var.H, wieVar).f0(str, false);
-                    break;
-                }
+                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                break;
         }
     }
 }

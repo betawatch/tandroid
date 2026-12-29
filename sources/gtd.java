@@ -5,24 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class gtd extends TLMethod {
-    public long hash;
+    public y4c channel;
+    public boolean news;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (g7d) TLObject.TLdeserialize("contacts.Contacts", i != -1219778094 ? i != -353862078 ? null : new h7d() : new i7d(), inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.getContacts";
+        return "channels.editChannelNews";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1574346258);
-        outputSerializedData.writeInt64(this.hash);
+        outputSerializedData.writeInt32(-687539835);
+        this.channel.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.news);
     }
 }

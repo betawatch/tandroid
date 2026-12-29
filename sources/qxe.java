@@ -1,36 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qxe implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xa7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ String d;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ qxe(xa7 xa7Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = xa7Var;
-        this.c = j;
-        this.d = str;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class qxe extends la {
+    public final TLRPC.TL_forumTopic c;
+
+    public qxe(int i, TLRPC.TL_forumTopic tL_forumTopic) {
+        super(i, true);
+        this.c = tL_forumTopic;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        xa7 xa7Var = this.b;
-        switch (b) {
-            case 0:
-                yv7 f = yv7.f(xa7Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(yv7.C1, xa7Var, valueOf, str, bool, bool);
-                break;
-            default:
-                xxe.h(xa7Var, j, str);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && qxe.class == obj.getClass()) {
+            qxe qxeVar = (qxe) obj;
+            int i = this.a;
+            if (i == qxeVar.a && i == 0 && this.c.id == qxeVar.c.id) {
+                return true;
+            }
+        }
+        return false;
     }
 }

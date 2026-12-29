@@ -1,25 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class w7i {
-    public static byte[] a(byte[]... bArr) {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            if (i >= bArr.length) {
-                break;
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                i3g.j(mob.j(i2, "at index "));
+                return;
             }
-            i2 += bArr[i].length;
-            i++;
         }
-        byte[] bArr2 = new byte[i2];
-        int i3 = 0;
-        for (byte[] bArr3 : bArr) {
-            int length = bArr3.length;
-            System.arraycopy(bArr3, 0, bArr2, i3, length);
-            i3 += length;
-        }
-        return bArr2;
     }
 }

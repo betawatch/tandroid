@@ -3,142 +3,250 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
 import android.text.TextPaint;
 import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final class u04 extends View {
-    public final RectF H;
-    public final RectF I;
-    public float J;
-    public sz3 K;
-    public int L;
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public StaticLayout f;
-    public float h;
-    public float n;
-    public StaticLayout r;
-    public float s;
-    public float w;
-    public final RectF x;
-    public final RectF y;
+    public final Paint a;
+    public final TextPaint b;
+    public final ArrayList c;
+    public float[] d;
+    public tz3 e;
+    public final /* synthetic */ w04 f;
 
-    public u04(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u04(w04 w04Var, Context context) {
         super(context);
-        this.a = new TextPaint(1);
-        this.b = new Paint(1);
-        this.x = new RectF();
-        this.y = new RectF();
-        this.H = new RectF();
-        this.I = new RectF();
+        this.f = w04Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        paint.setColor(436207615);
+        textPaint.setTypeface(nm.r1("fonts/rcondensedbold.ttf"));
+        textPaint.setTextSize(nm.O(21.3f));
+        textPaint.setColor(-1);
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        boolean z = false;
+        setPadding(0, 0, 0, 0);
+        if (w04Var.A0(4)) {
+            r04 r04Var = new r04(this, 4, R.drawable.msg_limit_links, fj6.M0(2131743858, null));
+            int i = w04.B1;
+            if (!t9f.h(w04Var.a).p()) {
+                Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_mini_lock3).mutate();
+                r04Var.j = mutate;
+                mutate.setColorFilter(new PorterDuffColorFilter(yle.q1(0.6f, -1), PorterDuff.Mode.SRC_IN));
+                Paint paint2 = new Paint(1);
+                r04Var.n = paint2;
+                paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+            }
+            arrayList.add(r04Var);
+        }
+        if (w04Var.A0(0)) {
+            arrayList.add(new r04(this, 0, R.drawable.map_pin3, fj6.M0(2131743857, null)));
+        }
+        if (w04Var.A0(5)) {
+            hyf hyfVar = iyf.b;
+            r04[] r04VarArr = {null};
+            StringBuilder sb = new StringBuilder();
+            sb.append(hyfVar == null ? "🌤" : hyfVar.c);
+            sb.append(" ");
+            sb.append(hyfVar == null ? iyf.a() ? "24°C" : "72°F" : hyfVar.a());
+            CharSequence m = oz3.m(sb.toString(), textPaint.getFontMetricsInt(), false, null, 0);
+            CharSequence charSequence = m;
+            if (mk7.w1(w04Var.a).r4.N2.f) {
+                charSequence = m;
+                charSequence = m;
+                if (gyh.d("android.permission.ACCESS_COARSE_LOCATION") && hyfVar == null) {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("___");
+                    spannableStringBuilder.setSpan(new xh6(nm.M(68.0f), this), 0, spannableStringBuilder.length(), 33);
+                    r04VarArr[0] = new r04(this, spannableStringBuilder);
+                    gyh.c(R.raw.permission_request_location, 2131746834, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new ta(new ta(new ox1(this, r04VarArr, (byte) 17), z, (byte) 10), z, (byte) 11));
+                    charSequence = spannableStringBuilder;
+                }
+            }
+            r04 r04Var2 = r04VarArr[0];
+            arrayList.add(r04Var2 == null ? new r04(this, charSequence) : r04Var2);
+        }
+        if (w04Var.A0(6)) {
+            arrayList.add(new r04(this, 6, R.drawable.filled_widget_captions, fj6.M0(2131743859, null)));
+        }
+        if (w04Var.A0(1)) {
+            arrayList.add(new r04(this, 1, R.drawable.filled_widget_music, fj6.M0(2131743860, null)));
+        }
+        if (w04Var.A0(2)) {
+            arrayList.add(new r04(this, 2, R.drawable.filled_premium_camera, fj6.M0(2131743856, null)));
+        }
+        if (w04Var.A0(3)) {
+            arrayList.add(new t04(this));
+        }
     }
 
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        canvas.drawColor(-14737633);
-        Paint paint = this.b;
-        paint.setColor(-13224394);
-        float f = this.J;
-        int i = (int) f;
-        RectF rectF = this.H;
-        RectF rectF2 = this.y;
-        RectF rectF3 = this.x;
-        RectF rectF4 = i <= 0 ? rectF3 : i == 1 ? rectF2 : rectF;
-        int ceil = (int) Math.ceil(f);
-        RectF rectF5 = ceil <= 0 ? rectF3 : ceil == 1 ? rectF2 : rectF;
-        float f2 = this.J;
-        RectF rectF6 = this.I;
-        nm.Z1(f2 - ((int) f2), rectF4, rectF5, rectF6);
-        canvas.drawRoundRect(rectF6, nm.M(20.0f), nm.M(20.0f), paint);
-        StaticLayout staticLayout = this.c;
-        TextPaint textPaint = this.a;
-        if (staticLayout != null) {
-            canvas.save();
-            canvas.translate((rectF3.left + nm.M(12.0f)) - this.e, mq1.x(rectF3.height(), this.c.getHeight(), 2.0f, rectF3.top));
-            textPaint.setColor(ro2.f(Utilities.i(1.0f - Math.abs(this.J - 0.0f), 1.0f, 0.0f), -8158333, -1));
-            this.c.draw(canvas);
-            canvas.restore();
+        ArrayList arrayList = this.c;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            try {
+                float[] fArr = this.d;
+                if (i2 >= fArr.length) {
+                    break;
+                }
+                fArr[i2] = 0.0f;
+                i2++;
+            } catch (Exception e) {
+                ug4.g(e, true);
+            }
         }
-        if (this.f != null) {
-            canvas.save();
-            canvas.translate((rectF2.left + nm.M(12.0f)) - this.n, mq1.x(rectF2.height(), this.f.getHeight(), 2.0f, rectF2.top));
-            textPaint.setColor(ro2.f(Utilities.i(1.0f - Math.abs(this.J - 1.0f), 1.0f, 0.0f), -8158333, -1));
-            this.f.draw(canvas);
-            canvas.restore();
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            q04 q04Var = (q04) obj;
+            int i4 = q04Var.e - 1;
+            float[] fArr2 = this.d;
+            float f = fArr2[i4];
+            if (f > 0.0f) {
+                fArr2[i4] = f + nm.M(10.0f);
+            }
+            float[] fArr3 = this.d;
+            fArr3[i4] = fArr3[i4] + q04Var.h.f(false, q04Var.b);
         }
-        if (this.r != null) {
-            canvas.save();
-            canvas.translate((rectF.left + nm.M(12.0f)) - this.w, mq1.x(rectF.height(), this.r.getHeight(), 2.0f, rectF.top));
-            textPaint.setColor(ro2.f(Utilities.i(1.0f - Math.abs(this.J - 2.0f), 1.0f, 0.0f), -8158333, -1));
-            this.r.draw(canvas);
-            canvas.restore();
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            q04 q04Var2 = (q04) obj2;
+            q04Var2.a(canvas, oq1.x((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), this.d[q04Var2.e - 1], 2.0f, getPaddingLeft()) + q04Var2.d, y69.x(48.0f, q04Var2.e - 1, nm.M(12.0f)));
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((q04) obj).b(true);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((q04) obj).b(false);
         }
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(40.0f) + nm.n);
-        if (getMeasuredWidth() != this.L || this.c == null) {
-            float M = nm.M(14.0f);
-            TextPaint textPaint = this.a;
-            textPaint.setTextSize(M);
-            textPaint.setTypeface(nm.o());
-            String N0 = ki6.N0("Emoji");
-            int measuredWidth = getMeasuredWidth();
-            Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-            StaticLayout staticLayout = new StaticLayout(N0, textPaint, measuredWidth, alignment, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineCount() >= 1 ? this.c.getLineWidth(0) : 0.0f;
-            this.e = this.c.getLineCount() >= 1 ? this.c.getLineLeft(0) : 0.0f;
-            StaticLayout staticLayout2 = new StaticLayout(ki6.N0("AccDescrStickers"), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
-            this.f = staticLayout2;
-            this.h = staticLayout2.getLineCount() >= 1 ? this.f.getLineWidth(0) : 0.0f;
-            this.n = this.f.getLineCount() >= 1 ? this.f.getLineLeft(0) : 0.0f;
-            StaticLayout staticLayout3 = new StaticLayout(ki6.M0(2131754875, null), textPaint, getMeasuredWidth(), alignment, 1.0f, 0.0f, false);
-            this.r = staticLayout3;
-            this.s = staticLayout3.getLineCount() >= 1 ? this.r.getLineWidth(0) : 0.0f;
-            this.w = this.r.getLineCount() >= 1 ? this.r.getLineLeft(0) : 0.0f;
-            float M2 = nm.M(14.0f) / 2.0f;
-            float M3 = nm.M(66.0f) / 2.0f;
-            float measuredWidth2 = (getMeasuredWidth() - ((((((nm.M(12.0f) + this.d) + nm.M(36.0f)) + this.h) + nm.M(36.0f)) + this.s) + nm.M(12.0f))) / 2.0f;
-            this.x.set(measuredWidth2, M2, this.d + measuredWidth2 + nm.M(24.0f), M3);
-            float M4 = this.d + nm.M(36.0f) + measuredWidth2;
-            this.y.set(M4, M2, this.h + M4 + nm.M(24.0f), M3);
-            float M5 = this.h + nm.M(36.0f) + M4;
-            this.H.set(M5, M2, this.s + M5 + nm.M(24.0f), M3);
-            nm.M(36.0f);
+        int size = View.MeasureSpec.getSize(i);
+        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
+        ArrayList arrayList = this.c;
+        int size2 = arrayList.size();
+        int i3 = 0;
+        int i4 = 1;
+        float f = 0.0f;
+        int i5 = 0;
+        while (i5 < size2) {
+            Object obj = arrayList.get(i5);
+            i5++;
+            q04 q04Var = (q04) obj;
+            q04Var.d = f;
+            float M = q04Var.b + nm.M(10.0f) + f;
+            if (M > paddingLeft) {
+                i4++;
+                q04Var.d = 0.0f;
+                f = q04Var.b + nm.M(10.0f) + 0.0f;
+            } else {
+                f = M;
+            }
+            q04Var.e = i4;
         }
-        this.L = getMeasuredWidth();
+        float[] fArr = this.d;
+        if (fArr == null || fArr.length != i4) {
+            this.d = new float[i4];
+        } else {
+            Arrays.fill(fArr, 0.0f);
+        }
+        int size3 = arrayList.size();
+        while (i3 < size3) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            q04 q04Var2 = (q04) obj2;
+            int i6 = q04Var2.e - 1;
+            float[] fArr2 = this.d;
+            float f2 = fArr2[i6];
+            if (f2 > 0.0f) {
+                fArr2[i6] = f2 + nm.M(10.0f);
+            }
+            float[] fArr3 = this.d;
+            fArr3[i6] = fArr3[i6] + q04Var2.b;
+        }
+        setMeasuredDimension(size, y69.x(12.0f, i4 - 1, y69.x(36.0f, i4, nm.M(24.0f))));
     }
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() != 0) {
-            if (motionEvent.getAction() != 1 || this.K == null) {
-                return super.onTouchEvent(motionEvent);
+        q04 q04Var;
+        tz3 tz3Var;
+        ArrayList arrayList = this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                q04Var = null;
+                break;
             }
-            if (this.x.contains(motionEvent.getX(), motionEvent.getY())) {
-                this.K.a(0);
-                return true;
-            }
-            if (this.y.contains(motionEvent.getX(), motionEvent.getY())) {
-                this.K.a(1);
-                return true;
-            }
-            if (this.H.contains(motionEvent.getX(), motionEvent.getY())) {
-                this.K.a(2);
+            Object obj = arrayList.get(i);
+            i++;
+            q04Var = (q04) obj;
+            if (q04Var.f.contains(motionEvent.getX(), motionEvent.getY())) {
+                break;
             }
         }
-        return true;
+        int size2 = arrayList.size();
+        int i2 = 0;
+        while (i2 < size2) {
+            Object obj2 = arrayList.get(i2);
+            i2++;
+            q04 q04Var2 = (q04) obj2;
+            if (q04Var2 != q04Var) {
+                q04Var2.g.c(false);
+            }
+        }
+        if (q04Var != null) {
+            q04Var.g.c((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) ? false : true);
+        }
+        if (motionEvent.getAction() == 1 && q04Var != null && (tz3Var = this.e) != null) {
+            byte b = q04Var.a;
+            w04 w04Var = tz3Var.b;
+            int i3 = w04.B1;
+            w04Var.D0(b);
+        }
+        return q04Var != null;
     }
 }

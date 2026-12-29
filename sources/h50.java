@@ -18,8 +18,8 @@ import javax.microedition.khronos.egl.EGL10;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.webrtc.TextureBufferImpl;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
 public abstract /* synthetic */ class h50 {
     public static float A(float f, float f2, float f3, float f4) {
         return ((f * f2) + f3) / f4;
@@ -73,12 +73,12 @@ public abstract /* synthetic */ class h50 {
             return 90;
         }
         if (rotation == 2) {
-            return yv7.J2;
+            return ex7.J2;
         }
         if (rotation != 3) {
             return 0;
         }
-        return yv7.s4;
+        return ex7.s4;
     }
 
     public static float c(float f, float f2, float f3, float f4) {
@@ -93,8 +93,8 @@ public abstract /* synthetic */ class h50 {
         return context.getResources().getDrawable(i).mutate();
     }
 
-    public static CharSequence f(hua huaVar, String str, boolean z, int[] iArr, int i) {
-        return nz3.m(str, huaVar.getPaint().getFontMetricsInt(), z, iArr, i);
+    public static CharSequence f(bwa bwaVar, String str, boolean z, int[] iArr, int i) {
+        return oz3.m(str, bwaVar.getPaint().getFontMetricsInt(), z, iArr, i);
     }
 
     public static Object g(int i, ArrayList arrayList) {
@@ -145,11 +145,11 @@ public abstract /* synthetic */ class h50 {
 
     public static void q(int i, StringBuilder sb) {
         sb.append(i);
-        tg4.b(sb.toString());
+        ug4.b(sb.toString());
     }
 
     public static void r(int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(ki6.M0(i, null));
+        arrayList.add(fj6.M0(i, null));
         arrayList2.add(num);
     }
 
@@ -159,27 +159,27 @@ public abstract /* synthetic */ class h50 {
     }
 
     public static void t(String str, int i, ArrayList arrayList, int i2, ArrayList arrayList2) {
-        arrayList.add(ki6.M0(i, str));
+        arrayList.add(fj6.M0(i, str));
         arrayList2.add(Integer.valueOf(i2));
     }
 
     public static void u(String str, int i, ArrayList arrayList, ArrayList arrayList2, Integer num) {
-        arrayList.add(ki6.M0(i, str));
+        arrayList.add(fj6.M0(i, str));
         arrayList2.add(num);
     }
 
     public static void v(String str, int i, AlertDialog$Builder alertDialog$Builder, re reVar) {
-        alertDialog$Builder.j(ki6.M0(i, str), reVar);
+        alertDialog$Builder.j(fj6.M0(i, str), reVar);
         alertDialog$Builder.o();
     }
 
-    public static void w(String str, u41 u41Var, int i, int i2) {
-        u41Var.Q(i, i2, nm.X2(str)).j();
+    public static void w(String str, v41 v41Var, int i, int i2) {
+        v41Var.Q(i, i2, nm.X2(str)).j();
     }
 
     public static void x(EGL10 egl10, StringBuilder sb) {
         sb.append(GLUtils.getEGLErrorString(egl10.eglGetError()));
-        tg4.d(sb.toString());
+        ug4.d(sb.toString());
     }
 
     public static float y(float f, float f2, float f3, float f4) {

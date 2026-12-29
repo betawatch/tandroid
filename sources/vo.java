@@ -13,7 +13,7 @@ import android.text.TextUtils;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public class vo extends View {
     public boolean a;
@@ -40,8 +40,8 @@ public class vo extends View {
         this.c.a();
     }
 
-    public final void b(float f, long j, h63 h63Var) {
-        this.c.n(f, j, h63Var);
+    public final void b(float f, long j, i63 i63Var) {
+        this.c.n(f, j, i63Var);
     }
 
     public final void c(CharSequence charSequence, boolean z, boolean z2) {

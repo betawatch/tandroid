@@ -2,169 +2,80 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class px3 extends FrameLayout implements tie {
-    public boolean H;
-    public final wie a;
-    public int b;
-    public boolean c;
-    public final ox3 d;
-    public final int e;
-    public boolean f;
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public final rm w;
-    public int x;
-    public final uo y;
+public final class px3 extends ox3 {
+    public final /* synthetic */ int i2;
+    public final /* synthetic */ ule j2;
+    public final /* synthetic */ boolean k2;
+    public final /* synthetic */ qx3 l2;
 
-    public px3(Context context, String str, boolean z, boolean z2, int i, wie wieVar) {
-        super(context);
-        this.h = -1;
-        this.w = new rm(this);
-        byte b = 1;
-        uo uoVar = new uo(false, true, true);
-        this.y = uoVar;
-        uoVar.n(0.2f, 160L, h63.h);
-        uoVar.w(nm.M(15.33f));
-        uoVar.b = 5;
-        this.e = i;
-        ox3 ox3Var = new ox3(this, context, wieVar, i, wieVar, z2);
-        this.d = ox3Var;
-        uoVar.setCallback(ox3Var);
-        ox3Var.setTextSize(1, 17.0f);
-        cke.D(ox3Var, aje.B6, wieVar);
-        int i2 = aje.A6;
-        cke.X(ox3Var, i2, wieVar);
-        ox3Var.setBackground(null);
-        if (z) {
-            ox3Var.setMaxLines(5);
-            ox3Var.setSingleLine(false);
-        } else {
-            ox3Var.setMaxLines(1);
-            ox3Var.setSingleLine(true);
-        }
-        ox3Var.setPadding(nm.M(21.0f), nm.M(15.0f), nm.M((i > 0 ? 42 : 0) + 21), nm.M(15.0f));
-        ox3Var.setGravity((ki6.a0 ? 5 : 3) | 48);
-        ox3Var.setInputType((z ? 131072 : 0) | 573441);
-        ox3Var.setRawInputType((z ? 131072 : 0) | 573441);
-        ox3Var.setHint(str);
-        this.a = wieVar;
-        int u0 = aje.u0(i2, wieVar);
-        this.b = u0;
-        ox3Var.setCursorColor(u0);
-        ox3Var.setCursorSize(nm.M(19.0f));
-        ox3Var.setCursorWidth(1.5f);
-        ox3Var.addTextChangedListener(new rj(this, i, z));
-        ox3Var.setOnFocusChangeListener(new cx3(this, b));
-        addView(ox3Var, nqh.e(-1, -1, 48));
-        c();
-    }
-
-    public final void c() {
-        int i;
-        if (this.d == null) {
-            return;
-        }
-        this.x = this.e - getText().length();
-        this.y.t(((!TextUtils.isEmpty(getText()) || this.f) && (!this.n || (this.s && !this.r)) && ((i = this.h) == -1 || this.x <= i)) ? String.valueOf(this.x) : "", true, true);
-    }
-
-    public final void d(Runnable runnable) {
-        ox3 ox3Var = this.d;
-        ox3Var.setImeOptions(6);
-        ox3Var.setOnEditorActionListener(new wy1(runnable, (byte) 2));
-    }
-
-    public CharSequence getText() {
-        return this.d.getText();
-    }
-
-    public TLRPC.TL_textWithEntities getTextWithEntities() {
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {getText()};
-        tL_textWithEntities.entities = sy6.e0(b6f.w0).Z(charSequenceArr, true, true);
-        tL_textWithEntities.text = charSequenceArr[0].toString();
-        return tL_textWithEntities;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public px3(qx3 qx3Var, Context context, ule uleVar, int i, ule uleVar2, boolean z) {
+        super(context, uleVar);
+        this.l2 = qx3Var;
+        this.i2 = i;
+        this.j2 = uleVar2;
+        this.k2 = z;
     }
 
     @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        qx3 qx3Var = this.l2;
+        uo uoVar = qx3Var.y;
+        uoVar.u(qx3Var.w.a(yle.u0(qx3Var.x <= 0 ? yle.j7 : yle.J5, this.j2), false));
+        uoVar.setBounds(getScrollX(), getHeight() - Math.min(nm.M(52.0f), getHeight()), nm.M(42.0f) + ((getWidth() + getScrollX()) - getPaddingRight()), getHeight());
+        uoVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (this.k2 && menu.findItem(R.id.menu_bold) == null) {
+            menu.removeItem(android.R.id.shareText);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fj6.M0(2131753626, null));
+            spannableStringBuilder.setSpan(new s6f(nm.o()), 0, spannableStringBuilder.length(), 33);
+            menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(fj6.M0(2131748729, null));
+            spannableStringBuilder2.setSpan(new s6f(nm.r1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+            menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
+            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(fj6.M0(2131743852, null));
+            oke okeVar = new oke();
+            okeVar.a |= 8;
+            spannableStringBuilder3.setSpan(new pke(okeVar, 0), 0, spannableStringBuilder3.length(), 33);
+            menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 8, spannableStringBuilder3);
+            menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, fj6.M0(2131745868, null));
+        }
+    }
+
+    @Override // ox3, org.telegram.ui.Components.EditTextBoldCursor, sx3, android.widget.TextView, android.view.View
     public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
         super.onDraw(canvas);
-        if (this.H) {
-            canvas.drawLine(ki6.a0 ? 0.0f : nm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? nm.M(22.0f) : 0), getMeasuredHeight() - 1, aje.h0);
+        canvas.restore();
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, sx3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        qx3 qx3Var = this.l2;
+        uo uoVar = qx3Var.y;
+        if (uoVar == null || this.i2 <= 0) {
+            return;
         }
+        uoVar.a();
+        qx3Var.c();
     }
 
-    public void setDivider(boolean z) {
-        this.H = z;
-        setWillNotDraw(!z);
-    }
-
-    public void setShowLimitOnFocus(boolean z) {
-        this.n = z;
-    }
-
-    public void setShowLimitWhenEmpty(boolean z) {
-        this.f = z;
-        if (z) {
-            c();
-        }
-    }
-
-    public void setShowLimitWhenNear(int i) {
-        this.h = i;
-        c();
-    }
-
-    public void setText(TLRPC.TL_textWithEntities tL_textWithEntities) {
-        this.c = true;
-        CharSequence i0 = xa7.i0(tL_textWithEntities, false);
-        ox3 ox3Var = this.d;
-        ox3Var.setText(i0);
-        ox3Var.setSelection(ox3Var.getText().length());
-        this.c = false;
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        ox3 ox3Var = this.d;
-        if (ox3Var != null) {
-            try {
-                int u0 = aje.u0(aje.A6, this.a);
-                if (u0 != this.b) {
-                    this.b = u0;
-                    ox3Var.setCursorColor(u0);
-                }
-            } catch (Exception e) {
-                tg4.g(e, true);
-            }
-        }
-    }
-
-    public void a(boolean z) {
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void b(Editable editable) {
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.c = true;
-        ox3 ox3Var = this.d;
-        ox3Var.setText(charSequence);
-        ox3Var.setSelection(ox3Var.getText().length());
-        this.c = false;
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.l2.y || super.verifyDrawable(drawable);
     }
 }

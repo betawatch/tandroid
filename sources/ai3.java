@@ -1,15 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface ai3 {
-    void a(rfe rfeVar, rfe rfeVar2, int i);
+public final class ai3 {
+    public final nie a;
+    public final char b;
+    public final boolean c;
+    public final boolean d;
+    public ai3 e;
+    public ai3 f;
+    public int g = 1;
+    public int h = 1;
 
-    char b();
-
-    int c();
-
-    int d(zh3 zh3Var, zh3 zh3Var2);
-
-    char e();
+    public ai3(nie nieVar, char c, boolean z, boolean z2, ai3 ai3Var) {
+        this.a = nieVar;
+        this.b = c;
+        this.c = z;
+        this.d = z2;
+        this.e = ai3Var;
+    }
 }

@@ -1,87 +1,92 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.nio.ByteBuffer;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class izh {
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final long a(String str, long j, long j2, long j3) {
-        String str2;
-        Long l;
-        boolean z;
-        int i = ipb.a;
-        try {
-            str2 = System.getProperty(str);
-        } catch (SecurityException unused) {
-            str2 = null;
+    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
+        int length = (bArr != null ? bArr.length : 0) + 32;
+        if (uuidArr != null) {
+            length += (uuidArr.length << 4) + 4;
         }
-        if (str2 == null) {
-            return j;
+        ByteBuffer allocate = ByteBuffer.allocate(length);
+        allocate.putInt(length);
+        allocate.putInt(1886614376);
+        allocate.putInt(uuidArr != null ? 16777216 : 0);
+        allocate.putLong(uuid.getMostSignificantBits());
+        allocate.putLong(uuid.getLeastSignificantBits());
+        if (uuidArr != null) {
+            allocate.putInt(uuidArr.length);
+            for (UUID uuid2 : uuidArr) {
+                allocate.putLong(uuid2.getMostSignificantBits());
+                allocate.putLong(uuid2.getLeastSignificantBits());
+            }
         }
-        str2.getClass();
-        int length = str2.length();
-        if (length != 0) {
-            int i2 = 0;
-            char charAt = str2.charAt(0);
-            long j4 = -9223372036854775807L;
-            if (uy5.d(charAt, 48) < 0) {
-                z = true;
-                if (length != 1) {
-                    if (charAt == '+') {
-                        z = false;
-                        i2 = 1;
-                    } else if (charAt == '-') {
-                        j4 = Long.MIN_VALUE;
-                        i2 = 1;
-                    }
-                }
-            } else {
-                z = false;
-            }
-            long j5 = 0;
-            long j6 = -256204778801521550L;
-            while (i2 < length) {
-                int digit = Character.digit((int) str2.charAt(i2), 10);
-                if (digit >= 0) {
-                    if (j5 < j6) {
-                        if (j6 == -256204778801521550L) {
-                            j6 = j4 / 10;
-                            if (j5 < j6) {
-                            }
-                        }
-                    }
-                    long j7 = j5 * 10;
-                    int i3 = length;
-                    int i4 = i2;
-                    long j8 = digit;
-                    if (j7 >= j4 + j8) {
-                        j5 = j7 - j8;
-                        i2 = i4 + 1;
-                        length = i3;
-                    }
-                }
-            }
-            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
-            if (l != null) {
-                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
-            }
-            long longValue = l.longValue();
-            if (j2 <= longValue && longValue <= j3) {
-                return longValue;
-            }
-            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
+        if (bArr == null || bArr.length == 0) {
+            allocate.putInt(0);
+        } else {
+            allocate.putInt(bArr.length);
+            allocate.put(bArr);
         }
-        l = null;
-        if (l != null) {
-        }
+        return allocate.array();
     }
 
-    public static int b(int i, int i2, String str) {
-        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
+    public static a89 b(byte[] bArr) {
+        UUID[] uuidArr;
+        r88 r88Var = new r88(bArr);
+        if (r88Var.c < 32) {
+            return null;
+        }
+        r88Var.N(0);
+        int a = r88Var.a();
+        int m = r88Var.m();
+        if (m != a) {
+            tgg.g("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
+            return null;
+        }
+        int m2 = r88Var.m();
+        if (m2 != 1886614376) {
+            nu8.q(m2, "Atom type is not pssh: ", "PsshAtomUtil");
+            return null;
+        }
+        int e = q01.e(r88Var.m());
+        if (e > 1) {
+            nu8.q(e, "Unsupported pssh version: ", "PsshAtomUtil");
+            return null;
+        }
+        UUID uuid = new UUID(r88Var.u(), r88Var.u());
+        if (e == 1) {
+            int E = r88Var.E();
+            uuidArr = new UUID[E];
+            for (int i = 0; i < E; i++) {
+                uuidArr[i] = new UUID(r88Var.u(), r88Var.u());
+            }
+        } else {
+            uuidArr = null;
+        }
+        int E2 = r88Var.E();
+        int a2 = r88Var.a();
+        if (E2 == a2) {
+            byte[] bArr2 = new byte[E2];
+            r88Var.k(0, E2, bArr2);
+            return new a89(uuid, e, bArr2, uuidArr);
+        }
+        tgg.g("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
+        return null;
+    }
+
+    public static byte[] c(UUID uuid, byte[] bArr) {
+        a89 b = b(bArr);
+        if (b == null) {
+            return null;
+        }
+        UUID uuid2 = (UUID) b.c;
+        if (uuid.equals(uuid2)) {
+            return (byte[]) b.b;
+        }
+        tgg.g("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
+        return null;
     }
 }

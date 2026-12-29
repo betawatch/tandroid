@@ -1,86 +1,61 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.SecretMediaViewer;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class f6a extends FrameLayout {
-    public static final /* synthetic */ int H = 0;
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public final zne d;
-    public boolean e;
-    public long f;
-    public long h;
-    public final pa9 n;
-    public final TextPaint r;
-    public StaticLayout s;
-    public float w;
-    public float x;
-    public final /* synthetic */ SecretMediaViewer y;
+public final class f6a extends TextView {
+    private final Path a;
+    public final RectF b;
+    public final Paint c;
+    public final /* synthetic */ m6a d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f6a(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.y = secretMediaViewer;
-        this.c = new RectF();
-        this.d = new zne();
-        this.r = new TextPaint(1);
-        setWillNotDraw(false);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeWidth(nm.M(1.5f));
-        paint.setColor(-1644826);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint paint2 = new Paint(1);
-        this.a = paint2;
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setColor(-1644826);
-        paint2.setStrokeWidth(nm.M(2.0f));
-        new Paint(1).setColor(2130706432);
-        pa9 pa9Var = new pa9(R.raw.fire_on, nm.M(16.0f), nm.M(16.0f));
-        this.n = pa9Var;
-        pa9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        pa9Var.N(this);
-        pa9Var.start();
+    public f6a(m6a m6aVar, Context context) {
+        super(context);
+        this.d = m6aVar;
+        this.a = new Path();
+        this.b = new RectF();
+        this.c = new Paint();
     }
 
-    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
-        java.lang.NullPointerException: Cannot invoke "jadx.core.dex.instructions.args.SSAVar.use(jadx.core.dex.instructions.args.RegisterArg)" because "ssaVar" is null
-        	at jadx.core.dex.nodes.InsnNode.rebindArgs(InsnNode.java:493)
-        	at jadx.core.dex.nodes.InsnNode.rebindArgs(InsnNode.java:496)
-        */
     @Override // android.view.View
-    public final void onDraw(android.graphics.Canvas r15) {
-        /*
-            Method dump skipped, instructions count: 213
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: f6a.onDraw(android.graphics.Canvas):void");
+    public final void dispatchDraw(Canvas canvas) {
+        int q1 = yle.q1(0.15f, yle.u0(yle.i6, this.d.c));
+        Paint paint = this.c;
+        paint.setColor(q1);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, width, height);
+        Path path = this.a;
+        Paint paint2 = bf9.T;
+        bf9.h(rectF, nm.P, path);
+        canvas.drawPath(this.a, paint);
+        super.dispatchDraw(canvas);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float measuredWidth = getMeasuredWidth() - nm.M(35.0f);
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float O = nm.O(10.5f);
-        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
-        setPivotX(measuredWidth);
-        setPivotY(measuredHeight);
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int width = getWidth();
+        int i5 = 0;
+        int i6 = 0;
+        while (true) {
+            m6a m6aVar = this.d;
+            if (i5 >= m6aVar.getChildCount()) {
+                setPivotX((width + i6) / 2.0f);
+                return;
+            } else {
+                width = Math.min(width, m6aVar.getChildAt(i5).getLeft());
+                i6 = Math.max(i6, m6aVar.getChildAt(i5).getRight());
+                i5++;
+            }
+        }
     }
 }

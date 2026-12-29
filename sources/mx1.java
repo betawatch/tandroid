@@ -2,9 +2,9 @@
 
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mx1 implements a8f {
+public final /* synthetic */ class mx1 implements rbf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
     public final /* synthetic */ long c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class mx1 implements a8f {
         this.c = j;
     }
 
-    @Override // a8f
+    @Override // rbf
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
         long j = this.c;
@@ -26,12 +26,12 @@ public final /* synthetic */ class mx1 implements a8f {
                 Boolean bool = (Boolean) obj4;
                 float f = ChatActivityEnterView.s9;
                 ChatActivityEnterView chatActivityEnterView = this.b;
-                chatActivityEnterView.I1((ylc) obj);
+                chatActivityEnterView.I1((qoc) obj);
                 if (!chatActivityEnterView.e() || num.intValue() != 0) {
                     chatActivityEnterView.L1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
                     break;
                 } else {
-                    qk.I(chatActivityEnterView.G3, j, new jy1(chatActivityEnterView), chatActivityEnterView.N4);
+                    qk.I(chatActivityEnterView.G3, j, new ky1(chatActivityEnterView), chatActivityEnterView.N4);
                     break;
                 }
                 break;
@@ -47,7 +47,7 @@ public final /* synthetic */ class mx1 implements a8f {
                         chatActivityEnterView2.L1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
                         break;
                     } else {
-                        qk.I(chatActivityEnterView2.G3, j, new gy1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.N4);
+                        qk.I(chatActivityEnterView2.G3, j, new hy1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.N4);
                         break;
                     }
                 } else {

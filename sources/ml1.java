@@ -1,48 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class ml1 {
-    public static final char[] a = new char[yv7.B1];
-    public static final byte[] b = new byte[yv7.J1];
+    public final /* synthetic */ byte a;
+    public char[] b;
+    public int c;
 
-    static {
-        int i = 0;
-        for (int i2 = 0; i2 < 32; i2++) {
-        }
-        a('b', 8);
-        a('t', 9);
-        a('n', 10);
-        a('f', 12);
-        a('r', 13);
-        a('/', 47);
-        a('\"', 34);
-        a('\\', 92);
-        while (true) {
-            byte[] bArr = b;
-            if (i >= 33) {
-                bArr[9] = 3;
-                bArr[10] = 3;
-                bArr[13] = 3;
-                bArr[32] = 3;
-                bArr[44] = 4;
-                bArr[58] = 5;
-                bArr[123] = 6;
-                bArr[125] = 7;
-                bArr[91] = 8;
-                bArr[93] = 9;
-                bArr[34] = 1;
-                bArr[92] = 2;
-                return;
+    public final void a(int i, int i2) {
+        int i3 = i2 + i;
+        char[] cArr = this.b;
+        if (cArr.length <= i3) {
+            int i4 = i << 1;
+            if (i3 < i4) {
+                i3 = i4;
             }
-            bArr[i] = Byte.MAX_VALUE;
-            i++;
+            this.b = Arrays.copyOf(cArr, i3);
         }
     }
 
-    public static void a(char c, int i) {
-        if (c != 'u') {
-            a[c] = (char) i;
+    public final void b() {
+        ll1 ll1Var = ll1.c;
+        char[] cArr = this.b;
+        ll1Var.getClass();
+        cArr.getClass();
+        synchronized (ll1Var) {
+            int i = ll1Var.b;
+            if (cArr.length + i < cu.a) {
+                ll1Var.b = i + cArr.length;
+                ll1Var.a.addLast(cArr);
+            }
         }
+    }
+
+    public final void c(String str) {
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return;
+        }
+        a(this.c, length);
+        str.getChars(0, str.length(), this.b, this.c);
+        this.c += length;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+        }
+        return new String(this.b, 0, this.c);
     }
 }

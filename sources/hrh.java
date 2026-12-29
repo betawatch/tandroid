@@ -1,19 +1,15 @@
 // default package
 
-import java.io.IOException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class hrh extends IOException {
-    public static hrh a() {
-        return new hrh("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-    }
-
-    public static hrh b() {
-        return new hrh("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-    }
-
-    public static hrh c() {
-        return new hrh("Protocol message had invalid UTF-8.");
+public abstract class hrh {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
+        }
+        return null;
     }
 }

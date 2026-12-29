@@ -1,41 +1,39 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class pcc extends ibc {
-    public String transaction_id;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "messageActionGiftTon";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.currency = inputSerializedData.readString(z);
-        this.amount = inputSerializedData.readInt64(z);
-        this.cryptoCurrency = inputSerializedData.readString(z);
-        this.cryptoAmount = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.transaction_id = inputSerializedData.readString(z);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class pcc extends TLObject {
+    public static pcc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        pcc pccVar;
+        switch (i) {
+            case -1715350371:
+                pccVar = new ucc();
+                break;
+            case -1222740358:
+                pccVar = new vcc();
+                break;
+            case -952869270:
+                pccVar = new rcc();
+                break;
+            case -146520221:
+                qcc qccVar = new qcc();
+                qccVar.value = new ArrayList<>();
+                pccVar = qccVar;
+                break;
+            case 736157604:
+                pccVar = new tcc();
+                break;
+            case 1064139624:
+                pccVar = new scc();
+                break;
+            default:
+                pccVar = null;
+                break;
         }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1465661799);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.currency);
-        outputSerializedData.writeInt64(this.amount);
-        outputSerializedData.writeString(this.cryptoCurrency);
-        outputSerializedData.writeInt64(this.cryptoAmount);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.transaction_id);
-        }
+        return (pcc) TLObject.TLdeserialize("JSONValue", pccVar, inputSerializedData, i, z);
     }
 }

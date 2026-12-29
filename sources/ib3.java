@@ -1,39 +1,35 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ib3 implements DialogInterface.OnClickListener {
+public final /* synthetic */ class ib3 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ lb3 b;
 
-    public /* synthetic */ ib3(int i, byte b) {
+    public /* synthetic */ ib3(lb3 lb3Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = lb3Var;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        lb3 lb3Var = this.b;
+        switch (b) {
             case 0:
-                int i2 = 2 - i;
-                if (i2 != this.b) {
-                    fna.v(i2);
-                    break;
-                } else {
-                    fna.v(-1);
-                    break;
-                }
+                oxd oxdVar = new oxd();
+                oxdVar.suggestion = "VALIDATE_PASSWORD";
+                oxdVar.peer = new o8c();
+                lb3Var.getConnectionsManager().sendRequest(oxdVar, new ib3(lb3Var, b2));
+                break;
             default:
-                int i3 = 2 - i;
-                if (i3 != this.b) {
-                    fna.v(i3);
-                    break;
-                } else {
-                    fna.v(-1);
-                    break;
-                }
+                lb3Var.getMessagesController().c3(true);
+                break;
         }
     }
 }

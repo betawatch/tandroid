@@ -1,43 +1,17 @@
 // default package
 
-import android.os.Looper;
-import android.util.SparseArray;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class kjg implements OnCompleteListener, Runnable {
-    public static final gh9 d = new gh9(Looper.getMainLooper());
-    public static final SparseArray e = new SparseArray(2);
-    public static final AtomicInteger f = new AtomicInteger();
-    public int a;
-    public lpg b;
-    public Task c;
+public abstract class kjg {
+    public static final Object a = new Object();
 
-    public final void a() {
-        if (this.c == null || this.b == null) {
-            return;
+    public static final Object a(hya hyaVar, int i) {
+        Object obj;
+        hyaVar.getClass();
+        int b = vy5.b(hyaVar.c, i, hyaVar.a);
+        if (b < 0 || (obj = hyaVar.b[b]) == a) {
+            return null;
         }
-        e.delete(this.a);
-        d.removeCallbacks(this);
-        lpg lpgVar = this.b;
-        if (lpgVar != null) {
-            Task task = this.c;
-            int i = lpg.d;
-            lpgVar.a(task);
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final void onComplete(Task task) {
-        this.c = task;
-        a();
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        e.delete(this.a);
+        return obj;
     }
 }

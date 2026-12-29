@@ -1,35 +1,35 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnumObject;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class pld extends TLMethod {
-    public String message;
-    public p5c peer;
-    public e6c photo_id;
-    public nlc reason;
+public final class pld extends TLObject {
+    public ArrayList<bxb> chats;
+    public l2d full_user;
+    public ArrayList<k2d> users;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "users.userFull";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.reportProfilePhoto";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.full_user = l2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-91437323);
-        this.peer.serializeToStream(outputSerializedData);
-        this.photo_id.serializeToStream(outputSerializedData);
-        this.reason.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.message);
+        outputSerializedData.writeInt32(997004590);
+        this.full_user.serializeToStream(outputSerializedData);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

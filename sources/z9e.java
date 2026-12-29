@@ -5,30 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class z9e extends TLMethod {
-    private int flags;
-    public boolean future;
-    public boolean past;
+    public w9c stargift;
+    public g8c to_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.activateStealthMode";
+        return "payments.transferStarGift";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1471926630);
-        int flag = TLObject.setFlag(this.flags, 1, this.past);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.future);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt32(2132285290);
+        this.stargift.serializeToStream(outputSerializedData);
+        this.to_id.serializeToStream(outputSerializedData);
     }
 }

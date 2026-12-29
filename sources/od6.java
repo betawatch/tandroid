@@ -1,108 +1,345 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.TextView;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class od6 implements uga {
-    public final uga a;
-    public final uga b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public class od6 extends TextView {
+    public static Field M;
+    public static Class N;
+    public static Method O;
+    public Object H;
+    public boolean I;
+    public boolean J;
+    public PorterDuffColorFilter K;
+    public int L;
+    public final boolean a;
+    public final ld6 b;
+    public final ule c;
+    public jn d;
+    public pd6 e;
+    public nd6 f;
+    public nd6 h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public CharacterStyle w;
+    public int x;
+    public boolean y;
 
-    public od6(uga ugaVar, uga ugaVar2) {
-        ugaVar.getClass();
-        ugaVar2.getClass();
-        this.a = ugaVar;
-        this.b = ugaVar2;
+    public od6(Context context, ule uleVar) {
+        super(context);
+        this.I = false;
+        this.J = true;
+        this.a = false;
+        this.b = new ld6(this);
+        this.c = uleVar;
     }
 
-    @Override // uga
-    public final String a() {
-        return "kotlin.collections.LinkedHashMap";
-    }
-
-    @Override // uga
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // uga
-    public final int d(String str) {
-        str.getClass();
-        Integer b = plb.b(str);
-        if (b != null) {
-            return b.intValue();
-        }
-        ji6.l(str.concat(" is not a valid map index"));
+    public int a() {
         return 0;
     }
 
-    @Override // uga
-    public final gxh e() {
-        return ylb.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof od6)) {
-            return false;
-        }
-        od6 od6Var = (od6) obj;
-        return uy5.a(this.a, od6Var.a) && uy5.a(this.b, od6Var.b);
-    }
-
-    @Override // uga
-    public final int f() {
-        return 2;
-    }
-
-    @Override // uga
-    public final String g(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override // uga
-    public final List getAnnotations() {
-        return c64.a;
-    }
-
-    @Override // uga
-    public final List h(int i) {
-        if (i >= 0) {
-            return c64.a;
-        }
-        t6a.o(rh4.p(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
-    }
-
-    @Override // uga
-    public final uga i(int i) {
-        if (i < 0) {
-            t6a.o(rh4.p(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
+    public final ClickableSpan b(int i, int i2) {
+        Layout layout = getLayout();
+        if (layout == null) {
             return null;
         }
-        int i2 = i % 2;
-        if (i2 == 0) {
-            return this.a;
+        int paddingLeft = i - getPaddingLeft();
+        int textPaddingTop = i2 - getTextPaddingTop();
+        int lineForVertical = layout.getLineForVertical(textPaddingTop);
+        float f = paddingLeft;
+        int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
+        float lineLeft = layout.getLineLeft(lineForVertical);
+        if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && textPaddingTop >= 0 && textPaddingTop <= layout.getHeight()) {
+            ClickableSpan[] clickableSpanArr = (ClickableSpan[]) new SpannableString(layout.getText()).getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
+            if (clickableSpanArr.length != 0 && !nm.E1()) {
+                return clickableSpanArr[0];
+            }
         }
-        if (i2 == 1) {
-            return this.b;
-        }
-        vce.b("Unreached");
         return null;
     }
 
-    @Override // uga
-    public final boolean isInline() {
-        return false;
+    public int c() {
+        return yle.u0(yle.we, this.c);
     }
 
-    public final String toString() {
-        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
+    public final void e() {
+        this.J = false;
+        this.K = null;
+        invalidate();
+    }
+
+    public int getTextPaddingTop() {
+        int paddingTop = getPaddingTop();
+        return (getGravity() != 17 || getLayout() == null) ? paddingTop : Math.max(0, (((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2) + paddingTop;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (!this.y) {
+            this.y = true;
+            try {
+                if (N == null) {
+                    Field declaredField = TextView.class.getDeclaredField("mEditor");
+                    M = declaredField;
+                    declaredField.setAccessible(true);
+                    Class<?> cls = Class.forName("android.widget.Editor");
+                    N = cls;
+                    try {
+                        Method declaredMethod = cls.getDeclaredMethod("invalidateTextDisplayList", null);
+                        O = declaredMethod;
+                        declaredMethod.setAccessible(true);
+                    } catch (Exception unused) {
+                    }
+                }
+            } catch (Throwable th) {
+                ug4.g(th, true);
+            }
+        }
+        super.invalidate();
+        if (isHardwareAccelerated()) {
+            try {
+                if (O != null) {
+                    Object obj = this.H;
+                    if (obj == null) {
+                        obj = M.get(this);
+                        this.H = obj;
+                    }
+                    if (obj != null) {
+                        O.invoke(obj, null);
+                    }
+                }
+            } catch (Exception unused2) {
+            }
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d = nn.update(a(), this, this.d, getLayout());
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        nn.release(this, this.d);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00de  */
+    /* JADX WARN: Removed duplicated region for block: B:47:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x00d6  */
+    @Override // android.widget.TextView, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        boolean z;
+        Layout layout;
+        if (!this.a) {
+            canvas.save();
+            if (!this.n) {
+                canvas.translate(this.r ? 0.0f : getPaddingLeft(), this.s ? 0.0f : getTextPaddingTop());
+            }
+            ld6 ld6Var = this.b;
+            if (ld6Var != null && ld6Var.g(canvas)) {
+                invalidate();
+            }
+            canvas.restore();
+        }
+        super.onDraw(canvas);
+        boolean z2 = false;
+        try {
+            layout = getLayout();
+            float height = ((getGravity() & 16) == 0 || layout == null) ? 0.0f : ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - layout.getHeight()) / 2.0f) + getPaddingTop();
+            if (height == 0.0f && getPaddingLeft() == 0) {
+                z = false;
+            } else {
+                canvas.save();
+                try {
+                    canvas.translate(getPaddingLeft(), height);
+                    z = true;
+                } catch (Exception e) {
+                    e = e;
+                    canvas2 = canvas;
+                    z2 = true;
+                    if (!this.I) {
+                        ug4.g(e, true);
+                    }
+                    this.I = true;
+                    z = z2;
+                    if (z) {
+                    }
+                }
+            }
+            try {
+                this.d = nn.update(a(), this, this.d, getLayout());
+                if (this.J && (this.K == null || this.L != getPaint().linkColor)) {
+                    int i = getPaint().linkColor;
+                    this.L = i;
+                    this.K = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+                }
+                canvas2 = canvas;
+            } catch (Exception e2) {
+                e = e2;
+                canvas2 = canvas;
+            }
+        } catch (Exception e3) {
+            e = e3;
+            canvas2 = canvas;
+        }
+        try {
+            nn.drawAnimatedEmojis(canvas2, layout, this.d, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f, this.K);
+        } catch (Exception e4) {
+            e = e4;
+            z2 = z;
+            if (!this.I) {
+            }
+            this.I = true;
+            z = z2;
+            if (z) {
+            }
+        }
+        if (z) {
+            canvas2.restore();
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public void onMeasure(int i, int i2) {
+        int i3 = this.x;
+        if (i3 > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i)), View.MeasureSpec.getMode(i));
+        }
+        super.onMeasure(i, i2);
+        this.d = nn.update(a(), this, this.d, getLayout());
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        CharacterStyle characterStyle;
+        ld6 ld6Var = this.b;
+        if (ld6Var != null) {
+            Layout layout = getLayout();
+            ClickableSpan b = b((int) motionEvent.getX(), (int) motionEvent.getY());
+            if (b != null && motionEvent.getAction() == 0) {
+                pd6 pd6Var = new pd6(b, this.c, motionEvent.getX(), motionEvent.getY(), 0);
+                pd6Var.d(c());
+                this.e = pd6Var;
+                ld6Var.a(pd6Var, null);
+                SpannableString spannableString = new SpannableString(layout.getText());
+                int spanStart = spannableString.getSpanStart(this.e.i);
+                int spanEnd = spannableString.getSpanEnd(this.e.i);
+                ed6 b2 = this.e.b();
+                b2.d(layout, spanStart, getPaddingTop());
+                layout.getSelectionPath(spanStart, spanEnd, b2);
+                nm.i3(new hz5(this, pd6Var, b, (byte) 19), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                ld6Var.e(true);
+                pd6 pd6Var2 = this.e;
+                if (pd6Var2 != null && (characterStyle = pd6Var2.i) == b) {
+                    nd6 nd6Var = this.f;
+                    if (nd6Var != null) {
+                        nd6Var.a((ClickableSpan) characterStyle);
+                    } else if (characterStyle != null) {
+                        ((ClickableSpan) characterStyle).onClick(this);
+                    }
+                    this.e = null;
+                    return true;
+                }
+                this.e = null;
+            }
+            if (motionEvent.getAction() == 3) {
+                ld6Var.e(true);
+                this.e = null;
+            }
+        }
+        return this.e != null || super.onTouchEvent(motionEvent);
+    }
+
+    public void setDisablePaddingsOffset(boolean z) {
+        this.n = z;
+    }
+
+    public void setDisablePaddingsOffsetX(boolean z) {
+        this.r = z;
+    }
+
+    public void setDisablePaddingsOffsetY(boolean z) {
+        this.s = z;
+    }
+
+    public void setEmojiColor(int i) {
+        this.J = false;
+        this.K = new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN);
+        invalidate();
+    }
+
+    public void setLoading(CharacterStyle characterStyle) {
+        if (this.w != characterStyle) {
+            ld6 ld6Var = this.b;
+            ld6Var.f();
+            this.w = characterStyle;
+            uh6 j = ld6.j(getLayout(), characterStyle, getPaddingTop());
+            if (j != null) {
+                int d = d(yle.u0(yle.we, this.c));
+                j.g(yle.q1(0.8f, d), yle.q1(1.3f, d), yle.q1(1.0f, d), yle.q1(4.0f, d));
+                j.x.setStrokeWidth(nm.O(1.25f));
+                ld6Var.b(j, null);
+            }
+        }
+    }
+
+    @Override // android.widget.TextView
+    public void setMaxWidth(int i) {
+        this.x = i;
+    }
+
+    public void setOnLinkLongPressListener(nd6 nd6Var) {
+        this.h = nd6Var;
+    }
+
+    public void setOnLinkPressListener(nd6 nd6Var) {
+        this.f = nd6Var;
+    }
+
+    @Override // android.widget.TextView
+    public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.d = nn.update(a(), this, this.d, getLayout());
+    }
+
+    public od6(Context context) {
+        this(context, null);
+    }
+
+    public od6(Context context, ld6 ld6Var, ule uleVar) {
+        super(context);
+        this.I = false;
+        this.J = true;
+        this.a = true;
+        this.b = ld6Var;
+        this.c = uleVar;
+    }
+
+    public int d(int i) {
+        return i;
     }
 }

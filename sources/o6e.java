@@ -1,49 +1,36 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class o6e extends TLMethod {
+    public sbc bot;
+    public boolean enabled;
     private int flags;
-    public int limit;
-    public String offset;
-    public boolean order_by_date;
-    public boolean order_by_revenue;
-    public p5c peer;
+    public boolean write_allowed;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        igd igdVar;
-        if (-1261053863 != i) {
-            igdVar = null;
-        } else {
-            igdVar = new igd();
-            igdVar.suggested_bots = new ArrayList<>();
-            igdVar.users = new ArrayList<>();
-        }
-        return (igd) TLObject.TLdeserialize("payments.suggestedStarRefBots", igdVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getSuggestedStarRefBots";
+        return "messages.toggleBotInAttachMenu";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(225134839);
-        int flag = TLObject.setFlag(this.flags, 1, this.order_by_revenue);
+        outputSerializedData.writeInt32(1777704297);
+        int flag = TLObject.setFlag(this.flags, 1, this.write_allowed);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.order_by_date);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(flag);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

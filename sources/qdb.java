@@ -1,268 +1,156 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qdb extends wdb {
-    public boolean C;
-    public boolean D;
-    public final String E;
-    public int F;
-    public final ArrayList G;
-    public final ArrayList H;
-    public int I;
+public class qdb extends o74 {
+    public final owa A0;
+    public final c3b B0;
+    public final ImageReceiver C0;
+    public final TLRPC.Document v0;
+    public final Object w0;
+    public final int x0;
+    public boolean y0;
+    public final sn z0;
 
-    public qdb(int i, long j, String str, idb idbVar) {
-        super(i, j, 4, -1, idbVar);
-        this.G = new ArrayList();
-        this.H = new ArrayList();
-        this.I = 0;
-        this.E = str;
-    }
-
-    @Override // wdb
-    public final void C(ArrayList arrayList, boolean z) {
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = new ArrayList();
-        tpd tpdVar = new tpd();
-        tpdVar.order = new ArrayList<>();
-        int i = this.c;
-        tpdVar.bot = gj7.w1(i).s1(this.d);
-        tpdVar.lang_code = this.E;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            Integer num = (Integer) obj;
-            xa7 f = f(num.intValue());
-            if (f != null) {
-                tpdVar.order.add(gj7.u5(f.l.media));
-                arrayList2.add(f);
-                arrayList3.add(num);
-            }
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tpdVar, null);
-        ArrayList arrayList4 = this.H;
-        if (arrayList4.isEmpty()) {
-            arrayList4.add(new ArrayList());
-        }
-        ((ArrayList) arrayList4.get(0)).clear();
-        ((ArrayList) arrayList4.get(0)).addAll(arrayList3);
-        ArrayList arrayList5 = this.i;
-        arrayList5.clear();
-        arrayList5.addAll(arrayList2);
-    }
-
-    public final void F(ArrayList arrayList) {
+    public qdb(Context context, PointF pointF, float f, float f2, owa owaVar, TLRPC.Document document, Object obj) {
+        super(context, pointF);
+        this.x0 = -1;
+        this.y0 = false;
+        this.C0 = new ImageReceiver(null);
+        setRotation(f);
+        setScale(f2);
+        this.v0 = document;
+        this.A0 = owaVar;
+        this.w0 = obj;
         int i = 0;
         while (true) {
-            ArrayList arrayList2 = this.i;
-            if (i >= arrayList2.size()) {
+            if (i >= document.attributes.size()) {
                 break;
             }
-            xa7 xa7Var = (xa7) arrayList2.get(i);
-            int i2 = 0;
-            while (true) {
-                if (i2 >= arrayList.size()) {
-                    break;
+            u0c u0cVar = document.attributes.get(i);
+            if (u0cVar instanceof a1c) {
+                ldc ldcVar = u0cVar.mask_coords;
+                if (ldcVar != null) {
+                    this.x0 = ldcVar.n;
                 }
-                if (gj7.t0(xa7Var.l.media, (TLRPC.MessageMedia) arrayList.get(i2))) {
-                    arrayList2.remove(i);
-                    ArrayList arrayList3 = this.H;
-                    if (!arrayList3.isEmpty() && xa7Var.j1() < ((ArrayList) arrayList3.get(0)).size()) {
-                        ((ArrayList) arrayList3.get(0)).remove(xa7Var.j1());
-                    }
-                    i--;
-                } else {
-                    i2++;
-                }
-            }
-            i++;
-        }
-        ipd ipdVar = new ipd();
-        int i3 = this.c;
-        ipdVar.bot = gj7.w1(i3).s1(this.d);
-        ipdVar.lang_code = "";
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            ipdVar.media.add(gj7.u5((TLRPC.MessageMedia) arrayList.get(i4)));
-        }
-        ConnectionsManager.getInstance(i3).sendRequest(ipdVar, null);
-        tdb tdbVar = this.q;
-        nm.r(tdbVar);
-        nm.h3(tdbVar);
-    }
-
-    public final void G(TLRPC.InputMedia inputMedia, mrb mrbVar) {
-        ArrayList arrayList;
-        xa7 xa7Var;
-        int j1;
-        TL_stories.StoryItem storyItem;
-        TLRPC.MessageMedia messageMedia;
-        TLRPC.Document document;
-        int i = 0;
-        while (true) {
-            arrayList = this.i;
-            if (i >= arrayList.size()) {
-                xa7Var = null;
-                i = 0;
-                break;
-            }
-            xa7Var = (xa7) arrayList.get(i);
-            if (inputMedia != null && (storyItem = xa7Var.l) != null && (messageMedia = storyItem.media) != null) {
-                if (!(inputMedia instanceof TLRPC.TL_inputMediaPhoto)) {
-                    if ((inputMedia instanceof TLRPC.TL_inputMediaDocument) && (document = messageMedia.document) != null && document.id == ((TLRPC.TL_inputMediaDocument) inputMedia).id.id) {
-                        break;
-                    }
-                } else {
-                    TLRPC.Photo photo = messageMedia.photo;
-                    if (photo != null && photo.id == ((TLRPC.TL_inputMediaPhoto) inputMedia).id.id) {
-                        break;
-                    }
-                }
-            }
-            i++;
-        }
-        ArrayList arrayList2 = this.H;
-        if (xa7Var != null) {
-            arrayList.remove(xa7Var);
-            if (arrayList2.isEmpty()) {
-                arrayList2.add(new ArrayList());
-            }
-            if (i > 0 && i < ((ArrayList) arrayList2.get(0)).size()) {
-                ((ArrayList) arrayList2.get(0)).remove(i);
+            } else {
+                i++;
             }
         }
-        xa7 xa7Var2 = new xa7(this.c, new odb(this, this.d, mrbVar));
-        TLRPC.Message message = xa7Var2.k;
-        if (xa7Var == null) {
-            j1 = this.I;
-            this.I = j1 + 1;
-        } else {
-            j1 = xa7Var.j1();
+        c3b c3bVar = new c3b(this, context);
+        this.B0 = c3bVar;
+        addView(c3bVar, euh.c(-1.0f, -1));
+        this.z0 = new sn(c3bVar, 0L, 500L, i63.h);
+        ImageReceiver imageReceiver = this.C0;
+        imageReceiver.V0 = true;
+        imageReceiver.N0 = true;
+        imageReceiver.n0(c3bVar);
+        this.C0.Z(au5.b(document), null, au5.c(pg4.y(document.thumbs, 90, false, null, false), document), null, "webp", obj, 1);
+        this.C0.k1 = new w6a(this, (byte) 23);
+        k();
+    }
+
+    @Override // o74
+    public final n74 a() {
+        yd9 yd9Var = new yd9(this, getContext(), (byte) 2);
+        yd9Var.r = new RectF();
+        return yd9Var;
+    }
+
+    public int getAnchor() {
+        return this.x0;
+    }
+
+    public owa getBaseSize() {
+        return this.A0;
+    }
+
+    public long getDuration() {
+        ImageReceiver imageReceiver = this.C0;
+        ic9 x = imageReceiver.x();
+        if (x != null) {
+            return x.n();
         }
-        message.id = j1;
-        xa7Var2.l.id = j1;
-        xa7Var2.j = this;
-        xa7Var2.s0(false);
-        if (arrayList2.isEmpty()) {
-            arrayList2.add(new ArrayList());
+        if (imageReceiver.l() != null) {
+            return r2.d[4];
         }
-        ((ArrayList) arrayList2.get(0)).add(i, Integer.valueOf(xa7Var2.j1()));
-        arrayList.add(i, xa7Var2);
-        tdb tdbVar = this.q;
-        nm.r(tdbVar);
-        nm.h3(tdbVar);
+        return 0L;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final boolean H(Runnable runnable) {
-        opd opdVar;
-        if (this.C || this.D) {
-            return false;
+    public Object getParentObject() {
+        return this.w0;
+    }
+
+    @Override // o74
+    public ag9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new ag9();
         }
-        long j = this.d;
-        String str = this.E;
-        int i = this.c;
-        if (str != null) {
-            npd npdVar = new npd();
-            npdVar.bot = gj7.w1(i).s1(j);
-            npdVar.lang_code = str;
-            opdVar = npdVar;
-        } else {
-            opd opdVar2 = new opd();
-            opdVar2.bot = gj7.w1(i).s1(j);
-            opdVar = opdVar2;
+        float scaleX = viewGroup.getScaleX();
+        float scale = (getScale() + 0.5f) * getMeasuredWidth();
+        float f = scale / 2.0f;
+        float f2 = scale * scaleX;
+        return new ag9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
+    }
+
+    public TLRPC.Document getSticker() {
+        return this.v0;
+    }
+
+    @Override // o74
+    public final void k() {
+        owa owaVar = this.A0;
+        float f = owaVar.a / 2.0f;
+        float f2 = owaVar.b / 2.0f;
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.C0.H();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.C0.J();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        owa owaVar = this.A0;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) owaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) owaVar.b, TLObject.FLAG_30));
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.y0;
+        this.y0 = z2;
+        if (!z) {
+            this.z0.g(z2, true);
         }
-        this.C = true;
-        this.F = ConnectionsManager.getInstance(i).sendRequest(opdVar, new ata(this, runnable, (byte) 12));
-        return true;
+        this.B0.invalidate();
     }
 
-    public final void I(mrb mrbVar) {
-        xa7 xa7Var = new xa7(this.c, new odb(this, this.d, mrbVar));
-        TLRPC.Message message = xa7Var.k;
-        int i = this.I;
-        this.I = i + 1;
-        message.id = i;
-        xa7Var.l.id = i;
-        xa7Var.j = this;
-        xa7Var.s0(false);
-        ArrayList arrayList = this.H;
-        if (arrayList.isEmpty()) {
-            arrayList.add(new ArrayList());
+    public void q(ic9 ic9Var) {
+    }
+
+    public qdb(Context context, qdb qdbVar, PointF pointF) {
+        this(context, pointF, qdbVar.getRotation(), qdbVar.getScale(), qdbVar.A0, qdbVar.v0, qdbVar.w0);
+        if (qdbVar.y0) {
+            r(false);
         }
-        ((ArrayList) arrayList.get(0)).add(0, Integer.valueOf(xa7Var.j1()));
-        this.i.add(0, xa7Var);
-        tdb tdbVar = this.q;
-        nm.r(tdbVar);
-        nm.h3(tdbVar);
-    }
-
-    @Override // wdb
-    public final xa7 f(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.i;
-            if (i2 >= arrayList.size()) {
-                return null;
-            }
-            if (((xa7) arrayList.get(i2)).j1() == i) {
-                return (xa7) arrayList.get(i2);
-            }
-            i2++;
-        }
-    }
-
-    @Override // wdb
-    public final int g() {
-        return this.i.size();
-    }
-
-    @Override // wdb
-    public final ArrayList h() {
-        return this.H;
-    }
-
-    @Override // wdb
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // wdb
-    public final boolean k() {
-        return this.C;
-    }
-
-    @Override // wdb
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // wdb
-    public final boolean q(int i, List list, boolean z) {
-        return H(null);
-    }
-
-    @Override // wdb
-    public final boolean r(int i) {
-        return false;
-    }
-
-    @Override // wdb
-    public final void j() {
-    }
-
-    @Override // wdb
-    public final void s() {
-    }
-
-    @Override // wdb
-    public final void x() {
     }
 }

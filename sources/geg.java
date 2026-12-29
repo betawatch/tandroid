@@ -1,61 +1,7 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class geg implements xh9 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ ghg b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ ai9 d;
-
-    public /* synthetic */ geg(ghg ghgVar, ai9 ai9Var, String str) {
-        this.b = ghgVar;
-        this.d = ai9Var;
-        this.c = str;
-    }
-
-    @Override // xh9
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        ai9 ai9Var = this.d;
-        String str = this.c;
-        ghg ghgVar = this.b;
-        lji ljiVar = (lji) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        switch (b) {
-            case 0:
-                dvh.j("Not active connection", ghgVar.G != 1);
-                if (ai9Var != null) {
-                    g9g g9gVar = (g9g) ljiVar.k();
-                    Parcel R = g9gVar.R();
-                    R.writeString(str);
-                    g9gVar.W(R, 12);
-                }
-                taskCompletionSource.setResult(null);
-                break;
-            default:
-                dvh.j("Not active connection", ghgVar.G != 1);
-                g9g g9gVar2 = (g9g) ljiVar.k();
-                Parcel R2 = g9gVar2.R();
-                R2.writeString(str);
-                g9gVar2.W(R2, 12);
-                if (ai9Var != null) {
-                    g9g g9gVar3 = (g9g) ljiVar.k();
-                    Parcel R3 = g9gVar3.R();
-                    R3.writeString(str);
-                    g9gVar3.W(R3, 11);
-                }
-                taskCompletionSource.setResult(null);
-                break;
-        }
-    }
-
-    public /* synthetic */ geg(ghg ghgVar, String str, ai9 ai9Var) {
-        this.b = ghgVar;
-        this.c = str;
-        this.d = ai9Var;
-    }
+public abstract class geg extends h5g implements heg {
+    public static final /* synthetic */ int b = 0;
 }

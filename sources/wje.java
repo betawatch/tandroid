@@ -1,64 +1,31 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import java.lang.ref.WeakReference;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class wje {
-    public int a;
-    public int b = -1;
-    public byte c;
-    public float d;
-    public WeakReference e;
-    public wie f;
-    public int g;
-    public PorterDuff.Mode h;
-    public PorterDuffColorFilter i;
-    public WeakReference j;
-    public boolean k;
-    public byte l;
-    public boolean m;
-    public zje n;
-    public ake o;
+public final /* synthetic */ class wje implements d66, c66 {
+    public final /* synthetic */ lx3 a;
+    public final /* synthetic */ Menu b;
 
-    public final boolean a() {
-        WeakReference weakReference = this.e;
-        return weakReference != null && weakReference.get() == null;
+    public /* synthetic */ wje(lx3 lx3Var, Menu menu) {
+        this.a = lx3Var;
+        this.b = menu;
     }
 
-    public final int b() {
-        int i = this.a;
-        int i2 = this.b;
-        byte b = this.c;
-        float f = this.d;
-        wie wieVar = this.f;
-        if (wieVar == null) {
-            WeakReference weakReference = this.e;
-            wieVar = weakReference != null ? (wie) weakReference.get() : null;
-        }
-        return cke.P(i, i2, b, f, wieVar);
+    @Override // d66
+    public final void a(String str) {
+        lx3 lx3Var = this.a;
+        lx3Var.b = str;
+        lx3Var.b(this.b);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void c(int i, int i2, int i3, float f, wie wieVar) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
-        if (wieVar == null) {
-            this.e = null;
-            this.f = null;
-            return;
-        }
-        Class<?> cls = wieVar.getClass();
-        if (cls.isSynthetic() || cls.getName().contains("$$Lambda") || cls.getName().contains("$$ExternalSynthetic")) {
-            this.e = null;
-            this.f = wieVar;
-        } else {
-            this.e = new WeakReference(wieVar);
-            this.f = null;
-        }
+    @Override // c66
+    public final void l(Exception exc) {
+        ug4.d("mlkit: failed to detect language in selection");
+        ug4.g(exc, true);
+        lx3 lx3Var = this.a;
+        lx3Var.b = null;
+        lx3Var.b(this.b);
     }
 }

@@ -2,41 +2,52 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class clh {
-    public static jm7 a(sd3 sd3Var, boolean z, boolean z2) {
-        jm7 u = new bf3((byte) 13).u(sd3Var, !z ? js5.b : z2 ? js5.c : null, 0);
-        if (u == null || u.a.length == 0) {
-            return null;
-        }
-        return u;
+public final class clh extends nlh {
+    public final String a;
+
+    public clh(String str) {
+        this.a = str;
     }
 
-    public static jf4 b(z68 z68Var) {
-        z68Var.O(1);
-        int D = z68Var.D();
-        long j = z68Var.b + D;
-        int i = D / 18;
-        long[] jArr = new long[i];
-        long[] jArr2 = new long[i];
-        int i2 = 0;
-        while (true) {
-            if (i2 >= i) {
-                break;
-            }
-            long u = z68Var.u();
-            if (u == -1) {
-                jArr = Arrays.copyOf(jArr, i2);
-                jArr2 = Arrays.copyOf(jArr2, i2);
-                break;
-            }
-            jArr[i2] = u;
-            jArr2[i2] = z68Var.u();
-            z68Var.O(2);
-            i2++;
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        nlh nlhVar = (nlh) obj;
+        int zza = nlhVar.zza();
+        int c = nlh.c((byte) 96);
+        if (c != zza) {
+            return c - nlhVar.zza();
         }
-        z68Var.O((int) (j - z68Var.b));
-        return new jf4(jArr, jArr2, (byte) 2);
+        String str = ((clh) nlhVar).a;
+        int length = str.length();
+        String str2 = this.a;
+        if (str2.length() == length) {
+            return str2.compareTo(str);
+        }
+        return str2.length() - str.length();
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || clh.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((clh) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(nlh.c((byte) 96)), this.a});
+    }
+
+    public final String toString() {
+        return h50.k(new StringBuilder("\""), this.a, "\"");
+    }
+
+    @Override // nlh
+    public final int zza() {
+        return nlh.c((byte) 96);
     }
 }

@@ -1,7 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public interface qmb {
-    public static final x6b D = new x6b((byte) 2);
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class qmb extends eu5 {
+    public final ArrayList a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+
+    public qmb(TL_stories.StoryItem storyItem) {
+        for (int i = 0; i < storyItem.media_areas.size(); i++) {
+            if (storyItem.media_areas.get(i) instanceof wdc) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new nmb(this, (wdc) storyItem.media_areas.get(i)));
+            } else if (storyItem.media_areas.get(i) instanceof zdc) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new pmb(this, (zdc) storyItem.media_areas.get(i)));
+            }
+        }
+    }
+
+    @Override // eu5
+    public final void a(ImageReceiver imageReceiver) {
+        ArrayList arrayList = this.a;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((mmb) arrayList.get(i)).c(imageReceiver.e);
+                ((mmb) arrayList.get(i)).b(true);
+            }
+        }
+    }
 }

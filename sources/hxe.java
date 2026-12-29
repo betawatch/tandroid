@@ -1,54 +1,24 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class hxe {
-    public static final String f;
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public final int a;
-    public final wwe b;
-    public final boolean c;
-    public final int[] d;
-    public final boolean[] e;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class hxe extends l06 {
+    public final /* synthetic */ long t2;
+    public final /* synthetic */ jxe u2;
 
-    static {
-        String str = t7f.a;
-        f = "0";
-        g = "1";
-        h = "3";
-        i = "4";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hxe(jxe jxeVar, Context context, int i, sp6 sp6Var, long j, e eVar, long j2) {
+        super(context, i, sp6Var, j, eVar, null);
+        this.u2 = jxeVar;
+        this.t2 = j2;
     }
 
-    public hxe(wwe wweVar, boolean z, int[] iArr, boolean[] zArr) {
-        int i2 = wweVar.a;
-        this.a = i2;
-        boolean z2 = false;
-        evh.f(i2 == iArr.length && i2 == zArr.length);
-        this.b = wweVar;
-        if (z && i2 > 1) {
-            z2 = true;
-        }
-        this.c = z2;
-        this.d = (int[]) iArr.clone();
-        this.e = (boolean[]) zArr.clone();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || hxe.class != obj.getClass()) {
-            return false;
-        }
-        hxe hxeVar = (hxe) obj;
-        return this.c == hxeVar.c && this.b.equals(hxeVar.b) && Arrays.equals(this.d, hxeVar.d) && Arrays.equals(this.e, hxeVar.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.e) + ((Arrays.hashCode(this.d) + (((this.b.hashCode() * 31) + (this.c ? 1 : 0)) * 31)) * 31);
+    @Override // l06
+    public final boolean I0() {
+        bxb O0 = this.u2.b.getMessagesController().O0(Long.valueOf(this.t2));
+        return O0 != null && qe2.y(3, O0);
     }
 }

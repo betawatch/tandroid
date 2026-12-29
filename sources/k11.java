@@ -1,22 +1,22 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class k11 {
-    public final long a;
-    public final int b;
-    public final byte[] c;
+    public final l11 a;
+    public final String b;
+    public final int c;
     public final int d;
-    public final int e;
-    public final ArrayList f = new ArrayList();
+    public d11 e;
+    public d11 f;
+    public int g;
+    public long h;
+    public boolean i;
 
-    public k11(long j, int i, byte[] bArr, int i2, int i3) {
-        this.a = j;
-        this.b = i;
-        this.c = bArr;
+    public k11(l11 l11Var, String str, int i, int i2) {
+        this.a = l11Var;
+        this.b = str;
+        this.c = i;
         this.d = i2;
-        this.e = i3;
     }
 }

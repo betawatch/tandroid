@@ -1,46 +1,88 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class aqg extends yog {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public abstract class aqg implements xsg {
+    public static final Object d = new Object();
+    public static final i96 e = new i96(rug.class, (byte) 3);
+    public static final boolean f;
+    public static final a8i h;
+    public volatile Object a;
+    public volatile mpg b;
+    public volatile upg c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // yog
-    public final void b(blg blgVar, blg blgVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) y1h.l(j, blgVar2);
-        int size = list.size();
-        List list2 = (List) y1h.l(j, blgVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof uog ? new kog(size) : new ArrayList(size);
-            y1h.d(j, blgVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof i1h) {
-                i1h i1hVar = (i1h) list2;
-                kog kogVar = new kog(i1hVar.a.size() + size);
-                kogVar.addAll(i1hVar);
-                arrayList = kogVar;
+    static {
+        boolean z;
+        a8i spgVar;
+        Throwable th;
+        Throwable th2;
+        try {
+            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
+        } catch (SecurityException unused) {
+            z = false;
+        }
+        f = z;
+        String property = System.getProperty("java.runtime.name", "");
+        Throwable th3 = null;
+        if (property == null || property.contains("Android")) {
+            try {
+                spgVar = new tpg();
+            } catch (Error | Exception e2) {
+                try {
+                    spgVar = new rpg();
+                } catch (Error | Exception e3) {
+                    th3 = e3;
+                    spgVar = new spg();
+                }
+                th = th3;
+                th2 = e2;
             }
-            y1h.d(j, blgVar, arrayList);
-            list2 = arrayList;
+        } else {
+            try {
+                spgVar = new rpg();
+            } catch (NoClassDefFoundError unused2) {
+                spgVar = new spg();
+            }
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        th = null;
+        th2 = null;
+        h = spgVar;
+        if (th != null) {
+            i96 i96Var = e;
+            Logger c = i96Var.c();
+            Level level = Level.SEVERE;
+            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
+            i96Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
         }
-        if (size2 > 0) {
-            list = list2;
-        }
-        y1h.d(j, blgVar, list);
     }
+
+    public final void a(upg upgVar) {
+        upgVar.a = null;
+        while (true) {
+            upg upgVar2 = this.c;
+            if (upgVar2 != upg.c) {
+                upg upgVar3 = null;
+                while (upgVar2 != null) {
+                    upg upgVar4 = upgVar2.b;
+                    if (upgVar2.a != null) {
+                        upgVar3 = upgVar2;
+                    } else if (upgVar3 != null) {
+                        upgVar3.b = upgVar4;
+                        if (upgVar3.a == null) {
+                            break;
+                        }
+                    } else if (h.g(this, upgVar2, upgVar4)) {
+                    }
+                    upgVar2 = upgVar4;
+                }
+                return;
+            }
+            return;
+        }
+    }
+
+    public abstract Throwable d();
 }

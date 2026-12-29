@@ -5,7 +5,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class ro {
     public final jn a;
@@ -36,9 +36,9 @@ public final class ro {
         uo uoVar = this.i;
         int i = uoVar.C;
         TextPaint textPaint = uoVar.a;
-        int max = Math.max(0, Math.min(yv7.d4, (int) (i * f)));
+        int max = Math.max(0, Math.min(ex7.d4, (int) (i * f)));
         if (max != 0) {
-            textPaint.setAlpha(yv7.d4);
+            textPaint.setAlpha(ex7.d4);
             if (uoVar.V) {
                 textPaint.setShadowLayer(uoVar.W, 0.0f, uoVar.X, uoVar.Y);
             }

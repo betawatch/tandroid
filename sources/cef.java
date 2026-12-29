@@ -1,16 +1,38 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class cef {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        return view.dispatchApplyWindowInsets(windowInsets);
+public final /* synthetic */ class cef implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoEncodingService b;
+
+    public /* synthetic */ cef(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
     }
 
-    public static CharSequence b(View view) {
-        return view.getStateDescription();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                break;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                gw6 gw6Var = MediaController.x().e0;
+                if (gw6Var == null) {
+                    videoEncodingService.stopSelf();
+                    break;
+                } else {
+                    videoEncodingService.a(gw6Var);
+                    break;
+                }
+        }
     }
 }

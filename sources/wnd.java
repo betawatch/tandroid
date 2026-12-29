@@ -6,47 +6,32 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class wnd extends TLMethod {
-    private int flags;
-    public int limit;
-    public String offset;
-    public String provider;
-    public String query;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        y4d y4dVar;
-        if (852822840 != i) {
-            y4dVar = null;
+        TLObject tLObject;
+        if (i != -1041683259) {
+            tLObject = i != -67704655 ? null : new c7d();
         } else {
-            y4dVar = new y4d();
-            y4dVar.models = new ArrayList<>();
+            b7d b7dVar = new b7d();
+            b7dVar.ringtones = new ArrayList<>();
+            tLObject = b7dVar;
         }
-        return (y4d) TLObject.TLdeserialize("agent.models", y4dVar, inputSerializedData, i, z);
+        return (a7d) TLObject.TLdeserialize("account.SavedRingtones", tLObject, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "agent.getModels";
+        return "account.getSavedRingtones";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-388683502);
-        int flag = TLObject.setFlag(this.flags, 1, this.query != null);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.offset != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        outputSerializedData.writeString(this.provider);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.query);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.offset);
-        }
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-510647672);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

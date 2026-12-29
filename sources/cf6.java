@@ -1,39 +1,28 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class cf6 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final gx4 b;
+public final class cf6 {
+    public final Object a;
+    public f51 b = new f51();
+    public boolean c;
+    public boolean d;
 
-    public cf6(List list, gx4 gx4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = gx4Var;
+    public cf6(Object obj) {
+        this.a = obj;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || cf6.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((cf6) obj).a);
     }
 
-    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new af6(this, this.a.listIterator(i), (byte) 1);
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

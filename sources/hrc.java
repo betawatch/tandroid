@@ -1,37 +1,30 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class hrc extends grc {
-    private int flags;
-    public vxb json;
-    public String zoom_token;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "statsGraph";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.json = vxb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.zoom_token = inputSerializedData.readString(z);
+public abstract class hrc extends TLObject {
+    public static hrc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject nrcVar;
+        switch (i) {
+            case -1783830449:
+                nrcVar = new nrc();
+                break;
+            case -336796051:
+                nrcVar = new prc();
+                break;
+            case 1069099867:
+                nrcVar = new mrc();
+                break;
+            case 1689466081:
+                nrcVar = new orc();
+                break;
+            default:
+                nrcVar = null;
+                break;
         }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1901828938);
-        outputSerializedData.writeInt32(this.flags);
-        this.json.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.zoom_token);
-        }
+        return (hrc) TLObject.TLdeserialize("ShareTheme", nrcVar, inputSerializedData, i, z);
     }
 }

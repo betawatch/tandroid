@@ -1,16 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public enum cl9 {
-    b(2131745700, "BY_PRICE"),
-    c(2131745700, "BY_PRICE_DESC"),
-    d(2131745704, "BY_DATE"),
-    e(2131745702, "BY_NUMBER");
-
-    public final int a;
-
-    cl9(int i, String str) {
-        this.a = r2;
-    }
+public abstract class cl9 extends dz0 {
+    public bl9 k1;
+    public EditTextBoldCursor l1;
 }

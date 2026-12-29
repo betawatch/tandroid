@@ -1,42 +1,35 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class n61 {
-    public float a;
-    public float b;
-    public int c;
-    public StaticLayout d;
-    public TextPaint e;
-    public final ArrayList f = new ArrayList();
-    public final AtomicReference g = new AtomicReference();
-    public jn h;
-    public final /* synthetic */ o61 i;
+public final /* synthetic */ class n61 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p61 b;
+    public final /* synthetic */ o61 c;
 
-    public n61(o61 o61Var) {
-        this.i = o61Var;
+    public /* synthetic */ n61(p61 p61Var, o61 o61Var, byte b) {
+        this.a = b;
+        this.b = p61Var;
+        this.c = o61Var;
     }
 
-    public final void a(int i, TextPaint textPaint, CharSequence charSequence) {
-        this.e = textPaint;
-        this.c = i;
-        StaticLayout staticLayout = new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
-        this.d = staticLayout;
-        o61 o61Var = this.i;
-        xa7 xa7Var = o61Var.i;
-        ArrayList arrayList = this.f;
-        if (xa7Var == null || !xa7Var.N0) {
-            pxa.b(o61Var.a, staticLayout, -1, i, null, arrayList);
-        } else {
-            arrayList.clear();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        o61 o61Var = this.c;
+        p61 p61Var = this.b;
+        switch (b) {
+            case 0:
+                p61Var.a.post(new n61(p61Var, o61Var, b2));
+                break;
+            default:
+                p61Var.f0 = false;
+                z92 z92Var = p61Var.a;
+                z92Var.getMessageObject().N0 = true;
+                o61Var.f.clear();
+                z92Var.invalidate();
+                break;
         }
-        this.h = nn.update(0, (View) o61Var.a, false, this.h, this.d);
     }
 }

@@ -1,71 +1,45 @@
 // default package
 
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class md2 {
-    public StaticLayout A;
-    public jn B;
-    public int C;
-    public int D;
-    public final /* synthetic */ od2 E;
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public float e;
-    public int f;
-    public float g;
-    public float h;
-    public boolean i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public float m;
-    public float n;
-    public boolean o;
-    public StaticLayout p;
-    public qfe q;
-    public jn r;
-    public TLRPC.PollAnswer s;
-    public nsc t;
-    public boolean u;
-    public int v;
-    public wu9 w;
-    public wp8 x;
-    public sd0 y;
-    public ImageReceiver z;
+public abstract class md2 extends Drawable {
+    public final Paint a;
+    public final RectF b;
+    public final Path c;
 
-    public md2(od2 od2Var) {
-        this.E = od2Var;
+    public md2() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        this.b = new RectF();
+        this.c = new Path();
     }
 
-    public final void a() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.H();
-        }
-        wp8 wp8Var = this.x;
-        if (wp8Var != null) {
-            wp8Var.b.a();
-            wp8Var.c.H();
-            wp8Var.I.d();
-        }
+    public abstract void a();
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        a();
+        canvas.drawPath(this.c, this.a);
     }
 
-    public final void b() {
-        ImageReceiver imageReceiver = this.z;
-        if (imageReceiver != null) {
-            imageReceiver.J();
-        }
-        wp8 wp8Var = this.x;
-        if (wp8Var != null) {
-            wp8Var.b.b();
-            wp8Var.c.J();
-            wp8Var.I.e();
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

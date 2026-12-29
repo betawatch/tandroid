@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ka extends uhh {
+public final class ka extends klh {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ka extends uhh {
         this.c = arrayList2;
     }
 
-    @Override // uhh
+    @Override // klh
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ka extends uhh {
         }
     }
 
-    @Override // uhh
+    @Override // klh
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ka extends uhh {
                 }
                 return false;
             default:
-                kve kveVar = (kve) this.b.get(i);
-                kve kveVar2 = (kve) this.c.get(i2);
-                return kveVar.a == kveVar2.a && Objects.equals(kveVar.b, kveVar2.b);
+                oye oyeVar = (oye) this.b.get(i);
+                oye oyeVar2 = (oye) this.c.get(i2);
+                return oyeVar.a == oyeVar2.a && Objects.equals(oyeVar.b, oyeVar2.b);
         }
     }
 
-    @Override // uhh
+    @Override // klh
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // uhh
+    @Override // klh
     public final int d() {
         switch (this.a) {
         }

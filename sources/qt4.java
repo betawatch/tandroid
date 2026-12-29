@@ -1,61 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class qt4 extends cne {
-    public final cne e;
+public abstract class qt4 implements b9a {
+    public final b9a a;
 
-    public qt4(cne cneVar) {
-        this.e = cneVar;
+    public qt4(b9a b9aVar) {
+        this.a = b9aVar;
     }
 
-    @Override // cne
-    public final int a(boolean z) {
-        return this.e.a(z);
+    @Override // b9a
+    public final boolean d() {
+        return this.a.d();
     }
 
-    @Override // cne
-    public int b(Object obj) {
-        return this.e.b(obj);
+    @Override // b9a
+    public final boolean e() {
+        return this.a.e();
     }
 
-    @Override // cne
-    public final int c(boolean z) {
-        return this.e.c(z);
+    @Override // b9a
+    public a9a f(long j) {
+        return this.a.f(j);
     }
 
-    @Override // cne
-    public int e(int i, int i2, boolean z) {
-        return this.e.e(i, i2, z);
-    }
-
-    @Override // cne
-    public zme f(int i, zme zmeVar, boolean z) {
-        return this.e.f(i, zmeVar, z);
-    }
-
-    @Override // cne
-    public final int h() {
-        return this.e.h();
-    }
-
-    @Override // cne
-    public int k(int i, int i2, boolean z) {
-        return this.e.k(i, i2, z);
-    }
-
-    @Override // cne
-    public Object l(int i) {
-        return this.e.l(i);
-    }
-
-    @Override // cne
-    public bne m(int i, bne bneVar, long j) {
-        return this.e.m(i, bneVar, j);
-    }
-
-    @Override // cne
-    public final int o() {
-        return this.e.o();
+    @Override // b9a
+    public long h() {
+        return this.a.h();
     }
 }

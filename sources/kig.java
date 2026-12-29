@@ -1,19 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class kig implements mz7 {
-    public static final kig a = new kig();
+public final class kig extends nig {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ nig r;
 
-    static {
-        fhg.l(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, emb.s(emb.q(rag.class, new k9g(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kig(nig nigVar, int i, int i2) {
+        super((byte) 1);
+        this.r = nigVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // afg
+    public final int g() {
+        return this.r.h() + this.h + this.n;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        ldi.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override // afg
+    public final int h() {
+        return this.r.h() + this.h;
+    }
+
+    @Override // afg
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // nig, java.util.List
+    /* renamed from: l, reason: merged with bridge method [inline-methods] */
+    public final nig subList(int i, int i2) {
+        ldi.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

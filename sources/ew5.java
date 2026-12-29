@@ -1,26 +1,62 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ew5 implements g9a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final dw5 d;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ew5 {
-    public long a;
-    public float b;
-    public float c;
-    public boolean d;
-    public float e;
-    public final RectF f = new RectF();
-    public int g;
-    public final Paint h;
-    public final int i;
+    public ew5(long j, long j2, long j3) {
+        this.d = new dw5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = hwh.a(j3 - j2, j);
+    }
 
-    public ew5(int i) {
-        this.i = i;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    @Override // g9a
+    public final long a() {
+        return this.b;
+    }
+
+    @Override // g9a
+    public final long b(long j) {
+        dw5 dw5Var = this.d;
+        ne neVar = dw5Var.b;
+        if (neVar.b == 0) {
+            return -9223372036854775807L;
+        }
+        return neVar.H(lbf.c(dw5Var.a, j));
+    }
+
+    @Override // g9a
+    public final long c() {
+        return this.a;
+    }
+
+    @Override // b9a
+    public final boolean d() {
+        return this.d.d();
+    }
+
+    @Override // b9a
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // b9a
+    public final a9a f(long j) {
+        return this.d.f(j);
+    }
+
+    @Override // g9a
+    public final int g() {
+        return this.c;
+    }
+
+    @Override // b9a
+    public final long h() {
+        return this.d.c;
     }
 }

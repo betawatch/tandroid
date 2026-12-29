@@ -5,25 +5,30 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class qyb extends nyb {
     @Override // nyb, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-1921);
+        int readInt32 = inputSerializedData.readInt32(z) & (-15361);
         this.flags = readInt32;
-        this.no_webpage = TLObject.hasFlag(readInt32, 2);
-        this.invert_media = TLObject.hasFlag(this.flags, 64);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.reply_to = t6c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
-        }
+        this.channel = TLObject.hasFlag(readInt32, 1);
+        this.broadcast = TLObject.hasFlag(this.flags, 2);
+        this.isPublic = TLObject.hasFlag(this.flags, 4);
+        this.megagroup = TLObject.hasFlag(this.flags, 8);
+        this.request_needed = TLObject.hasFlag(this.flags, 64);
+        this.verified = TLObject.hasFlag(this.flags, 128);
+        this.scam = TLObject.hasFlag(this.flags, 256);
+        this.fake = TLObject.hasFlag(this.flags, 512);
+        this.title = inputSerializedData.readString(z);
         if (TLObject.hasFlag(this.flags, 32)) {
-            this.media = TLRPC.InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.about = inputSerializedData.readString(z);
         }
-        this.date = inputSerializedData.readInt32(z);
+        this.photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.participants_count = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.participants = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+        }
+        this.color = inputSerializedData.readInt32(z);
     }
 }

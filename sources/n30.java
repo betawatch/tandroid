@@ -2,7 +2,7 @@
 
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class n30 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,8 +38,8 @@ public final class n30 implements Runnable {
                 break;
             default:
                 j40 j40Var2 = o30Var.L;
-                ccf ccfVar = MediaController.x().m0;
-                long U = ccfVar == null ? 0L : ccfVar.U();
+                yff yffVar = MediaController.x().m0;
+                long U = yffVar == null ? 0L : yffVar.U();
                 if (U != 0 && U != -9223372036854775807L) {
                     float f = j40Var2.A2;
                     long currentTimeMillis = System.currentTimeMillis();
@@ -52,18 +52,18 @@ public final class n30 implements Runnable {
                         f2 = 0.0f;
                     }
                     j40Var2.A2 = f2;
-                    xa7 xa7Var = MediaController.x().y0;
-                    if (xa7Var != null && xa7Var.V3()) {
-                        j40Var2.S0(xa7Var, false);
+                    dc7 dc7Var = MediaController.x().y0;
+                    if (dc7Var != null && dc7Var.W3()) {
+                        j40Var2.S0(dc7Var, false);
                     }
                     if (j40Var2.z2 == -1 && o30Var.w > 0) {
                         if (j2 > 200 || j40Var2.A2 == 0.0f) {
                             o30Var.y = currentTimeMillis;
                             if (j40Var2.A2 == 0.0f) {
                                 MediaController.x().f0(MediaController.x().y0, 0.0f);
-                                ccf ccfVar2 = MediaController.x().m0;
-                                if (ccfVar2 != null) {
-                                    ccfVar2.f0();
+                                yff yffVar2 = MediaController.x().m0;
+                                if (yffVar2 != null) {
+                                    yffVar2.f0();
                                 }
                             } else {
                                 MediaController.x().f0(MediaController.x().y0, f2);

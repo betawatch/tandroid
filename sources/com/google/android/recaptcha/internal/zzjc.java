@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class zzjc implements zzjt {
     public static final zzjc zza = new zzjc();
@@ -14,7 +14,7 @@ public final class zzjc implements zzjt {
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         Object array;
         if (zzztVarArr.length != 2) {
-            i1g.d(4, 3, null);
+            i3g.e(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -22,7 +22,7 @@ public final class zzjc implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            i1g.d(4, 5, null);
+            i3g.e(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -31,7 +31,7 @@ public final class zzjc implements zzjt {
         }
         Integer num = (Integer) zza3;
         if (num == null) {
-            i1g.d(4, 5, null);
+            i3g.e(4, 5, null);
             return;
         }
         int intValue = num.intValue();
@@ -39,7 +39,7 @@ public final class zzjc implements zzjt {
             array = Integer.valueOf(((Number) zza2).intValue() + intValue);
         } else {
             if (!(zza2 instanceof int[])) {
-                i1g.d(4, 5, null);
+                i3g.e(4, 5, null);
                 return;
             }
             int[] iArr = (int[]) zza2;

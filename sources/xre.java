@@ -1,10 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class xre {
-    public int a;
-    public int b;
-    public byte[] c;
-    public int[] d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class xre extends k16 {
+    public final StringBuilder e;
+    public final StringBuilder f;
+    public final StringBuilder g;
+
+    public xre() {
+        super(1, (byte) 2);
+        this.e = new StringBuilder();
+        this.f = new StringBuilder();
+        this.g = new StringBuilder();
+    }
+
+    @Override // k16
+    public final k16 s() {
+        k16.t(this.e);
+        k16.t(this.f);
+        k16.t(this.g);
+        return this;
+    }
 }

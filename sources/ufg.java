@@ -1,8 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class ufg {
-    public static final lv2 a = new lv2("NONE", (byte) 3);
-    public static final lv2 b = new lv2("PENDING", (byte) 3);
+    public static final lo7 a = new lo7();
 }

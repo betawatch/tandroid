@@ -7,31 +7,31 @@ import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public abstract class od {
     public static final LongSparseArray a = new LongSparseArray();
     public static final LongSparseArray b = new LongSparseArray();
 
-    public static lpb a(int i, r1c r1cVar) {
-        if (r1cVar == null) {
+    public static srb a(int i, i4c i4cVar) {
+        if (i4cVar == null) {
             return null;
         }
-        ArrayList arrayList = gj7.w1(i).U1().b;
+        ArrayList arrayList = mk7.w1(i).U1().b;
         int size = arrayList.size();
         int i2 = 0;
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            lpb lpbVar = (lpb) obj;
-            if ((r1cVar instanceof t1c) && (lpbVar instanceof npb) && ((t1c) r1cVar).id == ((npb) lpbVar).id) {
-                return lpbVar;
+            srb srbVar = (srb) obj;
+            if ((i4cVar instanceof k4c) && (srbVar instanceof urb) && ((k4c) i4cVar).id == ((urb) srbVar).id) {
+                return srbVar;
             }
-            if ((r1cVar instanceof v1c) && (lpbVar instanceof npb) && TextUtils.equals(((v1c) r1cVar).slug, ((npb) lpbVar).slug)) {
-                return lpbVar;
+            if ((i4cVar instanceof m4c) && (srbVar instanceof urb) && TextUtils.equals(((m4c) i4cVar).slug, ((urb) srbVar).slug)) {
+                return srbVar;
             }
-            if ((r1cVar instanceof s1c) && (lpbVar instanceof opb) && TextUtils.equals(((s1c) r1cVar).tone, ((opb) lpbVar).tone)) {
-                return lpbVar;
+            if ((i4cVar instanceof j4c) && (srbVar instanceof vrb) && TextUtils.equals(((j4c) i4cVar).tone, ((vrb) srbVar).tone)) {
+                return srbVar;
             }
         }
         return null;
@@ -42,29 +42,29 @@ public abstract class od {
         if (j == 0) {
             return null;
         }
-        if (!fj3.B(j)) {
-            sy6 e0 = sy6.e0(i);
+        if (!gj3.B(j)) {
+            zz6 e0 = zz6.e0(i);
             e0.l();
-            q1c q1cVar = (q1c) e0.u1.f(j);
-            if (q1cVar != null) {
+            h4c h4cVar = (h4c) e0.u1.f(j);
+            if (h4cVar != null) {
                 nd ndVar2 = new nd();
-                ndVar2.c = TextUtils.isEmpty(q1cVar.to_lang) ? null : q1cVar.to_lang;
-                r1c d = d(q1cVar.tone);
+                ndVar2.c = TextUtils.isEmpty(h4cVar.to_lang) ? null : h4cVar.to_lang;
+                i4c d = d(h4cVar.tone);
                 ndVar2.d = d;
-                ndVar2.b = q1cVar.emojify;
+                ndVar2.b = h4cVar.emojify;
                 ndVar2.f = ndVar2.c == null ? 1 : 0;
-                lpb a2 = a(i, d);
+                srb a2 = a(i, d);
                 String str = (a2 == null || TextUtils.isEmpty(a2.title)) ? null : a2.title;
                 String str2 = ndVar2.c;
                 if (str2 != null) {
-                    String B0 = yye.B0(yye.G0(str2, null, null));
+                    String B0 = h2f.B0(h2f.H0(str2, null, null));
                     if (str != null) {
-                        B0 = ss6.o(str, " ", B0);
+                        B0 = zt6.o(str, " ", B0);
                     }
                     ndVar2.e = B0;
                 } else {
                     if (str == null) {
-                        str = ki6.M0(2131754960, null);
+                        str = fj6.M0(2131754960, null);
                     }
                     ndVar2.e = str;
                 }
@@ -92,7 +92,7 @@ public abstract class od {
                     ndVar.c = serializedData.readBool(false) ? serializedData.readString(false) : null;
                     ndVar.e = serializedData.readString(false);
                     if (serializedData.readBool(false)) {
-                        ndVar.d = r1c.a(serializedData, serializedData.readInt32(false), false);
+                        ndVar.d = i4c.a(serializedData, serializedData.readInt32(false), false);
                     }
                     serializedData.cleanup();
                 } catch (Throwable unused) {
@@ -107,7 +107,7 @@ public abstract class od {
         if (ndVar == null) {
             return null;
         }
-        if (ndVar.a || fj3.B(j)) {
+        if (ndVar.a || gj3.B(j)) {
             return ndVar;
         }
         return null;
@@ -117,18 +117,18 @@ public abstract class od {
         return i + "_" + j;
     }
 
-    public static r1c d(r1c r1cVar) {
-        if (((r1cVar instanceof s1c) && TextUtils.isEmpty(((s1c) r1cVar).tone)) || (r1cVar instanceof u1c)) {
+    public static i4c d(i4c i4cVar) {
+        if (((i4cVar instanceof j4c) && TextUtils.isEmpty(((j4c) i4cVar).tone)) || (i4cVar instanceof l4c)) {
             return null;
         }
-        return r1cVar;
+        return i4cVar;
     }
 
     public static void e(int i, long j, nd ndVar) {
-        q1c q1cVar;
+        h4c h4cVar;
         if (j != 0) {
             byte b2 = 0;
-            boolean z = ndVar != null && (ndVar.a || fj3.B(j));
+            boolean z = ndVar != null && (ndVar.a || gj3.B(j));
             nd ndVar2 = z ? ndVar : null;
             LongSparseArray longSparseArray = a;
             LongSparseArray longSparseArray2 = b;
@@ -154,7 +154,7 @@ public abstract class od {
                         str2 = "";
                     }
                     serializedData.writeString(str2);
-                    r1c d = d(ndVar2.d);
+                    i4c d = d(ndVar2.d);
                     serializedData.writeBool(d != null);
                     if (d != null) {
                         d.serializeToStream(serializedData);
@@ -163,33 +163,33 @@ public abstract class od {
                     serializedData.cleanup();
                 }
             }
-            if (fj3.B(j)) {
+            if (gj3.B(j)) {
                 return;
             }
-            sy6 e0 = sy6.e0(i);
+            zz6 e0 = zz6.e0(i);
             if (ndVar == null || z) {
-                q1cVar = null;
+                h4cVar = null;
             } else {
-                q1cVar = new q1c();
-                q1cVar.tone = d(ndVar.d);
-                q1cVar.to_lang = TextUtils.isEmpty(ndVar.c) ? null : ndVar.c;
-                q1cVar.emojify = ndVar.b;
+                h4cVar = new h4c();
+                h4cVar.tone = d(ndVar.d);
+                h4cVar.to_lang = TextUtils.isEmpty(ndVar.c) ? null : ndVar.c;
+                h4cVar.emojify = ndVar.b;
             }
-            if (fj3.B(j)) {
+            if (gj3.B(j)) {
                 return;
             }
-            p5c n1 = e0.getMessagesController().n1(j);
+            g8c n1 = e0.getMessagesController().n1(j);
             e0.l();
-            q1c q1cVar2 = (q1c) e0.u1.f(j);
-            q1c q1cVar3 = sy6.B0(q1cVar) ? null : q1cVar;
-            if (sy6.k(q1cVar2, q1cVar3)) {
+            h4c h4cVar2 = (h4c) e0.u1.f(j);
+            h4c h4cVar3 = zz6.B0(h4cVar) ? null : h4cVar;
+            if (zz6.k(h4cVar2, h4cVar3)) {
                 return;
             }
-            e0.H1(j, q1cVar3);
-            hod hodVar = new hod();
-            hodVar.peer = n1;
-            hodVar.style = q1cVar3;
-            e0.getConnectionsManager().sendRequestTyped(hodVar, new lc(b2), new ep3(e0, j, q1cVar3, q1cVar2));
+            e0.H1(j, h4cVar3);
+            crd crdVar = new crd();
+            crdVar.peer = n1;
+            crdVar.style = h4cVar3;
+            e0.getConnectionsManager().sendRequestTyped(crdVar, new lc(b2), new fp3(e0, j, h4cVar3, h4cVar2));
         }
     }
 }

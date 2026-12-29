@@ -2,9 +2,9 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class pa0 extends w13 {
+public final class pa0 extends x13 {
     public final String a;
     public final String b;
     public final String c;
@@ -55,10 +55,10 @@ public final class pa0 extends w13 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof w13)) {
+        if (!(obj instanceof x13)) {
             return false;
         }
-        pa0 pa0Var = (pa0) ((w13) obj);
+        pa0 pa0Var = (pa0) ((x13) obj);
         if (!this.a.equals(pa0Var.a) || !this.b.equals(pa0Var.b)) {
             return false;
         }
@@ -167,6 +167,6 @@ public final class pa0 extends w13 {
         sb.append(", events=");
         sb.append(this.k);
         sb.append(", generatorType=");
-        return emb.k(sb, this.l, "}");
+        return mob.k(sb, this.l, "}");
     }
 }

@@ -1,209 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.GradientDrawable;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class nf5 extends dz0 {
-    public final dff k1;
-    public final u8 l1;
-    public final LinearLayout m1;
-    public final TextView[] n1;
-    public float o1;
-    public int p1;
-    public final /* synthetic */ rf5 q1;
+public final /* synthetic */ class nf5 implements re, y26 {
+    public final /* synthetic */ tf5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nf5(rf5 rf5Var, Context context, tub tubVar, boolean z) {
-        super(context, false);
-        this.q1 = rf5Var;
-        byte b = 0;
-        int i = aje.Og;
-        int v0 = aje.v0(null, i, false);
-        cke.x(this.b, this.t0, i, null, PorterDuff.Mode.MULTIPLY);
-        ie ieVar = new ie((byte) 27, context, this);
-        this.b = ieVar;
-        ieVar.setWillNotDraw(false);
-        this.b.setClipChildren(false);
-        this.b.setBackgroundDrawable(this.t0);
-        ViewGroup viewGroup = this.b;
-        int i2 = this.v0;
-        viewGroup.setPadding(i2, 0, i2, 0);
-        TextView textView = new TextView(getContext());
-        if (pe2.W(tubVar)) {
-            textView.setText(ki6.M0(2131742911, null));
-        } else {
-            textView.setText(ki6.M0(2131742693, null));
-        }
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(nm.o());
-        textView.setGravity((ki6.a0 ? 5 : 3) | 48);
-        this.b.addView(textView, nqh.d(-2, -2.0f, (ki6.a0 ? 5 : 3) | 48, 24.0f, 29.0f, 24.0f, 0.0f));
-        TextView textView2 = new TextView(getContext());
-        textView2.setText(ki6.M0(2131742692, null));
-        textView2.setTextColor(-1);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setGravity((ki6.a0 ? 5 : 3) | 48);
-        this.b.addView(textView2, nqh.d(-2, -2.0f, (ki6.a0 ? 5 : 3) | 48, 24.0f, 62.0f, 24.0f, 0.0f));
-        this.n1 = new TextView[3];
-        dff dffVar = new dff(context);
-        this.k1 = dffVar;
-        dffVar.setClipChildren(false);
-        dffVar.setOffscreenPageLimit(4);
-        dffVar.setClipToPadding(false);
-        nm.B3(dffVar, 2130706432);
-        dffVar.setAdapter(new ai5(this, b));
-        dffVar.setPageMargin(0);
-        this.b.addView(dffVar, nqh.d(-1, -1.0f, 1, 0.0f, 100.0f, 0.0f, 130.0f));
-        dffVar.b(new uw(this, (byte) 2));
-        View view = new View(getContext());
-        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.LEFT_RIGHT;
-        view.setBackground(new GradientDrawable(orientation, new int[]{v0, 0}));
-        this.b.addView(view, nqh.d(yv7.E1, -1.0f, 51, 0.0f, 100.0f, 0.0f, 130.0f));
-        View view2 = new View(getContext());
-        view2.setBackground(new GradientDrawable(orientation, new int[]{0, v0}));
-        this.b.addView(view2, nqh.d(yv7.E1, -1.0f, 53, 0.0f, 100.0f, 0.0f, 130.0f));
-        u8 u8Var = new u8(this, getContext());
-        this.l1 = u8Var;
-        u8Var.setMinWidth(nm.M(64.0f));
-        u8Var.setTag(-1);
-        u8Var.setTextSize(1, 14.0f);
-        int i3 = aje.Wg;
-        cke.X(u8Var, i3, null);
-        u8Var.setGravity(17);
-        u8Var.setTypeface(nm.o());
-        u8Var.setText(ki6.M0(2131742694, null));
-        int M = nm.M(6.0f);
-        int p = ro2.p(aje.v0(null, i3, false), 76);
-        u8Var.setForeground(aje.h0(M, M, M, M, 0, p, p));
-        u8Var.setPadding(0, nm.M(12.0f), 0, nm.M(12.0f));
-        u8Var.setOnClickListener(new s35(this, (byte) 6));
-        this.b.addView(u8Var, nqh.d(-1, 48.0f, 80, 0.0f, 0.0f, 0.0f, 64.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.m1 = linearLayout;
-        this.b.addView(linearLayout, nqh.e(-2, 64, 80));
-        int i4 = 0;
-        while (true) {
-            TextView[] textViewArr = this.n1;
-            if (i4 >= textViewArr.length) {
-                break;
-            }
-            textViewArr[i4] = new TextView(context);
-            this.n1[i4].setTextSize(1, 12.0f);
-            this.n1[i4].setTextColor(-1);
-            this.n1[i4].setTypeface(nm.o());
-            this.n1[i4].setPadding(nm.M(10.0f), 0, nm.M(10.0f), 0);
-            this.n1[i4].setGravity(16);
-            this.n1[i4].setSingleLine(true);
-            this.m1.addView(this.n1[i4], nqh.o(-2, -1));
-            TextView[] textViewArr2 = this.n1;
-            if (i4 == 0) {
-                textViewArr2[i4].setText(ki6.M0(2131742697, null));
-            } else if (i4 == 1) {
-                textViewArr2[i4].setText(ki6.M0(2131742695, null));
-            } else {
-                textViewArr2[i4].setText(ki6.M0(2131742696, null));
-            }
-            this.n1[i4].setOnClickListener(new v0(this, i4, (byte) 9));
-            i4++;
-        }
-        if (z) {
-            this.k1.setCurrentItem(1);
-        }
+    public /* synthetic */ nf5(tf5 tf5Var) {
+        this.a = tf5Var;
     }
 
-    public final void A0() {
-        int i = this.p1;
-        TextView[] textViewArr = this.n1;
-        TextView textView = textViewArr[i];
-        TextView textView2 = i < textViewArr.length + (-1) ? textViewArr[i + 1] : null;
-        this.b.getMeasuredWidth();
-        float measuredWidth = (textView.getMeasuredWidth() / 2) + textView.getLeft();
-        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
-        if (textView2 != null) {
-            measuredWidth2 -= (((textView2.getMeasuredWidth() / 2) + textView2.getLeft()) - measuredWidth) * this.o1;
-        }
-        for (int i2 = 0; i2 < textViewArr.length; i2++) {
-            int i3 = this.p1;
-            float f = 0.9f;
-            float f2 = 0.7f;
-            if (i2 >= i3 && i2 <= i3 + 1) {
-                float f3 = this.o1;
-                float f4 = 0.3f * f3;
-                if (i2 == i3) {
-                    f2 = 1.0f - f4;
-                    f = 1.0f - (f3 * 0.1f);
+    @Override // y26
+    public final void a(g8c g8cVar, boolean z, boolean z2, boolean z3) {
+        og5 og5Var = this.a.b;
+        oe2 oe2Var = og5Var.S2;
+        j5 j5Var = og5Var.m1;
+        if (oe2Var != null) {
+            boolean z4 = g8cVar instanceof q8c;
+            TLObject b2 = z4 ? mk7.w1(j5Var.a).b2(Long.valueOf(g8cVar.user_id)) : g8cVar instanceof m8c ? mk7.w1(j5Var.a).O0(Long.valueOf(g8cVar.chat_id)) : mk7.w1(j5Var.a).O0(Long.valueOf(g8cVar.channel_id));
+            if (!og5Var.S2.k()) {
+                if (VoIPService.getSharedInstance() == null || !z) {
+                    return;
+                }
+                VoIPService.getSharedInstance().setGroupCallPeer(g8cVar);
+                og5Var.u2 = b2;
+                return;
+            }
+            og5Var.Y0().k(0L, 37, b2, og5Var.R2, null, null);
+            if (g8cVar instanceof i8c) {
+                hlc hlcVar = new hlc();
+                og5Var.t2 = hlcVar;
+                hlcVar.channel_id = g8cVar.channel_id;
+            } else if (z4) {
+                llc llcVar = new llc();
+                og5Var.t2 = llcVar;
+                llcVar.user_id = g8cVar.user_id;
+            } else if (g8cVar instanceof m8c) {
+                jlc jlcVar = new jlc();
+                og5Var.t2 = jlcVar;
+                jlcVar.chat_id = g8cVar.chat_id;
+            }
+            og5Var.Q2 = g8cVar;
+            dxb P0 = mk7.w1(j5Var.a).P0(og5Var.V0());
+            if (P0 != null) {
+                P0.groupcall_default_join_as = og5Var.t2;
+                boolean z5 = P0 instanceof yxb;
+                int i = P0.flags;
+                if (z5) {
+                    P0.flags = i | 32768;
                 } else {
-                    f2 = 0.7f + f4;
-                    f = 0.9f + (f3 * 0.1f);
+                    P0.flags = i | 67108864;
                 }
             }
-            textViewArr[i2].setAlpha(f2);
-            textViewArr[i2].setScaleX(f);
-            textViewArr[i2].setScaleY(f);
+            mbe mbeVar = new mbe();
+            mbeVar.peer = mk7.o1(og5Var.R2);
+            mbeVar.join_as = g8cVar;
+            ConnectionsManager.getInstance(j5Var.a).sendRequest(mbeVar, new bg1((byte) 2));
+            og5Var.A1();
         }
-        this.m1.setTranslationX(measuredWidth2);
-        this.l1.invalidate();
     }
 
-    public final void z0(int i) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-        int i2 = aje.Yg;
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.M = i2;
-        mg5 mg5Var = this.q1.b;
-        mg5Var.p2 = false;
-        zeVar.V = ki6.M0(2131742771, null);
-        if (i == 0) {
-            zeVar.X = ki6.M0(mg5Var.S2.b.rtmp_stream ? 2131742774 : 2131742772, null);
-        } else {
-            if (pe2.W(mg5Var.R2)) {
-                zeVar.X = ki6.M0(mg5Var.S2.b.rtmp_stream ? 2131742773 : 2131742902, null);
-            } else {
-                zeVar.X = ki6.M0(mg5Var.S2.b.rtmp_stream ? 2131742773 : 2131742770, null);
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        tf5 tf5Var = this.a;
+        og5 og5Var = tf5Var.b;
+        oe2 oe2Var = og5Var.S2;
+        j5 j5Var = og5Var.m1;
+        if (oe2Var.k()) {
+            int i2 = j5Var.a;
+            int i3 = j5Var.a;
+            dxb P0 = mk7.w1(i2).P0(og5Var.V0());
+            if (P0 != null) {
+                P0.flags &= -2097153;
+                P0.call = null;
+                ex7.f(i3).k(ex7.x2, Long.valueOf(og5Var.V0()), Long.valueOf(og5Var.S2.b.id), Boolean.FALSE);
             }
+            rae raeVar = new rae();
+            oe2 oe2Var2 = og5Var.S2;
+            raeVar.call = oe2Var2.h(oe2Var2.a);
+            ConnectionsManager.getInstance(i3).sendRequest(raeVar, new fg(tf5Var, (byte) 29));
+        } else if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
         }
-        zeVar.B0 = false;
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
-        editTextBoldCursor.setBackgroundDrawable(aje.S(getContext(), aje.v0(null, aje.Wh, false), aje.v0(null, aje.Xh, false)));
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(1);
-        alertDialog$Builder.n(linearLayout);
-        editTextBoldCursor.setTextSize(1, 16.0f);
-        int i3 = aje.Wg;
-        cke.X(editTextBoldCursor, i3, null);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setLines(1);
-        editTextBoldCursor.setInputType(16385);
-        editTextBoldCursor.setGravity(51);
-        editTextBoldCursor.setSingleLine(true);
-        editTextBoldCursor.setHint(ki6.M0(2131742788, null));
-        editTextBoldCursor.setImeOptions(6);
-        cke.D(editTextBoldCursor, aje.Xg, null);
-        cke.l(editTextBoldCursor, 30, i3, null);
-        editTextBoldCursor.setCursorSize(nm.M(20.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setPadding(0, nm.M(4.0f), 0, 0);
-        linearLayout.addView(editTextBoldCursor, nqh.t(-1, 36, 51, 24, 0, 24, 12));
-        byte b = 2;
-        editTextBoldCursor.setOnEditorActionListener(new yi4(alertDialog$Builder, b));
-        zeVar.k(aje.v0(null, aje.Og, false));
-        zeVar.setOnShowListener(new mf5(this, zeVar, editTextBoldCursor, (byte) 1));
-        zeVar.setOnDismissListener(new aj4(editTextBoldCursor, b));
-        alertDialog$Builder.j(ki6.M0(2131744368, null), new tg(this, editTextBoldCursor, i, (byte) 6));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), new xi4(editTextBoldCursor, b));
-        zeVar.k(aje.v0(null, aje.dh, false));
-        zeVar.show();
-        zeVar.p(aje.v0(null, i3, false));
-        editTextBoldCursor.requestFocus();
+        og5Var.dismiss();
+        ex7.e().k(ex7.w2, new Object[0]);
     }
 }

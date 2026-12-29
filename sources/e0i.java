@@ -1,23 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class e0i implements mz7 {
-    public static final e0i a = new e0i();
-    public static final kf4 b = new kf4("isForegroundConfidenceMaskEnabled", h50.o(fhg.h(mkg.class, new hig(1))));
-    public static final kf4 c = new kf4("isForegroundBitmapEnabled", h50.o(fhg.h(mkg.class, new hig(2))));
-    public static final kf4 d = new kf4("isMultipleSubjectsEnabled", h50.o(fhg.h(mkg.class, new hig(3))));
-    public static final kf4 e = new kf4("isSubjectConfidenceMaskEnabled", h50.o(fhg.h(mkg.class, new hig(4))));
-    public static final kf4 f = new kf4("isSubjectBitmapEnabled", h50.o(fhg.h(mkg.class, new hig(5))));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public abstract class e0i {
+    public static void a(int i, int i2, int i3, int[] iArr) {
+        iArr[0] = 0;
+        if (i == 0) {
+            iArr[1] = i3 - i2;
+            iArr[2] = i2;
+        } else {
+            iArr[1] = 0;
+            iArr[2] = Math.round((i2 * ex7.A3) / 480.0f);
+        }
+    }
 
-    @Override // r64
-    public final void a(Object obj, Object obj2) {
-        oei oeiVar = (oei) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, oeiVar.a);
-        nz7Var.a(c, oeiVar.b);
-        nz7Var.a(d, oeiVar.c);
-        nz7Var.a(e, oeiVar.d);
-        nz7Var.a(f, oeiVar.e);
+    public static c4d b(int i, int i2, int i3) {
+        c4d c4dVar = new c4d();
+        eoc eocVar = new eoc();
+        c4dVar.rect = eocVar;
+        eocVar.x = i * 10;
+        eocVar.y = i2 * 10;
+        int i4 = i3 * 10;
+        eocVar.w = i4;
+        eocVar.h = i4;
+        return c4dVar;
     }
 }

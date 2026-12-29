@@ -1,233 +1,61 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ypa implements ky2 {
-    public final /* synthetic */ TLRPC.TL_messageMediaPoll a;
-    public final /* synthetic */ TLRPC.PollAnswer b;
-    public final /* synthetic */ od2 c;
-    public final /* synthetic */ dqa d;
+public final /* synthetic */ class ypa implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ nsa b;
+    public final /* synthetic */ ule c;
+    public final /* synthetic */ dc7 d;
+    public final /* synthetic */ int e;
 
-    public ypa(dqa dqaVar, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.PollAnswer pollAnswer, od2 od2Var) {
-        this.d = dqaVar;
-        this.a = tL_messageMediaPoll;
-        this.b = pollAnswer;
-        this.c = od2Var;
+    public /* synthetic */ ypa(nsa nsaVar, ule uleVar, int i, dc7 dc7Var) {
+        this.b = nsaVar;
+        this.c = uleVar;
+        this.e = i;
+        this.d = dc7Var;
     }
 
-    @Override // ky2
-    public final boolean A0() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean C1() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean F0() {
-        return false;
-    }
-
-    @Override // ky2
-    public final void H1() {
-        ArrayList arrayList = new ArrayList(1);
-        arrayList.add(this.b);
-        vfa.B(this.d.a).v0(this.c.getMessageObject(), arrayList, null);
-    }
-
-    @Override // ky2
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean J0(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ky2
-    public final void S() {
-        vfa.B(this.d.a).v0(this.c.getMessageObject(), null, null);
-    }
-
-    @Override // ky2
-    public final String Z0(boolean z) {
-        return null;
-    }
-
-    @Override // ky2
-    public final long a() {
-        return this.d.c.s.c1;
-    }
-
-    @Override // ky2
-    public final boolean a2(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // ky2
-    public final TLRPC.TL_messageMediaPoll g() {
-        return this.a;
-    }
-
-    @Override // ky2
-    public final boolean i(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean i1() {
-        return false;
-    }
-
-    @Override // ky2
-    public final Boolean j2(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // ky2
-    public final g16 l1(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // ky2
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean m2() {
-        return true;
-    }
-
-    @Override // ky2
-    public final boolean n0() {
-        return true;
-    }
-
-    @Override // ky2
-    public final TLRPC.PollAnswer o() {
-        return this.b;
-    }
-
-    @Override // ky2
-    public final boolean q() {
-        return true;
-    }
-
-    @Override // ky2
-    public final boolean s() {
-        return false;
-    }
-
-    @Override // ky2
-    public final boolean v(int i) {
-        return false;
-    }
-
-    @Override // ky2
-    public final void y(x7c x7cVar, boolean z) {
-        dqa dqaVar = this.d;
-        eqa eqaVar = dqaVar.c;
-        if (x7cVar == null || eqaVar.s.getContext() == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ze[] zeVarArr = {new ze(3, this.c, this.b.getContext())};
+                int i = this.e;
+                int v0 = oha.B(i).v0(this.d, null, new wj0(zeVarArr, (byte) 10));
+                if (v0 != 0) {
+                    nm.i3(new cqa(zeVarArr, i, v0, (byte) 0), 500L);
+                    break;
+                }
+                break;
+            default:
+                nsa nsaVar = this.b;
+                Context context = nsaVar.getContext();
+                ule uleVar = this.c;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, uleVar, context);
+                ze zeVar = alertDialog$Builder.a;
+                zeVar.Q0 = false;
+                dc7 dc7Var = this.d;
+                if (dc7Var.p4()) {
+                    zeVar.V = fj6.M0(2131744244, null);
+                    zeVar.X = fj6.M0(2131744245, null);
+                } else {
+                    zeVar.V = fj6.M0(2131744249, null);
+                    zeVar.X = fj6.M0(2131744250, null);
+                }
+                alertDialog$Builder.j(fj6.M0(2131744261, null), new no(nsaVar, uleVar, dc7Var, this.e, (byte) 10));
+                nu8.z(null, 2131752532, alertDialog$Builder, null);
+                break;
         }
-        f8c f8cVar = new f8c();
-        f8cVar.access_hash = x7cVar.access_hash;
-        f8cVar.id = x7cVar.id;
-        tcb tcbVar = new tcb(eqaVar.s.getContext(), eqaVar.s.k1, f8cVar, null, null, dqaVar.b);
-        tcbVar.j0 = true;
-        tcbVar.h = true;
-        tcbVar.b2 = z;
-        tcbVar.show();
     }
 
-    @Override // ky2
-    public final xa7 z0() {
-        return this.c.getMessageObject();
-    }
-
-    @Override // ky2
-    public final void T1() {
-    }
-
-    @Override // ky2
-    public final void V() {
-    }
-
-    @Override // ky2
-    public final void B(String str) {
-    }
-
-    @Override // ky2
-    public final void E0(TLRPC.Document document) {
-    }
-
-    @Override // ky2
-    public final void G(TLRPC.Document document) {
-    }
-
-    @Override // ky2
-    public final void M(TLRPC.Document document) {
-    }
-
-    @Override // ky2
-    public final void X0(TLRPC.Document document) {
-    }
-
-    @Override // ky2
-    public final void c2(String str) {
-    }
-
-    @Override // ky2
-    public final void g0(TLRPC.Document document) {
-    }
-
-    @Override // ky2
-    public final void h1(TLRPC.Document document) {
-    }
-
-    @Override // ky2
-    public final void q1(ofa ofaVar) {
-    }
-
-    @Override // ky2
-    public final void u0(String str) {
-    }
-
-    @Override // ky2
-    public final void j0(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // ky2
-    public final void w1(Object obj, Object obj2) {
-    }
-
-    @Override // ky2
-    public final void C(CharSequence charSequence, String str, av1 av1Var) {
-    }
-
-    @Override // ky2
-    public final void q0(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // ky2
-    public final void x(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public /* synthetic */ ypa(nsa nsaVar, ule uleVar, dc7 dc7Var, int i) {
+        this.b = nsaVar;
+        this.c = uleVar;
+        this.d = dc7Var;
+        this.e = i;
     }
 }

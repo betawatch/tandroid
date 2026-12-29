@@ -1,27 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class jt5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kt5 b;
+import java.util.ArrayList;
 
-    public /* synthetic */ jt5(kt5 kt5Var, byte b) {
-        this.a = b;
-        this.b = kt5Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jt5 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+
+    public /* synthetic */ jt5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        kt5 kt5Var = this.b;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                kt5Var.e.Q(true);
+                ex7.f(i).k(ex7.X1, str, Boolean.valueOf(z));
                 break;
             default:
-                kt5Var.e.Q(true);
+                w1g w1gVar = (w1g) z1g.a.get(str);
+                if (w1gVar != null && w1gVar.v != null) {
+                    if (!z1g.g.contains(w1gVar)) {
+                        w1gVar.M = i;
+                        w1gVar.N = z;
+                        ArrayList arrayList = z1g.f;
+                        arrayList.remove(w1gVar);
+                        arrayList.add(w1gVar);
+                        z1g.o();
+                        break;
+                    } else {
+                        w1gVar.M = i;
+                        w1gVar.v.m(i);
+                        break;
+                    }
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ jt5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

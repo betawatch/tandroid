@@ -1,42 +1,43 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class jkb extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jkb implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zjb b;
+    public final /* synthetic */ rlb b;
 
-    public /* synthetic */ jkb(zjb zjbVar, byte b) {
+    public /* synthetic */ jkb(rlb rlbVar, byte b) {
         this.a = b;
-        this.b = zjbVar;
+        this.b = rlbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        zjb zjbVar = this.b;
+        rlb rlbVar = this.b;
         switch (b) {
             case 0:
-                super.onAnimationEnd(animator);
-                qkb qkbVar = zjbVar.b;
-                tm9 tm9Var = qkbVar.x1;
-                if (tm9Var != null) {
-                    tm9Var.b();
-                    qkbVar.w.removeView(qkbVar.x1);
-                }
-                qkbVar.x1 = null;
-                qkbVar.U();
+                rlbVar.Q0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                rlbVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 2:
+                rlbVar.v1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 3:
+                rlbVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 4:
+                rlbVar.w1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                super.onAnimationEnd(animator);
-                tm9 tm9Var2 = zjbVar.b.x1;
-                if (tm9Var2 != null) {
-                    tm9Var2.a(true);
-                    break;
-                }
+                rlbVar.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rlbVar.m();
+                rlbVar.r.invalidate();
+                rlbVar.n.invalidate();
                 break;
         }
     }

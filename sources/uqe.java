@@ -1,30 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum uqe extends vre {
-    public uqe() {
-        super("Comment", 46);
+public final class uqe extends i4a implements Runnable {
+    public final long f;
+
+    public uqe(long j, wy2 wy2Var) {
+        super(wy2Var, wy2Var.getContext());
+        this.f = j;
     }
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        voe voeVar = fpeVar.n;
-        char i = xl1Var.i();
-        if (i == 0) {
-            fpeVar.m(this);
-            xl1Var.a();
-            voeVar.e.append((char) 65533);
-        } else if (i == '-') {
-            fpeVar.a(vre.o0);
-        } else {
-            if (i != 65535) {
-                voeVar.e.append(xl1Var.g('-', 0));
-                return;
-            }
-            fpeVar.l(this);
-            fpeVar.i();
-            fpeVar.c = vre.a;
-        }
+    @Override // b2, w26
+    public final String D() {
+        return super.D() + "(timeMillis=" + this.f + ')';
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        qkh.b(this.d);
+        i(new tqe("Timed out waiting for " + this.f + " ms", this));
     }
 }

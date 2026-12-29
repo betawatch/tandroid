@@ -1,34 +1,73 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLEnum;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class pnc extends gnc {
-    public ArrayList<byte[]> file_hash;
-    public String text;
-    public rnc type;
+public enum pnc implements TLEnum {
+    a(-1422681088),
+    b(-1564412267),
+    c(1296815210),
+    d(-748329831),
+    e(1925597525),
+    f(-1624780178),
+    h(-1181952362),
+    n(-461960914);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "secureValueErrorTranslationFiles";
+    private final int constructor;
+
+    pnc(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.type = rnc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.file_hash = Vector.deserializeByteArray(inputSerializedData, z);
-        this.text = inputSerializedData.readString(z);
+    public static pnc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        pnc pncVar;
+        switch (i) {
+            case -1624780178:
+                pncVar = f;
+                break;
+            case -1564412267:
+                pncVar = b;
+                break;
+            case -1422681088:
+                pncVar = a;
+                break;
+            case -1181952362:
+                pncVar = h;
+                break;
+            case -748329831:
+                pncVar = d;
+                break;
+            case -461960914:
+                pncVar = n;
+                break;
+            case 1296815210:
+                pncVar = c;
+                break;
+            case 1925597525:
+                pncVar = e;
+                break;
+            default:
+                pncVar = null;
+                break;
+        }
+        if (pncVar == null) {
+            TLParseException.doThrowOrLog(inputSerializedData, "ProfileTab", i, z);
+        }
+        return pncVar;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return mob.d(this, tLObject);
+    }
+
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(878931416);
-        this.type.serializeToStream(outputSerializedData);
-        Vector.serializeByteArray(outputSerializedData, this.file_hash);
-        outputSerializedData.writeString(this.text);
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

@@ -1,107 +1,44 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class lfi extends AbstractList implements dhi {
-    public boolean a;
+public final class lfi extends pki {
+    private static final lfi zzb;
+    private int zzd;
+    private xki zze;
+    private xki zzf;
+    private agi zzg;
 
-    public lfi(boolean z) {
-        this.a = z;
+    static {
+        lfi lfiVar = new lfi();
+        zzb = lfiVar;
+        pki.e(lfi.class, lfiVar);
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean add(Object obj) {
-        c();
-        return super.add(obj);
+    public lfi() {
+        lmi lmiVar = lmi.d;
+        this.zze = lmiVar;
+        this.zzf = lmiVar;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public boolean addAll(int i, Collection collection) {
-        c();
-        return super.addAll(i, collection);
-    }
-
-    public final void c() {
-        if (this.a) {
-            return;
+    @Override // pki
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        i1g.a();
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (i2 == 2) {
+            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", jgi.class, "zzf", xbi.class, "zzg"});
         }
-        if (!(obj instanceof List)) {
-            return false;
+        if (i2 == 3) {
+            return new lfi();
         }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
+        if (i2 == 4) {
+            return new pei(zzb);
         }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
+        if (i2 != 5) {
+            return null;
         }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public abstract Object remove(int i);
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        c();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        c();
-        return super.removeAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean retainAll(Collection collection) {
-        c();
-        return super.retainAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean addAll(Collection collection) {
-        c();
-        return super.addAll(collection);
+        return zzb;
     }
 }

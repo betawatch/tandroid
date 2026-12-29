@@ -1,99 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ibg {
-    public static final int[] a = {4, 6, 6, 8, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12};
+public final class ibg extends gla {
+    public final ir2 b;
+    public final /* synthetic */ mdg c;
 
-    public static void a(ol0 ol0Var, int i, int i2) {
-        for (int i3 = 0; i3 < i2; i3 += 2) {
-            int i4 = i - i3;
-            int i5 = i4;
-            while (true) {
-                int i6 = i + i3;
-                if (i5 <= i6) {
-                    ol0Var.d(i5, i4);
-                    ol0Var.d(i5, i6);
-                    ol0Var.d(i4, i5);
-                    ol0Var.d(i6, i5);
-                    i5++;
-                }
-            }
-        }
-        int i7 = i - i2;
-        ol0Var.d(i7, i7);
-        int i8 = i7 + 1;
-        ol0Var.d(i8, i7);
-        ol0Var.d(i7, i8);
-        int i9 = i + i2;
-        ol0Var.d(i9, i7);
-        ol0Var.d(i9, i8);
-        ol0Var.d(i9, i9 - 1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ibg(mdg mdgVar, ir2 ir2Var) {
+        super((byte) 3);
+        this.c = mdgVar;
+        ir2Var.getClass();
+        this.b = ir2Var;
     }
 
-    public static nl0 b(nl0 nl0Var, int i, int i2) {
-        d05 d05Var;
-        int i3 = nl0Var.b / i2;
-        if (i2 == 4) {
-            d05Var = d05.k;
-        } else if (i2 == 6) {
-            d05Var = d05.j;
-        } else if (i2 == 8) {
-            d05Var = d05.m;
-        } else if (i2 == 10) {
-            d05Var = d05.i;
-        } else {
-            if (i2 != 12) {
-                ji6.l(emb.j(i2, "Unsupported word size "));
-                return null;
+    @Override // gla, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Iterator it = iterator();
+        while (true) {
+            d3 d3Var = (d3) it;
+            if (!d3Var.hasNext()) {
+                return;
             }
-            d05Var = d05.h;
+            d3Var.next();
+            d3Var.remove();
         }
-        dy3 dy3Var = new dy3(d05Var);
-        int i4 = i / i2;
-        int[] iArr = new int[i4];
-        int i5 = nl0Var.b / i2;
-        for (int i6 = 0; i6 < i5; i6++) {
-            int i7 = 0;
-            for (int i8 = 0; i8 < i2; i8++) {
-                i7 |= nl0Var.d((i6 * i2) + i8) ? 1 << ((i2 - i8) - 1) : 0;
-            }
-            iArr[i6] = i7;
-        }
-        dy3Var.k(iArr, i4 - i3);
-        nl0 nl0Var2 = new nl0();
-        nl0Var2.b(0, i % i2);
-        for (int i9 = 0; i9 < i4; i9++) {
-            nl0Var2.b(iArr[i9], i2);
-        }
-        return nl0Var2;
     }
 
-    public static nl0 c(nl0 nl0Var, int i) {
-        nl0 nl0Var2 = new nl0();
-        int i2 = nl0Var.b;
-        int i3 = (1 << i) - 2;
-        int i4 = 0;
-        while (i4 < i2) {
-            int i5 = 0;
-            for (int i6 = 0; i6 < i; i6++) {
-                int i7 = i4 + i6;
-                if (i7 >= i2 || nl0Var.d(i7)) {
-                    i5 |= 1 << ((i - 1) - i6);
-                }
-            }
-            int i8 = i5 & i3;
-            if (i8 == i3) {
-                nl0Var2.b(i8, i);
-            } else if (i8 == 0) {
-                nl0Var2.b(i5 | 1, i);
-            } else {
-                nl0Var2.b(i5, i);
-                i4 += i;
-            }
-            i4--;
-            i4 += i;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.b.containsKey(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.b.keySet().containsAll(collection);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return this == obj || this.b.keySet().equals(obj);
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.b.keySet().hashCode();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 7);
+    }
+
+    @Override // gla, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Collection collection = (Collection) this.b.remove(obj);
+        if (collection == null) {
+            return false;
         }
-        return nl0Var2;
+        int size = collection.size();
+        collection.clear();
+        this.c.d -= size;
+        return size > 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.b.size();
     }
 }

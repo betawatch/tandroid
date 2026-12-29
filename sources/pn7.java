@@ -1,72 +1,34 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.content.Context;
+import com.google.android.datatransport.cct.CctBackendFactory;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class pn7 extends xlh implements ScheduledFuture, se6, Future {
-    public final t2 b;
-    public final ScheduledFuture c;
+public final class pn7 {
+    public final kf4 a;
+    public final cl2 b;
+    public final HashMap c;
 
-    public pn7(t2 t2Var, ScheduledFuture scheduledFuture) {
-        this.b = t2Var;
-        this.c = scheduledFuture;
+    public pn7(Context context, cl2 cl2Var) {
+        kf4 kf4Var = new kf4(context, (byte) 16);
+        this.c = new HashMap();
+        this.a = kf4Var;
+        this.b = cl2Var;
     }
 
-    @Override // se6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean e = e(z);
-        if (e) {
-            this.c.cancel(z);
+    public final synchronized d4f a(String str) {
+        if (this.c.containsKey(str)) {
+            return (d4f) this.c.get(str);
         }
-        return e;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override // xlh
-    public final Object d() {
-        return this.b;
-    }
-
-    public final boolean e(boolean z) {
-        return this.b.cancel(z);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.isCancelled();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        CctBackendFactory I = this.a.I(str);
+        if (I == null) {
+            return null;
+        }
+        cl2 cl2Var = this.b;
+        d4f create = I.create(new qb0((Context) cl2Var.b, (jl2) cl2Var.c, (jl2) cl2Var.d, str));
+        this.c.put(str, create);
+        return create;
     }
 }

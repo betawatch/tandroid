@@ -1,33 +1,46 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fm6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gm6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ String d;
+public final /* synthetic */ class fm6 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ kp6 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ fm6(gm6 gm6Var, String str, String str2, byte b) {
-        this.a = b;
-        this.b = gm6Var;
-        this.c = str;
-        this.d = str2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ fm6(kp6 kp6Var, int i, boolean z, boolean z2) {
+        this.b = kp6Var;
+        this.c = i;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.e;
+        boolean z2 = this.d;
+        boolean z3 = this.c;
+        kp6 kp6Var = this.b;
+        switch (b) {
             case 0:
-                nm.h3(new cm6(this.b, tL_error, this.c, this.d, tLObject));
+                kp6Var.c2(z3, z2, z);
                 break;
             default:
-                nm.h3(new cm6(this.b, tL_error, tLObject, this.c, this.d));
+                boolean z4 = kp6Var.N;
+                kp6Var.N = z3;
+                kp6Var.c2(z2, z, true);
+                kp6Var.N = z4;
                 break;
         }
+    }
+
+    public /* synthetic */ fm6(kp6 kp6Var, boolean z, boolean z2, boolean z3) {
+        this.b = kp6Var;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

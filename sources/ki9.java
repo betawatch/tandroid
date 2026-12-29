@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ki9 {
-    public final rk6 a;
+import java.io.Serializable;
 
-    public ki9(rk6 rk6Var) {
-        this.a = rk6Var;
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ki9 implements Serializable {
+    public int a;
 
     public final String toString() {
-        return "Removed[" + this.a + ']';
+        return String.valueOf(this.a);
     }
 }

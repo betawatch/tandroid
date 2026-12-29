@@ -1,201 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class vma extends Drawable {
-    public long a = 0;
-    public final float[] b = {0.0f, -0.5f};
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
-    public final byte f;
+public final class vma {
+    public final n21 a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vma(Context context, int i) {
-        this.f = i;
-        if (i == 4) {
-            this.c = h50.e(context, R.drawable.filled_extend_location);
-            this.d = h50.e(context, R.drawable.smallanimationpinleft);
-            this.e = h50.e(context, R.drawable.smallanimationpinright);
-        } else if (i == 5) {
-            this.c = h50.e(context, R.drawable.filled_stop_location);
-            this.d = h50.e(context, R.drawable.smallanimationpinleft);
-            this.e = h50.e(context, R.drawable.smallanimationpinright);
-        } else if (i == 1) {
-            this.c = h50.e(context, R.drawable.smallanimationpin);
-            this.d = h50.e(context, R.drawable.smallanimationpinleft);
-            this.e = h50.e(context, R.drawable.smallanimationpinright);
+    public vma(n21 n21Var) {
+        this.a = n21Var;
+    }
+
+    public final void a(RectF rectF) {
+        n21 n21Var = this.a;
+        if (n21Var.n() == 4) {
+            float f = this.b;
+            float f2 = this.k;
+            float f3 = this.c;
+            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
+            rectF.union(this.d, this.e);
+            rectF.union(this.i, this.j);
         } else {
-            this.c = h50.e(context, R.drawable.animationpin);
-            this.d = h50.e(context, R.drawable.animationpinleft);
-            this.e = h50.e(context, R.drawable.animationpinright);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:20:0x016d  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x016f  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        float[] fArr;
-        int M;
-        int M2;
-        int M3;
-        int M4;
-        int h;
-        int i;
-        int i2;
-        int M5;
-        Drawable drawable = this.c;
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        byte b = 3;
-        byte b2 = 5;
-        byte b3 = 1;
-        byte b4 = 2;
-        byte b5 = this.f;
-        byte b6 = 4;
-        int M6 = (b5 == 4 || b5 == 5) ? nm.M(24.0f) : b5 == 3 ? nm.M(44.0f) : b5 == 2 ? nm.M(32.0f) : b5 == 1 ? nm.M(30.0f) : nm.M(120.0f);
-        int intrinsicHeight2 = ((getIntrinsicHeight() - M6) / 2) + getBounds().top;
-        int intrinsicWidth2 = ((getIntrinsicWidth() - M6) / 2) + getBounds().left;
-        int i3 = intrinsicWidth + intrinsicWidth2;
-        drawable.setBounds(intrinsicWidth2, intrinsicHeight2, i3, intrinsicHeight2 + intrinsicHeight);
-        drawable.draw(canvas);
-        int i4 = 0;
-        while (true) {
-            fArr = this.b;
-            if (i4 >= b4) {
-                break;
-            }
-            float f = fArr[i4];
-            if (f >= 0.0f) {
-                float f2 = (f * 0.5f) + 0.5f;
-                if (b5 == b6 || b5 == b2) {
-                    M = nm.M(2.5f * f2);
-                    M2 = nm.M(f2 * 6.5f);
-                    int M7 = nm.M(fArr[i4] * 6.0f);
-                    M3 = (nm.M(3.0f) + intrinsicWidth2) - M7;
-                    M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - nm.M(2.0f);
-                    h = mq1.h(3.0f, i3, M7);
-                } else {
-                    if (b5 == b) {
-                        M5 = nm.M(5.0f * f2);
-                        M2 = nm.M(f2 * 18.0f);
-                        int M8 = nm.M(fArr[i4] * 15.0f);
-                        M3 = (nm.M(2.0f) + intrinsicWidth2) - M8;
-                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - nm.M(7.0f);
-                        i2 = mq1.h(2.0f, i3, M8);
-                    } else if (b5 == b4) {
-                        M5 = nm.M(5.0f * f2);
-                        M2 = nm.M(f2 * 18.0f);
-                        int M9 = nm.M(fArr[i4] * 15.0f);
-                        M3 = (nm.M(2.0f) + intrinsicWidth2) - M9;
-                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
-                        i2 = mq1.h(2.0f, i3, M9);
-                    } else if (b5 == b3) {
-                        M = nm.M(2.5f * f2);
-                        M2 = nm.M(f2 * 6.5f);
-                        int M10 = nm.M(fArr[i4] * 6.0f);
-                        M3 = (nm.M(7.0f) + intrinsicWidth2) - M10;
-                        M4 = (intrinsicHeight / 2) + intrinsicHeight2;
-                        h = mq1.h(7.0f, i3, M10);
-                    } else {
-                        M5 = nm.M(5.0f * f2);
-                        M2 = nm.M(f2 * 18.0f);
-                        int M11 = nm.M(fArr[i4] * 15.0f);
-                        M3 = (nm.M(42.0f) + intrinsicWidth2) - M11;
-                        M4 = ((intrinsicHeight / 2) + intrinsicHeight2) - nm.M(7.0f);
-                        i2 = mq1.h(42.0f, i3, M11);
-                    }
-                    i = M5;
-                    float f3 = fArr[i4];
-                    int y = (int) ((f3 >= 0.5f ? f3 / 0.5f : rh4.y(f3, 0.5f, 0.5f, 1.0f)) * 255.0f);
-                    Drawable drawable2 = this.d;
-                    drawable2.setAlpha(y);
-                    int i5 = M4 - M2;
-                    int i6 = M4 + M2;
-                    drawable2.setBounds(M3 - i, i5, M3 + i, i6);
-                    drawable2.draw(canvas);
-                    Drawable drawable3 = this.e;
-                    drawable3.setAlpha(y);
-                    drawable3.setBounds(i2 - i, i5, i2 + i, i6);
-                    drawable3.draw(canvas);
-                }
-                int i7 = h;
-                i = M;
-                i2 = i7;
-                float f32 = fArr[i4];
-                int y2 = (int) ((f32 >= 0.5f ? f32 / 0.5f : rh4.y(f32, 0.5f, 0.5f, 1.0f)) * 255.0f);
-                Drawable drawable22 = this.d;
-                drawable22.setAlpha(y2);
-                int i52 = M4 - M2;
-                int i62 = M4 + M2;
-                drawable22.setBounds(M3 - i, i52, M3 + i, i62);
-                drawable22.draw(canvas);
-                Drawable drawable32 = this.e;
-                drawable32.setAlpha(y2);
-                drawable32.setBounds(i2 - i, i52, i2 + i, i62);
-                drawable32.draw(canvas);
-            }
-            i4++;
-            b = 3;
-            b2 = 5;
-            b3 = 1;
-            b4 = 2;
-            b6 = 4;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        this.a = currentTimeMillis;
-        if (j > 16) {
-            j = 16;
-        }
-        for (int i8 = 0; i8 < 2; i8++) {
-            if (fArr[i8] >= 1.0f) {
-                fArr[i8] = 0.0f;
-            }
-            float f4 = (j / 1300.0f) + fArr[i8];
-            fArr[i8] = f4;
-            if (f4 > 1.0f) {
-                fArr[i8] = 1.0f;
+            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
+            float f4 = this.b;
+            float f5 = max * 1.42f;
+            float f6 = this.c;
+            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (n21Var.n() == 3) {
+                rectF.union(this.i, this.j);
             }
         }
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        byte b = this.f;
-        return (b == 4 || b == 5) ? nm.M(42.0f) : b == 3 ? nm.M(100.0f) : b == 2 ? nm.M(74.0f) : b == 1 ? nm.M(40.0f) : nm.M(180.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        byte b = this.f;
-        return (b == 4 || b == 5) ? nm.M(42.0f) : b == 3 ? nm.M(100.0f) : b == 2 ? nm.M(74.0f) : b == 1 ? nm.M(40.0f) : nm.M(120.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
-        this.e.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+        float f7 = (-this.f) - 3.0f;
+        rectF.inset(f7, f7);
     }
 }

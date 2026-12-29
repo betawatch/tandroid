@@ -1,71 +1,200 @@
 // default package
 
-import android.view.View;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Parcelable;
+import android.os.PersistableBundle;
+import android.text.TextUtils;
+import androidx.core.graphics.drawable.IconCompat;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class rta implements ud6, gi3 {
-    public final View a;
-    public boolean b;
-    public float c = 1.0f;
-    public float d = 1.0f;
-    public float e = 1.0f;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class rta implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ mn9 c;
+    public final /* synthetic */ ShortcutInfoCompatSaverImpl d;
 
-    public rta(View view) {
-        this.a = view;
+    public /* synthetic */ rta(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, mn9 mn9Var, byte b) {
+        this.a = b;
+        this.d = shortcutInfoCompatSaverImpl;
+        this.b = arrayList;
+        this.c = mn9Var;
     }
 
-    @Override // gi3
-    public final void a() {
-        View view = this.a;
-        if (sta.g(view)) {
-            return;
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0035, code lost:
+    
+        if (r9 != 5) goto L21;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x009c  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00b6  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0117 A[SYNTHETIC] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        String str;
+        String str2;
+        ota otaVar;
+        gh8[] gh8VarArr;
+        PersistableBundle persistableBundle;
+        byte b = this.a;
+        mn9 mn9Var = this.c;
+        ArrayList arrayList = this.b;
+        ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = this.d;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    String str3 = (String) obj;
+                    shortcutInfoCompatSaverImpl.b.remove(str3);
+                    we6 we6Var = (we6) shortcutInfoCompatSaverImpl.c.remove(str3);
+                    if (we6Var != null) {
+                        we6Var.cancel(false);
+                    }
+                }
+                shortcutInfoCompatSaverImpl.h(mn9Var);
+                break;
+            default:
+                int size2 = arrayList.size();
+                int i2 = 0;
+                while (i2 < size2) {
+                    Object obj2 = arrayList.get(i2);
+                    i2++;
+                    ota otaVar2 = (ota) obj2;
+                    Set set = otaVar2.j;
+                    if (set != null && !set.isEmpty()) {
+                        IconCompat iconCompat = otaVar2.h;
+                        if (iconCompat != null) {
+                            int i3 = iconCompat.i();
+                            if (i3 != 1) {
+                                if (i3 == 2) {
+                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.g());
+                                    str2 = null;
+                                    otaVar = new ota();
+                                    otaVar.a = otaVar2.a;
+                                    otaVar.b = otaVar2.b;
+                                    Intent[] intentArr = otaVar2.c;
+                                    otaVar.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
+                                    otaVar.d = otaVar2.d;
+                                    otaVar.e = otaVar2.e;
+                                    otaVar.f = otaVar2.f;
+                                    otaVar.g = otaVar2.g;
+                                    otaVar.h = otaVar2.h;
+                                    otaVar.k = otaVar2.k;
+                                    otaVar.l = otaVar2.l;
+                                    otaVar.m = otaVar2.m;
+                                    gh8VarArr = otaVar2.i;
+                                    if (gh8VarArr != null) {
+                                        otaVar.i = (gh8[]) Arrays.copyOf(gh8VarArr, gh8VarArr.length);
+                                    }
+                                    if (otaVar2.j != null) {
+                                        otaVar.j = new HashSet(otaVar2.j);
+                                    }
+                                    persistableBundle = otaVar2.n;
+                                    if (persistableBundle != null) {
+                                        otaVar.n = persistableBundle;
+                                    }
+                                    otaVar.h = null;
+                                    if (TextUtils.isEmpty(otaVar.e)) {
+                                        ej6.j("Shortcut must have a non-empty label");
+                                        break;
+                                    } else {
+                                        Intent[] intentArr2 = otaVar.c;
+                                        if (intentArr2 == null || intentArr2.length == 0) {
+                                            ej6.j("Shortcut must have an intent");
+                                            break;
+                                        } else {
+                                            uta utaVar = new uta(otaVar, str, str2);
+                                            Bitmap f = str2 != null ? otaVar2.h.f() : null;
+                                            String str4 = otaVar2.b;
+                                            shortcutInfoCompatSaverImpl.b.put(str4, utaVar);
+                                            if (f != null) {
+                                                ay4 ay4Var = new ay4((Object) shortcutInfoCompatSaverImpl, (Parcelable) f, (Object) str2, (byte) 14);
+                                                mn9 mn9Var2 = new mn9();
+                                                shortcutInfoCompatSaverImpl.e.submit(new trg((Object) mn9Var2, (Object) ay4Var, (byte) 12));
+                                                we6 we6Var2 = (we6) shortcutInfoCompatSaverImpl.c.put(str4, mn9Var2);
+                                                if (we6Var2 != null) {
+                                                    we6Var2.cancel(false);
+                                                }
+                                                mn9Var2.b(new wz1(this, str4, mn9Var2, (byte) 3), shortcutInfoCompatSaverImpl.d);
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    break;
+                                }
+                            }
+                            str2 = new File(shortcutInfoCompatSaverImpl.g, UUID.randomUUID().toString()).getAbsolutePath();
+                            str = null;
+                            otaVar = new ota();
+                            otaVar.a = otaVar2.a;
+                            otaVar.b = otaVar2.b;
+                            Intent[] intentArr3 = otaVar2.c;
+                            otaVar.c = (Intent[]) Arrays.copyOf(intentArr3, intentArr3.length);
+                            otaVar.d = otaVar2.d;
+                            otaVar.e = otaVar2.e;
+                            otaVar.f = otaVar2.f;
+                            otaVar.g = otaVar2.g;
+                            otaVar.h = otaVar2.h;
+                            otaVar.k = otaVar2.k;
+                            otaVar.l = otaVar2.l;
+                            otaVar.m = otaVar2.m;
+                            gh8VarArr = otaVar2.i;
+                            if (gh8VarArr != null) {
+                            }
+                            if (otaVar2.j != null) {
+                            }
+                            persistableBundle = otaVar2.n;
+                            if (persistableBundle != null) {
+                            }
+                            otaVar.h = null;
+                            if (TextUtils.isEmpty(otaVar.e)) {
+                            }
+                        }
+                        str = null;
+                        str2 = null;
+                        otaVar = new ota();
+                        otaVar.a = otaVar2.a;
+                        otaVar.b = otaVar2.b;
+                        Intent[] intentArr32 = otaVar2.c;
+                        otaVar.c = (Intent[]) Arrays.copyOf(intentArr32, intentArr32.length);
+                        otaVar.d = otaVar2.d;
+                        otaVar.e = otaVar2.e;
+                        otaVar.f = otaVar2.f;
+                        otaVar.g = otaVar2.g;
+                        otaVar.h = otaVar2.h;
+                        otaVar.k = otaVar2.k;
+                        otaVar.l = otaVar2.l;
+                        otaVar.m = otaVar2.m;
+                        gh8VarArr = otaVar2.i;
+                        if (gh8VarArr != null) {
+                        }
+                        if (otaVar2.j != null) {
+                        }
+                        persistableBundle = otaVar2.n;
+                        if (persistableBundle != null) {
+                        }
+                        otaVar.h = null;
+                        if (TextUtils.isEmpty(otaVar.e)) {
+                        }
+                    }
+                }
+                shortcutInfoCompatSaverImpl.h(mn9Var);
+                break;
         }
-        if (view instanceof tta) {
-            ((tta) view).X();
-        } else {
-            view.setVisibility(8);
-        }
-        c(1.0f, 1.0f);
-    }
-
-    @Override // ud6
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final void c(float f, float f2) {
-        float f3 = this.c;
-        if (f3 == f && this.d == f2) {
-            return;
-        }
-        View view = this.a;
-        if (f3 == 1.0f) {
-            this.e = view.getAlpha();
-        }
-        this.c = f;
-        this.d = f2;
-        view.setAlpha(this.e * f);
-        float min = Math.min(nm.V1(0.6f, 1.0f, f), f2);
-        view.setScaleX(min);
-        view.setScaleY(min);
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof rta) && ((rta) obj).a == this.a;
-    }
-
-    @Override // ud6
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
-    }
-
-    @Override // ud6
-    public final int getWidth() {
-        return sta.e(this.a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

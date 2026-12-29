@@ -1,24 +1,92 @@
 // default package
 
-import java.io.Serializable;
+import java.security.AccessController;
+import java.security.PrivilegedActionException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum mhi {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(xfi.class, xfi.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public final class mhi extends wci {
+    public static final Unsafe a;
+    public static final long b;
+    public static final long c;
+    public static final long d;
+    public static final long e;
+    public static final long f;
 
-    public final Class a;
+    static {
+        Unsafe unsafe;
+        try {
+            try {
+                unsafe = Unsafe.getUnsafe();
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new q2((byte) 6));
+            }
+            try {
+                c = unsafe.objectFieldOffset(phi.class.getDeclaredField("c"));
+                b = unsafe.objectFieldOffset(phi.class.getDeclaredField("b"));
+                d = unsafe.objectFieldOffset(phi.class.getDeclaredField("a"));
+                e = unsafe.objectFieldOffset(nhi.class.getDeclaredField("a"));
+                f = unsafe.objectFieldOffset(nhi.class.getDeclaredField("b"));
+                a = unsafe;
+            } catch (NoSuchFieldException e2) {
+                cze.i(e2);
+            } catch (RuntimeException e3) {
+                throw e3;
+            }
+        } catch (PrivilegedActionException e4) {
+            cze.g("Could not initialize intrinsics", e4.getCause());
+        }
+    }
 
-    mhi(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override // wci
+    public final jhi a(phi phiVar) {
+        jhi jhiVar;
+        jhi jhiVar2 = jhi.d;
+        do {
+            jhiVar = phiVar.b;
+            if (jhiVar2 == jhiVar) {
+                break;
+            }
+        } while (!e(phiVar, jhiVar, jhiVar2));
+        return jhiVar;
+    }
+
+    @Override // wci
+    public final nhi b(phi phiVar) {
+        nhi nhiVar;
+        nhi nhiVar2 = nhi.c;
+        do {
+            nhiVar = phiVar.c;
+            if (nhiVar2 == nhiVar) {
+                break;
+            }
+        } while (!g(phiVar, nhiVar, nhiVar2));
+        return nhiVar;
+    }
+
+    @Override // wci
+    public final void c(nhi nhiVar, nhi nhiVar2) {
+        a.putObject(nhiVar, f, nhiVar2);
+    }
+
+    @Override // wci
+    public final void d(nhi nhiVar, Thread thread) {
+        a.putObject(nhiVar, e, thread);
+    }
+
+    @Override // wci
+    public final boolean e(phi phiVar, jhi jhiVar, jhi jhiVar2) {
+        return kdi.a(a, phiVar, b, jhiVar, jhiVar2);
+    }
+
+    @Override // wci
+    public final boolean f(phi phiVar, Object obj, Object obj2) {
+        return kdi.a(a, phiVar, d, obj, obj2);
+    }
+
+    @Override // wci
+    public final boolean g(phi phiVar, nhi nhiVar, nhi nhiVar2) {
+        return kdi.a(a, phiVar, c, nhiVar, nhiVar2);
     }
 }

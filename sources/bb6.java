@@ -1,54 +1,65 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class bb6 extends FrameLayout {
-    public final ImageView a;
-    public final hua b;
-    public final fq0 c;
-    public final hua d;
-    public ab6 e;
-    public za6 f;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class bb6 extends View {
+    public final /* synthetic */ byte a = 1;
+    public final Paint b;
+    public final Drawable c;
 
-    public bb6(gb6 gb6Var, Context context, wie wieVar) {
+    public bb6(Context context, Context context2) {
         super(context);
-        int i = gb6.Q2;
-        int i2 = gb6Var.v0;
-        setPadding(i2, 0, i2, 0);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        cke.s(imageView, aje.uk, wieVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, nqh.d(24, 24.0f, (ki6.a0 ? 5 : 3) | 16, 24.0f, 0.0f, 24.0f, 0.0f));
-        hua huaVar = new hua(context);
-        this.b = huaVar;
-        huaVar.setWidthWrapContent(true);
-        cke.W(huaVar, aje.d5, wieVar);
-        huaVar.setTextSize(14);
-        boolean z = ki6.a0;
-        addView(huaVar, nqh.d(-2, -2.0f, (z ? 5 : 3) | 16, z ? 30.0f : 60.0f, 0.0f, z ? 60.0f : 30.0f, 0.0f));
-        hua huaVar2 = new hua(context);
-        this.d = huaVar2;
-        huaVar2.setTextColor(-1);
-        huaVar2.setWidthWrapContent(true);
-        huaVar2.setTypeface(nm.o());
-        huaVar2.setTextSize(14);
-        fq0 fq0Var = new fq0(this, context, wieVar);
-        this.c = fq0Var;
-        fq0Var.setWillNotDraw(false);
-        fq0Var.addView(huaVar2, nqh.e(-2, -2, 17));
-        addView(fq0Var, nqh.c(-1.0f, -1));
+        this.b = new Paint(1);
+        this.c = context2.getDrawable(R.drawable.large_ads_info).mutate();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(this.f != null ? 49.0f : 36.0f), TLObject.FLAG_30));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        Paint paint = this.b;
+        Drawable drawable = this.c;
+        switch (b) {
+            case 0:
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
+                hv8.d().f(-nm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - nm.M(2.0f), hv8.d().e());
+                float M = nm.M(18.0f) / 2.0f;
+                drawable.setBounds((int) (measuredWidth - M), (int) (measuredHeight - M), (int) (measuredWidth + M), (int) (measuredHeight + M));
+                drawable.draw(canvas);
+                break;
+            default:
+                float width = getWidth();
+                float height = getHeight();
+                if (paint.getShader() == null) {
+                    paint.setShader(new LinearGradient(width, 0.0f, 0.0f, height, -4690704, -9794305, Shader.TileMode.CLAMP));
+                }
+                canvas.drawCircle(width / 2.0f, height / 2.0f, Math.min(width, height) / 2.0f, paint);
+                int min = (int) (Math.min(width, height) * 0.68f);
+                drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                float f = min;
+                drawable.setBounds(((int) (width - f)) / 2, ((int) (height - f)) / 2, ((int) (width + f)) / 2, ((int) (height + f)) / 2);
+                drawable.draw(canvas);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bb6(Context context, Paint paint, Drawable drawable) {
+        super(context);
+        this.b = paint;
+        this.c = drawable;
     }
 }

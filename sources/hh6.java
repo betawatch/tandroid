@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.net.Uri;
+import java.util.Map;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class hh6 {
-    public final byte a;
-    public final long b;
+    public long a;
+    public o93 b;
+    public long c;
+    public Uri d;
+    public Map e = lj9.h;
+    public long f;
+    public long g;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hh6(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean a() {
-        byte b = this.a;
-        return b == 0 || b == 1;
+    public hh6(long j, o93 o93Var, long j2) {
+        this.a = j;
+        this.b = o93Var;
+        this.d = o93Var.a;
+        this.c = j2;
     }
 }

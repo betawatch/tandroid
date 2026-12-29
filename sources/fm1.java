@@ -1,155 +1,131 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import org.telegram.messenger.beta.R;
+import android.graphics.Rect;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class fm1 extends FrameLayout {
-    public final TextView a;
-    public final TextView b;
-    public final TextView c;
-    public final TextView d;
-    public boolean e;
-    public boolean f;
-    public final Drawable h;
-    public final int n;
-    public final wie r;
+public final /* synthetic */ class fm1 implements View.OnLayoutChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public fm1(Context context, wie wieVar) {
-        super(context);
-        this.e = true;
-        new SimpleDateFormat("d MMM yyyy");
-        this.r = wieVar;
-        TextPaint textPaint = new TextPaint();
-        textPaint.setTextSize(14.0f);
-        textPaint.setTypeface(nm.o());
-        int measureText = (int) textPaint.measureText("00 MMM 0000 - 00 MMM 000");
-        this.n = measureText;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        du2.t(textView, 1, 15.0f);
-        addView(textView, nqh.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 15.0f);
-        textView2.setTypeface(Typeface.DEFAULT_BOLD);
-        textView2.setGravity(8388627);
-        addView(textView2, nqh.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
-        TextView textView3 = new TextView(context);
-        this.b = textView3;
-        textView3.setTextSize(1, 13.0f);
-        textView3.setTypeface(nm.o());
-        textView3.setGravity(8388629);
-        addView(textView3, nqh.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
-        TextView textView4 = new TextView(context);
-        this.c = textView4;
-        textView4.setTextSize(1, 13.0f);
-        textView4.setTypeface(nm.o());
-        textView4.setGravity(8388629);
-        addView(textView4, nqh.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
-        textView4.setVisibility(8);
-        textView2.setVisibility(8);
-        textView2.setText(ki6.M0(2131742133, null));
-        Drawable drawable = getContext().getDrawable(R.drawable.msg_zoomout_stats);
-        this.h = drawable;
-        textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
-        textView2.setCompoundDrawablePadding(nm.M(4.0f));
-        textView2.setPadding(nm.M(8.0f), nm.M(4.0f), nm.M(8.0f), nm.M(4.0f));
-        textView2.setBackground(aje.H0(nm.M(3.0f), aje.u0(aje.Ai, wieVar)));
-        textView4.addOnLayoutChangeListener(new em1(this, (byte) 0));
-        a();
+    public /* synthetic */ fm1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a() {
-        int i = aje.d5;
-        TextView textView = this.a;
-        wie wieVar = this.r;
-        cke.X(textView, i, wieVar);
-        cke.X(this.b, i, wieVar);
-        cke.X(this.c, i, wieVar);
-        int i2 = aje.Oj;
-        cke.X(this.d, i2, wieVar);
-        cke.x(this, this.h, i2, wieVar, PorterDuff.Mode.SRC_IN);
-    }
-
-    public final void b(long j, long j2) {
-        String format;
-        boolean z = this.e;
-        TextView textView = this.b;
-        if (!z) {
-            textView.setVisibility(8);
-            this.c.setVisibility(8);
-            return;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        byte b2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                gm1 gm1Var = (gm1) obj;
+                gm1Var.c.setPivotX(r4.getMeasuredWidth() * 0.7f);
+                gm1Var.b.setPivotX(r3.getMeasuredWidth() * 0.7f);
+                break;
+            case 1:
+                view.post((yh7) obj);
+                break;
+            case 2:
+                ((yv1) obj).ld();
+                break;
+            case 3:
+                uz uzVar = ((w22) obj).b;
+                if (uzVar != null) {
+                    if (i != i5 || i2 != i6 || i3 != i7 || i4 != i8) {
+                        uzVar.requestLayout();
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                a45 a45Var = (a45) obj;
+                if (i4 - i2 != i8 - i6) {
+                    nm.h3(new q35(a45Var, (byte) 3));
+                    break;
+                }
+                break;
+            case 5:
+                g73 g73Var = (g73) obj;
+                if (i4 - i2 != i8 - i6) {
+                    g73Var.post(new s45(g73Var, (byte) 26));
+                    break;
+                }
+                break;
+            case 6:
+                h16 h16Var = (h16) obj;
+                if (h16Var.G()) {
+                    h16Var.R();
+                    break;
+                }
+                break;
+            case 7:
+                ((o46) obj).d();
+                break;
+            case 8:
+                ((e49) obj).run();
+                break;
+            case 9:
+                ((ix9) obj).f0();
+                break;
+            case 10:
+                ((ula) obj).x0();
+                break;
+            case 11:
+                nsa nsaVar = (nsa) obj;
+                if (i4 - i2 != i8 - i6 && nsaVar.D1 != 0) {
+                    view.post(new jpa(nsaVar, b2));
+                    break;
+                }
+                break;
+            case 12:
+                pdb pdbVar = (pdb) obj;
+                r87 r87Var = pdbVar.h;
+                if (r87Var != null && r87Var.getLayout() != null) {
+                    pdbVar.J = r87Var.getLayout().getLineWidth(0);
+                    break;
+                }
+                break;
+            case 13:
+                xaf xafVar = (xaf) obj;
+                if (i4 - i2 != i8 - i6) {
+                    nm.h3(new raf(xafVar, b2));
+                    break;
+                }
+                break;
+            case 14:
+                auf aufVar = (auf) obj;
+                if (i3 - i != i7 - i5 || i4 - i2 != i8 - i6) {
+                    Iterator it = aufVar.f.values().iterator();
+                    while (it.hasNext()) {
+                        ((ztf) it.next()).K = false;
+                    }
+                    aufVar.h0();
+                    break;
+                }
+                break;
+            default:
+                euf eufVar = (euf) obj;
+                if (i4 - i2 < i8 - i6) {
+                    ArrayList arrayList = eufVar.w;
+                    int size = arrayList.size();
+                    int i9 = 0;
+                    while (i9 < size) {
+                        Object obj2 = arrayList.get(i9);
+                        i9++;
+                        jwf jwfVar = (jwf) obj2;
+                        if (jwfVar.hasFocus()) {
+                            jwfVar.requestRectangleOnScreen(new Rect(0, 0, jwfVar.getWidth(), jwfVar.getHeight()), true);
+                            break;
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-        if (this.f) {
-            j2 += 604800000;
-        }
-        if (j2 - j >= 86400000) {
-            format = ki6.D0().B0().format(new Date(j)) + " — " + ki6.D0().B0().format(new Date(j2));
-        } else {
-            format = ki6.D0().B0().format(new Date(j));
-        }
-        textView.setText(format);
-        textView.setVisibility(0);
-    }
-
-    public final void c(boolean z) {
-        this.e = z;
-        TextView textView = this.a;
-        if (z) {
-            textView.setLayoutParams(nqh.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
-            return;
-        }
-        this.c.setVisibility(8);
-        this.b.setVisibility(8);
-        textView.setLayoutParams(nqh.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
-        textView.requestLayout();
-    }
-
-    public final void d(long j, boolean z) {
-        b(j, j);
-        TextView textView = this.d;
-        textView.setVisibility(0);
-        TextView textView2 = this.a;
-        if (!z) {
-            textView.setAlpha(1.0f);
-            textView.setTranslationX(0.0f);
-            textView.setTranslationY(0.0f);
-            textView.setScaleX(1.0f);
-            textView.setScaleY(1.0f);
-            textView2.setAlpha(0.0f);
-            return;
-        }
-        textView.setAlpha(0.0f);
-        textView.setScaleX(0.3f);
-        textView.setScaleY(0.3f);
-        textView.setPivotX(0.0f);
-        textView.setPivotY(nm.M(40.0f));
-        textView.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
-        textView2.setAlpha(1.0f);
-        textView2.setTranslationX(0.0f);
-        textView2.setTranslationY(0.0f);
-        textView2.setScaleX(1.0f);
-        textView2.setScaleY(1.0f);
-        textView2.setPivotX(0.0f);
-        textView2.setPivotY(0.0f);
-        textView2.animate().alpha(0.0f).scaleY(0.3f).scaleX(0.3f).setDuration(200L).start();
-    }
-
-    public void setTitle(String str) {
-        this.a.setText(str);
-    }
-
-    public void setUseWeekInterval(boolean z) {
-        this.f = z;
     }
 }

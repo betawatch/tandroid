@@ -11,9 +11,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class dw1 extends FrameLayout implements tie {
+public final class dw1 extends FrameLayout implements rle {
     private Path a;
     public float b;
     public int c;
@@ -26,7 +26,7 @@ public final class dw1 extends FrameLayout implements tie {
     public dw1(Context context) {
         super(context);
         this.a = new Path();
-        this.c = aje.v0(null, aje.xi, false);
+        this.c = yle.v0(null, yle.xi, false);
         this.d = true;
         TextView textView = new TextView(context);
         textView.setTextSize(1, 14.0f);
@@ -34,28 +34,28 @@ public final class dw1 extends FrameLayout implements tie {
         textView.setAlpha(0.0f);
         textView.setGravity(17);
         textView.setTypeface(nm.o());
-        addView(textView, nqh.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(textView, euh.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         radialProgressView.setSize(nm.M(18.0f));
         radialProgressView.setAlpha(0.0f);
         radialProgressView.setScaleX(0.0f);
         radialProgressView.setScaleY(0.0f);
-        addView(radialProgressView, nqh.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        addView(radialProgressView, euh.d(28, 28.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
         View view = new View(context);
         this.h = view;
-        int i = aje.zi;
-        Drawable d0 = aje.d0(aje.v0(null, i, false), 2, -1);
-        yje M = cke.M(i);
+        int i = yle.zi;
+        Drawable d0 = yle.d0(yle.v0(null, i, false), 2, -1);
+        wme M = ane.M(i);
         view.setBackground(d0);
-        cke.j(view, d0, null, M, null);
-        addView(view, nqh.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        ane.j(view, d0, null, M, null);
+        addView(view, euh.d(-1, -1.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         setWillNotDraw(false);
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.Of));
-        hashSet.add(Integer.valueOf(aje.xi));
+        hashSet.add(Integer.valueOf(yle.Of));
+        hashSet.add(Integer.valueOf(yle.xi));
     }
 
     @Override // android.view.View
@@ -106,25 +106,25 @@ public final class dw1 extends FrameLayout implements tie {
 
     public void setProgress(float f) {
         this.b = f;
-        this.e = ro2.f(f, aje.v0(null, aje.Of, false), this.c);
+        this.e = so2.f(f, yle.v0(null, yle.Of, false), this.c);
         for (int i = 0; i < getChildCount(); i++) {
             getChildAt(i).setAlpha(f);
         }
         invalidate();
     }
 
-    @Override // tie
+    @Override // rle
     public final void updateColors() {
         try {
             if (this.d) {
-                this.c = aje.v0(null, aje.xi, false);
+                this.c = yle.v0(null, yle.xi, false);
             }
             if (this.e != 0) {
-                this.e = ro2.f(this.b, aje.v0(null, aje.Of, false), this.c);
+                this.e = so2.f(this.b, yle.v0(null, yle.Of, false), this.c);
                 invalidate();
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 }

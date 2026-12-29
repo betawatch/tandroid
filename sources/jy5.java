@@ -1,23 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jy5 implements d46 {
-    public static final jy5 a = new jy5();
-    public static final cv8 b = new cv8("kotlin.Int", bv8.d);
+public final class jy5 implements Iterable {
+    public static final jy5 d = new jy5(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    @Override // d46
-    public final void b(d50 d50Var, Object obj) {
-        d50Var.d(((Number) obj).intValue());
+    public jy5(int i, int i2, int i3) {
+        if (i3 == 0) {
+            ej6.j("Step must be non-zero.");
+            throw null;
+        }
+        if (i3 == Integer.MIN_VALUE) {
+            ej6.j("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
+        }
+        this.a = i;
+        this.b = ezh.a(i, i2, i3);
+        this.c = i3;
     }
 
-    @Override // d46
-    public final Object c(iii iiiVar) {
-        return Integer.valueOf(iiiVar.d());
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof jy5)) {
+            return false;
+        }
+        if (isEmpty() && ((jy5) obj).isEmpty()) {
+            return true;
+        }
+        jy5 jy5Var = (jy5) obj;
+        return this.a == jy5Var.a && this.b == jy5Var.b;
     }
 
-    @Override // d46
-    public final uga d() {
-        return b;
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        return this.a > this.b;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new iy5(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

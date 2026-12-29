@@ -1,66 +1,43 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.util.Map;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class y4g extends h5g {
-    public final ji0 b;
+public final class y4g {
+    public static final y4g c;
+    public static final y4g d;
+    public static final y4g e;
+    public static final y4g f;
+    public static final /* synthetic */ y4g[] h;
+    public static final /* synthetic */ q74 n;
+    public final char a;
+    public final char b;
 
-    public y4g(int i, ji0 ji0Var) {
-        super(i);
-        this.b = ji0Var;
+    static {
+        y4g y4gVar = new y4g("OBJ", 0, '{', '}');
+        c = y4gVar;
+        y4g y4gVar2 = new y4g("LIST", 1, '[', ']');
+        d = y4gVar2;
+        y4g y4gVar3 = new y4g("MAP", 2, '{', '}');
+        e = y4gVar3;
+        y4g y4gVar4 = new y4g("POLY_OBJ", 3, '[', ']');
+        f = y4gVar4;
+        y4g[] y4gVarArr = {y4gVar, y4gVar2, y4gVar3, y4gVar4};
+        h = y4gVarArr;
+        n = new q74(y4gVarArr);
     }
 
-    @Override // h5g
-    public final void a(Status status) {
-        try {
-            this.b.o(status);
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
+    public y4g(String str, int i, char c2, char c3) {
+        this.a = c2;
+        this.b = c3;
     }
 
-    @Override // h5g
-    public final void b(RuntimeException runtimeException) {
-        String simpleName = runtimeException.getClass().getSimpleName();
-        String localizedMessage = runtimeException.getLocalizedMessage();
-        try {
-            this.b.o(new Status(10, ss6.q(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
+    public static y4g valueOf(String str) {
+        return (y4g) Enum.valueOf(y4g.class, str);
     }
 
-    @Override // h5g
-    public final void c(cj9 cj9Var, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) cj9Var.b;
-        ji0 ji0Var = this.b;
-        map.put(ji0Var, valueOf);
-        ji0Var.b(new y5g(cj9Var, ji0Var));
-    }
-
-    @Override // h5g
-    public final void d(e4g e4gVar) {
-        try {
-            ji0 ji0Var = this.b;
-            try {
-                try {
-                    ji0Var.n(e4gVar.b);
-                } catch (DeadObjectException e) {
-                    ji0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                    throw e;
-                }
-            } catch (RemoteException e2) {
-                ji0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
-            }
-        } catch (RuntimeException e3) {
-            b(e3);
-        }
+    public static y4g[] values() {
+        return (y4g[]) h.clone();
     }
 }

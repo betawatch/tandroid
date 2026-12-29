@@ -1,64 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import j$.util.Objects;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.messaging.FirebaseMessaging;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class sn4 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
+public final /* synthetic */ class sn4 implements OnSuccessListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FirebaseMessaging b;
 
-    public sn4(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
-        int i = hlb.a;
-        dvh.j("ApplicationId must be set.", !(str == null || str.trim().isEmpty()));
-        this.b = str;
-        this.a = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
-        this.f = str6;
-        this.g = str7;
-        this.h = str8;
+    public /* synthetic */ sn4(FirebaseMessaging firebaseMessaging, byte b) {
+        this.a = b;
+        this.b = firebaseMessaging;
     }
 
-    public static sn4 a(Context context) {
-        cj9 cj9Var = new cj9(context);
-        String z0 = cj9Var.z0("google_app_id");
-        if (TextUtils.isEmpty(z0)) {
-            return null;
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        boolean z;
+        byte b = this.a;
+        FirebaseMessaging firebaseMessaging = this.b;
+        switch (b) {
+            case 0:
+                uye uyeVar = (uye) obj;
+                if (!firebaseMessaging.f.A() || uyeVar.g.a() == null) {
+                    return;
+                }
+                synchronized (uyeVar) {
+                    z = uyeVar.f;
+                }
+                if (z) {
+                    return;
+                }
+                uyeVar.e(0L);
+                return;
+            default:
+                ql2 ql2Var = (ql2) obj;
+                if (ql2Var != null) {
+                    xvh.b(ql2Var.a);
+                    firebaseMessaging.e();
+                    return;
+                }
+                return;
         }
-        return new sn4(z0, cj9Var.z0("google_api_key"), cj9Var.z0("firebase_database_url"), cj9Var.z0("ga_trackingId"), cj9Var.z0("gcm_defaultSenderId"), cj9Var.z0("google_storage_bucket"), cj9Var.z0("recaptcha_site_key"), cj9Var.z0("project_id"));
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof sn4)) {
-            return false;
-        }
-        sn4 sn4Var = (sn4) obj;
-        return Objects.equals(this.b, sn4Var.b) && Objects.equals(this.a, sn4Var.a) && Objects.equals(this.c, sn4Var.c) && Objects.equals(this.d, sn4Var.d) && Objects.equals(this.e, sn4Var.e) && Objects.equals(this.f, sn4Var.f) && Objects.equals(this.g, sn4Var.g) && Objects.equals(this.h, sn4Var.h);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a, this.c, this.d, this.e, this.f, this.g, this.h);
-    }
-
-    public final String toString() {
-        jf4 jf4Var = new jf4(this);
-        jf4Var.r(this.b, "applicationId");
-        jf4Var.r(this.a, "apiKey");
-        jf4Var.r(this.c, "databaseUrl");
-        jf4Var.r(this.e, "gcmSenderId");
-        jf4Var.r(this.f, "storageBucket");
-        jf4Var.r(this.g, "recaptchaSiteKey");
-        jf4Var.r(this.h, "projectId");
-        return jf4Var.toString();
     }
 }

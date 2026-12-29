@@ -1,35 +1,37 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ty8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vy8 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ty8 implements ha6 {
+    public static final ty8 r = new ty8();
+    public int a;
+    public int b;
+    public Handler e;
+    public boolean c = true;
+    public boolean d = true;
+    public final ja6 f = new ja6(this);
+    public final zh8 h = new zh8(this, 29);
+    public final nk4 n = new nk4(this);
 
-    public /* synthetic */ ty8(vy8 vy8Var, byte b) {
-        this.a = b;
-        this.b = vy8Var;
+    public final void a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == 1) {
+            if (this.c) {
+                this.f.e(x96.ON_RESUME);
+                this.c = false;
+            } else {
+                Handler handler = this.e;
+                handler.getClass();
+                handler.removeCallbacks(this.h);
+            }
+        }
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        vy8 vy8Var = this.b;
-        switch (b) {
-            case 0:
-                tud tudVar = new tud();
-                tudVar.suggestion = "VALIDATE_PASSWORD";
-                tudVar.peer = new x5c();
-                vy8Var.c.getConnectionsManager().sendRequest(tudVar, new ty8(vy8Var, b2));
-                break;
-            default:
-                vy8Var.c.getMessagesController().e3(true);
-                break;
-        }
+    @Override // ha6
+    public final ja6 m() {
+        return this.f;
     }
 }

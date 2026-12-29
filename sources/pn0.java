@@ -12,12 +12,12 @@ import org.webrtc.CallSessionFileRotatingLogSink;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.audio.JavaAudioDeviceModule;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class pn0 implements mn0, sy7, re, c8f, cua, dua, c11, bva, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, ji9, ksa, xe9, uff, ok {
+public final /* synthetic */ class pn0 implements mn0, yz7, re, tbf, wva, xva, d11, wwa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, bk9, dua, pg9, rjf, ok {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ pn0(ie1 ie1Var, int i, y41 y41Var) {
+    public /* synthetic */ pn0(je1 je1Var, int i, z41 z41Var) {
         this.a = (byte) 21;
     }
 
@@ -34,12 +34,12 @@ public final /* synthetic */ class pn0 implements mn0, sy7, re, c8f, cua, dua, c
         MediaController.x().A0(1, i, z, false);
     }
 
-    @Override // uff
+    @Override // rjf
     public final void a(View view, RectF rectF) {
         view.invalidate();
     }
 
-    @Override // sy7
+    @Override // yz7
     public final String b(int i) {
         switch (this.a) {
             case 1:
@@ -49,7 +49,7 @@ public final /* synthetic */ class pn0 implements mn0, sy7, re, c8f, cua, dua, c
         }
     }
 
-    @Override // dua
+    @Override // xva
     public final void c(Object obj, float f) {
         ny0 ny0Var = (ny0) obj;
         ny0Var.c = f;
@@ -59,7 +59,7 @@ public final /* synthetic */ class pn0 implements mn0, sy7, re, c8f, cua, dua, c
         ny0Var.H();
     }
 
-    @Override // ji9
+    @Override // bk9
     public final void call() {
         throw null;
     }
@@ -70,59 +70,59 @@ public final /* synthetic */ class pn0 implements mn0, sy7, re, c8f, cua, dua, c
     }
 
     @Override // mn0
-    public final int e(wie wieVar, boolean z) {
+    public final int e(ule uleVar, boolean z) {
         switch (this.a) {
             case 0:
-                return aje.q1(0.7f, aje.u0(aje.X5, wieVar));
+                return yle.q1(0.7f, yle.u0(yle.X5, uleVar));
             default:
                 return TLObject.FLAG_31;
         }
     }
 
-    @Override // c8f
-    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
+    @Override // tbf
+    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
 
-    @Override // ksa
+    @Override // dua
     public final float g(RecyclerView recyclerView) {
-        return msa.j(recyclerView);
+        return fua.j(recyclerView);
     }
 
-    @Override // cua
+    @Override // wva
     public final float get(Object obj) {
         return ((ny0) obj).c;
     }
 
-    @Override // ksa
+    @Override // dua
     public final RecyclerView i(View view) {
-        return ((sk1) view).a;
+        return ((tk1) view).a;
     }
 
-    @Override // bva
+    @Override // wwa
     public final void m(int i) {
         if (i == 0) {
-            fna.B(3);
+            apa.B(3);
             return;
         }
         if (i == 1) {
-            fna.B(0);
+            apa.B(0);
         } else if (i == 2) {
-            fna.B(1);
+            apa.B(1);
         } else if (i == 3) {
-            fna.B(2);
+            apa.B(2);
         }
-    }
-
-    @Override // ksa
-    public final /* synthetic */ void n(RecyclerView recyclerView) {
-        g59.a(recyclerView);
     }
 
     @Override // org.webrtc.audio.JavaAudioDeviceModule.SamplesReadyCallback
     public final void onWebRtcAudioRecordSamplesReady(JavaAudioDeviceModule.AudioSamples audioSamples) {
         CallAudioDevice.lambda$createJavaModule$0(audioSamples);
+    }
+
+    @Override // dua
+    public final /* synthetic */ void t(RecyclerView recyclerView) {
+        y69.a(recyclerView);
     }
 
     @Override // re
@@ -157,11 +157,11 @@ public final /* synthetic */ class pn0 implements mn0, sy7, re, c8f, cua, dua, c
         this.a = b;
     }
 
-    @Override // c11
+    @Override // d11
     public final void cancel() {
     }
 
-    @Override // bva
+    @Override // wwa
     public final void o() {
     }
 }

@@ -1,42 +1,52 @@
 // default package
 
-import android.os.Looper;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.locks.ReentrantLock;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class o3g implements fi0 {
-    public final WeakReference a;
-    public final mp b;
-    public final boolean c;
+public class o3g extends r3g {
+    public final WindowInsets.Builder c;
 
-    public o3g(t3g t3gVar, mp mpVar, boolean z) {
-        this.a = new WeakReference(t3gVar);
-        this.b = mpVar;
-        this.c = z;
+    public o3g(b4g b4gVar) {
+        super(b4gVar);
+        WindowInsets g = b4gVar.g();
+        this.c = g != null ? aw1.i(g) : aw1.h();
     }
 
-    @Override // fi0
-    public final void a(vu2 vu2Var) {
-        t3g t3gVar = (t3g) this.a.get();
-        if (t3gVar == null) {
-            return;
-        }
-        ReentrantLock reentrantLock = t3gVar.b;
-        dvh.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", Looper.myLooper() == t3gVar.a.o.h);
-        reentrantLock.lock();
-        try {
-            if (t3gVar.j(0)) {
-                if (!vu2Var.d()) {
-                    t3gVar.c(vu2Var, this.b, this.c);
-                }
-                if (t3gVar.k()) {
-                    t3gVar.a();
-                }
-            }
-        } finally {
-            reentrantLock.unlock();
-        }
+    @Override // r3g
+    public b4g b() {
+        a();
+        b4g h = b4g.h(null, this.c.build());
+        h.a.q(this.b);
+        return h;
+    }
+
+    @Override // r3g
+    public void e(ex5 ex5Var) {
+        this.c.setMandatorySystemGestureInsets(ex5Var.d());
+    }
+
+    @Override // r3g
+    public void f(ex5 ex5Var) {
+        this.c.setStableInsets(ex5Var.d());
+    }
+
+    @Override // r3g
+    public void g(ex5 ex5Var) {
+        this.c.setSystemGestureInsets(ex5Var.d());
+    }
+
+    @Override // r3g
+    public void h(ex5 ex5Var) {
+        this.c.setSystemWindowInsets(ex5Var.d());
+    }
+
+    @Override // r3g
+    public void i(ex5 ex5Var) {
+        this.c.setTappableElementInsets(ex5Var.d());
+    }
+
+    public o3g() {
+        this.c = aw1.h();
     }
 }

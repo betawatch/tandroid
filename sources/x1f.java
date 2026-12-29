@@ -1,54 +1,21 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class x1f extends vs2 {
-    public final wka d;
-    public final Matrix e;
-    public final Matrix f;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class x1f extends h2f {
+    public final /* synthetic */ so1 f2;
 
-    public x1f() {
-        super((byte) 3);
-        this.d = new wka(Shader.TileMode.CLAMP);
-        this.e = new Matrix();
-        this.f = new Matrix();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x1f(Activity activity, String str, String str2, g8c g8cVar, int i, qoc qocVar, so1 so1Var) {
+        super(activity, str, str2, null, null, g8cVar, i, false, qocVar);
+        this.f2 = so1Var;
     }
 
-    @Override // jtf
-    public final void a0(Canvas canvas, xsf xsfVar) {
-        Bitmap bitmap = xsfVar.h;
-        Paint paint = (Paint) this.a;
-        paint.setAlpha(xsfVar.a);
-        canvas.save();
-        Matrix matrix = xsfVar.c;
-        canvas.concat(matrix);
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-        canvas.restore();
-        Bitmap d = xsfVar.d();
-        wka wkaVar = this.d;
-        wkaVar.c(d);
-        Matrix matrix2 = xsfVar.d;
-        Matrix matrix3 = this.f;
-        matrix2.invert(matrix3);
-        Matrix matrix4 = this.e;
-        matrix4.set(matrix);
-        matrix4.postConcat(matrix3);
-        BitmapShader bitmapShader = wkaVar.d;
-        bitmapShader.setLocalMatrix(matrix4);
-        Paint paint2 = (Paint) this.c;
-        paint2.setShader(bitmapShader);
-        Bitmap bitmap2 = xsfVar.k;
-        paint2.setAlpha(xsfVar.a);
-        canvas.save();
-        canvas.concat(matrix2);
-        canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint2);
-        canvas.restore();
+    @Override // h2f, dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public final void dismiss() {
+        super.dismiss();
+        this.f2.run();
     }
 }

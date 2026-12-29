@@ -1,77 +1,53 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class wsc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public usc category;
-    public int count;
-    public ArrayList<tsc> peers;
+public final class wsc extends usc {
+    public long average_price;
+    public int end_date;
+    private int flags;
+    public int fragment_listed_count;
+    public String fragment_listed_url;
+    public int listed_count;
+    public int start_date;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "topPeerCategoryPeers";
+        return "starGiftAuctionStateFinished";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        usc uscVar;
-        int readInt32 = inputSerializedData.readInt32(z);
-        switch (readInt32) {
-            case -1472172887:
-                uscVar = usc.n;
-                break;
-            case -1419371685:
-                uscVar = usc.d;
-                break;
-            case -1122524854:
-                uscVar = usc.r;
-                break;
-            case -68239120:
-                uscVar = usc.h;
-                break;
-            case -39945236:
-                uscVar = usc.a;
-                break;
-            case 104314861:
-                uscVar = usc.f;
-                break;
-            case 344356834:
-                uscVar = usc.c;
-                break;
-            case 371037736:
-                uscVar = usc.e;
-                break;
-            case 511092620:
-                uscVar = usc.s;
-                break;
-            case 1814361053:
-                uscVar = usc.b;
-                break;
-            default:
-                uscVar = null;
-                break;
+        this.flags = inputSerializedData.readInt32(z);
+        this.start_date = inputSerializedData.readInt32(z);
+        this.end_date = inputSerializedData.readInt32(z);
+        this.average_price = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.listed_count = inputSerializedData.readInt32(z);
         }
-        if (uscVar == null) {
-            TLParseException.doThrowOrLog(inputSerializedData, "TopPeerCategory", readInt32, z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.fragment_listed_count = inputSerializedData.readInt32(z);
+            this.fragment_listed_url = inputSerializedData.readString(z);
         }
-        this.category = uscVar;
-        this.count = inputSerializedData.readInt32(z);
-        this.peers = Vector.deserialize(inputSerializedData, new vsc((byte) 0), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-75283823);
-        this.category.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.count);
-        Vector.serialize(outputSerializedData, this.peers);
+        outputSerializedData.writeInt32(-1758614593);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt32(this.start_date);
+        outputSerializedData.writeInt32(this.end_date);
+        outputSerializedData.writeInt64(this.average_price);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.listed_count);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.fragment_listed_count);
+            outputSerializedData.writeString(this.fragment_listed_url);
+        }
     }
 }

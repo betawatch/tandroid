@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class kb0 extends r13 {
+public final class kb0 extends s13 {
     public final lb0 a;
     public final String b;
     public final String c;
@@ -19,10 +19,10 @@ public final class kb0 extends r13 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof r13)) {
+        if (!(obj instanceof s13)) {
             return false;
         }
-        kb0 kb0Var = (kb0) ((r13) obj);
+        kb0 kb0Var = (kb0) ((s13) obj);
         return this.a.equals(kb0Var.a) && this.b.equals(kb0Var.b) && this.c.equals(kb0Var.c) && this.d == kb0Var.d;
     }
 
@@ -40,6 +40,6 @@ public final class kb0 extends r13 {
         sb.append(", parameterValue=");
         sb.append(this.c);
         sb.append(", templateVersion=");
-        return ss6.r(sb, this.d, "}");
+        return zt6.r(sb, this.d, "}");
     }
 }

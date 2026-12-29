@@ -1,147 +1,91 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z3a implements ye9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ FrameLayout c;
+public final class z3a extends Drawable {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final TextPaint c;
+    public int d;
+    public String e;
+    public final int f;
+    public int g;
+    public final short h;
 
-    public /* synthetic */ z3a(FrameLayout frameLayout, int i, byte b) {
-        this.a = b;
-        this.c = frameLayout;
-        this.b = i;
+    public z3a(int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.g = ex7.d4;
+        this.h = (short) 255;
+        this.f = i;
+        y69.o(textPaint, nm.M(11.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(nm.M(1.0f));
+        this.e = i != 0 ? i != 2 ? fj6.M0(2131750766, null) : fj6.M0(2131744766, null) : fj6.M0(2131745391, null);
+        this.d = (int) Math.ceil(textPaint.measureText(r4));
     }
 
-    @Override // ye9
-    public final void f(int i, View view) {
-        id9 id9Var;
-        TLRPC.Document document;
-        byte b = this.a;
-        int i2 = this.b;
-        FrameLayout frameLayout = this.c;
-        switch (b) {
-            case 0:
-                e4a e4aVar = (e4a) frameLayout;
-                e eVar = e4aVar.K;
-                vc vcVar = e4aVar.c;
-                xa7 E = vcVar.E(i);
-                if (E != null) {
-                    if (!e4aVar.M.q()) {
-                        if (view instanceof b4a) {
-                            hna hnaVar = ((b4a) view).a;
-                            xa7 message = hnaVar.getMessage();
-                            TLRPC.Document I0 = message.I0();
-                            if (hnaVar.K) {
-                                if (message.t4() || xa7.e5(message.k)) {
-                                    MediaController.x().Q(message);
-                                    break;
-                                } else {
-                                    boolean x = message.x();
-                                    if (!x) {
-                                        TLRPC.Message message2 = message.k;
-                                        boolean z = message2 != null && message2.noforwards;
-                                        tub O0 = E.k.peer_id.channel_id != 0 ? gj7.w1(b6f.w0).O0(Long.valueOf(E.k.peer_id.channel_id)) : null;
-                                        if (O0 == null) {
-                                            O0 = E.k.peer_id.chat_id != 0 ? gj7.w1(b6f.w0).O0(Long.valueOf(E.k.peer_id.chat_id)) : null;
-                                        }
-                                        if (O0 != null) {
-                                            z = O0.noforwards;
-                                        }
-                                        x = x || z;
-                                    }
-                                    if (x) {
-                                        PhotoViewer.s0().U1(null, eVar, null);
-                                        ArrayList arrayList = new ArrayList();
-                                        arrayList.add(message);
-                                        PhotoViewer.s0().U1(null, eVar, null);
-                                        PhotoViewer.s0().o1(arrayList, 0, 0L, 0L, 0L, new hl8());
-                                        break;
-                                    } else {
-                                        nm.u2(message, e4aVar.J, eVar);
-                                    }
-                                }
-                            } else if (hnaVar.J) {
-                                og4.I(j5.a(b6f.w0).a).g(I0);
-                                hnaVar.f(true);
-                            } else {
-                                E.P = true;
-                                og4.I(j5.a(b6f.w0).a).a0(I0, E, 0, 0);
-                                hnaVar.f(true);
-                                au3.q(i2).y();
-                            }
-                            e4aVar.d(true);
-                        }
-                        if (view instanceof dna) {
-                            ((dna) view).a();
-                            break;
-                        }
-                    } else {
-                        e4aVar.M.i(E, view, 0);
-                        nl4 nl4Var = e4aVar.N;
-                        int j1 = E.j1();
-                        nl4Var.a = xa7.E0(E.k);
-                        nl4Var.b = j1;
-                        vcVar.g(i);
-                        if (!e4aVar.M.q()) {
-                            vcVar.m(0, ((e4a) vcVar.d).r);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                v9a v9aVar = (v9a) frameLayout;
-                try {
-                    if (!(view instanceof f9a)) {
-                        if (!(view instanceof ImageView)) {
-                            if (!(view instanceof a9a)) {
-                                if (view != null) {
-                                    view.callOnClick();
-                                    break;
-                                }
-                            } else {
-                                v9aVar.g(i, (a9a) view);
-                                if (i2 != 1 && i2 != 11) {
-                                    v9aVar.performHapticFeedback(3, 1);
-                                }
-                            }
-                        } else {
-                            v9aVar.m(view, null);
-                            if (i2 != 1 && i2 != 11) {
-                                v9aVar.performHapticFeedback(3, 1);
-                            }
-                        }
-                    } else {
-                        f9a f9aVar = (f9a) view;
-                        if (f9aVar.r || (((id9Var = f9aVar.x) != null && id9Var.a) || i2 == 13 || i2 == 14)) {
-                            v9aVar.j();
-                            v9aVar.p(f9aVar, f9aVar.x);
-                        } else if (!f9aVar.S || (document = f9aVar.d) == null) {
-                            v9aVar.m(f9aVar, f9aVar.e);
-                        } else if (v9aVar.d0 == 6) {
-                            v9aVar.n(f9aVar, Long.valueOf(document.id), document, f9aVar.s, null);
-                        } else {
-                            v9aVar.n(f9aVar, null, document, f9aVar.s, null);
-                        }
-                        if (i2 != 1 && i2 != 11) {
-                            v9aVar.performHapticFeedback(3, 1);
-                        }
-                    }
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-                break;
+    public final void a() {
+        int i = this.f;
+        String M0 = i != 0 ? i != 2 ? fj6.M0(2131750766, null) : fj6.M0(2131744766, null) : fj6.M0(2131745391, null);
+        if (M0.equals(this.e)) {
+            return;
         }
+        this.e = M0;
+        this.d = (int) Math.ceil(this.c.measureText(M0));
+    }
+
+    public final void b(int i) {
+        this.c.setColor(i);
+        this.b.setColor(i);
+        this.g = Color.alpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        canvas.drawRoundRect(rectF, nm.M(2.0f), nm.M(2.0f), this.b);
+        canvas.drawText(this.e, rectF.left + nm.M(5.0f), rectF.top + nm.M(12.0f), this.c);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return nm.M(16.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return nm.M(10.0f) + this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        if (this.h != i) {
+            int i2 = (int) ((i / 255.0f) * this.g);
+            this.b.setAlpha(i2);
+            this.c.setAlpha(i2);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,127 +1,98 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.os.SystemClock;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class m79 extends View {
-    public final int a;
-    public cn b;
-    public final Paint c;
-    public long d;
-    public TLRPC.Document e;
-    public String f;
-    public float h;
-    public float n;
-    public float r;
+public final /* synthetic */ class m79 implements RequestTimeDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zoa b;
 
-    public m79(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.n = 1.0f;
-        this.r = 1.0f;
-        this.a = i;
-        paint.setColor(738197503);
+    public /* synthetic */ m79(zoa zoaVar, byte b) {
+        this.a = b;
+        this.b = zoaVar;
     }
 
-    public String getKey() {
-        return this.f;
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        cn cnVar = this.b;
-        if (cnVar != null) {
-            cnVar.b(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        cn cnVar = this.b;
-        if (cnVar != null) {
-            cnVar.o(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        tm tmVar;
-        float f = isPressed() ? 1.0f : 0.0f;
-        float f2 = this.h;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.h;
-                f = rh4.z(f, f3, 0.35f, f3);
-            }
-            this.h = f;
-            invalidate();
-        }
-        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
-        if (f4 > 0.01f) {
-            float width = getWidth() * 0.78f * f4;
-            float width2 = getWidth() / 2.0f;
-            float height = getHeight() / 2.0f;
-            cn cnVar = this.b;
-            if (cnVar == null || (tmVar = cnVar.k) == null || !tmVar.A()) {
-                canvas.drawCircle(width2, height, 0.42f * width, this.c);
-            }
-            cn cnVar2 = this.b;
-            if (cnVar2 != null) {
-                float f5 = width / 2.0f;
-                cnVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
-                s79.b(canvas, this.b);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        setMeasuredDimension(size, size);
-    }
-
-    public void set(TLRPC.Document document) {
-        long j = document.id;
-        if (j == 0) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.b = null;
-            this.d = 0L;
-            this.e = document;
-            this.f = null;
-            invalidate();
-            return;
-        }
-        if (j != this.d || this.b == null) {
-            if (this.b != null && isAttachedToWindow()) {
-                this.b.o(this);
-            }
-            this.d = document.id;
-            this.e = document;
-            this.f = "c:" + document.id;
-            this.b = cn.l(this.a, 2, document);
-            if (isAttachedToWindow()) {
-                this.b.b(this);
-            }
-            setContentDescription(document.id + "");
-            invalidate();
-        }
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        if (z != isPressed()) {
-            super.setPressed(z);
-            invalidate();
+    @Override // org.telegram.tgnet.RequestTimeDelegate
+    public final void run(final long j) {
+        byte b = this.a;
+        final zoa zoaVar = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                nm.h3(new Runnable() { // from class: n79
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        long j2 = j;
+                        zoa zoaVar2 = zoaVar;
+                        switch (b3) {
+                            case 0:
+                                zoaVar2.e = SystemClock.elapsedRealtime();
+                                zoaVar2.c = false;
+                                if (j2 == -1) {
+                                    zoaVar2.d = false;
+                                    zoaVar2.b = 0L;
+                                } else {
+                                    zoaVar2.b = j2;
+                                    zoaVar2.d = true;
+                                }
+                                ex7.e().k(ex7.K4, zoaVar2);
+                                break;
+                            default:
+                                zoaVar2.e = SystemClock.elapsedRealtime();
+                                zoaVar2.c = false;
+                                if (j2 == -1) {
+                                    zoaVar2.d = false;
+                                    zoaVar2.b = 0L;
+                                } else {
+                                    zoaVar2.b = j2;
+                                    zoaVar2.d = true;
+                                }
+                                ex7.e().k(ex7.K4, zoaVar2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 1;
+                nm.h3(new Runnable() { // from class: n79
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        long j2 = j;
+                        zoa zoaVar2 = zoaVar;
+                        switch (b32) {
+                            case 0:
+                                zoaVar2.e = SystemClock.elapsedRealtime();
+                                zoaVar2.c = false;
+                                if (j2 == -1) {
+                                    zoaVar2.d = false;
+                                    zoaVar2.b = 0L;
+                                } else {
+                                    zoaVar2.b = j2;
+                                    zoaVar2.d = true;
+                                }
+                                ex7.e().k(ex7.K4, zoaVar2);
+                                break;
+                            default:
+                                zoaVar2.e = SystemClock.elapsedRealtime();
+                                zoaVar2.c = false;
+                                if (j2 == -1) {
+                                    zoaVar2.d = false;
+                                    zoaVar2.b = 0L;
+                                } else {
+                                    zoaVar2.b = j2;
+                                    zoaVar2.d = true;
+                                }
+                                ex7.e().k(ex7.K4, zoaVar2);
+                                break;
+                        }
+                    }
+                });
+                break;
         }
     }
 }

@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class lnh implements mz7 {
-    public static final lnh a = new lnh();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class lnh extends c4 {
+    public static final Parcelable.Creator<lnh> CREATOR = new mnh((byte) 6);
+    public final byte[] a;
+
+    public lnh(byte[] bArr) {
+        this.a = bArr;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.c(parcel, 2, this.a);
+        n0i.s(parcel, r);
     }
 }

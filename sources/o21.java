@@ -1,53 +1,64 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public abstract class o21 {
-    private int flags;
+    public static final List a = Arrays.asList(new m21(), new h21(), new j21(), new l21(), new i21(), new k21());
 
-    public final void addFlag(int i) {
-        this.flags |= i;
+    public float a() {
+        return 0.85f;
     }
 
-    public void clear() {
-        this.flags = 0;
+    public int b() {
+        return -16777216;
     }
 
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
+    public float c() {
+        return 0.25f;
     }
 
-    public final boolean getFlag(int i) {
-        return (this.flags & i) == i;
+    public int d() {
+        return R.raw.photo_arrow;
     }
 
-    public final boolean hasSupplementalData() {
-        return getFlag(TLObject.FLAG_28);
+    public float e() {
+        return 1.0f;
     }
 
-    public final boolean isEndOfStream() {
-        return getFlag(4);
+    public float f() {
+        return 0.4f;
     }
 
-    public final boolean isFirstSample() {
-        return getFlag(TLObject.FLAG_27);
+    public float g() {
+        return 1.0f;
     }
 
-    public final boolean isKeyFrame() {
-        return getFlag(1);
+    public String h(int i) {
+        if (i == 0) {
+            return "blitWithMask";
+        }
+        if (i == 1) {
+            return "compositeWithMask";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 
-    public final boolean isLastSample() {
-        return getFlag(TLObject.FLAG_29);
+    public float i() {
+        return 1.0f;
     }
 
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
+    public float j() {
+        return 0.15f;
     }
 
-    public final void setFlags(int i) {
-        this.flags = i;
+    public int k() {
+        return R.drawable.paint_radial_brush;
     }
 }

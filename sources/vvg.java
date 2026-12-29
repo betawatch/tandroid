@@ -1,30 +1,89 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class vvg {
-    public static s21 a(int i, q21 q21Var, int i2) {
-        int i3 = i2 & 2;
-        q21 q21Var2 = q21.a;
-        if (i3 != 0) {
-            q21Var = q21Var2;
+public final class vvg extends a8h {
+    private static final vvg zzb;
+    private y8h zzd = kgh.e;
+
+    static {
+        vvg vvgVar = new vvg();
+        zzb = vvgVar;
+        a8h.k(vvg.class, vvgVar);
+    }
+
+    public static ovg n() {
+        return (ovg) zzb.f();
+    }
+
+    public static void o(vvg vvgVar, ArrayList arrayList) {
+        y8h y8hVar = vvgVar.zzd;
+        if (!((ayg) y8hVar).a) {
+            y8hVar = y8hVar.zzd(y8hVar.size() << 1);
+            vvgVar.zzd = y8hVar;
         }
-        if (i == -2) {
-            if (q21Var != q21Var2) {
-                return new ou2(1, q21Var);
+        Charset charset = f9h.a;
+        int size = arrayList.size();
+        if (y8hVar instanceof ArrayList) {
+            ((ArrayList) y8hVar).ensureCapacity(y8hVar.size() + size);
+        } else if (y8hVar instanceof kgh) {
+            kgh kghVar = (kgh) y8hVar;
+            int i = kghVar.c + size;
+            int length = kghVar.b.length;
+            if (i > length) {
+                if (length != 0) {
+                    while (length < i) {
+                        length = Math.max(((length * 3) / 2) + 1, 10);
+                    }
+                    kghVar.b = Arrays.copyOf(kghVar.b, length);
+                } else {
+                    kghVar.b = new Object[Math.max(i, 10)];
+                }
             }
-            og1.p.getClass();
-            return new s21(ng1.b);
         }
-        if (i != -1) {
-            return i != 0 ? i != Integer.MAX_VALUE ? q21Var == q21Var2 ? new s21(i) : new ou2(i, q21Var) : new s21(ConnectionsManager.DEFAULT_DATACENTER_ID) : q21Var == q21Var2 ? new s21(0) : new ou2(1, q21Var);
+        int size2 = y8hVar.size();
+        int size3 = arrayList.size();
+        for (int i2 = 0; i2 < size3; i2++) {
+            Object obj = arrayList.get(i2);
+            if (obj == null) {
+                String p = sh4.p(y8hVar.size() - size2, "Element at index ", " is null.");
+                int size4 = y8hVar.size();
+                while (true) {
+                    size4--;
+                    if (size4 < size2) {
+                        i3g.j(p);
+                        return;
+                    }
+                    y8hVar.remove(size4);
+                }
+            } else {
+                y8hVar.add(obj);
+            }
         }
-        if (q21Var == q21Var2) {
-            return new ou2(1, q21.b);
+    }
+
+    @Override // a8h
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        ji6.l("CONFLATED capacity cannot be used with non-default onBufferOverflow");
-        return null;
+        if (i2 == 2) {
+            return new qgh(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", hvg.class});
+        }
+        if (i2 == 3) {
+            return new vvg();
+        }
+        if (i2 == 4) {
+            return new ovg(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

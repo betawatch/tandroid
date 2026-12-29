@@ -1,38 +1,42 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ree extends ReplacementSpan {
-    public float a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Paint d;
+public final class ree extends TLMethod {
+    private int flags;
+    public n5c password;
 
-    public ree(int i, Paint paint, String str) {
-        this.b = str;
-        this.c = i;
-        this.d = paint;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        amd amdVar;
+        if (-422514943 != i) {
+            amdVar = null;
+        } else {
+            amdVar = new amd();
+            amdVar.dcs = new ArrayList<>();
+        }
+        return (amd) TLObject.TLdeserialize("wallet.secretPhraseParts", amdVar, inputSerializedData, i, z);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2 = (i3 + i5) / 2.0f;
-        float M = nm.M(19.0f);
-        paint.setColor(this.c);
-        float f3 = M / 2.0f;
-        canvas.drawRoundRect(f, f2 - f3, f + this.a + nm.M(11.33f), f2 + f3, f3, f3, this.d);
-        canvas.drawText(this.b, nm.O(5.66f) + f, i5 - nm.M(6.0f), paint);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.exportSecretPhrase";
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        float O = nm.O(11.33f);
-        float measureText = paint.measureText(this.b);
-        this.a = measureText;
-        return (int) (O + measureText);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1871197780);
+        int flag = TLObject.setFlag(this.flags, 1, this.password != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.password.serializeToStream(outputSerializedData);
+        }
     }
 }

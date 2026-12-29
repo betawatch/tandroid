@@ -2,18 +2,18 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class bq0 extends gq6 {
+public final class bq0 extends br6 {
     public final /* synthetic */ byte n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ bq0(Context context, wie wieVar, byte b) {
-        super(context, wieVar);
+    public /* synthetic */ bq0(Context context, ule uleVar, byte b) {
+        super(context, uleVar);
         this.n = b;
     }
 
-    @Override // gq6
+    @Override // br6
     public final int getFullHeight() {
         switch (this.n) {
         }

@@ -1,46 +1,24 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class t92 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u92 b;
+public final class t92 extends m8 {
+    public final /* synthetic */ v92 p;
 
-    public /* synthetic */ t92(u92 u92Var, byte b) {
-        this.a = b;
-        this.b = u92Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t92(v92 v92Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
+        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
+        this.p = v92Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.b.U = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        u92 u92Var = this.b;
-        switch (b) {
-            case 0:
-                if (u92Var.U == animator) {
-                    u92Var.getSubtitleTextView().setVisibility(4);
-                    u92Var.U = null;
-                    break;
-                }
-                break;
-            default:
-                u92Var.U = null;
-                break;
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        yv1 yv1Var = this.p.K;
+        if (yv1Var != null) {
+            yv1Var.F6(false, true, 0.0f);
         }
     }
 }

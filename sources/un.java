@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class un implements ud6, gi3 {
+public final class un implements yd6, hi3 {
     public final View a;
     public boolean b;
     public boolean c;
@@ -15,7 +15,7 @@ public final class un implements ud6, gi3 {
         this.a = view;
     }
 
-    @Override // gi3
+    @Override // hi3
     public final void a() {
         if (!this.b) {
             this.a.setVisibility(8);
@@ -23,7 +23,7 @@ public final class un implements ud6, gi3 {
         this.c = false;
     }
 
-    @Override // ud6
+    @Override // yd6
     public final int b(boolean z) {
         return 0;
     }
@@ -35,12 +35,12 @@ public final class un implements ud6, gi3 {
         return this.a.equals(((un) obj).a);
     }
 
-    @Override // ud6
+    @Override // yd6
     public final int getHeight() {
         return this.a.getMeasuredHeight();
     }
 
-    @Override // ud6
+    @Override // yd6
     public final int getWidth() {
         return this.a.getMeasuredWidth();
     }

@@ -1,32 +1,25 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class zs1 extends om8 {
-    @Override // om8
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        if (f > 0.0f) {
-            ViewGroup viewGroup = this.e;
-            if (viewGroup instanceof od2) {
-                od2 od2Var = (od2) viewGroup;
-                int max = (int) Math.max(f4, f3);
-                int min = (int) Math.min(f5, od2Var.getMeasuredHeight() + f3);
-                RectF rectF = nm.P;
-                rectF.set(f2, max, od2Var.getMeasuredWidth() + f2, min);
-                canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-                canvas.translate(f2, f3 + od2Var.getPaddingTop());
-                od2Var.lc = true;
-                od2Var.l1(canvas);
-                if (od2Var.Z3() && od2Var.getCurrentMessagesGroup() == null) {
-                    od2Var.C1(1.0f, canvas, false);
-                }
-                od2Var.lc = false;
-                canvas.restore();
+public final class zs1 extends t37 {
+    public final /* synthetic */ yv1 l;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zs1(yv1 yv1Var, es1 es1Var, hs1 hs1Var) {
+        super(es1Var, hs1Var);
+        this.l = yv1Var;
+    }
+
+    @Override // t37
+    public final void e(int i) {
+        if (this.l.zb) {
+            if (i == 0) {
+                i = 1;
+            } else if (i == 1) {
+                i = 0;
             }
         }
+        this.b = i;
     }
 }

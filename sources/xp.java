@@ -12,21 +12,21 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.Button;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xp extends Button implements foe {
-    public final sz4 a;
+public final class xp extends Button implements gre {
+    public final tz4 a;
     public final bs b;
     public uq c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public xp(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.buttonStyle);
-        doe.a(context);
-        dme.a(getContext(), this);
-        sz4 sz4Var = new sz4(this);
-        this.a = sz4Var;
-        sz4Var.h(attributeSet, R.attr.buttonStyle);
+        ere.a(context);
+        bpe.a(getContext(), this);
+        tz4 tz4Var = new tz4(this);
+        this.a = tz4Var;
+        tz4Var.h(attributeSet, R.attr.buttonStyle);
         bs bsVar = new bs(this);
         this.b = bsVar;
         bsVar.f(attributeSet, R.attr.buttonStyle);
@@ -47,9 +47,9 @@ public final class xp extends Button implements foe {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.b();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.b();
         }
         bs bsVar = this.b;
         if (bsVar != null) {
@@ -59,7 +59,7 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public int getAutoSizeMaxTextSize() {
-        if (dgf.b) {
+        if (akf.b) {
             return super.getAutoSizeMaxTextSize();
         }
         bs bsVar = this.b;
@@ -71,7 +71,7 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public int getAutoSizeMinTextSize() {
-        if (dgf.b) {
+        if (akf.b) {
             return super.getAutoSizeMinTextSize();
         }
         bs bsVar = this.b;
@@ -83,7 +83,7 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public int getAutoSizeStepGranularity() {
-        if (dgf.b) {
+        if (akf.b) {
             return super.getAutoSizeStepGranularity();
         }
         bs bsVar = this.b;
@@ -95,7 +95,7 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public int[] getAutoSizeTextAvailableSizes() {
-        if (dgf.b) {
+        if (akf.b) {
             return super.getAutoSizeTextAvailableSizes();
         }
         bs bsVar = this.b;
@@ -104,7 +104,7 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public int getAutoSizeTextType() {
-        if (dgf.b) {
+        if (akf.b) {
             return super.getAutoSizeTextType() == 1 ? 1 : 0;
         }
         bs bsVar = this.b;
@@ -116,21 +116,21 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return f0i.d(super.getCustomSelectionActionModeCallback());
+        return w3i.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            return sz4Var.f();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            return tz4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            return sz4Var.g();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            return tz4Var.g();
         }
         return null;
     }
@@ -159,7 +159,7 @@ public final class xp extends Button implements foe {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         bs bsVar = this.b;
-        if (bsVar == null || dgf.b) {
+        if (bsVar == null || akf.b) {
             return;
         }
         bsVar.i.a();
@@ -171,7 +171,7 @@ public final class xp extends Button implements foe {
         bs bsVar = this.b;
         if (bsVar != null) {
             ls lsVar = bsVar.i;
-            if (dgf.b || !lsVar.f()) {
+            if (akf.b || !lsVar.f()) {
                 return;
             }
             lsVar.a();
@@ -186,7 +186,7 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (dgf.b) {
+        if (akf.b) {
             super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
             return;
         }
@@ -198,7 +198,7 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (dgf.b) {
+        if (akf.b) {
             super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
             return;
         }
@@ -210,7 +210,7 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (dgf.b) {
+        if (akf.b) {
             super.setAutoSizeTextTypeWithDefaults(i);
             return;
         }
@@ -223,24 +223,24 @@ public final class xp extends Button implements foe {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.i();
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.j(i);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.j(i);
         }
     }
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(f0i.e(callback, this));
+        super.setCustomSelectionActionModeCallback(w3i.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -249,7 +249,7 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((djh) getEmojiTextViewHelper().b.b).a(inputFilterArr));
+        super.setFilters(((rmh) getEmojiTextViewHelper().b.b).a(inputFilterArr));
     }
 
     public void setSupportAllCaps(boolean z) {
@@ -260,27 +260,27 @@ public final class xp extends Button implements foe {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.p(colorStateList);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        sz4 sz4Var = this.a;
-        if (sz4Var != null) {
-            sz4Var.q(mode);
+        tz4 tz4Var = this.a;
+        if (tz4Var != null) {
+            tz4Var.q(mode);
         }
     }
 
-    @Override // foe
+    @Override // gre
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         bs bsVar = this.b;
         bsVar.l(colorStateList);
         bsVar.b();
     }
 
-    @Override // foe
+    @Override // gre
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         bs bsVar = this.b;
         bsVar.m(mode);
@@ -298,7 +298,7 @@ public final class xp extends Button implements foe {
 
     @Override // android.widget.TextView
     public final void setTextSize(int i, float f) {
-        boolean z = dgf.b;
+        boolean z = akf.b;
         if (z) {
             super.setTextSize(i, f);
             return;

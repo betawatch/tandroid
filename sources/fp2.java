@@ -1,135 +1,242 @@
 // default package
 
+import android.app.ActivityManager;
 import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.res.Resources;
+import android.os.Build;
+import android.os.Debug;
+import android.util.Log;
+import java.io.Closeable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Scanner;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class fp2 extends d01 {
-    public o4f R1;
-    public boolean S1;
-    public final FrameLayout T1;
-    public final boolean U1;
-    public final boolean V1;
-    public int W1;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class fp2 {
+    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
+    public static final int[] b = {96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, fe1.AUDIO_CONTENT_SAMPLING_RATE, 12000, 11025, 8000, 7350};
+    public static final int[] c = {0, 1, 2, 3, 4, 5, 6, 8, -1, -1, -1, 7, 8, -1, 8, -1};
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00fb  */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x00e4  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public fp2(Context context, tub tubVar, long j, d8f d8fVar) {
-        super(2, 0, (wie) null, context, false);
-        t39 t39Var;
-        int i;
-        int i2;
-        t39 t39Var2;
-        qzc b2 = gj7.w1(this.a).b2(Long.valueOf(j));
-        tub O0 = gj7.w1(this.a).O0(Long.valueOf(-j));
-        this.V1 = n6f.v(b2);
-        this.U1 = pe2.V(O0);
-        this.E1 = false;
-        this.D1 = nm.M(12.0f);
-        this.n1.setTitle(F0());
-        q0(aje.U6);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.T1 = frameLayout;
-        frameLayout.setPadding(0, nm.M(3.0f), 0, nm.M(3.0f));
-        frameLayout.setLayoutParams(new wf9(-1, -2));
-        t39 t39Var3 = new t39(context, null);
-        if (O0 != null) {
-            t39Var = t39Var3;
-            i = -1;
-            t39Var.w(O0, null, O0.title, ki6.H(' ', "Members", O0.participants_count), false, false);
-        } else {
-            t39Var = t39Var3;
-            i = -1;
-            if (b2 != null) {
-                i2 = -1;
-                t39Var2 = t39Var;
-                t39Var2.w(b2, null, fj3.l(b2), ki6.M0(2131753111, null), false, false);
-                frameLayout.addView(t39Var2, nqh.c(-2.0f, i2));
-                kf9 kf9Var = this.m1;
-                int i3 = this.v0;
-                kf9Var.setPadding(i3, 0, i3, nm.M(64.0f) + nm.n);
-                this.m1.z1();
-                this.m1.setClipToPadding(false);
-                this.m1.setOnItemClickListener(new t(this, (byte) 16));
-                v61 v61Var = new v61(this.K0, context, true);
-                if (tubVar == null) {
-                    v61Var.setText(ki6.M0(pe2.w(27, tubVar) ? 2131751897 : 2131751894, null));
-                } else {
-                    v61Var.setText(ki6.M0(2131751862, null));
+    public static synchronized long a(Context context) {
+        long j;
+        synchronized (fp2.class) {
+            ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+            ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo);
+            j = memoryInfo.totalMem;
+        }
+        return j;
+    }
+
+    public static void b(Closeable closeable, String str) {
+        if (closeable != null) {
+            try {
+                closeable.close();
+            } catch (IOException e) {
+                Log.e("FirebaseCrashlytics", str, e);
+            }
+        }
+    }
+
+    public static boolean c(Context context, String str, boolean z) {
+        Resources resources;
+        if (context != null && (resources = context.getResources()) != null) {
+            int e = e(context, str, "bool");
+            if (e > 0) {
+                return resources.getBoolean(e);
+            }
+            int e2 = e(context, str, "string");
+            if (e2 > 0) {
+                return Boolean.parseBoolean(context.getString(e2));
+            }
+        }
+        return z;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v5 */
+    /* JADX WARN: Type inference failed for: r0v6 */
+    public static int d() {
+        boolean h = h();
+        ?? r0 = h;
+        if (i()) {
+            r0 = (h ? 1 : 0) | 2;
+        }
+        return (Debug.isDebuggerConnected() || Debug.waitingForDebugger()) ? r0 | 4 : r0;
+    }
+
+    public static int e(Context context, String str, String str2) {
+        String packageName;
+        Resources resources = context.getResources();
+        int i = context.getApplicationContext().getApplicationInfo().icon;
+        if (i > 0) {
+            try {
+                packageName = context.getResources().getResourcePackageName(i);
+                if ("android".equals(packageName)) {
+                    packageName = context.getPackageName();
                 }
-                v61Var.f();
-                v61Var.setOnClickListener(new b0(this, d8fVar, tubVar, (byte) 25));
-                this.b.addView(v61Var, nqh.f(48.0f, -1, 80, nm.M(12.0f) + this.v0, 0, nm.M(12.0f) + this.v0, nm.M(12.0f) + nm.n));
-                this.R1.O(false);
+            } catch (Resources.NotFoundException unused) {
+                packageName = context.getPackageName();
             }
-        }
-        i2 = i;
-        t39Var2 = t39Var;
-        frameLayout.addView(t39Var2, nqh.c(-2.0f, i2));
-        kf9 kf9Var2 = this.m1;
-        int i32 = this.v0;
-        kf9Var2.setPadding(i32, 0, i32, nm.M(64.0f) + nm.n);
-        this.m1.z1();
-        this.m1.setClipToPadding(false);
-        this.m1.setOnItemClickListener(new t(this, (byte) 16));
-        v61 v61Var2 = new v61(this.K0, context, true);
-        if (tubVar == null) {
-        }
-        v61Var2.f();
-        v61Var2.setOnClickListener(new b0(this, d8fVar, tubVar, (byte) 25));
-        this.b.addView(v61Var2, nqh.f(48.0f, -1, 80, nm.M(12.0f) + this.v0, 0, nm.M(12.0f) + this.v0, nm.M(12.0f) + nm.n));
-        this.R1.O(false);
-    }
-
-    @Override // d01
-    public final jf9 C0(kf9 kf9Var) {
-        o4f o4fVar = new o4f(this.m1, getContext(), this.a, 0, false, new fa2(this, (byte) 7), this.K0);
-        this.R1 = o4fVar;
-        o4fVar.r = false;
-        return o4fVar;
-    }
-
-    @Override // d01
-    public final CharSequence F0() {
-        return ki6.M0(this.V1 ? 2131751905 : 2131751900, null);
-    }
-
-    public final void U0(d8f d8fVar, boolean z, boolean z2) {
-        if (z2 && !z && !this.V1) {
-            qk.M(getContext(), this.K0, ki6.M0(2131751893, null), ki6.M0(this.U1 ? 2131751896 : 2131751895, null), ki6.M0(2131754479, null), new eg7((Object) this, (Object) d8fVar, z, (byte) 16)).show();
         } else {
-            d8fVar.a(Boolean.valueOf(z));
-            dismiss();
+            packageName = context.getPackageName();
+        }
+        return resources.getIdentifier(str, str2, packageName);
+    }
+
+    public static int f(pf1 pf1Var) {
+        int f = pf1Var.f(4);
+        if (f == 15) {
+            if (pf1Var.b() >= 24) {
+                return pf1Var.f(24);
+            }
+            throw u88.a("AAC header insufficient data", null);
+        }
+        if (f < 13) {
+            return b[f];
+        }
+        throw u88.a("AAC header wrong Sampling Frequency Index", null);
+    }
+
+    public static String g(byte[] bArr) {
+        char[] cArr = new char[bArr.length << 1];
+        for (int i = 0; i < bArr.length; i++) {
+            byte b2 = bArr[i];
+            int i2 = i << 1;
+            char[] cArr2 = a;
+            cArr[i2] = cArr2[(b2 & 255) >>> 4];
+            cArr[i2 + 1] = cArr2[b2 & 15];
+        }
+        return new String(cArr);
+    }
+
+    public static boolean h() {
+        if (Build.PRODUCT.contains("sdk")) {
+            return true;
+        }
+        String str = Build.HARDWARE;
+        return str.contains("goldfish") || str.contains("ranchu");
+    }
+
+    public static boolean i() {
+        boolean h = h();
+        String str = Build.TAGS;
+        if ((h || str == null || !str.contains("test-keys")) && !oq1.u("/system/app/Superuser.apk")) {
+            return !h && new File("/system/xbin/su").exists();
+        }
+        return true;
+    }
+
+    public static g1 j(pf1 pf1Var, boolean z) {
+        int f = pf1Var.f(5);
+        if (f == 31) {
+            f = pf1Var.f(6) + 32;
+        }
+        int f2 = f(pf1Var);
+        int f3 = pf1Var.f(4);
+        String j = mob.j(f, "mp4a.40.");
+        if (f == 5 || f == 29) {
+            f2 = f(pf1Var);
+            int f4 = pf1Var.f(5);
+            if (f4 == 31) {
+                f4 = pf1Var.f(6) + 32;
+            }
+            f = f4;
+            if (f == 22) {
+                f3 = pf1Var.f(4);
+            }
+        }
+        if (z) {
+            if (f != 1 && f != 2 && f != 3 && f != 4 && f != 6 && f != 7 && f != 17) {
+                switch (f) {
+                    case 19:
+                    case 20:
+                    case 21:
+                    case 22:
+                    case 23:
+                        break;
+                    default:
+                        throw u88.d("Unsupported audio object type: " + f);
+                }
+            }
+            if (pf1Var.e()) {
+                tgg.g("AacUtil", "Unexpected frameLengthFlag = 1");
+            }
+            if (pf1Var.e()) {
+                pf1Var.n(14);
+            }
+            boolean e = pf1Var.e();
+            if (f3 == 0) {
+                i3g.b();
+                return null;
+            }
+            if (f == 6 || f == 20) {
+                pf1Var.n(3);
+            }
+            if (e) {
+                if (f == 22) {
+                    pf1Var.n(16);
+                }
+                if (f == 17 || f == 19 || f == 20 || f == 23) {
+                    pf1Var.n(3);
+                }
+                pf1Var.n(1);
+            }
+            switch (f) {
+                case 17:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                    int f5 = pf1Var.f(2);
+                    if (f5 == 2 || f5 == 3) {
+                        throw u88.d("Unsupported epConfig: " + f5);
+                    }
+            }
+        }
+        int i = c[f3];
+        if (i == -1) {
+            throw u88.a(null, null);
+        }
+        g1 g1Var = new g1();
+        g1Var.a = f2;
+        g1Var.b = i;
+        g1Var.c = j;
+        return g1Var;
+    }
+
+    public static String k(String str) {
+        byte[] bytes = str.getBytes();
+        try {
+            MessageDigest messageDigest = MessageDigest.getInstance("SHA-1");
+            messageDigest.update(bytes);
+            return g(messageDigest.digest());
+        } catch (NoSuchAlgorithmException e) {
+            Log.e("FirebaseCrashlytics", "Could not create hashing algorithm: SHA-1, returning empty string.", e);
+            return "";
         }
     }
 
-    public final void V0(boolean z) {
-        boolean z2;
-        if (this.S1 != z) {
-            this.S1 = z;
-            int i = this.W1 + 1;
-            kf9 kf9Var = this.m1;
-            View b1 = kf9Var.b1(i);
-            if (b1 instanceof va9) {
-                ((va9) b1).a(!z);
-                z2 = false;
-            } else {
-                z2 = true;
+    public static String l(FileInputStream fileInputStream) {
+        Scanner useDelimiter = new Scanner(fileInputStream).useDelimiter("\\A");
+        try {
+            String next = useDelimiter.hasNext() ? useDelimiter.next() : "";
+            useDelimiter.close();
+            return next;
+        } catch (Throwable th) {
+            if (useDelimiter != null) {
+                try {
+                    useDelimiter.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
             }
-            View b12 = kf9Var.b1(this.W1 + 2);
-            if (b12 instanceof va9) {
-                ((va9) b12).a(z);
-            } else {
-                z2 = true;
-            }
-            if (z2) {
-                this.R1.O(true);
-            }
+            throw th;
         }
     }
 }

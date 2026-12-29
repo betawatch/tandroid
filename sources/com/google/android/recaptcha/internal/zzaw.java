@@ -1,28 +1,28 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzaw extends dob implements kx4 {
+final class zzaw extends lqb implements lx4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzhk zzc;
     final /* synthetic */ zzba zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzaw(zzhk zzhkVar, zzba zzbaVar, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzaw(zzhk zzhkVar, zzba zzbaVar, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzc = zzhkVar;
         this.zzd = zzbaVar;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        return new zzaw(this.zzc, this.zzd, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzaw(this.zzc, this.zzd, wy2Var);
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaw) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzaw) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0040, code lost:
@@ -46,10 +46,10 @@ final class zzaw extends dob implements kx4 {
         zzbo zzboVar;
         String str;
         int i = this.zzb;
-        qz2 qz2Var = qz2.a;
+        sz2 sz2Var = sz2.a;
         try {
             if (i == 0) {
-                gwh.b(obj);
+                wzh.b(obj);
                 zzhkVar = this.zzc;
                 zzba zzbaVar = this.zzd;
                 zzboVar = zzbaVar.zza;
@@ -59,7 +59,7 @@ final class zzaw extends dob implements kx4 {
                 obj = new zzhg(new zzbb(zzboVar, str, null));
             } else {
                 if (i != 1) {
-                    gwh.b(obj);
+                    wzh.b(obj);
                     zzba zzbaVar2 = this.zzd;
                     zzyu zzf = zzyx.zzf();
                     zzyv zzf2 = zzyw.zzf();
@@ -68,7 +68,7 @@ final class zzaw extends dob implements kx4 {
                     return zzas.zzb(zzbaVar2, (zzyx) zzf.zzk());
                 }
                 zzhkVar = (zzhk) this.zza;
-                gwh.b(obj);
+                wzh.b(obj);
             }
             this.zza = null;
             this.zzb = 2;

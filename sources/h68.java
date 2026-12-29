@@ -1,31 +1,21 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class h68 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i68 b;
+public final class h68 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public /* synthetic */ h68(i68 i68Var, byte b) {
-        this.a = b;
-        this.b = i68Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        i68 i68Var = this.b;
-        switch (b) {
-            case 0:
-                i68Var.K = null;
-                i68Var.f.f(new su7(this, (byte) 11));
-                break;
-            default:
-                i68Var.f.f(new su7(this, (byte) 12));
-                break;
-        }
+    public h68(RandomAccessFile randomAccessFile) {
+        randomAccessFile.readUnsignedShort();
+        this.a = randomAccessFile.readUnsignedShort();
+        randomAccessFile.readUnsignedShort();
+        this.b = randomAccessFile.readUnsignedShort();
+        this.c = randomAccessFile.readUnsignedShort();
+        this.d = randomAccessFile.readUnsignedShort();
     }
 }

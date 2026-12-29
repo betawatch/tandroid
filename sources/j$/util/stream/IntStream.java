@@ -18,7 +18,7 @@ import java.util.function.ObjIntConsumer;
 import java.util.function.Supplier;
 import java.util.stream.DoubleStream;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes4.dex */
 public interface IntStream extends BaseStream<Integer, IntStream> {
     IntStream a();
@@ -99,7 +99,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
 
     boolean v();
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public final /* synthetic */ class VivifiedWrapper implements IntStream {
         public final /* synthetic */ java.util.stream.IntStream a;
 
@@ -362,7 +362,7 @@ public interface IntStream extends BaseStream<Integer, IntStream> {
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public final /* synthetic */ class Wrapper implements java.util.stream.IntStream {
         public /* synthetic */ Wrapper() {
         }

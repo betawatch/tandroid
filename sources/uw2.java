@@ -1,65 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.text.Collator;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class uw2 implements Runnable {
+public final /* synthetic */ class uw2 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hx2 b;
-    public final /* synthetic */ HashMap c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ HashMap e;
+    public final /* synthetic */ Collator b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ uw2(hx2 hx2Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
-        this.a = (byte) 4;
-        this.b = hx2Var;
-        this.d = arrayList;
-        this.c = hashMap;
-        this.e = hashMap2;
+    public /* synthetic */ uw2(Object obj, Collator collator, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = collator;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        HashMap hashMap = this.e;
-        HashMap hashMap2 = this.c;
-        ArrayList arrayList = this.d;
-        hx2 hx2Var = this.b;
+        Collator collator = this.b;
+        Object obj3 = this.c;
         switch (b) {
             case 0:
-                hx2Var.E(hashMap2, arrayList, hashMap, true);
-                hx2Var.N();
-                hx2Var.getNotificationCenter().k(25, new Object[0]);
-                hx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            case 1:
-                hx2Var.E(hashMap2, arrayList, hashMap, true);
-                hx2Var.N();
-                hx2Var.getNotificationCenter().k(25, new Object[0]);
-                hx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
-            case 2:
-                hx2Var.E(hashMap2, arrayList, hashMap, true);
-                break;
-            case 3:
-                hx2Var.E(hashMap2, arrayList, hashMap, true);
-                hx2Var.getNotificationCenter().k(26, new Object[0]);
-                break;
+                jx2 jx2Var = (jx2) obj3;
+                return collator.compare(faf.k(jx2Var.getMessagesController().b2(Long.valueOf(((zzb) obj).user_id)), true), faf.k(jx2Var.getMessagesController().b2(Long.valueOf(((zzb) obj2).user_id)), true));
             default:
-                hx2Var.g0 = arrayList;
-                hx2Var.h0 = hashMap2;
-                hx2Var.f0 = hashMap;
-                break;
+                sp6 sp6Var = (sp6) obj3;
+                return collator.compare(faf.k((k2d) sp6Var.f(((zzb) obj).user_id), true), faf.k((k2d) sp6Var.f(((zzb) obj2).user_id), true));
         }
-    }
-
-    public /* synthetic */ uw2(hx2 hx2Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
-        this.a = b;
-        this.b = hx2Var;
-        this.c = hashMap;
-        this.d = arrayList;
-        this.e = hashMap2;
     }
 }

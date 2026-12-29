@@ -1,56 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.RectF;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class f09 extends View {
-    public int a;
-    public int b;
-    public final /* synthetic */ i09 c;
+public final class f09 implements o7, b90 {
+    public final /* synthetic */ ProfileActivity a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f09(i09 i09Var, Context context) {
-        super(context);
-        this.c = i09Var;
-        this.a = 0;
-        this.b = 0;
+    public /* synthetic */ f09(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.b;
-        ProfileActivity profileActivity = this.c.e;
-        if (i3 != profileActivity.a.getMeasuredHeight()) {
-            this.a = 0;
-        }
-        this.b = profileActivity.a.getMeasuredHeight();
-        int childCount = profileActivity.a.getChildCount();
-        if (childCount != profileActivity.d.e.R2) {
-            setMeasuredDimension(profileActivity.a.getMeasuredWidth(), this.a);
+    @Override // o7
+    public final void O() {
+        RectF rectF = ProfileActivity.o7;
+        l4a.d(new ps8(this.a, (byte) 5));
+    }
+
+    @Override // b90
+    public final void dismiss() {
+        this.a.W0.V(null, null);
+    }
+
+    @Override // b90
+    public final void x(int i, int i2) {
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().a5(i, a);
+        if (profileActivity.z2 == null && profileActivity.y2 == null) {
             return;
         }
-        int i4 = 0;
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = profileActivity.a.getChildAt(i5);
-            profileActivity.a.getClass();
-            int U = RecyclerView.U(childAt);
-            if (U >= 0 && U != profileActivity.G3) {
-                i4 += profileActivity.a.getChildAt(i5).getMeasuredHeight();
-            }
-        }
-        View view = profileActivity.fragmentView;
-        int measuredHeight = (((view == null ? 0 : view.getMeasuredHeight()) - a.getCurrentActionBarHeight()) - nm.m) - i4;
-        if (measuredHeight > profileActivity.r2()) {
-            measuredHeight = 0;
-        }
-        int i6 = measuredHeight > 0 ? measuredHeight : 0;
-        int measuredWidth = profileActivity.a.getMeasuredWidth();
-        this.a = i6;
-        setMeasuredDimension(measuredWidth, i6);
+        UndoView undoView = profileActivity.P;
+        k2d b2 = profileActivity.getMessagesController().b2(Long.valueOf(a));
+        l2d l2dVar = profileActivity.z2;
+        undoView.k(a, i2, b2, Integer.valueOf(l2dVar != null ? l2dVar.ttl_period : profileActivity.y2.ttl_period), null, null);
+    }
+
+    @Override // b90
+    public final void z() {
+        this.a.presentFragment(new y80());
+        dismiss();
+    }
+
+    @Override // o7
+    public final void m() {
     }
 }

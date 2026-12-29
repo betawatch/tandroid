@@ -1,43 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public abstract class kr9 {
-    public static final HashMap a = new HashMap();
-    public static final HashMap b = new HashMap();
+public final /* synthetic */ class kr9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fs9 b;
+    public final /* synthetic */ nm0 c;
 
-    public static synchronized void a(ArrayList arrayList, ArrayList arrayList2) {
-        synchronized (kr9.class) {
-            a.clear();
-            b.clear();
-            int i = 0;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj = arrayList.get(i2);
-                    i2++;
-                    TLRPC.Photo photo = (TLRPC.Photo) obj;
-                    if (photo != null) {
-                        a.put(Long.valueOf(photo.id), photo);
-                    }
+    public /* synthetic */ kr9(fs9 fs9Var, nm0 nm0Var, byte b) {
+        this.a = b;
+        this.b = fs9Var;
+        this.c = nm0Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nm0 nm0Var = this.c;
+        fs9 fs9Var = this.b;
+        switch (b) {
+            case 0:
+                View L1 = fs9Var.L1(nm0Var);
+                if (L1 instanceof bw9) {
+                    bw9 bw9Var = (bw9) L1;
+                    bw9Var.A();
+                    bw9Var.getEditText().setSelection(0);
+                    break;
                 }
-            }
-            if (arrayList2 != null) {
-                int size2 = arrayList2.size();
-                while (i < size2) {
-                    Object obj2 = arrayList2.get(i);
-                    i++;
-                    TLRPC.Document document = (TLRPC.Document) obj2;
-                    if (document != null) {
-                        b.put(Long.valueOf(document.id), document);
-                    }
-                }
-            }
+                break;
+            case 1:
+                fs9Var.i3(nm0Var);
+                break;
+            case 2:
+                fs9Var.i3(nm0Var);
+                break;
+            case 3:
+                fs9Var.j3(nm0Var);
+                break;
+            case 4:
+                fs9Var.i3(nm0Var);
+                break;
+            default:
+                fs9Var.i3(nm0Var);
+                break;
         }
     }
 }

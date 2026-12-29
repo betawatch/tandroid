@@ -1,15 +1,26 @@
 // default package
 
-import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class fca extends cca {
-    public final /* synthetic */ gca g0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class fca extends a41 {
+    public int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fca(gca gcaVar, qkb qkbVar, Context context, qba qbaVar, mo9 mo9Var) {
-        super(qkbVar, context, qbaVar, mo9Var);
-        this.g0 = gcaVar;
+    @Override // t31, rle
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            int themedColor = getThemedColor(yle.qj);
+            cg0 cg0Var = this.a;
+            if (cg0Var != null && themedColor != this.c) {
+                this.c = themedColor;
+                cg0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
+            }
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
     }
 }

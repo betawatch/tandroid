@@ -1,59 +1,52 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class tog implements dpg {
-    public static final e96 b = new e96(tog.class, (byte) 3);
-    public final Object a;
+public abstract class tog implements Cloneable {
+    public final vog a;
+    public vog b;
+    public boolean c = false;
 
-    public tog(Object obj) {
-        this.a = obj;
+    public tog(vog vogVar) {
+        this.a = vogVar;
+        this.b = (vog) vogVar.a(4);
     }
 
-    @Override // dpg
-    public final void c(Runnable runnable, Executor executor) {
-        if (executor == null) {
-            i1g.h("Executor was null.");
-            return;
+    public final void a(vog vogVar) {
+        b();
+        vog vogVar2 = this.b;
+        rzg rzgVar = rzg.c;
+        rzgVar.getClass();
+        rzgVar.a(vogVar2.getClass()).d(vogVar2, vogVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            vog vogVar = (vog) this.b.a(4);
+            vog vogVar2 = this.b;
+            rzg rzgVar = rzg.c;
+            rzgVar.getClass();
+            rzgVar.a(vogVar.getClass()).d(vogVar, vogVar2);
+            this.b = vogVar;
+            this.c = false;
         }
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", ss6.p("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
+    }
+
+    public final vog c() {
+        boolean z = this.c;
+        vog vogVar = this.b;
+        if (z) {
+            return vogVar;
         }
+        rzg rzgVar = rzg.c;
+        rzgVar.getClass();
+        rzgVar.a(vogVar.getClass()).b(vogVar);
+        this.c = true;
+        return this.b;
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        return false;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return false;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return true;
-    }
-
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a.toString() + "]]";
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.a;
+    public final /* synthetic */ Object clone() {
+        tog togVar = (tog) this.a.a(5);
+        togVar.a(c());
+        return togVar;
     }
 }

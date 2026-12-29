@@ -1,28 +1,28 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ife implements jp {
-    public static final ife b = new ife(null);
-    public final String a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ife extends TLMethod {
+    public long session_id;
 
-    public /* synthetic */ ife(String str) {
-        this.a = str;
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (jvc) TLObject.TLdeserialize("tonConnectNextEventId", 1478780131 != i ? null : new jvc(), inputSerializedData, i, z);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof ife) {
-            return tth.a(this.a, ((ife) obj).a);
-        }
-        return false;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.tonConnectNextEventId";
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(2002612804);
+        outputSerializedData.writeInt64(this.session_id);
     }
 }

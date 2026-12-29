@@ -5,9 +5,9 @@ import android.view.ViewGroup;
 import android.widget.PopupWindow;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class dq extends bgf {
+public final class dq extends yjf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -16,7 +16,7 @@ public final class dq extends bgf {
         this.b = obj;
     }
 
-    @Override // bgf, agf
+    @Override // yjf, xjf
     public final void b() {
         byte b = this.a;
         Object obj = this.b;
@@ -29,15 +29,15 @@ public final class dq extends bgf {
                 nqVar.H.setVisibility(0);
                 if (nqVar.H.getParent() instanceof View) {
                     View view = (View) nqVar.H.getParent();
-                    WeakHashMap weakHashMap = fef.a;
-                    vdf.c(view);
+                    WeakHashMap weakHashMap = cif.a;
+                    shf.c(view);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // agf
+    @Override // xjf
     public final void c() {
         byte b = this.a;
         Object obj = this.b;
@@ -55,22 +55,22 @@ public final class dq extends bgf {
                 nqVar2.K = null;
                 break;
             default:
-                nq nqVar3 = (nq) ((v37) obj).c;
+                nq nqVar3 = (nq) ((c57) obj).c;
                 nqVar3.H.setVisibility(8);
                 PopupWindow popupWindow = nqVar3.I;
                 if (popupWindow != null) {
                     popupWindow.dismiss();
                 } else if (nqVar3.H.getParent() instanceof View) {
                     View view = (View) nqVar3.H.getParent();
-                    WeakHashMap weakHashMap = fef.a;
-                    vdf.c(view);
+                    WeakHashMap weakHashMap = cif.a;
+                    shf.c(view);
                 }
                 nqVar3.H.e();
                 nqVar3.K.d(null);
                 nqVar3.K = null;
                 ViewGroup viewGroup = nqVar3.N;
-                WeakHashMap weakHashMap2 = fef.a;
-                vdf.c(viewGroup);
+                WeakHashMap weakHashMap2 = cif.a;
+                shf.c(viewGroup);
                 break;
         }
     }

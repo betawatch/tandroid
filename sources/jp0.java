@@ -3,7 +3,7 @@
 import java.text.Collator;
 import java.util.Comparator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class jp0 implements Comparator {
     public final /* synthetic */ byte a;
@@ -35,36 +35,36 @@ public final /* synthetic */ class jp0 implements Comparator {
                 }
                 return -1;
             case 2:
-                ex2 ex2Var = (ex2) obj;
-                ex2 ex2Var2 = (ex2) obj2;
-                String str4 = ex2Var.i;
+                gx2 gx2Var = (gx2) obj;
+                gx2 gx2Var2 = (gx2) obj2;
+                String str4 = gx2Var.i;
                 if (str4.length() == 0) {
-                    str4 = ex2Var.j;
+                    str4 = gx2Var.j;
                 }
-                String str5 = ex2Var2.i;
+                String str5 = gx2Var2.i;
                 if (str5.length() == 0) {
-                    str5 = ex2Var2.j;
+                    str5 = gx2Var2.j;
                 }
                 return collator.compare(str4, str5);
             case 3:
                 String str6 = "";
-                if (obj instanceof qzc) {
-                    qzc qzcVar = (qzc) obj;
-                    str = hx2.m(0, qzcVar.first_name, qzcVar.last_name);
-                } else if (obj instanceof ex2) {
-                    ex2 ex2Var3 = (ex2) obj;
-                    qzc qzcVar2 = ex2Var3.m;
-                    str = qzcVar2 != null ? hx2.m(0, qzcVar2.first_name, qzcVar2.last_name) : hx2.m(0, ex2Var3.i, ex2Var3.j);
+                if (obj instanceof k2d) {
+                    k2d k2dVar = (k2d) obj;
+                    str = jx2.m(0, k2dVar.first_name, k2dVar.last_name);
+                } else if (obj instanceof gx2) {
+                    gx2 gx2Var3 = (gx2) obj;
+                    k2d k2dVar2 = gx2Var3.m;
+                    str = k2dVar2 != null ? jx2.m(0, k2dVar2.first_name, k2dVar2.last_name) : jx2.m(0, gx2Var3.i, gx2Var3.j);
                 } else {
                     str = "";
                 }
-                if (obj2 instanceof qzc) {
-                    qzc qzcVar3 = (qzc) obj2;
-                    str6 = hx2.m(0, qzcVar3.first_name, qzcVar3.last_name);
-                } else if (obj2 instanceof ex2) {
-                    ex2 ex2Var4 = (ex2) obj2;
-                    qzc qzcVar4 = ex2Var4.m;
-                    str6 = qzcVar4 != null ? hx2.m(0, qzcVar4.first_name, qzcVar4.last_name) : hx2.m(0, ex2Var4.i, ex2Var4.j);
+                if (obj2 instanceof k2d) {
+                    k2d k2dVar3 = (k2d) obj2;
+                    str6 = jx2.m(0, k2dVar3.first_name, k2dVar3.last_name);
+                } else if (obj2 instanceof gx2) {
+                    gx2 gx2Var4 = (gx2) obj2;
+                    k2d k2dVar4 = gx2Var4.m;
+                    str6 = k2dVar4 != null ? jx2.m(0, k2dVar4.first_name, k2dVar4.last_name) : jx2.m(0, gx2Var4.i, gx2Var4.j);
                 }
                 return collator.compare(str, str6);
             case 4:

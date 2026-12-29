@@ -1,71 +1,87 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.TextPaint;
+import android.content.Context;
+import android.graphics.Typeface;
 import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class rje extends jge {
-    public int H;
-    public float I;
-    public ValueAnimator J;
-    public Layout x;
-    public float y;
+public final class rje extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
 
-    public final void d(String str, boolean z) {
-        ValueAnimator valueAnimator = this.J;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.J = null;
-        }
-        if (!z || getHeight() <= 0 || getTextView().getLayout() == null || TextUtils.equals(str, getText())) {
-            this.x = null;
-            this.H = -1;
-            this.I = 1.0f;
-            getTextView().setAlpha(1.0f);
-            setText(str);
-            return;
-        }
-        this.x = getTextView().getLayout();
-        this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
-        this.H = getHeight();
-        this.I = 0.0f;
-        setText(str);
-        getTextView().setAlpha(0.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.J = ofFloat;
-        ofFloat.setDuration(420L);
-        this.J.setInterpolator(fd7.O);
-        this.J.addUpdateListener(new ogb(this, (byte) 6));
-        this.J.addListener(new jxa(this, (byte) 14));
-        this.J.start();
+    public rje(Context context) {
+        super(context);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        nu8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((fj6.a0 ? 5 : 3) | 16);
+        addView(textView, euh.d(-2, -1.0f, (fj6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTypeface(nm.o());
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((fj6.a0 ? 3 : 5) | 16);
+        addView(textView2, euh.d(-2, -1.0f, (fj6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Layout layout = this.x;
-        if (layout == null || this.I >= 1.0f) {
-            return;
+    public final void a(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        if (str2 != null) {
+            textView2.setText(str2);
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(4);
         }
-        TextPaint paint = layout.getPaint();
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) ((1.0f - this.I) * alpha));
-        canvas.save();
-        canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
-        this.x.draw(canvas);
-        canvas.restore();
-        paint.setAlpha(alpha);
+        if (z) {
+            int i = yle.A6;
+            setTag(Integer.valueOf(i));
+            ane.X(textView, i, null);
+            ane.X(textView2, i, null);
+            textView.setTypeface(nm.o());
+            textView2.setTypeface(nm.o());
+        } else {
+            int i2 = yle.t6;
+            setTag(Integer.valueOf(i2));
+            ane.X(textView, i2, null);
+            ane.X(textView2, i2, null);
+            Typeface typeface = Typeface.DEFAULT;
+            textView.setTypeface(typeface);
+            textView2.setTypeface(typeface);
+        }
+        requestLayout();
     }
 
-    @Override // jge, android.widget.FrameLayout, android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.H >= 0) {
-            setMeasuredDimension(getMeasuredWidth(), Math.round(nm.Y1(this.I, this.H, getMeasuredHeight())));
-        }
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(40.0f));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - nm.M(34.0f);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30);
+        TextView textView = this.b;
+        textView.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - nm.M(8.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        this.b.setTextColor(i);
     }
 }

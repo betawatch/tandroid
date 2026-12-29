@@ -1,185 +1,317 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.util.SparseIntArray;
+import android.content.Context;
 import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.StickersActivity;
+import java.util.HashMap;
+import java.util.TreeMap;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a11 implements Comparator {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a11 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ a11(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ a11(p11 p11Var, int i, n11 n11Var, int i2, f11 f11Var, g11 g11Var) {
+        this.a = (byte) 0;
+        this.d = p11Var;
+        this.b = i;
+        this.e = n11Var;
+        this.c = i2;
+        this.f = f11Var;
+        this.h = g11Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:133:0x01f2, code lost:
-    
-        if (r14.b != 0) goto L106;
-     */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v26, types: [int] */
-    /* JADX WARN: Type inference failed for: r0v27 */
-    /* JADX WARN: Type inference failed for: r0v29 */
-    /* JADX WARN: Type inference failed for: r12v46, types: [int] */
-    /* JADX WARN: Type inference failed for: r12v57 */
-    /* JADX WARN: Type inference failed for: r12v68 */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        int a;
-        int a2;
+    /* JADX WARN: Type inference failed for: r10v18 */
+    /* JADX WARN: Type inference failed for: r10v20 */
+    /* JADX WARN: Type inference failed for: r10v25 */
+    /* JADX WARN: Type inference failed for: r10v26 */
+    /* JADX WARN: Type inference failed for: r10v29 */
+    /* JADX WARN: Type inference failed for: r13v14, types: [fj6] */
+    /* JADX WARN: Type inference failed for: r6v10, types: [fj6] */
+    /* JADX WARN: Type inference failed for: r7v0 */
+    /* JADX WARN: Type inference failed for: r7v17 */
+    /* JADX WARN: Type inference failed for: r7v6, types: [boolean, int] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        String str;
+        String str2;
+        String str3;
+        ?? r10;
+        String p;
         byte b = this.a;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        Object obj3 = this.b;
+        int i2 = this.c;
+        ?? r7 = 0;
+        int i3 = this.b;
+        Object obj = this.h;
+        Object obj2 = this.f;
+        Object obj3 = this.e;
+        Object obj4 = this.d;
         switch (b) {
             case 0:
-                ArrayList arrayList = ((o11) obj3).H;
-                return Integer.compare(((l11) arrayList.get(((Integer) obj).intValue())).b, ((l11) arrayList.get(((Integer) obj2).intValue())).b);
-            case 1:
-                w02 w02Var = (w02) obj3;
-                return Integer.compare(w02Var.d((ra7) obj), w02Var.d((ra7) obj2));
-            case 2:
-                List list = (List) obj3;
-                ly4 ly4Var = (ly4) obj;
-                ly4 ly4Var2 = (ly4) obj2;
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                if (ly4Var.b != 0) {
-                    break;
-                } else if (ly4Var2.b != 0) {
-                    return -1;
-                }
-                int indexOf = list.indexOf(ly4Var);
-                int indexOf2 = list.indexOf(ly4Var2);
-                if (indexOf <= indexOf2) {
-                    return indexOf >= indexOf2 ? 0 : -1;
-                }
-                return 1;
-            case 3:
-                String[] strArr = (String[]) obj3;
-                String str = (String) obj;
-                String str2 = (String) obj2;
-                xp3[] xp3VarArr = DictationAsr.a;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= strArr.length) {
-                        i2 = strArr.length;
-                    } else if (!strArr[i2].equalsIgnoreCase(str)) {
-                        i2++;
+                p11 p11Var = (p11) obj4;
+                n11 n11Var = (n11) obj3;
+                f11 f11Var = (f11) obj2;
+                g11 g11Var = (g11) obj;
+                if (i3 == p11Var.b) {
+                    int i4 = n11Var.f;
+                    String str4 = n11Var.a;
+                    if (i4 == i2) {
+                        TreeMap treeMap = p11Var.d;
+                        long j = f11Var.a;
+                        if (treeMap.get(Long.valueOf(j)) == f11Var && f11Var.k.get(str4) == n11Var && n11Var.d != null) {
+                            e11 e11Var = p11Var.a;
+                            long h = e11Var.h();
+                            n11Var.d = null;
+                            p11Var.v--;
+                            byte b2 = g11Var.a;
+                            if (b2 == 0) {
+                                n11Var.i = g11Var.b;
+                                int i5 = g11Var.c;
+                                n11Var.j = i5;
+                                f11Var.l += i5;
+                                p11Var.x(n11Var.c, i5);
+                                p11Var.J.put(str4, Integer.valueOf(n11Var.c));
+                                p11Var.i(f11Var, h);
+                                break;
+                            } else if (b2 == 1) {
+                                p11Var.A(n11Var.g, h, n11Var.h);
+                                n11Var.e = e11Var.j(new kw0(p11Var, f11Var, n11Var, (byte) 5), 100L);
+                                break;
+                            } else if (b2 == 2) {
+                                StringBuilder o = nu8.o(j, "resync at video ", " ch ");
+                                o.append(n11Var.b);
+                                e11Var.a(o.toString());
+                                p11Var.z(g11Var.d);
+                                break;
+                            } else if (b2 == 3) {
+                                e11Var.a("rejoin needed at video " + j);
+                                p11Var.e(false);
+                                p11Var.c = (byte) 3;
+                                p11Var.o = h;
+                                e11Var.f();
+                                break;
+                            }
+                        }
                     }
                 }
-                while (true) {
-                    if (r4 >= strArr.length) {
-                        r4 = strArr.length;
-                    } else if (!strArr[r4].equalsIgnoreCase(str2)) {
-                        r4++;
-                    }
-                }
-                return Integer.compare(i2, r4);
-            case 4:
-                ArrayList arrayList2 = ((o34) obj3).K0.h1;
-                int indexOf3 = arrayList2.indexOf((TLRPC.TL_messages_stickerSet) obj);
-                int indexOf4 = arrayList2.indexOf((TLRPC.TL_messages_stickerSet) obj2);
-                if (indexOf3 < 0 || indexOf4 < 0) {
-                    return 0;
-                }
-                return indexOf3 - indexOf4;
-            case 5:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj3;
-                return sparseIntArray.get(((zc4) obj).e, ConnectionsManager.DEFAULT_DATACENTER_ID) - sparseIntArray.get(((zc4) obj2).e, ConnectionsManager.DEFAULT_DATACENTER_ID);
-            case 6:
-                b25 b25Var = (b25) obj3;
-                y15 y15Var = (y15) obj;
-                y15 y15Var2 = (y15) obj2;
-                double d = y15Var.i;
-                int i3 = d >= 0.0d ? 1 : 0;
-                double d2 = y15Var2.i;
-                return i3 != (d2 >= 0.0d ? 1 : 0) ? i3 == 0 ? 1 : -1 : i3 == 0 ? Integer.compare(y15Var.j, y15Var2.j) : b25Var.v1 ? Double.compare(d2, d) : Double.compare(d, d2);
-            case 7:
-                qt6 qt6Var = (qt6) obj3;
-                a = qt6Var.a(obj2);
-                a2 = qt6Var.a(obj);
                 break;
-            case 8:
-                int[] iArr = (int[]) obj3;
-                Integer num = (Integer) obj;
-                Integer num2 = (Integer) obj2;
-                int i4 = iArr[num.intValue()] < 0 ? Integer.MAX_VALUE : iArr[num.intValue()];
-                if (iArr[num2.intValue()] >= 0) {
-                    i = iArr[num2.intValue()];
+            case 1:
+                f42 f42Var = (f42) obj4;
+                ArrayList arrayList = (ArrayList) obj2;
+                ArrayList arrayList2 = (ArrayList) obj;
+                f42Var.getClass();
+                String lowerCase = ((String) obj3).trim().toLowerCase();
+                if (lowerCase.length() != 0) {
+                    String S0 = fj6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
+                    }
+                    int i6 = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i6];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList3 = new ArrayList();
+                    ArrayList arrayList4 = new ArrayList();
+                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray();
+                    int i7 = 0;
+                    while (i7 < arrayList.size()) {
+                        gx2 gx2Var = (gx2) arrayList.get(i7);
+                        f42 f42Var2 = f42Var;
+                        String lowerCase2 = jx2.m(r7, gx2Var.i, gx2Var.j).toLowerCase();
+                        ArrayList arrayList5 = arrayList;
+                        String S02 = fj6.D0().S0(lowerCase2, true, r7);
+                        k2d k2dVar = gx2Var.m;
+                        String[] strArr2 = strArr;
+                        if (k2dVar != null) {
+                            String lowerCase3 = jx2.m(r7, k2dVar.first_name, k2dVar.last_name).toLowerCase();
+                            str2 = fj6.D0().S0(lowerCase2, true, r7);
+                            str = lowerCase3;
+                        } else {
+                            str = null;
+                            str2 = null;
+                        }
+                        if (lowerCase2.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z = r7;
+                        int i8 = r7;
+                        while (i8 < i6) {
+                            int i9 = i8;
+                            String str5 = strArr2[i9];
+                            if ((str == null || !(str.startsWith(str5) || y69.s(" ", str5, str))) && (str2 == null || !(str2.startsWith(str5) || y69.s(" ", str5, str2)))) {
+                                str3 = str;
+                                k2d k2dVar2 = gx2Var.m;
+                                r10 = (k2dVar2 == null || (p = faf.p(k2dVar2)) == null || !p.startsWith(str5)) ? (lowerCase2.startsWith(str5) || y69.s(" ", str5, lowerCase2) || (S02 != null && (S02.startsWith(str5) || y69.s(" ", str5, S02)))) ? 3 : z : 2;
+                            } else {
+                                str3 = str;
+                                r10 = 1;
+                            }
+                            String str6 = lowerCase2;
+                            if (r10 == 0 || (gx2Var.e.isEmpty() && gx2Var.g.isEmpty())) {
+                                lowerCase2 = str6;
+                                z = r10;
+                                str = str3;
+                                i8 = i9 + 1;
+                            } else {
+                                if (r10 == 3) {
+                                    arrayList4.add(nm.s0(gx2Var.i, gx2Var.j, str5));
+                                } else {
+                                    k2d k2dVar3 = gx2Var.m;
+                                    if (r10 == 1) {
+                                        arrayList4.add(nm.s0(k2dVar3.first_name, k2dVar3.last_name, str5));
+                                    } else {
+                                        arrayList4.add(nm.s0("@" + faf.p(k2dVar3), null, "@" + str5));
+                                    }
+                                }
+                                k2d k2dVar4 = gx2Var.m;
+                                if (k2dVar4 != null) {
+                                    longSparseIntArray.put(k2dVar4.id, 1);
+                                }
+                                arrayList3.add(gx2Var);
+                                i7++;
+                                f42Var = f42Var2;
+                                arrayList = arrayList5;
+                                strArr = strArr2;
+                                r7 = 0;
+                            }
+                        }
+                        i7++;
+                        f42Var = f42Var2;
+                        arrayList = arrayList5;
+                        strArr = strArr2;
+                        r7 = 0;
+                    }
+                    f42 f42Var3 = f42Var;
+                    String[] strArr3 = strArr;
+                    int i10 = 0;
+                    while (i10 < arrayList2.size()) {
+                        zzb zzbVar = (zzb) arrayList2.get(i10);
+                        if (longSparseIntArray.indexOfKey(zzbVar.user_id) < 0) {
+                            k2d b22 = mk7.w1(i3).b2(Long.valueOf(zzbVar.user_id));
+                            String lowerCase4 = jx2.m(0, b22.first_name, b22.last_name).toLowerCase();
+                            String S03 = fj6.D0().S0(lowerCase4, true, false);
+                            if (lowerCase4.equals(S03)) {
+                                S03 = null;
+                            }
+                            int i11 = 0;
+                            char c = 0;
+                            while (i11 < i6) {
+                                String str7 = strArr3[i11];
+                                if (lowerCase4.startsWith(str7) || y69.s(" ", str7, lowerCase4) || (S03 != null && (S03.startsWith(str7) || y69.s(" ", str7, S03)))) {
+                                    i = i10;
+                                    c = 1;
+                                } else {
+                                    i = i10;
+                                    String p2 = faf.p(b22);
+                                    if (p2 != null && p2.startsWith(str7)) {
+                                        c = 2;
+                                    }
+                                }
+                                if (c == 0 || b22.phone == null) {
+                                    i11++;
+                                    i10 = i;
+                                } else {
+                                    if (c == 1) {
+                                        arrayList4.add(nm.s0(b22.first_name, b22.last_name, str7));
+                                    } else {
+                                        arrayList4.add(nm.s0("@" + faf.p(b22), null, "@" + str7));
+                                    }
+                                    arrayList3.add(b22);
+                                    i10 = i + 1;
+                                }
+                            }
+                        }
+                        i = i10;
+                        i10 = i + 1;
+                    }
+                    nm.h3(new ww6((Object) f42Var3, this.c, (Object) arrayList3, (Object) arrayList4, (byte) 14));
+                    break;
+                } else {
+                    f42Var.f = -1;
+                    nm.h3(new ww6((Object) f42Var, f42Var.f, (Object) new ArrayList(), (Object) new ArrayList(), (byte) 14));
+                    break;
                 }
-                return i4 != i ? Integer.compare(i4, i) : Integer.compare(num.intValue(), num2.intValue());
-            case 9:
-                float[] fArr = ((v1b) obj3).r;
-                return Float.compare(fArr[((Integer) obj).intValue()], fArr[((Integer) obj2).intValue()]);
-            case 10:
-                StickersActivity stickersActivity = (StickersActivity) obj3;
-                int indexOf5 = stickersActivity.d.indexOf((TLRPC.TL_messages_stickerSet) obj);
-                int indexOf6 = stickersActivity.d.indexOf((TLRPC.TL_messages_stickerSet) obj2);
-                if (indexOf5 < 0 || indexOf6 < 0) {
-                    return 0;
+                break;
+            case 2:
+                u28 u28Var = (u28) obj;
+                d38.e(this.b, this.c, u28Var.i(), new p28(u28Var, (byte) 3), (vgc) obj3, (ule) obj2, (Context) obj4);
+                break;
+            case 3:
+                wp9 wp9Var = (wp9) obj3;
+                yje yjeVar = (yje) obj2;
+                bp9 bp9Var = (bp9) obj;
+                cp9 cp9Var = (cp9) ((uk9) obj4).c;
+                if (wp9Var.length() >= i3 && wp9Var.getSelectionStart() != wp9Var.getSelectionEnd() && yjeVar.i0(bp9Var.E0(), 0, i2, i3)) {
+                    cp9Var.d = true;
+                    wp9Var.setSelection(i3);
+                    cp9Var.d = false;
+                    break;
                 }
-                return indexOf5 - indexOf6;
-            case 11:
-                deb debVar = (deb) obj3;
-                int i5 = debVar.a;
-                nic nicVar = (nic) obj;
-                nic nicVar2 = (nic) obj2;
-                long n = fj3.n(nicVar.peer);
-                long n2 = fj3.n(nicVar2.peer);
-                boolean L = debVar.L(n);
-                boolean L2 = debVar.L(n2);
-                boolean K = debVar.K(n);
-                boolean K2 = debVar.K(n2);
-                boolean G = debVar.G(n);
-                boolean G2 = debVar.G(n2);
-                if (G != G2) {
-                    return (G2 ? 1 : 0) - (G ? 1 : 0);
-                }
-                if (L != L2) {
-                    return (L2 ? 1 : 0) - (L ? 1 : 0);
-                }
-                if (K != K2) {
-                    return (K2 ? 1 : 0) - (K ? 1 : 0);
-                }
-                boolean C = n6f.C(n);
-                boolean C2 = n6f.C(n2);
-                if (C != C2) {
-                    return (C2 ? 1 : 0) - (C ? 1 : 0);
-                }
-                qzc b2 = gj7.w1(i5).b2(Long.valueOf(n));
-                ?? r12 = b2 == null ? 0 : b2.premium;
-                qzc b22 = gj7.w1(i5).b2(Long.valueOf(n2));
-                ?? r0 = b22 == null ? 0 : b22.premium;
-                if (r12 == r0) {
-                    return (nicVar2.stories.isEmpty() ? 0 : ((TL_stories.StoryItem) h50.g(1, nicVar2.stories)).date) - (nicVar.stories.isEmpty() ? 0 : ((TL_stories.StoryItem) h50.g(1, nicVar.stories)).date);
-                }
-                return r0 - r12;
-            case 12:
-                hee heeVar = (hee) obj3;
-                qhc qhcVar = (qhc) obj;
-                qhc qhcVar2 = (qhc) obj2;
-                int b3 = heeVar.b(qhcVar);
-                int b4 = heeVar.b(qhcVar2);
-                return b3 != b4 ? Integer.compare(b3, b4) : Integer.compare(heeVar.a(qhcVar), heeVar.a(qhcVar2));
+                break;
             default:
-                SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) obj3;
-                a = spannableStringBuilder.getSpanStart((hhe) obj2);
-                a2 = spannableStringBuilder.getSpanStart((hhe) obj);
+                String str8 = (String) obj4;
+                String str9 = (String) obj2;
+                TLObject tLObject = (TLObject) obj;
+                HashMap hashMap = zaf.a;
+                if (hashMap.get(str8) == ((Runnable[]) obj3)[0]) {
+                    long e = zaf.e(i3, str9);
+                    if (e != 0) {
+                        if (!(tLObject instanceof dbd) || !((dbd) tLObject).bot_allowed) {
+                            int i12 = i2 + 1;
+                            zaf.f(i3, i12 < 12 ? 5000L : 15000L, str9, i12);
+                            break;
+                        } else {
+                            hashMap.remove(str8);
+                            zaf.b(i3, str9, e);
+                            break;
+                        }
+                    } else {
+                        hashMap.remove(str8);
+                        break;
+                    }
+                }
                 break;
         }
-        return a - a2;
+    }
+
+    public /* synthetic */ a11(f42 f42Var, String str, ArrayList arrayList, ArrayList arrayList2, int i, int i2) {
+        this.a = (byte) 1;
+        this.d = f42Var;
+        this.e = str;
+        this.f = arrayList;
+        this.h = arrayList2;
+        this.b = i;
+        this.c = i2;
+    }
+
+    public /* synthetic */ a11(Context context, int i, int i2, vgc vgcVar, ule uleVar, u28 u28Var) {
+        this.a = (byte) 2;
+        this.d = context;
+        this.b = i;
+        this.c = i2;
+        this.e = vgcVar;
+        this.f = uleVar;
+        this.h = u28Var;
+    }
+
+    public /* synthetic */ a11(Object obj, Object obj2, int i, Object obj3, Object obj4, int i2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = i;
+        this.f = obj3;
+        this.h = obj4;
+        this.c = i2;
     }
 }

@@ -1,16 +1,31 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class h3c extends TLObject {
-    public long access_hash;
-    public byte[] file_reference;
-    public long id;
+public final class h3c extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int folder_id;
+    public ukc peer;
 
-    public static h3c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (h3c) TLObject.TLdeserialize("InputDocument", i != 448771445 ? i != 1928391342 ? null : new i3c((byte) 1) : new i3c((byte) 0), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "folderPeer";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.folder_id = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-373643672);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.folder_id);
     }
 }

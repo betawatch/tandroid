@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wug {
-    public final mug a;
-    public final Integer b;
-    public final f5i c;
+public final class wug implements s08 {
+    public static final wug a = new wug();
 
-    public /* synthetic */ wug(y7g y7gVar) {
-        this.a = (mug) y7gVar.b;
-        this.b = (Integer) y7gVar.c;
-        this.c = (f5i) y7gVar.d;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

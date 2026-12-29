@@ -2,26 +2,26 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class hw1 {
-    public cs1 a;
+    public es1 a;
     public int b;
     public long c;
     public TLRPC.Message d;
     public int e;
     public boolean f;
 
-    public final boolean a(xa7 xa7Var) {
-        if (xa7Var == null) {
+    public final boolean a(dc7 dc7Var) {
+        if (dc7Var == null) {
             return false;
         }
-        if (xa7Var.j1() == this.b) {
+        if (dc7Var.j1() == this.b) {
             return true;
         }
         TLRPC.Message message = this.d;
-        if (message == null || xa7Var.k != message) {
-            return this.c != 0 && xa7Var.h1() == this.c;
+        if (message == null || dc7Var.k != message) {
+            return this.c != 0 && dc7Var.h1() == this.c;
         }
         return true;
     }
@@ -40,8 +40,8 @@ public final class hw1 {
         return true;
     }
 
-    public final void c(xa7 xa7Var) {
-        b(xa7Var.j1(), xa7Var.h1());
-        this.d = xa7Var.k;
+    public final void c(dc7 dc7Var) {
+        b(dc7Var.j1(), dc7Var.h1());
+        this.d = dc7Var.k;
     }
 }

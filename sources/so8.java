@@ -1,48 +1,54 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
+import android.os.Bundle;
+import android.os.Looper;
+import j$.util.DesugarCollections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class so8 implements Handler.Callback {
-    public final bl2 a;
-    public final i75 b;
-    public z73 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = t7f.r(this);
-    public final ct c = new ct((byte) 1);
+public final class so8 {
+    public byte a;
+    public Object b;
+    public Object c;
 
-    public so8(z73 z73Var, i75 i75Var, bl2 bl2Var) {
-        this.f = z73Var;
-        this.b = i75Var;
-        this.a = bl2Var;
+    public so8() {
+        this.b = DesugarCollections.synchronizedMap(new bu(0));
+        this.a = (byte) 0;
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
-            }
-            qo8 qo8Var = (qo8) message.obj;
-            long j = qo8Var.a;
-            long j2 = qo8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            }
-            if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+    public final void a(String str, ba6 ba6Var) {
+        Map map = (Map) this.b;
+        if (map.containsKey(str)) {
+            ej6.j(zt6.q("LifecycleCallback with tag ", str, " already added to this fragment.", new StringBuilder(str.length() + 59)));
+            return;
+        }
+        map.put(str, ba6Var);
+        if (this.a > 0) {
+            new yi9(Looper.getMainLooper(), (byte) 4).post(new wz1(this, ba6Var, str, (byte) 4));
+        }
+    }
+
+    public final void b(Bundle bundle) {
+        this.a = (byte) 1;
+        this.c = bundle;
+        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            ((ba6) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
+        }
+    }
+
+    public final void c(Bundle bundle) {
+        if (bundle != null) {
+            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+                Bundle bundle2 = new Bundle();
+                ((ba6) entry.getValue()).onSaveInstanceState(bundle2);
+                bundle.putBundle((String) entry.getKey(), bundle2);
             }
         }
-        return true;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public so8(int i) {
+        this.a = i;
     }
 }

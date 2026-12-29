@@ -1,59 +1,52 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class yz3 extends vb6 {
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ Object r;
+public final class yz3 extends rzh {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yz3(byte b, Context context, Object obj) {
-        super(context, 2);
-        this.q = b;
-        this.r = obj;
+    public /* synthetic */ yz3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // vb6, gg9
-    public final void e() {
-        byte b = this.q;
-        Object obj = this.r;
+    @Override // rzh
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((a04) obj).m3 = true;
+                ((b04) obj).m3 = false;
                 break;
             case 1:
-                ((t54) obj).j0 = true;
+                ((u54) obj).j0 = false;
                 break;
-            case 4:
-                ((v9a) obj).B1 = true;
+            case 2:
+                ((xu7) obj).m2();
+                break;
+            case 3:
+                ((z99) obj).w = false;
+                break;
+            default:
+                ((qba) obj).B1 = false;
                 break;
         }
     }
 
-    @Override // vb6
-    public final void i() {
-        byte b = this.q;
-        Object obj = this.r;
+    @Override // rzh
+    public final void b() {
+        byte b = this.a;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                ((a04) obj).m3 = false;
+                ((b04) obj).m3 = true;
                 break;
             case 1:
-                ((t54) obj).j0 = false;
-                break;
-            case 2:
-                ((m34) obj).R.j0 = false;
-                break;
-            case 3:
-                ((k8a) obj).R.B1 = false;
+                ((u54) obj).j0 = true;
                 break;
             case 4:
-                ((v9a) obj).B1 = false;
-                break;
-            default:
-                ((k8a) obj).R.B1 = false;
+                ((qba) obj).B1 = true;
                 break;
         }
     }

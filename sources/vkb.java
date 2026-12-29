@@ -1,42 +1,29 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.tl.TL_stories;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class vkb extends cu5 {
-    public final ArrayList a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+public final class vkb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rlb b;
 
-    public vkb(TL_stories.StoryItem storyItem) {
-        for (int i = 0; i < storyItem.media_areas.size(); i++) {
-            if (storyItem.media_areas.get(i) instanceof ebc) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new skb(this, (ebc) storyItem.media_areas.get(i)));
-            } else if (storyItem.media_areas.get(i) instanceof hbc) {
-                if (this.a == null) {
-                    this.a = new ArrayList();
-                }
-                this.a.add(new ukb(this, (hbc) storyItem.media_areas.get(i)));
-            }
-        }
+    public /* synthetic */ vkb(rlb rlbVar, byte b) {
+        this.a = b;
+        this.b = rlbVar;
     }
 
-    @Override // cu5
-    public final void a(ImageReceiver imageReceiver) {
-        ArrayList arrayList = this.a;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((rkb) arrayList.get(i)).c(imageReceiver.e);
-                ((rkb) arrayList.get(i)).b(true);
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        rlb rlbVar = this.b;
+        switch (b) {
+            case 0:
+                rlbVar.g1.m();
+                break;
+            default:
+                rlbVar.n0();
+                break;
         }
     }
 }

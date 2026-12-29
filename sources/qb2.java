@@ -1,45 +1,60 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qb2 implements du5 {
-    public boolean a;
-    public final /* synthetic */ q51 b;
-    public final /* synthetic */ s51 c;
+public final class qb2 extends TextView {
+    public b5b a;
+    private final Path b;
 
-    public qb2(s51 s51Var, q51 q51Var) {
-        this.c = s51Var;
-        this.b = q51Var;
+    public qb2(Context context) {
+        super(context);
+        this.b = new Path();
     }
 
-    @Override // du5
-    public final void J(int i, Drawable drawable) {
-        pa9 pa9Var;
-        fm0 fm0Var;
-        if (this.a) {
-            return;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.a != null) {
+            canvas.save();
+            canvas.clipPath(this.b);
+            this.a.d(canvas);
+            canvas.restore();
+            invalidate();
         }
-        if ((i == 0 || i == 3) && drawable != null) {
-            this.a = true;
-            boolean z = drawable instanceof pa9;
-            q51 q51Var = this.b;
-            if (z && (fm0Var = (pa9Var = (pa9) drawable).D0) != null && fm0Var.h()) {
-                pa9Var.C0 = new az1(this, q51Var, (byte) 28);
-            } else {
-                this.c.d();
-                q51Var.run();
-            }
-        }
+        super.onDraw(canvas);
     }
 
-    @Override // du5
-    public final void p(ImageReceiver imageReceiver) {
-    }
-
-    @Override // du5
-    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        b5b b5bVar = new b5b(10);
+        this.a = b5bVar;
+        b5bVar.N = 100;
+        b5bVar.I = false;
+        b5bVar.L = true;
+        b5bVar.G = false;
+        b5bVar.J = true;
+        b5bVar.H = true;
+        b5bVar.r = (byte) 1;
+        b5bVar.w = 0.98f;
+        b5bVar.v = 0.98f;
+        b5bVar.u = 0.98f;
+        b5bVar.g = false;
+        b5bVar.o = 0.0f;
+        b5bVar.x = (short) 750;
+        b5bVar.y = (short) 750;
+        b5bVar.c();
+        RectF rectF = nm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.a.a.set(rectF);
+        this.a.b.set(rectF);
+        this.a.f();
+        this.b.reset();
+        this.b.addRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, Path.Direction.CW);
     }
 }

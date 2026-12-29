@@ -1,36 +1,65 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ote implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ tte c;
-
-    public ote(tte tteVar, long j, int i) {
-        this.c = tteVar;
-        this.a = j;
-        this.b = i;
+public enum ote extends wue {
+    public ote() {
+        super("AttributeValue_unquoted", 39);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            w9d w9dVar = (w9d) tLObject;
-            tte tteVar = this.c;
-            gj7 messagesController = tteVar.getMessagesController();
-            int i = w9dVar.pts;
-            int i2 = w9dVar.pts_count;
-            long j = this.a;
-            messagesController.c4(i, i2, j);
-            int i3 = w9dVar.offset;
-            if (i3 > 0) {
-                tteVar.d(this.b, i3, j);
-            }
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        String h = yl1Var.h(wue.L0);
+        if (h.length() > 0) {
+            gseVar.i.w(h);
         }
+        char d = yl1Var.d();
+        if (d == 0) {
+            gseVar.m(this);
+            gseVar.i.v((char) 65533);
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '`') {
+                rse rseVar = wue.a;
+                if (d == 65535) {
+                    gseVar.l(this);
+                    gseVar.c = rseVar;
+                    return;
+                }
+                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                    if (d == '&') {
+                        int[] c = gseVar.c('>', true);
+                        bse bseVar = gseVar.i;
+                        if (c != null) {
+                            bseVar.x(c);
+                            return;
+                        } else {
+                            bseVar.v('&');
+                            return;
+                        }
+                    }
+                    if (d != '\'') {
+                        switch (d) {
+                            case ex7.w0 /* 60 */:
+                            case ex7.x0 /* 61 */:
+                                break;
+                            case ex7.y0 /* 62 */:
+                                gseVar.k();
+                                gseVar.c = rseVar;
+                                break;
+                            default:
+                                gseVar.i.v(d);
+                                break;
+                        }
+                        return;
+                    }
+                }
+            }
+            gseVar.m(this);
+            gseVar.i.v(d);
+            return;
+        }
+        gseVar.c = wue.a0;
     }
 }

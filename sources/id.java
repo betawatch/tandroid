@@ -5,27 +5,27 @@ import android.graphics.Canvas;
 import android.graphics.Matrix;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final class id extends fd {
-    public final wka n;
-    public final wka r;
+    public final rma n;
+    public final rma r;
 
     public id() {
         super("uniform shader shaderPattern;\nuniform shader shaderGradient;\nuniform shader shaderGradientSoftLight;\nhalf4 main(float2 p) {\n    half a = shaderPattern.eval(p).a;\n    half4 gradient = shaderGradient.eval(p);\n    half4 gradientSoftLight = shaderGradientSoftLight.eval(p);\n    return half4(mix(gradient.rgb, gradientSoftLight.rgb, a), 1.0);\n}\n");
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.n = new wka(tileMode);
-        this.r = new wka(tileMode);
+        this.n = new rma(tileMode);
+        this.r = new rma(tileMode);
     }
 
-    @Override // jtf
-    public final void a0(Canvas canvas, xsf xsfVar) {
-        d(xsfVar);
-        boolean b = b(xsfVar);
-        Bitmap bitmap = xsfVar.h;
-        Matrix matrix = xsfVar.c;
+    @Override // exf
+    public final void Z(Canvas canvas, rwf rwfVar) {
+        d(rwfVar);
+        boolean b = b(rwfVar);
+        Bitmap bitmap = rwfVar.h;
+        Matrix matrix = rwfVar.c;
         c("shaderGradient", this.n, bitmap, matrix, b);
-        c("shaderGradientSoftLight", this.r, xsfVar.d(), matrix, b);
-        a(canvas, xsfVar);
+        c("shaderGradientSoftLight", this.r, rwfVar.d(), matrix, b);
+        a(canvas, rwfVar);
     }
 }

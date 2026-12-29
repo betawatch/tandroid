@@ -1,53 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
+import android.media.VolumeProvider;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class fpf extends ky4 {
-    public final /* synthetic */ hpf m0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class fpf extends VolumeProvider {
+    public final /* synthetic */ i24 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fpf(hpf hpfVar, Context context) {
-        super(context, 1, 4);
-        this.m0 = hpfVar;
+    public fpf(i24 i24Var, int i, int i2, int i3, String str) {
+        super(i, i2, i3, str);
+        this.a = i24Var;
     }
 
-    @Override // ky4
-    public final void h() {
-        hpf hpfVar = this.m0;
-        if (hpfVar.e == this) {
-            hpfVar.h();
-        }
+    @Override // android.media.VolumeProvider
+    public final void onAdjustVolume(int i) {
+        i24 i24Var = this.a;
+        ((n75) ((cl2) i24Var.f).d).a.post(new l75(i24Var, i, (byte) 1));
     }
 
-    @Override // ky4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override // ky4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.H = round;
-        this.y = round;
-    }
-
-    @Override // ky4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override // ky4, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.m0.y && super.onTouchEvent(motionEvent);
+    @Override // android.media.VolumeProvider
+    public final void onSetVolumeTo(int i) {
+        i24 i24Var = this.a;
+        ((n75) ((cl2) i24Var.f).d).a.post(new l75(i24Var, i, (byte) 0));
     }
 }

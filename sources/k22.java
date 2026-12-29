@@ -1,67 +1,373 @@
 // default package
 
 import android.content.Context;
-import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.RectF;
+import android.text.Editable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class k22 extends m22 {
-    public qzc b;
-    public ppb c;
-    public final /* synthetic */ v22 d;
+public abstract class k22 extends FrameLayout {
+    public boolean H;
+    public int I;
+    public final j22 J;
+    public final j22 K;
+    public final j22 L;
+    public CharSequence a;
+    public int b;
+    public final ule c;
+    public final w22 d;
+    public ch9 e;
+    public int f;
+    public int h;
+    public boolean n;
+    public boolean r;
+    public final ArrayList s;
+    public final ArrayList w;
+    public final RectF x;
+    public View y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k22(v22 v22Var, Context context) {
+    public k22(w22 w22Var, ule uleVar, Context context) {
         super(context);
-        this.d = v22Var;
-        setWillNotDraw(false);
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        wie wieVar = v22Var.a;
-        g75 g75Var = new g75(context);
-        g75Var.d = wieVar;
-        g75Var.a0 = true;
-        TextView textView = g75Var.a;
-        textView.setTextSize(1, 11.0f);
-        textView.setPadding(nm.M(8.0f), 0, nm.M(8.0f), 0);
-        g75Var.b.setVisibility(8);
-        g75Var.b(false);
-        cg0 cg0Var = new cg0(context);
-        g75Var.c = cg0Var;
-        g75Var.addView(cg0Var, nqh.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        g75Var.x = aje.u0(aje.Ll, wieVar);
-        g75Var.s = aje.u0(aje.Jl, wieVar);
-        g75Var.w = aje.u0(aje.Kl, wieVar);
-        g75Var.a();
-        this.a = g75Var;
-        g75Var.getBackupImageView().a.k1 = new zx1((byte) 2);
-        addView(this.a, nqh.c(-1.0f, -1));
+        this.s = new ArrayList();
+        this.w = new ArrayList();
+        this.x = new RectF();
+        this.J = new j22(this, (byte) 0);
+        this.K = new j22(this, (byte) 1);
+        this.L = new j22(this, (byte) 2);
+        this.c = uleVar;
+        this.d = w22Var;
     }
 
-    public final void a(boolean z) {
-        boolean z2 = this.c != null && (-this.b.id) == this.d.i2;
-        this.a.f(z2, z);
-        pa9 x = this.a.getBackupImageView().getImageReceiver().x();
-        if (!z) {
-            if (x != null) {
-                x.stop();
-                x.P(false, 0.0f);
-                return;
+    public abstract void M(int i, int i2);
+
+    public boolean P(int i) {
+        return false;
+    }
+
+    public boolean X(boolean z, int i, int i2, long j, boolean z2) {
+        return false;
+    }
+
+    public boolean Y() {
+        return !(this instanceof b62);
+    }
+
+    public boolean Z() {
+        return true;
+    }
+
+    public final void a(ch9 ch9Var) {
+        w22 w22Var = this.d;
+        if (w22Var.K4 != null) {
+            w22Var.e.b(ch9Var);
+        }
+    }
+
+    public boolean a0() {
+        return !(this instanceof u82);
+    }
+
+    public boolean b() {
+        return getImeMode() == 0;
+    }
+
+    public boolean b0() {
+        return !(this instanceof n52);
+    }
+
+    public boolean d() {
+        return true;
+    }
+
+    public boolean e() {
+        return true;
+    }
+
+    public void f(Canvas canvas, RectF rectF) {
+        ArrayList arrayList = this.s;
+        arrayList.clear();
+        j(arrayList);
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            h(canvas, rectF, (View) arrayList.get(i), false);
+        }
+        arrayList.clear();
+    }
+
+    public final void g(Canvas canvas, RectF rectF) {
+        int i = this.I;
+        if (i >= 0) {
+            this.I = i - 1;
+            vm0.c(canvas, rectF, (View) this.w.get(i), this.J);
+            return;
+        }
+        View view = this.y;
+        float width = view.getWidth();
+        float height = view.getHeight();
+        RectF rectF2 = this.x;
+        rectF2.set(0.0f, 0.0f, width, height);
+        Matrix matrix = view.getMatrix();
+        if (!matrix.isIdentity()) {
+            matrix.mapRect(rectF2);
+        }
+        rectF2.offset(view.getLeft(), view.getTop());
+        if (RectF.intersects(rectF2, rectF)) {
+            if (this.H) {
+                vm0.c(canvas, rectF, view, this.K);
+            } else {
+                drawChild(canvas, view, getDrawingTime());
             }
-            return;
         }
-        if (!z2 || x == null) {
-            return;
-        }
-        x.G(0);
-        x.L(-1);
-        x.P(false, 0.0f);
-        x.start();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a(false);
+    public int getButtonsHideOffset() {
+        return nm.M(r() != 0 ? 12.0f : 17.0f);
+    }
+
+    public int getCurrentItemTop() {
+        return 0;
+    }
+
+    public int getCustomActionBarBackground() {
+        return 0;
+    }
+
+    public int getCustomBackground() {
+        return 0;
+    }
+
+    public int getFirstOffset() {
+        return 0;
+    }
+
+    public r22 getHeaderSpec() {
+        r22 r22Var = new r22();
+        r22Var.a = this.a;
+        r22Var.f = this.b;
+        r22Var.j = this instanceof p82;
+        r22Var.k = p();
+        return r22Var;
+    }
+
+    public final CharSequence getHeaderTitle() {
+        return this.a;
+    }
+
+    public int getImeMode() {
+        return 0;
+    }
+
+    public RecyclerView getKeyboardList() {
+        return this.e;
+    }
+
+    public int getListTopPadding() {
+        return 0;
+    }
+
+    public int getOwnEmojiPadding() {
+        return 0;
+    }
+
+    public View getOwnEmojiPanelView() {
+        return null;
+    }
+
+    public int getOwnEmojiSearchPadding() {
+        return 0;
+    }
+
+    public int getSelectedItemsCount() {
+        return 0;
+    }
+
+    public int getSheetTopMoveDelta() {
+        return nm.M(4.0f);
+    }
+
+    public ArrayList<cne> getThemeDescriptions() {
+        return null;
+    }
+
+    public final void h(Canvas canvas, RectF rectF, View view, boolean z) {
+        if (view == null || view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
+            return;
+        }
+        ArrayList arrayList = this.w;
+        arrayList.clear();
+        ViewParent parent = view.getParent();
+        while ((parent instanceof View) && parent != this) {
+            arrayList.add((View) parent);
+            parent = parent.getParent();
+        }
+        if (parent != this) {
+            arrayList.clear();
+            return;
+        }
+        boolean z2 = z21.a;
+        this.y = view;
+        this.H = z;
+        this.I = arrayList.size() - 1;
+        try {
+            g(canvas, rectF);
+        } finally {
+            this.y = null;
+            arrayList.clear();
+        }
+    }
+
+    public void j(ArrayList arrayList) {
+        ch9 ch9Var = this.e;
+        if (ch9Var != null) {
+            arrayList.add(ch9Var);
+        }
+    }
+
+    public boolean k() {
+        return this instanceof n52;
+    }
+
+    public boolean l() {
+        return this instanceof n52;
+    }
+
+    public boolean m() {
+        return false;
+    }
+
+    public final void o() {
+        this.d.e.g();
+    }
+
+    public boolean p() {
+        return false;
+    }
+
+    public boolean q() {
+        return false;
+    }
+
+    public int r() {
+        return 0;
+    }
+
+    public boolean s() {
+        return false;
+    }
+
+    public void setBlur3Capture(ch9 ch9Var) {
+        w22 w22Var = this.d;
+        if (w22Var.K4 != null) {
+            w22Var.e.b(ch9Var);
+        }
+        this.e = ch9Var;
+    }
+
+    public final void setHeaderBackIcon(int i) {
+        this.b = i;
+        this.d.D(true);
+    }
+
+    public final void setHeaderTitle(CharSequence charSequence) {
+        this.a = charSequence;
+        this.d.D(true);
+    }
+
+    public boolean v(MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean x() {
+        return false;
+    }
+
+    public boolean z() {
+        return true;
+    }
+
+    public void B() {
+    }
+
+    public void C() {
+    }
+
+    public void E() {
+    }
+
+    public void H() {
+    }
+
+    public void K() {
+    }
+
+    public void L() {
+    }
+
+    public void N() {
+    }
+
+    public void S() {
+    }
+
+    public void U() {
+    }
+
+    public void W() {
+    }
+
+    public void i() {
+    }
+
+    public void n() {
+    }
+
+    public void t() {
+    }
+
+    public void u() {
+    }
+
+    public void w() {
+    }
+
+    public void A(boolean z) {
+    }
+
+    public void D(float f) {
+    }
+
+    public void I(boolean z) {
+    }
+
+    public void J(int i) {
+    }
+
+    public void O(int i) {
+    }
+
+    public void Q(yz yzVar) {
+    }
+
+    public void T(k22 k22Var) {
+    }
+
+    public void c(Editable editable) {
+    }
+
+    public void c0(ur urVar) {
+    }
+
+    public void y(int i) {
+    }
+
+    public void F(float f, float f2) {
     }
 }

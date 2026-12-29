@@ -1,69 +1,31 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class phc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public String author;
-    public String description;
-    private int flags;
-    public long photo_id;
-    public int published_date;
-    public String title;
-    public String url;
-    public long webpage_id;
+public final class phc extends aec {
+    public ArrayList<Integer> completed;
+    public ArrayList<Integer> incompleted;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "pageRelatedArticle";
+        return "messageActionTodoCompletions";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.url = inputSerializedData.readString(z);
-        this.webpage_id = inputSerializedData.readInt64(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.title = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.description = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.photo_id = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.author = inputSerializedData.readString(z);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.published_date = inputSerializedData.readInt32(z);
-        }
+        this.completed = Vector.deserializeInt(inputSerializedData, z);
+        this.incompleted = Vector.deserializeInt(inputSerializedData, z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1282352120);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeString(this.url);
-        outputSerializedData.writeInt64(this.webpage_id);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.title);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.description);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeInt64(this.photo_id);
-        }
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.author);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            outputSerializedData.writeInt32(this.published_date);
-        }
+        outputSerializedData.writeInt32(-864265079);
+        Vector.serializeInt(outputSerializedData, this.completed);
+        Vector.serializeInt(outputSerializedData, this.incompleted);
     }
 }

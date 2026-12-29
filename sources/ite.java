@@ -1,49 +1,61 @@
 // default package
 
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ite implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tte b;
-
-    public /* synthetic */ ite(tte tteVar, byte b) {
-        this.a = b;
-        this.b = tteVar;
+public enum ite extends wue {
+    public ite() {
+        super("AttributeName", 34);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tte tteVar = this.b;
-        switch (b) {
-            case 0:
-                yv7 f = yv7.f(tteVar.currentAccount);
-                int i = gj7.A5;
-                f.k(2, 512);
-                break;
-            default:
-                tteVar.a.b();
-                tteVar.b.b();
-                tteVar.d.clear();
-                SharedPreferences.Editor edit = tteVar.getUserConfig().j().edit();
-                for (String str : tteVar.getUserConfig().j().getAll().keySet()) {
-                    if (str.startsWith("topics_load_offset_message_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_date_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_load_offset_topic_id_")) {
-                        edit.remove(str);
-                    }
-                    if (str.startsWith("topics_end_reached_")) {
-                        edit.remove(str);
-                    }
-                }
-                edit.apply();
-                break;
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        String h = yl1Var.h(wue.K0);
+        bse bseVar = gseVar.i;
+        String str = bseVar.g;
+        if (str != null) {
+            h = str.concat(h);
         }
+        bseVar.g = h;
+        char d = yl1Var.d();
+        if (d == 0) {
+            gseVar.m(this);
+            gseVar.i.u((char) 65533);
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    gseVar.c = wue.i0;
+                    return;
+                }
+                rse rseVar = wue.a;
+                if (d == 65535) {
+                    gseVar.l(this);
+                    gseVar.c = rseVar;
+                    return;
+                }
+                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                    switch (d) {
+                        case ex7.w0 /* 60 */:
+                            break;
+                        case ex7.x0 /* 61 */:
+                            gseVar.c = wue.d0;
+                            break;
+                        case ex7.y0 /* 62 */:
+                            gseVar.k();
+                            gseVar.c = rseVar;
+                            break;
+                        default:
+                            gseVar.i.u(d);
+                            break;
+                    }
+                    return;
+                }
+            }
+            gseVar.m(this);
+            gseVar.i.u(d);
+            return;
+        }
+        gseVar.c = wue.c0;
     }
 }

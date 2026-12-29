@@ -1,34 +1,37 @@
 // default package
 
-import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rpf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ FutureTask c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class rpf implements jl2, SuccessContinuation, jnh, OnFailureListener {
+    public static final /* synthetic */ rpf a = new rpf();
 
-    public /* synthetic */ rpf(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = futureTask;
+    @Override // jnh
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        FutureTask futureTask = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
-                break;
-            default:
-                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
-                break;
-        }
+    @Override // jl2
+    public final long f() {
+        return System.currentTimeMillis();
+    }
+
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
+    }
+
+    @Override // com.google.android.gms.tasks.SuccessContinuation
+    public final Task then(Object obj) {
+        Bundle bundle = (Bundle) obj;
+        int i = zz9.h;
+        return (bundle == null || !bundle.containsKey("google.messenger")) ? Tasks.forResult(bundle) : Tasks.forResult(null);
     }
 }

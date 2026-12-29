@@ -1,53 +1,24 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.graphics.RectF;
-import android.os.Build;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class b19 implements u65, d65 {
-    public final kn0 a;
+public final class b19 extends gva {
+    public final /* synthetic */ ProfileActivity T0;
 
-    public b19(kn0 kn0Var) {
-        this.a = kn0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b19(ProfileActivity profileActivity, Context context, ule uleVar) {
+        super(context, uleVar);
+        this.T0 = profileActivity;
     }
 
-    @Override // d65
-    public final int a() {
-        return ((d65) b()).a();
-    }
-
-    public final u65 b() {
-        t65 f = c65.f();
-        boolean z = f.a;
-        kn0 kn0Var = this.a;
-        return !z ? kn0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? kn0Var.b : kn0Var.a;
-    }
-
-    @Override // d65
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((d65) b()).d(f, f2, i, canvas, rectF);
-    }
-
-    @Override // d65
-    public final int e() {
-        return ((d65) b()).e();
-    }
-
-    @Override // d65
-    public final int f() {
-        return ((d65) b()).f();
-    }
-
-    @Override // d65
-    public final boolean h() {
-        u65 b = b();
-        return (b instanceof d65) && ((d65) b).h();
-    }
-
-    @Override // u65
-    public final void n(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().n(f, f2, f3, f4, canvas);
+    @Override // gva, lc4
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
+        super.G(i, f, f2, mc4Var);
+        RectF rectF = ProfileActivity.o7;
+        this.T0.p4();
     }
 }

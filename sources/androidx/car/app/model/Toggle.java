@@ -2,12 +2,12 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class Toggle {
     private final boolean mIsChecked;
     private final boolean mIsEnabled;
-    private final m08 mOnCheckedChangeDelegate;
+    private final d28 mOnCheckedChangeDelegate;
 
     private Toggle() {
         this.mOnCheckedChangeDelegate = null;
@@ -26,10 +26,10 @@ public final class Toggle {
         return this.mIsChecked == toggle.mIsChecked && this.mIsEnabled == toggle.mIsEnabled;
     }
 
-    public m08 getOnCheckedChangeDelegate() {
-        m08 m08Var = this.mOnCheckedChangeDelegate;
-        Objects.requireNonNull(m08Var);
-        return m08Var;
+    public d28 getOnCheckedChangeDelegate() {
+        d28 d28Var = this.mOnCheckedChangeDelegate;
+        Objects.requireNonNull(d28Var);
+        return d28Var;
     }
 
     public int hashCode() {
@@ -48,7 +48,7 @@ public final class Toggle {
         return "[ isChecked: " + this.mIsChecked + ", isEnabled: " + this.mIsEnabled + "]";
     }
 
-    public Toggle(poe poeVar) {
+    public Toggle(qre qreVar) {
         throw null;
     }
 }

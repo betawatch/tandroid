@@ -1,39 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public abstract class y9c extends TLObject {
-    public static y9c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        y9c y9cVar;
-        switch (i) {
-            case -1715350371:
-                y9cVar = new dac();
-                break;
-            case -1222740358:
-                y9cVar = new eac();
-                break;
-            case -952869270:
-                y9cVar = new aac();
-                break;
-            case -146520221:
-                z9c z9cVar = new z9c();
-                z9cVar.value = new ArrayList<>();
-                y9cVar = z9cVar;
-                break;
-            case 736157604:
-                y9cVar = new cac();
-                break;
-            case 1064139624:
-                y9cVar = new bac();
-                break;
-            default:
-                y9cVar = null;
-                break;
-        }
-        return (y9c) TLObject.TLdeserialize("JSONValue", y9cVar, inputSerializedData, i, z);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class y9c extends w9c {
+    public String slug;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "inputSavedStarGiftSlug";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.slug = inputSerializedData.readString(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(545636920);
+        outputSerializedData.writeString(this.slug);
     }
 }

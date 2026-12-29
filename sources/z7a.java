@@ -1,36 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z7a implements re, oe9 {
-    public final /* synthetic */ v9a a;
+public final class z7a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SecretMediaViewer b;
 
-    public /* synthetic */ z7a(v9a v9aVar) {
-        this.a = v9aVar;
+    public /* synthetic */ z7a(SecretMediaViewer secretMediaViewer, byte b) {
+        this.a = b;
+        this.b = secretMediaViewer;
     }
 
-    @Override // oe9
-    public final void c() {
-        this.a.k();
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        v9a v9aVar = this.a;
-        int i2 = v9aVar.c0;
-        ConnectionsManager.getInstance(i2).sendRequest(new ujd(), null);
-        sy6 e0 = sy6.e0(i2);
-        ArrayList[] arrayListArr = e0.I0;
-        ArrayList arrayList = arrayListArr[0];
-        if (arrayList != null) {
-            arrayList.clear();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        SecretMediaViewer secretMediaViewer = this.b;
+        switch (b) {
+            case 0:
+                Runnable runnable = secretMediaViewer.q0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.q0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                AnimatorSet animatorSet = secretMediaViewer.K;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.J.setVisibility(8);
+                    secretMediaViewer.K = null;
+                    secretMediaViewer.c0.scrollTo(0, 0);
+                    break;
+                }
+                break;
+            case 2:
+                Runnable runnable2 = secretMediaViewer.q0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.q0 = null;
+                    break;
+                }
+                break;
+            default:
+                secretMediaViewer.M0 = null;
+                secretMediaViewer.e.invalidate();
+                break;
         }
-        e0.H0[0] = 0;
-        e0.getMessagesStorage().a.b(new fy6(e0, (byte) 8));
-        ArrayList arrayList2 = arrayListArr[0];
-        v9aVar.A(false, true, true);
     }
 }

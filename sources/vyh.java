@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vyh implements mz7 {
-    public static final vyh a = new vyh();
+public final class vyh {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final mni e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
-    }
-
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ vyh(odf odfVar) {
+        this.a = odfVar.a;
+        this.b = (String) odfVar.b;
+        this.c = (String) odfVar.c;
+        this.d = (String) odfVar.d;
+        this.e = (mni) odfVar.e;
+        this.f = (String) odfVar.f;
+        this.g = (Boolean) odfVar.g;
+        this.h = (Boolean) odfVar.h;
+        this.i = (Boolean) odfVar.i;
+        this.j = (Integer) odfVar.j;
+        this.k = (Integer) odfVar.k;
     }
 }

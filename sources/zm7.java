@@ -1,22 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class zm7 extends Exception {
-    public final byte a;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zm7(String str, Throwable th) {
-        super(str, th);
-        dvh.g(str, "Provided message must not be empty.");
-        this.a = (byte) 13;
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class zm7 {
+    public final long a;
+    public final iic b;
+    public final iic c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public zm7(String str, int i) {
-        super(str);
-        dvh.g(str, "Provided message must not be empty.");
-        this.a = i;
+    public zm7(long j, TLRPC.Message message, TLRPC.Message message2) {
+        this.a = dc7.Y1(j, message2);
+        this.b = message.reactions;
+        this.c = message2.reactions;
     }
 }

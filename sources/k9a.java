@@ -1,26 +1,54 @@
 // default package
 
-import android.content.Context;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class k9a extends tab {
-    public final /* synthetic */ n8a K3;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class k9a extends qt2 implements mw7 {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater e = AtomicIntegerFieldUpdater.newUpdater(k9a.class, "cleanedAndPointers$volatile");
+    public static final /* synthetic */ long f = ny.a.objectFieldOffset(k9a.class.getDeclaredField("cleanedAndPointers$volatile"));
+    private volatile /* synthetic */ int cleanedAndPointers$volatile;
+    public final long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k9a(n8a n8aVar, Context context, int i, wie wieVar) {
-        super(i, wieVar, context);
-        this.K3 = n8aVar;
+    public k9a(long j, k9a k9aVar, int i) {
+        super(k9aVar);
+        this.d = j;
+        this.cleanedAndPointers$volatile = i << 16;
     }
 
-    @Override // tab
-    public final boolean K1() {
-        return crh.e(16388) || this.K3.J.d0 == 4;
+    @Override // qt2
+    public final boolean d() {
+        return ny.a.getIntVolatile(this, f) == g() && c() != null;
     }
 
-    @Override // tab
-    public final void Q1(int i) {
-        super.Q1(i);
-        this.K3.d(false);
+    public final boolean f() {
+        return e.addAndGet(this, -65536) == g() && c() != null;
+    }
+
+    public abstract int g();
+
+    public abstract void h(int i, jz2 jz2Var);
+
+    public final void i() {
+        if (e.incrementAndGet(this) == g()) {
+            e();
+        }
+    }
+
+    public final boolean j() {
+        while (true) {
+            Unsafe unsafe = ny.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile == this.g() && this.c() != null) {
+                return false;
+            }
+            k9a k9aVar = this;
+            if (unsafe.compareAndSwapInt(k9aVar, j, intVolatile, intVolatile + 65536)) {
+                return true;
+            }
+            this = k9aVar;
+        }
     }
 }

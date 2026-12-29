@@ -1,43 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
 
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class tk2 {
-    public static final mp j = new mp("ClearcutLogger.API", new ry5(10), new kp());
-    public final Context a;
-    public final String b;
-    public final int c;
-    public final String d;
-    public final int e;
-    public final j9h f;
-    public final hf4 g;
-    public final k1i h;
-    public final p9i i;
+public final class tk2 extends c4 {
+    public static final Parcelable.Creator<tk2> CREATOR = new y41((byte) 9);
+    public final boolean a;
 
-    public tk2(Context context) {
-        hf4 hf4Var = new hf4(context, j, null, new kl2((byte) 14));
-        k1i k1iVar = k1i.c;
-        p9i p9iVar = new p9i(context);
-        this.e = -1;
-        j9h j9hVar = j9h.b;
-        this.f = j9hVar;
-        this.a = context;
-        this.b = context.getPackageName();
-        int i = 0;
-        try {
-            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.wtf("ClearcutLogger", "This can't happen.", e);
-        }
-        this.c = i;
-        this.e = -1;
-        this.d = "VISION";
-        this.g = hf4Var;
-        this.h = k1iVar;
-        this.f = j9hVar;
-        this.i = p9iVar;
+    public tk2(boolean z) {
+        this.a = z;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

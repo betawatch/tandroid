@@ -13,9 +13,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class i40 extends jf9 {
+public final class i40 extends bh9 {
     public final Activity c;
     public ArrayList d = new ArrayList();
     public String e;
@@ -28,9 +28,9 @@ public final class i40 extends jf9 {
         this.c = activity;
     }
 
-    @Override // jf9
-    public final boolean D(kg9 kg9Var) {
-        return (this.n.n2 && kg9Var.b() == 0) ? false : true;
+    @Override // bh9
+    public final boolean D(ci9 ci9Var) {
+        return (this.n.n2 && ci9Var.b() == 0) ? false : true;
     }
 
     public final void E(String str) {
@@ -43,14 +43,14 @@ public final class i40 extends jf9 {
             this.d.clear();
             f();
         } else {
-            is3 is3Var = Utilities.g;
+            js3 js3Var = Utilities.g;
             g40 g40Var = new g40(this, str, (byte) 0);
             this.f = g40Var;
-            is3Var.c(g40Var, 300L);
+            js3Var.c(g40Var, 300L);
         }
     }
 
-    @Override // of9
+    @Override // gh9
     public final int b() {
         int size;
         j40 j40Var = this.n;
@@ -66,12 +66,12 @@ public final class i40 extends jf9 {
         return size + (z ? 1 : 0);
     }
 
-    @Override // of9
+    @Override // gh9
     public final int d(int i) {
         return (this.n.n2 && i == 0) ? 1 : 0;
     }
 
-    @Override // of9
+    @Override // gh9
     public final void f() {
         super.f();
         j40 j40Var = this.n;
@@ -104,7 +104,7 @@ public final class i40 extends jf9 {
                                 break;
                         }
                     }
-                }).setDuration(420L).setInterpolator(h63.h).start();
+                }).setDuration(420L).setInterpolator(i63.h).start();
             } else {
                 r30Var.animate().translationY(nm.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: f40
                     public final /* synthetic */ i40 b;
@@ -126,17 +126,17 @@ public final class i40 extends jf9 {
                                 break;
                         }
                     }
-                }).setDuration(420L).setInterpolator(h63.h).withEndAction(new qz(this, (byte) 7)).start();
+                }).setDuration(420L).setInterpolator(i63.h).withEndAction(new qz(this, (byte) 7)).start();
             }
         }
         int size = j40Var.p2.size();
         m30 m30Var = j40Var.w1;
         if (size > 1) {
-            cke.h(aje.Aj, j40Var.K0, m30Var);
+            ane.h(yle.Aj, j40Var.K0, m30Var);
             view.setVisibility(0);
             r30Var.setPadding(0, r30Var.getPaddingTop(), 0, nm.M(231.0f));
         } else {
-            cke.h(aje.Aj, j40Var.K0, m30Var);
+            ane.h(yle.Aj, j40Var.K0, m30Var);
             view.setVisibility(0);
             r30Var.setPadding(0, r30Var.getPaddingTop(), 0, 0);
         }
@@ -164,12 +164,12 @@ public final class i40 extends jf9 {
     
         if ((r11 + 1) < r0.p2.size()) goto L24;
      */
-    @Override // of9
+    @Override // gh9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(kg9 kg9Var, int i) {
-        xa7 xa7Var;
+    public final void t(ci9 ci9Var, int i) {
+        dc7 dc7Var;
         boolean z;
         j40 j40Var = this.n;
         if (j40Var.n2) {
@@ -179,26 +179,26 @@ public final class i40 extends jf9 {
                 i--;
             }
         }
-        k40 k40Var = (k40) kg9Var.a;
+        k40 k40Var = (k40) ci9Var.a;
         byte b = 1;
         if (j40Var.o1) {
-            xa7Var = (xa7) this.d.get(i);
-        } else if (j40Var.o2 == null ? !fna.K0 : fna.K0) {
+            dc7Var = (dc7) this.d.get(i);
+        } else if (j40Var.o2 == null ? !apa.K0 : apa.K0) {
             ArrayList arrayList = j40Var.p2;
-            xa7Var = (xa7) arrayList.get((arrayList.size() - i) - 1);
+            dc7Var = (dc7) arrayList.get((arrayList.size() - i) - 1);
         } else {
-            xa7Var = (xa7) j40Var.p2.get(i);
+            dc7Var = (dc7) j40Var.p2.get(i);
         }
-        if (xa7Var != null) {
-            xa7Var.Z5(this.e, true);
+        if (dc7Var != null) {
+            dc7Var.a6(this.e, true);
         }
         f8 f8Var = j40Var.E0() ? new f8(this, k40Var, b) : null;
-        cke.h(aje.b5, j40Var.K0, k40Var);
+        ane.h(yle.b5, j40Var.K0, k40Var);
         boolean E0 = j40Var.E0();
-        b0 b0Var = (j40Var.E0() || j40Var.r2 || xa7Var.j1() <= 0) ? null : new b0(this, k40Var, xa7Var, (byte) 10);
+        b0 b0Var = (j40Var.E0() || j40Var.r2 || dc7Var.j1() <= 0) ? null : new b0(this, k40Var, dc7Var, (byte) 10);
         RadialProgress2 radialProgress2 = k40Var.L;
         ImageView imageView = k40Var.w;
-        k40Var.x = xa7Var;
+        k40Var.x = dc7Var;
         if (k40Var.y != z) {
             k40Var.invalidate();
         }
@@ -207,12 +207,12 @@ public final class i40 extends jf9 {
         imageView.setVisibility((E0 || b0Var != null) ? 0 : 8);
         imageView.setOnClickListener(b0Var);
         imageView.setOnTouchListener(f8Var);
-        TLRPC.Document I0 = xa7Var.I0();
-        TLRPC.PhotoSize y = I0 != null ? og4.y(I0.thumbs, 90, false, null, false) : null;
+        TLRPC.Document I0 = dc7Var.I0();
+        TLRPC.PhotoSize y = I0 != null ? pg4.y(I0.thumbs, 90, false, null, false) : null;
         if ((y instanceof TLRPC.TL_photoSize) || (y instanceof TLRPC.TL_photoSizeProgressive)) {
-            radialProgress2.h(y, I0, xa7Var);
+            radialProgress2.h(y, I0, dc7Var);
         } else {
-            String v0 = xa7Var.v0(true);
+            String v0 = dc7Var.v0(true);
             if (TextUtils.isEmpty(v0)) {
                 radialProgress2.h(null, null, null);
             } else {
@@ -223,14 +223,14 @@ public final class i40 extends jf9 {
         k40Var.b(false, false);
     }
 
-    @Override // of9
-    public final kg9 x(ViewGroup viewGroup, int i) {
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
         Activity activity = this.c;
         if (i != 1) {
-            return new ue9(new k40(MediaController.x().G0 == null ? 0 : 1, this.n.K0, activity));
+            return new mg9(new k40(MediaController.x().G0 == null ? 0 : 1, this.n.K0, activity));
         }
-        g82 g82Var = new g82(activity, (byte) 3);
-        g82Var.setTag(-33024);
-        return new ue9(g82Var);
+        h82 h82Var = new h82(activity, (byte) 3);
+        h82Var.setTag(-33024);
+        return new mg9(h82Var);
     }
 }

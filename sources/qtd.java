@@ -5,32 +5,24 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class qtd extends TLMethod {
-    private int flags;
-    public String referer;
-    public String username;
+    public y4c channel;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (l7d) TLObject.TLdeserialize("contacts.resolvedPeer", 2131196633 != i ? null : new l7d(), inputSerializedData, i, z);
+        return (jdd) TLObject.TLdeserialize("messages.chatFull", -438840932 != i ? null : new jdd(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.resolveUsername";
+        return "channels.getFullChannel";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1918565308);
-        int flag = TLObject.setFlag(this.flags, 1, this.referer != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.username);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.referer);
-        }
+        outputSerializedData.writeInt32(141781513);
+        this.channel.serializeToStream(outputSerializedData);
     }
 }

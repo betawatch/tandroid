@@ -1,8 +1,23 @@
 // default package
 
-import android.os.Binder;
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class y43 extends Binder {
+public final class y43 extends n43 {
+    public final Context e;
+    public d43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final m33 i;
+
+    public y43(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new m33(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    }
 }

@@ -1,30 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class nl4 {
-    public long a;
-    public int b;
+public final class nl4 extends View implements rle {
+    public final uo a;
+    public in0 b;
+    public String c;
 
-    public nl4(int i, long j) {
-        this.a = j;
-        this.b = i;
+    public nl4(Activity activity) {
+        super(activity);
+        uo uoVar = new uo(true, false, false);
+        this.a = uoVar;
+        uoVar.u(-1);
+        uoVar.b = 17;
+        uoVar.x(nm.o());
+        uoVar.w(nm.M(14.0f));
+        uoVar.setCallback(this);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        uo uoVar = this.a;
+        int O = (int) (nm.O(30.0f) + uoVar.c());
+        int width = (getWidth() - O) / 2;
+        int i = O + width;
+        in0 in0Var = this.b;
+        if (in0Var != null) {
+            in0Var.setBounds(width, 0, i, getHeight());
+            this.b.draw(canvas);
         }
-        if (obj != null && nl4.class == obj.getClass()) {
-            nl4 nl4Var = (nl4) obj;
-            if (this.a == nl4Var.a && this.b == nl4Var.b) {
-                return true;
-            }
-        }
-        return false;
+        uoVar.draw(canvas);
     }
 
-    public final int hashCode() {
-        return this.b;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setBounds(0, 0, i, i2);
+    }
+
+    @Override // rle
+    public final void updateColors() {
+        in0 in0Var = this.b;
+        if (in0Var != null) {
+            in0Var.updateColors();
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return super.verifyDrawable(drawable) || drawable == this.a;
+    }
+
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

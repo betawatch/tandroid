@@ -1,51 +1,72 @@
 // default package
 
-import java.io.Serializable;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ck1 {
+    public final int a;
+    public final int b;
+    public final float[] c;
+    public final boolean d;
+    public final boolean e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ck1 implements isa, re, b8f {
-    public final /* synthetic */ yk1 a;
-
-    public /* synthetic */ ck1(yk1 yk1Var) {
-        this.a = yk1Var;
-    }
-
-    @Override // isa
-    public final int b() {
-        return this.a.U0;
-    }
-
-    @Override // b8f
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        yk1 yk1Var = this.a;
-        dk1 dk1Var = yk1Var.v1;
-        int i = yk1Var.r0;
-        long j = yk1Var.s0;
-        int i2 = ((d3f) obj).d;
-        if (i2 != 1) {
-            if (i2 == 4) {
-                yk1Var.p0.presentFragment(new ai1(j));
-            }
-        } else {
-            if (yk1Var.u0 >= gj7.w1(i).r4.j2.f()) {
-                yk1Var.m1 = !yk1Var.m1;
-                nm.r(dk1Var);
-                nm.i3(dk1Var, 1000L);
-                yk1Var.a1.j3.O(true);
-                return;
-            }
-            if (yk1Var.t0 != null) {
-                gb6 gb6Var = new gb6(30, yk1Var.r0, yk1Var.q0, yk1Var.getContext(), yk1Var.p0);
-                gb6Var.o1(j);
-                gb6Var.m1(yk1Var.t0, true);
-                gj7.w1(i).I0().b(j, yk1Var.t0, new x0(yk1Var, gb6Var, (byte) 18));
+    public ck1(int i, int i2, float[] fArr) {
+        boolean z = false;
+        wyh.e("Input channel count must be positive.", i > 0);
+        wyh.e("Output channel count must be positive.", i2 > 0);
+        wyh.e("Coefficient array length is invalid.", fArr.length == i * i2);
+        this.a = i;
+        this.b = i2;
+        for (int i3 = 0; i3 < fArr.length; i3++) {
+            if (fArr[i3] < 0.0f) {
+                ej6.j(sh4.p(i3, "Coefficient at index ", " is negative."));
+                throw null;
             }
         }
+        this.c = fArr;
+        int i4 = 0;
+        boolean z2 = true;
+        boolean z3 = true;
+        boolean z4 = true;
+        while (i4 < i) {
+            int i5 = 0;
+            while (i5 < i2) {
+                float f = this.c[(this.b * i4) + i5];
+                boolean z5 = i4 == i5;
+                if (f != 1.0f && z5) {
+                    z4 = false;
+                }
+                if (f != 0.0f) {
+                    z2 = false;
+                    if (!z5) {
+                        z3 = false;
+                    }
+                }
+                i5++;
+            }
+            i4++;
+        }
+        this.d = z2;
+        if (this.a == this.b && z3 && z4) {
+            z = true;
+        }
+        this.e = z;
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        this.a.p0.presentFragment(new q2f(6, null));
+    public static ck1 a(int i, int i2) {
+        float[] fArr;
+        if (i == i2) {
+            fArr = new float[i2 * i2];
+            for (int i3 = 0; i3 < i2; i3++) {
+                fArr[(i2 * i3) + i3] = 1.0f;
+            }
+        } else if (i == 1 && i2 == 2) {
+            fArr = new float[]{1.0f, 1.0f};
+        } else {
+            if (i != 2 || i2 != 1) {
+                throw new UnsupportedOperationException("Default channel mixing coefficients for " + i + "->" + i2 + " are not yet implemented.");
+            }
+            fArr = new float[]{0.5f, 0.5f};
+        }
+        return new ck1(i, i2, fArr);
     }
 }

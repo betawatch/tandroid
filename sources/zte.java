@@ -1,52 +1,43 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class zte extends ag9 {
-    public int a;
-    public int b;
-    public final /* synthetic */ uue c;
-
-    public zte(uue uueVar) {
-        this.c = uueVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum zte extends wue {
+    public zte() {
+        super("CommentEndBang", 49);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
-    @Override // ag9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        boolean z;
-        boolean z2;
-        uue uueVar = this.c;
-        int K0 = uueVar.J.K0();
-        if (K0 != -1) {
-            kg9 N = recyclerView.N(K0);
-            int top = N != null ? N.a.getTop() : 0;
-            int i3 = this.a;
-            if (i3 == K0) {
-                int i4 = this.b;
-                int i5 = i4 - top;
-                z = top < i4;
-                if (Math.abs(i5) <= 1) {
-                    z2 = false;
-                    if (z2) {
-                        uueVar.P0(z || !uueVar.O, true);
-                    }
-                    this.a = K0;
-                    this.b = top;
-                }
-            } else {
-                z = K0 > i3;
-            }
-            z2 = true;
-            if (z2) {
-            }
-            this.a = K0;
-            this.b = top;
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        wre wreVar = gseVar.n;
+        char d = yl1Var.d();
+        vte vteVar = wue.n0;
+        if (d == 0) {
+            gseVar.m(this);
+            StringBuilder sb = wreVar.e;
+            sb.append("--!");
+            sb.append((char) 65533);
+            gseVar.c = vteVar;
+            return;
+        }
+        if (d == '-') {
+            wreVar.e.append("--!");
+            gseVar.c = wue.o0;
+            return;
+        }
+        rse rseVar = wue.a;
+        if (d == '>') {
+            gseVar.i();
+            gseVar.c = rseVar;
+        } else if (d == 65535) {
+            gseVar.l(this);
+            gseVar.i();
+            gseVar.c = rseVar;
+        } else {
+            StringBuilder sb2 = wreVar.e;
+            sb2.append("--!");
+            sb2.append(d);
+            gseVar.c = vteVar;
         }
     }
 }

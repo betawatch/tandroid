@@ -1,35 +1,36 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class y4c extends l4c {
-    private int flags;
-    public boolean keep_original_details;
-    public f7c stargift;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public abstract class y4c extends TLObject {
+    public long access_hash;
+    public long channel_id;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputInvoiceStarGiftUpgrade";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.keep_original_details = TLObject.hasFlag(readInt32, 1);
-        this.stargift = f7c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1300335965);
-        int flag = TLObject.setFlag(this.flags, 1, this.keep_original_details);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.stargift.serializeToStream(outputSerializedData);
+    public static y4c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject d5cVar;
+        switch (i) {
+            case -1343524562:
+                d5cVar = new d5c();
+                break;
+            case -292807034:
+                d5cVar = new a5c();
+                break;
+            case -212145112:
+                d5cVar = new z4c();
+                break;
+            case 707290417:
+                d5cVar = new c5c();
+                break;
+            case 1536380829:
+                d5cVar = new b5c();
+                break;
+            default:
+                d5cVar = null;
+                break;
+        }
+        return (y4c) TLObject.TLdeserialize("InputChannel", d5cVar, inputSerializedData, i, z);
     }
 }

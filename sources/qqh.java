@@ -1,26 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class qqh {
-    public static final void a(kef kefVar, aq aqVar, v96 v96Var) {
-        AutoCloseable autoCloseable;
-        aqVar.getClass();
-        v96Var.getClass();
-        lef lefVar = kefVar.a;
-        synchronized (lefVar.a) {
-            autoCloseable = (AutoCloseable) lefVar.b.get("androidx.lifecycle.savedstate.vm.tag");
+public final class qqh extends a8h {
+    private static final qqh zzb;
+    private int zzd;
+    private int zzf;
+    private aph zzi;
+    private boolean zzj;
+    private boolean zzk;
+    private String zze = "";
+    private u8h zzg = f8h.e;
+    private y8h zzh = kgh.e;
+
+    static {
+        qqh qqhVar = new qqh();
+        zzb = qqhVar;
+        a8h.k(qqh.class, qqhVar);
+    }
+
+    @Override // a8h
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        u1a u1aVar = (u1a) autoCloseable;
-        if (u1aVar == null || u1aVar.c) {
-            return;
+        if (i2 == 2) {
+            return new qgh(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", wwg.f, "zzg", wwg.e, "zzh", evh.class, "zzi", "zzj", "zzk"});
         }
-        u1aVar.a(aqVar, v96Var);
-        u96 u96Var = ((fa6) v96Var).b;
-        if (u96Var == u96.b || u96Var.compareTo(u96.d) >= 0) {
-            aqVar.g();
-        } else {
-            v96Var.a(new se3(v96Var, aqVar, (byte) 1));
+        if (i2 == 3) {
+            return new qqh();
         }
+        if (i2 == 4) {
+            return new cvg(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

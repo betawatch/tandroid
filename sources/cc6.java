@@ -1,21 +1,47 @@
 // default package
 
-import android.content.Context;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class cc6 extends z69 {
-    public final /* synthetic */ fc6 s1;
+public final /* synthetic */ class cc6 implements k8, re {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jc6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cc6(fc6 fc6Var, Context context, String str, String str2, String str3) {
-        super(context, str, str2, str3, false);
-        this.s1 = fc6Var;
+    public /* synthetic */ cc6(jc6 jc6Var, byte b) {
+        this.a = b;
+        this.b = jc6Var;
     }
 
-    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
-    public final void dismiss() {
-        super.dismiss();
-        this.s1.I = null;
+    @Override // k8
+    public final void n(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            jc6 jc6Var = this.b;
+            if (jc6Var.s.isShowing()) {
+                jc6Var.s.d(true);
+            }
+        }
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        byte b = this.a;
+        jc6 jc6Var = this.b;
+        switch (b) {
+            case 1:
+                ic6 ic6Var = jc6Var.r;
+                if (ic6Var != null) {
+                    ic6Var.e();
+                    break;
+                }
+                break;
+            default:
+                ic6 ic6Var2 = jc6Var.r;
+                if (ic6Var2 != null) {
+                    ic6Var2.m();
+                    break;
+                }
+                break;
+        }
     }
 }

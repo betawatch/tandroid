@@ -2,42 +2,58 @@
 
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class hqd extends TLMethod {
-    public h2c channel;
-    public ArrayList<Integer> id = new ArrayList<>();
-
-    public static hqd a(int i, NativeByteBuffer nativeByteBuffer) {
-        return (hqd) TLObject.TLdeserialize("channels.deleteMessages", -2067661490 != i ? null : new hqd(), (InputSerializedData) nativeByteBuffer, i, false);
-    }
+    public y5c document;
+    private int flags;
+    public String format;
+    public ArrayList<obc> settings;
+    public String slug;
+    public nbc theme;
+    public String title;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return x9d.a(inputSerializedData, i, z);
+        return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.deleteMessages";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel = h2c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.id = Vector.deserializeInt(inputSerializedData, z);
+        return "account.updateTheme";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-2067661490);
-        this.channel.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(737414348);
+        int flag = TLObject.setFlag(this.flags, 1, this.slug != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.title != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.document != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.settings != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeString(this.format);
+        this.theme.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.slug);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.document.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.settings);
+        }
     }
 }

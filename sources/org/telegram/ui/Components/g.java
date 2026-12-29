@@ -7,7 +7,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class g implements Runnable {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -25,13 +25,13 @@ public final class g implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        xa7 threadMessage;
+        dc7 threadMessage;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        yz1 yz1Var = chatActivityEnterView.R3;
-        if (yz1Var == null || chatActivityEnterView.G3 == null) {
+        zz1 zz1Var = chatActivityEnterView.R3;
+        if (zz1Var == null || chatActivityEnterView.G3 == null) {
             return;
         }
-        yz1Var.l();
+        zz1Var.l();
         ChatActivityEnterView chatActivityEnterView2 = this.a;
         chatActivityEnterView2.A4 = true;
         chatActivityEnterView2.z4 = false;
@@ -52,7 +52,7 @@ public final class g implements Runnable {
             if (z2) {
                 if (z3) {
                     this.a.g3(false);
-                    this.a.R3.h1(0, 0, 0, 0L, 0L, true);
+                    this.a.R3.i1(0, 0, 0, 0L, 0L, true);
                     ChatActivityEnterView chatActivityEnterView4 = this.a;
                     if (chatActivityEnterView4.x3) {
                         return;
@@ -69,14 +69,14 @@ public final class g implements Runnable {
                         recordCircle.L = o3 ? 1.0f : 0.5f;
                         recordCircle.M = o3;
                     }
-                    h02 h02Var = this.a.c1;
-                    if (h02Var != null) {
-                        h02Var.a = false;
-                        h02Var.d = 0L;
-                        h02Var.e = 0L;
-                        h02Var.h = 0L;
-                        h02Var.n = 0L;
-                        h02Var.b = false;
+                    i02 i02Var = this.a.c1;
+                    if (i02Var != null) {
+                        i02Var.a = false;
+                        i02Var.d = 0L;
+                        i02Var.e = 0L;
+                        i02Var.h = 0L;
+                        i02Var.n = 0L;
+                        i02Var.b = false;
                         return;
                     }
                     return;
@@ -92,7 +92,7 @@ public final class g implements Runnable {
                 strArr[0] = "android.permission.RECORD_AUDIO";
                 strArr[1] = "android.permission.CAMERA";
             }
-            this.a.G3.requestPermissions(strArr, yv7.f2);
+            this.a.G3.requestPermissions(strArr, ex7.f2);
             return;
         }
         int checkSelfPermission = activity.checkSelfPermission("android.permission.RECORD_AUDIO");
@@ -111,43 +111,43 @@ public final class g implements Runnable {
             if (recordCircle2 != null) {
                 recordCircle2.M = true;
             }
-            d02 d02Var = chatActivityEnterView6.d2;
-            if (d02Var != null) {
-                d02Var.e = false;
+            e02 e02Var = chatActivityEnterView6.d2;
+            if (e02Var != null) {
+                e02Var.e = false;
             }
             chatActivityEnterView6.d1.getParent().requestDisallowInterceptTouchEvent(true);
-            chatActivityEnterView6.F0().L(true);
+            chatActivityEnterView6.F0().N(true);
             return;
         }
-        chatActivityEnterView6.R3.a0(1);
+        chatActivityEnterView6.R3.f0(1);
         Context context = this.a.getContext();
         ChatActivityEnterView chatActivityEnterView7 = this.a;
-        Utilities.e.b(new gz1((Object) context, chatActivityEnterView7.U, chatActivityEnterView7.I3, (byte) 0));
+        Utilities.e.b(new hz1((Object) context, chatActivityEnterView7.U, chatActivityEnterView7.I3, (byte) 0));
         ChatActivityEnterView chatActivityEnterView8 = this.a;
         chatActivityEnterView8.v3 = -1.0f;
-        yz1 yz1Var2 = chatActivityEnterView8.R3;
-        TL_stories.StoryItem j0 = yz1Var2 != null ? yz1Var2.j0() : null;
+        zz1 zz1Var2 = chatActivityEnterView8.R3;
+        TL_stories.StoryItem k0 = zz1Var2 != null ? zz1Var2.k0() : null;
         MediaController x = MediaController.x();
         ChatActivityEnterView chatActivityEnterView9 = this.a;
         int i2 = chatActivityEnterView9.U;
         long j = chatActivityEnterView9.I3;
-        xa7 xa7Var = chatActivityEnterView9.L3;
+        dc7 dc7Var = chatActivityEnterView9.L3;
         threadMessage = chatActivityEnterView9.getThreadMessage();
         ChatActivityEnterView chatActivityEnterView10 = this.a;
         int i3 = chatActivityEnterView10.y3;
         yv1 yv1Var = chatActivityEnterView10.H3;
-        x.w0(i2, j, xa7Var, threadMessage, j0, i3, true, yv1Var != null ? yv1Var.h7() : null, this.a.getSendMonoForumPeerId(), this.a.getSendMessageSuggestionParams());
+        x.w0(i2, j, dc7Var, threadMessage, k0, i3, true, yv1Var != null ? yv1Var.h7() : null, this.a.getSendMonoForumPeerId(), this.a.getSendMessageSuggestionParams());
         ChatActivityEnterView chatActivityEnterView11 = this.a;
         chatActivityEnterView11.x3 = true;
         chatActivityEnterView11.K2(0, true);
-        h02 h02Var2 = this.a.c1;
-        if (h02Var2 != null) {
-            h02Var2.b(0L);
+        i02 i02Var2 = this.a.c1;
+        if (i02Var2 != null) {
+            i02Var2.b(0L);
         }
         ChatActivityEnterView chatActivityEnterView12 = this.a;
-        d02 d02Var2 = chatActivityEnterView12.d2;
-        if (d02Var2 != null) {
-            d02Var2.e = false;
+        e02 e02Var2 = chatActivityEnterView12.d2;
+        if (e02Var2 != null) {
+            e02Var2.e = false;
         }
         chatActivityEnterView12.d1.getParent().requestDisallowInterceptTouchEvent(true);
         ChatActivityEnterView.RecordCircle recordCircle3 = this.a.F2;

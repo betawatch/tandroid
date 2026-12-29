@@ -1,52 +1,50 @@
 // default package
 
-import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zj6 implements Runnable {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class zj6 extends sh9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ek6 b;
-    public final /* synthetic */ dk6 c;
+    public final /* synthetic */ lk6 b;
 
-    public /* synthetic */ zj6(ek6 ek6Var, dk6 dk6Var, byte b) {
+    public /* synthetic */ zj6(lk6 lk6Var, byte b) {
         this.a = b;
-        this.b = ek6Var;
-        this.c = dk6Var;
+        this.b = lk6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // sh9
+    public final void a(RecyclerView recyclerView, int i) {
         byte b = this.a;
-        dk6 dk6Var = this.c;
-        ek6 ek6Var = this.b;
+        lk6 lk6Var = this.b;
         switch (b) {
             case 0:
-                ArrayList arrayList = ek6Var.M;
-                arrayList.remove(dk6Var);
-                ek6Var.N.l(dk6Var.a);
-                if (arrayList.isEmpty()) {
-                    ek6.s();
+                if (i == 1 && lk6Var.x0 && lk6Var.y0) {
+                    nm.x1(lk6Var.getParentActivity().getCurrentFocus());
+                    break;
                 }
-                yv7.e().k(yv7.M4, new Object[0]);
-                break;
-            case 1:
-                ArrayList arrayList2 = ek6Var.M;
-                arrayList2.remove(dk6Var);
-                ek6Var.N.l(dk6Var.a);
-                if (arrayList2.isEmpty()) {
-                    ek6.s();
-                }
-                yv7.e().k(yv7.M4, new Object[0]);
                 break;
             default:
-                ArrayList arrayList3 = ek6Var.M;
-                arrayList3.remove(dk6Var);
-                ek6Var.N.l(dk6Var.a);
-                if (arrayList3.isEmpty()) {
-                    ek6.s();
+                boolean z = i != 0;
+                lk6Var.Q = z;
+                if (!z && lk6Var.L != null) {
+                    lk6Var.L = null;
+                    break;
                 }
-                yv7.e().k(yv7.M4, new Object[0]);
+                break;
+        }
+    }
+
+    @Override // sh9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                lk6 lk6Var = this.b;
+                lk6Var.V0(false);
+                if (lk6Var.L != null) {
+                    lk6Var.N += i2;
+                    break;
+                }
                 break;
         }
     }

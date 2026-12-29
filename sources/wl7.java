@@ -1,38 +1,34 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wl7 {
-    public long a;
-    public long b;
+public final /* synthetic */ class wl7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cn7 b;
+    public final /* synthetic */ yxb c;
 
-    public static wl7 a(long j, long j2) {
-        wl7 wl7Var = new wl7();
-        wl7Var.a = j;
-        wl7Var.b = j2;
-        return wl7Var;
+    public /* synthetic */ wl7(cn7 cn7Var, yxb yxbVar, byte b) {
+        this.a = b;
+        this.b = cn7Var;
+        this.c = yxbVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yxb yxbVar = this.c;
+        cn7 cn7Var = this.b;
+        switch (b) {
+            case 0:
+                ex7 notificationCenter = cn7Var.getNotificationCenter();
+                Boolean bool = Boolean.FALSE;
+                notificationCenter.k(33, yxbVar, 0, bool, bool);
+                break;
+            default:
+                ex7 notificationCenter2 = cn7Var.getNotificationCenter();
+                Boolean bool2 = Boolean.FALSE;
+                notificationCenter2.k(33, yxbVar, 0, bool2, bool2);
+                break;
         }
-        if (obj != null && wl7.class == obj.getClass()) {
-            wl7 wl7Var = (wl7) obj;
-            if (this.a == wl7Var.a && this.b == wl7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

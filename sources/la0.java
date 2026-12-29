@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class la0 extends z03 {
+public final class la0 extends a13 {
     public final String a;
     public final byte[] b;
 
@@ -17,16 +17,16 @@ public final class la0 extends z03 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof z03)) {
+        if (!(obj instanceof a13)) {
             return false;
         }
-        z03 z03Var = (z03) obj;
-        la0 la0Var = (la0) z03Var;
+        a13 a13Var = (a13) obj;
+        la0 la0Var = (la0) a13Var;
         if (!this.a.equals(la0Var.a)) {
             return false;
         }
-        if (z03Var instanceof la0) {
-            la0Var = (la0) z03Var;
+        if (a13Var instanceof la0) {
+            la0Var = (la0) a13Var;
         }
         return Arrays.equals(this.b, la0Var.b);
     }

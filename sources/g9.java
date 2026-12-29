@@ -5,18 +5,18 @@ import android.view.View;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public abstract class g9 {
     public boolean a;
     public Object b;
 
-    public g9(Context context, x73 x73Var, boolean z) {
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, z ? 1 : 0, x73Var, context);
+    public g9(Context context, y73 y73Var, boolean z) {
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, z ? 1 : 0, y73Var, context);
         actionBarPopupWindow$ActionBarPopupWindowLayout.setAnimationEnabled(false);
         byte b = 4;
         actionBarPopupWindow$ActionBarPopupWindowLayout.setOnTouchListener(new b7(this, b));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new zn2(this, (byte) 13));
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setDispatchKeyEventListener(new ao2(this, (byte) 13));
         actionBarPopupWindow$ActionBarPopupWindowLayout.setShownFromBottom(false);
         k(actionBarPopupWindow$ActionBarPopupWindowLayout);
         m8 m8Var = new m8(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
@@ -45,9 +45,9 @@ public abstract class g9 {
 
     public abstract View c();
 
-    public abstract j87 d();
+    public abstract p97 d();
 
-    public abstract xnb e();
+    public abstract fqb e();
 
     public abstract CharSequence f();
 

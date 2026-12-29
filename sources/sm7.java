@@ -1,354 +1,215 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.webrtc.MediaStreamTrack;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class sm7 {
-    public static final ArrayList a = new ArrayList();
-    public static final Pattern b = Pattern.compile("^mp4a\\.([a-zA-Z0-9]{2})(?:\\.([0-9]{1,2}))?$");
+public final /* synthetic */ class sm7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object s;
 
-    public static boolean a(String str, String str2) {
-        b99 f;
-        int a2;
-        if (str == null) {
-            return false;
-        }
-        switch (str) {
-            case "audio/mp4a-latm":
-                if (str2 != null && (f = f(str2)) != null && (a2 = f.a()) != 0 && a2 != 16) {
-                }
-                break;
-        }
-        return false;
+    public /* synthetic */ sm7(cn7 cn7Var, long j, boolean z, String str, long j2, int i, String str2, String str3, String str4) {
+        this.f = cn7Var;
+        this.c = j;
+        this.b = z;
+        this.h = str;
+        this.e = j2;
+        this.d = i;
+        this.n = str2;
+        this.r = str3;
+        this.s = str4;
     }
 
-    public static String b(String str, String str2) {
-        if (str != null && str2 != null) {
-            String[] j0 = t7f.j0(str);
-            StringBuilder sb = new StringBuilder();
-            for (String str3 : j0) {
-                if (str2.equals(d(str3))) {
-                    if (sb.length() > 0) {
-                        sb.append(",");
+    /* JADX WARN: Removed duplicated region for block: B:36:0x014a  */
+    /* JADX WARN: Removed duplicated region for block: B:38:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0152  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int intValue;
+        Throwable th;
+        switch (this.a) {
+            case 0:
+                cn7 cn7Var = (cn7) this.f;
+                long j = this.c;
+                boolean z = this.b;
+                String str = (String) this.h;
+                long j2 = this.e;
+                int i = this.d;
+                String str2 = (String) this.n;
+                String str3 = (String) this.r;
+                String str4 = (String) this.s;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    if (j == 0) {
+                        try {
+                            SQLiteDatabase sQLiteDatabase = cn7Var.b;
+                            Locale locale = Locale.ENGLISH;
+                            SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("UPDATE dialogs SET " + str3 + " = ? WHERE did = ?");
+                            try {
+                                executeFast.bindInteger(1, Math.max(i, 0));
+                                executeFast.bindLong(2, j2);
+                                executeFast.step();
+                                executeFast.dispose();
+                                if (i == 0) {
+                                    SQLitePreparedStatement executeFast2 = cn7Var.b.executeFast("UPDATE " + str4 + " SET state = 0 WHERE dialog_id = ?");
+                                    try {
+                                        executeFast2.bindLong(1, j2);
+                                        executeFast2.step();
+                                        executeFast2.dispose();
+                                    } catch (SQLiteException e) {
+                                        e = e;
+                                        sQLitePreparedStatement = executeFast2;
+                                        e.printStackTrace();
+                                        if (sQLitePreparedStatement != null) {
+                                            sQLitePreparedStatement.dispose();
+                                        }
+                                        return;
+                                    } catch (Throwable th2) {
+                                        th = th2;
+                                        sQLitePreparedStatement = executeFast2;
+                                        if (sQLitePreparedStatement != null) {
+                                            sQLitePreparedStatement.dispose();
+                                        }
+                                        throw th;
+                                    }
+                                }
+                            } catch (SQLiteException e2) {
+                                e = e2;
+                                sQLitePreparedStatement = executeFast;
+                            } catch (Throwable th3) {
+                                th = th3;
+                                sQLitePreparedStatement = executeFast;
+                            }
+                        } catch (SQLiteException e3) {
+                            e = e3;
+                        }
+                        return;
                     }
-                    sb.append(str3);
+                    if (z) {
+                        try {
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = cn7Var.b;
+                                Locale locale2 = Locale.ENGLISH;
+                                SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT " + str + " FROM topics WHERE did = " + j2 + " AND topic_id = " + j, new Object[0]);
+                                intValue = queryFinalized.next() ? queryFinalized.intValue(0) : 0;
+                                queryFinalized.dispose();
+                            } catch (SQLiteException e4) {
+                                e = e4;
+                                e.printStackTrace();
+                                if (sQLitePreparedStatement == null) {
+                                    sQLitePreparedStatement.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        } catch (Throwable th4) {
+                            th = th4;
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            throw th;
+                        }
+                    } else {
+                        intValue = 0;
+                    }
+                    SQLiteDatabase sQLiteDatabase3 = cn7Var.b;
+                    Locale locale3 = Locale.ENGLISH;
+                    SQLitePreparedStatement executeFast3 = sQLiteDatabase3.executeFast("UPDATE topics SET " + str + " = ? WHERE did = ? AND topic_id = ?");
+                    try {
+                        executeFast3.bindInteger(1, Math.max(intValue + i, 0));
+                        executeFast3.bindLong(2, j2);
+                        executeFast3.bindLong(3, j);
+                        executeFast3.step();
+                        executeFast3.dispose();
+                        if (i != 0) {
+                            return;
+                        }
+                        SQLitePreparedStatement executeFast4 = cn7Var.b.executeFast("UPDATE " + str2 + " SET state = 0 WHERE dialog_id = ? AND topic_id = ? ");
+                        try {
+                            executeFast4.bindLong(1, j2);
+                            executeFast4.bindLong(2, j);
+                            executeFast4.step();
+                            executeFast4.dispose();
+                            return;
+                        } catch (SQLiteException e5) {
+                            e = e5;
+                            sQLitePreparedStatement = executeFast4;
+                            e.printStackTrace();
+                            if (sQLitePreparedStatement == null) {
+                            }
+                        } catch (Throwable th5) {
+                            th = th5;
+                            sQLitePreparedStatement = executeFast4;
+                            if (sQLitePreparedStatement != null) {
+                            }
+                            throw th;
+                        }
+                    } catch (SQLiteException e6) {
+                        e = e6;
+                        sQLitePreparedStatement = executeFast3;
+                    } catch (Throwable th6) {
+                        th = th6;
+                        sQLitePreparedStatement = executeFast3;
+                    }
+                } catch (Throwable th7) {
+                    th = th7;
                 }
-            }
-            if (sb.length() > 0) {
-                return sb.toString();
-            }
-        }
-        return null;
-    }
-
-    public static int c(String str, String str2) {
-        b99 f;
-        str.getClass();
-        switch (str) {
-            case "audio/eac3-joc":
-                return 18;
-            case "audio/vnd.dts.hd;profile=lbr":
-                return 8;
-            case "audio/vnd.dts":
-                return 7;
-            case "audio/mp4a-latm":
-                if (str2 == null || (f = f(str2)) == null) {
-                    return 0;
-                }
-                return f.a();
-            case "audio/ac3":
-                return 5;
-            case "audio/ac4":
-                return 17;
-            case "audio/dsd":
-                return 31;
-            case "audio/vnd.dts.uhd;profile=p2":
-                return 30;
-            case "audio/eac3":
-                return 6;
-            case "audio/mpeg":
-                return 9;
-            case "audio/opus":
-                return 20;
-            case "audio/vnd.dts.hd":
-                return 8;
-            case "audio/true-hd":
-                return 14;
             default:
-                return 0;
-        }
-    }
-
-    public static String d(String str) {
-        b99 f;
-        String str2 = null;
-        if (str != null) {
-            String c = iqg.c(str.trim());
-            if (c.startsWith("avc1") || c.startsWith("avc3")) {
-                return "video/avc";
-            }
-            if (c.startsWith("hev1") || c.startsWith("hvc1")) {
-                return "video/hevc";
-            }
-            if (c.startsWith("vvc1") || c.startsWith("vvi1")) {
-                return "video/vvc";
-            }
-            if (c.startsWith("dvav") || c.startsWith("dva1") || c.startsWith("dvhe") || c.startsWith("dvh1") || c.startsWith("dav1")) {
-                return "video/dolby-vision";
-            }
-            if (c.startsWith("av01")) {
-                return "video/av01";
-            }
-            if (c.startsWith("vp9") || c.startsWith("vp09")) {
-                return "video/x-vnd.on2.vp9";
-            }
-            if (c.startsWith("vp8") || c.startsWith("vp08")) {
-                return "video/x-vnd.on2.vp8";
-            }
-            if (c.startsWith("mp4a")) {
-                if (c.startsWith("mp4a.") && (f = f(c)) != null) {
-                    str2 = e(f.b);
-                }
-                return str2 == null ? "audio/mp4a-latm" : str2;
-            }
-            if (c.startsWith("mha1")) {
-                return "audio/mha1";
-            }
-            if (c.startsWith("mhm1")) {
-                return "audio/mhm1";
-            }
-            if (c.startsWith("ac-3") || c.startsWith("dac3")) {
-                return "audio/ac3";
-            }
-            if (c.startsWith("ec-3") || c.startsWith("dec3")) {
-                return "audio/eac3";
-            }
-            if (c.startsWith("ec+3")) {
-                return "audio/eac3-joc";
-            }
-            if (c.startsWith("ac-4") || c.startsWith("dac4")) {
-                return "audio/ac4";
-            }
-            if (c.startsWith("dtsc")) {
-                return "audio/vnd.dts";
-            }
-            if (c.startsWith("dtse")) {
-                return "audio/vnd.dts.hd;profile=lbr";
-            }
-            if (c.startsWith("dtsh") || c.startsWith("dtsl")) {
-                return "audio/vnd.dts.hd";
-            }
-            if (c.startsWith("dtsx")) {
-                return "audio/vnd.dts.uhd;profile=p2";
-            }
-            if (c.startsWith("opus")) {
-                return "audio/opus";
-            }
-            if (c.startsWith("vorbis")) {
-                return "audio/vorbis";
-            }
-            if (c.startsWith("flac")) {
-                return "audio/flac";
-            }
-            if (c.startsWith("stpp")) {
-                return "application/ttml+xml";
-            }
-            if (c.startsWith("wvtt")) {
-                return "text/vtt";
-            }
-            if (c.contains("cea708")) {
-                return "application/cea-708";
-            }
-            if (c.contains("eia608") || c.contains("cea608")) {
-                return "application/cea-608";
-            }
-            ArrayList arrayList = a;
-            if (arrayList.size() > 0) {
-                arrayList.get(0).getClass();
-                wte.g();
-                return null;
-            }
-        }
-        return null;
-    }
-
-    public static String e(int i) {
-        if (i == 32) {
-            return "video/mp4v-es";
-        }
-        if (i == 33) {
-            return "video/avc";
-        }
-        if (i == 35) {
-            return "video/hevc";
-        }
-        if (i == 64) {
-            return "audio/mp4a-latm";
-        }
-        if (i == 163) {
-            return "video/wvc1";
-        }
-        if (i == 177) {
-            return "video/x-vnd.on2.vp9";
-        }
-        if (i == 221) {
-            return "audio/vorbis";
-        }
-        if (i == 165) {
-            return "audio/ac3";
-        }
-        if (i == 166) {
-            return "audio/eac3";
-        }
-        switch (i) {
-            case 96:
-            case yv7.h1 /* 97 */:
-            case yv7.i1 /* 98 */:
-            case yv7.j1 /* 99 */:
-            case yv7.k1 /* 100 */:
-            case 101:
-                return "video/mpeg2";
-            case yv7.m1 /* 102 */:
-            case yv7.n1 /* 103 */:
-            case yv7.o1 /* 104 */:
-                return "audio/mp4a-latm";
-            case yv7.p1 /* 105 */:
-            case yv7.r1 /* 107 */:
-                return "audio/mpeg";
-            case yv7.q1 /* 106 */:
-                return "video/mpeg";
-            case yv7.s1 /* 108 */:
-                return "image/jpeg";
-            default:
-                switch (i) {
-                    case yv7.y2 /* 169 */:
-                    case yv7.B2 /* 172 */:
-                        return "audio/vnd.dts";
-                    case yv7.z2 /* 170 */:
-                    case yv7.A2 /* 171 */:
-                        return "audio/vnd.dts.hd";
-                    case yv7.C2 /* 173 */:
-                        return "audio/opus";
-                    case yv7.D2 /* 174 */:
-                        return "audio/ac4";
-                    default:
-                        return null;
+                h7b h7bVar = (h7b) this.f;
+                TLObject tLObject = (TLObject) this.h;
+                Runnable runnable = (Runnable) this.n;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.r;
+                boolean z2 = this.b;
+                long j3 = this.c;
+                int i2 = this.d;
+                dc7 dc7Var = (dc7) this.s;
+                long j4 = this.e;
+                if (tLObject instanceof y1d) {
+                    Utilities.d.b(new m5b(h7bVar, tLObject, (byte) 5));
+                    runnable.run();
+                    return;
+                } else {
+                    if (tL_error == null || !rh4.r(tL_error.text) || z2) {
+                        runnable.run();
+                        return;
+                    }
+                    y2e y2eVar = new y2e();
+                    y2eVar.peer = mk7.w1(h7bVar.a).n1(j3);
+                    y2eVar.id.add(Integer.valueOf(i2));
+                    ConnectionsManager.getInstance(h7bVar.a).sendRequest(y2eVar, new wu0((Object) h7bVar, (Object) dc7Var, j4, (Object) runnable, (byte) 7));
+                    return;
                 }
         }
     }
 
-    public static b99 f(String str) {
-        Matcher matcher = b.matcher(str);
-        if (!matcher.matches()) {
-            return null;
-        }
-        String group = matcher.group(1);
-        group.getClass();
-        String group2 = matcher.group(2);
-        try {
-            return new b99(Integer.parseInt(group, 16), group2 != null ? Integer.parseInt(group2) : 0, (byte) 2);
-        } catch (NumberFormatException unused) {
-            return null;
-        }
-    }
-
-    public static String g(String str) {
-        int indexOf;
-        if (str == null || (indexOf = str.indexOf(47)) == -1) {
-            return null;
-        }
-        return str.substring(0, indexOf);
-    }
-
-    public static int h(String str) {
-        if (TextUtils.isEmpty(str)) {
-            return -1;
-        }
-        if (i(str)) {
-            return 1;
-        }
-        if (m(str)) {
-            return 2;
-        }
-        if (l(str)) {
-            return 3;
-        }
-        if (k(str)) {
-            return 4;
-        }
-        if ("application/id3".equals(str) || "application/x-emsg".equals(str) || "application/x-scte35".equals(str) || "application/x-icy".equals(str) || "application/vnd.dvb.ait".equals(str) || "application/meta".equals(str) || "application/x-itut-t35".equals(str)) {
-            return 5;
-        }
-        if ("application/x-camera-motion".equals(str)) {
-            return 6;
-        }
-        ArrayList arrayList = a;
-        if (arrayList.size() <= 0) {
-            return -1;
-        }
-        arrayList.get(0).getClass();
-        wte.g();
-        return 0;
-    }
-
-    public static boolean i(String str) {
-        return MediaStreamTrack.AUDIO_TRACK_KIND.equals(g(str));
-    }
-
-    public static boolean j(String str, String str2) {
-        if (str == null) {
-            return false;
-        }
-        if (str.startsWith("dvhe") || str.startsWith("dvh1") || str.startsWith("dav1")) {
-            return true;
-        }
-        if (str2 == null) {
-            return false;
-        }
-        return (str2.startsWith("dvhe") && str.startsWith("hev1")) || (str2.startsWith("dvh1") && str.startsWith("hvc1")) || ((str2.startsWith("dvav") && str.startsWith("avc3")) || ((str2.startsWith("dva1") && str.startsWith("avc1")) || (str2.startsWith("dav1") && str.startsWith("av01"))));
-    }
-
-    public static boolean k(String str) {
-        return "image".equals(g(str)) || "application/x-image-uri".equals(str);
-    }
-
-    public static boolean l(String str) {
-        return "text".equals(g(str)) || "application/x-media3-cues".equals(str) || "application/cea-608".equals(str) || "application/cea-708".equals(str) || "application/x-mp4-cea-608".equals(str) || "application/x-subrip".equals(str) || "application/ttml+xml".equals(str) || "application/x-quicktime-tx3g".equals(str) || "application/x-mp4-vtt".equals(str) || "application/x-rawcc".equals(str) || "application/vobsub".equals(str) || "application/pgs".equals(str) || "application/dvbsubs".equals(str);
-    }
-
-    public static boolean m(String str) {
-        return MediaStreamTrack.VIDEO_TRACK_KIND.equals(g(str));
-    }
-
-    public static String n(String str) {
-        String c;
-        if (str == null) {
-            return null;
-        }
-        c = iqg.c(str);
-        c.getClass();
-        switch (c) {
-            case "video/x-mvhevc":
-                return "video/mv-hevc";
-            case "audio/x-flac":
-                return "audio/flac";
-            case "application/x-mpegurl":
-                return "application/x-mpegURL";
-            case "audio/x-wav":
-                return "audio/wav";
-            case "audio/mpeg-l1":
-                return "audio/mpeg-L1";
-            case "audio/mpeg-l2":
-                return "audio/mpeg-L2";
-            case "audio/mp3":
-                return "audio/mpeg";
-            default:
-                return c;
-        }
+    public /* synthetic */ sm7(h7b h7bVar, TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error, boolean z, long j, int i, dc7 dc7Var, long j2) {
+        this.f = h7bVar;
+        this.h = tLObject;
+        this.n = runnable;
+        this.r = tL_error;
+        this.b = z;
+        this.c = j;
+        this.d = i;
+        this.s = dc7Var;
+        this.e = j2;
     }
 }

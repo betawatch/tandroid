@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final class o65 {
-    public final n65 a;
-    public final n65 b;
-    public float c;
-    public float d;
+    public static final o65 c = new o65(false, Float.POSITIVE_INFINITY);
+    public final float a;
+    public final boolean b;
 
-    static {
-        n65 n65Var = n65.c;
-    }
-
-    public o65(n65 n65Var, n65 n65Var2) {
-        this.a = n65Var;
-        this.b = n65Var2;
+    public o65(boolean z, float f) {
+        if (Float.isNaN(f) || f < 0.0f) {
+            ej6.j("distance must be >= 0");
+            throw null;
+        }
+        this.a = f;
+        this.b = z;
     }
 }

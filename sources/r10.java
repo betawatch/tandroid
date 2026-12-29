@@ -3,7 +3,7 @@
 import android.media.AudioDeviceCallback;
 import android.media.AudioDeviceInfo;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class r10 extends AudioDeviceCallback {
     public final /* synthetic */ t10 a;
@@ -20,7 +20,7 @@ public final class r10 extends AudioDeviceCallback {
     @Override // android.media.AudioDeviceCallback
     public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
         t10 t10Var = this.a;
-        if (t7f.m(audioDeviceInfoArr, (AudioDeviceInfo) t10Var.s)) {
+        if (lbf.m(audioDeviceInfoArr, (AudioDeviceInfo) t10Var.s)) {
             t10Var.s = null;
         }
         t10Var.q();

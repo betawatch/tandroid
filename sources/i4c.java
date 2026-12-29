@@ -1,26 +1,30 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class i4c extends h4c {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputGroupCall";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.id = inputSerializedData.readInt64(z);
-        this.access_hash = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-659913713);
-        outputSerializedData.writeInt64(this.id);
-        outputSerializedData.writeInt64(this.access_hash);
+public abstract class i4c extends TLObject {
+    public static i4c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject k4cVar;
+        switch (i) {
+            case 125026432:
+                k4cVar = new k4c();
+                break;
+            case 235681199:
+                k4cVar = new l4c();
+                break;
+            case 530584407:
+                k4cVar = new m4c();
+                break;
+            case 535407039:
+                k4cVar = new j4c();
+                break;
+            default:
+                k4cVar = null;
+                break;
+        }
+        return (i4c) TLObject.TLdeserialize("InputAiComposeTone", k4cVar, inputSerializedData, i, z);
     }
 }

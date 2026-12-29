@@ -12,7 +12,7 @@ import android.text.style.ReplacementSpan;
 import android.util.Pair;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class lo0 extends ReplacementSpan {
     public final Drawable a;
@@ -23,19 +23,19 @@ public final class lo0 extends ReplacementSpan {
     public final TextPaint f;
     public final int h;
 
-    public lo0(od2 od2Var, TextPaint textPaint, int i) {
+    public lo0(pd2 pd2Var, TextPaint textPaint, int i) {
         this.f = textPaint;
         uo uoVar = new uo(false, false, true);
         this.e = uoVar;
-        uoVar.n(0.3f, 250L, h63.h);
-        uoVar.setCallback(od2Var);
+        uoVar.n(0.3f, 250L, i63.h);
+        uoVar.setCallback(pd2Var);
         uoVar.w(nm.M(11.5f));
         uoVar.x(nm.o());
         uoVar.t("", true, true);
         uoVar.b = 17;
-        Drawable mutate = od2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge).mutate();
+        Drawable mutate = pd2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge).mutate();
         this.a = mutate;
-        Drawable mutate2 = od2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge2).mutate();
+        Drawable mutate2 = pd2Var.getContext().getDrawable(R.drawable.mini_boost_profile_badge2).mutate();
         this.b = mutate2;
         mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
         mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
@@ -43,9 +43,9 @@ public final class lo0 extends ReplacementSpan {
         uoVar.t(i > 1 ? String.valueOf(i) : "", false, true);
     }
 
-    public static Pair a(od2 od2Var, TextPaint textPaint, int i) {
+    public static Pair a(pd2 pd2Var, TextPaint textPaint, int i) {
         SpannableString spannableString = new SpannableString("d");
-        lo0 lo0Var = new lo0(od2Var, textPaint, i);
+        lo0 lo0Var = new lo0(pd2Var, textPaint, i);
         spannableString.setSpan(lo0Var, 0, 1, 33);
         return new Pair(spannableString, lo0Var);
     }

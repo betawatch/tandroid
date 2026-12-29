@@ -1,118 +1,37 @@
 // default package
 
-import android.os.Bundle;
-import android.os.SystemClock;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class n94 extends Exception {
-    public static final String H;
-    public static final String I;
-    public static final String J;
-    public static final String w;
-    public static final String x;
-    public static final String y;
-    public final int a;
-    public final long b;
-    public final Bundle c;
-    public final byte d;
-    public final String e;
-    public final int f;
-    public final dt4 h;
-    public final int n;
-    public final a67 r;
-    public final boolean s;
+public interface n94 {
+    l94 B0(byte[] bArr, List list, int i, HashMap hashMap);
 
-    static {
-        String str = t7f.a;
-        w = "0";
-        x = "1";
-        y = "2";
-        H = "3";
-        I = "4";
-        J = "5";
-    }
+    void G(byte[] bArr, byte[] bArr2);
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public n94(int i, Throwable th, int i2, String str, int i3, dt4 dt4Var, int i4, a67 a67Var, boolean z) {
-        this(r0, th, i2, i, r5, r6, r7, i4, a67Var, SystemClock.elapsedRealtime(), z);
-        String str2;
-        int i5;
-        dt4 dt4Var2;
-        String str3;
-        String str4;
-        if (i == 0) {
-            str2 = str;
-            i5 = i3;
-            dt4Var2 = dt4Var;
-            str3 = "Source error";
-        } else if (i != 1) {
-            str3 = i != 3 ? "Unexpected runtime error" : "Remote error";
-            str2 = str;
-            i5 = i3;
-            dt4Var2 = dt4Var;
-        } else {
-            StringBuilder sb = new StringBuilder();
-            str2 = str;
-            sb.append(str2);
-            sb.append(" error, index=");
-            i5 = i3;
-            sb.append(i5);
-            sb.append(", format=");
-            dt4Var2 = dt4Var;
-            sb.append(dt4Var2);
-            sb.append(", format_supported=");
-            String str5 = t7f.a;
-            if (i4 == 0) {
-                str4 = "NO";
-            } else if (i4 == 1) {
-                str4 = "NO_UNSUPPORTED_SUBTYPE";
-            } else if (i4 == 2) {
-                str4 = "NO_UNSUPPORTED_DRM";
-            } else if (i4 == 3) {
-                str4 = "NO_EXCEEDS_CAPABILITIES";
-            } else {
-                if (i4 != 4) {
-                    vce.a();
-                    throw null;
-                }
-                str4 = "YES";
-            }
-            sb.append(str4);
-            str3 = sb.toString();
-        }
-    }
+    int I0();
 
-    public final n94 a(a67 a67Var) {
-        String message = getMessage();
-        String str = t7f.a;
-        return new n94(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, a67Var, this.b, this.s);
-    }
+    void J0(byte[] bArr, mq8 mq8Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public n94(String str, Throwable th, int i, int i2, String str2, int i3, dt4 dt4Var, int i4, a67 a67Var, long j, boolean z) {
-        super(str, th);
-        Bundle bundle = Bundle.EMPTY;
-        Bundle bundle2 = Bundle.EMPTY;
-        this.a = i;
-        this.c = bundle2;
-        this.b = j;
-        evh.f(!z || i2 == 1);
-        evh.f(th != null || i2 == 3);
-        this.d = i2;
-        this.e = str2;
-        this.f = i3;
-        this.h = dt4Var;
-        this.n = i4;
-        this.r = a67Var;
-        this.s = z;
-    }
+    void T(byte[] bArr);
 
-    public n94(int i, Exception exc, int i2) {
-        this(i, exc, i2, null, -1, null, 4, null, false);
-    }
+    boolean X0(String str, byte[] bArr);
+
+    Map e(byte[] bArr);
+
+    byte[] f0(byte[] bArr, byte[] bArr2);
+
+    m94 g();
+
+    void p0(byte[] bArr);
+
+    void release();
+
+    void s(kq6 kq6Var);
+
+    qw4 x(byte[] bArr);
+
+    byte[] y();
 }

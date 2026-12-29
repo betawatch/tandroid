@@ -1,30 +1,48 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class i2a {
-    public static final i2a a;
-    public static final i2a b;
-    public static final i2a c;
-    public static final /* synthetic */ i2a[] d;
+public final class i2a extends j2a implements Iterator {
+    public h2a a;
+    public boolean b = true;
+    public final /* synthetic */ k2a c;
 
-    static {
-        i2a i2aVar = new i2a("NETWORK_UNMETERED", 0);
-        a = i2aVar;
-        i2a i2aVar2 = new i2a("DEVICE_IDLE", 1);
-        b = i2aVar2;
-        i2a i2aVar3 = new i2a("DEVICE_CHARGING", 2);
-        c = i2aVar3;
-        d = new i2a[]{i2aVar, i2aVar2, i2aVar3};
+    public i2a(k2a k2aVar) {
+        this.c = k2aVar;
     }
 
-    public static i2a valueOf(String str) {
-        return (i2a) Enum.valueOf(i2a.class, str);
+    @Override // j2a
+    public final void a(h2a h2aVar) {
+        h2a h2aVar2 = this.a;
+        if (h2aVar == h2aVar2) {
+            h2a h2aVar3 = h2aVar2.d;
+            this.a = h2aVar3;
+            this.b = h2aVar3 == null;
+        }
     }
 
-    public static i2a[] values() {
-        return (i2a[]) d.clone();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        if (this.b) {
+            return this.c.a != null;
+        }
+        h2a h2aVar = this.a;
+        return (h2aVar == null || h2aVar.c == null) ? false : true;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            this.b = false;
+            h2a h2aVar = this.c.a;
+            this.a = h2aVar;
+            return h2aVar;
+        }
+        h2a h2aVar2 = this.a;
+        h2a h2aVar3 = h2aVar2 != null ? h2aVar2.c : null;
+        this.a = h2aVar3;
+        return h2aVar3;
     }
 }

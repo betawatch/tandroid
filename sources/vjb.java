@@ -1,55 +1,344 @@
 // default package
 
-import android.view.ScaleGestureDetector;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class vjb extends ScaleGestureDetector.SimpleOnScaleGestureListener {
-    public final /* synthetic */ wjb a;
+public final class vjb {
+    public final int a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashMap d;
+    public final ArrayList e;
+    public final ArrayList f;
 
-    public vjb(wjb wjbVar) {
-        this.a = wjbVar;
+    public vjb(int i, ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        int i2 = 0;
+        if (a(arrayList, dnc.class) != null) {
+            this.a = 4;
+            arrayList2.add(new z8c());
+            onc oncVar = (onc) a(arrayList, onc.class);
+            if (oncVar != null) {
+                g9c g9cVar = new g9c();
+                mk7 w1 = mk7.w1(i);
+                while (i2 < oncVar.users.size()) {
+                    Long l = oncVar.users.get(i2);
+                    l.getClass();
+                    sbc u1 = w1.u1(w1.b2(l));
+                    if (!(u1 instanceof ubc)) {
+                        g9cVar.users.add(u1);
+                        this.c.add(l);
+                        this.e.add(u1);
+                    }
+                    i2++;
+                }
+                this.b.add(g9cVar);
+                return;
+            }
+            return;
+        }
+        if (a(arrayList, gnc.class) != null) {
+            this.a = 1;
+            arrayList2.add(new c9c());
+            return;
+        }
+        jnc jncVar = (jnc) a(arrayList, jnc.class);
+        if (jncVar != null) {
+            this.a = 3;
+            e9c e9cVar = new e9c();
+            mk7 w12 = mk7.w1(i);
+            while (i2 < jncVar.users.size()) {
+                Long l2 = jncVar.users.get(i2);
+                l2.getClass();
+                sbc u12 = w12.u1(w12.b2(l2));
+                if (!(u12 instanceof ubc)) {
+                    e9cVar.users.add(u12);
+                    this.c.add(l2);
+                    this.e.add(u12);
+                }
+                i2++;
+            }
+            this.b.add(e9cVar);
+            return;
+        }
+        if (a(arrayList, hnc.class) == null) {
+            this.a = 4;
+            return;
+        }
+        this.a = 2;
+        arrayList2.add(new d9c());
+        onc oncVar2 = (onc) a(arrayList, onc.class);
+        if (oncVar2 != null) {
+            g9c g9cVar2 = new g9c();
+            mk7 w13 = mk7.w1(i);
+            while (i2 < oncVar2.users.size()) {
+                Long l3 = oncVar2.users.get(i2);
+                l3.getClass();
+                sbc u13 = w13.u1(w13.b2(l3));
+                if (!(u13 instanceof ubc)) {
+                    g9cVar2.users.add(u13);
+                    this.c.add(l3);
+                    this.e.add(u13);
+                }
+                i2++;
+            }
+            this.b.add(g9cVar2);
+        }
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
-        cjb cjbVar;
-        wjb wjbVar = this.a;
-        xjb xjbVar = wjbVar.i0;
-        if (!wjbVar.e0 || (cjbVar = xjbVar.F0) == null || xjbVar.j0 != 0 || cjbVar.s || xjbVar.E0.getFilledProgress() >= 1.0f) {
+    public static cnc a(ArrayList arrayList, Class cls) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            cnc cncVar = (cnc) arrayList.get(i);
+            if (cls.isInstance(cncVar)) {
+                return cncVar;
+            }
+        }
+        return null;
+    }
+
+    public final boolean b(k2d k2dVar) {
+        if (k2dVar == null) {
             return false;
         }
-        float scaleFactor = xjbVar.X1 + ((scaleGestureDetector.getScaleFactor() - 1.0f) * 0.75f);
-        xjbVar.X1 = scaleFactor;
-        xjbVar.X1 = Utilities.i(scaleFactor, 1.0f, 0.0f);
-        xjbVar.F0.setZoom(xjbVar.X1);
-        k1g k1gVar = xjbVar.Z0;
-        if (k1gVar != null) {
-            k1gVar.b(false, xjbVar.X1);
+        ArrayList arrayList = this.c;
+        int i = this.a;
+        if (i == 4) {
+            return !arrayList.contains(Long.valueOf(k2dVar.id));
         }
-        xjbVar.j0(true);
-        return true;
+        if (i == 2) {
+            return !arrayList.contains(Long.valueOf(k2dVar.id)) && k2dVar.contact;
+        }
+        if (i == 1) {
+            return k2dVar.close_friend;
+        }
+        if (i == 3) {
+            if (arrayList.contains(Long.valueOf(k2dVar.id))) {
+                return true;
+            }
+            Iterator it = this.d.values().iterator();
+            while (it.hasNext()) {
+                if (((ArrayList) it.next()).contains(Long.valueOf(k2dVar.id))) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
-        wjb wjbVar = this.a;
-        xjb xjbVar = wjbVar.i0;
-        if (xjbVar.F0 == null || xjbVar.j0 != 0 || xjbVar.O0) {
-            return false;
+    public final String toString() {
+        int size;
+        ArrayList arrayList = this.f;
+        if (!arrayList.isEmpty()) {
+            return fj6.G(arrayList.size(), "StoryPrivacyRecipients", new Object[0]);
         }
-        wjbVar.e0 = true;
-        return super.onScaleBegin(scaleGestureDetector);
+        ArrayList arrayList2 = this.b;
+        if (arrayList2.isEmpty()) {
+            return fj6.M0(2131743949, null);
+        }
+        y8c y8cVar = (y8c) arrayList2.get(0);
+        int i = this.a;
+        if (i == 4) {
+            y8c y8cVar2 = arrayList2.size() >= 2 ? (y8c) arrayList2.get(1) : null;
+            return (!(y8cVar2 instanceof g9c) || (size = ((g9c) y8cVar2).users.size()) <= 0) ? fj6.M0(2131743961, null) : fj6.G(size, "StoryPrivacyEveryoneExclude", new Object[0]);
+        }
+        if (i == 1) {
+            return fj6.M0(2131743968, null);
+        }
+        if (i == 3 && (y8cVar instanceof e9c)) {
+            return fj6.G(((e9c) y8cVar).users.size(), "StoryPrivacyContacts", new Object[0]);
+        }
+        if (i == 2) {
+            y8c y8cVar3 = arrayList2.size() >= 2 ? (y8c) arrayList2.get(1) : null;
+            if (!(y8cVar3 instanceof g9c)) {
+                return fj6.M0(2131743976, null);
+            }
+            int size2 = ((g9c) y8cVar3).users.size();
+            return size2 > 0 ? fj6.G(size2, "StoryPrivacyContactsExclude", new Object[0]) : fj6.M0(2131743976, null);
+        }
+        if (i != 0) {
+            return fj6.M0(2131743949, null);
+        }
+        if (!(y8cVar instanceof e9c)) {
+            return fj6.M0(2131743949, null);
+        }
+        int size3 = ((e9c) y8cVar).users.size();
+        return size3 <= 0 ? fj6.M0(2131743949, null) : fj6.G(size3, "StoryPrivacyContacts", new Object[0]);
     }
 
-    @Override // android.view.ScaleGestureDetector.SimpleOnScaleGestureListener, android.view.ScaleGestureDetector.OnScaleGestureListener
-    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
-        wjb wjbVar = this.a;
-        wjbVar.e0 = false;
-        xjb xjbVar = wjbVar.i0;
-        xjbVar.d(false);
-        xjbVar.c();
-        super.onScaleEnd(scaleGestureDetector);
+    public vjb() {
+        ArrayList arrayList = new ArrayList();
+        this.b = arrayList;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.a = 4;
+        arrayList.add(new z8c());
+    }
+
+    public vjb(int i, int i2, ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        this.f = arrayList3;
+        this.a = i;
+        int i3 = 0;
+        if (i == 4) {
+            arrayList2.add(new z8c());
+            if (i2 < 0 || arrayList == null || arrayList.isEmpty()) {
+                return;
+            }
+            g9c g9cVar = new g9c();
+            while (i3 < arrayList.size()) {
+                Long l = (Long) arrayList.get(i3);
+                l.longValue();
+                this.c.add(l);
+                mk7 w1 = mk7.w1(i2);
+                sbc u1 = w1.u1(w1.b2(l));
+                if (!(u1 instanceof ubc)) {
+                    g9cVar.users.add(u1);
+                    this.e.add(u1);
+                }
+                i3++;
+            }
+            this.b.add(g9cVar);
+            return;
+        }
+        if (i == 1) {
+            arrayList2.add(new c9c());
+            return;
+        }
+        if (i == 2) {
+            arrayList2.add(new d9c());
+            if (i2 < 0 || arrayList == null || arrayList.isEmpty()) {
+                return;
+            }
+            g9c g9cVar2 = new g9c();
+            while (i3 < arrayList.size()) {
+                Long l2 = (Long) arrayList.get(i3);
+                l2.longValue();
+                this.c.add(l2);
+                mk7 w12 = mk7.w1(i2);
+                sbc u12 = w12.u1(w12.b2(l2));
+                if (!(u12 instanceof ubc)) {
+                    g9cVar2.users.add(u12);
+                    this.e.add(u12);
+                }
+                i3++;
+            }
+            this.b.add(g9cVar2);
+            return;
+        }
+        if (i != 3) {
+            if (i != 5 || arrayList == null) {
+                return;
+            }
+            arrayList3.addAll(arrayList);
+            return;
+        }
+        e9c e9cVar = new e9c();
+        if (i2 >= 0 && arrayList != null && !arrayList.isEmpty()) {
+            while (i3 < arrayList.size()) {
+                Long l3 = (Long) arrayList.get(i3);
+                l3.longValue();
+                this.c.add(l3);
+                mk7 w13 = mk7.w1(i2);
+                sbc u13 = w13.u1(w13.b2(l3));
+                if (!(u13 instanceof ubc)) {
+                    e9cVar.users.add(u13);
+                    this.e.add(u13);
+                }
+                i3++;
+            }
+        }
+        this.b.add(e9cVar);
+    }
+
+    public vjb(int i, ArrayList arrayList, int i2) {
+        ArrayList arrayList2 = new ArrayList();
+        this.b = arrayList2;
+        this.c = new ArrayList();
+        this.d = new HashMap();
+        this.e = new ArrayList();
+        this.f = new ArrayList();
+        this.a = i;
+        int i3 = 0;
+        if (i == 4) {
+            arrayList2.add(new z8c());
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            g9c g9cVar = new g9c();
+            while (i3 < arrayList.size()) {
+                sbc sbcVar = (sbc) arrayList.get(i3);
+                if (sbcVar != null) {
+                    g9cVar.users.add(sbcVar);
+                    this.c.add(Long.valueOf(sbcVar.user_id));
+                    this.e.add(sbcVar);
+                }
+                i3++;
+            }
+            this.b.add(g9cVar);
+            return;
+        }
+        if (i == 1) {
+            arrayList2.add(new c9c());
+            return;
+        }
+        if (i == 2) {
+            arrayList2.add(new d9c());
+            if (arrayList.isEmpty()) {
+                return;
+            }
+            g9c g9cVar2 = new g9c();
+            while (i3 < arrayList.size()) {
+                sbc sbcVar2 = (sbc) arrayList.get(i3);
+                if (sbcVar2 != null) {
+                    g9cVar2.users.add(sbcVar2);
+                    this.c.add(Long.valueOf(sbcVar2.user_id));
+                    this.e.add(sbcVar2);
+                }
+                i3++;
+            }
+            this.b.add(g9cVar2);
+            return;
+        }
+        if (i != 3) {
+            if (i == 5) {
+                while (i3 < arrayList.size()) {
+                    sbc sbcVar3 = (sbc) arrayList.get(i3);
+                    if (sbcVar3 != null) {
+                        this.f.add(Long.valueOf(sbcVar3.user_id));
+                    }
+                    i3++;
+                }
+                return;
+            }
+            return;
+        }
+        e9c e9cVar = new e9c();
+        if (!arrayList.isEmpty()) {
+            while (i3 < arrayList.size()) {
+                sbc sbcVar4 = (sbc) arrayList.get(i3);
+                if (sbcVar4 != null) {
+                    e9cVar.users.add(sbcVar4);
+                    this.c.add(Long.valueOf(sbcVar4.user_id));
+                    this.e.add(sbcVar4);
+                }
+                i3++;
+            }
+        }
+        this.b.add(e9cVar);
     }
 }

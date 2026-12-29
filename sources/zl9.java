@@ -1,26 +1,47 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.content.res.Resources;
-import android.util.SparseArray;
-import java.util.WeakHashMap;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class zl9 {
-    public static final ThreadLocal a = new ThreadLocal();
-    public static final WeakHashMap b = new WeakHashMap(0);
-    public static final Object c = new Object();
+public final class zl9 {
+    public static final /* synthetic */ Throwable a;
+    public static final /* synthetic */ zl9 b;
 
-    public static void a(yl9 yl9Var, int i, ColorStateList colorStateList, Resources.Theme theme) {
-        synchronized (c) {
-            WeakHashMap weakHashMap = b;
-            SparseArray sparseArray = (SparseArray) weakHashMap.get(yl9Var);
-            if (sparseArray == null) {
-                sparseArray = new SparseArray();
-                weakHashMap.put(yl9Var, sparseArray);
+    static {
+        try {
+            b = new zl9();
+        } catch (Throwable th) {
+            a = th;
+        }
+    }
+
+    public static zl9 a() {
+        String stringBuffer;
+        zl9 zl9Var = b;
+        if (zl9Var != null) {
+            return zl9Var;
+        }
+        Throwable th = a;
+        if (th == null) {
+            stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
+        } else {
+            StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
+            stringBuffer2.append(th);
+            stringBuffer = stringBuffer2.toString();
+        }
+        gw7 gw7Var = new gw7(stringBuffer);
+        gw7Var.a = th;
+        throw gw7Var;
+    }
+
+    public static void b(zia ziaVar) {
+        Object obj = ziaVar.c;
+        if (obj instanceof y1) {
+            if (((y1) obj).isParsed()) {
+                return;
             }
-            sparseArray.append(i, new xl9(colorStateList, yl9Var.a.getConfiguration(), theme));
+            ((y1) obj).parseDetails();
+        } else {
+            throw new RuntimeException("Only methods in subclasses of " + y1.class.getName() + " can  be annotated with ParseDetail");
         }
     }
 }

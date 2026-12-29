@@ -1,42 +1,112 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wmh extends g4h {
-    private static final wmh zzb;
-    private int zzd;
-    private int zzf;
-    private glh zzi;
-    private boolean zzj;
-    private boolean zzk;
-    private String zze = "";
-    private a5h zzg = l4h.e;
-    private e5h zzh = qch.e;
+public enum wmh implements aeg {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(ex7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(ex7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(ex7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ex7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ex7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.A1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(407),
+    c(9999);
 
-    static {
-        wmh wmhVar = new wmh();
-        zzb = wmhVar;
-        g4h.k(wmh.class, wmhVar);
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    wmh(int i) {
+        this.a = i;
     }
 
-    @Override // g4h
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wch(zzb, "\u0004\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0002\u0000\u0001ဈ\u0000\u0002᠌\u0001\u0003ࠬ\u0004\u001b\u0005ဉ\u0002\u0006ဇ\u0003\u0007ဇ\u0004", new Object[]{"zzd", "zze", "zzf", btg.f, "zzg", btg.e, "zzh", lrh.class, "zzi", "zzj", "zzk"});
-        }
-        if (i2 == 3) {
-            return new wmh();
-        }
-        if (i2 == 4) {
-            return new hrg(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    @Override // aeg
+    public final int zza() {
+        return this.a;
     }
 }

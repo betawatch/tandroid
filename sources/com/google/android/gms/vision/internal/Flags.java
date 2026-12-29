@@ -1,19 +1,19 @@
 package com.google.android.gms.vision.internal;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class Flags {
-    private static final ap4 zza;
+    private static final bp4 zza;
 
     static {
-        tua tuaVar;
-        zo4 zo4Var = new zo4();
-        tua tuaVar2 = tua.b;
-        synchronized (tua.class) {
-            tuaVar = tua.b;
+        nwa nwaVar;
+        ap4 ap4Var = new ap4();
+        nwa nwaVar2 = nwa.b;
+        synchronized (nwa.class) {
+            nwaVar = nwa.b;
         }
-        tuaVar.a.a.add(zo4Var);
-        zza = zo4Var;
+        nwaVar.a.a.add(ap4Var);
+        zza = ap4Var;
     }
 
     private Flags() {

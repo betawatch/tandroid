@@ -2,39 +2,26 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class tkd extends TLMethod {
-    public boolean compare_sound;
-    public boolean compare_stories;
-    private int flags;
-    public c5c peer;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class tkd extends TLObject {
+    public d0c response;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "toncenter.apiResponse";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.getNotifyExceptions";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.response = d0c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1398240377);
-        int flag = TLObject.setFlag(this.flags, 2, this.compare_sound);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.compare_stories);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 1, this.peer != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.peer.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-1399980519);
+        this.response.serializeToStream(outputSerializedData);
     }
 }

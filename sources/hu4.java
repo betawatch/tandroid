@@ -1,31 +1,37 @@
 // default package
 
+import org.telegram.messenger.MediaController;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hu4 implements Runnable {
+public final /* synthetic */ class hu4 implements ubf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FragmentContextView b;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ ax7 c;
 
-    public /* synthetic */ hu4(FragmentContextView fragmentContextView, byte b) {
+    public /* synthetic */ hu4(ax7 ax7Var, float f, byte b) {
         this.a = b;
-        this.b = fragmentContextView;
+        this.c = ax7Var;
+        this.b = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ubf
+    public final void a(Object obj) {
         byte b = this.a;
-        FragmentContextView fragmentContextView = this.b;
+        float f = this.b;
+        ax7 ax7Var = this.c;
         switch (b) {
             case 0:
+                FragmentContextView fragmentContextView = (FragmentContextView) ax7Var;
                 float[] fArr = FragmentContextView.Z0;
-                fragmentContextView.R.g = 0.0f;
-                fragmentContextView.P.invalidate();
+                if (!((Boolean) obj).booleanValue()) {
+                    fragmentContextView.l(f, MediaController.x().y(fragmentContextView.c0), false);
+                    break;
+                }
                 break;
             default:
-                float[] fArr2 = FragmentContextView.Z0;
-                fragmentContextView.o(true);
+                nm.h3(new vv6((xv6) ax7Var, (int) h50.B(((Float) obj).floatValue(), r3.c.size(), 100.0f, f), (byte) 1));
                 break;
         }
     }

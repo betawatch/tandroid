@@ -3,62 +3,73 @@
 import android.content.Context;
 import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class zt0 extends od2 {
-    public final /* synthetic */ byte Ke;
+public final class zt0 extends pd2 {
+    public final /* synthetic */ byte Ye;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zt0(Context context, int i, boolean z, w37 w37Var, wie wieVar) {
-        super(context, i, z, w37Var, wieVar);
-        this.Ke = (byte) 1;
+    public /* synthetic */ zt0(Context context, int i, boolean z, d57 d57Var, ule uleVar) {
+        super(context, i, z, d57Var, uleVar);
+        this.Ye = (byte) 1;
     }
 
-    @Override // od2
-    public final boolean K2() {
-        switch (this.Ke) {
-            case 0:
-                return false;
+    @Override // pd2
+    public final void A4() {
+        switch (this.Ye) {
+            case 3:
+                break;
             default:
-                return super.K2();
+                super.A4();
+                break;
         }
     }
 
-    @Override // od2
-    public final void M3(xa7 xa7Var, ra7 ra7Var, boolean z, boolean z2, boolean z3) {
-        switch (this.Ke) {
+    @Override // pd2
+    public final boolean M2() {
+        switch (this.Ye) {
+            case 0:
+                return false;
+            default:
+                return super.M2();
+        }
+    }
+
+    @Override // pd2
+    public final void O3(dc7 dc7Var, xb7 xb7Var, boolean z, boolean z2, boolean z3) {
+        switch (this.Ye) {
             case 2:
-                fna.y();
+                apa.y();
                 try {
-                    N3(xa7Var, ra7Var, z, z2, z3, false);
+                    P3(dc7Var, xb7Var, z, z2, z3, false);
                     return;
                 } finally {
                 }
             case 3:
-                fna.y();
+                apa.y();
                 try {
-                    N3(xa7Var, ra7Var, z, z2, z3, false);
+                    P3(dc7Var, xb7Var, z, z2, z3, false);
                     return;
                 } finally {
                 }
             default:
-                super.M3(xa7Var, ra7Var, z, z2, z3);
+                super.O3(dc7Var, xb7Var, z, z2, z3);
                 return;
         }
     }
 
     @Override // android.view.View
     public final void draw(Canvas canvas) {
-        switch (this.Ke) {
+        switch (this.Ye) {
             case 2:
-                fna.y();
+                apa.y();
                 try {
                     super.draw(canvas);
                     return;
                 } finally {
                 }
             case 3:
-                fna.y();
+                apa.y();
                 try {
                     super.draw(canvas);
                     return;
@@ -70,11 +81,11 @@ public final class zt0 extends od2 {
         }
     }
 
-    @Override // od2
+    @Override // pd2
     public final int getParentWidth() {
         int i;
         int M;
-        switch (this.Ke) {
+        switch (this.Ye) {
             case 2:
                 if (getMeasuredWidth() != 0) {
                     i = getMeasuredWidth();
@@ -85,7 +96,7 @@ public final class zt0 extends od2 {
                 }
                 return i - M;
             case 3:
-                return vs8.E(128.0f, nm.q.x, 2);
+                return nu8.E(128.0f, nm.q.x, 2);
             default:
                 return super.getParentWidth();
         }
@@ -93,7 +104,7 @@ public final class zt0 extends od2 {
 
     @Override // android.view.View
     public final boolean isPressed() {
-        switch (this.Ke) {
+        switch (this.Ye) {
             case 1:
             case 2:
             case 3:
@@ -103,18 +114,18 @@ public final class zt0 extends od2 {
         }
     }
 
-    @Override // od2, android.view.ViewGroup, android.view.View
+    @Override // pd2, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.Ke) {
+        switch (this.Ye) {
             case 2:
-                fna.y();
+                apa.y();
                 try {
                     super.onLayout(z, i, i2, i3, i4);
                     return;
                 } finally {
                 }
             case 3:
-                fna.y();
+                apa.y();
                 try {
                     super.onLayout(z, i, i2, i3, i4);
                     return;
@@ -126,18 +137,18 @@ public final class zt0 extends od2 {
         }
     }
 
-    @Override // od2, android.view.View
+    @Override // pd2, android.view.View
     public final void onMeasure(int i, int i2) {
-        switch (this.Ke) {
+        switch (this.Ye) {
             case 2:
-                fna.y();
+                apa.y();
                 try {
                     super.onMeasure(i, i2);
                     return;
                 } finally {
                 }
             case 3:
-                fna.y();
+                apa.y();
                 try {
                     super.onMeasure(i, i2);
                     return;
@@ -149,23 +160,12 @@ public final class zt0 extends od2 {
         }
     }
 
-    @Override // od2
-    public final void w4() {
-        switch (this.Ke) {
-            case 3:
-                break;
-            default:
-                super.w4();
-                break;
-        }
-    }
-
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public /* synthetic */ zt0(Context context, int i, byte b) {
         super(context, i);
-        this.Ke = b;
+        this.Ye = b;
     }
 
-    private final void A4() {
+    private final void E4() {
     }
 }

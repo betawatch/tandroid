@@ -1,31 +1,38 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class wa4 extends c3f {
-    static {
-        c3f.h(new wa4());
+public final class wa4 extends f8f {
+    public final /* synthetic */ byte T;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wa4(ch9 ch9Var, Context context, int i, int i2, boolean z, nbf nbfVar, ule uleVar, byte b) {
+        super(ch9Var, context, i, i2, z, nbfVar, uleVar);
+        this.T = b;
     }
 
-    public static d3f i(String str, CharSequence charSequence, int i) {
-        d3f M = d3f.M(wa4.class);
-        M.b = false;
-        M.A = i;
-        M.m = str;
-        M.n = charSequence;
-        return M;
+    @Override // f8f, bh9
+    public final boolean D(ci9 ci9Var) {
+        switch (this.T) {
+            case 0:
+                return false;
+            default:
+                return super.D(ci9Var);
+        }
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((xa4) view).a(d3fVar.A, d3fVar.m, d3fVar.n);
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new xa4(0, wieVar, context);
+    @Override // f8f
+    public final int I(int i) {
+        switch (this.T) {
+            case 1:
+                if (i == yle.c5) {
+                    return -15921907;
+                }
+                return yle.u0(i, this.x);
+            default:
+                return super.I(i);
+        }
     }
 }

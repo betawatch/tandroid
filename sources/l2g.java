@@ -1,32 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class l2g extends c4 {
-    public static final Parcelable.Creator<l2g> CREATOR = new r37((byte) 22);
-    public final int a;
-    public final String b;
-    public final int c;
+public abstract class l2g {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new z40((byte) 12));
+    public static File b;
 
-    public l2g(int i, int i2, String str) {
-        str.getClass();
-        this.a = i;
-        this.b = str;
-        this.c = i2;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = wwh.r(parcel, 20293);
-        wwh.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        wwh.l(parcel, 2, this.b);
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        wwh.s(parcel, r);
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[TLObject.FLAG_14];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read == -1) {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
+            }
+            byteArrayOutputStream.write(bArr, 0, read);
+        }
     }
 }

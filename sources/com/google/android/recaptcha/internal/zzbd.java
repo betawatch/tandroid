@@ -3,30 +3,30 @@ package com.google.android.recaptcha.internal;
 import com.google.android.play.core.integrity.StandardIntegrityException;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzbd extends dob implements kx4 {
+final class zzbd extends lqb implements lx4 {
     long zza;
     boolean zzb;
     int zzc;
     final /* synthetic */ zzbo zzd;
-    final /* synthetic */ ug9 zze;
+    final /* synthetic */ mi9 zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzbd(zzbo zzboVar, ug9 ug9Var, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzbd(zzbo zzboVar, mi9 mi9Var, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzd = zzboVar;
-        this.zze = ug9Var;
+        this.zze = mi9Var;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        return new zzbd(this.zzd, this.zze, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzbd(this.zzd, this.zze, wy2Var);
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbd) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzbd) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0079, code lost:
@@ -35,7 +35,7 @@ final class zzbd extends dob implements kx4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:31:0x0074, code lost:
     
-        if (xgh.a(r4, r7) != r3) goto L6;
+        if (qkh.a(r4, r7) != r3) goto L6;
      */
     /* JADX WARN: Code restructure failed: missing block: B:9:0x002c, code lost:
     
@@ -55,9 +55,9 @@ final class zzbd extends dob implements kx4 {
         boolean z2;
         int errorCode;
         int i = this.zzc;
-        qz2 qz2Var = qz2.a;
+        sz2 sz2Var = sz2.a;
         if (i == 0) {
-            gwh.b(obj);
+            wzh.b(obj);
             j = 1000;
             z = true;
             if (!z) {
@@ -65,11 +65,11 @@ final class zzbd extends dob implements kx4 {
         } else if (i != 1) {
             z2 = this.zzb;
             j = this.zza;
-            gwh.b(obj);
+            wzh.b(obj);
             z = z2;
             j <<= 1;
             if (!z) {
-                return j4f.a;
+                return a8f.a;
             }
             zzbo zzboVar = this.zzd;
             this.zza = j;
@@ -78,7 +78,7 @@ final class zzbd extends dob implements kx4 {
         } else {
             j = this.zza;
             try {
-                gwh.b(obj);
+                wzh.b(obj);
             } catch (Exception e) {
                 this.zze.a = e;
                 z2 = (e instanceof StandardIntegrityException) && ((errorCode = ((StandardIntegrityException) e).getErrorCode()) == -100 || errorCode == -18 || errorCode == -12 || errorCode == -8 || errorCode == -3);
@@ -90,7 +90,7 @@ final class zzbd extends dob implements kx4 {
                 this.zzc = 2;
             }
             zzbo zzboVar2 = this.zzd;
-            ((rr2) zzboVar2.zzf()).B((StandardIntegrityManager.StandardIntegrityTokenProvider) obj);
+            ((sr2) zzboVar2.zzf()).B((StandardIntegrityManager.StandardIntegrityTokenProvider) obj);
             zzboVar2.zzc = zzbp.zzc;
             z = false;
             if (!z) {

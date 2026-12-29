@@ -4,8 +4,8 @@ import android.text.Spanned;
 import android.text.style.ReplacementSpan;
 import java.util.Comparator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class wn implements Comparator {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Spanned b;
@@ -25,16 +25,16 @@ public final /* synthetic */ class wn implements Comparator {
             case 0:
                 return Integer.compare(spanned.getSpanStart((ReplacementSpan) obj), spanned.getSpanStart((ReplacementSpan) obj2));
             case 1:
-                spanStart = spanned.getSpanStart((cm2) obj2);
-                spanStart2 = spanned.getSpanStart((cm2) obj);
+                spanStart = spanned.getSpanStart((dm2) obj2);
+                spanStart2 = spanned.getSpanStart((dm2) obj);
                 break;
             case 2:
-                spanStart = spanned.getSpanStart((hhe) obj2);
-                spanStart2 = spanned.getSpanStart((hhe) obj);
+                spanStart = spanned.getSpanStart((dke) obj2);
+                spanStart2 = spanned.getSpanStart((dke) obj);
                 break;
             default:
-                spanStart = spanned.getSpanStart((es9) obj2);
-                spanStart2 = spanned.getSpanStart((es9) obj);
+                spanStart = spanned.getSpanStart((wt9) obj2);
+                spanStart2 = spanned.getSpanStart((wt9) obj);
                 break;
         }
         return spanStart - spanStart2;

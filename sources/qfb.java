@@ -1,9 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class qfb {
-    public String a;
-    public int[] b;
-    public boolean c;
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
+
+    public static qfb a(puc pucVar) {
+        qfb qfbVar = new qfb();
+        qfbVar.a = pucVar.album_id;
+        qfbVar.b = pucVar.title;
+        qfbVar.c = pucVar.icon_photo;
+        qfbVar.d = pucVar.icon_video;
+        return qfbVar;
+    }
 }

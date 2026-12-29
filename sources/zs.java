@@ -8,9 +8,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class zs extends LinearLayout implements tie {
+public final class zs extends LinearLayout implements rle {
     public static final /* synthetic */ int h = 0;
     public Paint a;
     public Paint b;
@@ -23,11 +23,11 @@ public final class zs extends LinearLayout implements tie {
         this.e = f;
         this.f = true;
         TextView textView = this.d;
-        int v0 = aje.v0(null, aje.A6, false);
-        int i = aje.C6;
-        textView.setTextColor(ro2.f(f, v0, aje.v0(null, i, false)));
+        int v0 = yle.v0(null, yle.A6, false);
+        int i = yle.C6;
+        textView.setTextColor(so2.f(f, v0, yle.v0(null, i, false)));
         Paint paint = this.a;
-        paint.setColor(ro2.f(f, ro2.p(aje.v0(null, aje.G6, false), 63), aje.v0(null, i, false)));
+        paint.setColor(so2.f(f, so2.p(yle.v0(null, yle.G6, false), 63), yle.v0(null, i, false)));
         paint.setStrokeWidth(Math.max(2, nm.M(nm.V1(0.5f, 2.0f, f))));
         invalidate();
     }
@@ -43,7 +43,7 @@ public final class zs extends LinearLayout implements tie {
             return;
         }
         ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(250L);
-        duration.setInterpolator(sw3.e);
+        duration.setInterpolator(tw3.e);
         duration.addUpdateListener(new f0(this, (byte) 8));
         duration.start();
     }
@@ -60,7 +60,7 @@ public final class zs extends LinearLayout implements tie {
         canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), paint);
     }
 
-    @Override // tie
+    @Override // rle
     public final void updateColors() {
         try {
             if (!this.f || this.d == null) {
@@ -68,11 +68,11 @@ public final class zs extends LinearLayout implements tie {
             }
             a(this.e);
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
     }
 }

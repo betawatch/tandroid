@@ -8,7 +8,7 @@ import org.json.JSONObject;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ug implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final /* synthetic */ class ug implements DialogInterface.OnDismissListen
                 }
                 break;
             case 1:
-                ((d8f) obj3).a(Integer.valueOf(((mj) obj).getValue() + (((kj) obj2).getValue() * 60)));
+                ((ubf) obj3).a(Integer.valueOf(((mj) obj).getValue() + (((kj) obj2).getValue() * 60)));
                 break;
             case 2:
                 e eVar2 = (e) obj2;
@@ -71,35 +71,35 @@ public final /* synthetic */ class ug implements DialogInterface.OnDismissListen
                 break;
             case 4:
                 hx0 hx0Var = (hx0) obj3;
-                ex0 ex0Var = (ex0) obj;
+                fx0 fx0Var = (fx0) obj;
                 if (!((AtomicBoolean) obj2).get()) {
-                    hx0Var.u(ex0Var, "popup_closed", new JSONObject());
+                    hx0Var.u(fx0Var, "popup_closed", new JSONObject());
                 }
                 hx0Var.g0 = null;
                 hx0Var.i0 = System.currentTimeMillis();
                 break;
             case 5:
                 float f = ChatActivityEnterView.s9;
-                ((md) obj2).Q.remove((e02) obj);
+                ((md) obj2).Q.remove((f02) obj);
                 ((ChatActivityEnterView) obj3).P0 = null;
                 break;
             case 6:
-                oo6 oo6Var = (oo6) obj3;
+                jp6 jp6Var = (jp6) obj3;
                 boolean[] zArr2 = (boolean[]) obj;
-                if (oo6Var.i0 == ((ze) obj2)) {
-                    oo6Var.i0 = null;
+                if (jp6Var.i0 == ((ze) obj2)) {
+                    jp6Var.i0 = null;
                 }
-                if (!zArr2[0] && oo6Var.o()) {
-                    oo6Var.u(false);
+                if (!zArr2[0] && jp6Var.o()) {
+                    jp6Var.u(false);
                     break;
                 }
                 break;
             default:
                 boolean[] zArr3 = (boolean[]) obj2;
-                d8f d8fVar = (d8f) obj;
+                ubf ubfVar = (ubf) obj;
                 if (!((boolean[]) obj3)[0] && !zArr3[0]) {
                     zArr3[0] = true;
-                    d8fVar.a("USER_DECLINED");
+                    ubfVar.a("USER_DECLINED");
                     break;
                 }
                 break;

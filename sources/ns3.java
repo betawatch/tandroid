@@ -1,89 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ns3 extends ps3 implements rz2, uy2 {
-    public static final /* synthetic */ long n = ny.a.objectFieldOffset(ns3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
-    private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
-    public final kz2 d;
-    public final vy2 e;
-    public Object f;
-    public final Object h;
+public final class ns3 implements Runnable {
+    public final boolean a;
+    public final ot5 b;
 
-    public ns3(kz2 kz2Var, vy2 vy2Var) {
-        super(-1);
-        this.d = kz2Var;
-        this.e = vy2Var;
-        this.f = l1g.a;
-        this.h = wfg.b(vy2Var.getContext());
+    /* JADX WARN: Multi-variable type inference failed */
+    public ns3(int i, ot5 ot5Var) {
+        this.a = i;
+        this.b = ot5Var;
     }
 
-    @Override // rz2
-    public final rz2 getCallerFrame() {
-        return this.e;
-    }
-
-    @Override // uy2
-    public final hz2 getContext() {
-        return this.e.getContext();
-    }
-
-    @Override // ps3
-    public final Object i() {
-        Object obj = this.f;
-        this.f = l1g.a;
-        return obj;
-    }
-
-    @Override // uy2
-    public final void resumeWith(Object obj) {
-        Throwable a = jm9.a(obj);
-        Object ur2Var = a == null ? obj : new ur2(a, false);
-        vy2 vy2Var = this.e;
-        hz2 context = vy2Var.getContext();
-        kz2 kz2Var = this.d;
-        if (kz2Var.e(context)) {
-            this.f = ur2Var;
-            this.c = 0;
-            kz2Var.d(vy2Var.getContext(), this);
-            return;
-        }
-        f84 a2 = eme.a();
-        if (a2.c >= 4294967296L) {
-            this.f = ur2Var;
-            this.c = 0;
-            vt vtVar = a2.e;
-            if (vtVar == null) {
-                vtVar = new vt();
-                a2.e = vtVar;
-            }
-            vtVar.addLast(this);
-            return;
-        }
-        a2.j(true);
-        try {
-            hz2 context2 = vy2Var.getContext();
-            Object c = wfg.c(context2, this.h);
-            try {
-                vy2Var.resumeWith(obj);
-                while (a2.m()) {
-                }
-            } finally {
-                wfg.a(context2, c);
-            }
-        } finally {
-            try {
-            } finally {
-            }
-        }
-    }
-
-    public final String toString() {
-        return "DispatchedContinuation[" + this.d + ", " + lb3.b(this.e) + ']';
-    }
-
-    @Override // ps3
-    public final uy2 d() {
-        return this;
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.b.run();
     }
 }

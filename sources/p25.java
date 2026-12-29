@@ -1,26 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p25 implements fw3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s25 b;
+import android.view.View;
 
-    public /* synthetic */ p25(s25 s25Var, byte b) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p25 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t25 b;
+    public final /* synthetic */ Runnable c;
+
+    public /* synthetic */ p25(t25 t25Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = s25Var;
+        this.b = t25Var;
+        this.c = runnable;
     }
 
-    @Override // fw3
-    public final void a(xxa xxaVar, float f, float f2) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        s25 s25Var = this.b;
+        Runnable runnable = this.c;
+        t25 t25Var = this.b;
         switch (b) {
             case 0:
-                s25Var.b(f / 1000.0f);
+                t25Var.c(runnable);
                 break;
             default:
-                s25Var.b(Math.max(0.0f, f / 1000.0f));
+                t25Var.c(runnable);
                 break;
         }
     }

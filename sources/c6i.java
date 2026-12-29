@@ -1,60 +1,59 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class c6i {
-    public static nhg k;
-    public static final mig l;
-    public final String a;
-    public final String b;
-    public final q5i c;
-    public final zqa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new mig(objArr);
+public abstract class c6i {
+    public static boolean a(int i, byte[] bArr) {
+        return ((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0;
     }
 
-    public c6i(Context context, zqa zqaVar, q5i q5iVar) {
-        this.a = context.getPackageName();
-        this.b = dp2.a(context);
-        this.d = zqaVar;
-        this.c = q5iVar;
-        q7i.H1();
-        this.g = "play-services-mlkit-image-labeling";
-        pp6.w();
-        this.e = pp6.F(new hn7(this, (byte) 7));
-        pp6.w();
-        zqaVar.getClass();
-        this.f = pp6.F(new kzh(zqaVar, (byte) 2));
-        mig migVar = l;
-        this.h = migVar.containsKey("play-services-mlkit-image-labeling") ? kw3.d(context, (String) migVar.get("play-services-mlkit-image-labeling"), false) : -1;
+    public static int b(byte[] bArr, int[] iArr) {
+        int i = 0;
+        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
+            int i2 = 271;
+            int i3 = 0;
+            while (i < 4) {
+                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
+                i++;
+                i2++;
+            }
+            int i4 = i2 + (i3 << 3);
+            int i5 = i4 + 1;
+            if (a(i4, bArr)) {
+                int i6 = i4 + 2;
+                if (a(i5, bArr)) {
+                    i5 = i6;
+                } else {
+                    int i7 = i4 + 3;
+                    if (a(i6, bArr)) {
+                        i7 = i4 + 8;
+                    }
+                    int i8 = i7 + 1;
+                    if (a(i7, bArr)) {
+                        i8 = i7 + 3;
+                    }
+                    i5 = i8 + 3;
+                }
+            }
+            if (a(i5, bArr) && iArr.length > 0) {
+                return iArr[iArr.length - 1];
+            }
+        }
+        return -1;
     }
 
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
+    public static void c(int i, byte[] bArr) {
+        int i2 = i / 8;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
     }
 
-    public final String b() {
-        Task task = this.e;
-        return task.isSuccessful() ? (String) task.getResult() : q96.c.a(this.g);
-    }
-
-    public final boolean c(fvh fvhVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(fvhVar) == null || j - ((Long) hashMap.get(fvhVar)).longValue() > 30000;
+    public static long d(int i, ByteBuffer byteBuffer) {
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 8) | (byteBuffer.get() & 255);
+        }
+        return j;
     }
 }

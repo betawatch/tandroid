@@ -1,15 +1,26 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class lnf {
-    public final /* synthetic */ TL_wallet.nftItem a;
-    public final /* synthetic */ cof b;
+public abstract /* synthetic */ class lnf {
+    public static final /* synthetic */ int[] a;
 
-    public lnf(cof cofVar, TL_wallet.nftItem nftitem) {
-        this.b = cofVar;
-        this.a = nftitem;
+    static {
+        int[] iArr = new int[RendererCommon.ScalingType.values().length];
+        a = iArr;
+        try {
+            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
     }
 }

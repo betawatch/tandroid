@@ -1,56 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class z45 extends y5f {
-    public final xz2 f0;
-    public gkc g0;
+public final class z45 extends FrameLayout {
+    public View a;
+    public TextView b;
 
-    public z45(Context context) {
-        super(context, 0, 0, false);
-        this.f0 = new xz2(context);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), TLObject.FLAG_30));
     }
 
-    public gkc getPrepaidGiveaway() {
-        return this.g0;
-    }
-
-    @Override // y5f, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.W) {
-            canvas.drawLine(ki6.a0 ? 0.0f : nm.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? nm.M(70.0f) : 0), getMeasuredHeight() - 1, aje.h0);
-        }
-    }
-
-    public void setImage(gkc gkcVar) {
-        this.g0 = gkcVar;
-        boolean z = gkcVar instanceof ikc;
-        xz2 xz2Var = this.f0;
-        sd0 sd0Var = this.I;
-        if (z) {
-            sd0Var.f(26);
-            String valueOf = String.valueOf(((ikc) gkcVar).stars / 500);
-            xz2Var.c = valueOf;
-            xz2Var.e = xz2Var.b.measureText(valueOf);
-            xz2Var.invalidateSelf();
-        } else if (gkcVar instanceof hkc) {
-            sd0Var.f(16);
-            int i = ((hkc) gkcVar).months;
-            if (i == 12) {
-                sd0Var.h(-31392, -2796986);
-            } else if (i == 6) {
-                sd0Var.h(-10703110, -12481584);
-            } else {
-                sd0Var.h(-6631068, -11945404);
-            }
-            String valueOf2 = String.valueOf(mp0.h() * gkcVar.quantity);
-            xz2Var.c = valueOf2;
-            xz2Var.e = xz2Var.b.measureText(valueOf2);
-            xz2Var.invalidateSelf();
-        }
-        this.b.i(xz2Var);
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

@@ -1,59 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ixe {
-    public static final ixe b;
-    public static final String c;
-    public final dv5 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.e;
 
-    static {
-        xr4 xr4Var = dv5.b;
-        b = new ixe(oh9.e);
-        String str = t7f.a;
-        c = "0";
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ixe extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ xxe c;
+
+    public /* synthetic */ ixe(xxe xxeVar, boolean z, byte b) {
+        this.a = b;
+        this.c = xxeVar;
+        this.b = z;
     }
 
-    public ixe(oh9 oh9Var) {
-        this.a = dv5.q(oh9Var);
-    }
-
-    public final boolean a(int i) {
-        int i2 = 0;
-        while (true) {
-            dv5 dv5Var = this.a;
-            if (i2 >= dv5Var.size()) {
-                return false;
-            }
-            hxe hxeVar = (hxe) dv5Var.get(i2);
-            boolean[] zArr = hxeVar.e;
-            int length = zArr.length;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= length) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        xxe xxeVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                xxeVar.e1(z ? 1.0f : 0.0f);
+                if (!z) {
+                    Activity parentActivity = xxeVar.getParentActivity();
+                    i = ((e) xxeVar).classGuid;
+                    nm.l3(parentActivity, i);
+                    xxeVar.v0.setVisibility(8);
+                    xxeVar.c1(true);
+                    break;
+                } else {
+                    xxeVar.u0.setVisibility(8);
                     break;
                 }
-                if (!zArr[i3]) {
-                    i3++;
-                } else if (hxeVar.b.c == i) {
-                    return true;
+            default:
+                if (!z) {
+                    xxeVar.s0.setVisibility(8);
+                    break;
                 }
-            }
-            i2++;
+                break;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ixe.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((ixe) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

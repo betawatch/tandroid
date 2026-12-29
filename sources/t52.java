@@ -1,32 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t52 implements ok {
+public final /* synthetic */ class t52 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a62 b;
-    public final /* synthetic */ TLRPC.TL_messageMediaVenue c;
+    public final /* synthetic */ b62 b;
+    public final /* synthetic */ mq5 c;
 
-    public /* synthetic */ t52(a62 a62Var, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, byte b) {
+    public /* synthetic */ t52(b62 b62Var, mq5 mq5Var, byte b) {
         this.a = b;
-        this.b = a62Var;
-        this.c = tL_messageMediaVenue;
+        this.b = b62Var;
+        this.c = mq5Var;
     }
 
-    @Override // ok
-    public final void C(int i, int i2, boolean z) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        a62 a62Var = this.b;
+        mq5 mq5Var = this.c;
+        b62 b62Var = this.b;
         switch (b) {
             case 0:
-                a62Var.I0.c(this.c, a62Var.J0, z, i, 0L);
-                a62Var.d.V(true);
+                try {
+                    ((vn2) mq5Var).z();
+                } catch (Exception unused) {
+                }
+                nm.h3(new t52(b62Var, mq5Var, (byte) 1));
                 break;
             default:
-                a62Var.I0.c(this.c, a62Var.J0, z, i, 0L);
-                a62Var.d.V(true);
+                b62Var.j0(mq5Var);
                 break;
         }
     }

@@ -1,37 +1,78 @@
 // default package
 
-import android.widget.SeekBar;
+import android.media.MediaMetadata;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class e17 implements SeekBar.OnSeekBarChangeListener {
-    public final bv6 a = new bv6(this, (byte) 2);
-    public final /* synthetic */ g17 b;
+public final class e17 implements Parcelable {
+    public static final Parcelable.Creator<e17> CREATOR;
+    public static final bu c;
+    public static final String[] d;
+    public final Bundle a;
+    public MediaMetadata b;
 
-    public e17(g17 g17Var) {
-        this.b = g17Var;
+    static {
+        bu buVar = new bu(0);
+        c = buVar;
+        buVar.put("android.media.metadata.TITLE", 1);
+        buVar.put("android.media.metadata.ARTIST", 1);
+        buVar.put("android.media.metadata.DURATION", 0);
+        buVar.put("android.media.metadata.ALBUM", 1);
+        buVar.put("android.media.metadata.AUTHOR", 1);
+        buVar.put("android.media.metadata.WRITER", 1);
+        buVar.put("android.media.metadata.COMPOSER", 1);
+        buVar.put("android.media.metadata.COMPILATION", 1);
+        buVar.put("android.media.metadata.DATE", 1);
+        buVar.put("android.media.metadata.YEAR", 0);
+        buVar.put("android.media.metadata.GENRE", 1);
+        buVar.put("android.media.metadata.TRACK_NUMBER", 0);
+        buVar.put("android.media.metadata.NUM_TRACKS", 0);
+        buVar.put("android.media.metadata.DISC_NUMBER", 0);
+        buVar.put("android.media.metadata.ALBUM_ARTIST", 1);
+        buVar.put("android.media.metadata.ART", 2);
+        buVar.put("android.media.metadata.ART_URI", 1);
+        buVar.put("android.media.metadata.ALBUM_ART", 2);
+        buVar.put("android.media.metadata.ALBUM_ART_URI", 1);
+        buVar.put("android.media.metadata.USER_RATING", 3);
+        buVar.put("android.media.metadata.RATING", 3);
+        buVar.put("android.media.metadata.DISPLAY_TITLE", 1);
+        buVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
+        buVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
+        buVar.put("android.media.metadata.DISPLAY_ICON", 2);
+        buVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
+        buVar.put("android.media.metadata.MEDIA_ID", 1);
+        buVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
+        buVar.put("android.media.metadata.MEDIA_URI", 1);
+        buVar.put("android.media.metadata.ADVERTISEMENT", 0);
+        buVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
+        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
+        CREATOR = new y41((byte) 28);
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
-        if (z) {
-            o27 o27Var = (o27) seekBar.getTag();
-            short s = g17.J0;
-            o27Var.j(i);
-        }
+    public e17(Bundle bundle) {
+        Bundle bundle2 = new Bundle(bundle);
+        this.a = bundle2;
+        ClassLoader classLoader = c57.class.getClassLoader();
+        classLoader.getClass();
+        bundle2.setClassLoader(classLoader);
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStartTrackingTouch(SeekBar seekBar) {
-        g17 g17Var = this.b;
-        if (g17Var.g0 != null) {
-            g17Var.e0.removeCallbacks(this.a);
-        }
-        g17Var.g0 = (o27) seekBar.getTag();
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // android.widget.SeekBar.OnSeekBarChangeListener
-    public final void onStopTrackingTouch(SeekBar seekBar) {
-        this.b.e0.postDelayed(this.a, 500L);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
+    }
+
+    public e17(Parcel parcel) {
+        Bundle readBundle = parcel.readBundle(c57.class.getClassLoader());
+        readBundle.getClass();
+        this.a = readBundle;
     }
 }

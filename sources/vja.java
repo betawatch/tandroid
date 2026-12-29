@@ -1,57 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
+import android.content.pm.PackageInfo;
+import android.os.Build;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class vja extends c3f {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class vja {
+    public static final vja a = new vja();
+    public static final zd3 b;
+
     static {
-        c3f.h(new vja());
+        s36 s36Var = new s36();
+        s36Var.a(uja.class, w90.a);
+        s36Var.a(aka.class, x90.a);
+        s36Var.a(u83.class, u90.a);
+        s36Var.a(dt.class, t90.a);
+        s36Var.a(el.class, s90.a);
+        s36Var.a(py8.class, v90.a);
+        s36Var.d = true;
+        b = new zd3((Object) s36Var, (byte) 21);
     }
 
-    public static d3f i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
-        d3f M = d3f.M(vja.class);
-        M.d = i;
-        M.k = i4;
-        M.m = charSequence;
-        M.n = charSequence2;
-        M.o = charSequence3;
-        M.C = (i3 << 32) | (i2 & 4294967295L);
-        return M;
-    }
-
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        long j = d3fVar.C;
-        int i = (int) j;
-        int i2 = (int) (j >>> 32);
-        wja wjaVar = (wja) view;
-        int i3 = d3fVar.k;
-        CharSequence charSequence = d3fVar.m;
-        CharSequence charSequence2 = d3fVar.n;
-        CharSequence charSequence3 = d3fVar.o;
-        TextView textView = wjaVar.e;
-        TextView textView2 = wjaVar.f;
-        wjaVar.n = (i == 0 && i2 == 0) ? false : true;
-        wjaVar.c.setVisibility(i3 != 0 ? 0 : 8);
-        textView.setTranslationX(i3 == 0 ? nm.M(2.0f) : 0.0f);
-        textView2.setTranslationX(i3 == 0 ? nm.M(2.0f) : 0.0f);
-        wjaVar.b.b(i, i2);
-        wjaVar.d.setImageResource(i3);
-        textView.setText(charSequence);
-        boolean isEmpty = TextUtils.isEmpty(charSequence2);
-        wjaVar.r = !isEmpty;
-        textView2.setVisibility(isEmpty ? 8 : 0);
-        textView2.setText(charSequence2);
-        wjaVar.setValue(charSequence3);
-        wjaVar.updateColors();
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new wja(context, wieVar);
+    public static dt a(en4 en4Var) {
+        en4Var.a();
+        Context context = en4Var.a;
+        context.getClass();
+        String packageName = context.getPackageName();
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
+        String valueOf = Build.VERSION.SDK_INT >= 28 ? String.valueOf(packageInfo.getLongVersionCode()) : String.valueOf(packageInfo.versionCode);
+        en4Var.a();
+        String str = en4Var.c.b;
+        str.getClass();
+        Build.MODEL.getClass();
+        Build.VERSION.RELEASE.getClass();
+        packageName.getClass();
+        String str2 = packageInfo.versionName;
+        if (str2 == null) {
+            str2 = valueOf;
+        }
+        Build.MANUFACTURER.getClass();
+        en4Var.a();
+        py8 g = t4.g(context);
+        en4Var.a();
+        return new dt(str, new el(packageName, str2, valueOf, g, t4.d(context)));
     }
 }

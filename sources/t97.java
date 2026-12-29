@@ -1,380 +1,593 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.drawable.Drawable;
+import android.view.ActionProvider;
+import android.view.ContextMenu;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
+import android.view.MenuItem;
+import android.view.SubMenu;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class t97 extends FrameLayout implements uv7, tie {
-    public int H;
-    public int I;
-    public int J;
-    public CharSequence K;
-    public int L;
-    public SpannableStringBuilder M;
-    public int N;
-    public boolean O;
-    public ValueAnimator P;
-    public float Q;
-    public Rect R;
-    public Rect S;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class t97 implements gqb {
+    public u97 A;
+    public MenuItem.OnActionExpandListener B;
     public final int a;
-    public x7c b;
-    public final Rect c;
-    public cn d;
-    public boolean e;
-    public final qh6 f;
-    public final TextPaint h;
-    public final CharSequence n;
-    public StaticLayout r;
-    public final String s;
-    public SpannableStringBuilder w;
-    public StaticLayout x;
+    public final int b;
+    public final int c;
+    public final int d;
+    public CharSequence e;
+    public CharSequence f;
+    public Intent g;
+    public char h;
+    public char j;
+    public Drawable l;
+    public final p97 n;
+    public nob o;
+    public MenuItem.OnMenuItemClickListener p;
+    public CharSequence q;
+    public CharSequence r;
     public int y;
+    public View z;
+    public int i = TLObject.FLAG_12;
+    public int k = TLObject.FLAG_12;
+    public int m = 0;
+    public ColorStateList s = null;
+    public PorterDuff.Mode t = null;
+    public boolean u = false;
+    public boolean v = false;
+    public boolean w = false;
+    public int x = 16;
+    public boolean C = false;
 
-    public t97(int i, int i2, wie wieVar, Context context, ArrayList arrayList) {
-        super(context);
-        String str;
-        TLRPC.Document document;
-        TLRPC.TL_messages_stickerSet o0;
-        TLRPC.StickerSet stickerSet;
-        ArrayList<TLRPC.Document> arrayList2;
-        this.c = new Rect();
-        this.e = false;
-        this.N = -1;
-        this.O = true;
-        this.Q = 0.0f;
-        this.a = i;
-        int i3 = aje.c6;
-        wu9 W = aje.W(aje.u0(i3, wieVar), 0, 16);
-        yje M = cke.M(i3);
-        setBackground(W);
-        cke.j(this, W, null, M, wieVar);
-        TextPaint textPaint = new TextPaint(1);
-        this.h = textPaint;
-        textPaint.setTextSize(nm.M(13.0f));
-        textPaint.setColor(aje.u0(aje.y8, wieVar));
-        if (arrayList.size() > 1) {
-            SpannableStringBuilder X2 = nm.X2(i2 == 0 ? ki6.G(arrayList.size(), "MessageContainsEmojiPacks", new Object[0]) : ki6.G(arrayList.size(), "MessageContainsReactionsPacks", new Object[0]));
-            this.n = X2;
-            a3f[] a3fVarArr = (a3f[]) X2.getSpans(0, X2.length(), a3f.class);
-            for (int i4 = 0; a3fVarArr != null && i4 < a3fVarArr.length; i4++) {
-                int spanStart = X2.getSpanStart(a3fVarArr[i4]);
-                int spanEnd = X2.getSpanEnd(a3fVarArr[i4]);
-                X2.removeSpan(a3fVarArr[i4]);
-                X2.setSpan(new yv4(this), spanStart, spanEnd, 33);
-            }
-            return;
-        }
-        if (arrayList.size() != 1) {
-            if (i2 == 4) {
-                this.n = nm.S2(ki6.M0(2131744318, null), aje.Rc, 2, null, wieVar);
-                return;
-            }
-            return;
-        }
-        String M0 = i2 == 0 ? ki6.M0(2131748236, null) : i2 == 3 ? ki6.M0(2131748232, null) : ki6.M0(2131748231, null);
-        String[] split = M0.split("%s");
-        if (split.length <= 1) {
-            this.n = M0;
-            return;
-        }
-        x7c x7cVar = (x7c) arrayList.get(0);
-        this.b = x7cVar;
-        if (x7cVar == null || (o0 = sy6.e0(i).o0(this.b, false)) == null || (stickerSet = o0.set) == null) {
-            str = null;
-            document = null;
-        } else {
-            str = stickerSet.title;
-            int i5 = 0;
-            while (true) {
-                ArrayList<TLRPC.Document> arrayList3 = o0.documents;
-                if (arrayList3 == null || i5 >= arrayList3.size()) {
-                    break;
-                }
-                if (o0.documents.get(i5).id == o0.set.thumb_document_id) {
-                    document = o0.documents.get(i5);
-                    break;
-                }
-                i5++;
-            }
-            document = null;
-            if (document == null && (arrayList2 = o0.documents) != null && arrayList2.size() > 0) {
-                document = o0.documents.get(0);
-            }
-        }
-        if (str == null || document == null) {
-            this.n = split[0];
-            this.s = split[1];
-            qh6 qh6Var = new qh6(wieVar);
-            this.f = qh6Var;
-            qh6Var.l = aje.A8;
-            qh6Var.m = aje.c6;
-            qh6Var.k(4.0f);
-            return;
-        }
-        SpannableString spannableString = new SpannableString(xa7.V(document));
-        spannableString.setSpan(new r97(this, document, this.h.getFontMetricsInt()), 0, spannableString.length(), 33);
-        cn l = cn.l(i, 0, document);
-        this.d = l;
-        cke.x(this, l, aje.h6, wieVar, PorterDuff.Mode.SRC_IN);
-        this.d.b(this);
-        SpannableString spannableString2 = new SpannableString(str);
-        spannableString2.setSpan(new yv4(this), 0, spannableString2.length(), 33);
-        this.n = new SpannableStringBuilder().append((CharSequence) split[0]).append((CharSequence) spannableString).append(' ').append((CharSequence) spannableString2).append((CharSequence) split[1]);
-        this.Q = 1.0f;
-        this.b = null;
+    public t97(p97 p97Var, int i, int i2, int i3, int i4, CharSequence charSequence, int i5) {
+        this.n = p97Var;
+        this.a = i2;
+        this.b = i;
+        this.c = i3;
+        this.d = i4;
+        this.e = charSequence;
+        this.y = i5;
     }
 
-    public final int a(int i, boolean z) {
+    public static void c(int i, int i2, String str, StringBuilder sb) {
+        if ((i & i2) == i2) {
+            sb.append(str);
+        }
+    }
+
+    @Override // gqb
+    public final gqb a(u97 u97Var) {
+        this.z = null;
+        this.A = u97Var;
+        this.n.p(true);
+        u97 u97Var2 = this.A;
+        if (u97Var2 != null) {
+            u97Var2.b = new be3((Object) this, (byte) 24);
+            u97Var2.a.setVisibilityListener(u97Var2);
+        }
+        return this;
+    }
+
+    @Override // gqb
+    public final u97 b() {
+        return this.A;
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean collapseActionView() {
+        if ((this.y & 8) == 0) {
+            return false;
+        }
+        if (this.z == null) {
+            return true;
+        }
+        MenuItem.OnActionExpandListener onActionExpandListener = this.B;
+        if (onActionExpandListener == null || onActionExpandListener.onMenuItemActionCollapse(this)) {
+            return this.n.d(this);
+        }
+        return false;
+    }
+
+    public final Drawable d(Drawable drawable) {
+        if (drawable != null && this.w && (this.u || this.v)) {
+            drawable = drawable.mutate();
+            if (this.u) {
+                drawable.setTintList(this.s);
+            }
+            if (this.v) {
+                drawable.setTintMode(this.t);
+            }
+            this.w = false;
+        }
+        return drawable;
+    }
+
+    public final boolean e() {
+        u97 u97Var;
+        if ((this.y & 8) != 0) {
+            View view = this.z;
+            if (view == null && (u97Var = this.A) != null) {
+                view = u97Var.a.onCreateActionView(this);
+                this.z = view;
+            }
+            if (view != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean expandActionView() {
+        if (!e()) {
+            return false;
+        }
+        MenuItem.OnActionExpandListener onActionExpandListener = this.B;
+        if (onActionExpandListener == null || onActionExpandListener.onMenuItemActionExpand(this)) {
+            return this.n.f(this);
+        }
+        return false;
+    }
+
+    public final void f(boolean z) {
+        int i = this.x;
+        if (z) {
+            this.x = i | 32;
+        } else {
+            this.x = i & (-33);
+        }
+    }
+
+    @Override // android.view.MenuItem
+    public final ActionProvider getActionProvider() {
+        throw new UnsupportedOperationException("This is not supported, use MenuItemCompat.getActionProvider()");
+    }
+
+    @Override // android.view.MenuItem
+    public final View getActionView() {
+        View view = this.z;
+        if (view != null) {
+            return view;
+        }
+        u97 u97Var = this.A;
+        if (u97Var == null) {
+            return null;
+        }
+        View onCreateActionView = u97Var.a.onCreateActionView(this);
+        this.z = onCreateActionView;
+        return onCreateActionView;
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final int getAlphabeticModifiers() {
+        return this.k;
+    }
+
+    @Override // android.view.MenuItem
+    public final char getAlphabeticShortcut() {
+        return this.j;
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final CharSequence getContentDescription() {
+        return this.q;
+    }
+
+    @Override // android.view.MenuItem
+    public final int getGroupId() {
+        return this.b;
+    }
+
+    @Override // android.view.MenuItem
+    public final Drawable getIcon() {
+        Drawable drawable = this.l;
+        if (drawable != null) {
+            return d(drawable);
+        }
+        int i = this.m;
+        if (i == 0) {
+            return null;
+        }
+        Drawable a = wsg.a(this.n.a, i);
+        this.m = 0;
+        this.l = a;
+        return d(a);
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final ColorStateList getIconTintList() {
+        return this.s;
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final PorterDuff.Mode getIconTintMode() {
+        return this.t;
+    }
+
+    @Override // android.view.MenuItem
+    public final Intent getIntent() {
+        return this.g;
+    }
+
+    @Override // android.view.MenuItem
+    public final int getItemId() {
+        return this.a;
+    }
+
+    @Override // android.view.MenuItem
+    public final ContextMenu.ContextMenuInfo getMenuInfo() {
+        return null;
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final int getNumericModifiers() {
+        return this.i;
+    }
+
+    @Override // android.view.MenuItem
+    public final char getNumericShortcut() {
+        return this.h;
+    }
+
+    @Override // android.view.MenuItem
+    public final int getOrder() {
+        return this.c;
+    }
+
+    @Override // android.view.MenuItem
+    public final SubMenu getSubMenu() {
+        return this.o;
+    }
+
+    @Override // android.view.MenuItem
+    public final CharSequence getTitle() {
+        return this.e;
+    }
+
+    @Override // android.view.MenuItem
+    public final CharSequence getTitleCondensed() {
+        CharSequence charSequence = this.f;
+        return charSequence != null ? charSequence : this.e;
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final CharSequence getTooltipText() {
+        return this.r;
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean hasSubMenu() {
+        return this.o != null;
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean isActionViewExpanded() {
+        return this.C;
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean isCheckable() {
+        return (this.x & 1) == 1;
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean isChecked() {
+        return (this.x & 2) == 2;
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean isEnabled() {
+        return (this.x & 16) != 0;
+    }
+
+    @Override // android.view.MenuItem
+    public final boolean isVisible() {
+        u97 u97Var = this.A;
+        return (u97Var == null || !u97Var.a.overridesItemVisibility()) ? (this.x & 8) == 0 : (this.x & 8) == 0 && this.A.a.isVisible();
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setActionProvider(ActionProvider actionProvider) {
+        throw new UnsupportedOperationException("This is not supported, use MenuItemCompat.setActionProvider()");
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setActionView(int i) {
         int i2;
-        float f;
-        if (i <= 0) {
-            return 0;
+        p97 p97Var = this.n;
+        Context context = p97Var.a;
+        View inflate = LayoutInflater.from(context).inflate(i, (ViewGroup) new LinearLayout(context), false);
+        this.z = inflate;
+        this.A = null;
+        if (inflate != null && inflate.getId() == -1 && (i2 = this.a) > 0) {
+            inflate.setId(i2);
         }
-        CharSequence charSequence = this.K;
-        TextPaint textPaint = this.h;
-        CharSequence charSequence2 = this.n;
-        if (charSequence2 != charSequence || this.J != i) {
-            if (charSequence2 != null) {
-                StaticLayout staticLayout = new StaticLayout(charSequence2, 0, charSequence2.length(), textPaint, Math.max(i, 0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.r = staticLayout;
-                qh6 qh6Var = this.f;
-                if (qh6Var != null && this.S == null) {
-                    int lineCount = staticLayout.getLineCount() - 1;
-                    this.y = nm.M(2.0f) + ((int) this.r.getPrimaryHorizontal(charSequence2.length()));
-                    this.H = this.r.getLineTop(lineCount);
-                    this.I = r3 - this.H;
-                    float min = Math.min(nm.M(100.0f), this.r.getWidth() - this.y);
-                    Rect rect = this.R;
-                    if (rect == null) {
-                        rect = new Rect();
-                        this.R = rect;
-                    }
-                    int i3 = this.y;
-                    rect.set(i3, this.H, (int) (i3 + min), r3);
-                    qh6Var.setBounds(this.R);
-                    this.e = true;
+        p97Var.k = true;
+        p97Var.p(true);
+        return this;
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final MenuItem setAlphabeticShortcut(char c, int i) {
+        if (this.j == c && this.k == i) {
+            return this;
+        }
+        this.j = Character.toLowerCase(c);
+        this.k = KeyEvent.normalizeMetaState(i);
+        this.n.p(false);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setCheckable(boolean z) {
+        int i = this.x;
+        int i2 = (i & (-2)) | (z ? 1 : 0);
+        this.x = i2;
+        if (i != i2) {
+            this.n.p(false);
+        }
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setChecked(boolean z) {
+        int i = this.x;
+        int i2 = i & 4;
+        p97 p97Var = this.n;
+        if (i2 == 0) {
+            int i3 = (i & (-3)) | (z ? 2 : 0);
+            this.x = i3;
+            if (i != i3) {
+                p97Var.p(false);
+            }
+            return this;
+        }
+        ArrayList arrayList = p97Var.f;
+        int size = arrayList.size();
+        p97Var.w();
+        for (int i4 = 0; i4 < size; i4++) {
+            t97 t97Var = (t97) arrayList.get(i4);
+            if (t97Var.b == this.b && (t97Var.x & 4) != 0 && t97Var.isCheckable()) {
+                boolean z2 = t97Var == this;
+                int i5 = t97Var.x;
+                int i6 = (i5 & (-3)) | (z2 ? 2 : 0);
+                t97Var.x = i6;
+                if (i5 != i6) {
+                    t97Var.n.p(false);
                 }
-            } else {
-                this.r = null;
-                this.e = false;
             }
-            this.K = charSequence2;
-            this.J = i;
         }
-        SpannableStringBuilder spannableStringBuilder = this.w;
-        if (spannableStringBuilder != this.M || this.L != i) {
-            if (spannableStringBuilder != null) {
-                SpannableStringBuilder spannableStringBuilder2 = this.w;
-                i2 = i;
-                this.x = new StaticLayout(spannableStringBuilder2, 0, spannableStringBuilder2.length(), textPaint, i2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            } else {
-                i2 = i;
-                this.x = null;
-            }
-            this.M = this.w;
-            this.L = i2;
-        }
-        StaticLayout staticLayout2 = this.r;
-        int height = staticLayout2 != null ? staticLayout2.getHeight() : 0;
-        if (this.x != null) {
-            f = (r14.getHeight() - this.I) * (z ? 1.0f : this.Q);
+        p97Var.v();
+        return this;
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final gqb setContentDescription(CharSequence charSequence) {
+        this.q = charSequence;
+        this.n.p(false);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setEnabled(boolean z) {
+        int i = this.x;
+        if (z) {
+            this.x = i | 16;
         } else {
-            f = 0.0f;
+            this.x = i & (-17);
         }
-        return height + ((int) f);
+        this.n.p(false);
+        return this;
     }
 
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.y8));
+    @Override // android.view.MenuItem
+    public final MenuItem setIcon(int i) {
+        this.l = null;
+        this.m = i;
+        this.w = true;
+        this.n.p(false);
+        return this;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x0047, code lost:
-    
-        r2 = null;
-     */
-    @Override // uv7
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        String str;
-        TLRPC.Document document;
-        ArrayList<TLRPC.Document> arrayList;
-        if (i != yv7.D0 || this.b == null) {
+    @Override // gqb, android.view.MenuItem
+    public final MenuItem setIconTintList(ColorStateList colorStateList) {
+        this.s = colorStateList;
+        this.u = true;
+        this.w = true;
+        this.n.p(false);
+        return this;
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
+        this.t = mode;
+        this.v = true;
+        this.w = true;
+        this.n.p(false);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setIntent(Intent intent) {
+        this.g = intent;
+        return this;
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final MenuItem setNumericShortcut(char c, int i) {
+        if (this.h == c && this.i == i) {
+            return this;
+        }
+        this.h = c;
+        this.i = KeyEvent.normalizeMetaState(i);
+        this.n.p(false);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setOnActionExpandListener(MenuItem.OnActionExpandListener onActionExpandListener) {
+        this.B = onActionExpandListener;
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setOnMenuItemClickListener(MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.p = onMenuItemClickListener;
+        return this;
+    }
+
+    @Override // gqb, android.view.MenuItem
+    public final MenuItem setShortcut(char c, char c2, int i, int i2) {
+        this.h = c;
+        this.i = KeyEvent.normalizeMetaState(i);
+        this.j = Character.toLowerCase(c2);
+        this.k = KeyEvent.normalizeMetaState(i2);
+        this.n.p(false);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final void setShowAsAction(int i) {
+        int i2 = i & 3;
+        if (i2 != 0 && i2 != 1 && i2 != 2) {
+            ej6.j("SHOW_AS_ACTION_ALWAYS, SHOW_AS_ACTION_IF_ROOM, and SHOW_AS_ACTION_NEVER are mutually exclusive.");
             return;
         }
-        int i3 = this.a;
-        TLRPC.TL_messages_stickerSet o0 = sy6.e0(i3).o0(this.b, false);
-        if (o0 != null) {
-            TLRPC.StickerSet stickerSet = o0.set;
-            if (stickerSet != null) {
-                str = stickerSet.title;
-                int i4 = 0;
-                while (true) {
-                    ArrayList<TLRPC.Document> arrayList2 = o0.documents;
-                    if (arrayList2 == null || i4 >= arrayList2.size()) {
-                        break;
-                    }
-                    if (o0.documents.get(i4).id == o0.set.thumb_document_id) {
-                        document = o0.documents.get(i4);
-                        break;
-                    }
-                    i4++;
-                }
-                if (document == null && (arrayList = o0.documents) != null && arrayList.size() > 0) {
-                    document = o0.documents.get(0);
-                }
-            } else {
-                str = null;
-                document = null;
-            }
-            if (str == null || document == null) {
-                return;
-            }
-            cn l = cn.l(i3, 0, document);
-            this.d = l;
-            l.b(this);
-            invalidate();
-            SpannableString spannableString = new SpannableString(" ");
-            spannableString.setSpan(new oi2(this, (byte) 1), 0, 1, 33);
-            SpannableString spannableString2 = new SpannableString(xa7.V(document));
-            spannableString2.setSpan(new s97(this, document, this.h.getFontMetricsInt()), 0, spannableString2.length(), 33);
-            SpannableString spannableString3 = new SpannableString(str);
-            spannableString3.setSpan(new yv4(this), 0, spannableString3.length(), 33);
-            this.w = new SpannableStringBuilder().append((CharSequence) spannableString).append((CharSequence) spannableString2).append(' ').append((CharSequence) spannableString3).append((CharSequence) this.s);
-            int measuredHeight = (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom();
-            int a = a((this.N - getPaddingLeft()) - getPaddingRight(), true);
-            if (this.R != null && this.x != null) {
-                if (this.S == null) {
-                    this.S = new Rect();
-                }
-                StaticLayout staticLayout = this.x;
-                float primaryHorizontal = staticLayout.getPrimaryHorizontal(staticLayout.getLineEnd(0));
-                Rect rect = this.S;
-                Rect rect2 = this.R;
-                rect.set(rect2.left, rect2.top, (int) primaryHorizontal, rect2.bottom);
-            }
-            this.b = null;
-            ValueAnimator valueAnimator = this.P;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            boolean z = Math.abs(measuredHeight - a) > nm.M(3.0f);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.Q, 1.0f);
-            this.P = ofFloat;
-            ofFloat.addUpdateListener(new e40(this, z, (byte) 5));
-            this.P.setInterpolator(h63.h);
-            this.P.setStartDelay(150L);
-            this.P.setDuration(400L);
-            this.P.start();
-        }
+        this.y = i;
+        p97 p97Var = this.n;
+        p97Var.k = true;
+        p97Var.p(true);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        cn cnVar = this.d;
-        if (cnVar != null) {
-            cnVar.b(this);
-        }
-        yv7.f(this.a).b(this, yv7.D0);
+    @Override // android.view.MenuItem
+    public final MenuItem setShowAsActionFlags(int i) {
+        setShowAsAction(i);
+        return this;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        cn cnVar = this.d;
-        if (cnVar != null) {
-            cnVar.o(this);
+    @Override // android.view.MenuItem
+    public final MenuItem setTitle(CharSequence charSequence) {
+        this.e = charSequence;
+        this.n.p(false);
+        nob nobVar = this.o;
+        if (nobVar != null) {
+            nobVar.setHeaderTitle(charSequence);
         }
-        yv7.f(this.a).n(this, yv7.D0);
+        return this;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Rect rect;
-        super.onDraw(canvas);
-        if (this.r != null) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            TextPaint textPaint = this.h;
-            textPaint.setAlpha(yv7.d4);
-            this.r.draw(canvas);
-            qh6 qh6Var = this.f;
-            if (qh6Var != null && this.e) {
-                qh6Var.setAlpha((int) ((1.0f - this.Q) * 255.0f));
-                Rect rect2 = this.R;
-                if (rect2 != null && (rect = this.S) != null) {
-                    float f = this.Q;
-                    Rect rect3 = nm.Q;
-                    nm.a2(rect2, rect, f, rect3);
-                    qh6Var.setBounds(rect3);
-                }
-                qh6Var.draw(canvas);
-                invalidate();
-            }
-            if (this.x != null) {
-                canvas.save();
-                canvas.translate(0.0f, this.H);
-                textPaint.setAlpha((int) (this.Q * 255.0f));
-                this.x.draw(canvas);
-                canvas.restore();
-            }
-            cn cnVar = this.d;
-            if (cnVar != null) {
-                cnVar.setAlpha((int) (this.Q * 255.0f));
-                this.d.setBounds(this.c);
-                this.d.draw(canvas);
-            }
-            canvas.restore();
-        }
+    @Override // android.view.MenuItem
+    public final MenuItem setTitleCondensed(CharSequence charSequence) {
+        this.f = charSequence;
+        this.n.p(false);
+        return this;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        setPadding(nm.M(13.0f), nm.M(8.0f), nm.M(13.0f), nm.M(8.0f));
-        int size = View.MeasureSpec.getSize(i);
-        if (this.O && (i3 = this.N) > 0) {
-            size = Math.min(size, i3);
-        }
-        this.N = size;
-        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        if (paddingLeft < 0) {
-            paddingLeft = 0;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + a(paddingLeft, false), TLObject.FLAG_30));
+    @Override // gqb, android.view.MenuItem
+    public final gqb setTooltipText(CharSequence charSequence) {
+        this.r = charSequence;
+        this.n.p(false);
+        return this;
     }
 
-    @Override // tie
-    public final void updateColors() {
-        TextPaint textPaint = this.h;
-        if (textPaint != null) {
-            try {
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(aje.v0(null, aje.y8, false));
-                textPaint.setAlpha(alpha);
-                invalidate();
-            } catch (Exception e) {
-                tg4.g(e, true);
-            }
+    @Override // android.view.MenuItem
+    public final MenuItem setVisible(boolean z) {
+        int i = this.x;
+        int i2 = (i & (-9)) | (z ? 0 : 8);
+        this.x = i2;
+        if (i != i2) {
+            p97 p97Var = this.n;
+            p97Var.h = true;
+            p97Var.p(true);
         }
+        return this;
+    }
+
+    public final String toString() {
+        CharSequence charSequence = this.e;
+        if (charSequence != null) {
+            return charSequence.toString();
+        }
+        return null;
+    }
+
+    @Override // android.view.MenuItem
+    public final /* bridge */ /* synthetic */ MenuItem setContentDescription(CharSequence charSequence) {
+        setContentDescription(charSequence);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final /* bridge */ /* synthetic */ MenuItem setTooltipText(CharSequence charSequence) {
+        setTooltipText(charSequence);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setIcon(Drawable drawable) {
+        this.m = 0;
+        this.l = drawable;
+        this.w = true;
+        this.n.p(false);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setTitle(int i) {
+        setTitle(this.n.a.getString(i));
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setNumericShortcut(char c) {
+        if (this.h == c) {
+            return this;
+        }
+        this.h = c;
+        this.n.p(false);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setShortcut(char c, char c2) {
+        this.h = c;
+        this.j = Character.toLowerCase(c2);
+        this.n.p(false);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setAlphabeticShortcut(char c) {
+        if (this.j == c) {
+            return this;
+        }
+        this.j = Character.toLowerCase(c);
+        this.n.p(false);
+        return this;
+    }
+
+    @Override // android.view.MenuItem
+    public final MenuItem setActionView(View view) {
+        int i;
+        this.z = view;
+        this.A = null;
+        if (view != null && view.getId() == -1 && (i = this.a) > 0) {
+            view.setId(i);
+        }
+        p97 p97Var = this.n;
+        p97Var.k = true;
+        p97Var.p(true);
+        return this;
     }
 }

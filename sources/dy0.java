@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final class dy0 extends AnimatorListenerAdapter {
     public final /* synthetic */ int a;
@@ -20,7 +20,7 @@ public final class dy0 extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        int f = ro2.f(1.0f, this.a, this.b);
+        int f = so2.f(1.0f, this.a, this.b);
         ny0 ny0Var = this.d;
         ny0Var.V = f;
         ny0Var.h();
@@ -30,7 +30,7 @@ public final class dy0 extends AnimatorListenerAdapter {
         ky0Var.setBackgroundColor(ny0Var.V);
         ix0 ix0Var = this.c;
         ix0Var.j(ky0Var, 1.0f);
-        ny0Var.a = ix0Var.c(aje.rj);
+        ny0Var.a = ix0Var.c(yle.rj);
         my0Var.invalidate();
     }
 }

@@ -1,41 +1,44 @@
 // default package
 
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.method.LinkMovementMethod;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.UndoView;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class g4f extends LinkMovementMethod {
-    public final /* synthetic */ UndoView a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class g4f {
+    public final vc0 a;
+    public final String b;
+    public final w64 c;
+    public final g1f d;
+    public final h4f e;
 
-    public g4f(UndoView undoView) {
-        this.a = undoView;
+    public g4f(vc0 vc0Var, String str, w64 w64Var, g1f g1fVar, h4f h4fVar) {
+        this.a = vc0Var;
+        this.b = str;
+        this.c = w64Var;
+        this.d = g1fVar;
+        this.e = h4fVar;
     }
 
-    @Override // android.text.method.LinkMovementMethod, android.text.method.ScrollingMovementMethod, android.text.method.BaseMovementMethod, android.text.method.MovementMethod
-    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
-        CharacterStyle[] characterStyleArr;
-        try {
-            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
-                return false;
-            }
-            if (motionEvent.getAction() != 1) {
-                return super.onTouchEvent(textView, spannable, motionEvent);
-            }
-            CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
-            if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
-                this.a.b(characterStyleArr2[0]);
-            }
-            Selection.removeSelection(spannable);
-            return true;
-        } catch (Exception e) {
-            tg4.g(e, true);
-            return false;
+    public final void a(rb0 rb0Var, i4f i4fVar) {
+        g1f g1fVar = this.d;
+        if (g1fVar == null) {
+            i3g.j("Null transformer");
+            return;
         }
+        h4f h4fVar = this.e;
+        lf3 lf3Var = h4fVar.c;
+        vc0 b = this.a.b(rb0Var.c);
+        sb0 sb0Var = new sb0();
+        sb0Var.h = new HashMap();
+        sb0Var.f = Long.valueOf(h4fVar.a.f());
+        sb0Var.g = Long.valueOf(h4fVar.b.f());
+        sb0Var.a = this.b;
+        sb0Var.e = new p64(this.c, (byte[]) g1fVar.apply(rb0Var.b));
+        sb0Var.c = rb0Var.a;
+        lc0 lc0Var = rb0Var.d;
+        if (lc0Var != null) {
+            sb0Var.d = lc0Var.a;
+        }
+        lf3Var.b.execute(new qp1(lf3Var, b, i4fVar, sb0Var.b(), (byte) 12));
     }
 }

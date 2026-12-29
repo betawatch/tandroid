@@ -1,16 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class eo2 extends zm8 {
-    public final /* synthetic */ po2 H;
+public interface eo2 {
+    void a(boolean z);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eo2(po2 po2Var, Context context, Bitmap bitmap) {
-        super(context, bitmap);
-        this.H = po2Var;
-    }
+    void b();
+
+    void c(int i, int i2, boolean z);
+
+    int d(int i);
 }

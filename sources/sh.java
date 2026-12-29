@@ -8,9 +8,9 @@ import java.util.Calendar;
 import java.util.ConcurrentModificationException;
 import org.telegram.messenger.SmsReceiver;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sh implements sy7, re, uy7, bh3, f05, OnSuccessListener, OnFailureListener {
+public final /* synthetic */ class sh implements yz7, re, a08, ch3, g05, OnSuccessListener, OnFailureListener {
     public final /* synthetic */ byte a;
 
     public static /* bridge */ /* synthetic */ OnBackInvokedDispatcher a(Object obj) {
@@ -21,7 +21,7 @@ public final /* synthetic */ class sh implements sy7, re, uy7, bh3, f05, OnSucce
         throw new ConcurrentModificationException();
     }
 
-    @Override // sy7
+    @Override // yz7
     public final String b(int i) {
         switch (this.a) {
             case 2:
@@ -55,7 +55,7 @@ public final /* synthetic */ class sh implements sy7, re, uy7, bh3, f05, OnSucce
                     break;
                 }
             case 8:
-                boolean z = ki6.c0;
+                boolean z = fj6.c0;
                 String format = String.format("%02d", Integer.valueOf((i % 12 != 0 || z) ? i % (z ? 24 : 12) : 12));
                 if (i >= 24) {
                     break;
@@ -95,16 +95,16 @@ public final /* synthetic */ class sh implements sy7, re, uy7, bh3, f05, OnSucce
         return String.format("%02d", Integer.valueOf(i));
     }
 
-    @Override // bh3
-    public final void g(n59 n59Var) {
+    @Override // ch3
+    public final void g(f79 f79Var) {
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "AnalyticsConnector now available.", null);
         }
-        n59Var.get().getClass();
+        f79Var.get().getClass();
         throw new ClassCastException();
     }
 
-    @Override // f05
+    @Override // g05
     public final Object k(Object obj) {
         Integer num = (Integer) obj;
         switch (this.a) {
@@ -122,8 +122,8 @@ public final /* synthetic */ class sh implements sy7, re, uy7, bh3, f05, OnSucce
 
     @Override // com.google.android.gms.tasks.OnSuccessListener
     public final void onSuccess(Object obj) {
-        boolean z = y21.a;
-        tg4.b("sms listener registered");
+        boolean z = z21.a;
+        ug4.b("sms listener registered");
     }
 
     @Override // re
@@ -142,7 +142,7 @@ public final /* synthetic */ class sh implements sy7, re, uy7, bh3, f05, OnSucce
         this.a = b;
     }
 
-    @Override // uy7
-    public final void f(wy7 wy7Var, int i) {
+    @Override // a08
+    public final void f(c08 c08Var, int i) {
     }
 }

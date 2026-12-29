@@ -1,65 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class x8c extends TLObject {
-    public int accent_color;
-    public fqb base_theme;
-    public int flags;
-    public ArrayList<Integer> message_colors;
-    public boolean message_colors_animated;
-    public int outbox_accent_color;
-    public i9c wallpaper;
-    public t1d wallpaper_settings;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public enum x8c implements TLEnum {
+    a(941870144),
+    b(-786326563),
+    c(-698740276),
+    d(-1107622874),
+    e(-1529000952),
+    f(-1111124044),
+    h(-88417185),
+    n(55761658),
+    r(-610373422),
+    s(1461304012),
+    w(1304334886),
+    x(-512548031),
+    y(1335282456),
+    H(-1360618136);
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputThemeSettings";
+    private final int constructor;
+
+    x8c(int i) {
+        this.constructor = i;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.message_colors_animated = TLObject.hasFlag(readInt32, 4);
-        this.base_theme = fqb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.accent_color = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.outbox_accent_color = inputSerializedData.readInt32(z);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.message_colors = Vector.deserializeInt(inputSerializedData, z);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            int readInt322 = inputSerializedData.readInt32(z);
-            this.wallpaper = (i9c) TLObject.TLdeserialize("InputWallPaper", readInt322 != -1770371538 ? readInt322 != -433014407 ? readInt322 != 1913199744 ? null : new l9c() : new j9c() : new k9c(), inputSerializedData, readInt322, z);
-            this.wallpaper_settings = t1d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+    @Override // org.telegram.tgnet.TLEnum
+    public final /* synthetic */ boolean is(TLObject tLObject) {
+        return mob.d(this, tLObject);
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // org.telegram.tgnet.TLEnum
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1881255857);
-        int flag = TLObject.setFlag(this.flags, 4, this.message_colors_animated);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        this.base_theme.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.accent_color);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeInt32(this.outbox_accent_color);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            Vector.serializeInt(outputSerializedData, this.message_colors);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.wallpaper.serializeToStream(outputSerializedData);
-            this.wallpaper_settings.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(this.constructor);
     }
 }

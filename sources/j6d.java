@@ -1,35 +1,26 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class j6d extends TLObject {
-    public ArrayList<tub> chats;
-    public ArrayList<dsb> events;
-    public ArrayList<qzc> users;
+public abstract class j6d extends TLObject {
+    public nkc current_algo;
+    public String email_unconfirmed_pattern;
+    public boolean has_password;
+    public boolean has_recovery;
+    public boolean has_secure_values;
+    public String hint;
+    public String login_email_pattern;
+    public nkc new_algo;
+    public mpc new_secure_algo;
+    public int pending_reset_date;
+    public byte[] secure_random;
+    public byte[] srp_B;
+    public long srp_id;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channels.adminLogResults";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.events = Vector.deserialize(inputSerializedData, new vsc((byte) 26), z);
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-309659827);
-        Vector.serialize(outputSerializedData, this.events);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+    public static j6d a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (j6d) TLObject.TLdeserialize("account.Password", i != -1787080453 ? i != 408623183 ? null : new n6d() : new m6d(), inputSerializedData, i, z);
     }
 }

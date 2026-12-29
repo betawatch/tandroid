@@ -1,54 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.SortedSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class b1i {
-    public static zs4 e(zs4[] zs4VarArr, int i) {
-        int i2 = (i & 1) == 0 ? 400 : 700;
-        boolean z = (i & 2) != 0;
-        zs4 zs4Var = null;
-        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        for (zs4 zs4Var2 : zs4VarArr) {
-            int abs = (Math.abs(zs4Var2.c - i2) << 1) + (zs4Var2.d == z ? 0 : 1);
-            if (zs4Var == null || i3 > abs) {
-                zs4Var = zs4Var2;
-                i3 = abs;
-            }
+    public static boolean a(Set set, Object obj) {
+        if (set == obj) {
+            return true;
         }
-        return zs4Var;
-    }
-
-    public abstract Typeface a(Context context, vs4 vs4Var, Resources resources, int i);
-
-    public abstract Typeface b(Context context, zs4[] zs4VarArr, int i);
-
-    public Typeface c(Context context, List list, int i) {
-        throw new IllegalStateException("createFromFontInfoWithFallback must only be called on API 29+");
-    }
-
-    public Typeface d(Context context, Resources resources, int i, String str, int i2) {
-        File c = d1i.c(context);
-        Typeface typeface = null;
-        if (c == null) {
-            return null;
+        if (!(obj instanceof Set)) {
+            return false;
         }
+        Set set2 = (Set) obj;
         try {
-            if (d1i.a(c, resources, i)) {
-                typeface = Typeface.createFromFile(c.getPath());
+            if (set.size() == set2.size()) {
+                return set.containsAll(set2);
             }
-        } catch (RuntimeException unused) {
-        } catch (Throwable th) {
-            c.delete();
-            throw th;
+            return false;
+        } catch (ClassCastException | NullPointerException unused) {
+            return false;
         }
-        c.delete();
-        return typeface;
+    }
+
+    public static ela b(Set set, ut8 ut8Var) {
+        if (set instanceof SortedSet) {
+            Set set2 = (SortedSet) set;
+            if (!(set2 instanceof ela)) {
+                return new fla(set2, ut8Var);
+            }
+            ela elaVar = (ela) set2;
+            ut8 ut8Var2 = elaVar.b;
+            ut8Var2.getClass();
+            return new fla((SortedSet) elaVar.a, new vt8(Arrays.asList(ut8Var2, ut8Var)));
+        }
+        if (!(set instanceof ela)) {
+            set.getClass();
+            return new ela(set, ut8Var);
+        }
+        ela elaVar2 = (ela) set;
+        ut8 ut8Var3 = elaVar2.b;
+        ut8Var3.getClass();
+        return new ela(elaVar2.a, new vt8(Arrays.asList(ut8Var3, ut8Var)));
+    }
+
+    public static int c(Set set) {
+        Iterator it = set.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i = ~(~(i + (next != null ? next.hashCode() : 0)));
+        }
+        return i;
+    }
+
+    public static dla d(rv5 rv5Var, rv5 rv5Var2) {
+        wyh.l(rv5Var, "set1");
+        wyh.l(rv5Var2, "set2");
+        return new dla(rv5Var, rv5Var2, (byte) 0);
     }
 }

@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum m3h implements cqh {
-    b(0),
-    c(1),
-    d(2);
+public final class m3h implements s08 {
+    public static final m3h a = new m3h();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    m3h(int i) {
-        this.a = i;
+    static {
+        zkg.l(mob.q(leg.class, new edg(1)));
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + m3h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

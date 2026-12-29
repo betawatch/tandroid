@@ -1,90 +1,101 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ft7 extends hl8 {
-    public ImageReceiver a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ xa7 c;
-    public final /* synthetic */ st7 d;
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 ft7, still in use, count: 1, list:
+  (r0v0 ft7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 ft7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ft7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF15(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(10),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(12),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(13),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(14),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(15),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(16),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(17),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(18),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(19),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF236(100);
 
-    public ft7(st7 st7Var, int i, xa7 xa7Var) {
-        this.d = st7Var;
-        this.b = i;
-        this.c = xa7Var;
+    public static final SparseArray a;
+
+    static {
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, r0);
+        sparseArray.put(1, r1);
+        sparseArray.put(2, r3);
+        sparseArray.put(3, r5);
+        sparseArray.put(4, r7);
+        sparseArray.put(5, r9);
+        sparseArray.put(6, r11);
+        sparseArray.put(7, r13);
+        sparseArray.put(8, r15);
+        sparseArray.put(9, r14);
+        sparseArray.put(10, r12);
+        sparseArray.put(11, r10);
+        sparseArray.put(12, r8);
+        sparseArray.put(13, r6);
+        sparseArray.put(14, r4);
+        sparseArray.put(15, r2);
+        sparseArray.put(16, r6);
+        sparseArray.put(17, r4);
+        sparseArray.put(18, r2);
+        sparseArray.put(19, r6);
     }
 
-    @Override // hl8, nl8
-    public final void C() {
-        ImageReceiver imageReceiver = this.a;
-        if (imageReceiver != null) {
-            imageReceiver.t0(true, true);
-        }
-        this.a = null;
+    public ft7(int i) {
     }
 
-    @Override // hl8, nl8
-    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (xa7Var != null) {
-            st7 st7Var = this.d;
-            ot7[] ot7VarArr = st7Var.b;
-            int length = ot7VarArr.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    break;
-                }
-                nt7 nt7Var = ot7VarArr[i2].h;
-                if (nt7Var != null && nt7Var.K) {
-                    for (int i3 = 0; i3 < nt7Var.getChildCount(); i3++) {
-                        View childAt = nt7Var.getChildAt(i3);
-                        if (childAt instanceof xd4) {
-                            xd4 xd4Var = (xd4) childAt;
-                            ArrayList<xa7> media = xd4Var.getMedia();
-                            int i4 = 0;
-                            while (i4 < media.size()) {
-                                xa7 xa7Var2 = media.get(i4);
-                                if (xa7Var2.j1() == xa7Var.j1() && xa7.E0(xa7Var2.k) == xa7.E0(xa7Var.k)) {
-                                    ArrayList arrayList = xd4Var.Q;
-                                    cg0 cg0Var = (i4 < 0 || i4 >= arrayList.size()) ? null : (cg0) arrayList.get(i4);
-                                    if (cg0Var != null && cg0Var.isAttachedToWindow() && cg0Var.getAlpha() > 0.0f) {
-                                        int[] iArr = new int[2];
-                                        cg0Var.getLocationInWindow(iArr);
-                                        ol8 ol8Var = new ol8();
-                                        ol8Var.b = iArr[0];
-                                        ol8Var.c = iArr[1];
-                                        ol8Var.d = nt7Var;
-                                        nt7Var.getLocationInWindow(iArr);
-                                        ol8Var.n = -iArr[1];
-                                        ImageReceiver imageReceiver = cg0Var.getImageReceiver();
-                                        ol8Var.a = imageReceiver;
-                                        ol8Var.e = imageReceiver.o();
-                                        ol8Var.h = ol8Var.a.y();
-                                        ol8Var.f = xa7.E0(xa7Var.k);
-                                        ol8Var.j = st7Var.R0();
-                                        this.a = ol8Var.a;
-                                        return ol8Var;
-                                    }
-                                } else {
-                                    i4++;
-                                }
-                            }
-                        }
-                    }
-                }
-                i2++;
-            }
-        }
-        return null;
+    public static ft7 valueOf(String str) {
+        return (ft7) Enum.valueOf(ft7.class, str);
     }
 
-    @Override // hl8, nl8
-    public final void Y(yv1 yv1Var) {
-        this.d.K1(yv1Var, this.b, this.c);
+    public static ft7[] values() {
+        return (ft7[]) b.clone();
     }
 }

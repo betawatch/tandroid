@@ -1,46 +1,39 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public enum w6f implements Parcelable {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7("required"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17("preferred"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27("discouraged");
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class w6f extends z6f {
+    public static boolean h = true;
+    public final int e;
+    public final oke f;
 
-    public static final Parcelable.Creator<w6f> CREATOR = new sbg((byte) 21);
-    public final String a;
-
-    w6f(String str) {
-        this.a = str;
+    public w6f(String str, int i, oke okeVar) {
+        super(str, (oke) null);
+        this.e = i;
+        this.f = okeVar;
     }
 
-    public static w6f a(String str) {
-        for (w6f w6fVar : values()) {
-            if (str.equals(w6fVar.a)) {
-                return w6fVar;
+    @Override // z6f, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i == 1) {
+                textPaint.setColor(yle.v0(null, z ? yle.Sc : yle.Qc, false));
+            } else {
+                textPaint.setColor(yle.v0(null, z ? yle.Rc : yle.Pc, false));
             }
         }
-        throw new meg(ss6.o("User verification requirement ", str, " not supported"));
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
+        oke okeVar = this.f;
+        if (okeVar != null) {
+            okeVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

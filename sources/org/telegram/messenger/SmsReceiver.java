@@ -10,7 +10,7 @@ import com.google.android.gms.common.api.Status;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class SmsReceiver extends BroadcastReceiver {
     public static volatile int a = -1;
@@ -23,7 +23,7 @@ public class SmsReceiver extends BroadcastReceiver {
         d = true;
         b = "error";
         if (th instanceof np) {
-            String a2 = bch.a(((np) th).getStatusCode());
+            String a2 = nfh.a(((np) th).getStatusCode());
             c = a2.matches("[A-Z_]{1,32}") ? a2 : "OTHER";
         } else if (th instanceof SecurityException) {
             c = "SECURITY_ERROR";
@@ -61,7 +61,7 @@ public class SmsReceiver extends BroadcastReceiver {
                             c = "TIMEOUT";
                         } else {
                             b = "error";
-                            String a2 = bch.a(i);
+                            String a2 = nfh.a(i);
                             if (!a2.matches("[A-Z_]{1,32}")) {
                                 a2 = "OTHER";
                             }
@@ -83,11 +83,11 @@ public class SmsReceiver extends BroadcastReceiver {
                         if (string != null) {
                             sharedPreferences.edit().putString("sms_hash_code", string + "|" + replace).commit();
                         }
-                        nm.h3(new nw2(replace, (byte) 7));
+                        nm.h3(new ow2(replace, (byte) 8));
                     }
                 }
             } catch (Throwable th) {
-                tg4.g(th, true);
+                ug4.g(th, true);
             }
         }
     }

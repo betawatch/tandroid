@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sc7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -17,16 +17,19 @@ public final /* synthetic */ class sc7 implements Runnable {
         tc7 tc7Var = this.b;
         switch (b) {
             case 0:
-                tc7Var.W = null;
-                if (y21.a) {
-                    tg4.b("chatItemAnimator enable notifications");
+                if (tc7Var.W != -1) {
+                    ex7.f(tc7Var.Y.g0.x).j(tc7Var.W);
+                    tc7Var.W = -1;
                     break;
                 }
                 break;
+            case 1:
+                tc7Var.Y.i();
+                break;
             default:
-                tc7Var.W = null;
-                if (y21.a) {
-                    tg4.b("chatItemAnimator enable notifications");
+                if (tc7Var.W != -1) {
+                    ex7.f(tc7Var.Y.g0.x).j(tc7Var.W);
+                    tc7Var.W = -1;
                     break;
                 }
                 break;

@@ -1,14 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class ang {
-    public static final sc4 a;
-    public static final sc4[] b;
+    public static final /* synthetic */ int a = 0;
 
     static {
-        sc4 sc4Var = new sc4("register", -1, 1L, true);
-        a = sc4Var;
-        b = new sc4[]{sc4Var, new sc4("unregister", -1, 1L, true)};
+        ang.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
     }
 }

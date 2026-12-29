@@ -4,32 +4,30 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class ftd extends TLMethod {
-    private int flags;
-    public int limit;
-    public boolean my_stories_from;
-    public int offset;
+    public TLRPC.TL_chatBannedRights banned_rights;
+    public y4c channel;
+    public g8c participant;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (c7d) TLObject.TLdeserialize("contacts.Blocked", i != -513392236 ? i != 182326673 ? null : new d7d() : new e7d(), inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "contacts.getBlocked";
+        return "channels.editBanned";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1702457472);
-        int flag = TLObject.setFlag(this.flags, 1, this.my_stories_from);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(-1763259007);
+        this.channel.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
+        this.banned_rights.serializeToStream(outputSerializedData);
     }
 }

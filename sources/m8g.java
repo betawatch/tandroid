@@ -1,77 +1,55 @@
 // default package
 
-import java.util.ListIterator;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class m8g extends b5f implements ListIterator {
-    public final int b;
-    public int c;
-    public final a9g d;
+public final class m8g extends d7g implements x75, y75 {
+    public static final sy5 l = r8g.a;
+    public final Context c;
+    public final yi9 d;
+    public final sy5 e;
+    public final Set f;
+    public final bi4 i;
+    public gua j;
+    public a8g k;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m8g(a9g a9gVar, int i) {
-        super((byte) 6);
-        int size = a9gVar.size();
-        v9i.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = a9gVar;
+    public m8g(Context context, yi9 yi9Var, bi4 bi4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = yi9Var;
+        this.i = bi4Var;
+        this.f = (Set) bi4Var.b;
+        this.e = l;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // d7g
+    public final void U(g9g g9gVar) {
+        this.d.post(new ay4((Object) this, (Object) g9gVar, false, (byte) 16));
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // x75
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
+    @Override // y75
+    public final void onConnectionFailed(wu2 wu2Var) {
+        this.k.b(wu2Var);
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            ua5.n();
-            return null;
+    @Override // x75
+    public final void onConnectionSuspended(int i) {
+        a8g a8gVar = this.k;
+        y7g y7gVar = (y7g) a8gVar.f.s.get(a8gVar.b);
+        if (y7gVar != null) {
+            if (y7gVar.k) {
+                y7gVar.k(new wu2(17, null, null));
+            } else {
+                y7gVar.onConnectionSuspended(i);
+            }
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            ua5.n();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

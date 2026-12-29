@@ -1,40 +1,13 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import android.content.Context;
+import android.media.session.MediaSession;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class w47 {
-    public z47 a;
-
-    public w47(String str, int i, int i2) {
-        if (str == null) {
-            i1g.h("package shouldn't be null");
-            throw null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            ji6.l("packageName should be nonempty");
-            throw null;
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            this.a = new y47(str, i, i2);
-        } else {
-            this.a = new z47(str, i, i2);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof w47) {
-            return this.a.equals(((w47) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+public final class w47 extends u47 {
+    @Override // q47
+    public final MediaSession a(Context context, String str) {
+        return aw1.e(context, str);
     }
 }

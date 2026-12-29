@@ -1,80 +1,22 @@
 // default package
 
-import android.graphics.Paint;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class dha {
-    public final Paint[] a = new Paint[vs8.G(3).length];
-    public wie b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class dha implements RequestDelegate {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ fha b;
 
-    public dha(wie wieVar) {
-        int i = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i >= paintArr.length) {
-                this.b = wieVar;
-                return;
-            } else {
-                paintArr[i] = new Paint(5);
-                i++;
-            }
-        }
+    public dha(fha fhaVar, String str) {
+        this.b = fhaVar;
+        this.a = str;
     }
 
-    public final void a(Paint paint, float f) {
-        bha M0 = aje.M0(this.b);
-        float f2 = this.c;
-        if (f2 <= 0.0f) {
-            f2 = nm.q.x;
-        }
-        float f3 = f2;
-        float f4 = this.d;
-        if (f4 <= 0.0f) {
-            f4 = nm.q.y;
-        }
-        float f5 = f4;
-        float f6 = this.e;
-        float f7 = this.f;
-        y65 y65Var = M0.e;
-        aha i = M0.i(1);
-        if (!bha.d(i)) {
-            i.c.g(paint, f3, f5, f6, f7, f);
-            return;
-        }
-        y65Var.b(i.i);
-        x65 x65Var = i.h;
-        if (x65Var == null) {
-            x65Var = y65.s;
-        }
-        y65Var.d = x65Var;
-        M0.e.g(paint, f3, f5, f6, f7, f * i.k);
-    }
-
-    public final Paint b(float f, int i) {
-        Paint paint = this.a[vs8.F(i)];
-        bha M0 = aje.M0(this.b);
-        float f2 = this.c;
-        if (f2 <= 0.0f) {
-            f2 = nm.q.x;
-        }
-        float f3 = f2;
-        float f4 = this.d;
-        if (f4 <= 0.0f) {
-            f4 = nm.q.y;
-        }
-        M0.a(i, paint, f3, f4, this.e, this.f, f);
-        return paint;
-    }
-
-    public final void c(float f, float f2, float f3, float f4) {
-        this.c = f;
-        this.d = f2;
-        this.e = f3;
-        this.f = f4;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        nm.h3(new t8a(this, this.a, (byte) 7));
     }
 }

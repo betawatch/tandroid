@@ -1,46 +1,35 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.UserInfoActivity;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d6f implements d8f {
+public final /* synthetic */ class d6f implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ UserInfoActivity b;
+    public final /* synthetic */ i6f b;
+    public final /* synthetic */ byte[] c;
 
-    public /* synthetic */ d6f(UserInfoActivity userInfoActivity, byte b) {
+    public /* synthetic */ d6f(i6f i6fVar, byte[] bArr, byte b) {
         this.a = b;
-        this.b = userInfoActivity;
+        this.b = i6fVar;
+        this.c = bArr;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
+        byte[] bArr = this.c;
+        i6f i6fVar = this.b;
         switch (b) {
             case 0:
-                userInfoActivity.N = (gqb) obj;
-                xa xaVar = userInfoActivity.y;
-                if (xaVar != null) {
-                    xaVar.j3.O(true);
-                }
-                userInfoActivity.n0(true);
+                i6fVar.u0(bArr);
                 break;
             default:
-                tub tubVar = (tub) obj;
-                if (userInfoActivity.O != tubVar) {
-                    userInfoActivity.O = tubVar;
-                    if (tubVar != null) {
-                        du2.v(null, 2131751156, u41.b0(userInfoActivity), R.raw.contact_check, 36);
-                    }
-                    userInfoActivity.n0(true);
-                    xa xaVar2 = userInfoActivity.y;
-                    if (xaVar2 != null) {
-                        xaVar2.j3.O(true);
-                        break;
-                    }
-                }
+                i6fVar.E0();
+                i6fVar.Y = bArr;
+                i6fVar.getMessagesController().A4(0L, "VALIDATE_PASSWORD");
+                i6f i6fVar2 = new i6f(9, i6fVar.X);
+                i6fVar2.N = i6fVar.N;
+                i6fVar2.M = i6fVar.M;
+                i6fVar.presentFragment(i6fVar2, true);
                 break;
         }
     }

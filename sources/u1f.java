@@ -1,97 +1,105 @@
 // default package
 
-import android.text.Layout;
+import android.net.Uri;
+import android.util.Log;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URI;
+import org.json.JSONArray;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class u1f {
-    public String a;
-    public int b;
-    public boolean c;
-    public int d;
-    public boolean e;
-    public float k;
-    public String l;
-    public Layout.Alignment o;
-    public Layout.Alignment p;
-    public gge r;
-    public String t;
-    public String u;
-    public String v;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public int j = -1;
-    public int m = -1;
-    public int n = -1;
-    public int q = -1;
-    public float s = Float.MAX_VALUE;
+public final class u1f extends Thread {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ nbf d;
 
-    public final void a(u1f u1fVar) {
-        int i;
-        Layout.Alignment alignment;
-        Layout.Alignment alignment2;
+    public u1f(String str, String str2, String str3, nbf nbfVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = nbfVar;
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        HttpURLConnection httpURLConnection;
         String str;
-        if (u1fVar != null) {
-            if (!this.c && u1fVar.c) {
-                this.b = u1fVar.b;
-                this.c = true;
+        nbf nbfVar = this.d;
+        String str2 = this.c;
+        boolean z = false;
+        try {
+            httpURLConnection = (HttpURLConnection) new URI(("https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + Uri.encode(this.a) + "&tl=" + Uri.encode(this.b) + "&dt=t&ie=UTF-8&oe=UTF-8&otf=1&ssel=0&tsel=0&kc=7&dt=at&dt=bd&dt=ex&dt=ld&dt=md&dt=qca&dt=rw&dt=rm&dt=ss&q=") + str2).toURL().openConnection();
+        } catch (Exception e) {
+            e = e;
+            httpURLConnection = null;
+        }
+        try {
+            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestProperty("User-Agent", h2f.d2[(int) Math.round(Math.random() * 5.0d)]);
+            httpURLConnection.setRequestProperty("Content-Type", "application/json");
+            StringBuilder sb = new StringBuilder();
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream(), bm1.a));
+            while (true) {
+                try {
+                    int read = bufferedReader.read();
+                    if (read == -1) {
+                        break;
+                    } else {
+                        sb.append((char) read);
+                    }
+                } finally {
+                }
             }
-            if (this.h == -1) {
-                this.h = u1fVar.h;
+            bufferedReader.close();
+            JSONArray b = j0i.b(sb.toString());
+            JSONArray jSONArray = b.getJSONArray(0);
+            try {
+                str = b.getString(2);
+            } catch (Exception unused) {
+                str = null;
             }
-            if (this.i == -1) {
-                this.i = u1fVar.i;
+            if (str != null && str.contains("-")) {
+                str.substring(0, str.indexOf("-"));
             }
-            if (this.a == null && (str = u1fVar.a) != null) {
-                this.a = str;
+            String str3 = "";
+            for (int i = 0; i < jSONArray.length(); i++) {
+                String string = jSONArray.getJSONArray(i).getString(0);
+                if (string != null && !string.equals("null")) {
+                    str3 = str3 + string;
+                }
             }
-            if (this.f == -1) {
-                this.f = u1fVar.f;
+            if (str2.length() > 0 && str2.charAt(0) == '\n') {
+                str3 = "\n" + str3;
             }
-            if (this.g == -1) {
-                this.g = u1fVar.g;
+            nm.h3(new t1f(nbfVar, str3, (byte) 0));
+        } catch (Exception e2) {
+            e = e2;
+            try {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append("failed to translate a text ");
+                sb2.append(httpURLConnection != null ? Integer.valueOf(httpURLConnection.getResponseCode()) : null);
+                sb2.append(" ");
+                sb2.append(httpURLConnection != null ? httpURLConnection.getResponseMessage() : null);
+                Log.e("translate", sb2.toString());
+            } catch (IOException e3) {
+                e3.printStackTrace();
             }
-            if (this.n == -1) {
-                this.n = u1fVar.n;
+            e.printStackTrace();
+            if (httpURLConnection != null) {
+                try {
+                    if (httpURLConnection.getResponseCode() == 429) {
+                        z = true;
+                    }
+                } catch (Exception unused2) {
+                    nm.h3(new r95(nbfVar, (byte) 8));
+                    return;
+                }
             }
-            if (this.o == null && (alignment2 = u1fVar.o) != null) {
-                this.o = alignment2;
-            }
-            if (this.p == null && (alignment = u1fVar.p) != null) {
-                this.p = alignment;
-            }
-            if (this.q == -1) {
-                this.q = u1fVar.q;
-            }
-            if (this.j == -1) {
-                this.j = u1fVar.j;
-                this.k = u1fVar.k;
-            }
-            if (this.r == null) {
-                this.r = u1fVar.r;
-            }
-            if (this.s == Float.MAX_VALUE) {
-                this.s = u1fVar.s;
-            }
-            if (this.t == null) {
-                this.t = u1fVar.t;
-            }
-            if (this.u == null) {
-                this.u = u1fVar.u;
-            }
-            if (this.v == null) {
-                this.v = u1fVar.v;
-            }
-            if (!this.e && u1fVar.e) {
-                this.d = u1fVar.d;
-                this.e = true;
-            }
-            if (this.m != -1 || (i = u1fVar.m) == -1) {
-                return;
-            }
-            this.m = i;
+            nm.h3(new f18((Object) nbfVar, z, (byte) 21));
         }
     }
 }

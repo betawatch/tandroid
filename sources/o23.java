@@ -1,18 +1,30 @@
 // default package
 
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class o23 extends LinearLayout implements tie {
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.U6));
-        hashSet.add(Integer.valueOf(aje.B6));
+public final class o23 implements TextWatcher {
+    public final /* synthetic */ zw2 a;
+    public final /* synthetic */ m23 b;
+
+    public o23(zw2 zw2Var, m23 m23Var) {
+        this.a = zw2Var;
+        this.b = m23Var;
     }
 
-    @Override // tie
-    public final void updateColors() {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        this.a.run();
+        this.b.run();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

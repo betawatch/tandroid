@@ -1,17 +1,36 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PointF;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class q58 extends ha7 {
-    public final /* synthetic */ y58 R0;
+public final class q58 extends View {
+    public final Paint a;
+    public float b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q58(y58 y58Var, Context context, PointF pointF, ArrayList arrayList, tn0 tn0Var, boolean z, p20 p20Var) {
-        super(context, pointF, arrayList, tn0Var, z, p20Var);
-        this.R0 = y58Var;
+    public q58(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(nm.M(2.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + nm.M(nm.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + nm.M(nm.V1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + nm.M(nm.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + nm.M(nm.V1(-5.33f, -7.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + nm.M(nm.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + nm.M(nm.V1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + nm.M(nm.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + nm.M(nm.V1(-5.33f, 0.0f, this.b)), paint);
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

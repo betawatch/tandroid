@@ -1,60 +1,72 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class cqa extends hl8 {
-    public final /* synthetic */ dqa a;
+public final /* synthetic */ class cqa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ze[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    public cqa(dqa dqaVar) {
-        this.a = dqaVar;
+    public /* synthetic */ cqa(ze[] zeVarArr, int i, int i2, byte b) {
+        this.a = b;
+        this.b = zeVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // hl8, nl8
-    public final boolean K() {
-        return true;
-    }
-
-    @Override // hl8, nl8
-    public final ol8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        od2 od2Var;
-        xa7 messageObject;
-        eqa eqaVar = this.a.c;
-        roa roaVar = eqaVar.r;
-        if (roaVar != null) {
-            int childCount = roaVar.getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                View childAt = eqaVar.r.getChildAt(i2);
-                if (!(childAt instanceof od2) || xa7Var == null || (messageObject = (od2Var = (od2) childAt).getMessageObject()) == null || messageObject.j1() != xa7Var.j1()) {
-                    imageReceiver = null;
-                } else {
-                    ArrayList arrayList = messageObject.s0;
-                    imageReceiver = (arrayList == null || i < 0 || i >= arrayList.size()) ? od2Var.Z1(i) : od2Var.Z1(((Integer) messageObject.s0.get(i)).intValue());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        final int i2 = this.c;
+        ze[] zeVarArr = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                ze zeVar = zeVarArr[0];
+                if (zeVar != null) {
+                    final byte b3 = 1;
+                    zeVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: hpa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    zeVarArr[0].show();
+                    break;
                 }
-                if (imageReceiver != null) {
-                    int[] iArr = new int[2];
-                    childAt.getLocationInWindow(iArr);
-                    ol8 ol8Var = new ol8();
-                    ol8Var.b = iArr[0];
-                    ol8Var.c = childAt.getPaddingTop() + iArr[1];
-                    ol8Var.d = eqaVar.r;
-                    ol8Var.m = null;
-                    ol8Var.a = imageReceiver;
-                    if (z) {
-                        ol8Var.e = imageReceiver.o();
-                    }
-                    ol8Var.h = imageReceiver.y();
-                    ol8Var.j = 0;
-                    ol8Var.i = 0;
-                    return ol8Var;
+                break;
+            default:
+                ze zeVar2 = zeVarArr[0];
+                if (zeVar2 != null) {
+                    zeVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: hpa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b2) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    zeVarArr[0].show();
+                    break;
                 }
-            }
+                break;
         }
-        return null;
     }
 }

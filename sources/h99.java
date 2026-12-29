@@ -1,32 +1,33 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h99 implements b8f, c8f {
-    public final /* synthetic */ m99 a;
+public final class h99 extends ch9 {
+    public r03 i3;
+    public v99 j3;
 
-    public /* synthetic */ h99(m99 m99Var) {
-        this.a = m99Var;
-    }
-
-    @Override // c8f
-    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
-        boolean z = false;
-        if (d3fVar.a == 16) {
-            Object obj = d3fVar.H;
-            if (!(obj instanceof p99) || !((p99) obj).g) {
-                this.a.q0(d3fVar, view);
-                z = true;
-            }
+    @Override // ch9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        if (this.j3 != null) {
+            canvas2 = canvas;
+            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+        } else {
+            canvas2 = canvas;
+            i = -1;
         }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // b8f
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.o0((d3f) obj, (View) obj2);
+        r03 r03Var = this.i3;
+        if (r03Var != null) {
+            r03Var.x(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        v99 v99Var = this.j3;
+        if (v99Var != null) {
+            v99Var.x(canvas2);
+            canvas2.restoreToCount(i);
+        }
     }
 }

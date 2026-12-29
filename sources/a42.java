@@ -1,29 +1,12 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a42 implements g42 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ex2 b;
+public interface a42 {
+    void R0(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j);
 
-    public /* synthetic */ a42(ex2 ex2Var, byte b) {
-        this.a = b;
-        this.b = ex2Var;
-    }
-
-    @Override // g42
-    public final String run() {
-        byte b = this.a;
-        ex2 ex2Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ex2Var.e;
-                return !arrayList.isEmpty() ? sf8.g().f((String) arrayList.get(0)) : "";
-            default:
-                ArrayList arrayList2 = ex2Var.e;
-                return !arrayList2.isEmpty() ? sf8.g().f((String) arrayList2.get(0)) : "";
-        }
-    }
+    void p0(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2);
 }

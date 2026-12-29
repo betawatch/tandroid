@@ -1,33 +1,27 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ld4 implements ce4, du5 {
-    public final /* synthetic */ xd4 a;
+public final /* synthetic */ class ld4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yd4 b;
 
-    public /* synthetic */ ld4(xd4 xd4Var) {
-        this.a = xd4Var;
+    public /* synthetic */ ld4(yd4 yd4Var, byte b) {
+        this.a = b;
+        this.b = yd4Var;
     }
 
-    @Override // du5
-    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (!z || z2) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yd4 yd4Var = this.b;
+        switch (b) {
+            case 0:
+                yd4Var.C();
+                break;
+            default:
+                yd4Var.requestLayout();
+                break;
         }
-        xd4 xd4Var = this.a;
-        if (xd4Var.h0 >= 1.0f) {
-            xd4Var.post(new kd4(xd4Var, (byte) 1));
-        }
-    }
-
-    @Override // du5
-    public final void p(ImageReceiver imageReceiver) {
-    }
-
-    @Override // du5
-    public final void J(int i, Drawable drawable) {
     }
 }

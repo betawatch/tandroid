@@ -1,108 +1,209 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class reb {
-    public final int a;
-    public final de b;
-    public final a95 c;
-    public int d;
-    public int e;
-    public final rm f;
-    public final rm g;
-    public boolean h;
-    public xi7 i;
-    public int j;
+public final class reb implements Runnable {
+    public final /* synthetic */ seb a;
 
-    public reb(View view) {
-        de deVar = new de(view, (byte) 5);
-        this.a = b6f.w0;
-        this.b = deVar;
-        h63 h63Var = h63.h;
-        this.f = new rm(deVar, 350L, h63Var);
-        this.g = new rm(deVar, 350L, h63Var);
-        a95 a95Var = new a95();
-        this.c = a95Var;
-        a95Var.a = true;
-        a95Var.b = true;
-        b(false);
-        float O = nm.O(2.0f);
-        Paint paint = a95Var.c;
-        paint.setStrokeWidth(O);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    public reb(seb sebVar) {
+        this.a = sebVar;
     }
 
-    public final Paint a(RectF rectF) {
-        int m;
-        int n;
-        int i = this.j;
-        int i2 = cke.b;
-        rm rmVar = this.g;
-        rm rmVar2 = this.f;
-        if (i != i2) {
-            this.j = i2;
-            try {
-                if (this.h) {
-                    m = aje.v0(null, aje.Qk, false);
-                    n = aje.v0(null, aje.Rk, false);
-                } else {
-                    xi7 xi7Var = this.i;
-                    if (xi7Var != null) {
-                        m = xi7Var.m(aje.I.o());
-                        n = this.i.n(aje.I.o());
+    public final void a() {
+        seb sebVar = this.a;
+        if (sebVar.U) {
+            return;
+        }
+        sebVar.U = true;
+        sebVar.M.clear();
+        sebVar.N.clear();
+        sebVar.J.clear();
+        sebVar.I.clear();
+        sebVar.K.clear();
+        sebVar.L.clear();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x007f, code lost:
+    
+        if (r14.charAt(r7) <= 57343) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x009c, code lost:
+    
+        if (r14.charAt(r7) != 9794) goto L28;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r7v28, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r7v38, types: [java.lang.CharSequence] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        int i;
+        int i2;
+        int C1;
+        HashMap hashMap;
+        int C12;
+        int i3;
+        String str;
+        seb sebVar = this.a;
+        HashMap hashMap2 = sebVar.K;
+        HashMap hashMap3 = sebVar.L;
+        HashMap hashMap4 = sebVar.M;
+        ArrayList arrayList = sebVar.J;
+        ul9 ul9Var = sebVar.e;
+        int i4 = sebVar.c;
+        if (TextUtils.isEmpty(sebVar.V)) {
+            return;
+        }
+        ml2 progressDrawable = ((y4f) ul9Var.c).h.getProgressDrawable();
+        progressDrawable.e = true;
+        progressDrawable.b = System.currentTimeMillis();
+        progressDrawable.invalidateSelf();
+        sebVar.U = false;
+        int i5 = sebVar.T + 1;
+        sebVar.T = i5;
+        ArrayList arrayList2 = new ArrayList(0);
+        LongSparseArray longSparseArray = new LongSparseArray(0);
+        HashMap hashMap5 = zz6.e0(i4).h0;
+        if (sebVar.V.length() <= 14) {
+            String str2 = sebVar.V;
+            int length = str2.length();
+            i2 = 1;
+            int i6 = 0;
+            while (i6 < length) {
+                int i7 = i4;
+                if (i6 < length - 1) {
+                    if (str2.charAt(i6) == 55356) {
+                        int i8 = i6 + 1;
+                        i3 = length;
+                        if (str2.charAt(i8) >= 57339) {
+                        }
+                    } else {
+                        i3 = length;
                     }
+                    if (str2.charAt(i6) == 8205) {
+                        int i9 = i6 + 1;
+                        if (str2.charAt(i9) != 9792) {
+                        }
+                        length = i3 - 2;
+                        str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 2, str2.length()));
+                        i6--;
+                        str2 = str;
+                        i6++;
+                        i4 = i7;
+                    }
+                } else {
+                    i3 = length;
                 }
-                if (m != this.d || n != this.e) {
-                    this.d = m;
-                    this.e = n;
-                    rmVar2.a(m, true);
-                    rmVar.a(n, true);
+                if (str2.charAt(i6) == 65039) {
+                    length = i3 - 1;
+                    str = TextUtils.concat(str2.subSequence(0, i6), str2.subSequence(i6 + 1, str2.length()));
+                    i6--;
+                    str2 = str;
+                    i6++;
+                    i4 = i7;
+                } else {
+                    length = i3;
+                    i6++;
+                    i4 = i7;
                 }
-            } catch (Exception e) {
-                tg4.g(e, true);
+            }
+            i = i4;
+            ArrayList arrayList3 = hashMap5 != null ? (ArrayList) hashMap5.get(str2.toString()) : null;
+            if (arrayList3 != null && !arrayList3.isEmpty()) {
+                a();
+                arrayList2.addAll(arrayList3);
+                int i10 = 0;
+                for (int size = arrayList3.size(); i10 < size; size = size) {
+                    TLRPC.Document document = (TLRPC.Document) arrayList3.get(i10);
+                    longSparseArray.put(document.id, document);
+                    i10++;
+                    arrayList3 = arrayList3;
+                }
+                hashMap4.put(arrayList2, sebVar.V);
+                sebVar.N.add(arrayList2);
+            }
+        } else {
+            i = i4;
+            i2 = 1;
+        }
+        if (hashMap5 != null && !hashMap5.isEmpty() && sebVar.V.length() > i2) {
+            String[] H0 = nm.H0();
+            if (!Arrays.equals(((v4f) ul9Var.b).b(), H0)) {
+                zz6.e0(i).P(H0, false);
+            }
+            ((v4f) ul9Var.b).i(H0);
+            zz6.e0(i).X(((v4f) ul9Var.b).b(), sebVar.V, false, new tg(this, i5, hashMap5, (byte) 19), false);
+        }
+        ArrayList u0 = zz6.e0(i).u0(0);
+        int size2 = u0.size();
+        int i11 = 0;
+        while (i11 < size2) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) u0.get(i11);
+            int C13 = nm.C1(tL_messages_stickerSet.set.title, sebVar.V);
+            if (C13 >= 0) {
+                if (C13 != 0) {
+                    hashMap = hashMap4;
+                    if (tL_messages_stickerSet.set.title.charAt(C13 - 1) != ' ') {
+                    }
+                } else {
+                    hashMap = hashMap4;
+                }
+                a();
+                arrayList.add(tL_messages_stickerSet);
+                hashMap3.put(tL_messages_stickerSet, Integer.valueOf(C13));
+            } else {
+                hashMap = hashMap4;
+                String str3 = tL_messages_stickerSet.set.short_name;
+                if (str3 != null && (C12 = nm.C1(str3, sebVar.V)) >= 0 && (C12 == 0 || tL_messages_stickerSet.set.short_name.charAt(C12 - 1) == ' ')) {
+                    a();
+                    arrayList.add(tL_messages_stickerSet);
+                    hashMap2.put(tL_messages_stickerSet, Boolean.TRUE);
+                }
+            }
+            i11++;
+            hashMap4 = hashMap;
+        }
+        HashMap hashMap6 = hashMap4;
+        ArrayList u02 = zz6.e0(i).u0(3);
+        int size3 = u02.size();
+        for (int i12 = 0; i12 < size3; i12++) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) u02.get(i12);
+            int C14 = nm.C1(tL_messages_stickerSet2.set.title, sebVar.V);
+            if (C14 < 0) {
+                String str4 = tL_messages_stickerSet2.set.short_name;
+                if (str4 != null && (C1 = nm.C1(str4, sebVar.V)) >= 0 && (C1 == 0 || tL_messages_stickerSet2.set.short_name.charAt(C1 - 1) == ' ')) {
+                    a();
+                    arrayList.add(tL_messages_stickerSet2);
+                    hashMap2.put(tL_messages_stickerSet2, Boolean.TRUE);
+                }
+            } else if (C14 == 0 || tL_messages_stickerSet2.set.title.charAt(C14 - 1) == ' ') {
+                a();
+                arrayList.add(tL_messages_stickerSet2);
+                hashMap3.put(tL_messages_stickerSet2, Integer.valueOf(C14));
             }
         }
-        int a = rmVar2.a(this.d, false);
-        int a2 = rmVar.a(this.e, false);
-        a95 a95Var = this.c;
-        a95Var.d(a, a2, 0, 0);
-        a95Var.b(rectF.left, rectF.top, rectF.right, rectF.bottom);
-        return a95Var.c;
-    }
-
-    public final void b(boolean z) {
-        this.h = true;
-        this.i = null;
-        this.j = cke.b;
-        d(aje.v0(null, aje.Qk, false), aje.v0(null, aje.Rk, false), z);
-    }
-
-    public final void c(xi7 xi7Var, boolean z) {
-        this.i = xi7Var;
-        this.j = cke.b;
-        if (xi7Var == null) {
-            b(z);
-        } else {
-            this.h = false;
-            d(xi7Var.m(aje.I.o()), xi7Var.n(aje.I.o()), z);
+        if (!arrayList.isEmpty() || !hashMap6.isEmpty()) {
+            ul9Var.r(true);
         }
-    }
-
-    public final void d(int i, int i2, boolean z) {
-        this.d = i;
-        this.e = i2;
-        if (!z) {
-            this.f.a(i, true);
-            this.g.a(i2, true);
+        o5e o5eVar = new o5e();
+        o5eVar.q = sebVar.V;
+        sebVar.R = ConnectionsManager.getInstance(i).sendRequest(o5eVar, new sua(this, o5eVar, (byte) 12));
+        if (oz3.h(sebVar.V)) {
+            f3e f3eVar = new f3e();
+            f3eVar.emoticon = sebVar.V;
+            f3eVar.hash = 0L;
+            sebVar.S = ConnectionsManager.getInstance(i).sendRequest(f3eVar, new rv0((Object) this, (Object) f3eVar, (Object) arrayList2, (Object) longSparseArray, (byte) 26));
         }
-        de deVar = this.b;
-        if (deVar != null) {
-            deVar.run();
-        }
+        sebVar.f();
     }
 }

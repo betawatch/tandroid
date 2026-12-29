@@ -1,6 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.util.Log;
+import java.util.concurrent.atomic.AtomicReference;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class w03 {
+public final class w03 {
+    public static final ll2 c = new ll2(17);
+    public final m48 a;
+    public final AtomicReference b = new AtomicReference(null);
+
+    public w03(m48 m48Var) {
+        this.a = m48Var;
+        m48Var.a(new ao2(this, (byte) 4));
+    }
+
+    public final ll2 a() {
+        w03 w03Var = (w03) this.b.get();
+        return w03Var == null ? c : w03Var.a();
+    }
+
+    public final boolean b() {
+        w03 w03Var = (w03) this.b.get();
+        return w03Var != null && w03Var.b();
+    }
+
+    public final boolean c() {
+        w03 w03Var = (w03) this.b.get();
+        return w03Var != null && w03Var.c();
+    }
+
+    public final void d(String str, long j, qc0 qc0Var) {
+        String i = h50.i("Deferring native open session: ", str);
+        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+            Log.v("FirebaseCrashlytics", i, null);
+        }
+        this.a.a(new hu0((Object) str, j, (Object) qc0Var, (byte) 1));
+    }
 }

@@ -1,37 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class ly5 {
-    public final int a;
-    public final int b;
+    public volatile boolean a;
+    public volatile int b;
 
-    public ly5(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && ly5.class == obj.getClass()) {
-            ly5 ly5Var = (ly5) obj;
-            if (this.a == ly5Var.a && this.b == ly5Var.b) {
-                return true;
+    public final int a() {
+        if (!this.a) {
+            synchronized (this) {
+                if (!this.a) {
+                    this.b = ama.a.getInt("round_video_video_bitrate", 1200000);
+                    this.a = true;
+                }
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("IntSize(");
-        sb.append(this.a);
-        sb.append(", ");
-        return emb.k(sb, this.b, ")");
+        return this.b;
     }
 }

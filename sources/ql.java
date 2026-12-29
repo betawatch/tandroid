@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ql implements ew3 {
+public final /* synthetic */ class ql implements fw3 {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ float b;
     public final /* synthetic */ Object c;
@@ -17,8 +17,8 @@ public final /* synthetic */ class ql implements ew3 {
         this.b = f;
     }
 
-    @Override // ew3
-    public final void a(xxa xxaVar, boolean z, float f, float f2) {
+    @Override // fw3
+    public final void a(sza szaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -35,16 +35,16 @@ public final /* synthetic */ class ql implements ew3 {
                 view.setTag(R.id.spring_was_translation_x_tag, null);
                 break;
             default:
-                kz4 kz4Var = (kz4) obj2;
-                hz4 hz4Var = (hz4) obj;
-                jz4 jz4Var = kz4Var.k1;
+                lz4 lz4Var = (lz4) obj2;
+                iz4 iz4Var = (iz4) obj;
+                kz4 kz4Var = lz4Var.k1;
                 if (!z) {
-                    jz4Var.setTranslationY(f3);
-                    jz4Var.O = false;
-                    kz4Var.m1 = null;
-                    kz4Var.n1 = null;
-                    if (hz4Var != null) {
-                        hz4Var.run();
+                    kz4Var.setTranslationY(f3);
+                    kz4Var.O = false;
+                    lz4Var.m1 = null;
+                    lz4Var.n1 = null;
+                    if (iz4Var != null) {
+                        iz4Var.run();
                         break;
                     }
                 }
@@ -52,9 +52,9 @@ public final /* synthetic */ class ql implements ew3 {
         }
     }
 
-    public /* synthetic */ ql(kz4 kz4Var, float f, hz4 hz4Var) {
-        this.c = kz4Var;
+    public /* synthetic */ ql(lz4 lz4Var, float f, iz4 iz4Var) {
+        this.c = lz4Var;
         this.b = f;
-        this.d = hz4Var;
+        this.d = iz4Var;
     }
 }

@@ -1,55 +1,57 @@
 // default package
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class so5 extends x1 {
-    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
-    public final Pattern b;
-    public final ro5 a = new ro5();
-    public boolean c = false;
-    public ne d = new ne((byte) 1);
+public abstract class so5 {
+    public static final Map a;
+    public static final Pattern b;
 
-    public so5(Pattern pattern) {
-        this.b = pattern;
+    static {
+        HashMap hashMap = new HashMap();
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(so5.class.getResourceAsStream("/org/commonmark/internal/util/entities.properties"), Charset.forName("UTF-8")));
+            while (true) {
+                try {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        bufferedReader.close();
+                        hashMap.put("NewLine", "\n");
+                        a = hashMap;
+                        b = Pattern.compile("^&#[Xx]?");
+                        return;
+                    }
+                    if (readLine.length() != 0) {
+                        int indexOf = readLine.indexOf("=");
+                        hashMap.put(readLine.substring(0, indexOf), readLine.substring(indexOf + 1));
+                    }
+                } finally {
+                }
+            }
+        } catch (IOException e) {
+            bs3.e("Failed reading data for HTML named character references", e);
+        }
     }
 
-    @Override // x1
-    public final void a(CharSequence charSequence) {
-        ne neVar = this.d;
-        StringBuilder sb = (StringBuilder) neVar.c;
-        if (neVar.b != 0) {
-            sb.append('\n');
+    public static String a(String str) {
+        Matcher matcher = b.matcher(str);
+        if (!matcher.find()) {
+            String str2 = (String) a.get(eu2.n(1, 1, str));
+            return str2 != null ? str2 : str;
         }
-        sb.append(charSequence);
-        neVar.b++;
-        Pattern pattern = this.b;
-        if (pattern == null || !pattern.matcher(charSequence).find()) {
-            return;
+        try {
+            int parseInt = Integer.parseInt(str.substring(matcher.end(), str.length() - 1), matcher.end() == 2 ? 10 : 16);
+            return parseInt == 0 ? "�" : new String(Character.toChars(parseInt));
+        } catch (IllegalArgumentException unused) {
+            return "�";
         }
-        this.c = true;
-    }
-
-    @Override // x1
-    public final void d() {
-        this.a.g = ((StringBuilder) this.d.c).toString();
-        this.d = null;
-    }
-
-    @Override // x1
-    public final im0 e() {
-        return this.a;
-    }
-
-    @Override // x1
-    public final km2 h(bt3 bt3Var) {
-        if (this.c) {
-            return null;
-        }
-        if (bt3Var.h && this.b == null) {
-            return null;
-        }
-        return km2.a(bt3Var.b);
     }
 }

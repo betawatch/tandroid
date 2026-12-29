@@ -1,14 +1,17 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public abstract class grc extends TLObject {
-    public float rate;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class grc extends lqc {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "speakingInGroupCallAction";
+    }
 
-    public static grc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (grc) TLObject.TLdeserialize("StatsGraph", i != -1901828938 ? i != -1092839390 ? i != 1244130093 ? null : new irc() : new jrc() : new hrc(), inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-651419003);
     }
 }

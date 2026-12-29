@@ -1,26 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class ppb extends TLObject {
-    public long bot_id;
-    public int flags;
-    public boolean has_settings;
-    public boolean inactive;
-    public boolean request_write_access;
-    public String short_name;
-    public boolean show_in_attach_menu;
-    public boolean show_in_side_menu;
-    public boolean side_menu_disclaimer_needed;
-    public ArrayList<ypb> peer_types = new ArrayList<>();
-    public ArrayList<qpb> icons = new ArrayList<>();
+public final class ppb {
+    public final mie a;
+    public final mie b;
 
-    public static ppb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (ppb) TLObject.TLdeserialize("AttachMenuBot", i != -928371502 ? i != -653423106 ? i != -381896846 ? null : new tpb() : new spb() : new TLRPC.TL_attachMenuBot_layer162(), inputSerializedData, i, z);
+    public ppb(mie mieVar, mie mieVar2) {
+        this.a = mieVar;
+        this.b = mieVar2;
     }
 }

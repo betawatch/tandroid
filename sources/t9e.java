@@ -1,60 +1,50 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class t9e extends TLMethod {
-    public boolean emojis;
-    private int flags;
-    public boolean masks;
-    public String short_name;
-    public String software;
-    public ArrayList<TLRPC.TL_inputStickerSetItem> stickers = new ArrayList<>();
-    public boolean text_color;
-    public h3c thumb;
-    public String title;
-    public b9c user_id;
+    public c8c credentials;
+    public int flags;
+    public long form_id;
+    public c7c invoice;
+    public String requested_info_id;
+    public String shipping_option_id;
+    public long tip_amount;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.messages_StickerSet.TLdeserialize(inputSerializedData, i, z);
+        return zhd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stickers.createStickerSet";
+        return "payments.sendPaymentForm";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1876841625);
-        int flag = TLObject.setFlag(this.flags, 1, this.masks);
+        outputSerializedData.writeInt32(755192367);
+        int flag = TLObject.setFlag(this.flags, 1, this.requested_info_id != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 32, this.emojis);
+        int flag2 = TLObject.setFlag(flag, 2, this.shipping_option_id != null);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 64, this.text_color);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 4, this.thumb != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 8, this.software != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        this.user_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.short_name);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.thumb.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.form_id);
+        this.invoice.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.requested_info_id);
         }
-        Vector.serialize(outputSerializedData, this.stickers);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.software);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeString(this.shipping_option_id);
+        }
+        this.credentials.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt64(this.tip_amount);
         }
     }
 }

@@ -1,26 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class va7 {
-    public final int a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final String f;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-    public va7(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = z2;
-        this.e = z && z3;
-        this.f = str;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public abstract class va7 extends FrameLayout implements rle {
+    public k2d a;
+    public od6 b;
+    public lp4 c;
+    public boolean d;
+    public int e;
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        od6 od6Var = this.b;
+        lp4 lp4Var = this.c;
+        View view = (View) getParent();
+        if (view != null && view.getWidth() > 0) {
+            i = View.MeasureSpec.makeMeasureSpec(view.getWidth(), TLObject.FLAG_30);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), TLObject.FLAG_30);
+        this.d = true;
+        boolean z = lp4Var.getVisibility() == 0;
+        od6Var.setVisibility(8);
+        if (z) {
+            lp4Var.setVisibility(8);
+        }
+        super.onMeasure(i, makeMeasureSpec);
+        if (z) {
+            lp4Var.getLayoutParams().width = getMeasuredWidth();
+            lp4Var.setVisibility(0);
+        }
+        od6Var.setVisibility(0);
+        od6Var.getLayoutParams().width = getMeasuredWidth() - nm.M(24.0f);
+        this.d = false;
+        super.onMeasure(i, makeMeasureSpec);
     }
 
-    public va7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.d) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // rle
+    public final void updateColors() {
+        try {
+            int v0 = yle.v0(null, yle.C5, false);
+            if (v0 != this.e) {
+                this.e = v0;
+                yle.G1(getBackground(), v0, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+    }
+
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

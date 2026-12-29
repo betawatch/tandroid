@@ -1,58 +1,126 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class yxb extends TLObject {
-    public long community_id;
-    public myb draft;
-    public int flags;
-    public int folder_id;
-    public long id;
-    public boolean isFolder;
-    public int last_message_date;
-    public hic notify_settings;
-    public cic peer;
-    public boolean pinned;
-    public int pinnedNum;
-    public int pts;
-    public int read_inbox_max_id;
-    public int read_outbox_max_id;
-    public boolean spam;
-    public int top_message;
-    public int ttl_period;
-    public int unread_count;
-    public boolean unread_mark;
-    public int unread_mentions_count;
-    public int unread_poll_votes_count;
-    public int unread_reactions_count;
-    public boolean view_forum_as_messages;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public class yxb extends dxb {
+    public static final int constructor = 640893467;
 
-    public static yxb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_dialog_layer149;
-        switch (i) {
-            case TLRPC.TL_dialog_layer149.constructor /* -1460809483 */:
-                tL_dialog_layer149 = new TLRPC.TL_dialog_layer149();
-                break;
-            case TLRPC.TL_dialog_layer223.constructor /* -712374074 */:
-                tL_dialog_layer149 = new TLRPC.TL_dialog_layer223();
-                break;
-            case -141948557:
-                tL_dialog_layer149 = new jyb();
-                break;
-            case iyb.constructor /* -58066957 */:
-                tL_dialog_layer149 = new iyb();
-                break;
-            case 1908216652:
-                tL_dialog_layer149 = new kyb();
-                break;
-            default:
-                tL_dialog_layer149 = null;
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public String getName() {
+        return "chatFull";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.can_set_username = TLObject.hasFlag(readInt32, 128);
+        this.has_scheduled = TLObject.hasFlag(this.flags, 256);
+        this.translations_disabled = TLObject.hasFlag(this.flags, TLObject.FLAG_19);
+        this.has_welcome_messages = TLObject.hasFlag(this.flags, TLObject.FLAG_21);
+        this.id = inputSerializedData.readInt64(z);
+        this.about = inputSerializedData.readString(z);
+        this.participants = tyb.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.chat_photo = TLRPC.Photo.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
-        return (yxb) TLObject.TLdeserialize("Dialog", tL_dialog_layer149, inputSerializedData, i, z);
+        this.notify_settings = zkc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.exported_invite = o2c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.bot_info = Vector.deserialize(inputSerializedData, new nfe((byte) 2), z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.pinned_msg_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            this.folder_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.call = y6c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            this.ttl_period = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.groupcall_default_join_as = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            this.theme_emoticon = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.requests_pending = inputSerializedData.readInt32(z);
+            this.recent_requesters = Vector.deserializeLong(inputSerializedData, z);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.available_reactions = yyb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_20)) {
+            this.reactions_limit = inputSerializedData.readInt32(z);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        int flag = TLObject.setFlag(this.flags, 128, this.can_set_username);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 256, this.has_scheduled);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, TLObject.FLAG_19, this.translations_disabled);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, TLObject.FLAG_21, this.has_welcome_messages);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 65536, this.theme_emoticon != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        outputSerializedData.writeInt64(this.id);
+        outputSerializedData.writeString(this.about);
+        this.participants.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.chat_photo.serializeToStream(outputSerializedData);
+        }
+        this.notify_settings.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.exported_invite.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.bot_info);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            outputSerializedData.writeInt32(this.pinned_msg_id);
+        }
+        if (TLObject.hasFlag(this.flags, 2048)) {
+            outputSerializedData.writeInt32(this.folder_id);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.call.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+            outputSerializedData.writeInt32(this.ttl_period);
+        }
+        if (TLObject.hasFlag(this.flags, 32768)) {
+            this.groupcall_default_join_as.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 65536)) {
+            outputSerializedData.writeString(this.theme_emoticon);
+        }
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            outputSerializedData.writeInt32(this.requests_pending);
+            Vector.serializeLong(outputSerializedData, this.recent_requesters);
+        }
+        if (TLObject.hasFlag(this.flags, 262144)) {
+            this.available_reactions.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_20)) {
+            outputSerializedData.writeInt32(this.reactions_limit);
+        }
     }
 }

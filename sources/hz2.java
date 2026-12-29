@@ -1,13 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface hz2 {
-    Object fold(Object obj, kx4 kx4Var);
-
-    fz2 get(gz2 gz2Var);
-
-    hz2 minusKey(gz2 gz2Var);
-
-    hz2 plus(hz2 hz2Var);
+public interface hz2 extends jz2 {
+    iz2 getKey();
 }

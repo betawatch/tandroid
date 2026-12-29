@@ -1,38 +1,25 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class e11 {
-    public final long a;
-    public int b;
-    public c11 c;
-    public c11 d;
-    public int e;
-    public long f;
-    public boolean g;
-    public byte[] h;
-    public int i;
-    public int j;
-    public final LinkedHashMap k = new LinkedHashMap();
-    public long l;
+public interface e11 {
+    void a(String str);
 
-    public e11(long j) {
-        this.a = j;
-    }
+    void b(float f);
 
-    public final boolean a() {
-        if (this.h == null) {
-            return false;
-        }
-        Iterator it = this.k.values().iterator();
-        while (it.hasNext()) {
-            if (((m11) it.next()).i == null) {
-                return false;
-            }
-        }
-        return true;
-    }
+    void c(l11 l11Var);
+
+    void d(long j);
+
+    void e(v01 v01Var);
+
+    void f();
+
+    void g(long j, int i, long j2);
+
+    long h();
+
+    oi i(i11 i11Var, h11 h11Var);
+
+    d11 j(Runnable runnable, long j);
 }

@@ -1,35 +1,27 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class b9g extends c4 {
-    public static final Parcelable.Creator<b9g> CREATOR = new f7g((byte) 18);
-    public final String a;
+public abstract class b9g {
+    public final byte a;
 
-    public b9g(String str) {
-        dvh.h(str);
-        this.a = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public b9g(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof b9g) {
-            return this.a.equals(((b9g) obj).a);
-        }
-        return false;
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
+    public abstract void a(Status status);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 1, this.a);
-        wwh.s(parcel, r);
-    }
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(uk9 uk9Var, boolean z);
+
+    public abstract void d(y7g y7gVar);
 }

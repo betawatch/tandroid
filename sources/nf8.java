@@ -1,232 +1,231 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.a;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.RectF;
+import android.text.Spannable;
+import android.text.TextPaint;
+import android.view.Menu;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class nf8 {
-    public static final List m;
-    public static final List n;
-    public static final int o;
-    public static final int p;
-    public static final int q;
-    public static final nf8[] r;
-    public final SharedPreferences a;
-    public final ArrayList b;
-    public final HashMap c;
-    public List d;
-    public boolean e;
-    public int f;
-    public int g;
-    public int h;
-    public float i;
-    public String j;
-    public boolean k;
-    public boolean l;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class nf8 extends ChatActivityEnterView {
+    public ValueAnimator A9;
+    public int B9;
+    public int C9;
+    public int D9;
+    public final /* synthetic */ tg8 E9;
 
-    static {
-        List asList = Arrays.asList(-2645892, -8409090, -5926949, -2386514, -4531041);
-        m = asList;
-        List asList2 = Arrays.asList(-47814, -30208, -10742, -13318311, -10230046, -16087809, -4236558, -16777216, -1);
-        n = asList2;
-        int size = asList.size();
-        o = size;
-        int size2 = asList2.size();
-        p = size2;
-        q = size + size2;
-        r = new nf8[4];
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nf8(tg8 tg8Var, Activity activity, tg8 tg8Var2, gw0 gw0Var) {
+        super(activity, tg8Var2, null, true, gw0Var);
+        this.E9 = tg8Var;
     }
 
-    public nf8(int i) {
-        int i2 = q;
-        this.b = new ArrayList(i2);
-        HashMap hashMap = new HashMap(n21.a.size());
-        this.c = hashMap;
-        this.d = new ArrayList(i2);
-        int i3 = 0;
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("photo_color_palette_" + i, 0);
-        this.a = sharedPreferences;
-        this.f = sharedPreferences.getInt("brush", 0);
-        this.i = sharedPreferences.getFloat("weight", 0.5f);
-        this.j = sharedPreferences.getString("typeface", "roboto");
-        this.g = sharedPreferences.getInt("text_alignment", 0);
-        this.h = sharedPreferences.getInt("text_type", 0);
-        this.k = sharedPreferences.getBoolean("fill_shapes", false);
-        int i4 = 0;
-        while (i4 < o) {
-            i4 = ss6.g((int) sharedPreferences.getLong(emb.j(i4, "color_"), ((Integer) m.get(i4)).intValue()), i4, 1, this.b);
-        }
-        while (true) {
-            if (i3 >= n21.a.size()) {
-                hashMap.put(-1, Integer.valueOf((int) sharedPreferences.getLong("brush_color_-1", -1L)));
+    /* JADX WARN: Removed duplicated region for block: B:14:0x002a  */
+    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void A3() {
+        boolean z;
+        tx1 tx1Var;
+        tg8 tg8Var = this.E9;
+        boolean z2 = tg8Var.k2;
+        if (!tg8Var.F1.c1()) {
+            nf8 nf8Var = tg8Var.F1;
+            if ((nf8Var.c3 || nf8Var.g5 <= 0.0f) && ((tx1Var = this.i1) == null || tx1Var.getVisibility() != 0)) {
+                z = false;
+                tg8Var.k2 = z;
+                if (z2 == z) {
+                    if (tg8Var.o1) {
+                        lmb lmbVar = ((cmb) tg8Var.u1).d;
+                        lmbVar.L0 = z;
+                        lmbVar.U();
+                    }
+                    invalidate();
+                    tg8Var.G0.invalidate();
+                    return;
+                }
                 return;
+            }
+        }
+        z = true;
+        tg8Var.k2 = z;
+        if (z2 == z) {
+        }
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void H0(Menu menu) {
+        yv1.M6(menu, null, false, !this.E9.s1.f, true, true);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean K1() {
+        long messageMinPrice;
+        int i;
+        if (this.s2.getAlpha() < 0.5f) {
+            u1();
+            return false;
+        }
+        tg8 tg8Var = this.E9;
+        if (!tg8Var.s1.f) {
+            return super.K1();
+        }
+        long j = tg8Var.o3;
+        messageMinPrice = tg8Var.getMessageMinPrice();
+        long max = Math.max(j, messageMinPrice);
+        TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
+        CharSequence k0 = dc7.k0(textWithEntities, false, false, new TextPaint());
+        int length = k0.length();
+        int[] iArr = mk7.w1(tg8Var.g2).Z3;
+        if (length > ((iArr == null || iArr.length <= 2) ? 400 : iArr[2])) {
+            NumberTextView numberTextView = this.f0;
+            if (numberTextView != null) {
+                nm.F3(3.5f, numberTextView, null);
+                try {
+                    this.f0.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+            }
+            return false;
+        }
+        if (!tg8Var.p0(true)) {
+            if (k0 instanceof Spannable) {
+                Spannable spannable = (Spannable) k0;
+                i = ((nn[]) spannable.getSpans(0, k0.length(), nn.class)).length + ((lz3[]) spannable.getSpans(0, k0.length(), lz3.class)).length;
             } else {
-                hashMap.put(Integer.valueOf(i3), Integer.valueOf((int) sharedPreferences.getLong(emb.j(i3, "brush_color_"), ((n21) r7.get(i3)).b())));
-                i3++;
+                i = 0;
+            }
+            int i2 = (int) max;
+            if (i > tm5.b(tg8Var.g2, i2, 2) || k0.length() > tm5.b(tg8Var.g2, i2, 1)) {
+                tg8Var.B0();
+                return false;
             }
         }
+        tg8Var.p0.n(textWithEntities, max);
+        this.I0.setText("");
+        nm.x1(this);
+        tg8Var.o3 = 0L;
+        tg8Var.b0(true);
+        Q(true);
+        return true;
     }
 
-    public static nf8 e(int i) {
-        nf8[] nf8VarArr = r;
-        if (nf8VarArr[i] == null) {
-            nf8VarArr[i] = new nf8(i);
-        }
-        return nf8VarArr[i];
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void K2(int i, boolean z) {
+        super.K2(i, z);
+        A3();
     }
 
-    public final void a() {
-        this.d.clear();
-        this.d.addAll(m);
-        SharedPreferences.Editor edit = this.a.edit();
-        for (int i = 0; i < n21.a.size(); i++) {
-            edit.remove("brush_color_" + i);
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean L1(boolean z, int i, int i2, long j, boolean z2) {
+        tg8 tg8Var = this.E9;
+        if (!mk7.w1(tg8Var.g2).B2()) {
+            return super.L1(z, i, i2, j, z2);
         }
-        edit.remove("brush_color_-1");
-        this.c.clear();
-        edit.apply();
-        g();
+        csg.b(tg8Var.g2);
+        return false;
     }
 
-    public final int b(int i) {
-        int i2 = q;
-        if (i < 0 || i >= i2) {
-            as3.f(emb.j(i2, "Color palette index should be in range 0 ... "));
-            return 0;
-        }
-        List list = n;
-        ArrayList arrayList = new ArrayList(list);
-        arrayList.addAll(this.b);
-        if (i < arrayList.size()) {
-            return ((Integer) arrayList.get(i)).intValue();
-        }
-        int i3 = p;
-        return i < i3 ? ((Integer) list.get(i)).intValue() : ((Integer) m.get(i - i3)).intValue();
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void O2(boolean z) {
+        tg8 tg8Var = this.E9;
+        P2(tg8Var.j1 || tg8Var.k1, z);
     }
 
-    public final int c() {
-        Integer valueOf = Integer.valueOf(this.f);
-        HashMap hashMap = this.c;
-        Integer num = (Integer) hashMap.get(valueOf);
-        if (num == null) {
-            num = Integer.valueOf((int) this.a.getLong("brush_color_" + this.f, this.f == -1 ? -1L : ((n21) n21.a.get(r2)).b()));
-            hashMap.put(Integer.valueOf(this.f), num);
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void Y1(float f, float f2, float f3, boolean z) {
+        LinearLayout linearLayout = this.E9.K1;
+        if (linearLayout != null) {
+            linearLayout.setTranslationX((1.0f - f3) * f);
         }
-        return num.intValue();
+        super.Y1(f, f2, f3, z);
     }
 
-    public final int d() {
-        int c = c();
-        ArrayList arrayList = new ArrayList(n);
-        arrayList.addAll(this.b);
-        for (int i = 0; i < arrayList.size(); i++) {
-            if (((Integer) arrayList.get(i)).intValue() == c) {
-                return i;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void d1() {
+        A3();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        TextView textView;
+        TextView textView2;
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        RectF rectF = nm.P;
+        float width = getWidth();
+        tg8 tg8Var = this.E9;
+        rectF.set(0.0f, 0.0f, width + (tg8Var.M1 != null ? this.H * 1.5f : 0.0f), getHeight());
+        boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
+        if (motionEvent.getAction() == 0) {
+            if (contains && (textView2 = tg8Var.M1) != null) {
+                textView2.setPressed(true);
             }
-        }
-        return 0;
-    }
-
-    public final float f(String str, float f) {
-        return this.a.getFloat("weight_" + str, f);
-    }
-
-    public final void g() {
-        if (!this.d.isEmpty() || this.e) {
-            SharedPreferences.Editor edit = this.a.edit();
-            if (!this.d.isEmpty()) {
-                int i = 0;
-                while (i < o) {
-                    edit.putLong(emb.j(i, "color_"), ((Integer) (i < this.d.size() ? this.d : m).get(i)).intValue());
-                    i++;
+        } else if (motionEvent.getAction() == 1) {
+            TextView textView3 = tg8Var.M1;
+            if (textView3 != null) {
+                if (contains && textView3.isPressed()) {
+                    tg8Var.S0();
                 }
-                ArrayList arrayList = this.b;
-                arrayList.clear();
-                arrayList.addAll(this.d);
-                this.d.clear();
+                tg8Var.M1.setPressed(false);
             }
-            if (this.e) {
-                if (((Integer) this.c.get(Integer.valueOf(this.f))) != null) {
-                    edit.putLong("brush_color_" + this.f, r1.intValue());
-                }
-                this.e = false;
-            }
-            edit.apply();
+        } else if (motionEvent.getAction() == 3 && (textView = tg8Var.M1) != null) {
+            textView.setPressed(false);
+        }
+        TextView textView4 = tg8Var.M1;
+        return textView4 != null && textView4.isPressed();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final int getMessagesCount() {
+        if (this.E9.s1.f) {
+            return 1;
+        }
+        return super.getMessagesCount();
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final long getStarsPrice() {
+        long messageMinPrice;
+        tg8 tg8Var = this.E9;
+        if (!tg8Var.s1.f) {
+            return super.getStarsPrice();
+        }
+        messageMinPrice = tg8Var.getMessageMinPrice();
+        return Math.max(messageMinPrice, tg8Var.o3);
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean m2(Runnable runnable) {
+        this.E9.X(runnable);
+        return true;
+    }
+
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void n1(int i, int i2) {
+        tg8 tg8Var = this.E9;
+        if (tg8Var.F1 != null) {
+            this.f4 = true;
+            this.C9 = this.I0.getMeasuredHeight();
+            this.D9 = this.I0.getScrollY();
+            invalidate();
+            tg8Var.invalidate();
+            this.B9 = tg8Var.F1.getBackgroundTop();
         }
     }
 
-    public final void h(int i, boolean z) {
-        List list;
-        ArrayList arrayList = new ArrayList(n);
-        Collection collection = this.b;
-        arrayList.addAll(collection);
-        int indexOf = arrayList.indexOf(Integer.valueOf(i));
-        HashMap hashMap = this.c;
-        if (indexOf != -1) {
-            if (z) {
-                hashMap.put(Integer.valueOf(this.f), Integer.valueOf(b(indexOf)));
-                this.e = true;
-                return;
-            }
-            return;
-        }
-        if (!this.d.isEmpty()) {
-            collection = this.d;
-        }
-        ArrayList arrayList2 = new ArrayList(collection);
-        this.d.clear();
-        this.d.add(Integer.valueOf(i));
-        int i2 = 0;
-        while (true) {
-            int size = arrayList2.size() - 1;
-            list = this.d;
-            if (i2 >= size) {
-                break;
-            }
-            list.add((Integer) arrayList2.get(i2));
-            i2++;
-        }
-        int size2 = list.size();
-        List list2 = m;
-        int size3 = list2.size();
-        List list3 = this.d;
-        if (size2 < size3) {
-            for (int size4 = list3.size(); size4 < list2.size(); size4++) {
-                this.d.add((Integer) list2.get(size4));
-            }
-        } else if (list3.size() > list2.size()) {
-            this.d = this.d.subList(0, list2.size());
-        }
-        if (z) {
-            hashMap.put(Integer.valueOf(this.f), Integer.valueOf(i));
-            this.e = true;
-        }
-    }
-
-    public final void i(int i, boolean z) {
-        this.f = i;
-        if (z) {
-            this.a.edit().putInt("brush", i).apply();
-        }
-        Integer num = (Integer) this.c.get(Integer.valueOf(i));
-        if (num != null) {
-            h(num.intValue(), false);
-            g();
-        }
-    }
-
-    public final void j(float f) {
-        this.i = f;
-        this.a.edit().putFloat("weight", f).apply();
-    }
-
-    public final void k(String str, float f) {
-        this.a.edit().putFloat("weight_" + str, f).apply();
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final boolean x() {
+        return this.E9.p0(true);
     }
 }

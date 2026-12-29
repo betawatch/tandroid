@@ -43,9 +43,9 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener {
+public class SecretMediaViewer implements ax7, GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener {
     public static volatile SecretMediaViewer z1;
     public float B0;
     public float C0;
@@ -53,7 +53,7 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
     public float E0;
     public float F0;
     public float G0;
-    public kk8 H;
+    public cm8 H;
     public float H0;
     public boolean I;
     public float I0;
@@ -68,41 +68,41 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
     public boolean N;
     public GestureDetector N0;
     public boolean O;
-    public ut1 P;
+    public wt1 P;
     public float P0;
     public int Q;
     public int R;
     public float R0;
-    public lcf S;
+    public igf S;
     public float S0;
-    public cu8 T;
+    public vv8 T;
     public float T0;
-    public hua U;
+    public bwa U;
     public float U0;
     public View V;
     public float V0;
-    public g6a W;
+    public b8a W;
     public float W0;
     public ImageView X;
     public float X0;
-    public xn8 Y;
+    public pp8 Y;
     public float Y0;
     public FrameLayout Z;
     public float Z0;
     public int a;
-    public tj8 a0;
+    public ll8 a0;
     public float a1;
     private float animationValue;
     public Activity b;
-    public gl8 b0;
+    public ym8 b0;
     public boolean b1;
     public WindowManager.LayoutParams c;
-    public sk8 c0;
+    public km8 c0;
     public boolean c1;
-    public sx5 d;
+    public tx5 d;
     public int d0;
     public boolean d1;
-    public u6a e;
+    public p8a e;
     public boolean e0;
     public boolean e1;
     public View f;
@@ -112,20 +112,20 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
     public long h0;
     public boolean h1;
     public WindowInsets i0;
-    public h3a i1;
-    public xa7 j0;
+    public c5a i1;
+    public dc7 j0;
     public boolean j1;
-    public au5 k0;
+    public cu5 k0;
     public boolean l0;
-    public f6a n;
-    public z86 n1;
+    public a8a n;
+    public d96 n1;
     public byte o0;
     public boolean o1;
     public long p0;
     public int p1;
     public Runnable q0;
     public boolean q1;
-    public ym5 r;
+    public an5 r;
     public boolean r0;
     public Runnable r1;
     public boolean s;
@@ -150,10 +150,10 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
     public final DecelerateInterpolator O0 = new DecelerateInterpolator(1.5f);
     public float Q0 = 1.0f;
     public boolean f1 = true;
-    public final z5a k1 = new z5a(this, 2);
+    public final u7a k1 = new u7a(this, 2);
     public final int[] l1 = new int[2];
     public final int[] m1 = new int[2];
-    public final z5a t1 = new z5a(this, 3);
+    public final u7a t1 = new u7a(this, 3);
     private Path v1 = new Path();
     public final bo w1 = new bo("videoCrossfadeAlpha", 14);
     public final bo x1 = new bo("animationValue", 15);
@@ -192,7 +192,7 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         animatorSet.playTogether(ObjectAnimator.ofFloat(this, "animationValue", 0.0f, 1.0f));
         this.M0.setInterpolator(this.O0);
         this.M0.setDuration(250L);
-        this.M0.addListener(new e6a(this, (byte) 3));
+        this.M0.addListener(new z7a(this, (byte) 3));
         this.M0.start();
     }
 
@@ -236,8 +236,8 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean c(boolean z, boolean z2) {
-        ol8 ol8Var;
-        kk8 kk8Var;
+        gn8 gn8Var;
+        cm8 cm8Var;
         Runnable runnable;
         Runnable runnable2;
         char c;
@@ -277,44 +277,44 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                         nm.u3(activity3.getWindow(), i3, true, null);
                     }
                 }
-                z86 z86Var = this.n1;
-                if (z86Var != null) {
-                    z86Var.a();
+                d96 d96Var = this.n1;
+                if (d96Var != null) {
+                    d96Var.a();
                     this.n1 = null;
                 }
-                yv7.f(this.a).n(this, yv7.v);
-                yv7.f(this.a).n(this, yv7.n0);
-                yv7.f(this.a).n(this, yv7.k0);
+                ex7.f(this.a).n(this, ex7.v);
+                ex7.f(this.a).n(this, ex7.n0);
+                ex7.f(this.a).n(this, ex7.k0);
                 this.m0 = false;
                 System.currentTimeMillis();
-                ut1 ut1Var = this.P;
-                if (ut1Var != null) {
-                    xa7 xa7Var = this.j0;
-                    TLRPC.MessageMedia messageMedia = xa7Var.k.media;
+                wt1 wt1Var = this.P;
+                if (wt1Var != null) {
+                    dc7 dc7Var = this.j0;
+                    TLRPC.MessageMedia messageMedia = dc7Var.k.media;
                     if (!(messageMedia.photo instanceof TLRPC.TL_photoEmpty) && !(messageMedia.document instanceof TLRPC.TL_documentEmpty)) {
-                        ol8Var = ut1Var.M(xa7Var, null, 0, true, false);
-                        kk8Var = this.H;
-                        if (kk8Var != null) {
-                            kk8Var.f0();
+                        gn8Var = wt1Var.M(dc7Var, null, 0, true, false);
+                        cm8Var = this.H;
+                        if (cm8Var != null) {
+                            cm8Var.f0();
                         }
                         PhotoBackgroundDrawable photoBackgroundDrawable = this.n0;
                         if (z) {
                             l(false, true);
                             AnimatorSet animatorSet = new AnimatorSet();
-                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this.e, (Property<u6a, Float>) View.SCALE_X, 0.9f);
-                            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this.e, (Property<u6a, Float>) View.SCALE_Y, 0.9f);
+                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this.e, (Property<p8a, Float>) View.SCALE_X, 0.9f);
+                            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this.e, (Property<p8a, Float>) View.SCALE_Y, 0.9f);
                             ObjectAnimator ofInt = ObjectAnimator.ofInt(photoBackgroundDrawable, fp.d, 0);
                             y30 y30Var = this.J;
                             Property property = View.ALPHA;
                             ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(y30Var, (Property<y30, Float>) property, 0.0f);
-                            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(this.c0, (Property<sk8, Float>) property, 0.0f);
+                            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(this.c0, (Property<km8, Float>) property, 0.0f);
                             ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(this.f, (Property<View, Float>) property, 0.0f);
-                            g6a g6aVar = this.W;
-                            animatorSet.playTogether(ofFloat, ofFloat2, ofInt, ofFloat3, ofFloat4, ofFloat5, ObjectAnimator.ofFloat(g6aVar, g6aVar.n, 0.0f), ObjectAnimator.ofFloat(this.W, (Property<g6a, Float>) property, 0.0f));
+                            b8a b8aVar = this.W;
+                            animatorSet.playTogether(ofFloat, ofFloat2, ofInt, ofFloat3, ofFloat4, ofFloat5, ObjectAnimator.ofFloat(b8aVar, b8aVar.n, 0.0f), ObjectAnimator.ofFloat(this.W, (Property<b8a, Float>) property, 0.0f));
                             this.o0 = (byte) 2;
-                            this.q0 = new z5a(this, ol8Var, b2);
+                            this.q0 = new u7a(this, gn8Var, b2);
                             animatorSet.setDuration(200L);
-                            animatorSet.addListener(new e6a(this, (byte) 2));
+                            animatorSet.addListener(new z7a(this, (byte) 2));
                             this.p0 = System.currentTimeMillis();
                             runnable = null;
                             this.e.setLayerType(2, null);
@@ -323,8 +323,8 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                             this.o0 = (byte) 3;
                             this.e.invalidate();
                             this.M0 = new AnimatorSet();
-                            if (ol8Var != null) {
-                                ImageReceiver imageReceiver = ol8Var.a;
+                            if (gn8Var != null) {
+                                ImageReceiver imageReceiver = gn8Var.a;
                                 Drawable drawable = imageReceiver.e0;
                                 c2 = 7;
                                 if (drawable instanceof BitmapDrawable) {
@@ -336,8 +336,8 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                                 if (bitmap == null || z2 || this.r1 != null) {
                                     c = 3;
                                 } else {
-                                    ol8Var.a.t0(false, true);
-                                    RectF rectF = ol8Var.a.T0;
+                                    gn8Var.a.t0(false, true);
+                                    RectF rectF = gn8Var.a.T0;
                                     float f = rectF.right - rectF.left;
                                     c3 = 6;
                                     float f2 = rectF.bottom - rectF.top;
@@ -346,18 +346,18 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                                     c5 = 4;
                                     c = 3;
                                     this.D0 = Math.max(f / point.x, f2 / (point.y + nm.m));
-                                    float f3 = ol8Var.b;
+                                    float f3 = gn8Var.b;
                                     float f4 = rectF.left;
                                     this.B0 = ((f / 2.0f) + (f3 + f4)) - (r8 / 2);
-                                    this.C0 = ((f2 / 2.0f) + (ol8Var.c + rectF.top)) - (r7 / 2);
-                                    this.I0 = Math.abs(f4 - ol8Var.a.O0);
-                                    int abs = (int) Math.abs(rectF.top - ol8Var.a.P0);
-                                    ol8Var.d.getLocationInWindow(new int[2]);
-                                    float f5 = (r8[1] - (ol8Var.c + rectF.top)) + ol8Var.j;
+                                    this.C0 = ((f2 / 2.0f) + (gn8Var.c + rectF.top)) - (r7 / 2);
+                                    this.I0 = Math.abs(f4 - gn8Var.a.O0);
+                                    int abs = (int) Math.abs(rectF.top - gn8Var.a.P0);
+                                    gn8Var.d.getLocationInWindow(new int[2]);
+                                    float f5 = (r8[1] - (gn8Var.c + rectF.top)) + gn8Var.j;
                                     this.E0 = f5;
                                     float f6 = abs;
                                     this.E0 = Math.max(0.0f, Math.max(f5, f6));
-                                    float height = (((ol8Var.c + rectF.top) + ((int) f2)) - (ol8Var.d.getHeight() + r8[1])) + ol8Var.i;
+                                    float height = (((gn8Var.c + rectF.top) + ((int) f2)) - (gn8Var.d.getHeight() + r8[1])) + gn8Var.i;
                                     this.F0 = height;
                                     this.F0 = Math.max(0.0f, Math.max(height, f6));
                                     this.G0 = 0.0f;
@@ -380,13 +380,13 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                                         y30 y30Var2 = this.J;
                                         Property property2 = View.ALPHA;
                                         ObjectAnimator ofFloat7 = ObjectAnimator.ofFloat(y30Var2, (Property<y30, Float>) property2, 0.0f);
-                                        ObjectAnimator ofFloat8 = ObjectAnimator.ofFloat(this.c0, (Property<sk8, Float>) property2, 0.0f);
+                                        ObjectAnimator ofFloat8 = ObjectAnimator.ofFloat(this.c0, (Property<km8, Float>) property2, 0.0f);
                                         ObjectAnimator ofFloat9 = ObjectAnimator.ofFloat(this.f, (Property<View, Float>) property2, 0.0f);
-                                        g6a g6aVar2 = this.W;
-                                        ObjectAnimator ofFloat10 = ObjectAnimator.ofFloat(g6aVar2, g6aVar2.n, 0.0f);
-                                        ObjectAnimator ofFloat11 = ObjectAnimator.ofFloat(this.W, (Property<g6a, Float>) property2, 0.0f);
+                                        b8a b8aVar2 = this.W;
+                                        ObjectAnimator ofFloat10 = ObjectAnimator.ofFloat(b8aVar2, b8aVar2.n, 0.0f);
+                                        ObjectAnimator ofFloat11 = ObjectAnimator.ofFloat(this.W, (Property<b8a, Float>) property2, 0.0f);
                                         i = 2;
-                                        ObjectAnimator ofFloat12 = ObjectAnimator.ofFloat(this.r, (Property<ym5, Float>) property2, 0.0f);
+                                        ObjectAnimator ofFloat12 = ObjectAnimator.ofFloat(this.r, (Property<an5, Float>) property2, 0.0f);
                                         ObjectAnimator ofFloat13 = ObjectAnimator.ofFloat(imageReceiver2, fp.c, 0.0f);
                                         Animator[] animatorArr = new Animator[9];
                                         animatorArr[0] = ofInt2;
@@ -408,13 +408,13 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                                         y30 y30Var3 = this.J;
                                         Property property3 = View.ALPHA;
                                         ObjectAnimator ofFloat15 = ObjectAnimator.ofFloat(y30Var3, (Property<y30, Float>) property3, 0.0f);
-                                        ObjectAnimator ofFloat16 = ObjectAnimator.ofFloat(this.c0, (Property<sk8, Float>) property3, 0.0f);
+                                        ObjectAnimator ofFloat16 = ObjectAnimator.ofFloat(this.c0, (Property<km8, Float>) property3, 0.0f);
                                         ObjectAnimator ofFloat17 = ObjectAnimator.ofFloat(this.f, (Property<View, Float>) property3, 0.0f);
-                                        g6a g6aVar3 = this.W;
-                                        ObjectAnimator ofFloat18 = ObjectAnimator.ofFloat(g6aVar3, g6aVar3.n, 0.0f);
-                                        ObjectAnimator ofFloat19 = ObjectAnimator.ofFloat(this.W, (Property<g6a, Float>) property3, 0.0f);
+                                        b8a b8aVar3 = this.W;
+                                        ObjectAnimator ofFloat18 = ObjectAnimator.ofFloat(b8aVar3, b8aVar3.n, 0.0f);
+                                        ObjectAnimator ofFloat19 = ObjectAnimator.ofFloat(this.W, (Property<b8a, Float>) property3, 0.0f);
                                         b = 0;
-                                        ObjectAnimator ofFloat20 = ObjectAnimator.ofFloat(this.r, (Property<ym5, Float>) property3, 0.0f);
+                                        ObjectAnimator ofFloat20 = ObjectAnimator.ofFloat(this.r, (Property<an5, Float>) property3, 0.0f);
                                         ObjectAnimator ofFloat21 = ObjectAnimator.ofFloat(this, this.w1, 0.0f);
                                         Animator[] animatorArr2 = new Animator[9];
                                         animatorArr2[0] = ofInt3;
@@ -429,10 +429,10 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                                         animatorSet3.playTogether(animatorArr2);
                                         i = 2;
                                     }
-                                    this.q0 = new z5a(this, ol8Var, b);
+                                    this.q0 = new u7a(this, gn8Var, b);
                                     this.M0.setInterpolator(new DecelerateInterpolator());
                                     this.M0.setDuration(250L);
-                                    this.M0.addListener(new e98((Object) this, (Object) ol8Var, (byte) 16));
+                                    this.M0.addListener(new wa8((Object) this, (Object) gn8Var, (byte) 16));
                                     this.p0 = System.currentTimeMillis();
                                     this.e.setLayerType(i, null);
                                     this.M0.start();
@@ -456,10 +456,10 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                             bo boVar2 = this.x1;
                             if (z3) {
                             }
-                            this.q0 = new z5a(this, ol8Var, b);
+                            this.q0 = new u7a(this, gn8Var, b);
                             this.M0.setInterpolator(new DecelerateInterpolator());
                             this.M0.setDuration(250L);
-                            this.M0.addListener(new e98((Object) this, (Object) ol8Var, (byte) 16));
+                            this.M0.addListener(new wa8((Object) this, (Object) gn8Var, (byte) 16));
                             this.p0 = System.currentTimeMillis();
                             this.e.setLayerType(i, null);
                             this.M0.start();
@@ -473,9 +473,9 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                         return true;
                     }
                 }
-                ol8Var = null;
-                kk8Var = this.H;
-                if (kk8Var != null) {
+                gn8Var = null;
+                cm8Var = this.H;
+                if (cm8Var != null) {
                 }
                 PhotoBackgroundDrawable photoBackgroundDrawable2 = this.n0;
                 if (z) {
@@ -489,9 +489,9 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         return false;
     }
 
-    @Override // uv7
+    @Override // ax7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.v) {
+        if (i == ex7.v) {
             if (((Boolean) objArr[2]).booleanValue() || this.j0 == null || ((Long) objArr[1]).longValue() != 0 || !((ArrayList) objArr[0]).contains(Integer.valueOf(this.j0.j1()))) {
                 return;
             }
@@ -506,8 +506,8 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                 return;
             }
         }
-        if (i != yv7.k0) {
-            if (i == yv7.n0) {
+        if (i != ex7.k0) {
+            if (i == ex7.n0) {
                 if (this.j0.j1() == ((TLRPC.Message) objArr[0]).id) {
                     if (this.N && !this.L) {
                         this.M = true;
@@ -580,31 +580,31 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         int i2;
         if (this.l0) {
             if (this.M0 != null) {
-                h3a h3aVar = this.i1;
-                if (!h3aVar.q) {
-                    h3aVar.a();
+                c5a c5aVar = this.i1;
+                if (!c5aVar.q) {
+                    c5aVar.a();
                 }
                 float f17 = this.A0;
                 float f18 = this.D0;
                 float f19 = this.animationValue;
                 f4 = ((f18 - f17) * f19) + f17;
                 float f20 = this.z0;
-                f5 = rh4.z(this.C0, f20, f19, f20);
+                f5 = sh4.z(this.C0, f20, f19, f20);
                 float f21 = this.y0;
-                f6 = rh4.z(this.B0, f21, f19, f21);
+                f6 = sh4.z(this.B0, f21, f19, f21);
                 float f22 = this.t0;
-                f7 = rh4.z(this.E0, f22, f19, f22);
+                f7 = sh4.z(this.E0, f22, f19, f22);
                 float f23 = this.u0;
-                f8 = rh4.z(this.F0, f23, f19, f23);
+                f8 = sh4.z(this.F0, f23, f19, f23);
                 float f24 = this.v0;
                 f = -1.0f;
-                f9 = rh4.z(this.G0, f24, f19, f24);
+                f9 = sh4.z(this.G0, f24, f19, f24);
                 float f25 = this.w0;
                 f2 = 1.0f;
-                f10 = rh4.z(this.H0, f25, f19, f25);
+                f10 = sh4.z(this.H0, f25, f19, f25);
                 float f26 = this.x0;
                 f3 = 0.0f;
-                f11 = rh4.z(this.I0, f26, f19, f26);
+                f11 = sh4.z(this.I0, f26, f19, f26);
                 f12 = (f18 == 1.0f && f17 == 1.0f && f21 == 0.0f) ? f5 : -1.0f;
                 this.e.invalidate();
             } else {
@@ -625,16 +625,16 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                     o(f27);
                     this.g1 = false;
                 }
-                h3a h3aVar2 = this.i1;
-                if (!h3aVar2.q && h3aVar2.b()) {
-                    h3a h3aVar3 = this.i1;
-                    float f28 = h3aVar3.b;
+                c5a c5aVar2 = this.i1;
+                if (!c5aVar2.q && c5aVar2.b()) {
+                    c5a c5aVar3 = this.i1;
+                    float f28 = c5aVar3.b;
                     if (f28 < this.Y0 && f28 > this.X0) {
-                        this.y0 = h3aVar3.j;
+                        this.y0 = c5aVar3.j;
                     }
-                    float f29 = h3aVar3.c;
+                    float f29 = c5aVar3.c;
                     if (f29 < this.a1 && f29 > this.Z0) {
-                        this.z0 = h3aVar3.k;
+                        this.z0 = c5aVar3.k;
                     }
                     this.e.invalidate();
                 }
@@ -680,7 +680,7 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                 float f32 = this.A0;
                 PhotoBackgroundDrawable photoBackgroundDrawable = this.n0;
                 if (f32 != f2 || f12 == f || this.g1) {
-                    photoBackgroundDrawable.setAlpha(yv7.d4);
+                    photoBackgroundDrawable.setAlpha(ex7.d4);
                 } else {
                     float height = this.e.getHeight() / 4.0f;
                     photoBackgroundDrawable.setAlpha((int) Math.max(127.0f, (f2 - (Math.min(Math.abs(f12), height) / height)) * 255.0f));
@@ -817,9 +817,9 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r17v0 */
     /* JADX WARN: Type inference failed for: r17v1 */
-    /* JADX WARN: Type inference failed for: r17v3 */
-    public final void h(xa7 xa7Var, ut1 ut1Var, qn1 qn1Var, ng2 ng2Var) {
-        ol8 M;
+    /* JADX WARN: Type inference failed for: r17v2 */
+    public final void h(dc7 dc7Var, wt1 wt1Var, rn1 rn1Var, og2 og2Var) {
+        gn8 M;
         ?? r17;
         String str;
         Bitmap bitmap;
@@ -828,12 +828,12 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         float f;
         boolean z;
         File P;
-        if (this.b == null || !xa7Var.B5() || ut1Var == null || (M = ut1Var.M(xa7Var, null, 0, true, false)) == null) {
+        if (this.b == null || !dc7Var.C5() || wt1Var == null || (M = wt1Var.M(dc7Var, null, 0, true, false)) == null) {
             return;
         }
-        this.s1 = xa7Var.k.ttl == Integer.MAX_VALUE;
-        this.r1 = ng2Var;
-        this.P = ut1Var;
+        this.s1 = dc7Var.k.ttl == Integer.MAX_VALUE;
+        this.r1 = og2Var;
+        this.P = wt1Var;
         System.currentTimeMillis();
         this.m0 = true;
         this.l0 = true;
@@ -926,21 +926,21 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         boolean z2 = r17;
         this.K0 = z2;
         this.g1 = z2;
-        z86 z86Var = this.n1;
-        if (z86Var != null) {
-            z86Var.a();
+        d96 d96Var = this.n1;
+        if (d96Var != null) {
+            d96Var.a();
             this.n1 = null;
         }
         this.n1 = LaunchActivity.d0();
-        yv7.f(this.a).a(this, yv7.v);
-        yv7.f(this.a).a(this, yv7.n0);
-        yv7.f(this.a).a(this, yv7.k0);
-        this.w = xa7.G1(xa7Var.k.peer_id);
-        this.j0 = xa7Var;
-        TLRPC.Document I0 = xa7Var.I0();
-        au5 au5Var = this.k0;
-        if (au5Var != null) {
-            au5Var.a();
+        ex7.f(this.a).a(this, ex7.v);
+        ex7.f(this.a).a(this, ex7.n0);
+        ex7.f(this.a).a(this, ex7.k0);
+        this.w = dc7.G1(dc7Var.k.peer_id);
+        this.j0 = dc7Var;
+        TLRPC.Document I0 = dc7Var.I0();
+        cu5 cu5Var = this.k0;
+        if (cu5Var != null) {
+            cu5Var.a();
             this.k0 = null;
         }
         ImageReceiver imageReceiver2 = M.a;
@@ -958,7 +958,7 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                 bitmap = null;
             }
         }
-        this.k0 = bitmap != null ? new au5(bitmap, str, 0) : null;
+        this.k0 = bitmap != null ? new cu5(bitmap, str, 0) : null;
         this.W.setVisibility(8);
         if (I0 != null) {
             int i3 = 0;
@@ -966,40 +966,40 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                 if (i3 >= I0.attributes.size()) {
                     break;
                 }
-                TLRPC.DocumentAttribute documentAttribute = I0.attributes.get(i3);
-                if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                    TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) documentAttribute;
-                    this.Q = tL_documentAttributeVideo.w;
-                    this.R = tL_documentAttributeVideo.h;
+                u0c u0cVar = I0.attributes.get(i3);
+                if (u0cVar instanceof b1c) {
+                    b1c b1cVar = (b1c) u0cVar;
+                    this.Q = b1cVar.w;
+                    this.R = b1cVar.h;
                     break;
                 }
                 i3++;
             }
-            if (xa7.F3(I0, false)) {
-                this.J.setTitle(ki6.M0(2131751332, null));
-                String str2 = xa7Var.k.attachPath;
+            if (dc7.G3(I0, false)) {
+                this.J.setTitle(fj6.M0(2131751332, null));
+                String str2 = dc7Var.k.attachPath;
                 f = 1.0f;
                 photoBackgroundDrawable = photoBackgroundDrawable2;
                 i = 2;
-                imageReceiver.a0((str2 == null || !xa7Var.y0) ? yt5.b(I0) : yt5.g(str2), null, this.k0 != null ? new BitmapDrawable(this.k0.c) : null, -1L, null, xa7Var, 1);
+                imageReceiver.a0((str2 == null || !dc7Var.y0) ? au5.b(I0) : au5.g(str2), null, this.k0 != null ? new BitmapDrawable(this.k0.c) : null, -1L, null, dc7Var, 1);
             } else {
                 i = 2;
                 photoBackgroundDrawable = photoBackgroundDrawable2;
                 f = 1.0f;
                 this.d0 = 1;
-                this.J.setTitle(ki6.M0(2131751330, null));
-                File file = new File(xa7Var.k.attachPath);
+                this.J.setTitle(fj6.M0(2131751330, null));
+                File file = new File(dc7Var.k.attachPath);
                 if (file.exists()) {
                     i(file);
                 } else {
-                    boolean Q3 = xa7Var.Q3();
+                    boolean R3 = dc7Var.R3();
                     int i4 = this.a;
-                    if (Q3) {
-                        og4.I(i4);
-                        P = og4.M(I0, null, true, true);
+                    if (R3) {
+                        pg4.I(i4);
+                        P = pg4.M(I0, null, true, true);
                     } else {
-                        og4.I(i4);
-                        P = og4.P(xa7Var.k, false, true);
+                        pg4.I(i4);
+                        P = pg4.P(dc7Var.k, false, true);
                     }
                     File file2 = new File(P.getAbsolutePath() + ".enc");
                     if (file2.exists()) {
@@ -1009,41 +1009,42 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                 }
                 this.N = true;
                 this.W.setVisibility(0);
-                imageReceiver.a0(null, null, this.k0 != null ? new BitmapDrawable(this.k0.c) : null, -1L, null, xa7Var, 2);
+                imageReceiver.a0(null, null, this.k0 != null ? new BitmapDrawable(this.k0.c) : null, -1L, null, dc7Var, 2);
             }
         } else {
             i = 2;
             photoBackgroundDrawable = photoBackgroundDrawable2;
             f = 1.0f;
-            this.J.setTitle(ki6.M0(2131751331, null));
-            TLRPC.PhotoSize y = og4.y(xa7Var.p0, nm.b1(false), false, null, false);
-            imageReceiver.a0(yt5.f(y, xa7Var.n0), null, this.k0 != null ? new BitmapDrawable(this.k0.c) : null, -1L, null, xa7Var, 2);
+            this.J.setTitle(fj6.M0(2131751331, null));
+            TLRPC.PhotoSize y = pg4.y(dc7Var.p0, nm.b1(false), false, null, false);
+            imageReceiver.a0(au5.f(y, dc7Var.n0), null, this.k0 != null ? new BitmapDrawable(this.k0.c) : null, -1L, null, dc7Var, 2);
             if (y != null) {
                 this.Q = y.w;
                 this.R = y.h;
             }
         }
-        k(xa7Var, "", false);
-        k(xa7Var, xa7Var.z, true);
+        k(dc7Var, "", false);
+        k(dc7Var, dc7Var.z, true);
         n(true, false);
         l(false, false);
         this.Y.a(true, true);
         boolean z3 = this.s1;
-        f6a f6aVar = this.n;
+        a8a a8aVar = this.n;
+        byte b = 25;
         if (z3) {
-            f6aVar.e = true;
-            TextPaint textPaint = f6aVar.r;
+            a8aVar.e = true;
+            TextPaint textPaint = a8aVar.r;
             textPaint.setTextSize(nm.M(13.0f));
             textPaint.setTypeface(nm.r1("fonts/num.otf"));
             textPaint.setColor(-1);
             StaticLayout staticLayout = new StaticLayout("1", textPaint, 999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            f6aVar.s = staticLayout;
-            f6aVar.w = staticLayout.getLineCount() > 0 ? f6aVar.s.getLineWidth(0) : 0.0f;
-            f6aVar.x = f6aVar.s.getHeight();
-            f6aVar.invalidate();
-            this.n.setOnClickListener(new fr8(this, (byte) 25));
+            a8aVar.s = staticLayout;
+            a8aVar.w = staticLayout.getLineCount() > 0 ? a8aVar.s.getLineWidth(0) : 0.0f;
+            a8aVar.x = a8aVar.s.getHeight();
+            a8aVar.invalidate();
+            this.n.setOnClickListener(new xs8(this, b));
         } else {
-            f6aVar.setOnClickListener(null);
+            a8aVar.setOnClickListener(null);
         }
         try {
             if (this.d.getParent() != null) {
@@ -1052,7 +1053,7 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
             z = true;
         } catch (Exception e) {
             z = true;
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
         ((WindowManager) this.b.getSystemService("window")).addView(this.d, this.c);
         this.n.invalidate();
@@ -1085,26 +1086,26 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         // fill-array-data instruction
         fArr2[0] = 0.0f;
         fArr2[1] = 1.0f;
-        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this.c0, (Property<sk8, Float>) property, fArr2);
+        ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this.c0, (Property<km8, Float>) property, fArr2);
         float[] fArr3 = new float[i];
         // fill-array-data instruction
         fArr3[0] = 0.0f;
         fArr3[1] = 1.0f;
-        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(this.r, (Property<ym5, Float>) property, fArr3);
-        ObjectAnimator ofInt = ObjectAnimator.ofInt(photoBackgroundDrawable, fp.d, 0, yv7.d4);
+        ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(this.r, (Property<an5, Float>) property, fArr3);
+        ObjectAnimator ofInt = ObjectAnimator.ofInt(photoBackgroundDrawable, fp.d, 0, ex7.d4);
         float[] fArr4 = new float[i];
         // fill-array-data instruction
         fArr4[0] = 0.0f;
         fArr4[1] = 1.0f;
         ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(this, this.x1, fArr4);
-        g6a g6aVar = this.W;
+        b8a b8aVar = this.W;
         int i5 = i;
-        ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(g6aVar, g6aVar.n, f);
-        g6a g6aVar2 = this.W;
+        ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(b8aVar, b8aVar.n, f);
+        b8a b8aVar2 = this.W;
         if (!this.N) {
             f = 0.0f;
         }
-        ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(g6aVar2, (Property<g6a, Float>) property, f);
+        ObjectAnimator ofFloat6 = ObjectAnimator.ofFloat(b8aVar2, (Property<b8a, Float>) property, f);
         Animator[] animatorArr = new Animator[7];
         animatorArr[0] = ofFloat;
         animatorArr[1] = ofFloat2;
@@ -1115,17 +1116,16 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         animatorArr[6] = ofFloat6;
         animatorSet.playTogether(animatorArr);
         this.o0 = (byte) 3;
-        byte b = 23;
-        this.q0 = new d89(this, qn1Var, xa7Var, b);
+        this.q0 = new e49(this, rn1Var, dc7Var, b);
         this.M0.setDuration(250L);
-        this.M0.addListener(new e6a(this, (byte) 0));
+        this.M0.addListener(new z7a(this, (byte) 0));
         this.p0 = System.currentTimeMillis();
-        if (fna.o() == 0) {
+        if (apa.o() == 0) {
             this.e.setLayerType(i5, null);
         }
         this.M0.setInterpolator(new DecelerateInterpolator());
         photoBackgroundDrawable.b = 0;
-        photoBackgroundDrawable.a = new or9(this, M, b);
+        photoBackgroundDrawable.a = new po9(this, M, (byte) 28);
         this.M0.start();
     }
 
@@ -1138,34 +1138,34 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
             ry ryVar = new ry(this.b);
             this.x = ryVar;
             ryVar.setVisibility(0);
-            this.e.addView(this.x, 0, nqh.e(-1, -1, 17));
+            this.e.addView(this.x, 0, euh.e(-1, -1, 17));
             TextureView textureView = new TextureView(this.b);
             this.y = textureView;
             textureView.setOpaque(false);
-            this.x.addView(this.y, nqh.e(-1, -1, 17));
+            this.x.addView(this.y, euh.e(-1, -1, 17));
         }
         this.e0 = false;
         this.f0 = false;
         this.y.setAlpha(1.0f);
-        kk8 kk8Var = this.H;
+        cm8 cm8Var = this.H;
         byte b = 1;
-        if (kk8Var == null) {
-            kk8 kk8Var2 = new kk8(this, b);
-            this.H = kk8Var2;
-            kk8Var2.z0(this.y);
-            kk8Var = this.H;
-            kk8Var.N = new cj9(this, file, (byte) 3);
+        if (cm8Var == null) {
+            cm8 cm8Var2 = new cm8(this, b);
+            this.H = cm8Var2;
+            cm8Var2.z0(this.y);
+            cm8Var = this.H;
+            cm8Var.N = new uk9(this, file, (byte) 3);
         }
-        kk8Var.i0(Uri.fromFile(file), "other");
+        cm8Var.i0(Uri.fromFile(file), "other");
         this.H.t0(true);
         this.Y.a(true, true);
     }
 
     public final void j() {
-        kk8 kk8Var = this.H;
-        if (kk8Var != null) {
+        cm8 cm8Var = this.H;
+        if (cm8Var != null) {
             this.d0 = 0;
-            kk8Var.l0();
+            cm8Var.l0();
             this.H = null;
         }
         try {
@@ -1174,7 +1174,7 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
                 activity.getWindow().clearFlags(128);
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
         ry ryVar = this.x;
         if (ryVar != null) {
@@ -1187,19 +1187,19 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         this.I = false;
     }
 
-    public final void k(xa7 xa7Var, CharSequence charSequence, boolean z) {
+    public final void k(dc7 dc7Var, CharSequence charSequence, boolean z) {
         boolean z2;
         CharSequence cloneSpans = nn.cloneSpans(charSequence, 3);
         if (this.c0 == null) {
             FrameLayout frameLayout = new FrameLayout(this.e.getContext());
             this.Z = frameLayout;
             this.b0.setContainer(frameLayout);
-            sk8 sk8Var = new sk8(this, this.e.getContext(), this.b0, this.Z, (byte) 1);
-            this.c0 = sk8Var;
-            this.b0.setScrollView(sk8Var);
+            km8 km8Var = new km8(this, this.e.getContext(), this.b0, this.Z, (byte) 1);
+            this.c0 = km8Var;
+            this.b0.setScrollView(km8Var);
             this.Z.setClipChildren(false);
             this.c0.addView(this.Z, new ViewGroup.LayoutParams(-1, -2));
-            this.e.addView(this.c0, nqh.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.e.addView(this.c0, euh.d(-1, -1.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
             this.a0.m(this.e.getContext()).bringToFront();
         }
         boolean z3 = true;
@@ -1209,8 +1209,8 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         }
         boolean isEmpty = TextUtils.isEmpty(cloneSpans);
         boolean isEmpty2 = TextUtils.isEmpty(this.b0.getCurrentView().getText());
-        gl8 gl8Var = this.b0;
-        TextView nextView = z ? gl8Var.getNextView() : gl8Var.getCurrentView();
+        ym8 ym8Var = this.b0;
+        TextView nextView = z ? ym8Var.getNextView() : ym8Var.getCurrentView();
         int maxLines = nextView.getMaxLines();
         if (maxLines == 1) {
             this.b0.getCurrentView().setSingleLine(false);
@@ -1223,14 +1223,14 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
             this.b0.getNextView().setEllipsize(null);
         }
         nextView.setScrollX(0);
-        sk8 sk8Var2 = this.c0;
-        sk8Var2.o0 = false;
+        km8 km8Var2 = this.c0;
+        km8Var2.o0 = false;
         if (z) {
-            TransitionManager.endTransitions(sk8Var2);
-            TransitionSet duration = new TransitionSet().addTransition(new c6a(this, isEmpty2, isEmpty, (byte) 1)).addTransition(new c6a(this, isEmpty2, isEmpty, (byte) 0)).setDuration(200L);
+            TransitionManager.endTransitions(km8Var2);
+            TransitionSet duration = new TransitionSet().addTransition(new x7a(this, isEmpty2, isEmpty, (byte) 1)).addTransition(new x7a(this, isEmpty2, isEmpty, (byte) 0)).setDuration(200L);
             if (!isEmpty2) {
                 this.c0.o0 = true;
-                duration.addTransition(new vk8(this, (byte) 2));
+                duration.addTransition(new nm8(this, (byte) 2));
             } else if (!isEmpty) {
                 duration.addTarget((View) this.b0);
             }
@@ -1238,52 +1238,52 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
             z2 = true;
         } else {
             this.b0.getCurrentView().setText((CharSequence) null);
-            sk8 sk8Var3 = this.c0;
-            if (sk8Var3 != null) {
-                sk8Var3.scrollTo(0, 0);
+            km8 km8Var3 = this.c0;
+            if (km8Var3 != null) {
+                km8Var3.scrollTo(0, 0);
             }
             z2 = false;
         }
         if (isEmpty) {
             this.b0.a(null, z, false);
             this.b0.getCurrentView().setTextColor(-1);
-            gl8 gl8Var2 = this.b0;
+            ym8 ym8Var2 = this.b0;
             if (z2 && !isEmpty2) {
                 z3 = false;
             }
-            gl8Var2.b(4, z3);
+            ym8Var2.b(4, z3);
             this.b0.setTag(null);
         } else {
-            aje.M();
-            TLRPC.Message message = xa7Var.k;
-            if (message == null || message.translatedText == null || !TextUtils.equals(message.translatedToLanguage, yye.D0())) {
-                if (xa7Var.k.entities.isEmpty()) {
-                    cloneSpans = nz3.m(new SpannableStringBuilder(cloneSpans), nextView.getPaint().getFontMetricsInt(), false, null, 0);
+            yle.M();
+            TLRPC.Message message = dc7Var.k;
+            if (message == null || message.translatedText == null || !TextUtils.equals(message.translatedToLanguage, h2f.E0())) {
+                if (dc7Var.k.entities.isEmpty()) {
+                    cloneSpans = oz3.m(new SpannableStringBuilder(cloneSpans), nextView.getPaint().getFontMetricsInt(), false, null, 0);
                 } else {
                     SpannableString spannableString = new SpannableString(cloneSpans);
-                    xa7Var.c(spannableString, true, false);
-                    if (xa7.Y4(xa7Var.k)) {
-                        xa7.h(xa7Var.b4(), spannableString, false, 3, (int) xa7Var.P0(), false);
+                    dc7Var.c(spannableString, true, false);
+                    if (dc7.Z4(dc7Var.k)) {
+                        dc7.h(dc7Var.c4(), spannableString, false, 3, (int) dc7Var.P0(), false);
                     }
-                    cloneSpans = nz3.m(spannableString, nextView.getPaint().getFontMetricsInt(), false, null, 0);
+                    cloneSpans = oz3.m(spannableString, nextView.getPaint().getFontMetricsInt(), false, null, 0);
                 }
             }
             this.b0.setTag(cloneSpans);
             try {
                 this.b0.a(cloneSpans, z, false);
-                sk8 sk8Var4 = this.c0;
-                if (sk8Var4 != null) {
-                    sk8Var4.H(sk8Var4.getWidth(), sk8Var4.getHeight());
+                km8 km8Var4 = this.c0;
+                if (km8Var4 != null) {
+                    km8Var4.H(km8Var4.getWidth(), km8Var4.getHeight());
                 }
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
             nextView.setScrollY(0);
             nextView.setTextColor(-1);
             this.b0.setVisibility(this.m0 ? 0 : 4);
         }
-        if (this.b0.getCurrentView() instanceof fl8) {
-            ((fl8) this.b0.getCurrentView()).setLoading(false);
+        if (this.b0.getCurrentView() instanceof xm8) {
+            ((xm8) this.b0.getCurrentView()).setLoading(false);
         }
     }
 
@@ -1296,7 +1296,7 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         this.X.animate().cancel();
         ImageView imageView = this.X;
         if (z2) {
-            imageView.animate().scaleX(z3 ? 1.0f : 0.6f).scaleY(z3 ? 1.0f : 0.6f).alpha(z3 ? 1.0f : 0.0f).setDuration(340L).setInterpolator(h63.h).start();
+            imageView.animate().scaleX(z3 ? 1.0f : 0.6f).scaleY(z3 ? 1.0f : 0.6f).alpha(z3 ? 1.0f : 0.0f).setDuration(340L).setInterpolator(i63.h).start();
             return;
         }
         imageView.setScaleX(z3 ? 1.0f : 0.6f);
@@ -1306,27 +1306,27 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
 
     public final void m() {
         this.r.r(true);
-        String M0 = ki6.M0(this.N ? 2131743026 : 2131746827, null);
-        ym5 ym5Var = this.r;
-        ym5Var.h = ym5.a(M0, ym5Var.getTextPaint());
+        String M0 = fj6.M0(this.N ? 2131742991 : 2131746794, null);
+        an5 an5Var = this.r;
+        an5Var.h = an5.a(M0, an5Var.getTextPaint());
         this.r.v(M0);
         this.r.o(12.0f, 7.0f, 11.0f, 7.0f);
-        ym5 ym5Var2 = this.r;
-        ym5Var2.getClass();
-        ym5Var2.i0 = nm.M(2.0f);
-        ym5 ym5Var3 = this.r;
-        ym5Var3.getClass();
-        ym5Var3.h0 = 0.0f;
-        ym5Var3.m();
+        an5 an5Var2 = this.r;
+        an5Var2.getClass();
+        an5Var2.i0 = nm.M(2.0f);
+        an5 an5Var3 = this.r;
+        an5Var3.getClass();
+        an5Var3.h0 = 0.0f;
+        an5Var3.m();
         this.r.y();
-        gj7.g1().edit().putInt("viewoncehint", gj7.g1().getInt("viewoncehint", 0) + 1).commit();
+        mk7.g1().edit().putInt("viewoncehint", mk7.g1().getInt("viewoncehint", 0) + 1).commit();
     }
 
     public final void n(boolean z, boolean z2) {
-        z5a z5aVar = this.t1;
-        nm.r(z5aVar);
+        u7a u7aVar = this.t1;
+        nm.r(u7aVar);
         if (z && this.N) {
-            nm.i3(z5aVar, 3000L);
+            nm.i3(u7aVar, 3000L);
         }
         if (z) {
             this.J.setVisibility(0);
@@ -1351,16 +1351,16 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         Property property = View.ALPHA;
         byte b = 1;
         arrayList.add(ObjectAnimator.ofFloat(y30Var, (Property<y30, Float>) property, z ? 1.0f : 0.0f));
-        g6a g6aVar = this.W;
-        arrayList.add(ObjectAnimator.ofFloat(g6aVar, g6aVar.n, z ? 1.0f : 0.0f));
-        arrayList.add(ObjectAnimator.ofFloat(this.c0, (Property<sk8, Float>) property, z ? 1.0f : 0.0f));
+        b8a b8aVar = this.W;
+        arrayList.add(ObjectAnimator.ofFloat(b8aVar, b8aVar.n, z ? 1.0f : 0.0f));
+        arrayList.add(ObjectAnimator.ofFloat(this.c0, (Property<km8, Float>) property, z ? 1.0f : 0.0f));
         arrayList.add(ObjectAnimator.ofFloat(this.V, (Property<View, Float>) property, z ? 1.0f : 0.0f));
         arrayList.add(ObjectAnimator.ofFloat(this.f, (Property<View, Float>) property, z ? 1.0f : 0.0f));
         AnimatorSet animatorSet = new AnimatorSet();
         this.K = animatorSet;
         animatorSet.playTogether(arrayList);
         if (!z) {
-            this.K.addListener(new e6a(this, b));
+            this.K.addListener(new z7a(this, b));
         }
         this.K.setDuration(200L);
         this.K.start();
@@ -1404,8 +1404,8 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
             return false;
         }
         if (f == 1.0f) {
-            float x = emb.x(3.0f, this.A0, (motionEvent.getX() - (this.e.getWidth() / 2)) - this.y0, motionEvent.getX() - (this.e.getWidth() / 2));
-            float x2 = emb.x(3.0f, this.A0, (motionEvent.getY() - (this.e.getHeight() / 2)) - this.z0, motionEvent.getY() - (this.e.getHeight() / 2));
+            float x = mob.x(3.0f, this.A0, (motionEvent.getX() - (this.e.getWidth() / 2)) - this.y0, motionEvent.getX() - (this.e.getWidth() / 2));
+            float x2 = mob.x(3.0f, this.A0, (motionEvent.getY() - (this.e.getHeight() / 2)) - this.z0, motionEvent.getY() - (this.e.getHeight() / 2));
             o(3.0f);
             float f2 = this.X0;
             if (x >= f2) {
@@ -1485,9 +1485,9 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public class PhotoBackgroundDrawable extends ColorDrawable {
-        public or9 a;
+        public po9 a;
         public int b;
 
         public PhotoBackgroundDrawable() {
@@ -1496,13 +1496,13 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
 
         @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
         public final void draw(Canvas canvas) {
-            or9 or9Var;
+            po9 po9Var;
             super.draw(canvas);
             if (getAlpha() != 0) {
-                if (this.b != 2 || (or9Var = this.a) == null) {
+                if (this.b != 2 || (po9Var = this.a) == null) {
                     invalidateSelf();
                 } else {
-                    or9Var.run();
+                    po9Var.run();
                     this.a = null;
                 }
                 this.b++;
@@ -1512,9 +1512,9 @@ public class SecretMediaViewer implements uv7, GestureDetector.OnGestureListener
         @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
         public void setAlpha(int i) {
             SecretMediaViewer secretMediaViewer = SecretMediaViewer.this;
-            z86 z86Var = secretMediaViewer.n1;
-            if (z86Var != null) {
-                z86Var.b(secretMediaViewer.l0 && i == 255);
+            d96 d96Var = secretMediaViewer.n1;
+            if (d96Var != null) {
+                d96Var.b(secretMediaViewer.l0 && i == 255);
             }
             super.setAlpha(i);
         }

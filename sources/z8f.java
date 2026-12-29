@@ -1,233 +1,126 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class z8f extends a9f {
-    public final Matrix a;
-    public final ArrayList b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public final Matrix j;
-    public String k;
+public abstract class z8f {
+    public final Unsafe a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public z8f(z8f z8fVar, bu buVar) {
-        x8f x8fVar;
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        Matrix matrix = new Matrix();
-        this.j = matrix;
-        this.k = null;
-        this.c = z8fVar.c;
-        this.d = z8fVar.d;
-        this.e = z8fVar.e;
-        this.f = z8fVar.f;
-        this.g = z8fVar.g;
-        this.h = z8fVar.h;
-        this.i = z8fVar.i;
-        String str = z8fVar.k;
-        this.k = str;
-        if (str != null) {
-            buVar.put(str, this);
+    public double A(Object obj, long j) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public byte B(long j, Object obj) {
+        return this.a.getByte(obj, j);
+    }
+
+    public boolean a(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
+    }
+
+    public double b(long j, Object obj) {
+        return this.a.getDouble(obj, j);
+    }
+
+    public float c(long j, Object obj) {
+        return this.a.getFloat(obj, j);
+    }
+
+    public void d(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
+    }
+
+    public void e(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
+    }
+
+    public void f(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
+    }
+
+    public void g(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
+    }
+
+    public boolean h() {
+        Unsafe unsafe = this.a;
+        if (unsafe == null) {
+            return false;
         }
-        matrix.set(z8fVar.j);
-        ArrayList arrayList = z8fVar.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            Object obj = arrayList.get(i);
-            if (obj instanceof z8f) {
-                this.b.add(new z8f((z8f) obj, buVar));
-            } else {
-                if (obj instanceof y8f) {
-                    y8f y8fVar = (y8f) obj;
-                    y8f y8fVar2 = new y8f(y8fVar);
-                    y8fVar2.e = 0.0f;
-                    y8fVar2.g = 1.0f;
-                    y8fVar2.h = 1.0f;
-                    y8fVar2.i = 0.0f;
-                    y8fVar2.j = 1.0f;
-                    y8fVar2.k = 0.0f;
-                    y8fVar2.l = Paint.Cap.BUTT;
-                    y8fVar2.m = Paint.Join.MITER;
-                    y8fVar2.n = 4.0f;
-                    y8fVar2.d = y8fVar.d;
-                    y8fVar2.e = y8fVar.e;
-                    y8fVar2.g = y8fVar.g;
-                    y8fVar2.f = y8fVar.f;
-                    y8fVar2.c = y8fVar.c;
-                    y8fVar2.h = y8fVar.h;
-                    y8fVar2.i = y8fVar.i;
-                    y8fVar2.j = y8fVar.j;
-                    y8fVar2.k = y8fVar.k;
-                    y8fVar2.l = y8fVar.l;
-                    y8fVar2.m = y8fVar.m;
-                    y8fVar2.n = y8fVar.n;
-                    x8fVar = y8fVar2;
-                } else {
-                    if (!(obj instanceof x8f)) {
-                        vce.b("Unknown object in the tree!");
-                        throw null;
-                    }
-                    x8fVar = new x8f((x8f) obj);
-                }
-                this.b.add(x8fVar);
-                Object obj2 = x8fVar.b;
-                if (obj2 != null) {
-                    buVar.put(obj2, x8fVar);
-                }
-            }
+        try {
+            Class<?> cls = unsafe.getClass();
+            cls.getMethod("objectFieldOffset", Field.class);
+            cls.getMethod("arrayBaseOffset", Class.class);
+            cls.getMethod("arrayIndexScale", Class.class);
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getInt", Object.class, cls2);
+            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
+            cls.getMethod("getLong", Object.class, cls2);
+            cls.getMethod("putLong", Object.class, cls2, cls2);
+            cls.getMethod("getObject", Object.class, cls2);
+            cls.getMethod("putObject", Object.class, cls2, Object.class);
+            return true;
+        } catch (Throwable th) {
+            a9f.i(th);
+            return false;
         }
     }
 
-    @Override // a9f
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return false;
-            }
-            if (((a9f) arrayList.get(i)).a()) {
-                return true;
-            }
-            i++;
-        }
+    public abstract boolean i();
+
+    public byte j(long j, Object obj) {
+        return this.a.getByte(obj, j);
     }
 
-    @Override // a9f
-    public final boolean b(int[] iArr) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return z;
-            }
-            z |= ((a9f) arrayList.get(i)).b(iArr);
-            i++;
-        }
+    public abstract double k(Object obj, long j);
+
+    public void l(long j, Object obj, byte b) {
+        this.a.putByte(obj, j, b);
     }
 
-    public final void c() {
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(-this.d, -this.e);
-        matrix.postScale(this.f, this.g);
-        matrix.postRotate(this.c, 0.0f, 0.0f);
-        matrix.postTranslate(this.h + this.d, this.i + this.e);
+    public void m(Object obj, long j, double d) {
+        this.a.putDouble(obj, j, d);
     }
 
-    public String getGroupName() {
-        return this.k;
+    public void n(Object obj, long j, float f) {
+        this.a.putFloat(obj, j, f);
     }
 
-    public Matrix getLocalMatrix() {
-        return this.j;
+    public void o(Object obj, long j, boolean z) {
+        this.a.putBoolean(obj, j, z);
     }
 
-    public float getPivotX() {
-        return this.d;
+    public abstract float p(Object obj, long j);
+
+    public boolean q(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
     }
 
-    public float getPivotY() {
-        return this.e;
+    public float r(long j, Object obj) {
+        return this.a.getFloat(obj, j);
     }
 
-    public float getRotation() {
-        return this.c;
+    public abstract void s(Object obj, long j, boolean z);
+
+    public double t(long j, Object obj) {
+        return this.a.getDouble(obj, j);
     }
 
-    public float getScaleX() {
-        return this.f;
+    public abstract void u(Object obj, long j, byte b);
+
+    public abstract void v(Object obj, long j, double d);
+
+    public abstract void w(Object obj, long j, float f);
+
+    public abstract boolean x(Object obj, long j);
+
+    public boolean y(long j, Object obj) {
+        return this.a.getBoolean(obj, j);
     }
 
-    public float getScaleY() {
-        return this.g;
-    }
-
-    public float getTranslateX() {
-        return this.h;
-    }
-
-    public float getTranslateY() {
-        return this.i;
-    }
-
-    public void setPivotX(float f) {
-        if (f != this.d) {
-            this.d = f;
-            c();
-        }
-    }
-
-    public void setPivotY(float f) {
-        if (f != this.e) {
-            this.e = f;
-            c();
-        }
-    }
-
-    public void setRotation(float f) {
-        if (f != this.c) {
-            this.c = f;
-            c();
-        }
-    }
-
-    public void setScaleX(float f) {
-        if (f != this.f) {
-            this.f = f;
-            c();
-        }
-    }
-
-    public void setScaleY(float f) {
-        if (f != this.g) {
-            this.g = f;
-            c();
-        }
-    }
-
-    public void setTranslateX(float f) {
-        if (f != this.h) {
-            this.h = f;
-            c();
-        }
-    }
-
-    public void setTranslateY(float f) {
-        if (f != this.i) {
-            this.i = f;
-            c();
-        }
-    }
-
-    public z8f() {
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = new Matrix();
-        this.k = null;
+    public float z(long j, Object obj) {
+        return this.a.getFloat(obj, j);
     }
 }

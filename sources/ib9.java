@@ -1,51 +1,20 @@
 // default package
 
-import android.media.Rating;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ib9 {
-    public static float a(Rating rating) {
-        return rating.getPercentRating();
-    }
+public final class ib9 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public dc7 e;
+    public int f;
+    public boolean g;
+    public final HashSet h = new HashSet();
 
-    public static int b(Rating rating) {
-        return rating.getRatingStyle();
-    }
-
-    public static float c(Rating rating) {
-        return rating.getStarRating();
-    }
-
-    public static boolean d(Rating rating) {
-        return rating.hasHeart();
-    }
-
-    public static boolean e(Rating rating) {
-        return rating.isRated();
-    }
-
-    public static boolean f(Rating rating) {
-        return rating.isThumbUp();
-    }
-
-    public static Rating g(boolean z) {
-        return Rating.newHeartRating(z);
-    }
-
-    public static Rating h(float f) {
-        return Rating.newPercentageRating(f);
-    }
-
-    public static Rating i(int i, float f) {
-        return Rating.newStarRating(i, f);
-    }
-
-    public static Rating j(boolean z) {
-        return Rating.newThumbRating(z);
-    }
-
-    public static Rating k(int i) {
-        return Rating.newUnratedRating(i);
+    public final int a() {
+        return this.g ? this.h.size() : this.f;
     }
 }

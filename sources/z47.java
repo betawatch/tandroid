@@ -1,39 +1,20 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.media.MediaDescription;
+import android.media.session.MediaSession;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class z47 {
-    public final String a;
-    public final int b;
-    public final int c;
-
-    public z47(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+public abstract class z47 {
+    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
+        return new MediaSession.QueueItem(mediaDescription, j);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof z47)) {
-            return false;
-        }
-        z47 z47Var = (z47) obj;
-        int i = z47Var.c;
-        String str = z47Var.a;
-        int i2 = z47Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
+    public static MediaDescription b(MediaSession.QueueItem queueItem) {
+        return queueItem.getDescription();
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+    public static long c(MediaSession.QueueItem queueItem) {
+        return queueItem.getQueueId();
     }
 }

@@ -1,72 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class mii implements tii {
-    public final jfi a;
-    public final dji b;
+public final class mii extends s8f implements ListIterator {
+    public final int b;
+    public int c;
+    public final dli d;
 
-    public mii(dji djiVar, ogi ogiVar, jfi jfiVar) {
-        this.b = djiVar;
-        this.a = jfiVar;
-    }
-
-    @Override // tii
-    public final void a(Object obj) {
-        this.b.getClass();
-        cji cjiVar = ((vgi) obj).zzc;
-        if (cjiVar.d) {
-            cjiVar.d = false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mii(dli dliVar, int i) {
+        super((byte) 4);
+        int size = dliVar.size();
+        if (i < 0 || i > size) {
+            bs3.d(ici.c(i, size, "index"));
+            throw null;
         }
-        obj.getClass();
-        throw new ClassCastException();
+        this.b = size;
+        this.c = i;
+        this.d = dliVar;
     }
 
-    @Override // tii
-    public final boolean b(vgi vgiVar, vgi vgiVar2) {
-        this.b.getClass();
-        return vgiVar.zzc.equals(vgiVar2.zzc);
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    @Override // tii
-    public final void c(Object obj, Object obj2) {
-        uii.o(this.b, obj, obj2);
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // tii
-    public final void d(Object obj, vrf vrfVar) {
-        du2.u(obj);
-        throw null;
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
     }
 
-    @Override // tii
-    public final int e(vgi vgiVar) {
-        this.b.getClass();
-        cji cjiVar = vgiVar.zzc;
-        int i = cjiVar.c;
-        if (i != -1) {
-            return i;
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            wa5.o();
+            return null;
         }
-        cjiVar.c = 0;
-        return 0;
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    @Override // tii
-    public final int f(vgi vgiVar) {
-        this.b.getClass();
-        vgiVar.zzc.getClass();
-        return 506991;
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
     }
 
-    @Override // tii
-    public final boolean g(Object obj) {
-        du2.u(obj);
-        throw null;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            wa5.o();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
     }
 
-    @Override // tii
-    public final vgi zzc() {
-        jfi jfiVar = this.a;
-        return jfiVar instanceof vgi ? (vgi) ((vgi) jfiVar).h(4, null) : ((ugi) ((vgi) jfiVar).h(5, null)).b();
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

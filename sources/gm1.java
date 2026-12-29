@@ -1,243 +1,155 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class gm1 {
-    public final long[] a;
-    public final CharSequence[] b;
-    public final CharSequence[] c;
-    public final StaticLayout[] d;
-    public final StaticLayout[] e;
-    public int f;
-    public int g;
-    public DecimalFormat h;
+public class gm1 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final TextView c;
+    public final TextView d;
+    public boolean e;
+    public boolean f;
+    public final Drawable h;
+    public final int n;
+    public final ule r;
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0051  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x007b  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x008a  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0090  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0059  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0131  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x013f  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0145  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0141  */
-    /* JADX WARN: Type inference failed for: r0v0, types: [gm1, java.lang.Object] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public gm1(long j, long j2, boolean z, float f, int i, TextPaint textPaint, TextPaint textPaint2) {
-        long j3;
-        float f2;
-        int i2;
-        long max;
-        int i3;
-        long j4;
-        long j5;
-        long max2;
-        int i4;
-        int i5;
-        int i6;
-        ?? obj = new Object();
-        obj.g = yv7.d4;
-        if (z) {
-            long j6 = j - j2;
-            if (j6 == 0) {
-                j3 = j2 - 1;
-                i2 = 3;
-            } else {
-                if (j6 >= 6) {
-                    long j7 = j6 / 2;
-                    if (j7 < 6) {
-                        j3 = j2;
-                        i2 = (int) ((j6 % 2) + j7 + 1);
-                        f2 = 2.0f;
-                    } else {
-                        float f3 = j6 / 5.0f;
-                        if (f3 <= 0.0f) {
-                            max = Math.max(2L, j6 + 1);
-                        } else {
-                            j3 = j2;
-                            f2 = f3;
-                            i2 = 6;
-                        }
-                    }
-                    obj.a = new long[i2];
-                    obj.b = new CharSequence[i2];
-                    obj.d = new StaticLayout[i2];
-                    if (f > 0.0f) {
-                        obj.c = new CharSequence[i2];
-                        obj.e = new StaticLayout[i2];
-                    }
-                    boolean z2 = f2 / f >= 1.0f;
-                    i3 = 0;
-                    gm1 gm1Var = obj;
-                    while (i3 < i2) {
-                        long j8 = ((long) (i3 * f2)) + j3;
-                        gm1Var.a[i3] = j8;
-                        gm1Var.b[i3] = gm1Var.b(0, textPaint, j8, i);
-                        if (f > 0.0f) {
-                            float f4 = gm1Var.a[i3] / f;
-                            if (z2) {
-                                long j9 = (long) f4;
-                                if (f4 - j9 < 0.01f || i == 1 || i == 2) {
-                                    gm1Var.c[i3] = gm1Var.b(1, textPaint2, j9, i);
-                                } else {
-                                    gm1Var.c[i3] = "";
-                                }
-                            } else {
-                                gm1Var.c[i3] = gm1Var.b(1, textPaint2, (long) f4, i);
-                            }
-                        }
-                        i3++;
-                        gm1Var = this;
-                    }
-                    return;
-                }
-                max = Math.max(2L, j6 + 1);
-                j3 = j2;
-                i2 = (int) max;
-            }
-            f2 = 1.0f;
-            obj.a = new long[i2];
-            obj.b = new CharSequence[i2];
-            obj.d = new StaticLayout[i2];
-            if (f > 0.0f) {
-            }
-            if (f2 / f >= 1.0f) {
-            }
-            i3 = 0;
-            gm1 gm1Var2 = obj;
-            while (i3 < i2) {
-            }
+    public gm1(Context context, ule uleVar) {
+        super(context);
+        this.e = true;
+        new SimpleDateFormat("d MMM yyyy");
+        this.r = uleVar;
+        TextPaint textPaint = new TextPaint();
+        textPaint.setTextSize(14.0f);
+        textPaint.setTypeface(nm.o());
+        int measureText = (int) textPaint.measureText("00 MMM 0000 - 00 MMM 000");
+        this.n = measureText;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        eu2.t(textView, 1, 15.0f);
+        addView(textView, euh.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 15.0f);
+        textView2.setTypeface(Typeface.DEFAULT_BOLD);
+        textView2.setGravity(8388627);
+        addView(textView2, euh.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.b = textView3;
+        textView3.setTextSize(1, 13.0f);
+        textView3.setTypeface(nm.o());
+        textView3.setGravity(8388629);
+        addView(textView3, euh.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        TextView textView4 = new TextView(context);
+        this.c = textView4;
+        textView4.setTextSize(1, 13.0f);
+        textView4.setTypeface(nm.o());
+        textView4.setGravity(8388629);
+        addView(textView4, euh.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        textView4.setVisibility(8);
+        textView2.setVisibility(8);
+        textView2.setText(fj6.M0(2131742098, null));
+        Drawable drawable = getContext().getDrawable(R.drawable.msg_zoomout_stats);
+        this.h = drawable;
+        textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
+        textView2.setCompoundDrawablePadding(nm.M(4.0f));
+        textView2.setPadding(nm.M(8.0f), nm.M(4.0f), nm.M(8.0f), nm.M(4.0f));
+        textView2.setBackground(yle.H0(nm.M(3.0f), yle.u0(yle.Ai, uleVar)));
+        textView4.addOnLayoutChangeListener(new fm1(this, (byte) 0));
+        a();
+    }
+
+    public final void a() {
+        int i = yle.d5;
+        TextView textView = this.a;
+        ule uleVar = this.r;
+        ane.X(textView, i, uleVar);
+        ane.X(this.b, i, uleVar);
+        ane.X(this.c, i, uleVar);
+        int i2 = yle.Oj;
+        ane.X(this.d, i2, uleVar);
+        ane.x(this, this.h, i2, uleVar, PorterDuff.Mode.SRC_IN);
+    }
+
+    public final void b(long j, long j2) {
+        String format;
+        boolean z = this.e;
+        TextView textView = this.b;
+        if (!z) {
+            textView.setVisibility(8);
+            this.c.setVisibility(8);
             return;
         }
-        if (j > 100) {
-            j4 = 0;
-            if ((j / 5) % 10.0f != 0.0f) {
-                j5 = 10 * ((j / 10) + 1);
-                max2 = Math.max(1L, (long) Math.ceil(j5 / 5.0d));
-                if (j5 < 6) {
-                    long j10 = j5 / 2;
-                    if (j10 < 6) {
-                        i4 = (int) (j10 + 1);
-                        i6 = j5 % 2 != j4 ? i4 + 1 : i6;
-                    } else {
-                        i4 = 6;
-                    }
-                    obj.a = new long[i4];
-                    obj.b = new CharSequence[i4];
-                    obj.d = new StaticLayout[i4];
-                    if (f > 0.0f) {
-                        obj.c = new CharSequence[i4];
-                        obj.e = new StaticLayout[i4];
-                    }
-                    boolean z3 = ((float) max2) / f < 1.0f;
-                    i5 = 1;
-                    while (i5 < i4) {
-                        long j11 = i5 * max2;
-                        obj.a[i5] = j11;
-                        long j12 = max2;
-                        obj.b[i5] = obj.b(0, textPaint, j11, i);
-                        if (f > 0.0f) {
-                            float f5 = obj.a[i5] / f;
-                            if (z3) {
-                                long j13 = (long) f5;
-                                if (f5 - j13 < 0.01f || i == 1 || i == 2) {
-                                    obj.c[i5] = obj.b(1, textPaint2, j13, i);
-                                } else {
-                                    obj.c[i5] = "";
-                                }
-                            } else {
-                                obj.c[i5] = obj.b(1, textPaint2, (long) f5, i);
-                            }
-                        }
-                        i5++;
-                        max2 = j12;
-                    }
-                }
-                i6 = (int) Math.max(2L, j5 + 1);
-                i4 = i6;
-                obj.a = new long[i4];
-                obj.b = new CharSequence[i4];
-                obj.d = new StaticLayout[i4];
-                if (f > 0.0f) {
-                }
-                if (((float) max2) / f < 1.0f) {
-                }
-                i5 = 1;
-                while (i5 < i4) {
-                }
-            }
+        if (this.f) {
+            j2 += 604800000;
+        }
+        if (j2 - j >= 86400000) {
+            format = fj6.D0().B0().format(new Date(j)) + " — " + fj6.D0().B0().format(new Date(j2));
         } else {
-            j4 = 0;
+            format = fj6.D0().B0().format(new Date(j));
         }
-        j5 = j;
-        max2 = Math.max(1L, (long) Math.ceil(j5 / 5.0d));
-        if (j5 < 6) {
-        }
-        i4 = i6;
-        obj.a = new long[i4];
-        obj.b = new CharSequence[i4];
-        obj.d = new StaticLayout[i4];
-        if (f > 0.0f) {
-        }
-        if (((float) max2) / f < 1.0f) {
-        }
-        i5 = 1;
-        while (i5 < i4) {
-        }
+        textView.setText(format);
+        textView.setVisibility(0);
     }
 
-    public final void a(Canvas canvas, int i, int i2, float f, float f2, TextPaint textPaint) {
-        StaticLayout[] staticLayoutArr = this.e;
-        StaticLayout[] staticLayoutArr2 = this.d;
-        StaticLayout staticLayout = (i == 0 ? staticLayoutArr2 : staticLayoutArr)[i2];
-        if (staticLayout == null) {
-            CharSequence charSequence = (i == 0 ? this.b : this.c)[i2];
-            if (i == 0) {
-                staticLayoutArr = staticLayoutArr2;
-            }
-            staticLayout = new StaticLayout(charSequence, textPaint, nm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            staticLayoutArr[i2] = staticLayout;
+    public final void c(boolean z) {
+        this.e = z;
+        TextView textView = this.a;
+        if (z) {
+            textView.setLayoutParams(euh.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
+            return;
         }
-        canvas.save();
-        canvas.translate(f, textPaint.ascent() + f2);
-        staticLayout.draw(canvas);
-        canvas.restore();
+        this.c.setVisibility(8);
+        this.b.setVisibility(8);
+        textView.setLayoutParams(euh.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
+        textView.requestLayout();
     }
 
-    public final CharSequence b(int i, TextPaint textPaint, long j, int i2) {
-        if (i2 != 1) {
-            if (i2 != 2) {
-                return nm.p0((int) j, 0);
-            }
-            if (i != 1) {
-                return s7b.j1(false, "XTR ".concat(ki6.E(j, ' ')), 0.65f, null);
-            }
-            return "≈" + ck0.h().e(j, "USD");
+    public final void d(long j, boolean z) {
+        b(j, j);
+        TextView textView = this.d;
+        textView.setVisibility(0);
+        TextView textView2 = this.a;
+        if (!z) {
+            textView.setAlpha(1.0f);
+            textView.setTranslationX(0.0f);
+            textView.setTranslationY(0.0f);
+            textView.setScaleX(1.0f);
+            textView.setScaleY(1.0f);
+            textView2.setAlpha(0.0f);
+            return;
         }
-        if (i == 1) {
-            return "≈" + ck0.h().e(j, "USD");
-        }
-        if (this.h == null) {
-            DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
-            decimalFormatSymbols.setDecimalSeparator('.');
-            DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
-            this.h = decimalFormat;
-            decimalFormat.setMinimumFractionDigits(2);
-            this.h.setMaximumFractionDigits(6);
-            this.h.setGroupingUsed(false);
-        }
-        this.h.setMaximumFractionDigits(j <= 1000000000 ? 6 : 2);
-        return yk1.L("TON " + this.h.format(j / 1.0E9d), textPaint, 0.8f, -nm.M(0.66f), false);
+        textView.setAlpha(0.0f);
+        textView.setScaleX(0.3f);
+        textView.setScaleY(0.3f);
+        textView.setPivotX(0.0f);
+        textView.setPivotY(nm.M(40.0f));
+        textView.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setDuration(200L).start();
+        textView2.setAlpha(1.0f);
+        textView2.setTranslationX(0.0f);
+        textView2.setTranslationY(0.0f);
+        textView2.setScaleX(1.0f);
+        textView2.setScaleY(1.0f);
+        textView2.setPivotX(0.0f);
+        textView2.setPivotY(0.0f);
+        textView2.animate().alpha(0.0f).scaleY(0.3f).scaleX(0.3f).setDuration(200L).start();
+    }
+
+    public void setTitle(String str) {
+        this.a.setText(str);
+    }
+
+    public void setUseWeekInterval(boolean z) {
+        this.f = z;
     }
 }

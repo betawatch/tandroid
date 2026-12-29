@@ -1,13 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface yb4 {
-    public static final q7i v = new q7i(20);
+public interface yb4 extends a93 {
+    void e(int i, int i2, byte[] bArr);
 
-    axe X0(int i, int i2);
+    boolean g(byte[] bArr, int i, int i2, boolean z);
 
-    void Z0(f7a f7aVar);
+    long getLength();
 
-    void n0();
+    long getPosition();
+
+    boolean i(byte[] bArr, int i, int i2, boolean z);
+
+    long l();
+
+    void m(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
+
+    void t();
+
+    void v(int i);
 }

@@ -1,38 +1,44 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class tyb extends nyb {
-    @Override // nyb, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z) & (-1025);
-        this.flags = readInt32;
-        this.no_webpage = TLObject.hasFlag(readInt32, 2);
-        this.invert_media = TLObject.hasFlag(this.flags, 64);
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.reply_to = t6c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class tyb extends TLObject {
+    public long admin_id;
+    public long chat_id;
+    public ArrayList<TLRPC.ChatParticipant> participants = new ArrayList<>();
+    public TLRPC.ChatParticipant self_participant;
+    public int version;
+
+    public static tyb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject vybVar;
+        switch (i) {
+            case vyb.constructor /* -2023500831 */:
+                vybVar = new vyb();
+                break;
+            case -57668565:
+                vybVar = new wyb();
+                break;
+            case TLRPC.TL_chatParticipantsForbidden_old.constructor /* 265468810 */:
+                vybVar = new TLRPC.TL_chatParticipantsForbidden_old();
+                break;
+            case uyb.constructor /* 1018991608 */:
+                vybVar = new uyb();
+                break;
+            case 1061556205:
+                vybVar = new xyb();
+                break;
+            case TLRPC.TL_chatParticipants_old.constructor /* 2017571861 */:
+                vybVar = new TLRPC.TL_chatParticipants_old();
+                break;
+            default:
+                vybVar = null;
+                break;
         }
-        this.message = inputSerializedData.readString(z);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            this.entities = Vector.deserialize(inputSerializedData, new j57((byte) 28), z);
-        }
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.media = TLRPC.InputMedia.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        this.date = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 128)) {
-            this.effect = inputSerializedData.readInt64(z);
-        }
-        if (TLObject.hasFlag(this.flags, 256)) {
-            this.suggested_post = gsc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if (TLObject.hasFlag(this.flags, 512)) {
-            this.rich_message = ylc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
+        return (tyb) TLObject.TLdeserialize("ChatParticipants", vybVar, inputSerializedData, i, z);
     }
 }

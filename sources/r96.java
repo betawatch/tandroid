@@ -1,6 +1,152 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class r96 {
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class r96 extends Drawable {
+    public static final Paint k = new Paint();
+    public static TextPaint l;
+    public static TextPaint m;
+    public static TextPaint n;
+    public StaticLayout b;
+    public float c;
+    public float d;
+    public float e;
+    public final boolean g;
+    public final TextPaint h;
+    public final ule j;
+    public final RectF a = new RectF();
+    public final StringBuilder f = new StringBuilder(5);
+    public float i = 1.0f;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public r96(int i, ule uleVar) {
+        this.g = i;
+        this.j = uleVar;
+        if (i == 0) {
+            TextPaint textPaint = l;
+            if (textPaint == null) {
+                textPaint = new TextPaint(1);
+                l = textPaint;
+            }
+            textPaint.setTextSize(nm.M(28.0f));
+            k.setColor(yle.u0(yle.si, uleVar));
+            l.setColor(yle.u0(yle.ti, uleVar));
+            this.h = l;
+            return;
+        }
+        if (i == 1) {
+            TextPaint textPaint2 = m;
+            if (textPaint2 == null) {
+                textPaint2 = new TextPaint(1);
+                m = textPaint2;
+            }
+            textPaint2.setColor(-1);
+            m.setTextSize(nm.M(13.0f));
+            m.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
+            this.h = m;
+            return;
+        }
+        TextPaint textPaint3 = n;
+        if (textPaint3 == null) {
+            textPaint3 = new TextPaint(1);
+            n = textPaint3;
+        }
+        textPaint3.setColor(-1);
+        n.setTextSize(yle.X2.getTextSize() * 0.75f);
+        n.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
+        this.h = n;
+    }
+
+    public final void a(String str) {
+        StringBuilder sb = this.f;
+        sb.setLength(0);
+        if (str != null && str.length() > 0) {
+            sb.append(str.substring(0, 1));
+        }
+        if (sb.length() <= 0) {
+            this.b = null;
+            return;
+        }
+        try {
+            StaticLayout staticLayout = new StaticLayout(sb.toString().toUpperCase(), this.h, nm.M(100.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.b = staticLayout;
+            if (staticLayout.getLineCount() > 0) {
+                this.e = this.b.getLineLeft(0);
+                this.c = this.b.getLineWidth(0);
+                this.d = this.b.getLineBottom(0);
+            }
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        if (bounds == null) {
+            return;
+        }
+        if (!this.g) {
+            int i = yle.si;
+            ule uleVar = this.j;
+            int u0 = yle.u0(i, uleVar);
+            Paint paint = k;
+            paint.setColor(u0);
+            this.h.setColor(yle.u0(yle.ti, uleVar));
+            float f = bounds.left;
+            float f2 = bounds.top;
+            float f3 = bounds.right;
+            float f4 = bounds.bottom;
+            RectF rectF = this.a;
+            rectF.set(f, f2, f3, f4);
+            canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), paint);
+        }
+        canvas.save();
+        float f5 = this.i;
+        if (f5 != 1.0f) {
+            canvas.scale(f5, f5, bounds.centerX(), bounds.centerY());
+        }
+        if (this.b != null) {
+            float width = bounds.width();
+            canvas.translate(oq1.x(width, this.c, 2.0f, bounds.left) - this.e, oq1.x(width, this.d, 2.0f, bounds.top));
+            this.b.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.h.setAlpha(i);
+        k.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+    }
 }

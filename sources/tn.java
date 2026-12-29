@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tn implements ToIntFunction {
     public final /* synthetic */ byte a;
@@ -26,16 +26,16 @@ public final /* synthetic */ class tn implements ToIntFunction {
             case 2:
                 return ((em0) obj).a;
             case 3:
-                return ((xa7) obj).j1();
+                return ((dc7) obj).j1();
             case 4:
                 return -((TLRPC.TL_forumTopic) obj).top_message;
             case 5:
-                return ((c15) obj).e.bid_date;
+                return ((d15) obj).e.bid_date;
             case 6:
                 return ((String) ((Map.Entry) obj).getKey()).hashCode();
             case 7:
-                wo5 wo5Var = (wo5) obj;
-                return wo5Var.d - wo5Var.b;
+                yo5 yo5Var = (yo5) obj;
+                return yo5Var.d - yo5Var.b;
             case 8:
                 return Integer.parseInt((String) obj);
             case 9:
@@ -43,15 +43,15 @@ public final /* synthetic */ class tn implements ToIntFunction {
             case 10:
                 return ((TLRPC.Message) obj).id;
             case 11:
-                kfc kfcVar = (kfc) obj;
-                int i = kfcVar.date;
-                return (i <= 0 || kfcVar.reaction != null) ? TLObject.FLAG_31 : -i;
+                cic cicVar = (cic) obj;
+                int i = cicVar.date;
+                return (i <= 0 || cicVar.reaction != null) ? TLObject.FLAG_31 : -i;
             case 12:
-                kfc kfcVar2 = (kfc) obj;
-                int i2 = kfcVar2.date;
-                return (i2 <= 0 || kfcVar2.reaction != null) ? TLObject.FLAG_31 : -i2;
+                cic cicVar2 = (cic) obj;
+                int i2 = cicVar2.date;
+                return (i2 <= 0 || cicVar2.reaction != null) ? TLObject.FLAG_31 : -i2;
             case 13:
-                return -((zrc) obj).date;
+                return -((ruc) obj).date;
             case 14:
                 return ((TL_stars.StarGift) obj).sold_out ? 1 : 0;
             case 15:
@@ -67,7 +67,7 @@ public final /* synthetic */ class tn implements ToIntFunction {
             case 20:
                 return ((TL_stories.StoryItem) obj).date;
             case 21:
-                return -((TL_stories.StoryItem) h50.g(1, ((nic) obj).stories)).date;
+                return -((TL_stories.StoryItem) h50.g(1, ((flc) obj).stories)).date;
             default:
                 return ((Integer) ((Object[]) obj)[1]).intValue();
         }

@@ -3,25 +3,24 @@
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public class moc extends tnc {
-    public static final int constructor = 608050278;
-    public int progress;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class moc extends koc {
+    public long stars_amount;
 
     @Override // org.telegram.tgnet.TLObject
-    public String getName() {
-        return "sendMessageUploadRoundAction";
+    public final String getName() {
+        return "requirementToContactPaidMessages";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.progress = inputSerializedData.readInt32(z);
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.stars_amount = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(constructor);
-        outputSerializedData.writeInt32(this.progress);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1258914157);
+        outputSerializedData.writeInt64(this.stars_amount);
     }
 }

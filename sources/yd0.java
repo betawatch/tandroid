@@ -2,11 +2,11 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class yd0 {
     public final ae0 a = new ae0(this, (byte) 0);
-    public final yv7 b = yv7.f(b6f.w0);
+    public final ex7 b = ex7.f(t9f.w0);
     public final TLObject c;
     public final int d;
     public final int e;

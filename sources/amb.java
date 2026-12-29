@@ -1,62 +1,96 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class amb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public boolean f;
-    public long g;
-    public final /* synthetic */ sb0 h;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class amb extends hp5 {
+    public final /* synthetic */ lmb d;
 
-    public amb(sb0 sb0Var, int i) {
-        this.h = sb0Var;
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public amb(lmb lmbVar, Context context) {
+        super(context);
+        this.d = lmbVar;
     }
 
-    public final void a() {
-        sb0 sb0Var = this.h;
-        cpb cpbVar = (cpb) sb0Var.f;
-        ea4 ea4Var = (ea4) sb0Var.a;
-        if (!ea4Var.g()) {
-            if (this.f) {
-                cpbVar.i(2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        lmb lmbVar = this.d;
+        tg8 currentPeerView = lmbVar.r0.getCurrentPeerView();
+        dea deaVar = lmbVar.x;
+        if (deaVar != null && currentPeerView != null) {
+            ag8 ag8Var = currentPeerView.G0;
+            deaVar.setOffset(lmbVar.i0);
+            float f = lmbVar.x.f;
+            bmb bmbVar = lmbVar.r0;
+            if (f == 1.0f) {
+                bmbVar.setVisibility(4);
+            } else {
+                bmbVar.setVisibility(0);
             }
-            this.f = false;
-            return;
-        }
-        cne y0 = ea4Var.y0();
-        Object l = y0.p() ? null : y0.l(ea4Var.A());
-        int k0 = ea4Var.k0();
-        int L = ea4Var.L();
-        long k = ea4Var.k();
-        if (l != null && k0 == -1) {
-            k -= t7f.n0(y0.g(l, (zme) sb0Var.e).e);
-        }
-        ((apb) sb0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.f;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d && k == this.e) {
-            if (elapsedRealtime - this.g >= i) {
-                ((y94) sb0Var.c).a.w1(new n94(2, new dmb(2, i), 1003));
-                return;
+            lmbVar.r0.B();
+            float top = ag8Var.getTop() + currentPeerView.getTop();
+            float f2 = lmbVar.x.f;
+            getMeasuredHeight();
+            getMeasuredHeight();
+            if (ag8Var.getMeasuredHeight() > 0) {
+                lmbVar.t1 = ag8Var.getMeasuredHeight();
             }
-            return;
+            float V1 = nm.V1(1.0f, lmbVar.x.n / lmbVar.t1, f2);
+            lmbVar.r0.setPivotY(top);
+            lmbVar.r0.setPivotX(getMeasuredWidth() / 2.0f);
+            lmbVar.r0.setScaleX(V1);
+            lmbVar.r0.setScaleY(V1);
+            currentPeerView.z2 = true;
+            if (lmbVar.i0 == 0.0f) {
+                currentPeerView.M0(0.0f, 0.0f, null);
+            } else {
+                currentPeerView.M0(f2, V1, lmbVar.x.getCrossfadeToImage());
+            }
+            currentPeerView.invalidate();
+            currentPeerView.c1.b = (int) nm.V1(10.0f, 6.0f / r6, lmbVar.x.f);
+            ag8Var.invalidateOutline();
+            lmbVar.r0.setTranslationY((lmbVar.x.b - top) * f2);
         }
-        this.f = true;
-        this.g = elapsedRealtime;
-        this.b = l;
-        this.c = k0;
-        this.d = L;
-        this.e = k;
-        cpbVar.i(2);
-        cpbVar.k(2, i);
+        if (currentPeerView != null) {
+            lmbVar.g1.setTranslationY(((currentPeerView.G0.getY() + currentPeerView.getY()) - lmbVar.g1.getTop()) - nm.M(4.0f));
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        lmb lmbVar = this.d;
+        if (!lmbVar.b || lmbVar.c) {
+            View rootView = getRootView();
+            Rect rect = nm.Q;
+            getWindowVisibleDisplayFrame(rect);
+            int i3 = 0;
+            if (rect.bottom != 0 || rect.top != 0) {
+                i3 = Math.max(0, ((rootView.getHeight() - (rect.top != 0 ? nm.m : 0)) - nm.s1(rootView)) - (rect.bottom - rect.top));
+            }
+            lmbVar.g(i3);
+            size += lmbVar.t0;
+        }
+        int size2 = View.MeasureSpec.getSize(i);
+        int i4 = (int) ((size2 * 16.0f) / 9.0f);
+        bmb bmbVar = lmbVar.r0;
+        if (size > i4) {
+            bmbVar.getLayoutParams().width = -1;
+            size = i4;
+        } else {
+            int i5 = (int) ((size / 16.0f) * 9.0f);
+            bmbVar.getLayoutParams().width = i5;
+            size2 = i5;
+        }
+        lmbVar.C0.getLayoutParams().height = size + 1;
+        lmbVar.C0.getLayoutParams().width = size2;
+        ((FrameLayout.LayoutParams) lmbVar.C0.getLayoutParams()).topMargin = nm.m;
+        super.onMeasure(i, i2);
     }
 }

@@ -1,214 +1,219 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.Map;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class mra {
-    public final hja a;
-    public final fia b;
-    public final eia c;
-    public final tme d;
-    public final o93 e;
-    public final ww8 f;
-    public final hz2 g;
-    public uha h;
-    public boolean i;
-    public boolean j;
-    public String k;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class mra extends bh9 {
+    public final Context c;
+    public t8a e;
+    public int n;
+    public final byte r;
+    public int s;
+    public final /* synthetic */ nsa w;
+    public ArrayList d = new ArrayList();
+    public ArrayList f = new ArrayList();
+    public int h = 0;
 
-    public mra(hja hjaVar, fia fiaVar, eia eiaVar, tme tmeVar, o93 o93Var, ww8 ww8Var, hz2 hz2Var) {
-        hjaVar.getClass();
-        fiaVar.getClass();
-        eiaVar.getClass();
-        tmeVar.getClass();
-        o93Var.getClass();
-        ww8Var.getClass();
-        hz2Var.getClass();
-        this.a = hjaVar;
-        this.b = fiaVar;
-        this.c = eiaVar;
-        this.d = tmeVar;
-        this.e = o93Var;
-        this.f = ww8Var;
-        this.g = hz2Var;
-        this.k = "";
-        atg.b(bfh.a(hz2Var), new ira(this, null, (byte) 0));
+    /* JADX WARN: Multi-variable type inference failed */
+    public mra(nsa nsaVar, Context context, int i) {
+        this.w = nsaVar;
+        this.c = context;
+        this.r = i;
     }
 
-    public final void a() {
-        this.i = false;
-        if (this.h == null) {
-            Log.d("FirebaseSessions", "App backgrounded, but local SessionData not initialized");
+    @Override // bh9
+    public final boolean D(ci9 ci9Var) {
+        return this.f.size() + this.d.size() != 0;
+    }
+
+    public final dc7 E(int i) {
+        return i < this.d.size() ? (dc7) this.d.get(i) : (dc7) this.f.get(i - this.d.size());
+    }
+
+    public final void F(int i, long j, long j2, String str) {
+        e eVar = this.w.k1;
+        if (gj3.B(j)) {
             return;
         }
-        Log.d("FirebaseSessions", "App backgrounded on " + this.f.a());
-        atg.b(bfh.a(this.g), new ira(this, null, (byte) 1));
-    }
-
-    public final void b() {
-        byte b = 1;
-        this.i = true;
-        uha uhaVar = this.h;
-        if (uhaVar == null) {
-            this.j = true;
-            Log.d("FirebaseSessions", "App foregrounded, but local SessionData not initialized");
+        if (this.h != 0) {
+            eVar.getConnectionsManager().cancelRequest(this.h, true);
+            this.h = 0;
+            this.s--;
+        }
+        if (str == null || str.length() == 0) {
+            this.f.clear();
+            this.n = 0;
+            f();
             return;
         }
-        uy2 uy2Var = null;
-        if (uhaVar == null) {
-            uy5.f("localSessionData");
-            throw null;
+        k5e k5eVar = new k5e();
+        k5eVar.limit = 50;
+        k5eVar.offset_id = i;
+        byte b = this.r;
+        if (b == 1) {
+            k5eVar.filter = new uic();
+        } else if (b == 3) {
+            k5eVar.filter = new cjc();
+        } else if (b == 4) {
+            k5eVar.filter = new wic();
         }
-        Log.d("FirebaseSessions", "App foregrounded on " + this.f.a());
-        if (d(uhaVar) || c(uhaVar)) {
-            atg.b(bfh.a(this.g), new zn4(this, uhaVar, uy2Var, b));
-        }
-    }
-
-    public final boolean c(uha uhaVar) {
-        Map map = uhaVar.c;
-        boolean z = true;
-        ww8 ww8Var = this.f;
-        if (map == null) {
-            Log.d("FirebaseSessions", "No process data for " + ww8Var.a());
-            return true;
-        }
-        ww8Var.getClass();
-        uw8 uw8Var = (uw8) map.get(ww8Var.a());
-        if (uw8Var != null && uw8Var.a == ww8Var.c && uy5.a(uw8Var.b, (String) ww8Var.d.getValue())) {
-            z = false;
-        }
-        if (z) {
-            Log.d("FirebaseSessions", "Process " + ww8Var.a() + " is stale");
-        }
-        return z;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x004b, code lost:
-    
-        if (qv3.c(r8) == false) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0037, code lost:
-    
-        if (qv3.c(r8) == false) goto L17;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(uha uhaVar) {
-        long c;
-        pme pmeVar = uhaVar.b;
-        yha yhaVar = uhaVar.a;
-        if (pmeVar == null) {
-            Log.d("FirebaseSessions", "Session " + yhaVar.a + " has not backgrounded yet");
-            return false;
-        }
-        this.d.getClass();
-        pme a = tme.a();
-        int i = qv3.d;
-        long d = rih.d(a.a - pmeVar.a, uv3.c);
-        hja hjaVar = this.a;
-        qv3 c2 = hjaVar.a.c();
-        if (c2 != null) {
-            c = c2.a;
-            if (c > 0) {
+        k5eVar.q = str;
+        k5eVar.peer = eVar.getMessagesController().n1(j);
+        if (j2 != 0) {
+            long e = eVar.getUserConfig().e();
+            int i2 = k5eVar.flags;
+            if (j == e) {
+                k5eVar.flags = i2 | 4;
+                k5eVar.saved_peer_id = eVar.getMessagesController().n1(j2);
+            } else {
+                k5eVar.flags = i2 | 2;
+                k5eVar.top_msg_id = (int) j2;
             }
         }
-        qv3 c3 = hjaVar.b.c();
-        if (c3 != null) {
-            c = c3.a;
-            if (c > 0) {
-            }
+        if (k5eVar.peer == null) {
+            return;
         }
-        c = rih.c(30, uv3.e);
-        boolean z = qv3.b(d, c) > 0;
-        if (z) {
-            Log.d("FirebaseSessions", "Session " + yhaVar.a + " is expired");
-        }
-        return z;
+        int i3 = this.n + 1;
+        this.n = i3;
+        this.s++;
+        this.h = eVar.getConnectionsManager().sendRequest(k5eVar, new yg7(this, i, i3, str, (byte) 1), 2);
+        eVar.getConnectionsManager().bindRequestToGuid(this.h, eVar.getClassGuid());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(String str, jra jraVar, uy2 uy2Var) {
-        lra lraVar;
-        int i;
-        String str2;
-        if (uy2Var instanceof lra) {
-            lraVar = (lra) uy2Var;
-            int i2 = lraVar.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                lraVar.e = i2 - TLObject.FLAG_31;
-                Object obj = lraVar.c;
-                qz2 qz2Var = qz2.a;
-                i = lraVar.e;
-                if (i != 0) {
-                    gwh.b(obj);
-                    if (uy5.a(this.k, str)) {
-                        return j4f.a;
-                    }
-                    this.k = str;
-                    go4 go4Var = go4.a;
-                    lraVar.a = str;
-                    lraVar.b = jraVar;
-                    lraVar.e = 1;
-                    obj = go4Var.b(lraVar);
-                    if (obj == qz2Var) {
-                        return qz2Var;
-                    }
+    public final void G(String str, boolean z) {
+        t8a t8aVar = this.e;
+        if (t8aVar != null) {
+            nm.r(t8aVar);
+            this.e = null;
+        }
+        if (!this.d.isEmpty() || !this.f.isEmpty()) {
+            this.d.clear();
+            this.f.clear();
+            f();
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        int i = 0;
+        nsa nsaVar = this.w;
+        if (isEmpty) {
+            if (this.d.isEmpty() && this.f.isEmpty() && this.s == 0) {
+                return;
+            }
+            this.d.clear();
+            this.f.clear();
+            if (this.h != 0) {
+                nsaVar.k1.getConnectionsManager().cancelRequest(this.h, true);
+                this.h = 0;
+                this.s--;
+                return;
+            }
+            return;
+        }
+        while (true) {
+            lra[] lraVarArr = nsaVar.b0;
+            if (i >= lraVarArr.length) {
+                t8a t8aVar2 = new t8a((Object) this, (Object) str, (byte) 19);
+                this.e = t8aVar2;
+                nm.i3(t8aVar2, 300L);
+                return;
+            } else {
+                lra lraVar = lraVarArr[i];
+                if (lraVar.y == this.r) {
+                    lraVar.r.e(true, z);
+                }
+                i++;
+            }
+        }
+    }
+
+    @Override // gh9
+    public final int b() {
+        int size = this.d.size();
+        int size2 = this.f.size();
+        return size2 != 0 ? size + size2 : size;
+    }
+
+    @Override // gh9
+    public final int d(int i) {
+        return 24;
+    }
+
+    @Override // gh9
+    public final void t(ci9 ci9Var, int i) {
+        View view = ci9Var.a;
+        nsa nsaVar = this.w;
+        long j = nsaVar.c1;
+        SparseArray[] sparseArrayArr = nsaVar.S0;
+        byte b = this.r;
+        if (b == 1) {
+            if (view instanceof cpa) {
+                cpa cpaVar = (cpa) view;
+                dc7 E = E(i);
+                cpaVar.c(E, i != b() - 1);
+                if (nsaVar.r1) {
+                    cpaVar.b(sparseArrayArr[(dc7.E0(E.k) > j ? 1 : (dc7.E0(E.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E.j1()) >= 0, !nsaVar.U0);
+                    return;
                 } else {
-                    if (i != 1) {
-                        vce.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    jraVar = lraVar.b;
-                    str = lraVar.a;
-                    gwh.b(obj);
+                    cpaVar.b(false, !nsaVar.U0);
+                    return;
                 }
-                for (o03 o03Var : ((Map) obj).values()) {
-                    pia piaVar = new pia(str);
-                    o03Var.getClass();
-                    String str3 = "App Quality Sessions session changed: " + piaVar;
-                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                        Log.d("FirebaseCrashlytics", str3, null);
-                    }
-                    w37 w37Var = o03Var.b;
-                    synchronized (w37Var) {
-                        if (!Objects.equals((String) w37Var.d, str)) {
-                            w37.X((ai4) w37Var.b, (String) w37Var.c, str);
-                            w37Var.d = str;
-                        }
-                    }
-                    int ordinal = jraVar.ordinal();
-                    if (ordinal == 0) {
-                        str2 = "Notified " + oia.a + " of new session " + str;
-                    } else {
-                        if (ordinal != 1) {
-                            throw new vr2();
-                        }
-                        str2 = "Notified " + oia.a + " of new fallback session " + str;
-                    }
-                    Log.d("FirebaseSessions", str2);
+            }
+            return;
+        }
+        if (b != 3) {
+            if (b == 4 && (view instanceof yoa)) {
+                yoa yoaVar = (yoa) view;
+                dc7 E2 = E(i);
+                yoaVar.f(E2, i != b() - 1);
+                if (nsaVar.r1) {
+                    yoaVar.e(sparseArrayArr[(dc7.E0(E2.k) > j ? 1 : (dc7.E0(E2.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E2.j1()) >= 0, !nsaVar.U0);
+                    return;
+                } else {
+                    yoaVar.e(false, !nsaVar.U0);
+                    return;
                 }
-                return j4f.a;
+            }
+            return;
+        }
+        if (view instanceof fpa) {
+            fpa fpaVar = (fpa) view;
+            dc7 E3 = E(i);
+            fpaVar.H = i != b() - 1;
+            fpaVar.e();
+            fpaVar.f0 = E3;
+            fpaVar.requestLayout();
+            if (nsaVar.r1) {
+                fpaVar.f(sparseArrayArr[(dc7.E0(E3.k) > j ? 1 : (dc7.E0(E3.k) == j ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(E3.j1()) >= 0, !nsaVar.U0);
+            } else {
+                fpaVar.f(false, !nsaVar.U0);
             }
         }
-        lraVar = new lra(this, uy2Var);
-        Object obj2 = lraVar.c;
-        qz2 qz2Var2 = qz2.a;
-        i = lraVar.e;
-        if (i != 0) {
+    }
+
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        FrameLayout ql4Var;
+        nsa nsaVar = this.w;
+        ule uleVar = nsaVar.u1;
+        Context context = this.c;
+        byte b = this.r;
+        if (b == 1) {
+            ql4Var = new cpa(0, uleVar, context);
+        } else if (b == 4) {
+            ql4Var = new ql4(this, context, uleVar, (byte) 2);
+        } else {
+            fpa fpaVar = new fpa(0, uleVar, context);
+            fpaVar.setDelegate(nsaVar.J1);
+            ql4Var = fpaVar;
         }
-        while (r5.hasNext()) {
-        }
-        return j4f.a;
+        ql4Var.setLayoutParams(new oh9(-1, -2));
+        return new mg9(ql4Var);
     }
 }

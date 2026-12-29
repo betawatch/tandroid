@@ -1,23 +1,31 @@
 // default package
 
-import java.util.Arrays;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jl1 extends ks5 {
-    public final String b;
+public final class jl1 implements hl1 {
+    public final long a;
+    public final long b;
     public final boolean c;
-    public final boolean d;
-    public final String[] e;
-    public final ks5[] f;
+    public final v56 d;
 
-    public jl1(String str, boolean z, boolean z2, String[] strArr, ks5[] ks5VarArr) {
-        super("CTOC");
-        this.b = str;
+    public jl1(long j, long j2, boolean z, v56 v56Var) {
+        wyh.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
+        this.a = j;
+        this.b = j2;
         this.c = z;
-        this.d = z2;
-        this.e = strArr;
-        this.f = ks5VarArr;
+        this.d = v56Var;
+    }
+
+    @Override // mn7
+    public final et4 a() {
+        return null;
+    }
+
+    @Override // mn7
+    public final byte[] c() {
+        return null;
     }
 
     public final boolean equals(Object obj) {
@@ -28,10 +36,32 @@ public final class jl1 extends ks5 {
             return false;
         }
         jl1 jl1Var = (jl1) obj;
-        return this.c == jl1Var.c && this.d == jl1Var.d && this.b.equals(jl1Var.b) && Arrays.equals(this.e, jl1Var.e) && Arrays.equals(this.f, jl1Var.f);
+        return this.a == jl1Var.a && this.b == jl1Var.b && this.c == jl1Var.c && Objects.equals(this.d, jl1Var.d);
     }
 
     public final int hashCode() {
-        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
+        int b = (((yuh.b(this.b) + ((yuh.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        v56 v56Var = this.d;
+        return b + (v56Var != null ? v56Var.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
+        long j = this.a;
+        sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
+        long j2 = this.b;
+        String str = "";
+        sb.append(j2 == -9223372036854775807L ? "" : zt6.n(j2, ", endTimeMs="));
+        sb.append(this.c ? ", hidden" : "");
+        v56 v56Var = this.d;
+        if (v56Var != null) {
+            str = ", title=" + v56Var;
+        }
+        sb.append(str);
+        return sb.toString();
+    }
+
+    @Override // mn7
+    public final void b(a17 a17Var) {
     }
 }

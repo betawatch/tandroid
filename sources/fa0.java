@@ -2,7 +2,7 @@
 
 import java.io.File;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class fa0 {
     public final ea0 a;
@@ -12,7 +12,7 @@ public final class fa0 {
     public fa0(ea0 ea0Var, String str, File file) {
         this.a = ea0Var;
         if (str == null) {
-            i1g.h("Null sessionId");
+            i3g.j("Null sessionId");
             throw null;
         }
         this.b = str;

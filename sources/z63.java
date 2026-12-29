@@ -1,37 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.messenger.Utilities;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class z63 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b73 b;
+public final class z63 extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final RectF b = new RectF();
+    public final RectF c = new RectF();
+    public final /* synthetic */ c73 d;
 
-    public /* synthetic */ z63(b73 b73Var, byte b) {
-        this.a = b;
-        this.b = b73Var;
+    public z63(c73 c73Var) {
+        this.d = c73Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        b73 b73Var = this.b;
-        switch (b) {
-            case 0:
-                b73Var.f();
-                break;
-            default:
-                b73Var.a(false);
-                b73Var.j = 0.0f;
-                vc9 vc9Var = b73Var.n;
-                vc9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
-                vc9Var.setSkipDraw(false);
-                b73Var.c.setVisibility(8);
-                b73Var.f();
-                break;
-        }
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        c73 c73Var = this.d;
+        float V1 = nm.V1(c73Var.e, nm.M(8.0f), c73Var.j);
+        float measuredWidth = view.getMeasuredWidth();
+        float measuredHeight = view.getMeasuredHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        RectF rectF2 = c73Var.f;
+        float f = c73Var.j;
+        RectF rectF3 = this.c;
+        nm.Z1(f, rectF2, rectF, rectF3);
+        Rect rect = this.a;
+        rectF3.round(rect);
+        outline.setRoundRect(rect, V1);
     }
 }

@@ -1,23 +1,71 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class hhf extends rw8 {
-    public final /* synthetic */ lhf c0;
+public final class hhf extends AsyncTask {
+    public int a = 0;
+    public final /* synthetic */ khf b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hhf(lhf lhfVar, Context context, float f, float f2) {
-        super(context, f, f2);
-        this.c0 = lhfVar;
+    public hhf(khf khfVar) {
+        this.b = khfVar;
     }
 
-    @Override // rw8
-    public final int[] getFloatingViewLocation() {
-        int[] iArr = new int[2];
-        lhf lhfVar = this.c0;
-        lhfVar.c0.getLocationOnScreen(iArr);
-        return new int[]{iArr[0], iArr[1], lhfVar.c0.getMeasuredWidth()};
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        khf khfVar = this.b;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = khfVar.r.getFrameAtTime(khfVar.y * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime == null) {
+                        return frameAtTime;
+                    }
+                    Bitmap createBitmap = Bitmap.createBitmap(khfVar.H, khfVar.I, frameAtTime.getConfig());
+                    Canvas canvas = new Canvas(createBitmap);
+                    float max = Math.max(khfVar.H / frameAtTime.getWidth(), khfVar.I / frameAtTime.getHeight());
+                    int width = (int) (frameAtTime.getWidth() * max);
+                    int height = (int) (frameAtTime.getHeight() * max);
+                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((khfVar.H - width) / 2, (khfVar.I - height) / 2, width, height), (Paint) null);
+                    frameAtTime.recycle();
+                    return createBitmap;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                ug4.g(e, true);
+                return bitmap;
+            }
+        }
+        return null;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (isCancelled()) {
+            return;
+        }
+        khf khfVar = this.b;
+        khfVar.w.add(bitmap);
+        khfVar.invalidate();
+        int i = this.a;
+        if (i < khfVar.J) {
+            khfVar.c(i + 1);
+        } else {
+            khfVar.S = true;
+        }
     }
 }

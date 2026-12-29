@@ -1,55 +1,67 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l34 implements Runnable {
+public final class l34 extends mh9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ n54 b;
+    public final /* synthetic */ u54 b;
 
-    public /* synthetic */ l34(n54 n54Var, byte b) {
+    public /* synthetic */ l34(u54 u54Var, byte b) {
         this.a = b;
-        this.b = n54Var;
+        this.b = u54Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // mh9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, zh9 zh9Var) {
         byte b = this.a;
-        n54 n54Var = this.b;
-        byte b2 = 0;
+        u54 u54Var = this.b;
         switch (b) {
             case 0:
-                h34 h34Var = n54Var.x.U.K0;
-                if (!h34Var.J) {
-                    h34Var.d(true);
-                    Utilities.C(new l34(n54Var, (byte) 1), new m54(n54Var, b2));
+                int U = RecyclerView.U(view);
+                gh9 adapter = u54Var.l0.getAdapter();
+                a54 a54Var = u54Var.r0;
+                if (adapter != a54Var || U != a54Var.M) {
+                    if (U == 0) {
+                        a54Var.getClass();
+                    }
+                    rect.left = 0;
+                    rect.bottom = 0;
+                    rect.top = nm.M(2.0f);
+                    b54 b54Var = u54Var.m0;
+                    a54Var.getClass();
+                    rect.right = b54Var.C1(U) ? 0 : nm.M(2.0f);
+                    break;
+                } else {
+                    rect.set(0, 0, 0, 0);
                     break;
                 }
-                break;
             default:
-                ArrayList arrayList = n54Var.r;
-                ArrayList arrayList2 = n54Var.h;
-                o54 o54Var = n54Var.x;
-                t54 t54Var = o54Var.U;
-                if (o54Var.Q == n54Var.b) {
-                    arrayList2.remove(arrayList);
-                    o54Var.I = n54Var.c;
-                    o54Var.J = n54Var.d;
-                    o54Var.K = n54Var.e;
-                    o54Var.L = n54Var.f;
-                    o54Var.M = arrayList2;
-                    o54Var.N = n54Var.n;
-                    o54Var.O = new ArrayList(arrayList);
-                    t54Var.K0.d(false);
-                    of9 adapter = t54Var.H0.getAdapter();
-                    o54 o54Var2 = t54Var.D0;
-                    if (adapter != o54Var2) {
-                        t54Var.H0.setAdapter(o54Var2);
+                i44 i44Var = u54Var.T;
+                if (!(view instanceof odb)) {
+                    if (!(view instanceof ch9) && !(view instanceof n44)) {
+                        if (view instanceof cg0) {
+                            rect.bottom = nm.M(12.0f);
+                            break;
+                        }
+                    } else {
+                        rect.left = -i44Var.getPaddingLeft();
+                        rect.right = -i44Var.getPaddingRight();
+                        if (view instanceof n44) {
+                            rect.top = nm.M(8.0f);
+                            break;
+                        }
                     }
-                    o54Var.f();
-                    break;
+                } else {
+                    rect.left = nm.M(5.0f);
+                    rect.right = nm.M(5.0f);
+                    if (RecyclerView.U(view) + 1 > u54Var.V.I && !t9f.h(u54Var.g1).p() && !u54Var.Y0) {
+                        rect.top = nm.M(10.0f);
+                        break;
+                    }
                 }
                 break;
         }

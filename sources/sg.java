@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sg implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
@@ -35,13 +35,13 @@ public final /* synthetic */ class sg implements TextView.OnEditorActionListener
         switch (b) {
             case 0:
                 pk pkVar = (pk) editTextBoldCursor;
-                vl7 vl7Var = (vl7) obj;
+                an7 an7Var = (an7) obj;
                 if (i == 6) {
                     String obj2 = pkVar.getText().toString();
                     if (obj2.length() > i2) {
                         nm.E3(pkVar);
                     } else {
-                        vl7Var.a(obj2);
+                        an7Var.a(obj2);
                         ze zeVar = zeVarArr[0];
                         if (zeVar != null) {
                             zeVar.dismiss();
@@ -54,28 +54,28 @@ public final /* synthetic */ class sg implements TextView.OnEditorActionListener
                 }
                 break;
             default:
-                b61 b61Var = (b61) editTextBoldCursor;
-                wrb wrbVar = (wrb) obj;
+                c61 c61Var = (c61) editTextBoldCursor;
+                eub eubVar = (eub) obj;
                 if (i == 6) {
-                    String obj3 = b61Var.getText().toString();
+                    String obj3 = c61Var.getText().toString();
                     if (obj3.length() > 32) {
-                        nm.E3(b61Var);
+                        nm.E3(c61Var);
                     } else {
-                        i61 d = i61.d(i2);
-                        wrb c = d.c(wrbVar.link);
+                        j61 d = j61.d(i2);
+                        eub c = d.c(eubVar.link);
                         if (c != null) {
-                            d2c d2cVar = new d2c();
-                            d2cVar.message = c.message;
-                            d2cVar.entities = c.entities;
-                            d2cVar.title = obj3;
-                            d.b(c, d2cVar, null);
+                            u4c u4cVar = new u4c();
+                            u4cVar.message = c.message;
+                            u4cVar.entities = c.entities;
+                            u4cVar.title = obj3;
+                            d.b(c, u4cVar, null);
                         }
                         ze zeVar2 = zeVarArr[0];
                         if (zeVar2 != null) {
                             zeVar2.dismiss();
                         }
-                        if (zeVarArr[0] == e61.f) {
-                            e61.f = null;
+                        if (zeVarArr[0] == f61.f) {
+                            f61.f = null;
                         }
                         if (view != null) {
                             view.requestFocus();

@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class k7a extends pe0 implements l7a {
-    @Override // l7a
-    public final long a() {
-        return -1L;
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class k7a {
+    public final byte a;
+    public byte b;
 
-    @Override // l7a
-    public final long b(long j) {
-        return 0L;
-    }
-
-    @Override // l7a
-    public final long c() {
-        return 0L;
-    }
-
-    @Override // l7a
-    public final int g() {
-        return -2147483647;
+    /* JADX WARN: Multi-variable type inference failed */
+    public k7a(int i) {
+        this.a = i;
     }
 }

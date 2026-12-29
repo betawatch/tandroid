@@ -2,29 +2,45 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class t3c extends q3c {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class t3c extends s3c {
+    private int flags;
+
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "inputFileLocation";
+        return TLRPC.TL_groupCallMessage_layer216.constructorName;
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.volume_id = inputSerializedData.readInt64(z);
-        this.local_id = inputSerializedData.readInt32(z);
-        this.secret = inputSerializedData.readInt64(z);
-        this.file_reference = inputSerializedData.readByteArray(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.from_admin = TLObject.hasFlag(readInt32, 2);
+        this.id = inputSerializedData.readInt32(z);
+        this.from_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.date = inputSerializedData.readInt32(z);
+        this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.paid_message_stars = inputSerializedData.readInt64(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-539317279);
-        outputSerializedData.writeInt64(this.volume_id);
-        outputSerializedData.writeInt32(this.local_id);
-        outputSerializedData.writeInt64(this.secret);
-        outputSerializedData.writeByteArray(this.file_reference);
+        outputSerializedData.writeInt32(445316222);
+        int flag = TLObject.setFlag(this.flags, 2, this.from_admin);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.id);
+        this.from_id.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.date);
+        this.message.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.paid_message_stars);
+        }
     }
 }

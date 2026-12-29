@@ -1,37 +1,38 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class rt5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ st5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ ut5 b;
 
-    public /* synthetic */ rt5(st5 st5Var, long j, long j2, byte b) {
+    public /* synthetic */ rt5(ut5 ut5Var, byte b) {
         this.a = b;
-        this.b = st5Var;
-        this.c = j;
-        this.d = j2;
+        this.b = ut5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        ut5 ut5Var = this.b;
+        switch (b) {
             case 0:
-                st5 st5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = st5Var.h.u;
-                String str = st5Var.a.e;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                nm.h3(new rt5(st5Var, j, j2, (byte) 1));
+                zt5 zt5Var = ut5Var.h;
+                ThreadLocal threadLocal = zt5.I;
+                zt5Var.R(true);
+                break;
+            case 1:
+                ut5Var.h.u.remove(ut5Var.a.e);
+                nm.h3(new rt5(ut5Var, (byte) 3));
+                break;
+            case 2:
+                zt5 zt5Var2 = ut5Var.h;
+                ThreadLocal threadLocal2 = zt5.I;
+                zt5Var2.R(true);
                 break;
             default:
-                lt5 lt5Var = this.b.a;
-                yv7.f(lt5Var.o).k(yv7.Z1, lt5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                nt5 nt5Var = ut5Var.a;
+                ex7.f(nt5Var.o).k(ex7.b2, nt5Var.e, 1);
                 break;
         }
     }

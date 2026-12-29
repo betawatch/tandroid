@@ -1,70 +1,62 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.ui.ActionBar.a;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class cx3 implements View.OnFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class cx3 implements TextWatcher {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ ox3 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ ex3 d;
 
-    public /* synthetic */ cx3(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public cx3(ex3 ex3Var, int i, ox3 ox3Var, boolean z) {
+        this.d = ex3Var;
+        this.a = i;
+        this.b = ox3Var;
+        this.c = z;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                dx3 dx3Var = (dx3) callback;
-                dx3Var.n = z;
-                if (dx3Var.h) {
-                    dx3Var.c();
-                    break;
-                }
-                break;
-            case 1:
-                px3 px3Var = (px3) callback;
-                px3Var.s = z;
-                if (px3Var.n) {
-                    px3Var.c();
-                }
-                px3Var.a(z);
-                break;
-            case 2:
-                t54 t54Var = (t54) callback;
-                if (z) {
-                    t54Var.a1 = nm.H0();
-                    sy6.e0(t54Var.g1).P(t54Var.a1, false);
-                    break;
-                }
-                break;
-            case 3:
-                SearchView searchView = (SearchView) callback;
-                View.OnFocusChangeListener onFocusChangeListener = searchView.h0;
-                if (onFocusChangeListener != null) {
-                    onFocusChangeListener.onFocusChange(searchView, z);
-                    break;
-                }
-                break;
-            default:
-                if (z) {
-                    z9a z9aVar = (z9a) callback;
-                    z9aVar.c2 = true;
-                    tb6 tb6Var = (tb6) z9aVar.m1.getLayoutManager();
-                    vb6 vb6Var = new vb6(z9aVar.getContext(), 2);
-                    vb6Var.a = 1;
-                    vb6Var.p = (a.getCurrentActionBarHeight() + nm.m) - nm.M(1.0f);
-                    tb6Var.v0(vb6Var);
-                    break;
-                }
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        ex3 ex3Var = this.d;
+        boolean z = ex3Var.a;
+        int i = this.a;
+        if (!z) {
+            if (i > 0 && editable != null && editable.length() > i) {
+                ex3Var.a = true;
+                CharSequence subSequence = editable.subSequence(0, i);
+                ox3 ox3Var = this.b;
+                ox3Var.setText(subSequence);
+                ox3Var.setSelection(ox3Var.length());
+                ex3Var.a = false;
+            }
+            ex3Var.b(editable);
         }
+        if (this.c) {
+            while (true) {
+                int indexOf = editable.toString().indexOf("\n");
+                if (indexOf < 0) {
+                    break;
+                } else {
+                    editable.delete(indexOf, indexOf + 1);
+                }
+            }
+        }
+        uo uoVar = ex3Var.y;
+        if (uoVar == null || i <= 0) {
+            return;
+        }
+        uoVar.a();
+        ex3Var.c();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

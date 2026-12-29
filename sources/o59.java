@@ -1,53 +1,108 @@
 // default package
 
-import java.util.Locale;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o59 implements sy7, uy7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q59 b;
+public final class o59 extends ijf {
+    public boolean a;
+    public final /* synthetic */ gqa b;
 
-    public /* synthetic */ o59(q59 q59Var, byte b) {
-        this.a = b;
-        this.b = q59Var;
+    public o59(gqa gqaVar) {
+        this.b = gqaVar;
     }
 
-    @Override // sy7
-    public final String b(int i) {
-        byte b = this.a;
-        q59 q59Var = this.b;
-        switch (b) {
-            case 0:
-                return q59Var.S ? ki6.a0("MilesShort", null, 2131748061, Integer.valueOf(i)) : ki6.a0("KMetersShort", null, 2131748703, Integer.valueOf(i));
-            default:
-                if (!q59Var.S) {
-                    if (i == 1) {
-                        return ki6.a0("MetersShort", null, 2131748076, 50);
-                    }
-                    if (i > 1) {
-                        i--;
-                    }
-                    return ki6.a0("MetersShort", null, 2131748076, Integer.valueOf(i * 100));
-                }
-                if (i == 1) {
-                    return ki6.a0("FootsShort", null, 2131750519, Integer.valueOf(yv7.Y3));
-                }
-                if (i > 1) {
-                    i--;
-                }
-                Locale locale = Locale.US;
-                return emb.j(i, ".");
+    @Override // ijf
+    public final void a(ArrayList arrayList) {
+        gqa gqaVar = this.b;
+        pjf pjfVar = gqaVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2 && intValue != 0) {
+                arrayList2.add(num);
+            }
+        }
+        int f = f(pjfVar.getCurrentPosition());
+        gqaVar.c.e(arrayList2);
+        if (f >= 0) {
+            int i2 = i(f);
+            pjfVar.g(0.0f, i2, i2);
         }
     }
 
-    @Override // uy7
-    public final void f(wy7 wy7Var, int i) {
-        q59 q59Var = this.b;
-        try {
-            q59Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
+    @Override // ijf
+    public final boolean c(int i) {
+        if (i == 0) {
+            return false;
         }
-        q59Var.c(true);
+        return (this.a && i == e() - 1) ? false : true;
+    }
+
+    @Override // ijf
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        return new View(this.b.getContext());
+    }
+
+    @Override // ijf
+    public final int e() {
+        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    }
+
+    @Override // ijf
+    public final int f(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return ((qfb) this.b.c.h.get(i - 1)).a;
+    }
+
+    @Override // ijf
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return fj6.M0(2131744206, null);
+        }
+        if (!this.a || i != e() - 1) {
+            return ((qfb) this.b.c.h.get(i - 1)).b;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+        spannableStringBuilder.append((CharSequence) fj6.M0(2131744227, null));
+        to2 to2Var = new to2(R.drawable.poll_add_plus, 0);
+        to2Var.K = 0.8f;
+        spannableStringBuilder.setSpan(to2Var, 0, 1, 33);
+        return spannableStringBuilder;
+    }
+
+    @Override // ijf
+    public final int h(int i) {
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final int i(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        int c = this.b.c.c(i);
+        if (c == -1) {
+            return -1;
+        }
+        return c + 1;
     }
 }

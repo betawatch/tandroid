@@ -1,126 +1,119 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.Looper;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.ReentrantLock;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import j$.util.Objects;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class b4g implements j4g, w75 {
-    public final ReentrantLock a;
-    public final Condition b;
-    public final Context c;
-    public final v75 d;
-    public final u3g e;
-    public final bu f;
-    public final HashMap i = new HashMap();
-    public final ai4 j;
-    public final bu k;
-    public final ry5 l;
-    public volatile z3g m;
-    public int n;
-    public final w3g o;
-    public final i4g p;
+public final class b4g {
+    public static final b4g b;
+    public final y3g a;
 
-    public b4g(Context context, w3g w3gVar, ReentrantLock reentrantLock, Looper looper, v75 v75Var, bu buVar, ai4 ai4Var, bu buVar2, ry5 ry5Var, ArrayList arrayList, i4g i4gVar) {
-        this.c = context;
-        this.a = reentrantLock;
-        this.d = v75Var;
-        this.f = buVar;
-        this.j = ai4Var;
-        this.k = buVar2;
-        this.l = ry5Var;
-        this.o = w3gVar;
-        this.p = i4gVar;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((s5g) arrayList.get(i)).c = this;
+    static {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            b = x3g.s;
+        } else if (i >= 30) {
+            b = w3g.r;
+        } else {
+            b = y3g.b;
         }
-        this.e = new u3g(this, looper, (byte) 1);
-        this.b = reentrantLock.newCondition();
-        this.m = new x6b((Object) this, (byte) 11);
     }
 
-    @Override // j4g
-    public final boolean a(h6g h6gVar) {
+    public b4g(WindowInsets windowInsets) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            this.a = new x3g(this, windowInsets);
+            return;
+        }
+        if (i >= 30) {
+            this.a = new w3g(this, windowInsets);
+            return;
+        }
+        if (i >= 29) {
+            this.a = new v3g(this, windowInsets);
+        } else if (i >= 28) {
+            this.a = new u3g(this, windowInsets);
+        } else {
+            this.a = new t3g(this, windowInsets);
+        }
+    }
+
+    public static ex5 e(ex5 ex5Var, int i, int i2, int i3, int i4) {
+        int max = Math.max(0, ex5Var.a - i);
+        int max2 = Math.max(0, ex5Var.b - i2);
+        int max3 = Math.max(0, ex5Var.c - i3);
+        int max4 = Math.max(0, ex5Var.d - i4);
+        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? ex5Var : ex5.b(max, max2, max3, max4);
+    }
+
+    public static b4g h(View view, WindowInsets windowInsets) {
+        windowInsets.getClass();
+        b4g b4gVar = new b4g(windowInsets);
+        if (view != null && view.isAttachedToWindow()) {
+            WeakHashMap weakHashMap = cif.a;
+            b4g a = vhf.a(view);
+            y3g y3gVar = b4gVar.a;
+            y3gVar.r(a);
+            y3gVar.d(view.getRootView());
+            y3gVar.t(view.getWindowSystemUiVisibility());
+        }
+        return b4gVar;
+    }
+
+    public final int a() {
+        return this.a.k().d;
+    }
+
+    public final int b() {
+        return this.a.k().a;
+    }
+
+    public final int c() {
+        return this.a.k().c;
+    }
+
+    public final int d() {
+        return this.a.k().b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof b4g) {
+            return Objects.equals(this.a, ((b4g) obj).a);
+        }
         return false;
     }
 
-    @Override // j4g
-    public final void b() {
-        if (this.m.j0()) {
-            this.i.clear();
+    public final b4g f(int i, int i2, int i3, int i4) {
+        int i5 = Build.VERSION.SDK_INT;
+        r3g q3gVar = i5 >= 34 ? new q3g(this) : i5 >= 30 ? new p3g(this) : i5 >= 29 ? new o3g(this) : new n3g(this);
+        q3gVar.h(ex5.b(i, i2, i3, i4));
+        return q3gVar.b();
+    }
+
+    public final WindowInsets g() {
+        y3g y3gVar = this.a;
+        if (y3gVar instanceof s3g) {
+            return ((s3g) y3gVar).c;
         }
+        return null;
     }
 
-    @Override // j4g
-    public final void c(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        printWriter.append((CharSequence) str).append("mState=").println(this.m);
-        Iterator it = ((zt) this.k.keySet()).iterator();
-        while (it.hasNext()) {
-            mp mpVar = (mp) it.next();
-            printWriter.append((CharSequence) str).append((CharSequence) mpVar.c).println(":");
-            p75 p75Var = (p75) this.f.get(mpVar.b);
-            dvh.h(p75Var);
-            p75Var.e(str.concat("  "), fileDescriptor, printWriter, strArr);
+    public final int hashCode() {
+        y3g y3gVar = this.a;
+        if (y3gVar == null) {
+            return 0;
         }
+        return y3gVar.hashCode();
     }
 
-    @Override // j4g
-    public final void d() {
-        this.m.d();
-    }
-
-    @Override // j4g
-    public final ji0 e(ji0 ji0Var) {
-        ji0Var.l();
-        return this.m.e(ji0Var);
-    }
-
-    @Override // j4g
-    public final boolean g() {
-        return this.m instanceof n3g;
-    }
-
-    public final void h() {
-        this.a.lock();
-        try {
-            this.m = new x6b((Object) this, (byte) 11);
-            this.m.q0();
-            this.b.signalAll();
-        } finally {
-            this.a.unlock();
-        }
-    }
-
-    @Override // w75
-    public final void onConnected(Bundle bundle) {
-        this.a.lock();
-        try {
-            this.m.i(bundle);
-        } finally {
-            this.a.unlock();
-        }
-    }
-
-    @Override // w75
-    public final void onConnectionSuspended(int i) {
-        this.a.lock();
-        try {
-            this.m.M(i);
-        } finally {
-            this.a.unlock();
-        }
-    }
-
-    @Override // j4g
-    public final void f() {
+    public b4g() {
+        this.a = new y3g(this);
     }
 }

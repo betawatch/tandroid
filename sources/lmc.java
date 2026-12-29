@@ -1,52 +1,22 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class lmc extends TLObject {
-    public int flags;
-    public boolean query_is_free;
-    public int remains;
-    public long stars_amount;
-    public int total_daily;
-    public int wait_till;
-
-    public static lmc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (lmc) TLObject.TLdeserialize("searchPostsFlood", 1040931690 != i ? null : new lmc(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "searchPostsFlood";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class lmc extends kmc {
+    @Override // kmc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-249);
         this.flags = readInt32;
-        this.query_is_free = TLObject.hasFlag(readInt32, 1);
-        this.total_daily = inputSerializedData.readInt32(z);
-        this.remains = inputSerializedData.readInt32(z);
+        this.min = TLObject.hasFlag(readInt32, 1);
         if (TLObject.hasFlag(this.flags, 2)) {
-            this.wait_till = inputSerializedData.readInt32(z);
+            this.results = Vector.deserialize(inputSerializedData, new nfe((byte) 25), z);
         }
-        this.stars_amount = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1040931690);
-        int flag = TLObject.setFlag(this.flags, 1, this.query_is_free);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeInt32(this.total_daily);
-        outputSerializedData.writeInt32(this.remains);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeInt32(this.wait_till);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.total_voters = inputSerializedData.readInt32(z);
         }
-        outputSerializedData.writeInt64(this.stars_amount);
     }
 }

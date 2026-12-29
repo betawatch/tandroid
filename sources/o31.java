@@ -1,40 +1,13 @@
 // default package
 
-import android.animation.ObjectAnimator;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public interface o31 {
+    void a();
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class o31 implements r31 {
-    public long a;
+    void b();
 
-    public o31(xa7 xa7Var) {
-        this.a = xa7.E0(xa7Var.k);
-        xa7Var.j1();
-    }
+    void c();
 
-    @Override // r31
-    public final void I(s31 s31Var, c31 c31Var, d31 d31Var, px pxVar) {
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(s31Var, s31.IN_OUT_OFFSET_Y2, s31Var.getHeight());
-        ofFloat.setDuration(175L);
-        ofFloat.setInterpolator(sw3.c);
-        ofFloat.addListener(new u5((Runnable) c31Var, (Runnable) d31Var, (byte) 7));
-        ofFloat.addUpdateListener(new rl(pxVar, s31Var, (byte) 4));
-        ofFloat.start();
-    }
-
-    public final boolean a(up6 up6Var) {
-        return up6Var.b == this.a && pp5.c(up6Var);
-    }
-
-    @Override // r31
-    public final void d(s31 s31Var, c31 c31Var, nt0 nt0Var, h62 h62Var) {
-        s31Var.setInOutOffset(s31Var.getMeasuredHeight());
-        h62Var.accept(Float.valueOf(s31Var.getTranslationY()));
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(s31Var, s31.IN_OUT_OFFSET_Y2, 0.0f);
-        ofFloat.setDuration(this.a);
-        ofFloat.setInterpolator(sw3.d);
-        ofFloat.addListener(new u5((Runnable) c31Var, (Runnable) nt0Var, (byte) 6));
-        ofFloat.addUpdateListener(new rl(h62Var, s31Var, (byte) 5));
-        ofFloat.start();
-    }
+    void d(o41 o41Var);
 }

@@ -1,22 +1,116 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.ArrayList;
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class p26 extends l26 {
-    public final /* synthetic */ v26 e;
+public final class p26 implements zv5 {
+    public static final /* synthetic */ long b;
+    public static final /* synthetic */ long c;
+    public static final /* synthetic */ long d;
+    private volatile /* synthetic */ Object _exceptionsHolder$volatile;
+    private volatile /* synthetic */ int _isCompleting$volatile = 0;
+    private volatile /* synthetic */ Object _rootCause$volatile;
+    public final kw7 a;
 
-    public p26(v26 v26Var) {
-        this.e = v26Var;
+    static {
+        Unsafe unsafe = ny.a;
+        c = unsafe.objectFieldOffset(p26.class.getDeclaredField("_isCompleting$volatile"));
+        d = unsafe.objectFieldOffset(p26.class.getDeclaredField("_rootCause$volatile"));
+        b = unsafe.objectFieldOffset(p26.class.getDeclaredField("_exceptionsHolder$volatile"));
     }
 
-    @Override // l26
-    public final boolean k() {
-        return false;
+    public p26(kw7 kw7Var, Throwable th) {
+        this.a = kw7Var;
+        this._rootCause$volatile = th;
     }
 
-    @Override // l26
-    public final void l(Throwable th) {
-        this.e.v();
-        throw null;
+    public final void a(Throwable th) {
+        Throwable c2 = c();
+        if (c2 == null) {
+            ny.a.putObjectVolatile(this, d, th);
+            return;
+        }
+        if (th != c2) {
+            Unsafe unsafe = ny.a;
+            long j = b;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(this, j, th);
+                return;
+            }
+            if (!(objectVolatile instanceof Throwable)) {
+                if (objectVolatile instanceof ArrayList) {
+                    ((ArrayList) objectVolatile).add(th);
+                    return;
+                } else {
+                    wa5.j(objectVolatile, "State is ");
+                    return;
+                }
+            }
+            if (th == objectVolatile) {
+                return;
+            }
+            ArrayList arrayList = new ArrayList(4);
+            arrayList.add(objectVolatile);
+            arrayList.add(th);
+            unsafe.putObjectVolatile(this, j, arrayList);
+        }
+    }
+
+    @Override // zv5
+    public final kw7 b() {
+        return this.a;
+    }
+
+    public final Throwable c() {
+        return (Throwable) ny.a.getObjectVolatile(this, d);
+    }
+
+    public final boolean d() {
+        return c() != null;
+    }
+
+    public final boolean e() {
+        return ny.a.getIntVolatile(this, c) != 0;
+    }
+
+    public final ArrayList f(Throwable th) {
+        ArrayList arrayList;
+        Unsafe unsafe = ny.a;
+        long j = b;
+        Object objectVolatile = unsafe.getObjectVolatile(this, j);
+        if (objectVolatile == null) {
+            arrayList = new ArrayList(4);
+        } else if (objectVolatile instanceof Throwable) {
+            ArrayList arrayList2 = new ArrayList(4);
+            arrayList2.add(objectVolatile);
+            arrayList = arrayList2;
+        } else {
+            if (!(objectVolatile instanceof ArrayList)) {
+                wa5.j(objectVolatile, "State is ");
+                return null;
+            }
+            arrayList = (ArrayList) objectVolatile;
+        }
+        Throwable c2 = c();
+        if (c2 != null) {
+            arrayList.add(0, c2);
+        }
+        if (th != null && !th.equals(c2)) {
+            arrayList.add(th);
+        }
+        unsafe.putObjectVolatile(this, j, ogg.e);
+        return arrayList;
+    }
+
+    @Override // zv5
+    public final boolean isActive() {
+        return c() == null;
+    }
+
+    public final String toString() {
+        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + ny.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
     }
 }

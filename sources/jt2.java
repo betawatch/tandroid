@@ -1,135 +1,43 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.util.SparseArray;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class jt2 extends jz3 {
-    public static final Paint i = new Paint(2);
-    public static final Rect j = new Rect();
-    public kt2 c;
-    public kt2 d;
-    public sn e;
-    public sn f;
-    public kt2 g;
-    public kt2 h;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class jt2 extends g2 {
+    public static final /* synthetic */ be3 f;
+    public List e;
 
-    public static void c(Canvas canvas, kt2 kt2Var, Rect rect, float f) {
-        int i2;
-        Bitmap bitmap = (Bitmap) kt2.e.get(kt2Var.c);
-        if (bitmap != null) {
-            Paint paint = kt2Var.d ? lt2.b : i;
-            if (f < 1.0f) {
-                i2 = paint.getAlpha();
-                paint.setAlpha((int) (i2 * f));
-            } else {
-                i2 = yv7.d4;
-            }
-            canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
-            if (f < 1.0f) {
-                paint.setAlpha(i2);
-            }
+    static {
+        nc4 nc4Var = new nc4(jt2.class, "CompositionTimeToSample.java");
+        nc4Var.e(nc4Var.d("getEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "", "", "java.util.List"));
+        f = nc4Var.e(nc4Var.d("setEntries", "com.coremedia.iso.boxes.CompositionTimeToSample", "java.util.List", "entries", "void"));
+    }
+
+    @Override // g2, y1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = zxg.a(ysh.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new it2(zxg.a(ysh.g(byteBuffer)), byteBuffer.getInt()));
         }
     }
 
-    @Override // jz3
-    public final boolean a() {
-        kt2 kt2Var = this.c;
-        SparseArray sparseArray = kt2.e;
-        return sparseArray.indexOfKey(kt2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0;
-    }
-
-    @Override // jz3
-    public final void b() {
-        if (a()) {
-            return;
-        }
-        this.c.a();
-        this.d.a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        if (!a()) {
-            b();
-            Paint paint = nz3.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z = this.a;
-            int i2 = z ? nz3.c : nz3.b;
-            bounds = j;
-            bounds.left = centerX - (i2 / 2);
-            bounds.right = ((z ? nz3.c : nz3.b) / 2) + centerX;
-            bounds.top = centerY - ((z ? nz3.c : nz3.b) / 2);
-            bounds.bottom = ((z ? nz3.c : nz3.b) / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        Rect rect = bounds;
-        if (canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom, Canvas.EdgeType.AA)) {
-            return;
-        }
-        byte b = 17;
-        if (this.g != null) {
-            sn snVar = this.e;
-            if (snVar == null) {
-                sn snVar2 = new sn(0.0f, new va2(this, b), 0L, 320L, h63.g);
-                this.e = snVar2;
-                snVar = snVar2;
-            }
-            float f = snVar.f(false, 1.0f);
-            c(canvas, this.g, rect, Math.min(1.0f, f * 1.5f));
-            c(canvas, this.c, rect, 1.0f - f);
-            if (f >= 1.0f) {
-                this.c = this.g;
-                this.g = null;
-            }
-        } else {
-            c(canvas, this.c, rect, 1.0f);
-        }
-        if (this.h == null) {
-            c(canvas, this.d, rect, 1.0f);
-            return;
-        }
-        sn snVar3 = this.f;
-        if (snVar3 == null) {
-            sn snVar4 = new sn(0.0f, new va2(this, b), 0L, 320L, h63.g);
-            this.f = snVar4;
-            snVar3 = snVar4;
-        }
-        float f2 = snVar3.f(false, 1.0f);
-        c(canvas, this.h, rect, Math.min(1.0f, 1.5f * f2));
-        c(canvas, this.d, rect, 1.0f - f2);
-        if (f2 >= 1.0f) {
-            this.d = this.h;
-            this.h = null;
+    @Override // g2, y1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (it2 it2Var : this.e) {
+            byteBuffer.putInt(it2Var.a);
+            byteBuffer.putInt(it2Var.b);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i2) {
-        i.setAlpha(i2);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // y1
+    public final long getContentSize() {
+        return (this.e.size() << 3) + 8;
     }
 }

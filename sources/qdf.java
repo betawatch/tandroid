@@ -1,33 +1,28 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoTrack;
+import org.telegram.messenger.voip.VideoCapturerDevice;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qdf implements NativeLifecycleLock.NativePointerRunnable {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qdf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoTrack b;
-    public final /* synthetic */ VideoSink c;
+    public final /* synthetic */ VideoCapturerDevice b;
 
-    public /* synthetic */ qdf(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+    public /* synthetic */ qdf(VideoCapturerDevice videoCapturerDevice, byte b) {
         this.a = b;
-        this.b = videoTrack;
-        this.c = videoSink;
+        this.b = videoCapturerDevice;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        VideoSink videoSink = this.c;
-        VideoTrack videoTrack = this.b;
+        VideoCapturerDevice videoCapturerDevice = this.b;
         switch (b) {
             case 0:
-                videoTrack.lambda$removeSink$1(videoSink, j);
+                videoCapturerDevice.lambda$onDestroy$8();
                 break;
             default:
-                videoTrack.lambda$addSink$0(videoSink, j);
+                videoCapturerDevice.lambda$onDestroy$9();
                 break;
         }
     }

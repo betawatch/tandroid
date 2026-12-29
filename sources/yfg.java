@@ -1,51 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class yfg extends jcg {
-    public static final yfg r = new yfg(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final /* synthetic */ class yfg implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ugg b;
 
-    public yfg(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
+    public /* synthetic */ yfg(ugg uggVar, byte b) {
+        this.a = b;
+        this.b = uggVar;
     }
 
-    @Override // jcg, gbg
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // gbg
-    public final int g() {
-        return this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        l8i.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // gbg
-    public final int h() {
-        return 0;
-    }
-
-    @Override // gbg
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ugg uggVar = this.b;
+        switch (b) {
+            case 0:
+                ul9 ul9Var = uggVar.e;
+                x37 x37Var = (x37) ul9Var.c;
+                if (x37Var == null) {
+                    x37Var = x37.d((Context) ul9Var.b);
+                    ul9Var.c = x37Var;
+                }
+                x37Var.h(uggVar);
+                break;
+            default:
+                uggVar.n();
+                break;
+        }
     }
 }

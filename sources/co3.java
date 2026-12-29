@@ -2,81 +2,59 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class co3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ kg9 b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ ViewPropertyAnimator d;
-    public final /* synthetic */ al3 e;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ci9 b;
+    public final /* synthetic */ yi3 c;
+    public final /* synthetic */ bl3 d;
 
-    public co3(al3 al3Var, kg9 kg9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = al3Var;
-        this.b = kg9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.setAlpha(1.0f);
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
+    public /* synthetic */ co3(bl3 bl3Var, ci9 ci9Var, yi3 yi3Var, byte b) {
+        this.a = b;
+        this.d = bl3Var;
+        this.b = ci9Var;
+        this.c = yi3Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        kg9 kg9Var = this.b;
-        al3 al3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        ci9 ci9Var = this.b;
+        bl3 bl3Var = this.d;
+        yi3 yi3Var = this.c;
         switch (b) {
             case 0:
-                viewPropertyAnimator.setListener(null);
-                this.c.setAlpha(1.0f);
-                al3Var.d(kg9Var);
-                al3Var.x.remove(kg9Var);
-                al3Var.A();
+                animator.removeAllListeners();
+                yi3Var.setClipProgress(0.0f);
+                yi3Var.setElevation(0.0f);
+                bl3Var.d(ci9Var);
+                bl3Var.x.remove(ci9Var);
+                bl3Var.A();
                 break;
             default:
-                viewPropertyAnimator.setListener(null);
-                al3Var.u(kg9Var);
-                al3Var.v.remove(kg9Var);
-                al3Var.A();
-                View view = kg9Var.a;
-                if (view instanceof xi3) {
-                    ((xi3) view).setMoving(false);
-                    break;
-                }
+                animator.removeAllListeners();
+                yi3Var.setClipProgress(0.0f);
+                yi3Var.setElevation(0.0f);
+                bl3Var.d(ci9Var);
+                bl3Var.x.remove(ci9Var);
+                bl3Var.A();
                 break;
         }
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
+        byte b = this.a;
+        bl3 bl3Var = this.d;
+        switch (b) {
             case 0:
-                this.e.y();
+                bl3Var.y();
+                break;
+            default:
+                bl3Var.y();
                 break;
         }
-    }
-
-    public co3(al3 al3Var, kg9 kg9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = al3Var;
-        this.b = kg9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
-    }
-
-    private final void a(Animator animator) {
     }
 }

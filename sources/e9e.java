@@ -4,57 +4,25 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class e9e extends TLMethod {
-    public b9c bot;
-    public boolean fallback;
-    public p3c file;
-    public int flags;
-    public p3c video;
-    public TLRPC.VideoSize video_emoji_markup;
-    public double video_start_ts;
+    public g8c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return vgd.a(inputSerializedData, i, z);
+        return (xid) TLObject.TLdeserialize("payments.starsRevenueAdsAccountUrl", 961445665 != i ? null : new xid(), inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "photos.uploadProfilePhoto";
+        return "payments.getStarsRevenueAdsAccountUrl";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(59286453);
-        int flag = TLObject.setFlag(this.flags, 8, this.fallback);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 32, this.bot != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 1, this.file != null);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 2, this.video != null);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 16, this.video_emoji_markup != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 32)) {
-            this.bot.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.file.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.video.serializeToStream(outputSerializedData);
-        }
-        if (TLObject.hasFlag(this.flags, 4)) {
-            outputSerializedData.writeDouble(this.video_start_ts);
-        }
-        if (TLObject.hasFlag(this.flags, 16)) {
-            this.video_emoji_markup.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(-774377531);
+        this.peer.serializeToStream(outputSerializedData);
     }
 }

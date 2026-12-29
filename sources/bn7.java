@@ -1,37 +1,38 @@
 // default package
 
-import java.util.Arrays;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class bn7 extends ks5 {
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
+public final class bn7 {
+    public long a;
+    public long b;
 
-    public bn7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        super("MLLT");
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
+    public static bn7 a(long j, long j2) {
+        bn7 bn7Var = new bn7();
+        bn7Var.a = j;
+        bn7Var.b = j2;
+        return bn7Var;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || bn7.class != obj.getClass()) {
-            return false;
+        if (obj != null && bn7.class == obj.getClass()) {
+            bn7 bn7Var = (bn7) obj;
+            if (this.a == bn7Var.a && this.b == bn7Var.b) {
+                return true;
+            }
         }
-        bn7 bn7Var = (bn7) obj;
-        return this.b == bn7Var.b && this.c == bn7Var.c && this.d == bn7Var.d && Arrays.equals(this.e, bn7Var.e) && Arrays.equals(this.f, bn7Var.f);
+        return false;
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
+
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

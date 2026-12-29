@@ -1,37 +1,30 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class qzf {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class qzf extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rzf b;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public qzf(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
+    public /* synthetic */ qzf(rzf rzfVar, byte b) {
+        this.a = b;
+        this.b = rzfVar;
     }
 
-    public long a() {
-        return this.d;
-    }
-
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        return interpolator != null ? interpolator.getInterpolation(f) : f;
-    }
-
-    public int c() {
-        return this.a;
-    }
-
-    public void d(float f) {
-        this.b = f;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rzf rzfVar = this.b;
+        switch (b) {
+            case 0:
+                rzfVar.H = null;
+                break;
+            default:
+                rzfVar.H = null;
+                break;
+        }
     }
 }

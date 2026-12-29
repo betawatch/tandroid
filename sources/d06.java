@@ -1,93 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class d06 extends i7f {
-    public float f;
-    public float h;
-    public final Paint n;
-    public float r;
-    public wa7 s;
-    public final /* synthetic */ k06 w;
+public final /* synthetic */ class d06 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d06(k06 k06Var, Context context) {
-        super(k06Var, context);
-        this.w = k06Var;
-        this.n = new Paint();
+    public /* synthetic */ d06(l7 l7Var, byte b) {
+        this.a = b;
+        this.b = l7Var;
     }
 
-    @Override // i7f, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        k06 k06Var = this.w;
-        k06Var.O1.setTranslationY(nm.M(64.0f) + nm.M(6.0f) + (k06Var.w1 - k06Var.u0));
-        float f = k06Var.h2 + k06Var.n2;
-        zab zabVar = k06Var.s1;
-        if (zabVar.getVisibility() != 0) {
-            this.f = f;
-            this.h = f;
-        } else {
-            float f2 = this.h;
-            if (f2 != f) {
-                this.h = f;
-                this.r = (f - this.f) * 0.10666667f;
-            } else {
-                f = f2;
-            }
-        }
-        float f3 = this.f;
-        if (f3 != f) {
-            float f4 = this.r;
-            float f5 = f3 + f4;
-            this.f = f5;
-            if (f4 > 0.0f && f5 > f) {
-                this.f = f;
-            } else if (f4 >= 0.0f || f5 >= f) {
-                invalidate();
-            } else {
-                this.f = f;
-            }
-        }
-        zabVar.setTranslationY(k06Var.w1 + this.f);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        k06 k06Var = this.w;
-        if (view != k06Var.O1) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        canvas.clipRect(0.0f, view.getY() - nm.M(4.0f), getMeasuredWidth(), view.getY() + k06Var.d2 + 1.0f);
-        canvas.drawColor(ro2.p(aje.v0(null, aje.X5, false), (int) (k06Var.a2 * 255.0f)));
-        int p = ro2.p(aje.v0(null, aje.X6, false), (int) (k06Var.a2 * 255.0f));
-        Paint paint = this.n;
-        paint.setColor(p);
-        canvas.drawRect(0.0f, view.getY() + k06Var.d2, getMeasuredWidth(), view.getY() + k06Var.d2 + 1.0f, paint);
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        wa7 wa7Var = this.s;
-        if (wa7Var != null) {
-            ((p9f) wa7Var.b).b = true;
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final void onViewAdded(View view) {
-        if (view == this.w.m2 && this.s == null) {
-            this.s = new wa7(view);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l7 l7Var = this.b;
+        switch (b) {
+            case 0:
+                nm.J3(l7Var);
+                break;
+            case 1:
+                nm.J3(l7Var);
+                break;
+            case 2:
+                nm.J3(l7Var);
+                break;
+            default:
+                nm.J3(l7Var);
+                break;
         }
     }
 }

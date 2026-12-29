@@ -9,7 +9,7 @@ import android.util.Pair;
 import java.io.File;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final class hr0 {
     public Long a;
@@ -31,10 +31,10 @@ public final class hr0 {
         this.n = ir0Var;
         this.b = str;
         this.c = str2;
-        qzc b2 = gj7.w1(ir0Var.b).b2(Long.valueOf(ir0Var.c));
+        k2d b2 = mk7.w1(ir0Var.b).b2(Long.valueOf(ir0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(n6f.r(b2));
-        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : ss6.o("Downloading ", str2, "..."));
+        request.setTitle(faf.r(b2));
+        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : zt6.o("Downloading ", str2, "..."));
         request.setNotificationVisibility(0);
         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
         this.a = Long.valueOf(ir0Var.d.enqueue(request));
@@ -117,7 +117,7 @@ public final class hr0 {
                     a();
                 }
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
             cursor.close();
             ir0Var.e();

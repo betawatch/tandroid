@@ -1,19 +1,13 @@
 // default package
 
-import android.telephony.PhoneStateListener;
-import org.telegram.messenger.MediaController;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class iu6 extends PhoneStateListener {
-    public final /* synthetic */ MediaController a;
+public interface iu6 {
+    public static final yji z = new yji(22);
 
-    public iu6(MediaController mediaController) {
-        this.a = mediaController;
-    }
+    long i();
 
-    @Override // android.telephony.PhoneStateListener
-    public final void onCallStateChanged(int i, String str) {
-        nm.h3(new k23(this, i, (byte) 23));
-    }
+    long k();
+
+    boolean next();
 }

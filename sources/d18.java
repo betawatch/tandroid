@@ -1,36 +1,26 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d18 implements d8f {
+public final /* synthetic */ class d18 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ wie d;
-    public final /* synthetic */ c18 e;
+    public final /* synthetic */ g18 b;
 
-    public /* synthetic */ d18(Context context, int i, wie wieVar, c18 c18Var, byte b) {
+    public /* synthetic */ d18(g18 g18Var, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = wieVar;
-        this.e = c18Var;
+        this.b = g18Var;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        c18 c18Var = this.e;
+        g18 g18Var = this.b;
         switch (b) {
             case 0:
-                u41 i = c18Var.i();
-                d28.v(this.b, this.c, this.d, i, (String) obj, null);
+                g18Var.k0();
                 break;
             default:
-                u41 i2 = c18Var.i();
-                d28.v(this.b, this.c, this.d, i2, (String) obj, null);
+                g18Var.j0();
                 break;
         }
     }

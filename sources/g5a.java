@@ -1,24 +1,74 @@
 // default package
 
-import android.app.Activity;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.util.Log;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class g5a extends sl5 {
-    public final /* synthetic */ hm3 i0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class g5a implements ServiceConnection {
+    public ur5 a;
+    public final /* synthetic */ h5a b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g5a(hm3 hm3Var, kf9 kf9Var, Activity activity, int i) {
-        super(kf9Var, activity, i);
-        this.i0 = hm3Var;
+    public g5a(h5a h5aVar) {
+        this.b = h5aVar;
     }
 
-    @Override // o4f
-    public final void O(boolean z) {
-        super.O(z);
-        c5a c5aVar = this.i0.y0;
-        c5aVar.e(false, z);
-        c5aVar.d.setText(ki6.M0(2131747736, null));
-        c5aVar.e.setVisibility(8);
+    public final boolean a() {
+        return this.a != null;
+    }
+
+    public final boolean b(Intent intent, Bundle bundle) {
+        ur5 ur5Var = this.a;
+        if (ur5Var != null) {
+            sr5 sr5Var = (sr5) ur5Var;
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
+            int i = nm2.a;
+            if (intent == null) {
+                obtain.writeInt(0);
+            } else {
+                obtain.writeInt(1);
+                intent.writeToParcel(obtain, 0);
+            }
+            obtain.writeInt(1);
+            bundle.writeToParcel(obtain, 0);
+            Parcel a = sr5Var.a(obtain, 1);
+            boolean z = a.readInt() != 0;
+            a.recycle();
+            if (z) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        ur5 sr5Var;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceConnected");
+        }
+        int i = tr5.a;
+        if (iBinder == null) {
+            sr5Var = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.search.verification.api.ISearchActionVerificationService");
+            sr5Var = queryLocalInterface instanceof ur5 ? (ur5) queryLocalInterface : new sr5(iBinder);
+        }
+        this.a = sr5Var;
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.a = null;
+        if (this.b.a) {
+            Log.d("SAVerificationClientS", "onServiceDisconnected");
+        }
     }
 }

@@ -1,80 +1,32 @@
 // default package
 
-import android.graphics.Matrix;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class w53 {
-    public float a;
-    public float b;
-    public float f;
-    public float h;
-    public boolean j;
-    public final /* synthetic */ y53 l;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public float e = 1.0f;
-    public final float g = 0.0f;
-    public float i = 0.0f;
-    public final Matrix k = new Matrix();
+public final class w53 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ z53 e;
 
-    public w53(y53 y53Var, int i, int i2) {
-        this.l = y53Var;
-        this.a = i;
-        this.b = i2;
+    public w53(z53 z53Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.e = z53Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
     }
 
-    public final float a() {
-        return (this.h + this.g) % 180.0f != 0.0f ? this.a : this.b;
-    }
-
-    public final float b() {
-        return (this.h + this.g) % 180.0f != 0.0f ? this.b : this.a;
-    }
-
-    public final boolean c() {
-        return Math.abs(this.c) > 1.0E-5f || Math.abs(this.d) > 1.0E-5f || Math.abs(this.e - this.f) > 1.0E-5f || Math.abs(this.i) > 1.0E-5f || Math.abs(this.h) > 1.0E-5f;
-    }
-
-    public final void d(float f) {
-        Matrix matrix = this.k;
-        matrix.reset();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.i = 0.0f;
-        this.h = f;
-        h();
-        float f2 = this.f;
-        this.e = f2;
-        matrix.postScale(f2, f2);
-    }
-
-    public final void e(float f) {
-        this.i += f;
-        this.k.postRotate(f, 0.0f, 0.0f);
-    }
-
-    public final void f(float f, float f2, float f3) {
-        this.e *= f;
-        this.k.postScale(f, f, f2, f3);
-    }
-
-    public final void g(float f, float f2) {
-        this.c += f;
-        this.d += f2;
-        this.k.postTranslate(f, f2);
-    }
-
-    public final void h() {
-        float f = this.h;
-        float f2 = this.g;
-        float f3 = (f + f2) % 180.0f != 0.0f ? this.b : this.a;
-        float f4 = (f + f2) % 180.0f != 0.0f ? this.a : this.b;
-        y53 y53Var = this.l;
-        if (y53Var.y) {
-            this.f = y53Var.a.getCropWidth() / f3;
-        } else {
-            this.f = Math.max(y53Var.a.getCropWidth() / f3, y53Var.a.getCropHeight() / f4);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        z53 z53Var = this.e;
+        z53Var.J = false;
+        if (this.a) {
+            return;
         }
+        z53Var.d(this.b, this.c, this.d, true);
     }
 }

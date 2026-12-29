@@ -1,285 +1,177 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcelable;
+import android.util.Size;
+import android.util.SizeF;
+import android.util.SparseArray;
+import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Timer;
-import org.telegram.tgnet.TLObject;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public abstract class o3a extends jf9 {
-    public boolean H;
-    public int I;
-    public int J;
-    public ArrayList K;
-    public ArrayList L;
-    public String M;
-    public int N;
-    public Context c;
-    public ArrayList d;
-    public ArrayList e;
-    public v3a f;
-    public xo6 h;
-    public Timer n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public long y;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class o3a {
+    public static final Class[] f = {Boolean.TYPE, boolean[].class, Double.TYPE, double[].class, Integer.TYPE, int[].class, Long.TYPE, long[].class, String.class, String[].class, Binder.class, Bundle.class, Byte.TYPE, byte[].class, Character.TYPE, char[].class, CharSequence.class, CharSequence[].class, ArrayList.class, Float.TYPE, float[].class, Parcelable.class, Parcelable[].class, Serializable.class, Short.TYPE, short[].class, SparseArray.class, Size.class, SizeF.class};
+    public final LinkedHashMap a;
+    public final LinkedHashMap b;
+    public final LinkedHashMap c;
+    public final LinkedHashMap d;
+    public final u3a e;
 
-    @Override // jf9
-    public final boolean D(kg9 kg9Var) {
-        int i = kg9Var.f;
-        return i == 0 || i == 2 || i == 3;
+    public o3a(HashMap hashMap) {
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        this.a = linkedHashMap;
+        this.b = new LinkedHashMap();
+        this.c = new LinkedHashMap();
+        this.d = new LinkedHashMap();
+        this.e = new es2(this, (byte) 3);
+        linkedHashMap.putAll(hashMap);
     }
 
-    public final Object E(int i) {
-        int size = this.d.size();
-        int size2 = this.L.size();
-        v3a v3aVar = this.f;
-        int size3 = v3aVar.e.size();
-        ArrayList arrayList = v3aVar.j;
-        int size4 = arrayList.size();
-        if (i >= 0 && i < size) {
-            return this.d.get(i);
-        }
-        int i2 = i - size;
-        if (size2 > 0) {
-            if (i2 == 0) {
-                return null;
-            }
-            if (i2 > 0 && i2 <= size2) {
-                return this.L.get(i2 - 1);
-            }
-            i2 -= size2 + 1;
-        }
-        if (i2 >= 0 && i2 < size4) {
-            return arrayList.get(i2);
-        }
-        int i3 = i2 - size4;
-        if (i3 <= 0 || i3 > size3) {
-            return null;
-        }
-        return v3aVar.e.get(i3 - 1);
-    }
-
-    public abstract void F();
-
-    public final void G(String str) {
-        try {
-            Timer timer = this.n;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-        this.d.clear();
-        this.L.clear();
-        this.e.clear();
-        if (this.r) {
-            this.f.g(null, true, false, this.s, this.w, this.y, this.x, 0, 0);
-        }
-        f();
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        Timer timer2 = new Timer();
-        this.n = timer2;
-        timer2.schedule(new d03(this, str, (byte) 3), 200L, 300L);
-    }
-
-    @Override // of9
-    public final int b() {
-        v3a v3aVar = this.f;
-        this.N = -1;
-        int size = this.d.size();
-        if (!this.L.isEmpty()) {
-            this.N = size;
-            size += this.L.size() + 1;
-        }
-        int size2 = v3aVar.e.size();
-        if (size2 != 0) {
-            size += size2 + 1;
-        }
-        int size3 = v3aVar.j.size();
-        return size3 != 0 ? size + size3 : size;
-    }
-
-    @Override // of9
-    public final int d(int i) {
-        Object E = E(i);
-        if (E == null) {
-            return 1;
-        }
-        return E instanceof String ? "section".equals((String) E) ? 1 : 2 : E instanceof ex2 ? 3 : 0;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:66:0x019f  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x01b5  */
-    @Override // of9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(kg9 kg9Var, int i) {
-        long j;
-        boolean z;
-        String str;
-        CharSequence charSequence;
-        CharSequence charSequence2;
-        int C1;
-        int i2 = kg9Var.f;
-        View view = kg9Var.a;
-        if (i2 != 0) {
-            if (i2 == 1) {
-                id5 id5Var = (id5) view;
-                if (i == this.N) {
-                    id5Var.setText(ki6.M0(2131748749, null));
-                    return;
-                } else if (E(i) == null) {
-                    id5Var.setText(ki6.M0(2131749194, null));
-                    return;
-                } else {
-                    id5Var.setText(ki6.M0(2131746848, null));
-                    return;
-                }
-            }
-            if (i2 != 2) {
-                if (i2 == 3) {
-                    ex2 ex2Var = (ex2) E(i);
-                    ((t39) view).w(ex2Var, null, hx2.m(0, ex2Var.i, ex2Var.j), emb.l(new StringBuilder("+"), (String) ex2Var.g.get(0), sf8.g()), false, false);
-                    return;
-                }
-                return;
-            }
-            String str2 = (String) E(i);
-            tfe tfeVar = (tfe) view;
-            tfeVar.g(-1, aje.i6);
-            tfeVar.k(ki6.a0(null, null, 2131754445, sf8.g().f("+" + str2)), false);
-            return;
-        }
-        TLObject tLObject = (TLObject) E(i);
-        if (tLObject != null) {
-            if (tLObject instanceof qzc) {
-                qzc qzcVar = (qzc) tLObject;
-                str = n6f.p(qzcVar);
-                if (str != null && this.M != null && !str.toLowerCase().contains(this.M.toLowerCase()) && qzcVar.usernames != null) {
-                    for (int i3 = 0; i3 < qzcVar.usernames.size(); i3++) {
-                        g1d g1dVar = qzcVar.usernames.get(i3);
-                        if (g1dVar != null && g1dVar.active && g1dVar.username.toLowerCase().contains(this.M.toLowerCase())) {
-                            str = g1dVar.username;
-                        }
-                    }
-                }
-                j = qzcVar.id;
-                z = qzcVar.self;
-            } else if (tLObject instanceof tub) {
-                tub tubVar = (tub) tLObject;
-                str = pe2.K(tubVar, false);
-                j = tubVar.id;
-                z = false;
-            } else {
-                j = 0;
-                z = false;
-                str = null;
-            }
-            if (i >= this.d.size()) {
-                if (i <= this.d.size() || str == null) {
-                    charSequence = null;
-                    charSequence2 = null;
-                } else {
-                    String str3 = this.f.c;
-                    if (str3 != null && str3.startsWith("@")) {
-                        str3 = str3.substring(1);
-                    }
-                    try {
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                        spannableStringBuilder.append("@");
-                        spannableStringBuilder.append((CharSequence) str);
-                        if (str3 != null && (C1 = nm.C1(str, str3)) != -1) {
-                            int length = str3.length();
-                            if (C1 == 0) {
-                                length++;
-                            } else {
-                                C1++;
-                            }
-                            spannableStringBuilder.setSpan(new at4(aje.k6, null), C1, length + C1, 33);
-                        }
-                        charSequence2 = spannableStringBuilder;
-                    } catch (Exception e) {
-                        tg4.g(e, true);
-                        charSequence = null;
-                        charSequence2 = str;
-                    }
-                }
-                t39 t39Var = (t39) view;
-                if (z) {
-                }
-                t39Var.w(tLObject, null, charSequence, charSequence2, false, z);
-                t39Var.v(this.h.h(j) >= 0, false);
-            }
-            charSequence = (CharSequence) this.e.get(i);
-            if (charSequence == null || str == null || str.length() <= 0 || !charSequence.toString().startsWith("@".concat(str))) {
-                charSequence2 = null;
-                t39 t39Var2 = (t39) view;
-                if (z) {
-                    charSequence = ki6.M0(2131745463, null);
-                }
-                t39Var2.w(tLObject, null, charSequence, charSequence2, false, z);
-                t39Var2.v(this.h.h(j) >= 0, false);
-            }
-            charSequence2 = charSequence;
-            charSequence = null;
-            t39 t39Var22 = (t39) view;
-            if (z) {
-            }
-            t39Var22.w(tLObject, null, charSequence, charSequence2, false, z);
-            t39Var22.v(this.h.h(j) >= 0, false);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // of9
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        t39 t39Var;
-        View view;
-        Context context = this.c;
-        if (i == 0) {
-            t39 t39Var2 = new t39(context, null);
-            t39Var2.Q0 = true;
-            t39Var2.I0 = true;
-            t39Var = t39Var2;
-        } else if (i == 1) {
-            id5 id5Var = new id5(26, null, context);
-            id5Var.setNoBackground(true);
-            t39Var = id5Var;
+    public static final Bundle a(o3a o3aVar) {
+        Map map;
+        LinkedHashMap linkedHashMap = o3aVar.a;
+        LinkedHashMap linkedHashMap2 = o3aVar.b;
+        linkedHashMap2.getClass();
+        int size = linkedHashMap2.size();
+        if (size == 0) {
+            map = e64.a;
+        } else if (size != 1) {
+            map = new LinkedHashMap(linkedHashMap2);
         } else {
-            if (i != 3) {
-                if (i == 4) {
-                    view = new g82(context, (byte) 24);
-                    view.setId(9);
-                    view.setTag(-33024);
-                } else if (i != 5) {
-                    view = new tfe(16, context, false);
-                } else {
-                    kp4 kp4Var = new kp4(context, null);
-                    kp4Var.setIsSingleCell(true);
-                    kp4Var.setViewType(29);
-                    cke.h(aje.X5, null, kp4Var);
-                    t39Var = kp4Var;
-                }
-                return new ue9(view);
-            }
-            t39 t39Var3 = new t39(context, null);
-            t39Var3.Q0 = true;
-            t39Var3.I0 = true;
-            t39Var = t39Var3;
+            Map.Entry entry = (Map.Entry) linkedHashMap2.entrySet().iterator().next();
+            map = Collections.singletonMap(entry.getKey(), entry.getValue());
+            map.getClass();
         }
-        view = t39Var;
-        return new ue9(view);
+        Iterator it = map.entrySet().iterator();
+        while (true) {
+            int i = 0;
+            if (!it.hasNext()) {
+                Set<String> keySet = linkedHashMap.keySet();
+                ArrayList arrayList = new ArrayList(keySet.size());
+                ArrayList arrayList2 = new ArrayList(arrayList.size());
+                for (String str : keySet) {
+                    arrayList.add(str);
+                    arrayList2.add(linkedHashMap.get(str));
+                }
+                e88[] e88VarArr = {new e88("keys", arrayList), new e88("values", arrayList2)};
+                Bundle bundle = new Bundle(2);
+                while (i < 2) {
+                    e88 e88Var = e88VarArr[i];
+                    String str2 = (String) e88Var.a;
+                    Object obj = e88Var.b;
+                    if (obj == null) {
+                        bundle.putString(str2, null);
+                    } else if (obj instanceof Boolean) {
+                        bundle.putBoolean(str2, ((Boolean) obj).booleanValue());
+                    } else if (obj instanceof Byte) {
+                        bundle.putByte(str2, ((Number) obj).byteValue());
+                    } else if (obj instanceof Character) {
+                        bundle.putChar(str2, ((Character) obj).charValue());
+                    } else if (obj instanceof Double) {
+                        bundle.putDouble(str2, ((Number) obj).doubleValue());
+                    } else if (obj instanceof Float) {
+                        bundle.putFloat(str2, ((Number) obj).floatValue());
+                    } else if (obj instanceof Integer) {
+                        bundle.putInt(str2, ((Number) obj).intValue());
+                    } else if (obj instanceof Long) {
+                        bundle.putLong(str2, ((Number) obj).longValue());
+                    } else if (obj instanceof Short) {
+                        bundle.putShort(str2, ((Number) obj).shortValue());
+                    } else if (obj instanceof Bundle) {
+                        bundle.putBundle(str2, (Bundle) obj);
+                    } else if (obj instanceof CharSequence) {
+                        bundle.putCharSequence(str2, (CharSequence) obj);
+                    } else if (obj instanceof Parcelable) {
+                        bundle.putParcelable(str2, (Parcelable) obj);
+                    } else if (obj instanceof boolean[]) {
+                        bundle.putBooleanArray(str2, (boolean[]) obj);
+                    } else if (obj instanceof byte[]) {
+                        bundle.putByteArray(str2, (byte[]) obj);
+                    } else if (obj instanceof char[]) {
+                        bundle.putCharArray(str2, (char[]) obj);
+                    } else if (obj instanceof double[]) {
+                        bundle.putDoubleArray(str2, (double[]) obj);
+                    } else if (obj instanceof float[]) {
+                        bundle.putFloatArray(str2, (float[]) obj);
+                    } else if (obj instanceof int[]) {
+                        bundle.putIntArray(str2, (int[]) obj);
+                    } else if (obj instanceof long[]) {
+                        bundle.putLongArray(str2, (long[]) obj);
+                    } else if (obj instanceof short[]) {
+                        bundle.putShortArray(str2, (short[]) obj);
+                    } else if (obj instanceof Object[]) {
+                        Class<?> componentType = obj.getClass().getComponentType();
+                        componentType.getClass();
+                        if (Parcelable.class.isAssignableFrom(componentType)) {
+                            bundle.putParcelableArray(str2, (Parcelable[]) obj);
+                        } else if (String.class.isAssignableFrom(componentType)) {
+                            bundle.putStringArray(str2, (String[]) obj);
+                        } else if (CharSequence.class.isAssignableFrom(componentType)) {
+                            bundle.putCharSequenceArray(str2, (CharSequence[]) obj);
+                        } else {
+                            if (!Serializable.class.isAssignableFrom(componentType)) {
+                                throw new IllegalArgumentException("Illegal value array type " + componentType.getCanonicalName() + " for key \"" + str2 + '\"');
+                            }
+                            bundle.putSerializable(str2, (Serializable) obj);
+                        }
+                    } else if (obj instanceof Serializable) {
+                        bundle.putSerializable(str2, (Serializable) obj);
+                    } else if (obj instanceof IBinder) {
+                        bundle.putBinder(str2, (IBinder) obj);
+                    } else if (obj instanceof Size) {
+                        bundle.putSize(str2, (Size) obj);
+                    } else {
+                        if (!(obj instanceof SizeF)) {
+                            throw new IllegalArgumentException("Illegal value type " + obj.getClass().getCanonicalName() + " for key \"" + str2 + '\"');
+                        }
+                        bundle.putSizeF(str2, (SizeF) obj);
+                    }
+                    i++;
+                }
+                return bundle;
+            }
+            Map.Entry entry2 = (Map.Entry) it.next();
+            String str3 = (String) entry2.getKey();
+            Bundle c = ((u3a) entry2.getValue()).c();
+            str3.getClass();
+            if (c != null) {
+                while (i < 29) {
+                    Class cls = f[i];
+                    cls.getClass();
+                    if (!cls.isInstance(c)) {
+                        i++;
+                    }
+                }
+                throw new IllegalArgumentException("Can't put value with type " + c.getClass() + " into saved state");
+            }
+            Object obj2 = o3aVar.c.get(str3);
+            mr7 mr7Var = obj2 instanceof mr7 ? (mr7) obj2 : null;
+            if (mr7Var != null) {
+                mr7Var.i(c);
+            } else {
+                linkedHashMap.put(str3, c);
+            }
+            iab iabVar = (iab) o3aVar.d.get(str3);
+            if (iabVar != null) {
+                iabVar.b(c);
+            }
+        }
+    }
+
+    public o3a() {
+        this.a = new LinkedHashMap();
+        this.b = new LinkedHashMap();
+        this.c = new LinkedHashMap();
+        this.d = new LinkedHashMap();
+        this.e = new es2(this, (byte) 3);
     }
 }

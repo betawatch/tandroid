@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.l;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class zc extends View {
     public final /* synthetic */ byte a;
@@ -51,7 +51,7 @@ public final class zc extends View {
                 he0Var.t = 0.58f;
                 break;
             default:
-                this.c = new fo0(320L, this, h63.h);
+                this.c = new fo0(320L, this, i63.h);
                 this.b = activity.getResources().getDrawable(R.drawable.outline_poll_emoji_24).mutate();
                 this.d = activity.getResources().getDrawable(R.drawable.input_keyboard).mutate();
                 break;
@@ -69,35 +69,35 @@ public final class zc extends View {
             case 1:
                 RectF rectF = (RectF) this.b;
                 rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                dha dhaVar = (dha) obj;
-                aje.H1(this, ((yv1) this.d).q1, dhaVar);
-                canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), dhaVar.b(1.0f, 1));
+                xia xiaVar = (xia) obj;
+                yle.H1(this, ((yv1) this.d).q1, xiaVar);
+                canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), xiaVar.b(1.0f, 1));
                 super.dispatchDraw(canvas);
                 break;
             case 5:
                 int[] iArr = (int[]) obj;
                 ub ubVar = (ub) this.b;
-                zf5 zf5Var = (zf5) this.d;
-                Matrix matrix = zf5Var.f;
-                if (zf5Var.h <= 0.0f || zf5Var.d == null) {
+                bg5 bg5Var = (bg5) this.d;
+                Matrix matrix = bg5Var.f;
+                if (bg5Var.h <= 0.0f || bg5Var.d == null) {
                     canvas2 = canvas;
                 } else {
                     matrix.reset();
-                    float width = getWidth() / zf5Var.c.getWidth();
+                    float width = getWidth() / bg5Var.c.getWidth();
                     matrix.postScale(width, width);
-                    zf5Var.e.setLocalMatrix(matrix);
-                    zf5Var.d.setAlpha((int) (zf5Var.h * 255.0f));
+                    bg5Var.e.setLocalMatrix(matrix);
+                    bg5Var.d.setAlpha((int) (bg5Var.h * 255.0f));
                     canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), zf5Var.d);
+                    canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), bg5Var.d);
                 }
                 if (!ubVar.isAttachedToWindow() || ubVar.getAlpha() <= 0.5f) {
-                    zf5Var.dismiss();
+                    bg5Var.dismiss();
                 } else {
                     ubVar.getLocationInWindow(iArr);
                 }
                 canvas2.save();
                 canvas2.translate(iArr[0] - ((1.0f - ubVar.getScaleX()) * ubVar.getMeasuredWidth()), iArr[1] - ((1.0f - ubVar.getScaleY()) * ubVar.getMeasuredHeight()));
-                if (((ag5) ubVar.b).a(canvas2, ubVar.getMeasuredWidth(), zf5Var.h)) {
+                if (((cg5) ubVar.b).a(canvas2, ubVar.getMeasuredWidth(), bg5Var.h)) {
                     invalidate();
                 }
                 canvas2.restore();
@@ -105,19 +105,19 @@ public final class zc extends View {
             case 6:
                 super.dispatchDraw(canvas);
                 int M = nm.M(48.0f);
-                jj5 jj5Var = (jj5) this.d;
-                int i = M + ((int) jj5Var.b.f);
+                lj5 lj5Var = (lj5) this.d;
+                int i = M + ((int) lj5Var.b.f);
                 Paint paint = (Paint) obj;
-                paint.setColor(jj5Var.getThemedColor(aje.m8));
+                paint.setColor(lj5Var.getThemedColor(yle.m8));
                 RectF rectF2 = (RectF) this.b;
                 float measuredWidth = getMeasuredWidth();
-                aVar = ((e) jj5Var).actionBar;
+                aVar = ((e) lj5Var).actionBar;
                 rectF2.set(0.0f, 0.0f, measuredWidth, aVar.getMeasuredHeight() + i);
-                jj5Var.v0(canvas, rectF2, paint);
+                lj5Var.v0(canvas, rectF2, paint);
                 break;
             case 8:
-                iwe iweVar = (iwe) this.d;
-                uo uoVar = iweVar.e;
+                mze mzeVar = (mze) this.d;
+                uo uoVar = mzeVar.e;
                 float i2 = uoVar.i();
                 if (i2 > 0.0f) {
                     float V1 = nm.V1(0.6f, 1.0f, i2);
@@ -129,14 +129,14 @@ public final class zc extends View {
                     float M2 = nm.M(8.33f);
                     float M3 = nm.M(8.33f);
                     eo eoVar = (eo) obj;
-                    eoVar.setColor(eoVar.b.a(aje.u0(iweVar.M, eoVar.a), false));
-                    textColor = iweVar.getTextColor();
-                    eoVar.setColor(ro2.f(iweVar.J, eoVar.getColor(), textColor));
+                    eoVar.setColor(eoVar.b.a(yle.u0(mzeVar.M, eoVar.a), false));
+                    textColor = mzeVar.getTextColor();
+                    eoVar.setColor(so2.f(mzeVar.J, eoVar.getColor(), textColor));
                     eoVar.setAlpha((int) (eoVar.getAlpha() * i2));
                     canvas.drawRoundRect(rectF3, M2, M3, eoVar);
                     uoVar.p(rectF3);
                     uoVar.C = (int) (i2 * 255.0f);
-                    uoVar.u(aje.u0(aje.Q8, (wie) this.b));
+                    uoVar.u(yle.u0(yle.Q8, (ule) this.b));
                     uoVar.draw(canvas);
                     canvas.restore();
                 }
@@ -155,7 +155,7 @@ public final class zc extends View {
                 super.onAttachedToWindow();
                 ViewTreeObserver viewTreeObserver = getViewTreeObserver();
                 this.d = viewTreeObserver;
-                viewTreeObserver.addOnDrawListener((lw4) this.b);
+                viewTreeObserver.addOnDrawListener((mw4) this.b);
                 break;
             case 10:
             default:
@@ -163,8 +163,8 @@ public final class zc extends View {
                 break;
             case 11:
                 super.onAttachedToWindow();
-                if (((f79) this.b) != null) {
-                    postDelayed((ehf) this.d, 200L);
+                if (((z89) this.b) != null) {
+                    postDelayed((zff) this.d, 200L);
                     break;
                 }
                 break;
@@ -178,7 +178,7 @@ public final class zc extends View {
                 super.onDetachedFromWindow();
                 ViewTreeObserver viewTreeObserver = (ViewTreeObserver) this.d;
                 if (viewTreeObserver != null && viewTreeObserver.isAlive()) {
-                    ((ViewTreeObserver) this.d).removeOnDrawListener((lw4) this.b);
+                    ((ViewTreeObserver) this.d).removeOnDrawListener((mw4) this.b);
                 }
                 this.d = null;
                 break;
@@ -188,9 +188,9 @@ public final class zc extends View {
                 break;
             case 11:
                 super.onDetachedFromWindow();
-                ehf ehfVar = (ehf) this.d;
-                removeCallbacks(ehfVar);
-                ehfVar.run();
+                zff zffVar = (zff) this.d;
+                removeCallbacks(zffVar);
+                zffVar.run();
                 break;
         }
     }
@@ -204,9 +204,9 @@ public final class zc extends View {
             case 0:
                 RectF rectF = (RectF) this.b;
                 Paint paint = (Paint) obj;
-                paint.setColor(aje.q1((((((float) Math.sin(SystemClock.elapsedRealtime() / 220.0d)) * 0.5f) + 0.5f) * 0.05f) + 0.06f, aje.u0(aje.y8, ((bd) this.d).d)));
-                float width = ki6.a0 ? getWidth() - nm.M(16.0f) : nm.M(16.0f);
-                float f2 = ki6.a0 ? -1.0f : 1.0f;
+                paint.setColor(yle.q1((((((float) Math.sin(SystemClock.elapsedRealtime() / 220.0d)) * 0.5f) + 0.5f) * 0.05f) + 0.06f, yle.u0(yle.y8, ((bd) this.d).d)));
+                float width = fj6.a0 ? getWidth() - nm.M(16.0f) : nm.M(16.0f);
+                float f2 = fj6.a0 ? -1.0f : 1.0f;
                 rectF.set(Math.min(width, (nm.M(110.0f) * f2) + width), nm.M(11.0f), Math.max(width, (nm.M(110.0f) * f2) + width), nm.M(23.0f));
                 canvas.drawRoundRect(rectF, nm.M(6.0f), nm.M(6.0f), paint);
                 rectF.set(Math.min(width, (nm.M(170.0f) * f2) + width), nm.M(32.0f), Math.max(width, (f2 * nm.M(170.0f)) + width), nm.M(42.0f));
@@ -236,23 +236,23 @@ public final class zc extends View {
                 float M = nm.M(10.0f);
                 float M2 = (width2 - M) - nm.M(10.0f);
                 float height = getHeight() - nm.M(8.0f);
-                oq4 oq4Var = (oq4) this.d;
-                float f3 = oq4Var.N;
+                pq4 pq4Var = (pq4) this.d;
+                float f3 = pq4Var.N;
                 if (f3 != 0.0f) {
                     f = M;
                     canvas.drawLine(f, height, (f3 * M2) + M, height, (Paint) this.b);
                 } else {
                     f = M;
                 }
-                canvas.drawLine(f, height, (M2 * oq4Var.M) + f, height, (Paint) obj);
+                canvas.drawLine(f, height, (M2 * pq4Var.M) + f, height, (Paint) obj);
                 return;
             case 4:
                 RectF rectF2 = (RectF) this.b;
                 Paint paint2 = (Paint) obj;
-                if (((rpc) this.d) != null) {
+                if (((jsc) this.d) != null) {
                     if (paint2.getShader() == null && getWidth() > 0) {
-                        rpc rpcVar = (rpc) this.d;
-                        paint2.setShader(new RadialGradient(getWidth() / 2.0f, getHeight() / 2.0f, getWidth() * 0.7f, new int[]{rpcVar.center_color | (-16777216), rpcVar.edge_color | (-16777216)}, (float[]) null, Shader.TileMode.CLAMP));
+                        jsc jscVar = (jsc) this.d;
+                        paint2.setShader(new RadialGradient(getWidth() / 2.0f, getHeight() / 2.0f, getWidth() * 0.7f, new int[]{jscVar.center_color | (-16777216), jscVar.edge_color | (-16777216)}, (float[]) null, Shader.TileMode.CLAMP));
                     }
                     rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
                     canvas.drawRoundRect(rectF2, nm.M(6.0f), nm.M(6.0f), paint2);
@@ -262,15 +262,15 @@ public final class zc extends View {
             case 7:
                 super.onDraw(canvas);
                 float f4 = ((fo0) obj).e;
-                ru3.b(canvas, (Drawable) this.b, 1.0f - f4);
-                ru3.b(canvas, (Drawable) this.d, f4);
+                su3.b(canvas, (Drawable) this.b, 1.0f - f4);
+                su3.b(canvas, (Drawable) this.d, f4);
                 return;
             case 9:
                 Trace.beginSection("OnPostDraw");
                 try {
-                    Iterator it = ((wg9) obj).iterator();
+                    Iterator it = ((oi9) obj).iterator();
                     while (it.hasNext()) {
-                        ((u55) it.next()).b();
+                        ((v55) it.next()).b();
                     }
                     return;
                 } finally {
@@ -278,8 +278,8 @@ public final class zc extends View {
                 }
             case 10:
                 he0 he0Var = (he0) this.b;
-                if (((qfe) this.d) != null) {
-                    float c = he0Var.c() + nm.M(4.0f) + nm.M(7.0f) + ((qfe) this.d).c + nm.M(13.0f);
+                if (((mie) this.d) != null) {
+                    float c = he0Var.c() + nm.M(4.0f) + nm.M(7.0f) + ((mie) this.d).c + nm.M(13.0f);
                     float M3 = nm.M(30.0f);
                     RectF rectF3 = nm.P;
                     rectF3.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
@@ -289,15 +289,15 @@ public final class zc extends View {
                     canvas.translate(rectF3.left + nm.M(4.0f), 0.0f);
                     he0Var.g(canvas);
                     canvas.translate(he0Var.A + nm.M(7.0f), 0.0f);
-                    ((qfe) this.d).c(0.0f, f5, 1.0f, -1, canvas);
+                    ((mie) this.d).c(0.0f, f5, 1.0f, -1, canvas);
                     canvas.restore();
                     return;
                 }
                 return;
             case 11:
-                g79 g79Var = (g79) obj;
-                g79Var.e(canvas, 0.0f, 0.0f, getWidth());
-                if (g79Var.o < 1.0f || g79Var.l > 0) {
+                a99 a99Var = (a99) obj;
+                a99Var.e(canvas, 0.0f, 0.0f, getWidth());
+                if (a99Var.o < 1.0f || a99Var.l > 0) {
                     invalidate();
                     return;
                 }
@@ -309,7 +309,7 @@ public final class zc extends View {
     public final void onMeasure(int i, int i2) {
         switch (this.a) {
             case 8:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(nm.M(16.66f), ((iwe) this.d).e.d + nm.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(16.66f), TLObject.FLAG_30));
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) Math.max(nm.M(16.66f), ((mze) this.d).e.d + nm.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(16.66f), TLObject.FLAG_30));
                 break;
             case 9:
             default:
@@ -328,8 +328,8 @@ public final class zc extends View {
                 super.onSizeChanged(i, i2, i3, i4);
                 float f = i / 2.0f;
                 float f2 = i2 / 2.0f;
-                ru3.d((Drawable) this.b, f, f2, 17);
-                ru3.d((Drawable) this.d, f, f2, 17);
+                su3.d((Drawable) this.b, f, f2, 17);
+                su3.d((Drawable) this.d, f, f2, 17);
                 break;
             default:
                 super.onSizeChanged(i, i2, i3, i4);
@@ -341,7 +341,7 @@ public final class zc extends View {
     public final boolean verifyDrawable(Drawable drawable) {
         switch (this.a) {
             case 8:
-                return ((iwe) this.d).e == drawable || super.verifyDrawable(drawable);
+                return ((mze) this.d).e == drawable || super.verifyDrawable(drawable);
             default:
                 return super.verifyDrawable(drawable);
         }
@@ -357,10 +357,10 @@ public final class zc extends View {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc(jj5 jj5Var, Context context) {
+    public zc(lj5 lj5Var, Context context) {
         super(context);
         this.a = (byte) 6;
-        this.d = jj5Var;
+        this.d = lj5Var;
         this.b = new RectF();
         this.c = new Paint(1);
     }
@@ -372,8 +372,8 @@ public final class zc extends View {
         switch (b) {
             case 9:
                 super(context);
-                this.c = new wg9(0, false);
-                this.b = new lw4(this, (byte) 1);
+                this.c = new oi9(0, false);
+                this.b = new mw4(this, (byte) 1);
                 break;
             default:
                 this.c = new Paint(1);
@@ -383,10 +383,10 @@ public final class zc extends View {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc(oq4 oq4Var, Activity activity) {
+    public zc(pq4 pq4Var, Activity activity) {
         super(activity);
         this.a = (byte) 3;
-        this.d = oq4Var;
+        this.d = pq4Var;
         Paint paint = new Paint(1);
         this.c = paint;
         Paint paint2 = new Paint(1);
@@ -405,13 +405,13 @@ public final class zc extends View {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc(iwe iweVar, Context context, wie wieVar) {
+    public zc(mze mzeVar, Context context, ule uleVar) {
         super(context);
         this.a = (byte) 8;
-        this.d = iweVar;
-        this.b = wieVar;
-        this.c = new eo(this, wieVar);
-        iweVar.e.setCallback(this);
+        this.d = mzeVar;
+        this.b = uleVar;
+        this.c = new eo(this, uleVar);
+        mzeVar.e.setCallback(this);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -424,17 +424,17 @@ public final class zc extends View {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc(Context context, f79 f79Var) {
+    public zc(Context context, z89 z89Var) {
         super(context);
         this.a = (byte) 11;
-        g79 g79Var = new g79();
-        this.c = g79Var;
-        this.d = new ehf(this, (byte) 15);
-        if (g79Var.y != -16777216 || g79Var.z == null) {
-            g79Var.y = -16777216;
-            g79Var.z = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN);
+        a99 a99Var = new a99();
+        this.c = a99Var;
+        this.d = new zff(this, (byte) 23);
+        if (a99Var.y != -16777216 || a99Var.z == null) {
+            a99Var.y = -16777216;
+            a99Var.z = new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN);
         }
-        this.b = f79Var;
+        this.b = z89Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -443,14 +443,14 @@ public final class zc extends View {
         this.a = (byte) 1;
         this.d = yv1Var;
         this.b = new RectF();
-        this.c = new dha(yv1Var.Na);
+        this.c = new xia(yv1Var.Na);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc(zf5 zf5Var, LaunchActivity launchActivity, ub ubVar) {
+    public zc(bg5 bg5Var, LaunchActivity launchActivity, ub ubVar) {
         super(launchActivity);
         this.a = (byte) 5;
-        this.d = zf5Var;
+        this.d = bg5Var;
         this.b = ubVar;
         this.c = new int[2];
     }

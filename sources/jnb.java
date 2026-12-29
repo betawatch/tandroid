@@ -1,24 +1,19 @@
 // default package
 
-import android.R;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jnb {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
-
-    public jnb(View view) {
-        this.a = (TextView) view.findViewById(R.id.text1);
-        this.b = (TextView) view.findViewById(R.id.text2);
-        this.c = (ImageView) view.findViewById(R.id.icon1);
-        this.d = (ImageView) view.findViewById(R.id.icon2);
-        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
+public abstract class jnb {
+    public static void a(StringBuilder sb, Object obj, xw4 xw4Var) {
+        if (xw4Var != null) {
+            sb.append((CharSequence) xw4Var.invoke(obj));
+            return;
+        }
+        if (obj == null ? true : obj instanceof CharSequence) {
+            sb.append((CharSequence) obj);
+        } else if (obj instanceof Character) {
+            sb.append(((Character) obj).charValue());
+        } else {
+            sb.append((CharSequence) obj.toString());
+        }
     }
 }

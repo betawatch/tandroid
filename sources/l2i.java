@@ -1,17 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class l2i {
-    public final boolean equals(Object obj) {
-        return obj == this || (obj instanceof l2i);
-    }
+    public final gxh a;
+    public final f3i b;
+    public final owh c;
 
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+    public /* synthetic */ l2i(sbg sbgVar) {
+        this.a = (gxh) sbgVar.b;
+        this.b = (f3i) sbgVar.c;
+        this.c = (owh) sbgVar.d;
     }
 }

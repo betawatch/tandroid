@@ -6,7 +6,7 @@ import android.window.OnBackInvokedCallback;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gq implements OnBackInvokedCallback {
     public final /* synthetic */ byte a;
@@ -25,11 +25,11 @@ public final /* synthetic */ class gq implements OnBackInvokedCallback {
                 ((nq) obj).t();
                 break;
             case 1:
-                ((uw4) obj).invoke();
+                ((vw4) obj).invoke();
                 break;
             case 2:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
+                Drawable[] drawableArr = PhotoViewer.m9;
                 Activity activity = photoViewer.H;
                 if (!(activity instanceof LaunchActivity)) {
                     if (photoViewer.W0()) {
@@ -42,13 +42,13 @@ public final /* synthetic */ class gq implements OnBackInvokedCallback {
                 }
                 break;
             case 3:
-                ((xjb) obj).L();
+                ((rlb) obj).L();
                 break;
             case 4:
-                qkb qkbVar = (qkb) obj;
+                lmb lmbVar = (lmb) obj;
                 LaunchActivity launchActivity = LaunchActivity.N1;
                 if (launchActivity == null) {
-                    qkbVar.p();
+                    lmbVar.p();
                     break;
                 } else {
                     launchActivity.onBackPressed();
@@ -58,7 +58,7 @@ public final /* synthetic */ class gq implements OnBackInvokedCallback {
                 ((Runnable) obj).run();
                 break;
             default:
-                ((xgf) obj).run();
+                ((vkf) obj).run();
                 break;
         }
     }

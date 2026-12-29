@@ -1,178 +1,165 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.util.SparseArray;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ni4 extends View {
-    public final Paint a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public int e;
-    public qfe[] f;
-    public RectF[] h;
-    public float n;
-    public qb8 r;
-    public int s;
+public class ni4 extends xb6 {
+    public final SparseArray I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public final ch9 N;
+    public boolean O;
+    public boolean P;
+    public final boolean Q;
+    public boolean R;
+    public int S;
+    public final boolean T;
 
-    public ni4(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = -1;
-        this.e = -1;
-        this.s = -1;
+    public ni4(int i, int i2, ch9 ch9Var) {
+        super(1, false);
+        this.I = new SparseArray();
+        this.J = -1;
+        this.P = true;
+        this.Q = true;
+        this.T = true;
+        this.N = ch9Var;
+        this.M = i;
     }
 
-    public final void a(float f, int i, int i2, Canvas canvas) {
-        qfe[] qfeVarArr = this.f;
-        int length = qfeVarArr.length;
-        int i3 = 0;
-        float f2 = f;
-        while (i3 < length) {
-            qfe qfeVar = qfeVarArr[i3];
-            int i4 = i2;
-            qfeVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
-            f2 += qfeVar.j() + nm.M(24.0f);
-            i3++;
-            i2 = i4;
+    @Override // nh9
+    public final void O(View view) {
+        if (this.T) {
+            ch9 ch9Var = this.N;
+            View I = ch9Var.I(view);
+            if ((I == null ? null : ch9Var.W(I)).b() == A() - 1) {
+                ((ViewGroup.MarginLayoutParams) ((oh9) view.getLayoutParams())).height = Math.max(this.J, 0);
+            }
         }
+        super.O(view);
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f == null) {
+    @Override // nh9
+    public final void P() {
+        this.I.clear();
+        o1();
+    }
+
+    @Override // nh9
+    public final void U(RecyclerView recyclerView, int i, int i2) {
+        o1();
+    }
+
+    @Override // nh9
+    public final void V(RecyclerView recyclerView) {
+        this.I.clear();
+        o1();
+    }
+
+    @Override // nh9
+    public final void W(RecyclerView recyclerView, int i, int i2) {
+        o1();
+    }
+
+    @Override // nh9
+    public final void X(RecyclerView recyclerView, int i, int i2) {
+        o1();
+    }
+
+    @Override // nh9
+    public final void Y() {
+        o1();
+    }
+
+    @Override // nh9
+    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
+        o1();
+        o1();
+    }
+
+    @Override // nh9
+    public final void c0(jj2 jj2Var, zh9 zh9Var, int i, int i2) {
+        int i3 = this.K;
+        this.L = View.MeasureSpec.getSize(i);
+        int size = View.MeasureSpec.getSize(i2);
+        this.K = size;
+        if (i3 != size) {
+            o1();
+        }
+        super.c0(jj2Var, zh9Var, i, i2);
+    }
+
+    @Override // xb6, nh9
+    public final boolean e() {
+        return this.Q;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void o1() {
+        ch9 ch9Var;
+        gh9 adapter;
+        if (this.K <= 0 || (adapter = (ch9Var = this.N).getAdapter()) == null) {
             return;
         }
-        int width = getWidth();
-        int height = getHeight();
-        float f = 4.0f;
-        int M = nm.M(4.0f) + g59.x(24.0f, this.f.length, nm.M(4.0f));
+        int b = adapter.b() - 1;
         int i = 0;
-        while (true) {
-            qfe[] qfeVarArr = this.f;
-            if (i >= qfeVarArr.length) {
-                break;
-            }
-            M = (int) (qfeVarArr[i].j() + M);
-            i++;
-        }
-        float M2 = (height - nm.M(36.0f)) / 2.0f;
-        float M3 = (nm.M(36.0f) + height) / 2.0f;
-        float f2 = (width - M) / 2.0f;
-        float M4 = nm.M(16.0f) + f2;
-        RectF rectF = nm.P;
-        rectF.set(f2, M2, M + f2, M3);
-        canvas.drawRoundRect(rectF, nm.M(18.0f), nm.M(18.0f), this.a);
-        float M5 = f2 + nm.M(16.0f);
         int i2 = 0;
-        while (i2 < this.f.length) {
-            this.h[i2].set(M5 - nm.M(16.0f), M2, this.f[i2].j() + M5 + nm.M(16.0f), M3);
-            M5 += this.f[i2].j() + nm.M(24.0f);
-            i2++;
-            f = f;
-        }
-        nm.M(f);
-        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
-        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
-        float M6 = this.h[j].left + nm.M(r16);
-        float M7 = this.h[j2].left + nm.M(r16);
-        float f3 = this.n;
-        float V1 = nm.V1(M6, M7, (float) (f3 - Math.floor(f3)));
-        float M8 = this.h[j].right - nm.M(r16);
-        float M9 = this.h[j2].right - nm.M(r16);
-        float f4 = this.n;
-        float V12 = nm.V1(M8, M9, (float) (f4 - Math.floor(f4)));
-        RectF rectF2 = nm.P;
-        rectF2.set(V1, (height - nm.M(28.0f)) / 2.0f, V12, (nm.M(28.0f) + height) / 2.0f);
-        this.c.rewind();
-        this.c.addRoundRect(rectF2, nm.M(15.0f), nm.M(15.0f), Path.Direction.CW);
-        canvas.drawRoundRect(rectF2, nm.M(15.0f), nm.M(15.0f), this.b);
-        a(M4, height, this.d, canvas);
-        canvas.save();
-        canvas.clipPath(this.c);
-        a(M4, height, this.e, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ms1 ms1Var;
-        int i = 0;
-        if (this.f == null || this.h == null) {
-            return false;
-        }
-        while (true) {
-            RectF[] rectFArr = this.h;
-            if (i >= rectFArr.length) {
-                i = -1;
-                break;
+        for (int i3 = this.O; i3 < b; i3++) {
+            int d = adapter.d(i3);
+            SparseArray sparseArray = this.I;
+            ci9 ci9Var = (ci9) sparseArray.get(d, null);
+            if (ci9Var == null) {
+                ci9Var = adapter.a(ch9Var, d);
+                View view = ci9Var.a;
+                sparseArray.put(d, ci9Var);
+                if (view.getLayoutParams() == null) {
+                    view.setLayoutParams(n());
+                }
             }
-            if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
-                break;
+            View view2 = ci9Var.a;
+            if (this.P) {
+                adapter.t(ci9Var, i3);
             }
-            i++;
-        }
-        if (i >= 0 && i != this.s) {
-            this.s = i;
-            qb8 qb8Var = this.r;
-            if (qb8Var != null && (ms1Var = qb8Var.b.M) != null) {
-                ms1Var.E(i);
+            oh9 oh9Var = (oh9) view2.getLayoutParams();
+            view2.measure(nh9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) oh9Var).leftMargin + ((ViewGroup.MarginLayoutParams) oh9Var).rightMargin, ((ViewGroup.MarginLayoutParams) oh9Var).width), nh9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) oh9Var).topMargin + ((ViewGroup.MarginLayoutParams) oh9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) oh9Var).height));
+            i += view2.getMeasuredHeight();
+            if (i3 == 0) {
+                i2 = view2.getMeasuredHeight();
+            }
+            boolean z = this.R;
+            int i4 = this.K;
+            if (!z) {
+                if (i >= i4) {
+                    break;
+                }
+            } else {
+                if (i >= i4 + i2) {
+                    break;
+                }
             }
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            this.s = -1;
+        boolean z2 = this.R;
+        int i5 = this.S;
+        int i6 = this.K - i;
+        if (z2) {
+            this.J = Math.max(i5, ((i6 - this.M) - ch9Var.getPaddingBottom()) + i2);
+        } else {
+            this.J = Math.max(i5, (i6 - this.M) - ch9Var.getPaddingBottom());
         }
-        if (motionEvent.getAction() != 0 || i < 0) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return true;
     }
 
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        this.a.setColor(i);
-        invalidate();
-    }
-
-    public void setSelected(float f) {
-        if (Math.abs(f - this.n) > 0.001f) {
-            invalidate();
-        }
-        this.n = f;
-    }
-
-    public void setSelectedColor(int i) {
-        this.b.setColor(i);
-        invalidate();
-    }
-
-    public void setSelectedTextColor(int i) {
-        this.e = i;
-        invalidate();
-    }
-
-    public void setTabs(CharSequence... charSequenceArr) {
-        this.f = new qfe[charSequenceArr.length];
-        this.h = new RectF[charSequenceArr.length];
-        for (int i = 0; i < charSequenceArr.length; i++) {
-            this.f[i] = new qfe(charSequenceArr[i], 14.0f, nm.o());
-            this.h[i] = new RectF();
-        }
-        invalidate();
-    }
-
-    public void setTextColor(int i) {
-        this.d = i;
-        invalidate();
+    public ni4(int i, ch9 ch9Var) {
+        this.I = new SparseArray();
+        this.J = -1;
+        this.P = true;
+        this.Q = true;
+        this.T = true;
+        this.N = ch9Var;
+        this.M = i;
     }
 }

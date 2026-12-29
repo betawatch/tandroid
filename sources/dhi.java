@@ -1,10 +1,19 @@
 // default package
 
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface dhi extends List, RandomAccess {
-    dhi zzg(int i);
+public final class dhi {
+    public final w9i a;
+    public final l9i b;
+    public final iii c;
+    public final sjg d;
+    public final sjg e;
+
+    public /* synthetic */ dhi(vn2 vn2Var) {
+        this.a = (w9i) vn2Var.b;
+        this.b = (l9i) vn2Var.c;
+        this.c = (iii) vn2Var.d;
+        this.d = (sjg) vn2Var.e;
+        this.e = (sjg) vn2Var.f;
+    }
 }

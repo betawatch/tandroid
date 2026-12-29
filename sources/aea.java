@@ -1,37 +1,48 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class aea implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vfa b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ List d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class aea extends i58 {
+    public final /* synthetic */ lmb c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ dea e;
 
-    public /* synthetic */ aea(vfa vfaVar, String str, List list, byte b) {
-        this.a = b;
-        this.b = vfaVar;
-        this.c = str;
-        this.d = list;
+    public aea(dea deaVar, lmb lmbVar, Context context) {
+        this.e = deaVar;
+        this.c = lmbVar;
+        this.d = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        List list = this.d;
-        String str = this.c;
-        vfa vfaVar = this.b;
-        switch (b) {
-            case 0:
-                vfaVar.r.remove(str);
-                list.remove(str);
-                break;
-            default:
-                vfaVar.r.remove(str);
-                list.remove(str);
-                break;
-        }
+    @Override // i58
+    public final void a(ajf ajfVar, Object obj) {
+        ajfVar.removeView((View) obj);
+        this.e.K.remove(obj);
+    }
+
+    @Override // i58
+    public final int b() {
+        return this.e.J.size();
+    }
+
+    @Override // i58
+    public final Object e(ajf ajfVar, int i) {
+        dea deaVar = this.e;
+        zda zdaVar = new zda(this, this.c, this.d, deaVar.L, new fq9(this, (byte) 6));
+        zdaVar.setTag(Integer.valueOf(i));
+        zdaVar.setShadowDrawable(deaVar.s);
+        zdaVar.setPadding(0, nm.M(16.0f), 0, 0);
+        zdaVar.f(deaVar.H, (cea) deaVar.J.get(i));
+        zdaVar.setListBottomPadding(deaVar.d);
+        ajfVar.addView(zdaVar);
+        deaVar.K.add(zdaVar);
+        return zdaVar;
+    }
+
+    @Override // i58
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

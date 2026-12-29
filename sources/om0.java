@@ -3,7 +3,7 @@
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class om0 {
     public boolean a;
@@ -11,8 +11,8 @@ public final class om0 {
     public int c;
     public final Object d;
 
-    public om0(View view, ArrayList arrayList, txa txaVar) {
-        this.d = new bf3(view.getContext(), new sxa(this, view, arrayList, txaVar));
+    public om0(View view, ArrayList arrayList, oza ozaVar) {
+        this.d = new cf3(view.getContext(), new nza(this, view, arrayList, ozaVar));
     }
 
     public om0(x1... x1VarArr) {

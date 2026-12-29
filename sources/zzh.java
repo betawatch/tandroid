@@ -1,56 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
 public abstract class zzh {
-    public static String a(g71 g71Var) {
-        StringBuilder sb = new StringBuilder(g71Var.size());
-        for (int i = 0; i < g71Var.size(); i++) {
-            byte c = g71Var.c(i);
-            if (c == 34) {
-                sb.append("\\\"");
-            } else if (c == 39) {
-                sb.append("\\'");
-            } else if (c != 92) {
-                switch (c) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (c < 32 || c > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((c >>> 6) & 3) + 48));
-                            sb.append((char) (((c >>> 3) & 7) + 48));
-                            sb.append((char) ((c & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) c);
-                            break;
-                        }
-                        break;
-                }
-            } else {
-                sb.append("\\\\");
-            }
+    public static void a(al9 al9Var, ule uleVar) {
+        al9Var.p(yle.u0(yle.xi, uleVar), uleVar != null ? uleVar.a() : yle.I.o());
+    }
+
+    public static int b(nm0 nm0Var) {
+        if (nm0Var == null) {
+            return 0;
         }
-        return sb.toString();
+        return c(nm0Var) + (Math.max(0, nm0Var.c) > 0 ? nm.M(oq1.i(r4, 1, 24, 28)) : 0);
+    }
+
+    public static int c(nm0 nm0Var) {
+        if ((nm0Var == null ? 0 : nm0Var.k.size()) <= 0) {
+            return 0;
+        }
+        return nm.M(((r1 - 1) << 4) + 12);
+    }
+
+    public static int d(nm0 nm0Var) {
+        if ((nm0Var == null ? 0 : nm0Var.k.size()) <= 0) {
+            return 0;
+        }
+        return nm.M(((r1 - 1) << 4) + 8);
     }
 }

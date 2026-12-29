@@ -1,42 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v63 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b73 b;
+import android.os.Bundle;
+import org.json.JSONObject;
 
-    public /* synthetic */ v63(b73 b73Var, byte b) {
-        this.a = b;
-        this.b = b73Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        b73 b73Var = this.b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public class v63 extends a43 {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v63(String str, Bundle bundle, byte b) {
+        super(str, bundle);
         switch (b) {
-            case 0:
-                b73Var.a.invalidate();
-                break;
-            default:
-                u6a u6aVar = b73Var.c;
-                if (u6aVar.getParent() != null) {
-                    if (b73Var.d) {
-                        nm.F2(u6aVar);
-                    } else {
-                        try {
-                            b73Var.b.removeView(u6aVar);
-                        } catch (Exception unused) {
-                        }
-                    }
-                    qy8 qy8Var = b73Var.q;
-                    if (qy8Var != null) {
-                        qy8Var.run();
-                        break;
+            case 2:
+                super("android.credentials.TYPE_PASSWORD_CREDENTIAL", bundle);
+                if (str.length() > 0) {
+                    return;
+                }
+                ej6.j("password should not be empty");
+                throw null;
+            case 3:
+                super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
+                if (str.length() != 0) {
+                    try {
+                        new JSONObject(str);
+                        return;
+                    } catch (Exception unused) {
                     }
                 }
-                break;
+                ej6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
+                throw null;
+            default:
+                bundle.getClass();
+                if (str.length() > 0) {
+                    return;
+                }
+                ej6.j("type should not be empty");
+                throw null;
         }
     }
 }

@@ -1,270 +1,204 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.Charset;
-import java.util.Collection;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vkg implements nz7 {
-    public static final Charset e = Charset.forName("UTF-8");
-    public static final kf4 f = new kf4("key", h50.o(fhg.h(mkg.class, new hig(1))));
-    public static final kf4 g = new kf4("value", h50.o(fhg.h(mkg.class, new hig(2))));
-    public static final bag h = bag.f;
-    public OutputStream a;
-    public final HashMap b;
-    public final HashMap c;
-    public final k59 d = new k59(this, (byte) 3);
-
-    public vkg(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
-        this.a = byteArrayOutputStream;
-        this.b = hashMap;
-        this.c = hashMap2;
-    }
-
-    public static int j(kf4 kf4Var) {
-        mkg mkgVar = (mkg) kf4Var.b(mkg.class);
-        if (mkgVar != null) {
-            return mkgVar.zza();
-        }
-        throw new w64("Field has no @Protobuf config");
-    }
-
-    @Override // nz7
-    public final nz7 a(kf4 kf4Var, Object obj) {
-        c(kf4Var, obj, true);
-        return this;
-    }
-
-    public final void b(kf4 kf4Var, double d, boolean z) {
-        if (z && d == 0.0d) {
+public abstract class vkg {
+    public static final void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                a(sb, i, str, it.next());
+            }
             return;
         }
-        l((j(kf4Var) << 3) | 1);
-        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
-    }
-
-    public final void c(kf4 kf4Var, Object obj, boolean z) {
-        if (obj != null) {
-            if (obj instanceof CharSequence) {
-                CharSequence charSequence = (CharSequence) obj;
-                if (z && charSequence.length() == 0) {
-                    return;
-                }
-                l((j(kf4Var) << 3) | 2);
-                byte[] bytes = charSequence.toString().getBytes(e);
-                l(bytes.length);
-                this.a.write(bytes);
-                return;
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                a(sb, i, str, (Map.Entry) it2.next());
             }
-            if (obj instanceof Collection) {
-                Iterator it = ((Collection) obj).iterator();
-                while (it.hasNext()) {
-                    c(kf4Var, it.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Map) {
-                Iterator it2 = ((Map) obj).entrySet().iterator();
-                while (it2.hasNext()) {
-                    k(h, kf4Var, (Map.Entry) it2.next(), false);
-                }
-                return;
-            }
-            if (obj instanceof Double) {
-                b(kf4Var, ((Double) obj).doubleValue(), z);
-                return;
-            }
-            if (obj instanceof Float) {
-                float floatValue = ((Float) obj).floatValue();
-                if (z && floatValue == 0.0f) {
-                    return;
-                }
-                l((j(kf4Var) << 3) | 5);
-                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
-                return;
-            }
-            if (obj instanceof Number) {
-                i(kf4Var, ((Number) obj).longValue(), z);
-                return;
-            }
-            if (obj instanceof Boolean) {
-                h(kf4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
-                return;
-            }
-            if (obj instanceof byte[]) {
-                byte[] bArr = (byte[]) obj;
-                if (z && bArr.length == 0) {
-                    return;
-                }
-                l((j(kf4Var) << 3) | 2);
-                l(bArr.length);
-                this.a.write(bArr);
-                return;
-            }
-            mz7 mz7Var = (mz7) this.b.get(obj.getClass());
-            if (mz7Var != null) {
-                k(mz7Var, kf4Var, obj, z);
-                return;
-            }
-            m8f m8fVar = (m8f) this.c.get(obj.getClass());
-            if (m8fVar != null) {
-                k59 k59Var = this.d;
-                k59Var.b = false;
-                k59Var.d = kf4Var;
-                k59Var.c = z;
-                m8fVar.a(obj, k59Var);
-                return;
-            }
-            if (obj instanceof zjg) {
-                h(kf4Var, ((zjg) obj).zza(), true);
-            } else if (obj instanceof Enum) {
-                h(kf4Var, ((Enum) obj).ordinal(), true);
-            } else {
-                k(bag.g, kf4Var, obj, z);
-            }
-        }
-    }
-
-    @Override // nz7
-    public final /* synthetic */ nz7 d(kf4 kf4Var, boolean z) {
-        h(kf4Var, z ? 1 : 0, true);
-        return this;
-    }
-
-    @Override // nz7
-    public final /* synthetic */ nz7 e(kf4 kf4Var, int i) {
-        h(kf4Var, i, true);
-        return this;
-    }
-
-    @Override // nz7
-    public final nz7 f(kf4 kf4Var, double d) {
-        b(kf4Var, d, true);
-        return this;
-    }
-
-    @Override // nz7
-    public final /* synthetic */ nz7 g(kf4 kf4Var, long j) {
-        i(kf4Var, j, true);
-        return this;
-    }
-
-    public final void h(kf4 kf4Var, int i, boolean z) {
-        if (z && i == 0) {
             return;
         }
-        mkg mkgVar = (mkg) kf4Var.b(mkg.class);
-        if (mkgVar == null) {
-            throw new w64("Field has no @Protobuf config");
+        sb.append('\n');
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            sb.append(' ');
         }
-        int ordinal = mkgVar.zzb().ordinal();
-        if (ordinal == 0) {
-            l(mkgVar.zza() << 3);
-            l(i);
-        } else if (ordinal == 1) {
-            l(mkgVar.zza() << 3);
-            l((i << 1) ^ (i >> 31));
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            cjg cjgVar = cjg.c;
+            sb.append(d9i.a(new cjg(((String) obj).getBytes(epg.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof cjg) {
+            sb.append(": \"");
+            sb.append(d9i.a((cjg) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof vog) {
+            sb.append(" {");
+            b((vog) obj, sb, i + 2);
+            sb.append("\n");
+            while (i2 < i) {
+                sb.append(' ');
+                i2++;
+            }
         } else {
-            if (ordinal != 2) {
+            if (!(obj instanceof Map.Entry)) {
+                sb.append(": ");
+                sb.append(obj.toString());
                 return;
             }
-            l((mkgVar.zza() << 3) | 5);
-            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+            sb.append(" {");
+            Map.Entry entry = (Map.Entry) obj;
+            int i4 = i + 2;
+            a(sb, i4, "key", entry.getKey());
+            a(sb, i4, "value", entry.getValue());
+            sb.append("\n");
+            while (i2 < i) {
+                sb.append(' ');
+                i2++;
+            }
         }
+        sb.append("}");
     }
 
-    public final void i(kf4 kf4Var, long j, boolean z) {
-        if (z && j == 0) {
-            return;
-        }
-        mkg mkgVar = (mkg) kf4Var.b(mkg.class);
-        if (mkgVar == null) {
-            throw new w64("Field has no @Protobuf config");
-        }
-        int ordinal = mkgVar.zzb().ordinal();
-        if (ordinal == 0) {
-            l(mkgVar.zza() << 3);
-            m(j);
-        } else if (ordinal == 1) {
-            l(mkgVar.zza() << 3);
-            m((j << 1) ^ (j >> 63));
-        } else {
-            if (ordinal != 2) {
-                return;
-            }
-            l((mkgVar.zza() << 3) | 1);
-            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
-        }
-    }
-
-    public final void k(mz7 mz7Var, kf4 kf4Var, Object obj, boolean z) {
-        m96 m96Var = new m96((byte) 3);
-        m96Var.b = 0L;
-        try {
-            OutputStream outputStream = this.a;
-            this.a = m96Var;
-            try {
-                mz7Var.a(obj, this);
-                this.a = outputStream;
-                long j = m96Var.b;
-                m96Var.close();
-                if (z && j == 0) {
-                    return;
-                }
-                l((j(kf4Var) << 3) | 2);
-                m(j);
-                mz7Var.a(obj, this);
-            } catch (Throwable th) {
-                this.a = outputStream;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            try {
-                m96Var.close();
-            } catch (Throwable th3) {
-                try {
-                    Throwable.class.getDeclaredMethod("addSuppressed", Throwable.class).invoke(th2, th3);
-                } catch (Exception unused) {
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e5, code lost:
+    
+        if (((java.lang.Float) r7).floatValue() == 0.0f) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f7, code lost:
+    
+        if (((java.lang.Double) r7).doubleValue() == 0.0d) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x01c6, code lost:
+    
+        if (((java.lang.Boolean) r7).booleanValue() == false) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x022a, code lost:
+    
+        r9 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x01d4, code lost:
+    
+        if (((java.lang.Integer) r7).intValue() == 0) goto L112;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void b(vog vogVar, StringBuilder sb, int i) {
+        Object b;
+        String c;
+        boolean equals;
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        TreeSet treeSet = new TreeSet();
+        for (Method method : vogVar.getClass().getDeclaredMethods()) {
+            hashMap2.put(method.getName(), method);
+            if (method.getParameterTypes().length == 0) {
+                hashMap.put(method.getName(), method);
+                if (method.getName().startsWith("get")) {
+                    treeSet.add(method.getName());
                 }
             }
-            throw th2;
         }
-    }
-
-    public final void l(int i) {
-        while (true) {
-            long j = i & (-128);
-            int i2 = i & yv7.K1;
-            OutputStream outputStream = this.a;
-            if (j == 0) {
-                outputStream.write(i2);
-                return;
-            } else {
-                outputStream.write(i2 | 128);
-                i >>>= 7;
+        Iterator it = treeSet.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            Object obj = "";
+            String replaceFirst = str.replaceFirst("get", "");
+            boolean z = true;
+            if (replaceFirst.endsWith("List") && !replaceFirst.endsWith("OrBuilderList") && !replaceFirst.equals("List")) {
+                String valueOf = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
+                String n = eu2.n(4, 1, replaceFirst);
+                String concat = n.length() != 0 ? valueOf.concat(n) : new String(valueOf);
+                Method method2 = (Method) hashMap.get(str);
+                if (method2 != null && method2.getReturnType().equals(List.class)) {
+                    c = c(concat);
+                    b = vog.b(method2, vogVar, new Object[0]);
+                    a(sb, i, c, b);
+                }
+            }
+            if (replaceFirst.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !replaceFirst.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
+                String valueOf2 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
+                String n2 = eu2.n(3, 1, replaceFirst);
+                String concat2 = n2.length() != 0 ? valueOf2.concat(n2) : new String(valueOf2);
+                Method method3 = (Method) hashMap.get(str);
+                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
+                    a(sb, i, c(concat2), vog.b(method3, vogVar, new Object[0]));
+                }
+            }
+            if (((Method) hashMap2.get(replaceFirst.length() != 0 ? "set".concat(replaceFirst) : new String("set"))) != null) {
+                if (replaceFirst.endsWith("Bytes")) {
+                    String n3 = eu2.n(5, 0, replaceFirst);
+                    if (!hashMap.containsKey(n3.length() != 0 ? "get".concat(n3) : new String("get"))) {
+                    }
+                }
+                String valueOf3 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
+                String substring = replaceFirst.substring(1);
+                String concat3 = substring.length() != 0 ? valueOf3.concat(substring) : new String(valueOf3);
+                Method method4 = (Method) hashMap.get(replaceFirst.length() != 0 ? "get".concat(replaceFirst) : new String("get"));
+                Method method5 = (Method) hashMap.get(replaceFirst.length() != 0 ? "has".concat(replaceFirst) : new String("has"));
+                if (method4 != null) {
+                    b = vog.b(method4, vogVar, new Object[0]);
+                    if (method5 == null) {
+                        if (!(b instanceof Boolean)) {
+                            if (!(b instanceof Integer)) {
+                                if (!(b instanceof Float)) {
+                                    if (!(b instanceof Double)) {
+                                        if (!(b instanceof String)) {
+                                            if (b instanceof cjg) {
+                                                obj = cjg.c;
+                                            } else {
+                                                equals = !(b instanceof jfg) ? false : false;
+                                            }
+                                        }
+                                        equals = b.equals(obj);
+                                    }
+                                }
+                            }
+                        }
+                        if (equals) {
+                            z = false;
+                        }
+                    } else {
+                        z = ((Boolean) vog.b(method5, vogVar, new Object[0])).booleanValue();
+                    }
+                    if (z) {
+                        c = c(concat3);
+                        a(sb, i, c, b);
+                    }
+                }
+            }
+        }
+        b4h b4hVar = vogVar.zzjp;
+        if (b4hVar != null) {
+            for (int i2 = 0; i2 < b4hVar.a; i2++) {
+                a(sb, i, String.valueOf(b4hVar.b[i2] >>> 3), b4hVar.c[i2]);
             }
         }
     }
 
-    public final void m(long j) {
-        while (true) {
-            long j2 = (-128) & j;
-            int i = ((int) j) & yv7.K1;
-            OutputStream outputStream = this.a;
-            if (j2 == 0) {
-                outputStream.write(i);
-                return;
-            } else {
-                outputStream.write(i | 128);
-                j >>>= 7;
+    public static final String c(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
             }
+            sb.append(Character.toLowerCase(charAt));
         }
+        return sb.toString();
     }
 }

@@ -1,26 +1,6 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class lua extends vy2 {
-    public Object a;
-    public oq7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ oua d;
-    public int e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lua(oua ouaVar, uy2 uy2Var) {
-        super(uy2Var);
-        this.d = ouaVar;
-    }
-
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.c(null, this);
-    }
+public abstract class lua {
 }

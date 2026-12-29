@@ -1,83 +1,41 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.ImageView;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class sd8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ bf8 c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class sd8 extends u6f {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ sd8(bf8 bf8Var, boolean z, byte b) {
-        this.a = b;
-        this.c = bf8Var;
-        this.b = z;
+    static {
+        u6f.h(new sd8());
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float hideInterfaceAlpha;
-        byte b = this.a;
-        boolean z = this.b;
-        bf8 bf8Var = this.c;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    bf8Var.V2.setVisibility(8);
-                    bf8Var.V2.k();
-                    break;
-                }
-                break;
-            default:
-                dib dibVar = bf8Var.g0;
-                a6 a6Var = bf8Var.c0;
-                ImageView imageView = bf8Var.b0;
-                ImageView imageView2 = bf8Var.a0;
-                ye8 ye8Var = bf8Var.S0;
-                bf8Var.H3 = z ? 1.0f : 0.0f;
-                ye8Var.setTranslationY((-nm.M(8.0f)) * bf8Var.H3);
-                ye8Var.setAlpha(1.0f - bf8Var.H3);
-                imageView2.setTranslationY((-nm.M(8.0f)) * bf8Var.H3);
-                imageView2.setAlpha(1.0f - bf8Var.H3);
-                imageView.setTranslationY((-nm.M(8.0f)) * bf8Var.H3);
-                imageView.setAlpha(1.0f - bf8Var.H3);
-                a6Var.setTranslationY((-nm.M(8.0f)) * bf8Var.H3);
-                a6Var.setAlpha((1.0f - bf8Var.H3) * bf8Var.I2);
-                de8 de8Var = bf8Var.A1;
-                if (de8Var != null) {
-                    de8Var.setTranslationY(nm.M(8.0f) * bf8Var.H3);
-                    bf8Var.A1.setAlpha(1.0f - bf8Var.H3);
-                }
-                if (dibVar != null) {
-                    dibVar.setTranslationY((-nm.M(8.0f)) * bf8Var.H3);
-                    dibVar.setAlpha(1.0f - bf8Var.H3);
-                }
-                bf8Var.o0.setAlpha(1.0f - bf8Var.H3);
-                xe8 xe8Var = bf8Var.u1;
-                float f = xe8Var != null ? ((hkb) xe8Var).d.Z : 0.0f;
-                hideInterfaceAlpha = bf8Var.getHideInterfaceAlpha();
-                de8 de8Var2 = bf8Var.h0;
-                if (de8Var2 != null) {
-                    de8Var2.setAlpha((1.0f - bf8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                ImageView imageView3 = bf8Var.r0;
-                if (imageView3 != null) {
-                    imageView3.setAlpha((1.0f - bf8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                de8 de8Var3 = bf8Var.t0;
-                if (de8Var3 != null) {
-                    de8Var3.setAlpha((1.0f - bf8Var.H3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                vd8 vd8Var = bf8Var.F1;
-                if (vd8Var != null) {
-                    vd8Var.setAlpha(1.0f - bf8Var.H3);
-                    bf8Var.invalidate();
-                }
-                bf8Var.G0.invalidate();
-                break;
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        td8 td8Var = (td8) view;
+        voc vocVar = (voc) v6fVar.H;
+        r45 r45Var = td8Var.h;
+        n45 n45Var = td8Var.e;
+        td8Var.a = vocVar.gift.id;
+        td8Var.setPadding(0, 0, 0, 0);
+        td8Var.c(vocVar.gift.getDocument(), vocVar.gift);
+        td8Var.b = (jsc) h7b.i(vocVar.gift.attributes, jsc.class);
+        td8Var.c = (psc) h7b.i(vocVar.gift.attributes, psc.class);
+        n45Var.d(td8Var.b);
+        n45Var.e(td8Var.c);
+        if (r45Var != null) {
+            r45Var.setBackdrop(td8Var.b);
+            String concat = "#".concat(fj6.E(vocVar.gift.num, ','));
+            r45Var.b = concat;
+            r45Var.a.h(9, concat, false);
         }
+        td8Var.b(v6fVar.e, false);
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new td8(uleVar, context, true);
     }
 }

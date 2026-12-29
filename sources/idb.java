@@ -1,63 +1,60 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class idb implements d8f {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class idb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ deb b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ kdb c;
 
-    public /* synthetic */ idb(deb debVar, byte b) {
+    public /* synthetic */ idb(kdb kdbVar, boolean z, byte b) {
         this.a = b;
-        this.b = debVar;
+        this.c = kdbVar;
+        this.b = z;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        deb debVar = this.b;
+        kdb kdbVar = this.c;
+        boolean z = this.b;
         switch (b) {
             case 0:
-                wdb wdbVar = (wdb) obj;
-                HashMap hashMap = debVar.H;
-                byte b2 = wdbVar.e;
-                int i = wdbVar.f;
-                long j = wdbVar.d;
-                if (b2 == 0 && i > 0) {
-                    HashMap hashMap2 = (HashMap) hashMap.get(Long.valueOf(j));
-                    if (hashMap2 != null) {
-                        hashMap2.remove(Integer.valueOf(i));
-                        if (hashMap2.isEmpty()) {
-                            hashMap.remove(Long.valueOf(j));
-                            break;
-                        }
-                    }
-                } else {
-                    HashMap hashMap3 = debVar.G[b2];
-                    if (hashMap3 != null) {
-                        hashMap3.remove(Long.valueOf(j));
-                        break;
-                    }
+                if (!z) {
+                    kdbVar.h.setVisibility(4);
+                    break;
                 }
-                break;
-            case 1:
-                debVar.f = (LongSparseIntArray) obj;
                 break;
             default:
-                phd phdVar = (phd) obj;
-                debVar.n = false;
-                if (phdVar == null) {
-                    debVar.p();
-                    debVar.V();
-                    break;
-                } else {
-                    debVar.a0(phdVar, false, true, false);
-                    debVar.S(false);
-                    debVar.S(true);
+                if (!z) {
+                    kdbVar.y.setVisibility(4);
                     break;
                 }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        kdb kdbVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    kdbVar.h.setVisibility(0);
+                    break;
+                }
+                break;
+            default:
+                if (z) {
+                    kdbVar.y.setVisibility(0);
+                    break;
+                }
+                break;
         }
     }
 }

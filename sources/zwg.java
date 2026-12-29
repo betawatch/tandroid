@@ -1,18 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface zwg {
-    Object a();
+public final class zwg implements s08 {
+    public static final zwg a = new zwg();
 
-    void b(Object obj);
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)), 6)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, bdg bdgVar);
-
-    void d(blg blgVar, blg blgVar2);
-
-    int e(blg blgVar);
-
-    boolean f(blg blgVar, blg blgVar2);
-
-    boolean g(Object obj);
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

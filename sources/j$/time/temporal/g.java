@@ -5,7 +5,7 @@ import j$.time.LocalDate;
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes4.dex */
 public abstract class g implements o {
     public static final g DAY_OF_QUARTER;
@@ -213,7 +213,7 @@ public abstract class g implements o {
         };
         WEEK_BASED_YEAR = gVar4;
         b = new g[]{gVar, gVar2, gVar3, gVar4};
-        a = new int[]{0, 90, yv7.K2, yv7.v4, 0, 91, yv7.L2, yv7.w4};
+        a = new int[]{0, 90, ex7.K2, ex7.v4, 0, 91, ex7.L2, ex7.w4};
     }
 
     public static int o(LocalDate localDate) {
@@ -226,7 +226,7 @@ public abstract class g implements o {
             i3 = i2 + 4;
         }
         if (C < i3) {
-            return (int) s.e(1L, r(q(localDate.Q(yv7.J2).N(-1L)))).d;
+            return (int) s.e(1L, r(q(localDate.Q(ex7.J2).N(-1L)))).d;
         }
         int i4 = ((C - i3) / 7) + 1;
         if (i4 != 53 || i3 == -3 || (i3 == -2 && localDate.H())) {

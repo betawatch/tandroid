@@ -1,118 +1,165 @@
 // default package
 
-import android.app.Activity;
+import android.os.Bundle;
+import android.util.SparseArray;
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Wallet.c;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sw2 implements Runnable {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class sw2 implements RequestDelegate {
+    public final /* synthetic */ byte a = 0;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ Serializable f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Serializable h;
+    public final /* synthetic */ Serializable i;
+    public final /* synthetic */ Object j;
+    public final /* synthetic */ Object k;
+    public final /* synthetic */ Object l;
+    public final /* synthetic */ Cloneable m;
 
-    public /* synthetic */ sw2(zm3 zm3Var, boolean z, boolean z2, boolean z3, Activity activity) {
-        this.a = (byte) 1;
-        this.e = zm3Var;
+    public /* synthetic */ sw2(jx2 jx2Var, HashMap hashMap, SparseArray sparseArray, boolean[] zArr, HashMap hashMap2, gwd gwdVar, int i, HashMap hashMap3, boolean z, HashMap hashMap4, ArrayList arrayList, HashMap hashMap5) {
+        this.d = jx2Var;
+        this.e = hashMap;
+        this.j = sparseArray;
+        this.k = zArr;
+        this.f = hashMap2;
+        this.l = gwdVar;
+        this.c = i;
+        this.g = hashMap3;
         this.b = z;
-        this.c = z2;
-        this.d = z3;
-        this.f = activity;
+        this.h = hashMap4;
+        this.m = arrayList;
+        this.i = hashMap5;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String p;
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        boolean z;
+        boolean z2;
+        switch (this.a) {
             case 0:
-                hx2 hx2Var = (hx2) obj2;
-                HashMap hashMap = (HashMap) obj;
-                if (y21.a) {
-                    tg4.b("sync contacts by alert");
-                }
-                hx2Var.F(hashMap, true, this.b, this.c, false, false, this.d);
-                break;
-            case 1:
-                zm3 zm3Var = (zm3) obj2;
-                Activity activity = (Activity) obj;
-                if (zm3Var.getParentActivity() != null) {
-                    byte b2 = 0;
-                    zm3Var.y2 = false;
-                    boolean z2 = this.c;
-                    boolean z3 = this.d;
-                    if (z || z2 || z3) {
-                        zm3Var.E0 = true;
-                        if (!z || !ix7.A0(activity)) {
-                            if (!z2 || !zm3Var.Z1 || !zm3Var.getUserConfig().Y || !activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
-                                if (!z3 || !activity.shouldShowRequestPermissionRationale("android.permission.WRITE_EXTERNAL_STORAGE")) {
-                                    zm3Var.J2(true);
-                                    break;
-                                } else if (activity instanceof ti0) {
-                                    ze x = ((ti0) activity).x(R.raw.permission_request_folder, ki6.M0(2131746864, null));
-                                    zm3Var.Y1 = x;
-                                    zm3Var.showDialog(x);
-                                    break;
-                                }
-                            } else {
-                                ze zeVar = qk.v(activity, new ak3(zm3Var, b2)).a;
-                                zm3Var.Y1 = zeVar;
-                                zm3Var.showDialog(zeVar);
-                                break;
-                            }
-                        } else {
-                            nuh.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new z72(new av1(zm3Var, activity, (byte) 16), (byte) 3));
-                            break;
+                jx2 jx2Var = (jx2) this.d;
+                HashMap hashMap = (HashMap) this.e;
+                SparseArray sparseArray = (SparseArray) this.j;
+                boolean[] zArr = (boolean[]) this.k;
+                HashMap hashMap2 = (HashMap) this.f;
+                gwd gwdVar = (gwd) this.l;
+                int i = this.c;
+                HashMap hashMap3 = (HashMap) this.g;
+                boolean z3 = this.b;
+                HashMap hashMap4 = (HashMap) this.h;
+                ArrayList arrayList = (ArrayList) this.m;
+                HashMap hashMap5 = (HashMap) this.i;
+                boolean z4 = true;
+                jx2Var.q0++;
+                if (tL_error == null) {
+                    if (z21.a) {
+                        ug4.b("contacts imported");
+                    }
+                    ead eadVar = (ead) tLObject;
+                    if (eadVar.retry_contacts.isEmpty()) {
+                        z2 = true;
+                        z = false;
+                    } else {
+                        int i2 = 0;
+                        while (i2 < eadVar.retry_contacts.size()) {
+                            hashMap.remove(sparseArray.get((int) eadVar.retry_contacts.get(i2).longValue()));
+                            i2++;
+                            z4 = z4;
+                        }
+                        z2 = z4;
+                        z = false;
+                        z = false;
+                        zArr[0] = z2;
+                        if (z21.a) {
+                            ug4.b("result has retry contacts");
                         }
                     }
+                    for (int i3 = z ? 1 : 0; i3 < eadVar.popular_invites.size(); i3++) {
+                        pmc pmcVar = eadVar.popular_invites.get(i3);
+                        gx2 gx2Var = (gx2) hashMap2.get(sparseArray.get((int) pmcVar.client_id));
+                        if (gx2Var != null) {
+                            gx2Var.l = pmcVar.importers;
+                        }
+                    }
+                    boolean z5 = z2;
+                    jx2Var.getMessagesStorage().s1(eadVar.users, null, z5, z5);
+                    ArrayList arrayList2 = new ArrayList();
+                    int i4 = z ? 1 : 0;
+                    while (i4 < eadVar.imported.size()) {
+                        zzb zzbVar = new zzb();
+                        zzbVar.user_id = eadVar.imported.get(i4).user_id;
+                        arrayList2.add(zzbVar);
+                        i4++;
+                        jx2Var = jx2Var;
+                    }
+                    nm.h3(new yw2(jx2Var, eadVar.users, 2, arrayList2, (byte) 0));
+                } else {
+                    boolean z6 = false;
+                    int i5 = 0;
+                    while (i5 < gwdVar.contacts.size()) {
+                        hashMap.remove(sparseArray.get((int) gwdVar.contacts.get(i5).client_id));
+                        i5++;
+                        z6 = z6;
+                    }
+                    z = z6;
+                    zArr[z ? 1 : 0] = true;
+                    if (z21.a) {
+                        y69.r(tL_error.text, new StringBuilder("import contacts error "));
+                    }
+                }
+                if (jx2Var.q0 == i) {
+                    if (!hashMap.isEmpty()) {
+                        boolean z7 = z;
+                        jx2Var.getMessagesStorage().f1(hashMap, z7, z7);
+                    }
+                    Utilities.d.b(new ay6(jx2Var, hashMap3, hashMap2, z3, hashMap4, arrayList, hashMap5, zArr));
+                    break;
                 }
                 break;
             default:
-                c cVar = (c) obj2;
-                w7f w7fVar = (w7f) obj;
-                c.V("getSecretPhrase: ready!");
-                b2d b2dVar = (b2d) cVar.e;
-                byte b3 = 2;
-                if (!cVar.c.f(b2dVar.public_key)) {
-                    if (!b2dVar.backup_enabled) {
-                        c.o("getSecretPhrase: no server backup!");
-                        w7fVar.a(null, "NO_LOCAL_BACKUP");
-                        break;
-                    } else {
-                        c.V("getSecretPhrase: exportSecretPhrase through password request");
-                        ba8.a(cVar.a, new tb((byte) 5), null, null, null, new mq0(cVar, w7fVar, b3), this.c, this.d, new h64((r45) null, !z ? null : new q95(cVar, w7fVar)));
-                        break;
-                    }
-                } else {
-                    c.V("getSecretPhrase: device has secured phrase, requesting");
-                    db5 db5Var = cVar.c;
-                    byte[] bArr = b2dVar.public_key;
-                    m62 m62Var = new m62(cVar, w7fVar, z, b3);
-                    if (bArr == null) {
-                        p = "";
-                    } else {
-                        db5Var.getClass();
-                        p = db5.p(bArr);
-                    }
-                    db5.i.execute(new kg2(db5Var, db5Var.l(), p, true, (d8f) m62Var));
-                    break;
-                }
+                LaunchActivity launchActivity = (LaunchActivity) this.d;
+                m66 m66Var = (m66) this.e;
+                boolean z8 = this.b;
+                Long l = (Long) this.f;
+                e21 e21Var = (e21) this.g;
+                Long l2 = (Long) this.h;
+                Integer num = (Integer) this.i;
+                Integer num2 = (Integer) this.j;
+                byte[] bArr = (byte[]) this.k;
+                e eVar = (e) this.l;
+                int i6 = this.c;
+                Bundle bundle = (Bundle) this.m;
+                String str = LaunchActivity.I1;
+                nm.h3(new i76(launchActivity, m66Var, tLObject, z8, l, e21Var, l2, num, num2, bArr, eVar, i6, bundle));
+                break;
         }
     }
 
-    public /* synthetic */ sw2(Object obj, Object obj2, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.f = obj2;
+    public /* synthetic */ sw2(LaunchActivity launchActivity, m66 m66Var, boolean z, Long l, e21 e21Var, Long l2, Integer num, Integer num2, byte[] bArr, e eVar, int i, Bundle bundle) {
+        this.d = launchActivity;
+        this.e = m66Var;
         this.b = z;
-        this.c = z2;
-        this.d = z3;
+        this.f = l;
+        this.g = e21Var;
+        this.h = l2;
+        this.i = num;
+        this.j = num2;
+        this.k = bArr;
+        this.l = eVar;
+        this.c = i;
+        this.m = bundle;
     }
 }

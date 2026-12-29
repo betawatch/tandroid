@@ -1,60 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.os.Build;
-import android.view.Surface;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class on8 extends Surface {
-    public static int d;
-    public static boolean e;
-    public final boolean a;
-    public final nn8 b;
-    public boolean c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class on8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qn8 b;
 
-    public on8(nn8 nn8Var, SurfaceTexture surfaceTexture, boolean z) {
-        super(surfaceTexture);
-        this.b = nn8Var;
-        this.a = z;
+    public /* synthetic */ on8(qn8 qn8Var, byte b) {
+        this.a = b;
+        this.b = qn8Var;
     }
 
-    public static int a(Context context) {
-        try {
-            int i = Build.VERSION.SDK_INT;
-            if ((i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) ? false : ncg.t("EGL_EXT_protected_content")) {
-                return ncg.t("EGL_KHR_surfaceless_context") ? 1 : 2;
-            }
-            return 0;
-        } catch (o55 e2) {
-            cdg.d("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
-            return 0;
-        }
-    }
-
-    public static synchronized boolean b(Context context) {
-        boolean z;
-        synchronized (on8.class) {
-            if (!e) {
-                d = a(context);
-                e = true;
-            }
-            z = d != 0;
-        }
-        return z;
-    }
-
-    @Override // android.view.Surface
-    public final void release() {
-        super.release();
-        synchronized (this.b) {
-            if (!this.c) {
-                nn8 nn8Var = this.b;
-                nn8Var.b.getClass();
-                nn8Var.b.sendEmptyMessage(2);
-                this.c = true;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qn8 qn8Var = this.b;
+        switch (b) {
+            case 0:
+                pm8 pm8Var = qn8Var.a;
+                RadialProgressView radialProgressView = pm8Var.n;
+                a8 a8Var = pm8Var.r;
+                radialProgressView.setVisibility(4);
+                if (pm8Var.J) {
+                    pm8Var.J = false;
+                    pm8Var.setPlaybackSpeed(pm8Var.I);
+                }
+                a8Var.setEnabled(true);
+                a8Var.setAlpha(1.0f);
+                PhotoViewer photoViewer = pm8Var.b;
+                if (photoViewer != null) {
+                    photoViewer.t();
+                    break;
+                }
+                break;
+            default:
+                qn8Var.a.h.setVisibility(4);
+                break;
         }
     }
 }

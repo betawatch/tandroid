@@ -1,18 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ycg {
-    public static final lv2 a = new lv2("COMPLETING_ALREADY", (byte) 3);
-    public static final lv2 b = new lv2("COMPLETING_WAITING_CHILDREN", (byte) 3);
-    public static final lv2 c = new lv2("COMPLETING_RETRY", (byte) 3);
-    public static final lv2 d = new lv2("TOO_LATE_TO_CANCEL", (byte) 3);
-    public static final lv2 e = new lv2("SEALED", (byte) 3);
-    public static final v54 f = new v54(false);
-    public static final v54 g = new v54(true);
+public final class ycg {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public static final Object a(Object obj) {
-        yv5 yv5Var = obj instanceof yv5 ? (yv5) obj : null;
-        return yv5Var != null ? yv5Var.a : obj;
+    public ycg(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
+    }
+
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(zt6.q(String.valueOf(obj), "=", String.valueOf(this.c), mob.n("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

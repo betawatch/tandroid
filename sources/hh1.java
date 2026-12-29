@@ -1,308 +1,116 @@
 // default package
 
-import android.content.Context;
+import android.animation.AnimatorSet;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class hh1 extends of9 {
-    public final Context c;
-    public int d;
-    public int e;
-    public int f;
-    public int h;
-    public final /* synthetic */ jh1 n;
+public final class hh1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public hh1(jh1 jh1Var, Context context) {
-        this.n = jh1Var;
-        this.c = context;
-        C(true);
+    public /* synthetic */ hh1(Object obj, View view, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = view;
+        this.c = obj2;
     }
 
-    public final void D(boolean z) {
-        this.d = 0;
-        jh1 jh1Var = this.n;
-        ArrayList arrayList = jh1Var.t0;
-        if (arrayList.isEmpty()) {
-            this.e = -1;
-            this.f = -1;
-            this.h = -1;
-            return;
-        }
-        if (jh1Var.v0) {
-            this.e = -1;
-        } else {
-            int i = this.d;
-            this.d = i + 1;
-            this.e = i;
-        }
-        int i2 = this.d;
-        this.f = i2;
-        int size = arrayList.size() + i2;
-        this.d = size;
-        this.h = size;
-    }
-
-    @Override // of9
-    public final int b() {
-        return this.d;
-    }
-
-    @Override // of9
-    public final long c(int i) {
-        if (i < this.f || i >= this.h) {
-            return i == this.e ? 2L : 5L;
-        }
-        ArrayList arrayList = this.n.t0;
-        return ((xa7) arrayList.get((arrayList.size() - (i - this.f)) - 1)).m1;
-    }
-
-    @Override // of9
-    public final int d(int i) {
-        if (i < this.f || i >= this.h) {
-            ub2 ub2Var = ub2.a;
-            return 4;
-        }
-        return ub2.c((xa7) this.n.t0.get((r0.size() - (i - this.f)) - 1)).ordinal();
-    }
-
-    @Override // of9
-    public final void f() {
-        D(true);
-        try {
-            super.f();
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // of9
-    public final void g(int i) {
-        D(false);
-        try {
-            super.g(i);
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // of9
-    public final void j(int i, int i2) {
-        D(false);
-        try {
-            super.j(i, i2);
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // of9
-    public final void m(int i, int i2) {
-        D(false);
-        try {
-            super.m(i, i2);
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // of9
-    public final void p(int i, int i2) {
-        D(false);
-        try {
-            super.p(i, i2);
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // of9
-    public final void q(int i, int i2) {
-        D(false);
-        try {
-            super.q(i, i2);
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x00bc, code lost:
-    
-        if (r12 != r7) goto L38;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00c9  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0139  */
-    @Override // of9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(kg9 kg9Var, int i) {
-        od2 od2Var;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        long j;
-        long j2;
-        int i2;
-        int i3;
-        long j3;
-        long j4;
-        int i4;
-        int i5;
-        View view = kg9Var.a;
-        jh1 jh1Var = this.n;
-        ArrayList arrayList = jh1Var.t0;
-        if (i == this.e) {
-            ((rc2) view).setProgressVisible(true);
-            return;
-        }
-        if (i < this.f || i >= this.h) {
-            return;
-        }
-        xa7 xa7Var = (xa7) arrayList.get((arrayList.size() - (i - this.f)) - 1);
-        if (!(view instanceof od2)) {
-            if (view instanceof om1) {
-                om1 om1Var = (om1) view;
-                om1Var.setMessageObject(xa7Var);
-                om1Var.setAlpha(1.0f);
-                return;
-            }
-            return;
-        }
-        od2 od2Var2 = (od2) view;
-        od2Var2.l6 = true;
-        int i6 = i + 1;
-        int d = d(i6);
-        int d2 = d(i - 1);
-        if (!(xa7Var.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && d == kg9Var.f) {
-            xa7 xa7Var2 = (xa7) arrayList.get((arrayList.size() - (i6 - this.f)) - 1);
-            z = xa7Var2.b4() == xa7Var.b4() && xa7Var2.d1() == xa7Var.d1() && Math.abs(xa7Var2.k.date - xa7Var.k.date) <= 300;
-            if (z) {
-                TLRPC.TL_forumTopic tL_forumTopic = xa7Var.j1;
-                if (tL_forumTopic == null) {
-                    i5 = ((e) jh1Var).currentAccount;
-                    j3 = xa7.j2(i5, xa7Var.k, true, false);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.c;
+        View view = this.b;
+        Object obj2 = this.d;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                view.getViewTreeObserver().removeOnPreDrawListener(this);
+                kh1 kh1Var = ((ih1) obj2).n;
+                int measuredHeight = kh1Var.w.getMeasuredHeight();
+                int top = view.getTop();
+                view.getBottom();
+                int i = top < 0 ? -top : 0;
+                int measuredHeight2 = view.getMeasuredHeight();
+                if (measuredHeight2 > measuredHeight) {
+                    measuredHeight2 = i + measuredHeight;
+                }
+                View view2 = ((ci9) obj).a;
+                if (!(view2 instanceof pd2)) {
+                    if (view2 instanceof pm1) {
+                        aVar = ((e) kh1Var).actionBar;
+                        if (aVar != null && kh1Var.b0 != null) {
+                            float y = view.getY();
+                            aVar2 = ((e) kh1Var).actionBar;
+                            ((pm1) view).h0((y + aVar2.getMeasuredHeight()) - kh1Var.b0.getBackgroundTranslationY(), kh1Var.b0.getBackgroundSizeY());
+                            break;
+                        }
+                    }
                 } else {
-                    j3 = tL_forumTopic.id;
+                    int i2 = measuredHeight2 - i;
+                    int heightWithKeyboard = (kh1Var.b0.getHeightWithKeyboard() - nm.M(48.0f)) - kh1Var.w.getTop();
+                    float y2 = view.getY();
+                    aVar3 = ((e) kh1Var).actionBar;
+                    ((pd2) view).X3(i, i2, heightWithKeyboard, 0.0f, (y2 + aVar3.getMeasuredHeight()) - kh1Var.b0.getBackgroundTranslationY(), kh1Var.b0.getMeasuredWidth(), kh1Var.b0.getBackgroundSizeY(), 0, 0, 0);
+                    break;
                 }
-                TLRPC.TL_forumTopic tL_forumTopic2 = xa7Var2.j1;
-                if (tL_forumTopic2 == null) {
-                    i4 = ((e) jh1Var).currentAccount;
-                    od2Var = od2Var2;
-                    j4 = xa7.j2(i4, xa7Var2.k, true, false);
-                } else {
-                    od2Var = od2Var2;
-                    j4 = tL_forumTopic2.id;
+                break;
+            default:
+                final w22 w22Var = (w22) obj2;
+                w22Var.d.getViewTreeObserver().removeOnPreDrawListener(this);
+                k22 k22Var = (k22) view;
+                if (w22Var.L1 == k22Var) {
+                    rs0 rs0Var = (rs0) obj;
+                    o52 o52Var = w22Var.l2;
+                    AnimatorSet animatorSet = w22Var.s2;
+                    if (animatorSet != null) {
+                        w22Var.s2 = null;
+                        animatorSet.cancel();
+                    }
+                    int currentItemTop = k22Var.getCurrentItemTop();
+                    if (currentItemTop == Integer.MAX_VALUE) {
+                        z = o52Var.f;
+                    } else if (y69.f(13.0f, w22Var.q0(), currentItemTop) <= k22Var.getButtonsHideOffset()) {
+                        z = true;
+                    }
+                    final float f = o52Var.d;
+                    final float f2 = z ? 1.0f : 0.0f;
+                    sza szaVar = new sza(new pp4(0.0f));
+                    szaVar.b(new gw3() { // from class: l12
+                        @Override // gw3
+                        public final void a(sza szaVar2, float f3, float f4) {
+                            float f5 = f3 / 500.0f;
+                            w22 w22Var2 = w22.this;
+                            e22 e22Var = w22Var2.m1;
+                            k22 k22Var2 = w22Var2.K1;
+                            Float valueOf = Float.valueOf(f5);
+                            e22Var.getClass();
+                            e22Var.a(k22Var2, valueOf);
+                            w22Var2.l2.b(nm.V1(f, f2, f5));
+                            w22Var2.q1(w22Var2.K1, 0);
+                            w22Var2.q1(w22Var2.L1, 0);
+                        }
+                    });
+                    szaVar.a(new r31(w22Var, rs0Var, b2));
+                    tza tzaVar = new tza(500.0f);
+                    szaVar.m = tzaVar;
+                    tzaVar.a(1.0f);
+                    szaVar.m.b(1000.0f);
+                    szaVar.h();
+                    w22Var.C2 = szaVar;
+                    break;
                 }
-            } else {
-                od2Var = od2Var2;
-            }
-            if (d2 != kg9Var.f) {
-                xa7 xa7Var3 = (xa7) arrayList.get(arrayList.size() - (i - this.f));
-                boolean z4 = !(xa7Var3.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && xa7Var3.b4() == xa7Var.b4() && xa7Var3.d1() == xa7Var.d1() && Math.abs(xa7Var3.k.date - xa7Var.k.date) <= 300;
-                if (z4) {
-                    TLRPC.TL_forumTopic tL_forumTopic3 = xa7Var.j1;
-                    if (tL_forumTopic3 == null) {
-                        i3 = ((e) jh1Var).currentAccount;
-                        z3 = true;
-                        j = xa7.j2(i3, xa7Var.k, true, false);
-                    } else {
-                        z3 = true;
-                        j = tL_forumTopic3.id;
-                    }
-                    TLRPC.TL_forumTopic tL_forumTopic4 = xa7Var3.j1;
-                    if (tL_forumTopic4 == null) {
-                        i2 = ((e) jh1Var).currentAccount;
-                        j2 = xa7.j2(i2, xa7Var3.k, z3, false);
-                    } else {
-                        j2 = tL_forumTopic4.id;
-                    }
-                    if (j != j2) {
-                        z4 = false;
-                    }
-                }
-                z2 = z4;
-            } else {
-                z2 = false;
-            }
-            od2 od2Var3 = od2Var;
-            od2Var3.M3(xa7Var, null, z, z2, false);
-            od2Var3.setHighlighted(false);
-            od2Var3.I3(jh1Var.A0);
+                break;
         }
-        od2Var = od2Var2;
-        z = false;
-        if (d2 != kg9Var.f) {
-        }
-        od2 od2Var32 = od2Var;
-        od2Var32.M3(xa7Var, null, z, z2, false);
-        od2Var32.setHighlighted(false);
-        od2Var32.I3(jh1Var.A0);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v13, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r6v7, types: [om1] */
-    /* JADX WARN: Type inference failed for: r7v2, types: [wd2] */
-    @Override // of9
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        wie wieVar;
-        ViewGroup viewGroup2;
-        int i2;
-        ViewGroup od2Var;
-        jh1 jh1Var = this.n;
-        ArrayList arrayList = jh1Var.h;
-        ub2 ub2Var = ub2.P[i];
-        ub2 ub2Var2 = ub2.a;
-        Context context = this.c;
-        if (ub2Var == ub2Var2) {
-            if (arrayList.isEmpty()) {
-                i2 = ((e) jh1Var).currentAccount;
-                od2Var = new od2(context, i2);
-            } else {
-                ?? r6 = (View) arrayList.get(0);
-                arrayList.remove(0);
-                od2Var = r6;
-            }
-            od2 od2Var2 = (od2) od2Var;
-            od2Var2.setDelegate(new dh1(this));
-            od2Var2.setAllowAssistant(true);
-            viewGroup2 = od2Var;
-        } else if (ub2Var.b()) {
-            ?? z = om1.z(context, ub2Var, false, null);
-            z.setAlwaysVisibleToUser(true);
-            z.setDelegate(new fh1(this));
-            viewGroup2 = z;
-        } else if (ub2Var == ub2.c) {
-            viewGroup2 = new ug2(context, null);
-        } else if (ub2Var == ub2.s) {
-            wieVar = ((e) jh1Var).resourceProvider;
-            ?? wd2Var = new wd2(context, wieVar);
-            wd2Var.setDelegate(new u6g(this));
-            viewGroup2 = wd2Var;
-        } else {
-            viewGroup2 = new rc2(context, null);
-        }
-        return ss6.i(viewGroup2, viewGroup2, -1, -2);
-    }
-
-    @Override // of9
-    public final void y(kg9 kg9Var) {
-        View view = kg9Var.a;
-        byte b = 0;
-        if ((view instanceof od2) || (view instanceof om1)) {
-            view.getViewTreeObserver().addOnPreDrawListener(new gh1(this, view, kg9Var, b));
-        }
-        if (view instanceof od2) {
-            od2 od2Var = (od2) view;
-            od2Var.getMessageObject();
-            od2Var.setBackgroundDrawable(null);
-            od2Var.A3(true, false);
-            od2Var.setHighlighted(false);
-        }
+        return true;
     }
 }

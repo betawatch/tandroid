@@ -6,7 +6,7 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class gz extends MediaCodec.Callback {
     public final HandlerThread b;
@@ -18,7 +18,7 @@ public final class gz extends MediaCodec.Callback {
     public long l;
     public boolean m;
     public IllegalStateException n;
-    public ae3 o;
+    public be3 o;
     public final Object a = new Object();
     public final cp d = new cp((byte) 1);
     public final cp e = new cp((byte) 1);
@@ -83,19 +83,19 @@ public final class gz extends MediaCodec.Callback {
 
     @Override // android.media.MediaCodec.Callback
     public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
-        ia4 ia4Var;
+        ja4 ja4Var;
         synchronized (this.a) {
             this.d.a(i);
-            ae3 ae3Var = this.o;
-            if (ae3Var != null && (ia4Var = ((lt6) ae3Var.b).b0) != null) {
-                ia4Var.a();
+            be3 be3Var = this.o;
+            if (be3Var != null && (ja4Var = ((su6) be3Var.b).b0) != null) {
+                ja4Var.a();
             }
         }
     }
 
     @Override // android.media.MediaCodec.Callback
     public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
-        ia4 ia4Var;
+        ja4 ja4Var;
         synchronized (this.a) {
             MediaFormat mediaFormat = this.i;
             if (mediaFormat != null) {
@@ -105,9 +105,9 @@ public final class gz extends MediaCodec.Callback {
             }
             this.e.a(i);
             this.f.add(bufferInfo);
-            ae3 ae3Var = this.o;
-            if (ae3Var != null && (ia4Var = ((lt6) ae3Var.b).b0) != null) {
-                ia4Var.a();
+            be3 be3Var = this.o;
+            if (be3Var != null && (ja4Var = ((su6) be3Var.b).b0) != null) {
+                ja4Var.a();
             }
         }
     }

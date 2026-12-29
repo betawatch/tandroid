@@ -1,46 +1,31 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class lbe extends TLMethod {
-    public NativeByteBuffer bytes;
-    public long file_id;
-    public int file_part;
-    public int file_total_parts;
+    public g6c file;
+    public u8c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void freeResources() {
-        NativeByteBuffer nativeByteBuffer;
-        if (this.disableFree || (nativeByteBuffer = this.bytes) == null) {
-            return;
-        }
-        nativeByteBuffer.reuse();
-        this.bytes = null;
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "upload.saveBigFilePart";
+        return "phone.saveCallLog";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-562337987);
-        outputSerializedData.writeInt64(this.file_id);
-        outputSerializedData.writeInt32(this.file_part);
-        outputSerializedData.writeInt32(this.file_total_parts);
-        outputSerializedData.writeByteBuffer(this.bytes);
+        outputSerializedData.writeInt32(1092913030);
+        this.peer.serializeToStream(outputSerializedData);
+        this.file.serializeToStream(outputSerializedData);
     }
 }

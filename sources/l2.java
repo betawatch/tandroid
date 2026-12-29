@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class l2 extends tng {
+public final class l2 extends irg {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;
@@ -19,7 +19,7 @@ public final class l2 extends tng {
         this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // tng
+    @Override // irg
     public final boolean a(t2 t2Var, k2 k2Var, k2 k2Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -31,7 +31,7 @@ public final class l2 extends tng {
         return false;
     }
 
-    @Override // tng
+    @Override // irg
     public final boolean b(t2 t2Var, Object obj, Object obj2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -43,7 +43,7 @@ public final class l2 extends tng {
         return false;
     }
 
-    @Override // tng
+    @Override // irg
     public final boolean c(t2 t2Var, s2 s2Var, s2 s2Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -55,22 +55,22 @@ public final class l2 extends tng {
         return false;
     }
 
-    @Override // tng
+    @Override // irg
     public final k2 d(t2 t2Var) {
         return (k2) this.d.getAndSet(t2Var, k2.d);
     }
 
-    @Override // tng
+    @Override // irg
     public final s2 e(t2 t2Var) {
         return (s2) this.c.getAndSet(t2Var, s2.c);
     }
 
-    @Override // tng
+    @Override // irg
     public final void f(s2 s2Var, s2 s2Var2) {
         this.b.lazySet(s2Var, s2Var2);
     }
 
-    @Override // tng
+    @Override // irg
     public final void g(s2 s2Var, Thread thread) {
         this.a.lazySet(s2Var, thread);
     }

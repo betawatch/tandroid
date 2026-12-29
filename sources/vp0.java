@@ -3,7 +3,7 @@
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vp0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,16 +23,16 @@ public final /* synthetic */ class vp0 implements Runnable {
         long j = this.c;
         switch (b) {
             case 0:
-                u41.b0(yv1Var).I(R.raw.stars_topup, ki6.M0(2131744545, null), nm.X2(ki6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
+                v41.b0(yv1Var).I(R.raw.stars_topup, fj6.M0(2131744512, null), nm.X2(fj6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
                 break;
             case 1:
-                yv1Var.getMessagesController().j3(0, j, true);
+                yv1Var.getMessagesController().h3(0, j, true);
                 break;
             case 2:
                 yv1Var.j6.put(j, 0);
-                nwe nweVar = yv1Var.k2;
-                if (nweVar != null) {
-                    nweVar.setAllTopicsHidden(false);
+                rze rzeVar = yv1Var.k2;
+                if (rzeVar != null) {
+                    rzeVar.setAllTopicsHidden(false);
                 }
                 if (j == yv1Var.w4) {
                     yv1Var.H0.J(false);
@@ -41,7 +41,7 @@ public final /* synthetic */ class vp0 implements Runnable {
                 break;
             case 3:
                 yv1 yv1Var2 = this.b;
-                n41 v = u41.v(yv1Var2.getParentActivity(), yv1Var2, null, 1, this.c, 1, yv1Var2.getThemedColor(aje.oj), yv1Var2.getThemedColor(aje.qj), 5000, true, null);
+                o41 v = v41.v(yv1Var2.getParentActivity(), yv1Var2, null, 1, this.c, 1, yv1Var2.getThemedColor(yle.oj), yv1Var2.getThemedColor(yle.qj), 5000, true, null);
                 v.k = true;
                 v.k(true);
                 break;
@@ -55,7 +55,7 @@ public final /* synthetic */ class vp0 implements Runnable {
                 yv1Var.r9(j);
                 break;
             default:
-                yv1Var.presentFragment(new ProfileActivity(ss6.k(j, "user_id"), null));
+                yv1Var.presentFragment(new ProfileActivity(zt6.k(j, "user_id"), null));
                 break;
         }
     }

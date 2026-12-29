@@ -1,40 +1,54 @@
 // default package
 
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ykg implements ssg {
-    public static final ykg b = new ykg(0);
-    public final /* synthetic */ byte a;
+public final class ykg extends elg {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ elg e;
 
-    public /* synthetic */ ykg(byte b2) {
-        this.a = b2;
+    public ykg(elg elgVar, int i, int i2) {
+        this.e = elgVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // ssg
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return blg.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    @Override // mkg
+    public final int g() {
+        return this.e.h() + this.c + this.d;
     }
 
-    @Override // ssg
-    public final jwg zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!blg.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
-                }
-                try {
-                    return (jwg) blg.d(cls.asSubclass(blg.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        l7i.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override // mkg
+    public final int h() {
+        return this.e.h() + this.c;
+    }
+
+    @Override // mkg
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // mkg
+    public final Object[] m() {
+        return this.e.m();
+    }
+
+    @Override // elg, java.util.List
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final elg subList(int i, int i2) {
+        l7i.c(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

@@ -1,40 +1,30 @@
 // default package
 
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLEnum;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum jkc implements TLEnum {
-    a(-1534675103),
-    b(1124062251),
-    c(536913176),
-    d(1343122938),
-    e(1777096355),
-    f(399722706),
-    h(1030105979),
-    n(-778378131),
-    r(961092808),
-    s(-1777000467),
-    w(-8759525),
-    x(749010424),
-    y(-1137792208),
-    H(110621716);
+public final class jkc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public ArrayList<ikc> cells = new ArrayList<>();
 
-    private final int constructor;
-
-    jkc(int i) {
-        this.constructor = i;
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "pageTableRow";
     }
 
-    @Override // org.telegram.tgnet.TLEnum
-    public final /* synthetic */ boolean is(TLObject tLObject) {
-        return emb.d(this, tLObject);
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.cells = Vector.deserialize(inputSerializedData, new xrb((byte) 20), z);
     }
 
-    @Override // org.telegram.tgnet.TLEnum
+    @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(this.constructor);
+        outputSerializedData.writeInt32(-524237339);
+        Vector.serialize(outputSerializedData, this.cells);
     }
 }

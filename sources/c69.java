@@ -1,93 +1,45 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class c69 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d69 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class c69 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
 
-    public /* synthetic */ c69(d69 d69Var, byte b) {
-        this.a = b;
-        this.b = d69Var;
+    public c69(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        d69 d69Var = this.b;
-        switch (b) {
-            case 0:
-                d69Var.h0(true);
-                break;
-            case 1:
-                if (!d69Var.O) {
-                    EditTextBoldCursor editTextBoldCursor = d69Var.a[1];
-                    int selectionStart = editTextBoldCursor.getSelectionStart();
-                    String obj = editTextBoldCursor.getText().toString();
-                    StringBuilder sb = new StringBuilder(obj.length());
-                    int i = 0;
-                    while (i < obj.length()) {
-                        int i2 = i + 1;
-                        String substring = obj.substring(i, i2);
-                        if ("0123456789".contains(substring)) {
-                            sb.append(substring);
-                        }
-                        i = i2;
-                    }
-                    d69Var.O = true;
-                    int intValue = Utilities.A(sb.toString()).intValue();
-                    if (intValue < 0 || intValue > 65535 || !obj.equals(sb.toString())) {
-                        if (intValue < 0) {
-                            editTextBoldCursor.setText("0");
-                        } else if (intValue > 65535) {
-                            editTextBoldCursor.setText("65535");
-                        } else {
-                            editTextBoldCursor.setText(sb.toString());
-                        }
-                    } else if (selectionStart >= 0) {
-                        editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-                    }
-                    d69Var.O = false;
-                    d69Var.h0(true);
-                    break;
-                }
-                break;
-            default:
-                d69Var.h0(true);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof c69)) {
+            return false;
+        }
+        c69 c69Var = (c69) obj;
+        return Objects.equals(this.a, c69Var.a) && Objects.equals(this.b, c69Var.b) && Objects.equals(this.c, c69Var.c) && Objects.equals(this.d, c69Var.d) && Objects.equals(this.e, c69Var.e);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.b;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.d;
+        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
+        String str5 = this.e;
+        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
     }
 }

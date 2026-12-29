@@ -1,151 +1,154 @@
 // default package
 
-import android.view.View;
-import java.util.HashSet;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t6f implements ze9, bf9 {
-    public final /* synthetic */ u6f a;
+public final class t6f extends xbb {
+    public final int a = t9f.w0;
+    public boolean b = false;
+    public final float[] c = new float[3];
+    public final float[] d = {0.0f, 150.0f, 300.0f};
+    public final float[] e = {0.0f, 0.0f, 0.0f};
+    public long f = 0;
+    public boolean g = false;
+    public final DecelerateInterpolator h = new DecelerateInterpolator();
+    public boolean i;
+    public final Paint j;
 
-    public /* synthetic */ t6f(u6f u6fVar) {
-        this.a = u6fVar;
-    }
-
-    @Override // ze9
-    public final void e(float f, float f2, int i, View view) {
-        long j;
-        u6f u6fVar = this.a;
-        ys0 ys0Var = u6fVar.X1;
-        zo7 zo7Var = u6fVar.T1;
-        HashSet hashSet = u6fVar.a2;
-        if (view instanceof tfe) {
-            ae5 ae5Var = u6fVar.q2;
-            if (ae5Var != null) {
-                ae5Var.run();
-                u6fVar.dismiss();
-                return;
-            }
-            return;
-        }
-        if (view instanceof hba) {
-            hba hbaVar = (hba) view;
-            qzc user = hbaVar.getUser();
-            tub chat = hbaVar.getChat();
-            if (user != null) {
-                j = user.id;
-            } else if (chat == null) {
-                return;
-            } else {
-                j = -chat.id;
-            }
-            boolean z = false;
-            byte b = 1;
-            if (hashSet.isEmpty()) {
-                hashSet.add(Long.valueOf(j));
-                w7f w7fVar = u6fVar.s2;
-                if (w7fVar != null) {
-                    ji2 ji2Var = u6fVar.W1;
-                    if (ji2Var != null && ji2Var.a.q) {
-                        z = true;
-                    }
-                    w7fVar.a(Boolean.valueOf(z), hashSet);
-                    u6fVar.s2 = null;
-                }
-                u6fVar.dismiss();
-                return;
-            }
-            boolean z2 = !hashSet.isEmpty();
-            if (hashSet.contains(Long.valueOf(j))) {
-                hashSet.remove(Long.valueOf(j));
-            } else {
-                hashSet.add(Long.valueOf(j));
-                u6fVar.g2.put(Long.valueOf(j), user);
-            }
-            if (hashSet.size() == u6fVar.X0() + 1) {
-                hashSet.remove(Long.valueOf(j));
-                u6fVar.Z0();
-                return;
-            }
-            boolean isEmpty = hashSet.isEmpty();
-            boolean z3 = !isEmpty;
-            if (z2 != z3) {
-                ys0Var.setVisibility(0);
-                ys0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? nm.M(12.0f) : 0.0f).setInterpolator(h63.h).setDuration(320L).withEndAction(isEmpty ? new o6f(u6fVar, b) : null).start();
-                oaa oaaVar = u6fVar.i2;
-                boolean z4 = !z3;
-                if (oaaVar.H != z4) {
-                    oaaVar.H = z4;
-                    nm.e0(oaaVar.f, new maa(z4));
-                }
-            }
-            u6fVar.U0();
-            zo7Var.b(true, hashSet, new o6f(u6fVar, (byte) 2), null);
-            u6fVar.c1(true, true);
-            u6fVar.V0();
+    public t6f(boolean z) {
+        if (z) {
+            this.j = new Paint(1);
         }
     }
 
-    @Override // ze9
-    public final boolean z(View view) {
-        return false;
-    }
-
-    public /* synthetic */ t6f(u6f u6fVar, w73 w73Var, int i) {
-        this.a = u6fVar;
-    }
-
-    @Override // bf9
-    public final void j() {
-    }
-
-    @Override // bf9
-    public final void p(float f) {
-    }
-
-    @Override // ze9
-    public final void r(View view, float f, float f2) {
-    }
-
-    @Override // bf9
-    public final boolean e(float f, float f2, int i, View view) {
-        u6f u6fVar = this.a;
-        ys0 ys0Var = u6fVar.X1;
-        HashSet hashSet = u6fVar.a2;
-        if (!(view instanceof hba)) {
-            return false;
+    @Override // xbb
+    public final void b(int i) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColor(i);
         }
-        hba hbaVar = (hba) view;
-        qzc user = hbaVar.getUser();
-        long j = user != null ? user.id : -hbaVar.getChat().id;
-        boolean z = !hashSet.isEmpty();
-        if (hashSet.contains(Long.valueOf(j))) {
-            hashSet.remove(Long.valueOf(j));
+    }
+
+    @Override // xbb
+    public final void c(boolean z) {
+        this.b = z;
+    }
+
+    @Override // xbb
+    public final void d() {
+        this.f = System.currentTimeMillis();
+        this.g = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M;
+        int i;
+        int i2 = getBounds().left;
+        if (this.b) {
+            M = nm.M(8.5f);
+            i = getBounds().top;
         } else {
-            hashSet.add(Long.valueOf(j));
-            u6fVar.g2.put(Long.valueOf(j), user);
+            M = nm.M(9.3f);
+            i = getBounds().top;
         }
-        if (hashSet.size() == u6fVar.X0() + 1) {
-            hashSet.remove(Long.valueOf(j));
-            u6fVar.Z0();
-            return true;
+        int i3 = M + i;
+        Paint paint = this.j;
+        if (paint == null) {
+            paint = yle.a2;
+            paint.setAlpha(ex7.d4);
         }
-        boolean isEmpty = hashSet.isEmpty();
-        boolean z2 = !isEmpty;
-        if (z != z2) {
-            ys0Var.setVisibility(0);
-            ys0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? nm.M(12.0f) : 0.0f).setInterpolator(h63.h).setDuration(320L).withEndAction(isEmpty ? new o6f(u6fVar, (byte) 6) : null).start();
-            oaa oaaVar = u6fVar.i2;
-            boolean z3 = !z2;
-            if (oaaVar.H != z3) {
-                oaaVar.H = z3;
-                nm.e0(oaaVar.f, new maa(z3));
+        float M2 = nm.M(3.0f) + i2;
+        float f = i3;
+        float[] fArr = this.c;
+        canvas.drawCircle(M2, f, fArr[0] * nm.p, paint);
+        canvas.drawCircle(nm.M(9.0f) + i2, f, fArr[1] * nm.p, paint);
+        canvas.drawCircle(nm.M(15.0f) + i2, f, fArr[2] * nm.p, paint);
+        f();
+    }
+
+    @Override // xbb
+    public final void e() {
+        for (int i = 0; i < 3; i++) {
+            this.e[i] = 0.0f;
+            this.c[i] = 1.33f;
+        }
+        float[] fArr = this.d;
+        fArr[0] = 0.0f;
+        fArr[1] = 150.0f;
+        fArr[2] = 300.0f;
+        this.g = false;
+    }
+
+    public final void f() {
+        if (this.g) {
+            if (ex7.f(this.a).g() && !this.i) {
+                nm.i3(new axe(this, (byte) 13), 100L);
+                return;
             }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.f;
+            this.f = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            for (int i = 0; i < 3; i++) {
+                float[] fArr = this.e;
+                float f = fArr[i] + j;
+                fArr[i] = f;
+                float[] fArr2 = this.d;
+                float f2 = f - fArr2[i];
+                float[] fArr3 = this.c;
+                if (f2 > 0.0f) {
+                    DecelerateInterpolator decelerateInterpolator = this.h;
+                    if (f2 <= 320.0f) {
+                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
+                    } else if (f2 <= 640.0f) {
+                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
+                    } else if (f2 >= 800.0f) {
+                        fArr[i] = 0.0f;
+                        fArr2[i] = 0.0f;
+                        fArr3[i] = 1.33f;
+                    } else {
+                        fArr3[i] = 1.33f;
+                    }
+                } else {
+                    fArr3[i] = 1.33f;
+                }
+            }
+            a();
         }
-        u6fVar.U0();
-        u6fVar.T1.b(true, hashSet, new o6f(u6fVar, (byte) 8), null);
-        u6fVar.c1(true, true);
-        u6fVar.V0();
-        return true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return nm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return nm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        Paint paint = this.j;
+        if (paint != null) {
+            paint.setColorFilter(colorFilter);
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 }

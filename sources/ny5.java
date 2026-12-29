@@ -1,15 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface ny5 {
-    Object a(na3 na3Var);
+public final class ny5 implements Parcelable {
+    public static final Parcelable.Creator<ny5> CREATOR = new y41((byte) 23);
+    public final IntentSender a;
+    public final Intent b;
+    public final int c;
+    public final int d;
 
-    Object b(uy2 uy2Var);
+    public ny5(IntentSender intentSender, Intent intent, int i, int i2) {
+        this.a = intentSender;
+        this.b = intent;
+        this.c = i;
+        this.d = i2;
+    }
 
-    Object c(ww4 ww4Var, uy2 uy2Var);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
 
-    er4 d();
-
-    Object e(kx4 kx4Var, uy2 uy2Var);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        parcel.writeParcelable(this.a, i);
+        parcel.writeParcelable(this.b, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d);
+    }
 }

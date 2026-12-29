@@ -1,70 +1,90 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.m;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pa8 implements RequestDelegate {
+public final class pa8 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m b;
+    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ mb8 d;
 
-    public /* synthetic */ pa8(m mVar, byte b) {
+    public /* synthetic */ pa8(mb8 mb8Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
         this.a = b;
-        this.b = mVar;
+        this.d = mb8Var;
+        this.b = editTextBoldCursor;
+        this.c = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
         byte b = this.a;
-        final byte b2 = 0;
-        final m mVar = this.b;
+        String str = this.c;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        mb8 mb8Var = this.d;
         switch (b) {
             case 0:
-                nm.h3(new Runnable() { // from class: wa8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        m mVar2 = mVar;
-                        switch (b3) {
-                            case 0:
-                                mVar2.y0(tLObject2);
-                                break;
-                            default:
-                                mVar2.A0(tLObject2);
-                                break;
-                        }
-                    }
-                });
+                mb8Var.X0(editTextBoldCursor, str, editable, false);
                 break;
             case 1:
-                nm.h3(new va8(mVar, tL_error, tLObject, b2));
-                break;
-            case 2:
-                nm.h3(new wu7(mVar, tL_error, (byte) 25));
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                int i = 0;
+                while (true) {
+                    if (i < editable.length()) {
+                        char charAt = editable.charAt(i);
+                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && !((charAt >= 'A' && charAt <= 'Z') || charAt == ' ' || charAt == '\'' || charAt == ',' || charAt == '.' || charAt == '&' || charAt == '-' || charAt == '/'))) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (z && !mb8Var.y0) {
+                    editTextBoldCursor.setErrorText(fj6.M0(2131746981, null));
+                    break;
+                } else {
+                    mb8Var.x0[intValue] = z;
+                    mb8Var.X0(editTextBoldCursor, str, editable, false);
+                    break;
+                }
                 break;
             default:
-                final byte b3 = 1;
-                nm.h3(new Runnable() { // from class: wa8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        m mVar2 = mVar;
-                        switch (b32) {
-                            case 0:
-                                mVar2.y0(tLObject2);
-                                break;
-                            default:
-                                mVar2.A0(tLObject2);
-                                break;
-                        }
-                    }
-                });
+                mb8Var.X0(editTextBoldCursor, str, editable, false);
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void e(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

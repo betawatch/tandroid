@@ -1,81 +1,62 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ek1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ yk1 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ zk1 b;
 
-    public /* synthetic */ ek1(yk1 yk1Var, int i, byte b) {
+    public /* synthetic */ ek1(zk1 zk1Var, byte b) {
         this.a = b;
-        this.b = yk1Var;
-        this.c = i;
+        this.b = zk1Var;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
-        long f;
         byte b = this.a;
-        int i = this.c;
-        yk1 yk1Var = this.b;
+        Object[] objArr = 0;
+        zk1 zk1Var = this.b;
         switch (b) {
             case 0:
-                e21.u(yk1Var.getContext(), ki6.M0(i, null));
+                f21.u(zk1Var.getContext(), fj6.M0(2131748005, null));
                 break;
             case 1:
-                ek1 ek1Var = yk1Var.i1;
-                wc wcVar = yk1Var.R0;
-                n41.e();
-                if (yk1Var.G0.amount < gj7.w1(i).r4.G2.f()) {
-                    yk1Var.P0 = true;
-                    f = yk1Var.G0.amount;
-                    yk1Var.Q0 = f;
-                } else {
-                    yk1Var.P0 = false;
-                    f = gj7.w1(i).r4.G2.f();
-                    yk1Var.Q0 = f;
+                f21.u(zk1Var.getContext(), fj6.M0(2131747971, null));
+                break;
+            case 2:
+                l8f l8fVar = zk1Var.a1;
+                if (l8fVar != null) {
+                    boolean z = zk1Var.i0;
+                    l8fVar.j3.O((zk1Var.U0 != -1) == zk1Var.d1.a());
+                    if (z && zk1Var.U0 != -1) {
+                        zk1Var.a();
+                        break;
+                    }
                 }
-                yk1Var.O0 = true;
-                wcVar.setText(Long.toString(f));
-                wcVar.setSelection(wcVar.getText().length());
-                yk1Var.O0 = false;
-                nm.r(ek1Var);
-                ek1Var.run();
+                break;
+            case 3:
+                zk1Var.n1 = zk1Var.m1;
+                break;
+            case 4:
+                zk1Var.b1.setVisibility(8);
+                break;
+            case 5:
+                zk1Var.M0.setLoading(false);
+                break;
+            case 6:
+                zk1Var.b1.setVisibility(8);
                 break;
             default:
-                ek1 ek1Var2 = yk1Var.i1;
-                int currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
-                nk1 nk1Var = yk1Var.J0;
-                nk1Var.setEnabled(yk1Var.Q0 > 0 || yk1Var.E0 > currentTime);
-                if (currentTime >= yk1Var.E0) {
-                    nk1Var.g(null, true);
-                    nk1Var.i(s7b.h1(false, yk1Var.P0 ? ki6.M0(2131748002, null) : ki6.H(' ', "MonetizationStarsWithdraw", (int) yk1Var.Q0), yk1Var.K0), true, true);
-                    break;
-                } else {
-                    nk1Var.i(ki6.M0(2131748001, null), true, true);
-                    if (yk1Var.h1 == null) {
-                        yk1Var.h1 = new SpannableStringBuilder("l");
-                        so2 so2Var = new so2(R.drawable.mini_switch_lock, 0);
-                        so2Var.n = 1;
-                        yk1Var.h1.setSpan(so2Var, 0, 1, 33);
-                    }
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) yk1Var.h1).append((CharSequence) ru0.F0(yk1Var.E0 - currentTime));
-                    nk1Var.g(spannableStringBuilder, true);
-                    n41 n41Var = yk1Var.S0;
-                    if (n41Var != null) {
-                        s31 s31Var = n41Var.e;
-                        if ((s31Var instanceof u31) && s31Var.isAttachedToWindow()) {
-                            g59.q(null, null, 2131752895, new Object[]{ru0.F0(yk1Var.E0 - currentTime)}, ((u31) yk1Var.S0.e).b);
-                        }
-                    }
-                    nm.r(ek1Var2);
-                    nm.i3(ek1Var2, 1000L);
+                int i = zk1Var.r0;
+                nm.r(zk1Var.v1);
+                if (zk1Var.m1 != zk1Var.n1) {
+                    eud eudVar = new eud();
+                    eudVar.channel = mk7.w1(i).j1(-zk1Var.s0);
+                    eudVar.restricted = zk1Var.m1;
+                    ConnectionsManager.getInstance(i).sendRequest(eudVar, new ik1(zk1Var, objArr == true ? 1 : 0));
                     break;
                 }
                 break;

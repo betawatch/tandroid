@@ -1,15 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ew4 {
-    public final long a;
-    public final boolean b;
-    public final int c;
+import android.graphics.Bitmap;
 
-    public ew4(int i, long j, boolean z) {
-        this.a = j;
-        this.b = z;
-        this.c = i;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ew4 implements hx4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ ew4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // hx4
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                iw4 iw4Var = (iw4) obj2;
+                wze wzeVar = (wze) obj;
+                if (wzeVar == null) {
+                    return null;
+                }
+                if ((iw4Var.b & 2048) == 0 || !mm2.f(wzeVar.g)) {
+                    return wzeVar;
+                }
+                return null;
+            case 1:
+                pp7 pp7Var = (pp7) obj2;
+                wze wzeVar2 = (wze) obj;
+                if (wzeVar2 == null) {
+                    return null;
+                }
+                if ((pp7Var.b & 1024) == 0 || !mm2.f(wzeVar2.g)) {
+                    return wzeVar2;
+                }
+                return null;
+            case 2:
+                Bitmap bitmap = (Bitmap) obj;
+                int height = bitmap.getHeight();
+                int width = bitmap.getWidth();
+                cv5 cv5Var = (cv5) ((uk9) obj2).c;
+                if (!cv5Var.a(Math.max(height, width))) {
+                    return bitmap;
+                }
+                if (cv5Var.a(height)) {
+                    height--;
+                }
+                if (cv5Var.a(width)) {
+                    width--;
+                }
+                return vz.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
+            default:
+                Bitmap bitmap2 = (Bitmap) obj;
+                int width2 = bitmap2.getWidth();
+                int i = ((ne) obj2).b;
+                if (width2 > i || bitmap2.getHeight() > i) {
+                    float f = i;
+                    float width3 = bitmap2.getWidth();
+                    float height2 = bitmap2.getHeight();
+                    float min = Math.min(f / width3, f / height2);
+                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
+                }
+                return vz.r(bitmap2);
+        }
     }
 }

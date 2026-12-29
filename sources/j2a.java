@@ -1,23 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface j2a {
-    b05 a();
-
-    void b(Object obj, Object obj2);
-
-    void c(Object obj);
-
-    boolean d(Object obj);
-
-    boolean e(b05 b05Var, b05 b05Var2);
-
-    int f(b05 b05Var);
-
-    void g(Object obj, u6g u6gVar);
-
-    int h(b05 b05Var);
-
-    void i(Object obj, bh0 bh0Var, mb4 mb4Var);
+public abstract class j2a {
+    public abstract void a(h2a h2aVar);
 }

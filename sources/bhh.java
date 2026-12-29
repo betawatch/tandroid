@@ -1,35 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class bhh {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
+public final class bhh extends vog {
+    private static volatile zyg zzbg;
+    private static final bhh zzbir;
+    private mqg zzbiq = xzg.c;
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = a;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-            a = bool;
+    static {
+        bhh bhhVar = new bhh();
+        zzbir = bhhVar;
+        vog.c(bhh.class, bhhVar);
+    }
+
+    public static bhh f() {
+        return zzbir;
+    }
+
+    public static bhh g(byte[] bArr) {
+        vog vogVar = (vog) zzbir.a(4);
+        try {
+            rzg rzgVar = rzg.c;
+            rzgVar.getClass();
+            rzgVar.a(vogVar.getClass()).c(vogVar, bArr, 0, bArr.length, new vgg());
+            rzgVar.a(vogVar.getClass()).b(vogVar);
+            if (vogVar.zzex != 0) {
+                throw new RuntimeException();
+            }
+            boolean z = true;
+            byte byteValue = ((Byte) vogVar.a(1)).byteValue();
+            if (byteValue != 1) {
+                if (byteValue == 0) {
+                    z = false;
+                } else {
+                    z = rzgVar.a(vogVar.getClass()).g(vogVar);
+                    vogVar.a(2);
+                }
+            }
+            if (z) {
+                return (bhh) vogVar;
+            }
+            throw new vqg(new wr2().getMessage());
+        } catch (IOException e) {
+            if (e.getCause() instanceof vqg) {
+                throw ((vqg) e.getCause());
+            }
+            throw new vqg(e.getMessage());
+        } catch (IndexOutOfBoundsException unused) {
+            throw vqg.a();
         }
-        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
-            return true;
+    }
+
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, zyg] */
+    @Override // vog
+    public final Object a(int i) {
+        zyg zygVar;
+        switch (lhh.a[i - 1]) {
+            case 1:
+                return new bhh();
+            case 2:
+                return new ygh(zzbir);
+            case 3:
+                return new d0h(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", ahh.class});
+            case 4:
+                return zzbir;
+            case 5:
+                zyg zygVar2 = zzbg;
+                if (zygVar2 != null) {
+                    return zygVar2;
+                }
+                synchronized (bhh.class) {
+                    zyg zygVar3 = zzbg;
+                    zygVar = zygVar3;
+                    if (zygVar3 == null) {
+                        ?? uogVar = new uog();
+                        zzbg = uogVar;
+                        zygVar = uogVar;
+                    }
+                }
+                return zygVar;
+            case 6:
+                return (byte) 1;
+            default:
+                i3g.b();
+            case 7:
+                return null;
         }
-        Boolean bool2 = b;
-        if (bool2 == null) {
-            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
-            b = bool2;
-        }
-        if (bool2.booleanValue()) {
-            return !suh.a() || Build.VERSION.SDK_INT >= 30;
-        }
-        return false;
+    }
+
+    public final mqg e() {
+        return this.zzbiq;
     }
 }

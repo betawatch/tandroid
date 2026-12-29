@@ -1,27 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class tr4 implements fr4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ug9 b;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ tr4(ug9 ug9Var, byte b) {
-        this.a = b;
-        this.b = ug9Var;
+/* loaded from: classes.dex */
+public final class tr4 extends xy2 {
+    public pr4 a;
+    public /* synthetic */ Object b;
+    public int c;
+    public final /* synthetic */ pr4 d;
+    public Object e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tr4(pr4 pr4Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.d = pr4Var;
     }
 
-    @Override // fr4
-    public final Object c(Object obj, uy2 uy2Var) {
-        byte b = this.a;
-        ug9 ug9Var = this.b;
-        switch (b) {
-            case 0:
-                ug9Var.a = obj;
-                throw new i1(this);
-            default:
-                ug9Var.a = obj;
-                throw new i1(this);
-        }
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.d.c(null, this);
     }
 }

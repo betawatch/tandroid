@@ -1,75 +1,103 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class p42 extends kf9 {
-    public final /* synthetic */ byte i3;
-    public final Paint j3;
-    public final /* synthetic */ b52 k3;
+public final class p42 extends scb {
+    public final /* synthetic */ byte O;
+    public final /* synthetic */ Object P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p42(b52 b52Var, Context context, wie wieVar, byte b) {
-        super(context, wieVar);
-        this.i3 = b;
-        switch (b) {
-            case 1:
-                this.k3 = b52Var;
-                super(context, wieVar);
-                this.j3 = new Paint();
+    public p42(xxe xxeVar, Context context, lp4 lp4Var) {
+        super(context, lp4Var, 0, null);
+        this.O = (byte) 3;
+        this.P = xxeVar;
+    }
+
+    @Override // scb
+    public final void a() {
+        switch (this.O) {
+            case 2:
+                invalidate();
+                ((nsa) this.P).R0();
                 break;
             default:
-                this.k3 = b52Var;
-                this.j3 = new Paint();
+                super.a();
                 break;
         }
     }
 
-    @Override // kf9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        byte b = this.i3;
-        Paint paint = this.j3;
-        float f = 2.1474836E9f;
-        b52 b52Var = this.k3;
-        switch (b) {
-            case 0:
-                if (b52Var.M == 2 && getChildCount() > 0) {
-                    for (int i = 0; i < getChildCount(); i++) {
-                        if (getChildAt(i).getY() < f) {
-                            f = getChildAt(i).getY();
-                        }
-                    }
-                    paint.setColor(aje.v0(null, aje.b5, false));
-                }
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                if (b52Var.M == 1 && getChildCount() > 0) {
-                    for (int i2 = 0; i2 < getChildCount(); i2++) {
-                        if (getChildAt(i2).getY() < f) {
-                            f = getChildAt(i2).getY();
-                        }
-                    }
-                    paint.setColor(aje.v0(null, aje.b5, false));
-                }
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 0:
-                if (this.k3.M == 0) {
+    @Override // scb
+    public final void e(boolean z, boolean z2) {
+        switch (this.O) {
+            case 3:
+                super.e(z, z2);
+                xxe xxeVar = (xxe) this.P;
+                awe aweVar = xxeVar.n;
+                if (!z2) {
+                    ((TextView) aweVar.d).animate().cancel();
+                    ((TextView) xxeVar.n.d).setAlpha(z ? 0.0f : 1.0f);
+                    break;
+                } else {
+                    ((TextView) aweVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
                     break;
                 }
+            default:
+                super.e(z, z2);
                 break;
         }
-        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.View
+    public final float getTranslationY() {
+        switch (this.O) {
+            case 0:
+                return super.getTranslationY() - ((c52) this.P).e0;
+            default:
+                return super.getTranslationY();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.O) {
+            case 1:
+                wda wdaVar = ((sda) this.P).d;
+                super.onMeasure(i, nu8.g(wdaVar.e, wdaVar.n - wdaVar.r.getPaddingTop(), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.O) {
+            case 0:
+                super.setTranslationY(f + ((c52) this.P).e0);
+                break;
+            default:
+                super.setTranslationY(f);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p42(int i, y73 y73Var, sda sdaVar, Context context) {
+        super(context, null, i, y73Var);
+        this.O = (byte) 1;
+        this.P = sdaVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ p42(FrameLayout frameLayout, Context context, lp4 lp4Var, ule uleVar, byte b) {
+        super(context, lp4Var, 1, uleVar);
+        this.O = b;
+        this.P = frameLayout;
     }
 }

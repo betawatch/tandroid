@@ -2,15 +2,15 @@
 
 import android.os.Handler;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class ig0 {
     public final Handler a;
-    public final ic3 b;
+    public final jc3 b;
     public boolean c;
 
-    public ig0(Handler handler, ic3 ic3Var) {
+    public ig0(Handler handler, jc3 jc3Var) {
         this.a = handler;
-        this.b = ic3Var;
+        this.b = jc3Var;
     }
 }

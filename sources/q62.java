@@ -1,154 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
+import android.util.Property;
 import android.view.View;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class q62 extends kf9 {
-    public final /* synthetic */ byte i3;
-    public final /* synthetic */ ChatAttachAlertPhotoLayout j3;
+public final class q62 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ q62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, wie wieVar, byte b) {
-        super(context, wieVar);
-        this.i3 = b;
-        this.j3 = chatAttachAlertPhotoLayout;
+    public /* synthetic */ q62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, byte b) {
+        this.a = b;
+        this.b = chatAttachAlertPhotoLayout;
     }
 
-    @Override // kf9
-    public final void Q0(Canvas canvas, RectF rectF, long j) {
-        switch (this.i3) {
-            case 1:
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.j3;
-                if (chatAttachAlertPhotoLayout.C0()) {
-                    int itemDecorationCount = getItemDecorationCount();
-                    for (int i = 0; i < itemDecorationCount; i++) {
-                        Object b0 = b0(i);
-                        if (b0 instanceof lp5) {
-                            ((lp5) b0).e(canvas, rectF);
-                        }
-                    }
-                    chatAttachAlertPhotoLayout.e1.a(canvas, rectF, j);
-                    break;
-                } else {
-                    super.Q0(canvas, rectF, j);
-                    break;
-                }
-            default:
-                super.Q0(canvas, rectF, j);
-                break;
-        }
-    }
-
-    @Override // kf9, lp5
-    public final void a(wmb wmbVar, RectF rectF) {
-        switch (this.i3) {
-            case 1:
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                if (!this.j3.C0()) {
-                    super.a(wmbVar, rectF);
-                    break;
-                } else {
-                    wmbVar.b = true;
-                    break;
-                }
-            default:
-                super.a(wmbVar, rectF);
-                break;
-        }
-    }
-
-    @Override // kf9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.i3) {
-            case 1:
-                super.dispatchDraw(canvas);
-                xd5 xd5Var = this.j3.e1;
-                if (xd5Var != null) {
-                    xd5Var.a(canvas, null, getDrawingTime());
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.i3) {
-            case 1:
-                xd5 xd5Var = this.j3.e1;
-                if (xd5Var == null || xd5Var.d || !xd5Var.b.g() || !(view.getLayoutParams() instanceof wf9)) {
-                    break;
-                }
-                break;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.j3.d.i3.b[0] - nm.M(80.0f)) {
-                    break;
-                }
-                break;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.i3) {
-            case 1:
-                super.onLayout(z, i, i2, i3, i4);
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.j3;
-                td5 td5Var = chatAttachAlertPhotoLayout.d1;
-                if (td5Var != null) {
-                    td5Var.i();
-                }
-                chatAttachAlertPhotoLayout.W0();
-                PhotoViewer.s0().s();
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i3) {
-            case 1:
-                if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.j3.d.i3.b[0] - nm.M(80.0f)) {
-                    break;
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.i3) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
+        switch (b) {
             case 0:
-                if (!this.j3.Y0) {
-                    super.requestLayout();
+                ImageView imageView = chatAttachAlertPhotoLayout.G0;
+                c72 c72Var = chatAttachAlertPhotoLayout.h0;
+                imageView.setImageResource((c72Var == null || !c72Var.isFrontface()) ? R.drawable.camera_revert2 : R.drawable.camera_revert1);
+                ObjectAnimator.ofFloat(imageView, (Property<ImageView, Float>) View.SCALE_X, 1.0f).setDuration(100L).start();
+                break;
+            case 1:
+                chatAttachAlertPhotoLayout.B0 = null;
+                break;
+            case 2:
+                chatAttachAlertPhotoLayout.D1.e();
+                chatAttachAlertPhotoLayout.s0 = false;
+                c72 c72Var2 = chatAttachAlertPhotoLayout.h0;
+                if (c72Var2 != null) {
+                    c72Var2.invalidateOutline();
+                    chatAttachAlertPhotoLayout.h0.invalidate();
+                }
+                if (chatAttachAlertPhotoLayout.q0) {
+                    chatAttachAlertPhotoLayout.d.g3.B0();
+                }
+                c72 c72Var3 = chatAttachAlertPhotoLayout.h0;
+                if (c72Var3 != null) {
+                    c72Var3.setSystemUiVisibility(1028);
+                }
+                r62 r62Var = chatAttachAlertPhotoLayout.T;
+                if (r62Var != null) {
+                    r62Var.invalidate();
                     break;
                 }
                 break;
             default:
-                super.requestLayout();
+                e5g e5gVar = chatAttachAlertPhotoLayout.A0;
+                chatAttachAlertPhotoLayout.D1.e();
+                chatAttachAlertPhotoLayout.K1 = false;
+                chatAttachAlertPhotoLayout.setAlertKeepScreenOn(false);
+                chatAttachAlertPhotoLayout.setCameraOpenProgress(0.0f);
+                chatAttachAlertPhotoLayout.s0 = false;
+                r62 r62Var2 = chatAttachAlertPhotoLayout.T;
+                if (r62Var2 != null) {
+                    r62Var2.invalidate();
+                }
+                c72 c72Var4 = chatAttachAlertPhotoLayout.h0;
+                if (c72Var4 != null) {
+                    c72Var4.invalidateOutline();
+                    chatAttachAlertPhotoLayout.h0.invalidate();
+                }
+                chatAttachAlertPhotoLayout.q0 = false;
+                ie ieVar = chatAttachAlertPhotoLayout.y0;
+                if (ieVar != null) {
+                    ieVar.setVisibility(8);
+                }
+                if (e5gVar != null) {
+                    e5gVar.setVisibility(8);
+                    e5gVar.setTag(null);
+                }
+                r62 r62Var3 = chatAttachAlertPhotoLayout.N;
+                if (r62Var3 != null) {
+                    r62Var3.setVisibility(8);
+                }
+                c72 c72Var5 = chatAttachAlertPhotoLayout.h0;
+                if (c72Var5 != null) {
+                    c72Var5.setFpsLimit(30);
+                    chatAttachAlertPhotoLayout.h0.setSystemUiVisibility(1024);
+                    break;
+                }
                 break;
         }
     }

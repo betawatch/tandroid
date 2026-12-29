@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class yu0 {
     public final int a;
@@ -40,17 +40,17 @@ public final class yu0 {
         }
         this.f = System.currentTimeMillis();
         this.g = true;
-        m5e m5eVar = new m5e();
+        j8e j8eVar = new j8e();
         int i = this.a;
-        m5eVar.peer = gj7.w1(i).n1(this.b);
-        m5eVar.limit = 20;
+        j8eVar.peer = mk7.w1(i).n1(this.b);
+        j8eVar.limit = 20;
         ArrayList arrayList = this.e;
         if (!arrayList.isEmpty()) {
-            qxb qxbVar = (qxb) h50.g(1, arrayList);
-            m5eVar.flags |= 4;
-            m5eVar.offset_date = qxbVar.date;
-            m5eVar.offset_link = qxbVar.url;
+            yzb yzbVar = (yzb) h50.g(1, arrayList);
+            j8eVar.flags |= 4;
+            j8eVar.offset_date = yzbVar.date;
+            j8eVar.offset_link = yzbVar.url;
         }
-        this.i = ConnectionsManager.getInstance(i).sendRequest(m5eVar, new fg(this, (byte) 6));
+        this.i = ConnectionsManager.getInstance(i).sendRequest(j8eVar, new fg(this, (byte) 6));
     }
 }

@@ -1,68 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLObject;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class f73 extends ImageView {
+public final /* synthetic */ class f73 implements Runnable {
     public final /* synthetic */ byte a;
-    public Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ i73 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ f73(Object obj, Context context, Object obj2, byte b) {
-        super(context);
+    public /* synthetic */ f73(i73 i73Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = i73Var;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                FrameLayout frameLayout = (FrameLayout) this.b;
-                int min = Math.min(View.MeasureSpec.getSize(i), nm.M(360.0f));
-                ns5 ns5Var = (ns5) this.c;
-                if (ns5Var.a.getHeight() > 0) {
-                    min = Math.min(min, Math.max(nm.M(120.0f), ((((ns5Var.a.getHeight() - ns5Var.a.getPaddingTop()) - ns5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - nm.M(16.0f)));
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        View view;
+        byte b = this.a;
+        i73 i73Var = this.b;
+        switch (b) {
             case 0:
-                h73 h73Var = (h73) this.c;
-                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (h73Var.n || h73Var.f)) {
-                    h73Var.n = false;
-                    h73Var.f = false;
-                    removeCallbacks(h73Var.r);
-                    removeCallbacks(h73Var.h);
+                if (i73Var.b == null && (view = i73Var.d) != null) {
+                    View findFocus = view.findFocus();
+                    if (findFocus instanceof EditText) {
+                        i73Var.b = (EditText) findFocus;
+                    }
                 }
-                super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((bf3) this.b).b).onTouchEvent(motionEvent);
+                EditText editText = i73Var.b;
+                if (editText != null) {
+                    if (editText.length() != 0 || i73Var.e) {
+                        try {
+                            i73Var.performHapticFeedback(3, 2);
+                            i73Var.playSoundEffect(0);
+                        } catch (Exception unused) {
+                        }
+                        i73Var.b.dispatchKeyEvent(new KeyEvent(0, 67));
+                        i73Var.b.dispatchKeyEvent(new KeyEvent(1, 67));
+                        if (i73Var.f) {
+                            i73Var.postDelayed(i73Var.h, 50L);
+                            break;
+                        }
+                    }
+                }
+                break;
             default:
-                return super.onTouchEvent(motionEvent);
+                i73Var.n = false;
+                i73Var.f = true;
+                i73Var.h.run();
+                break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f73(vc9 vc9Var, Context context) {
-        super(context);
-        this.a = (byte) 2;
-        this.c = vc9Var;
     }
 }

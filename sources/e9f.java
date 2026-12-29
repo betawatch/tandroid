@@ -1,46 +1,17 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.VectorDrawable;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class e9f extends Drawable.ConstantState {
-    public final Drawable.ConstantState a;
+public final class e9f extends CharacterStyle implements UpdateAppearance {
+    public static final /* synthetic */ int b = 0;
+    public final float a = 0.4f;
 
-    public e9f(Drawable.ConstantState constantState) {
-        this.a = constantState;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final boolean canApplyTheme() {
-        return this.a.canApplyTheme();
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        f9f f9fVar = new f9f();
-        f9fVar.b = (VectorDrawable) this.a.newDrawable();
-        return f9fVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources) {
-        f9f f9fVar = new f9f();
-        f9fVar.b = (VectorDrawable) this.a.newDrawable(resources);
-        return f9fVar;
-    }
-
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
-        f9f f9fVar = new f9f();
-        f9fVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
-        return f9fVar;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setAlpha((int) (textPaint.getAlpha() * this.a));
     }
 }

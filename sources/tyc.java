@@ -2,28 +2,38 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class tyc extends zsc {
-    public String phone;
-    public long user_id;
+public final class tyc extends rvc {
+    public boolean emojis;
+    private int flags;
+    public boolean masks;
+    public long stickerset;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateUserPhone";
+        return "updateMoveStickerSetToTop";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.phone = inputSerializedData.readString(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.masks = TLObject.hasFlag(readInt32, 1);
+        this.emojis = TLObject.hasFlag(this.flags, 2);
+        this.stickerset = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(88680979);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeString(this.phone);
+        outputSerializedData.writeInt32(-2030252155);
+        int flag = TLObject.setFlag(this.flags, 1, this.masks);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.emojis);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeInt64(this.stickerset);
     }
 }

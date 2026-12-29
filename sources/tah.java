@@ -1,22 +1,28 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class tah {
-    public static final Comparator a;
+public final class tah extends s8f {
+    public boolean b;
+    public final /* synthetic */ Object c;
 
-    static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(tah.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = oah.a;
+    public tah(Object obj) {
+        super((byte) 12);
+        this.c = obj;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return !this.b;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            wa5.o();
+            return null;
         }
-        a = comparator;
+        this.b = true;
+        return this.c;
     }
 }

@@ -1,32 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qna implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ spa b;
-    public final /* synthetic */ int c;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ qna(spa spaVar, int i, byte b) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class qna extends sh9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ noa b;
+
+    public /* synthetic */ qna(noa noaVar, byte b) {
         this.a = b;
-        this.b = spaVar;
-        this.c = i;
+        this.b = noaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // sh9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        t31 t31Var;
         byte b = this.a;
-        int i = this.c;
-        spa spaVar = this.b;
+        noa noaVar = this.b;
         switch (b) {
             case 0:
-                spaVar.h.scrollBy(0, i);
+                if (i2 != 0) {
+                    noaVar.Q0();
+                    noaVar.k2 = noaVar.j2;
+                }
+                o41 o41Var = o41.x;
+                if (o41Var != null && (t31Var = o41Var.e) != null && (t31Var.getParent() instanceof View) && ((View) o41.x.e.getParent()).getParent() == noaVar.v1) {
+                    o41.e();
+                    break;
+                }
                 break;
             case 1:
-                spaVar.h.scrollBy(0, i);
+                if (i2 != 0) {
+                    noaVar.Q0();
+                    noaVar.k2 = noaVar.j2;
+                    break;
+                }
                 break;
             default:
-                spaVar.h.scrollBy(0, i);
+                if (i2 != 0) {
+                    noaVar.Q0();
+                    noaVar.k2 = noaVar.j2;
+                    break;
+                }
                 break;
         }
     }

@@ -1,177 +1,79 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class nq6 {
+    public static final int[][] h = {new int[]{11025, -1, 22050, 44100}, new int[]{12000, -1, 24000, 48000}, new int[]{8000, -1, fe1.AUDIO_CONTENT_SAMPLING_RATE, 32000}, new int[]{-1, -1, -1, -1}};
+    public static final int[][] i = {new int[]{0, 0, 0, 0, 0}, new int[]{32000, 32000, 32000, 32000, 8000}, new int[]{64000, 48000, 40000, 48000, fe1.AUDIO_CONTENT_SAMPLING_RATE}, new int[]{96000, 56000, 48000, 56000, 24000}, new int[]{128000, 64000, 56000, 64000, 32000}, new int[]{160000, 80000, 64000, 80000, 40000}, new int[]{192000, 96000, 80000, 96000, 48000}, new int[]{224000, 112000, 96000, 112000, 56000}, new int[]{256000, 128000, 112000, 128000, 64000}, new int[]{288000, 160000, 128000, 144000, 80000}, new int[]{320000, 192000, 160000, 160000, 96000}, new int[]{352000, 224000, 192000, 176000, 112000}, new int[]{384000, 256000, 224000, 192000, 128000}, new int[]{416000, 320000, 256000, 224000, 144000}, new int[]{448000, 384000, 320000, 256000, 160000}, new int[]{-1, -1, -1, -1, -1}};
+    public static final int[][] j = {new int[]{-1, 4, 4, 3}, new int[]{-1, -1, -1, -1}, new int[]{-1, 4, 4, 3}, new int[]{-1, 2, 1, 0}};
+    public static final int[][] k = {new int[]{-1, 72, ex7.Z1, 12}, new int[]{-1, -1, -1, -1}, new int[]{-1, 72, ex7.Z1, 12}, new int[]{-1, ex7.Z1, ex7.Z1, 12}};
+    public static final int[] l = {-1, 1, 1, 4};
+    public static final int[][] m = {new int[]{17, -1, 17, 32}, new int[]{17, -1, 17, 32}, new int[]{17, -1, 17, 32}, new int[]{9, -1, 9, 17}};
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nq6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xq6 b;
-    public final /* synthetic */ xzb c;
-
-    public /* synthetic */ nq6(xq6 xq6Var, xzb xzbVar, byte b) {
-        this.a = b;
-        this.b = xq6Var;
-        this.c = xzbVar;
+    public nq6(int i2, int i3, int i4) {
+        int i5 = (i2 >> 3) & 3;
+        this.a = i5;
+        if (i5 == 1) {
+            throw new lq6("Reserved version");
+        }
+        int i6 = (i2 >> 1) & 3;
+        this.b = i6;
+        if (i6 == 0) {
+            throw new lq6("Reserved layer");
+        }
+        int i7 = (i3 >> 4) & 15;
+        this.d = i7;
+        if (i7 == 15) {
+            throw new lq6("Reserved bitrate");
+        }
+        if (i7 == 0) {
+            throw new lq6("Free bitrate");
+        }
+        int i8 = (i3 >> 2) & 3;
+        this.c = i8;
+        if (i8 == 3) {
+            throw new lq6("Reserved frequency");
+        }
+        int i9 = (i4 >> 6) & 3;
+        this.e = i9;
+        this.f = (i3 >> 1) & 1;
+        int i10 = i2 & 1;
+        this.g = i10;
+        int i11 = i10 != 0 ? 4 : 6;
+        i11 = i6 == 1 ? i11 + m[i9][i5] : i11;
+        if (b() < i11) {
+            throw new lq6(mob.j(i11, "Frame size must be at least "));
+        }
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                final xq6 xq6Var = this.b;
-                xq6Var.getClass();
-                final byte b = 0;
-                final xzb xzbVar = this.c;
-                nm.h3(new Runnable() { // from class: oq6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        xzb xzbVar2 = xzbVar;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        xq6 xq6Var2 = xq6Var;
-                        switch (b2) {
-                            case 0:
-                                xq6Var2.getClass();
-                                if (tL_error2 == null) {
-                                    xzb xzbVar3 = (xzb) tLObject2;
-                                    xq6Var2.e = xzbVar3;
-                                    vub vubVar = xq6Var2.d;
-                                    if (vubVar != null) {
-                                        vubVar.exported_invite = xzbVar3;
-                                    }
-                                    if (xq6Var2.getParentActivity() != null) {
-                                        xzbVar2.revoked = true;
-                                        rq6 t0 = xq6Var2.t0();
-                                        xq6Var2.n0.add(0, xzbVar2);
-                                        xq6Var2.v0(t0);
-                                        du2.v(null, 2131748759, u41.b0(xq6Var2), R.raw.linkbroken, 36);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                ArrayList arrayList = xq6Var2.m0;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof sbd) {
-                                        sbd sbdVar = (sbd) tLObject2;
-                                        if (!xq6Var2.s0) {
-                                            xq6Var2.e = sbdVar.new_invite;
-                                        }
-                                        xzbVar2.revoked = true;
-                                        rq6 t02 = xq6Var2.t0();
-                                        if (xq6Var2.s0 && xq6Var2.f == b6f.h(xq6Var2.getAccountInstance().a).e()) {
-                                            arrayList.remove(xzbVar2);
-                                            arrayList.add(0, sbdVar.new_invite);
-                                        } else if (xq6Var2.e != null) {
-                                            xq6Var2.e = sbdVar.new_invite;
-                                        }
-                                        xq6Var2.n0.add(0, xzbVar2);
-                                        xq6Var2.v0(t02);
-                                    } else {
-                                        xq6Var2.w0.n0(xzbVar2, tLObject2);
-                                        vub vubVar2 = xq6Var2.d;
-                                        if (vubVar2 != null) {
-                                            int i = vubVar2.invitesCount - 1;
-                                            vubVar2.invitesCount = i;
-                                            if (i < 0) {
-                                                vubVar2.invitesCount = 0;
-                                            }
-                                            xq6Var2.getMessagesStorage().B1(xq6Var2.d.invitesCount, xq6Var2.n);
-                                        }
-                                    }
-                                    if (xq6Var2.getParentActivity() != null) {
-                                        du2.v(null, 2131748759, u41.b0(xq6Var2), R.raw.linkbroken, 36);
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                final byte b2 = 1;
-                final xq6 xq6Var2 = this.b;
-                final xzb xzbVar2 = this.c;
-                nm.h3(new Runnable() { // from class: oq6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        xzb xzbVar22 = xzbVar2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        xq6 xq6Var22 = xq6Var2;
-                        switch (b22) {
-                            case 0:
-                                xq6Var22.getClass();
-                                if (tL_error2 == null) {
-                                    xzb xzbVar3 = (xzb) tLObject2;
-                                    xq6Var22.e = xzbVar3;
-                                    vub vubVar = xq6Var22.d;
-                                    if (vubVar != null) {
-                                        vubVar.exported_invite = xzbVar3;
-                                    }
-                                    if (xq6Var22.getParentActivity() != null) {
-                                        xzbVar22.revoked = true;
-                                        rq6 t0 = xq6Var22.t0();
-                                        xq6Var22.n0.add(0, xzbVar22);
-                                        xq6Var22.v0(t0);
-                                        du2.v(null, 2131748759, u41.b0(xq6Var22), R.raw.linkbroken, 36);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                ArrayList arrayList = xq6Var22.m0;
-                                if (tL_error2 == null) {
-                                    if (tLObject2 instanceof sbd) {
-                                        sbd sbdVar = (sbd) tLObject2;
-                                        if (!xq6Var22.s0) {
-                                            xq6Var22.e = sbdVar.new_invite;
-                                        }
-                                        xzbVar22.revoked = true;
-                                        rq6 t02 = xq6Var22.t0();
-                                        if (xq6Var22.s0 && xq6Var22.f == b6f.h(xq6Var22.getAccountInstance().a).e()) {
-                                            arrayList.remove(xzbVar22);
-                                            arrayList.add(0, sbdVar.new_invite);
-                                        } else if (xq6Var22.e != null) {
-                                            xq6Var22.e = sbdVar.new_invite;
-                                        }
-                                        xq6Var22.n0.add(0, xzbVar22);
-                                        xq6Var22.v0(t02);
-                                    } else {
-                                        xq6Var22.w0.n0(xzbVar22, tLObject2);
-                                        vub vubVar2 = xq6Var22.d;
-                                        if (vubVar2 != null) {
-                                            int i = vubVar2.invitesCount - 1;
-                                            vubVar2.invitesCount = i;
-                                            if (i < 0) {
-                                                vubVar2.invitesCount = 0;
-                                            }
-                                            xq6Var22.getMessagesStorage().B1(xq6Var22.d.invitesCount, xq6Var22.n);
-                                        }
-                                    }
-                                    if (xq6Var22.getParentActivity() != null) {
-                                        du2.v(null, 2131748759, u41.b0(xq6Var22), R.raw.linkbroken, 36);
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                xq6 xq6Var3 = this.b;
-                xq6Var3.getClass();
-                nm.h3(new in6((Object) xq6Var3, (Object) tL_error, (Object) this.c, (byte) 7));
-                break;
-        }
+    public final int a() {
+        return i[this.d][j[this.a][this.b]];
+    }
+
+    public final int b() {
+        int[][] iArr = k;
+        int i2 = this.a;
+        int[] iArr2 = iArr[i2];
+        int i3 = this.b;
+        return (((a() * iArr2[i3]) / h[this.c][i2]) + this.f) * l[i3];
+    }
+
+    public final long c(long j2) {
+        long j3 = (this.b == 3 ? 384 : 1152) * j2 * 1000;
+        int b = b();
+        int[] iArr = h[this.c];
+        long j4 = j3 / (iArr[r0] * b);
+        return (this.a == 3 || this.e != 3) ? j4 : j4 / 2;
+    }
+
+    public final boolean d(nq6 nq6Var) {
+        return this.b == nq6Var.b && this.a == nq6Var.a && this.c == nq6Var.c && this.e == nq6Var.e;
     }
 }

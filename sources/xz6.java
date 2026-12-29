@@ -1,78 +1,32 @@
 // default package
 
-import android.media.MediaMetadata;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class xz6 implements Parcelable {
-    public static final Parcelable.Creator<xz6> CREATOR;
-    public static final bu c;
-    public static final String[] d;
-    public final Bundle a;
-    public MediaMetadata b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class xz6 {
+    public final boolean a;
+    public final String b;
+    public final String c;
 
-    static {
-        bu buVar = new bu(0);
-        c = buVar;
-        buVar.put("android.media.metadata.TITLE", 1);
-        buVar.put("android.media.metadata.ARTIST", 1);
-        buVar.put("android.media.metadata.DURATION", 0);
-        buVar.put("android.media.metadata.ALBUM", 1);
-        buVar.put("android.media.metadata.AUTHOR", 1);
-        buVar.put("android.media.metadata.WRITER", 1);
-        buVar.put("android.media.metadata.COMPOSER", 1);
-        buVar.put("android.media.metadata.COMPILATION", 1);
-        buVar.put("android.media.metadata.DATE", 1);
-        buVar.put("android.media.metadata.YEAR", 0);
-        buVar.put("android.media.metadata.GENRE", 1);
-        buVar.put("android.media.metadata.TRACK_NUMBER", 0);
-        buVar.put("android.media.metadata.NUM_TRACKS", 0);
-        buVar.put("android.media.metadata.DISC_NUMBER", 0);
-        buVar.put("android.media.metadata.ALBUM_ARTIST", 1);
-        buVar.put("android.media.metadata.ART", 2);
-        buVar.put("android.media.metadata.ART_URI", 1);
-        buVar.put("android.media.metadata.ALBUM_ART", 2);
-        buVar.put("android.media.metadata.ALBUM_ART_URI", 1);
-        buVar.put("android.media.metadata.USER_RATING", 3);
-        buVar.put("android.media.metadata.RATING", 3);
-        buVar.put("android.media.metadata.DISPLAY_TITLE", 1);
-        buVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
-        buVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
-        buVar.put("android.media.metadata.DISPLAY_ICON", 2);
-        buVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
-        buVar.put("android.media.metadata.MEDIA_ID", 1);
-        buVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
-        buVar.put("android.media.metadata.MEDIA_URI", 1);
-        buVar.put("android.media.metadata.ADVERTISEMENT", 0);
-        buVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
-        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
-        CREATOR = new x41((byte) 28);
+    public xz6(String str, String str2, boolean z) {
+        this.a = z;
+        this.b = str;
+        this.c = str2;
     }
 
-    public xz6(Bundle bundle) {
-        Bundle bundle2 = new Bundle(bundle);
-        this.a = bundle2;
-        ClassLoader classLoader = v37.class.getClassLoader();
-        classLoader.getClass();
-        bundle2.setClassLoader(classLoader);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || xz6.class != obj.getClass()) {
+            return false;
+        }
+        xz6 xz6Var = (xz6) obj;
+        return this.a == xz6Var.a && Objects.equals(this.b, xz6Var.b) && Objects.equals(this.c, xz6Var.c);
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeBundle(this.a);
-    }
-
-    public xz6(Parcel parcel) {
-        Bundle readBundle = parcel.readBundle(v37.class.getClassLoader());
-        readBundle.getClass();
-        this.a = readBundle;
+    public final int hashCode() {
+        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
     }
 }

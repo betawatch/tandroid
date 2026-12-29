@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xs4 implements us4 {
-    public final ns4 a;
-    public final ns4 b;
-    public final int c;
-    public final int d;
-    public final String e;
+public final class xs4 {
+    public final String a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+    public final int e;
+    public final int f;
 
-    public xs4(ns4 ns4Var, ns4 ns4Var2, int i, int i2, String str) {
-        this.a = ns4Var;
-        this.b = ns4Var2;
-        this.d = i;
-        this.c = i2;
-        this.e = str;
+    public xs4(String str, int i, boolean z, String str2, int i2, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = z;
+        this.d = str2;
+        this.e = i2;
+        this.f = i3;
     }
 }

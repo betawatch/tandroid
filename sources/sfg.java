@@ -1,57 +1,154 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.util.Iterator;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import com.google.android.gms.cast.CastDevice;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class sfg extends BasePendingResult {
-    public x6b o;
-    public final boolean p;
-    public final /* synthetic */ ai9 q;
+public final class sfg extends q37 {
+    public static final zl6 b = new zl6("MediaRouterCallback", null);
+    public final neg a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sfg(ai9 ai9Var, boolean z) {
-        super(null);
-        this.q = ai9Var;
-        this.p = z;
+    public sfg(neg negVar) {
+        ryh.h(negVar);
+        this.a = negVar;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ km9 d(Status status) {
-        return new bfg(status, (byte) 1);
-    }
-
-    public abstract void n();
-
-    public final obg o() {
-        x6b x6bVar = this.o;
-        if (x6bVar != null) {
-            return x6bVar;
+    @Override // q37
+    public final void d(v37 v37Var) {
+        try {
+            neg negVar = this.a;
+            String str = v37Var.c;
+            Bundle bundle = v37Var.s;
+            Parcel R = negVar.R();
+            R.writeString(str);
+            jmg.c(R, bundle);
+            negVar.V(R, 1);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteAdded", neg.class.getSimpleName());
         }
-        x6b x6bVar2 = new x6b((Object) this, (byte) 16);
-        this.o = x6bVar2;
-        return x6bVar2;
     }
 
-    public final void p() {
-        if (!this.p) {
-            Iterator it = this.q.h.iterator();
-            if (it.hasNext()) {
-                throw ss6.l(it);
+    @Override // q37
+    public final void e(v37 v37Var) {
+        try {
+            neg negVar = this.a;
+            String str = v37Var.c;
+            Bundle bundle = v37Var.s;
+            Parcel R = negVar.R();
+            R.writeString(str);
+            jmg.c(R, bundle);
+            negVar.V(R, 2);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteChanged", neg.class.getSimpleName());
+        }
+    }
+
+    @Override // q37
+    public final void f(v37 v37Var) {
+        try {
+            neg negVar = this.a;
+            String str = v37Var.c;
+            Bundle bundle = v37Var.s;
+            Parcel R = negVar.R();
+            R.writeString(str);
+            jmg.c(R, bundle);
+            negVar.V(R, 3);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", neg.class.getSimpleName());
+        }
+    }
+
+    @Override // q37
+    public final void h(x37 x37Var, v37 v37Var, int i) {
+        CastDevice b2;
+        String str;
+        CastDevice b3;
+        neg negVar = this.a;
+        Integer valueOf = Integer.valueOf(i);
+        String str2 = v37Var.c;
+        zl6 zl6Var = b;
+        Log.i(zl6Var.a, zl6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
+        if (v37Var.l != 1) {
+            return;
+        }
+        if (str2 != null) {
+            try {
+                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(v37Var.s)) != null) {
+                    String str3 = b2.a;
+                    if (str3.startsWith("__cast_nearby__")) {
+                        str3 = str3.substring(16);
+                    }
+                    x37.b();
+                    ArrayList arrayList = x37.c().j;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        v37 v37Var2 = (v37) obj;
+                        str = v37Var2.c;
+                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(v37Var2.s)) != null) {
+                            String str4 = b3.a;
+                            if (str4.startsWith("__cast_nearby__")) {
+                                str4 = str4.substring(16);
+                            }
+                            if (TextUtils.equals(str4, str3)) {
+                                zl6Var.b("routeId is changed from %s to %s", str2, str);
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (RemoteException e) {
+                zl6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", neg.class.getSimpleName());
+                return;
             }
-            Iterator it2 = this.q.i.iterator();
-            while (it2.hasNext()) {
-                ((zh9) it2.next()).f();
-            }
+        }
+        str = str2;
+        Parcel T = negVar.T(negVar.R(), 7);
+        int readInt = T.readInt();
+        T.recycle();
+        Bundle bundle = v37Var.s;
+        if (readInt < 220400000) {
+            Parcel R = negVar.R();
+            R.writeString(str);
+            jmg.c(R, bundle);
+            negVar.V(R, 4);
+            return;
+        }
+        Parcel R2 = negVar.R();
+        R2.writeString(str);
+        R2.writeString(str2);
+        jmg.c(R2, bundle);
+        negVar.V(R2, 8);
+    }
+
+    @Override // q37
+    public final void j(x37 x37Var, v37 v37Var, int i) {
+        Integer valueOf = Integer.valueOf(i);
+        String str = v37Var.c;
+        zl6 zl6Var = b;
+        Log.i(zl6Var.a, zl6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
+        if (v37Var.l != 1) {
+            zl6Var.b("skip route unselection for non-cast route", new Object[0]);
+            return;
         }
         try {
-            synchronized (this.q.a) {
-                n();
-            }
-        } catch (vag unused) {
-            a(new bfg(new Status(2100, null, null, null), (byte) 1));
+            neg negVar = this.a;
+            Bundle bundle = v37Var.s;
+            Parcel R = negVar.R();
+            R.writeString(str);
+            jmg.c(R, bundle);
+            R.writeInt(i);
+            negVar.V(R, 6);
+        } catch (RemoteException e) {
+            zl6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", neg.class.getSimpleName());
         }
     }
 }

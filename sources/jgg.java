@@ -1,17 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class jgg {
-    public static final sc4 a;
-    public static final sc4[] b;
+import android.os.IInterface;
 
-    static {
-        sc4 sc4Var = new sc4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
-        sc4 sc4Var2 = new sc4("fpnv_get_consent_screen_intent", -1, 1L, true);
-        sc4 sc4Var3 = new sc4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
-        sc4 sc4Var4 = new sc4("fpnv_get_verification_support_info", -1, 1L, true);
-        a = sc4Var4;
-        b = new sc4[]{sc4Var, sc4Var2, sc4Var3, sc4Var4, new sc4("fpnv_test_sessions", -1, 1L, true), new sc4("fpnv_verify_phone_number", -1, 1L, true)};
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public interface jgg extends IInterface {
 }

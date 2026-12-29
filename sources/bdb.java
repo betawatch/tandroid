@@ -1,81 +1,11 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.view.View;
+import android.graphics.Point;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bdb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-
-    public /* synthetic */ bdb(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                cdb cdbVar = (cdb) obj2;
-                cb5[] cb5VarArr = (cb5[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                for (int i = 0; i < cb5VarArr.length; i++) {
-                    cdbVar.c[i] = (cdbVar.d[i] * floatValue) + ((1.0f - floatValue) * cdbVar.e[i]);
-                }
-                cdbVar.invalidate();
-                break;
-            case 1:
-                onb onbVar = (onb) obj2;
-                onbVar.getClass();
-                ((nnb) obj).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                onbVar.i();
-                break;
-            case 2:
-                ((View) ((kzf) ((afe) obj2).b).d.getParent()).invalidate();
-                break;
-            case 3:
-                View view = (View) obj2;
-                View view2 = (View) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = 1.0f - floatValue2;
-                view.setTranslationY(nm.M(8.0f) * f);
-                view.setAlpha(floatValue2);
-                view2.setTranslationY((-nm.M(6.0f)) * floatValue2);
-                view2.setAlpha(f);
-                break;
-            case 4:
-                yjf yjfVar = (yjf) obj2;
-                jgf jgfVar = (jgf) obj;
-                jgfVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                jgfVar.c();
-                int i2 = jgfVar.h;
-                if (((i2 >= 0 && i2 <= 2) || (i2 >= 180 && i2 <= 182)) && yjfVar.V) {
-                    yjfVar.U.pause();
-                    AnimatorSet animatorSet = yjfVar.T;
-                    if (animatorSet != null) {
-                        animatorSet.pause();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                ((elf) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((z97) obj).invalidate();
-                break;
-            default:
-                klf klfVar = (klf) obj2;
-                klfVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (klfVar.c - r0)) + klfVar.e);
-                klfVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (klfVar.d - r0)) + klfVar.f);
-                ((vjf) obj).invalidate();
-                break;
-        }
+public final class bdb extends Point {
+    public bdb(float f, int i, int i2) {
+        super((int) (i * f), (int) (i2 * f));
     }
 }

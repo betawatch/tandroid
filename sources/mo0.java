@@ -9,7 +9,7 @@ import android.graphics.RectF;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class mo0 extends View {
     public final uo a;
@@ -23,7 +23,7 @@ public final class mo0 extends View {
         this.b = 1.0f;
         uo uoVar = new uo(false, false, true);
         this.a = uoVar;
-        uoVar.n(0.3f, 250L, h63.h);
+        uoVar.n(0.3f, 250L, i63.h);
         uoVar.setCallback(this);
         uoVar.w(nm.M(11.5f));
         uoVar.x(nm.o());

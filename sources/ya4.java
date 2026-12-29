@@ -1,90 +1,57 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityManager;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ya4 extends pp6 {
-    public final /* synthetic */ za4 f;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ya4 extends LinearLayout {
+    public final ImageView a;
+    public final od6 b;
+    public final od6 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ya4(za4 za4Var) {
-        super((byte) 2);
-        this.f = za4Var;
+    public ya4(int i, ule uleVar, Context context) {
+        super(context);
+        setOrientation(0);
+        setPadding(nm.M(i == 1 ? 11.0f : 32.0f), 0, nm.M(i == 1 ? 11.0f : 32.0f), nm.M(i == 1 ? 8.0f : 12.0f));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        int i2 = yle.A6;
+        ane.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, euh.t(24, 24, 51, 0, 6, 16, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        od6 od6Var = new od6(context, null);
+        this.b = od6Var;
+        od6Var.setTypeface(nm.o());
+        od6Var.setTextSize(1, 14.0f);
+        ane.X(od6Var, i2, uleVar);
+        int i3 = yle.Rc;
+        ane.G(od6Var, i3, uleVar);
+        linearLayout.addView(od6Var, euh.t(-1, -2, 7, 0, 0, 0, 3));
+        od6 od6Var2 = new od6(context, null);
+        this.c = od6Var2;
+        od6Var2.setTextSize(1, 14.0f);
+        ane.X(od6Var2, yle.t6, uleVar);
+        ane.G(od6Var2, i3, uleVar);
+        linearLayout.addView(od6Var2, euh.r(-1, -2, 7));
+        addView(linearLayout, euh.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
     }
 
-    @Override // pp6
-    public final boolean D(int i, int i2, Bundle bundle) {
-        int i3;
-        int i4;
-        za4 za4Var = this.f;
-        View view = za4Var.i;
-        if (i == -1) {
-            WeakHashMap weakHashMap = fef.a;
-            return view.performAccessibilityAction(i2, bundle);
-        }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                if (za4Var.l != i) {
-                    return false;
-                }
-                za4Var.l = TLObject.FLAG_31;
-                za4Var.m(i, 8);
-                return true;
-            }
-            if (i2 != 64) {
-                if (i2 != 128) {
-                    return za4Var.k(i, i2);
-                }
-                if (za4Var.k != i) {
-                    return false;
-                }
-                za4Var.k = TLObject.FLAG_31;
-                view.invalidate();
-                za4Var.m(i, 65536);
-                return true;
-            }
-            AccessibilityManager accessibilityManager = za4Var.h;
-            if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled() && (i4 = za4Var.k) != i) {
-                if (i4 != Integer.MIN_VALUE) {
-                    za4Var.k = TLObject.FLAG_31;
-                    view.invalidate();
-                    za4Var.m(i4, 65536);
-                }
-                za4Var.k = i;
-                view.invalidate();
-                za4Var.m(i, 32768);
-                return true;
-            }
-        } else if ((view.isFocused() || view.requestFocus()) && (i3 = za4Var.l) != i) {
-            if (i3 != Integer.MIN_VALUE) {
-                za4Var.l = TLObject.FLAG_31;
-                za4Var.m(i3, 8);
-            }
-            za4Var.l = i;
-            za4Var.m(i, 8);
-            return true;
-        }
-        return false;
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.a.setImageResource(i);
+        this.b.setText(charSequence);
+        this.c.setText(charSequence2);
     }
 
-    @Override // pp6
-    public final v4 g(int i) {
-        return new v4(AccessibilityNodeInfo.obtain(this.f.j(i).a));
+    public void setSubtitle(CharSequence charSequence) {
+        this.c.setText(charSequence);
     }
 
-    @Override // pp6
-    public final v4 h(int i) {
-        za4 za4Var = this.f;
-        int i2 = i == 2 ? za4Var.k : za4Var.l;
-        if (i2 == Integer.MIN_VALUE) {
-            return null;
-        }
-        return g(i2);
+    public void setTitle(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 }

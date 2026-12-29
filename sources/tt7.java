@@ -1,33 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class tt7 {
-    public final long a;
-    public final bpc b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public String i;
-    public boolean j;
-    public boolean k;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-    public tt7(bpc bpcVar) {
-        long j = eeg.b;
-        eeg.b = 1 + j;
-        this.a = j;
-        this.b = bpcVar;
-        String str = bpcVar.title;
-        this.c = str == null ? "" : str;
-        String str2 = bpcVar.message;
-        this.d = str2 == null ? "" : str2;
-        String str3 = bpcVar.button_text;
-        this.e = str3 != null ? str3 : "";
-        this.f = bpcVar.url;
-        this.g = bpcVar.sponsor_info;
-        this.h = bpcVar.additional_info;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class tt7 extends ow5 {
+    public static final Pattern e = Pattern.compile(" *$");
+
+    @Override // ow5
+    public final rq6 b() {
+        this.d++;
+        rq6 rq6Var = (rq6) this.b.d;
+        if (rq6Var instanceof nie) {
+            nie nieVar = (nie) rq6Var;
+            if (nieVar.g.endsWith(" ")) {
+                String str = nieVar.g;
+                Matcher matcher = e.matcher(str);
+                int end = matcher.find() ? matcher.end() - matcher.start() : 0;
+                if (end > 0) {
+                    nieVar.g = eu2.n(end, 0, str);
+                }
+                return end >= 2 ? new v54((byte) 1) : new v54((byte) 2);
+            }
+        }
+        return new v54((byte) 2);
+    }
+
+    @Override // ow5
+    public final char c() {
+        return '\n';
     }
 }

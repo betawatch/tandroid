@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bd0 implements re, do2 {
+public final /* synthetic */ class bd0 implements re, eo2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ qd0 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class bd0 implements re, do2 {
         this.b = qd0Var;
     }
 
-    @Override // do2
+    @Override // eo2
     public final void c(int i, int i2, boolean z) {
         qd0 qd0Var = this.b;
         if (i2 == 0) {
@@ -55,11 +55,11 @@ public final /* synthetic */ class bd0 implements re, do2 {
             }
             qd0Var.h0.f = i;
         }
-        yv7.e().k(yv7.A4, new Object[0]);
+        ex7.e().k(ex7.A4, new Object[0]);
         qd0Var.a.invalidate();
     }
 
-    @Override // do2
+    @Override // eo2
     public final int d(int i) {
         return 0;
     }
@@ -78,11 +78,11 @@ public final /* synthetic */ class bd0 implements re, do2 {
         }
     }
 
-    @Override // do2
+    @Override // eo2
     public final void b() {
     }
 
-    @Override // do2
+    @Override // eo2
     public final void a(boolean z) {
     }
 }

@@ -1,47 +1,30 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class afi extends nei implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class afi extends c4 {
+    public static final Parcelable.Creator<afi> CREATOR = new w5i((byte) 18);
+    public final int a;
+    public final ArrayList b;
+    public final urh c;
 
-    public afi(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
+    public afi(int i, ArrayList arrayList, urh urhVar) {
+        this.a = i;
+        this.b = arrayList;
+        this.c = urhVar;
     }
 
-    @Override // nei, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.j(this);
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        efi efiVar = new efi(Executors.callable(runnable, null));
-        return new pei(efiVar, this.b.schedule(efiVar, j, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        zei zeiVar = new zei(runnable);
-        return new pei(zeiVar, this.b.scheduleAtFixedRate(zeiVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        zei zeiVar = new zei(runnable);
-        return new pei(zeiVar, this.b.scheduleWithFixedDelay(zeiVar, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        efi efiVar = new efi(callable);
-        return new pei(efiVar, this.b.schedule(efiVar, j, timeUnit));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        n0i.p(parcel, 2, this.b);
+        n0i.k(parcel, 3, this.c, i);
+        n0i.s(parcel, r);
     }
 }

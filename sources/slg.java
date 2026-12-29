@@ -1,22 +1,23 @@
 // default package
 
-import java.util.concurrent.Executor;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class slg {
-    public static final slg d = new slg();
-    public final Runnable a;
-    public final Executor b;
-    public slg c;
+public final class slg extends c4 {
+    public static final Parcelable.Creator<slg> CREATOR = new mfg((byte) 27);
+    public final int a;
 
-    public slg() {
-        this.a = null;
-        this.b = null;
+    public slg(int i) {
+        this.a = i;
     }
 
-    public slg(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        n0i.s(parcel, r);
     }
 }

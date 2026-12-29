@@ -1,148 +1,75 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class x0g implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public v0g e;
-    public boolean f;
+public final class x0g {
+    public static final Pattern c = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
+    public static final Pattern d = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
+    public final r88 a = new r88();
+    public final StringBuilder b = new StringBuilder();
 
-    public x0g(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new zy7("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
+    public static String a(r88 r88Var, StringBuilder sb) {
+        boolean z = false;
+        sb.setLength(0);
+        int i = r88Var.b;
+        int i2 = r88Var.c;
+        while (i < i2 && !z) {
+            char c2 = (char) r88Var.a[i];
+            if ((c2 < 'A' || c2 > 'Z') && ((c2 < 'a' || c2 > 'z') && !((c2 >= '0' && c2 <= '9') || c2 == '#' || c2 == '-' || c2 == '.' || c2 == '_'))) {
+                z = true;
+            } else {
+                i++;
+                sb.append(c2);
+            }
+        }
+        r88Var.O(i - r88Var.b);
+        return sb.toString();
     }
 
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
+    public static String b(r88 r88Var, StringBuilder sb) {
+        c(r88Var);
+        if (r88Var.a() == 0) {
+            return null;
         }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
-            }
-            v0g v0gVar = this.e;
-            if (v0gVar == null || !v0gVar.isBinderAlive()) {
-                c();
-                return;
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-            }
-            this.e.a((w0g) this.d.poll());
-        }
+        String a = a(r88Var, sb);
+        return !a.isEmpty() ? a : String.valueOf((char) r88Var.A());
     }
 
-    public final synchronized Task b(Intent intent) {
-        w0g w0gVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
-        }
-        w0gVar = new w0g(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        w0gVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new fqf(scheduledThreadPoolExecutor.schedule(new uvf(w0gVar, (byte) 5), 20L, TimeUnit.SECONDS), (byte) 9));
-        this.d.add(w0gVar);
-        a();
-        return w0gVar.b.getTask();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0058 A[LOOP:0: B:15:0x0050->B:17:0x0058, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0065 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c() {
-        x0g x0gVar;
-        ArrayDeque arrayDeque;
-        i75 A;
-        Context context;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            StringBuilder sb = new StringBuilder("binder is dead. start connection? ");
-            sb.append(!this.f);
-            Log.d("FirebaseMessaging", sb.toString());
-        }
-        if (this.f) {
-            return;
-        }
-        this.f = true;
-        try {
-            A = i75.A();
-            context = this.a;
-            x0gVar = this;
-            try {
-            } catch (SecurityException e) {
-                e = e;
-                Log.e("FirebaseMessaging", "Exception while binding the service", e);
-                x0gVar.f = false;
-                while (true) {
-                    arrayDeque = x0gVar.d;
-                    if (!arrayDeque.isEmpty()) {
+    public static void c(r88 r88Var) {
+        while (true) {
+            for (boolean z = true; r88Var.a() > 0 && z; z = false) {
+                int i = r88Var.b;
+                byte[] bArr = r88Var.a;
+                byte b = bArr[i];
+                char c2 = (char) b;
+                if (c2 == '\t' || c2 == '\n' || c2 == '\f' || c2 == '\r' || c2 == ' ') {
+                    r88Var.O(1);
+                } else {
+                    int i2 = r88Var.c;
+                    int i3 = i + 2;
+                    if (i3 <= i2) {
+                        int i4 = i + 1;
+                        if (b == 47 && bArr[i4] == 42) {
+                            while (true) {
+                                int i5 = i3 + 1;
+                                if (i5 >= i2) {
+                                    break;
+                                }
+                                if (((char) bArr[i3]) == '*' && ((char) bArr[i5]) == '/') {
+                                    i3 += 2;
+                                    i2 = i3;
+                                } else {
+                                    i3 = i5;
+                                }
+                            }
+                            r88Var.O(i2 - r88Var.b);
+                        }
                     }
-                    ((w0g) arrayDeque.poll()).b.trySetResult(null);
                 }
             }
-        } catch (SecurityException e2) {
-            e = e2;
-            x0gVar = this;
-        }
-        if (A.R(context, context.getClass().getName(), this.b, x0gVar, 65)) {
             return;
         }
-        Log.e("FirebaseMessaging", "binding to the service failed");
-        x0gVar.f = false;
-        while (true) {
-            arrayDeque = x0gVar.d;
-            if (!arrayDeque.isEmpty()) {
-                return;
-            } else {
-                ((w0g) arrayDeque.poll()).b.trySetResult(null);
-            }
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
-        }
-        this.f = false;
-        if (iBinder instanceof v0g) {
-            this.e = (v0g) iBinder;
-            a();
-            return;
-        }
-        Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-        ArrayDeque arrayDeque = this.d;
-        while (!arrayDeque.isEmpty()) {
-            ((w0g) arrayDeque.poll()).b.trySetResult(null);
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
-        }
-        a();
     }
 }

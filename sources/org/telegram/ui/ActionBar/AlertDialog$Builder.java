@@ -7,22 +7,22 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public class AlertDialog$Builder {
     public final ze a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, wie wieVar, Context context) {
+    public AlertDialog$Builder(int i, ule uleVar, Context context) {
         this.b = new boolean[3];
         if (context == null && (context = nm.X(LaunchActivity.N1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, wieVar, context);
+        this.a = a(i, uleVar, context);
     }
 
-    public ze a(int i, wie wieVar, Context context) {
-        return new ze(i, wieVar, context);
+    public ze a(int i, ule uleVar, Context context) {
+        return new ze(i, uleVar, context);
     }
 
     public final void b() {
@@ -91,11 +91,11 @@ public class AlertDialog$Builder {
         zeVar.d0 = hashMap;
     }
 
-    public final void m(int i, wie wieVar) {
+    public final void m(int i, ule uleVar) {
         ze zeVar = this.a;
         zeVar.h0 = i;
-        zeVar.i0 = wieVar;
-        zeVar.g0 = aje.u0(i, wieVar);
+        zeVar.i0 = uleVar;
+        zeVar.g0 = yle.u0(i, uleVar);
     }
 
     public final void n(View view) {
@@ -115,7 +115,7 @@ public class AlertDialog$Builder {
                 return zeVar;
             }
             if (zArr[i] && (textView = (TextView) zeVar.d(-(i + 1))) != null) {
-                cke.X(textView, aje.k7, zeVar.m1);
+                ane.X(textView, yle.k7, zeVar.m1);
             }
             i++;
         }
@@ -129,8 +129,8 @@ public class AlertDialog$Builder {
         return this;
     }
 
-    public AlertDialog$Builder(Context context, wie wieVar) {
-        this(0, wieVar, context);
+    public AlertDialog$Builder(Context context, ule uleVar) {
+        this(0, uleVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

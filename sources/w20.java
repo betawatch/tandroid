@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w20 implements m7, af9 {
+public final /* synthetic */ class w20 implements m7, sg9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ j40 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class w20 implements m7, af9 {
         this.b = j40Var;
     }
 
-    @Override // af9
+    @Override // sg9
     public final boolean f(int i, View view) {
         if (!(view instanceof k40)) {
             return false;
@@ -45,27 +45,27 @@ public final /* synthetic */ class w20 implements m7, af9 {
                 break;
             case 1:
                 if (i == 1 || i == 2) {
-                    boolean z = fna.K0;
-                    if ((z && i == 1) || (fna.J0 && i == 2)) {
+                    boolean z = apa.K0;
+                    if ((z && i == 1) || (apa.J0 && i == 2)) {
                         MediaController.x().j0(0);
                     } else {
                         MediaController.x().j0(i);
                     }
                     j40Var.s1.f();
-                    if (z != fna.K0) {
+                    if (z != apa.K0) {
                         j40Var.q1.I0();
                         j40Var.I0(false);
                     }
                 } else if (i == 4) {
-                    if (fna.O0 == 1) {
-                        fna.F(0);
+                    if (apa.O0 == 1) {
+                        apa.F(0);
                     } else {
-                        fna.F(1);
+                        apa.F(1);
                     }
-                } else if (fna.O0 == 2) {
-                    fna.F(0);
+                } else if (apa.O0 == 2) {
+                    apa.F(0);
                 } else {
-                    fna.F(2);
+                    apa.F(2);
                 }
                 j40Var.T0();
                 break;

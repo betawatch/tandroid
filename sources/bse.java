@@ -1,160 +1,159 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class bse extends jf9 {
-    public int c;
-    public boolean d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public final /* synthetic */ dse r;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class bse extends k16 {
+    public String e;
+    public String f;
+    public String g;
+    public final StringBuilder h;
+    public String i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public f00 m;
 
-    public bse(dse dseVar) {
-        this.r = dseVar;
+    public bse(int i) {
+        super(i, (byte) 2);
+        this.h = new StringBuilder();
+        this.j = false;
+        this.k = false;
+        this.l = false;
     }
 
-    @Override // jf9
-    public final boolean D(kg9 kg9Var) {
-        return kg9Var.b() >= this.f && kg9Var.b() < this.h;
-    }
-
-    public final void E() {
-        this.e = -1;
-        this.f = -1;
-        this.h = -1;
-        this.n = -1;
-        this.c = 2;
-        this.d = true;
-        ArrayList arrayList = this.r.f;
-        if (arrayList.isEmpty()) {
-            return;
+    public final void A() {
+        if (this.m == null) {
+            this.m = new f00();
         }
-        int i = this.c;
-        int i2 = i + 1;
-        this.e = i;
-        int i3 = i + 2;
-        this.c = i3;
-        this.f = i2;
-        int size = (arrayList.size() - 1) + i3;
-        this.h = size;
-        this.c = size + 1;
-        this.n = size;
-    }
-
-    @Override // of9
-    public final int b() {
-        return this.c;
-    }
-
-    @Override // of9
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
+        String str = this.g;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            String trim = str.trim();
+            this.g = trim;
+            if (trim.length() > 0) {
+                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
+                f00 f00Var = this.m;
+                String str2 = this.g;
+                int c = f00Var.c(str2);
+                if (c != -1) {
+                    f00Var.c[c] = sb2;
+                } else {
+                    int i = f00Var.a;
+                    int i2 = i + 1;
+                    if (i2 < i) {
+                        ej6.j("Must be true");
+                        return;
+                    }
+                    String[] strArr = f00Var.b;
+                    int length = strArr.length;
+                    if (length < i2) {
+                        int i3 = length >= 4 ? i << 1 : 4;
+                        if (i2 <= i3) {
+                            i2 = i3;
+                        }
+                        String[] strArr2 = new String[i2];
+                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
+                        f00Var.b = strArr2;
+                        String[] strArr3 = f00Var.c;
+                        String[] strArr4 = new String[i2];
+                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+                        f00Var.c = strArr4;
+                    }
+                    String[] strArr5 = f00Var.b;
+                    int i4 = f00Var.a;
+                    strArr5[i4] = str2;
+                    f00Var.c[i4] = sb2;
+                    f00Var.a = i4 + 1;
+                }
+            }
         }
-        if (i == this.d) {
-            return 2;
-        }
-        if (i == this.e) {
-            return 3;
-        }
-        return i == this.n ? 5 : 4;
+        this.g = null;
+        this.j = false;
+        this.k = false;
+        k16.t(sb);
+        this.i = null;
     }
 
-    @Override // of9
-    public final void f() {
-        E();
-        super.f();
+    @Override // k16
+    /* renamed from: B, reason: merged with bridge method [inline-methods] */
+    public bse s() {
+        this.e = null;
+        this.f = null;
+        this.g = null;
+        k16.t(this.h);
+        this.i = null;
+        this.j = false;
+        this.k = false;
+        this.l = false;
+        this.m = null;
+        return this;
     }
 
-    @Override // of9
-    public final void t(kg9 kg9Var, int i) {
-        View view = kg9Var.a;
-        int i2 = this.e;
-        dse dseVar = this.r;
-        if (i < i2 || i2 <= 0) {
-            view.setAlpha(1.0f);
+    public final void u(char c) {
+        String valueOf = String.valueOf(c);
+        String str = this.g;
+        if (str != null) {
+            valueOf = str.concat(valueOf);
+        }
+        this.g = valueOf;
+    }
+
+    public final void v(char c) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
+        }
+        sb.append(c);
+    }
+
+    public final void w(String str) {
+        this.k = true;
+        String str2 = this.i;
+        StringBuilder sb = this.h;
+        if (str2 != null) {
+            sb.append(str2);
+            this.i = null;
+        }
+        if (sb.length() == 0) {
+            this.i = str;
         } else {
-            view.setAlpha(dseVar.I);
-        }
-        if (d(i) == 4) {
-            qj5 qj5Var = (qj5) view;
-            tub tubVar = (tub) dseVar.f.get(i - this.f);
-            qj5Var.e(tubVar, tubVar.title, (String) dseVar.h.get(i - this.f), i != this.h - 1);
-            qj5Var.c(dseVar.x.contains(Long.valueOf(tubVar.id)), false);
+            sb.append(str);
         }
     }
 
-    @Override // of9
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        View view;
-        if (i == 1) {
-            Context context = viewGroup.getContext();
-            ese eseVar = new ese(context);
-            ImageView imageView = new ImageView(context);
-            int i2 = aje.g9;
-            cke.s(imageView, i2, null, PorterDuff.Mode.MULTIPLY);
-            TextView textView = new TextView(context);
-            rh4.w(textView, i2, null, 1, 20.0f);
-            textView.setGravity(17);
-            eseVar.addView(textView, nqh.d(-1, -2.0f, 51, 52.0f, 75.0f, 52.0f, 0.0f));
-            TextView textView2 = new TextView(context);
-            eseVar.a = textView2;
-            cke.X(textView2, aje.a9, null);
-            textView2.setTextSize(1, 14.0f);
-            textView2.setGravity(17);
-            eseVar.addView(textView2, nqh.d(-1, -2.0f, 51, 36.0f, 110.0f, 36.0f, 0.0f));
-            TextPaint textPaint = new TextPaint(1);
-            textPaint.setColor(-1);
-            textPaint.setTextSize(nm.M(12.0f));
-            textPaint.setTypeface(nm.o());
-            u91 u91Var = new u91(context, new Paint(1), textPaint);
-            u91Var.setWillNotDraw(false);
-            u91Var.addView(imageView, nqh.e(-2, -2, 1));
-            eseVar.addView(u91Var, nqh.d(-2, -2.0f, 49, 0.0f, 12.0f, 0.0f, 6.0f));
-            textView.setText(ki6.M0(2131743488, null));
-            imageView.setImageResource(R.drawable.groups_limit1);
-            dse dseVar = this.r;
-            dseVar.y = eseVar;
-            int i3 = dseVar.K;
-            dseVar.y.setMessageText(i3 == 0 ? ki6.M0(2131743485, null) : i3 == 1 ? ki6.M0(2131743486, null) : ki6.M0(2131743487, null));
-            wf9 wf9Var = new wf9(-1, -2);
-            ((ViewGroup.MarginLayoutParams) wf9Var).bottomMargin = nm.M(16.0f);
-            ((ViewGroup.MarginLayoutParams) wf9Var).topMargin = nm.M(23.0f);
-            dseVar.y.setLayoutParams(wf9Var);
-            view = eseVar;
-        } else if (i == 2) {
-            yka ykaVar = new yka(viewGroup.getContext(), (g59) null);
-            Drawable Y0 = aje.Y0(viewGroup.getContext(), R.drawable.greydivider, aje.V6);
-            int i4 = aje.U6;
-            ColorDrawable colorDrawable = new ColorDrawable(aje.v0(null, i4, false));
-            vo2 vo2Var = new vo2(colorDrawable, Y0);
-            vo2Var.x = true;
-            ykaVar.setBackground(vo2Var);
-            cke.x(ykaVar, colorDrawable, i4, null, PorterDuff.Mode.SRC_IN);
-            view = ykaVar;
-        } else if (i != 3) {
-            view = i != 5 ? new qj5(viewGroup.getContext(), 1, 0, false) : new y54(viewGroup.getContext(), nm.M(12.0f));
-        } else {
-            zl5 zl5Var = new zl5(viewGroup.getContext(), aje.F6, 21, 8, false, null);
-            zl5Var.setHeight(54);
-            zl5Var.setText(ki6.M0(2131748852, null));
-            view = zl5Var;
+    public final void x(int[] iArr) {
+        this.k = true;
+        String str = this.i;
+        StringBuilder sb = this.h;
+        if (str != null) {
+            sb.append(str);
+            this.i = null;
         }
-        return new ue9(view);
+        for (int i : iArr) {
+            sb.appendCodePoint(i);
+        }
+    }
+
+    public final void y(String str) {
+        String str2 = this.e;
+        if (str2 != null) {
+            str = str2.concat(str);
+        }
+        this.e = str;
+        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
+    }
+
+    public final String z() {
+        String str = this.e;
+        if (str != null && str.length() != 0) {
+            return this.e;
+        }
+        ej6.j("Must be false");
+        return null;
     }
 }

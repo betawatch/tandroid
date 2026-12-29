@@ -1,127 +1,96 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class skg extends u1g implements Set, j$.util.Set {
-    public static final /* synthetic */ int r = 0;
-    public transient dkg n;
+public final class skg extends ocg {
+    public final /* synthetic */ alg c;
 
-    public static skg y(int i, Object... objArr) {
-        if (i == 0) {
-            return aog.J;
-        }
-        if (i == 1) {
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            return new epg(obj);
-        }
-        int z = z(i);
-        Object[] objArr2 = new Object[z];
-        int i2 = z - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                i1g.h(emb.j(i5, "at index "));
-                return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public skg(alg algVar) {
+        super((byte) 1);
+        this.c = algVar;
+    }
+
+    @Override // ocg
+    public final void T(ht htVar, String str, String str2, boolean z) {
+        alg algVar = this.c;
+        algVar.u = htVar;
+        algVar.v = str;
+        cfi cfiVar = new cfi(new Status(0, null, null, null), htVar, str, str2, z);
+        synchronized (algVar.s) {
+            TaskCompletionSource taskCompletionSource = algVar.p;
+            if (taskCompletionSource != null) {
+                taskCompletionSource.setResult(cfiVar);
             }
-            int hashCode = obj2.hashCode();
-            int rotateLeft = (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
-            while (true) {
-                int i6 = rotateLeft & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
-                }
-                if (!obj3.equals(obj2)) {
-                    rotateLeft++;
-                }
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new epg(obj4);
-        }
-        if (z(i4) < z / 2) {
-            return y(i4, objArr);
-        }
-        if (i4 <= 0) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new aog(i3, i2, i4, objArr, objArr2);
-    }
-
-    public static int z(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
-        }
-        if (max < 1073741824) {
-            return TLObject.FLAG_30;
-        }
-        ji6.l("collection too large");
-        return 0;
-    }
-
-    public dkg A() {
-        dkg dkgVar = this.n;
-        if (dkgVar != null) {
-            return dkgVar;
-        }
-        dkg B = B();
-        this.n = B;
-        return B;
-    }
-
-    public dkg B() {
-        Object[] array = toArray(u1g.f);
-        jig jigVar = dkg.n;
-        return dkg.A(array.length, array);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof skg) && (this instanceof aog) && (((skg) obj) instanceof aog) && ((aog) this).w != obj.hashCode()) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Set)) {
-            return false;
-        }
-        Set set = (Set) obj;
-        try {
-            if (size() == set.size()) {
-                return containsAll(set);
-            }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+            algVar.p = null;
         }
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        return n4i.a(this);
+    @Override // ocg
+    public final void V(int i) {
+        this.c.i(i);
+    }
+
+    @Override // ocg
+    public final void W(int i) {
+        alg algVar = this.c;
+        alg.g(algVar, i);
+        if (algVar.E != null) {
+            alg.k(algVar).post(new ckg(this, i, (byte) 2));
+        }
+    }
+
+    @Override // ocg
+    public final void X(int i) {
+        alg.g(this.c, i);
+    }
+
+    @Override // ocg
+    public final void Y(fbg fbgVar) {
+        alg.k(this.c).post(new trg(this, fbgVar, (byte) 18));
+    }
+
+    @Override // ocg
+    public final void Z(int i) {
+        alg.g(this.c, i);
+    }
+
+    @Override // ocg
+    public final void b0(int i) {
+        alg.k(this.c).post(new ckg(this, i, (byte) 1));
+    }
+
+    @Override // ocg
+    public final void c0(rbg rbgVar) {
+        alg.k(this.c).post(new ay4((Object) this, (Object) rbgVar, (byte) 20));
+    }
+
+    @Override // ocg
+    public final void d0(int i) {
+        alg.k(this.c).post(new ckg(this, i, (byte) 0));
+    }
+
+    @Override // ocg
+    public final void e0(long j) {
+        alg.f(this.c, j, 0);
+    }
+
+    @Override // ocg
+    public final void f0(int i, long j) {
+        alg.f(this.c, j, i);
+    }
+
+    @Override // ocg
+    public final void h0(int i) {
+        alg.k(this.c).post(new ckg(this, i, (byte) 3));
+    }
+
+    @Override // ocg
+    public final void i0(String str, String str2) {
+        alg.H.b("Receive (type=text, ns=%s) %s", str, str2);
+        alg.k(this.c).post(new wz1(this, str, str2, false, (byte) 5));
     }
 }

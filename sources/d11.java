@@ -1,25 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public interface d11 {
-    void a(String str);
-
-    void b(float f);
-
-    void c(k11 k11Var);
-
-    void d(long j);
-
-    void e(u01 u01Var);
-
-    void f();
-
-    void g(long j, int i, long j2);
-
-    long h();
-
-    oi i(h11 h11Var, g11 g11Var);
-
-    c11 j(Runnable runnable, long j);
+    void cancel();
 }

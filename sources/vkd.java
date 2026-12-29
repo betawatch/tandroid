@@ -1,36 +1,19 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vkd extends TLMethod {
-    private int flags;
-    public p5c parent_peer;
-    public b9c user_id;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (m3d) TLObject.TLdeserialize("account.paidMessagesRevenue", 504403720 != i ? null : new m3d(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.getPaidMessagesRevenue";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(431639143);
-        int flag = TLObject.setFlag(this.flags, 1, this.parent_peer != null);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.parent_peer.serializeToStream(outputSerializedData);
-        }
-        this.user_id.serializeToStream(outputSerializedData);
-    }
+public abstract class vkd extends TLObject {
+    public int flags;
+    public boolean isFinal;
+    public int pts;
+    public int timeout;
+    public ArrayList<TLRPC.Message> new_messages = new ArrayList<>();
+    public ArrayList<rvc> other_updates = new ArrayList<>();
+    public ArrayList<bxb> chats = new ArrayList<>();
+    public ArrayList<k2d> users = new ArrayList<>();
+    public ArrayList<TLRPC.Message> messages = new ArrayList<>();
 }

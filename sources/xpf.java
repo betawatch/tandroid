@@ -1,29 +1,19 @@
 // default package
 
-import android.view.animation.OvershootInterpolator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xpf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ upf b;
+public final class xpf extends u45 {
+    public final /* synthetic */ xh2 H;
 
-    public /* synthetic */ xpf(upf upfVar, byte b) {
-        this.a = b;
-        this.b = upfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xpf(xh2 xh2Var, xh2 xh2Var2) {
+        super(xh2Var, 1.0f);
+        this.H = xh2Var2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        upf upfVar = this.b;
-        switch (b) {
-            case 0:
-                upfVar.animate().rotation(0.0f).setDuration(120L).start();
-                break;
-            default:
-                upfVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.H.invalidate();
     }
 }

@@ -1,39 +1,30 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class m2b extends j2b {
-    public final boolean c;
-    public final ImageReceiver d;
+public final /* synthetic */ class m2b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v4b b;
+    public final /* synthetic */ aid c;
 
-    public m2b(View view, tpc tpcVar) {
-        this.a = tpcVar.name;
-        this.b = pzh.a(tpcVar);
-        this.c = true;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.d = imageReceiver;
-        s7b.m1(imageReceiver, tpcVar.document, yv7.p2);
+    public /* synthetic */ m2b(v4b v4bVar, aid aidVar, byte b) {
+        this.a = b;
+        this.b = v4bVar;
+        this.c = aidVar;
     }
 
-    @Override // j2b
-    public final void a() {
-        if (this.c) {
-            this.d.J();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        aid aidVar = this.c;
+        v4b v4bVar = this.b;
+        switch (b) {
+            case 0:
+                mk7.w1(v4bVar.a).d4(aidVar.updates, false);
+                break;
+            default:
+                mk7.w1(v4bVar.a).d4(aidVar.updates, false);
+                break;
         }
-    }
-
-    @Override // j2b
-    public final boolean b() {
-        return this.d.x() != null;
-    }
-
-    public m2b(cg0 cg0Var, tpc tpcVar) {
-        this.a = tpcVar.name;
-        this.b = pzh.a(tpcVar);
-        this.c = false;
-        this.d = cg0Var.getImageReceiver();
     }
 }

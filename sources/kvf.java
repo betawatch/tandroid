@@ -1,33 +1,70 @@
 // default package
 
-import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class kvf implements WebMessagePayloadBoundaryInterface {
-    public final byte[] a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kvf implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pvf b;
 
-    public kvf(byte[] bArr) {
-        this.a = bArr;
+    public /* synthetic */ kvf(pvf pvfVar, byte b) {
+        this.a = b;
+        this.b = pvfVar;
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final byte[] getAsArrayBuffer() {
-        return this.a;
-    }
-
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final String getAsString() {
-        throw new IllegalStateException("Expected 0, but type is 1");
-    }
-
-    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
-    public final String[] getSupportedFeatures() {
-        return new String[0];
-    }
-
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final int getType() {
-        return 1;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        pvf pvfVar = this.b;
+        switch (b) {
+            case 0:
+                if (pvfVar.y != null) {
+                    nm.x1(pvfVar.R);
+                    pvfVar.u0(null, pvfVar.y);
+                    break;
+                }
+                break;
+            case 1:
+                if (pvfVar.y != null) {
+                    nm.x1(pvfVar.R);
+                    pvfVar.u0(null, pvfVar.y);
+                    break;
+                }
+                break;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) pvfVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(pvfVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            pvfVar.R.setText(coerceToText.toString().trim());
+                            l7 l7Var = pvfVar.R;
+                            l7Var.setSelection(l7Var.length());
+                            break;
+                        } else {
+                            pvfVar.W = false;
+                            pvfVar.x0(true);
+                            break;
+                        }
+                    } else {
+                        pvfVar.W = false;
+                        pvfVar.x0(true);
+                        break;
+                    }
+                } else {
+                    pvfVar.W = false;
+                    pvfVar.x0(true);
+                    break;
+                }
+                break;
+            default:
+                pvfVar.q0();
+                break;
+        }
     }
 }

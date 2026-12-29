@@ -1,21 +1,22 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wh9 implements Executor {
-    public final /* synthetic */ ExecutorService a;
-    public final /* synthetic */ ua5 b;
+public final class wh9 extends w1 {
+    public static final Parcelable.Creator<wh9> CREATOR = new v1((byte) 1);
+    public Parcelable c;
 
-    public wh9(ExecutorService executorService, ua5 ua5Var) {
-        this.a = executorService;
-        this.b = ua5Var;
+    public wh9(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = parcel.readParcelable(classLoader == null ? nh9.class.getClassLoader() : classLoader);
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
+    @Override // w1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeParcelable(this.c, 0);
     }
 }

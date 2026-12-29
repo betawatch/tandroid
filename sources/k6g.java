@@ -1,61 +1,50 @@
 // default package
 
-import android.content.Context;
 import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class k6g extends p75 {
-    public final j6g F;
-
-    public k6g(Context context, Looper looper, ai4 ai4Var, j6g j6gVar, w75 w75Var, x75 x75Var) {
-        super(68, ai4Var, w75Var, x75Var, context, looper);
-        j6gVar = j6gVar == null ? j6g.c : j6gVar;
-        cj9 cj9Var = new cj9((byte) 21);
-        cj9Var.b = Boolean.FALSE;
-        j6g j6gVar2 = j6g.c;
-        j6gVar.getClass();
-        cj9Var.b = Boolean.valueOf(j6gVar.a);
-        cj9Var.c = j6gVar.b;
-        cj9Var.c = e6g.a();
-        this.F = new j6g(cj9Var);
-    }
-
-    @Override // hi0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class k6g extends x5g {
+    @Override // x5g
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i == 2) {
+            Parcelable.Creator creator = Bundle.CREATOR;
+            Bundle bundle = (Bundle) c6g.a(parcel);
+            c6g.b(parcel);
+            e(bundle);
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
-        return queryLocalInterface instanceof m6g ? (m6g) queryLocalInterface : new m6g(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+        if (i == 3) {
+            Parcelable.Creator creator2 = Bundle.CREATOR;
+            Bundle bundle2 = (Bundle) c6g.a(parcel);
+            c6g.b(parcel);
+            c(bundle2);
+            return true;
+        }
+        if (i == 4) {
+            Parcelable.Creator creator3 = Bundle.CREATOR;
+            Bundle bundle3 = (Bundle) c6g.a(parcel);
+            c6g.b(parcel);
+            d(bundle3);
+            return true;
+        }
+        if (i != 5) {
+            return false;
+        }
+        Parcelable.Creator creator4 = Bundle.CREATOR;
+        Bundle bundle4 = (Bundle) c6g.a(parcel);
+        c6g.b(parcel);
+        b(bundle4);
+        return true;
     }
 
-    @Override // hi0
-    public final Bundle h() {
-        j6g j6gVar = this.F;
-        j6gVar.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putString("consumer_package", null);
-        bundle.putBoolean("force_save_dialog", j6gVar.a);
-        bundle.putString("log_session_id", j6gVar.b);
-        return bundle;
-    }
+    public abstract void b(Bundle bundle);
 
-    @Override // hi0
-    public final int i() {
-        return 12800000;
-    }
+    public abstract void c(Bundle bundle);
 
-    @Override // hi0
-    public final String l() {
-        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
-    }
+    public abstract void d(Bundle bundle);
 
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.gms.auth.api.credentials.service.START";
-    }
+    public abstract void e(Bundle bundle);
 }

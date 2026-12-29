@@ -1,28 +1,27 @@
 // default package
 
-import android.view.Surface;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class cz9 implements vz9 {
-    public final /* synthetic */ kz9 a;
+public final class cz9 {
+    public static final cz9 a;
+    public static final cz9 b;
+    public static final /* synthetic */ cz9[] c;
 
-    public cz9(kz9 kz9Var) {
-        this.a = kz9Var;
+    static {
+        cz9 cz9Var = new cz9("FRONT", 0);
+        a = cz9Var;
+        cz9 cz9Var2 = new cz9("BACK", 1);
+        b = cz9Var2;
+        c = new cz9[]{cz9Var, cz9Var2};
     }
 
-    @Override // vz9
-    public final void a(int i, int i2) {
-        nm.h3(new su(this, i / i2, (byte) 5));
+    public static cz9 valueOf(String str) {
+        return (cz9) Enum.valueOf(cz9.class, str);
     }
 
-    @Override // vz9
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // vz9
-    public final Surface getSurface() {
-        return this.a.u0;
+    public static cz9[] values() {
+        return (cz9[]) c.clone();
     }
 }

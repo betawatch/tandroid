@@ -1,22 +1,23 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class nv6 extends Binder implements tq5 {
-    public static tq5 a(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class nv6 implements Runnable {
+    public final /* synthetic */ MediaController a;
+
+    public nv6(MediaController mediaController) {
+        this.a = mediaController;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        MediaController mediaController = this.a;
+        dc7 dc7Var = mediaController.y0;
+        if (dc7Var == null) {
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("androidx.media3.session.IMediaController");
-        if (queryLocalInterface != null && (queryLocalInterface instanceof tq5)) {
-            return (tq5) queryLocalInterface;
-        }
-        sq5 sq5Var = new sq5();
-        sq5Var.a = iBinder;
-        return sq5Var;
+        pg4.I(dc7Var.K1).e0(mediaController.y0.I0(), true, false);
     }
 }

@@ -6,28 +6,28 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class kqd extends TLMethod {
-    public TLRPC.TL_chatBannedRights banned_rights;
-    public h2c channel;
-    public p5c participant;
+    public g6c file;
+    public String file_name;
+    public String mime_type;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return TLRPC.Document.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.editBanned";
+        return "account.uploadRingtone";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1763259007);
-        this.channel.serializeToStream(outputSerializedData);
-        this.participant.serializeToStream(outputSerializedData);
-        this.banned_rights.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-2095414366);
+        this.file.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.file_name);
+        outputSerializedData.writeString(this.mime_type);
     }
 }

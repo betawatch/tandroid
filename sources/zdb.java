@@ -1,216 +1,37 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zdb implements RequestDelegate {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zdb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ceb b;
+    public final /* synthetic */ meb b;
 
-    public /* synthetic */ zdb(ceb cebVar, byte b) {
+    public /* synthetic */ zdb(meb mebVar, byte b) {
         this.a = b;
-        this.b = cebVar;
+        this.b = mebVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bg7 bg7Var;
-        int i;
-        boolean z;
-        int i2;
-        int i3;
-        boolean z2;
-        int i4;
-        int i5;
-        ArrayList arrayList;
-        int i6;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        meb mebVar = this.b;
+        switch (b) {
             case 0:
-                ceb cebVar = this.b;
-                long j = cebVar.N;
-                String str = cebVar.f;
-                boolean z3 = cebVar.b;
-                kgb kgbVar = cebVar.c;
-                int i7 = cebVar.Q.a;
-                byte b = 1;
-                aib aibVar = null;
-                if (tLObject instanceof ezc) {
-                    cebVar.M = false;
-                    ezc ezcVar = (ezc) tLObject;
-                    if (kgbVar.b0) {
-                        gj7.w1(i7).f4(ezcVar, false);
-                        nm.h3(new aeb(cebVar, b));
-                        break;
-                    } else {
-                        int i8 = 0;
-                        int i9 = 0;
-                        TL_stories.StoryItem storyItem = null;
-                        while (i8 < ezcVar.updates.size()) {
-                            if (ezcVar.updates.get(i8) instanceof lyc) {
-                                TL_stories.StoryItem storyItem2 = ((lyc) ezcVar.updates.get(i8)).story;
-                                storyItem2.attachPath = cebVar.e;
-                                storyItem2.firstFramePath = str;
-                                storyItem2.justUploaded = !z3;
-                                int i10 = storyItem2.id;
-                                if (storyItem == null) {
-                                    storyItem = storyItem2;
-                                } else {
-                                    storyItem.media = storyItem2.media;
-                                }
-                                i9 = i10;
-                            }
-                            if (ezcVar.updates.get(i8) instanceof myc) {
-                                myc mycVar = (myc) ezcVar.updates.get(i8);
-                                if (storyItem == null) {
-                                    storyItem = new TL_stories.TL_storyItem();
-                                    int currentTime = ConnectionsManager.getInstance(i7).getCurrentTime();
-                                    storyItem.date = currentTime;
-                                    int i11 = kgbVar.I0;
-                                    if (i11 == Integer.MAX_VALUE) {
-                                        i11 = 86400;
-                                    }
-                                    storyItem.expire_date = currentTime + i11;
-                                    storyItem.parsedPrivacy = aibVar;
-                                    ArrayList arrayList2 = kgbVar.F0;
-                                    ArrayList<kkc> arrayList3 = new ArrayList<>();
-                                    int i12 = 0;
-                                    while (i12 < arrayList2.size()) {
-                                        h6c h6cVar = (h6c) arrayList2.get(i12);
-                                        int i13 = i8;
-                                        if (h6cVar != null) {
-                                            if (h6cVar instanceof i6c) {
-                                                arrayList3.add(new lkc());
-                                            } else if (h6cVar instanceof l6c) {
-                                                arrayList3.add(new okc());
-                                            } else if (h6cVar instanceof m6c) {
-                                                arrayList3.add(new pkc());
-                                            } else {
-                                                if (h6cVar instanceof p6c) {
-                                                    p6c p6cVar = (p6c) h6cVar;
-                                                    wkc wkcVar = new wkc();
-                                                    z2 = z3;
-                                                    i4 = i9;
-                                                    int i14 = 0;
-                                                    while (i14 < p6cVar.users.size()) {
-                                                        i14 = fhg.f(i14, 1, p6cVar.users.get(i14).user_id, wkcVar.users);
-                                                        i7 = i7;
-                                                        arrayList2 = arrayList2;
-                                                        i12 = i12;
-                                                    }
-                                                    i5 = i7;
-                                                    arrayList = arrayList2;
-                                                    i6 = i12;
-                                                    arrayList3.add(wkcVar);
-                                                } else {
-                                                    z2 = z3;
-                                                    i4 = i9;
-                                                    i5 = i7;
-                                                    arrayList = arrayList2;
-                                                    i6 = i12;
-                                                    if (h6cVar instanceof n6c) {
-                                                        n6c n6cVar = (n6c) h6cVar;
-                                                        rkc rkcVar = new rkc();
-                                                        for (int i15 = 0; i15 < n6cVar.users.size(); i15 = fhg.f(i15, 1, n6cVar.users.get(i15).user_id, rkcVar.users)) {
-                                                        }
-                                                        arrayList3.add(rkcVar);
-                                                    }
-                                                }
-                                                i12 = i6 + 1;
-                                                i8 = i13;
-                                                z3 = z2;
-                                                i9 = i4;
-                                                i7 = i5;
-                                                arrayList2 = arrayList;
-                                            }
-                                        }
-                                        z2 = z3;
-                                        i4 = i9;
-                                        i5 = i7;
-                                        arrayList = arrayList2;
-                                        i6 = i12;
-                                        i12 = i6 + 1;
-                                        i8 = i13;
-                                        z3 = z2;
-                                        i9 = i4;
-                                        i7 = i5;
-                                        arrayList2 = arrayList;
-                                    }
-                                    i = i8;
-                                    z = z3;
-                                    i2 = i9;
-                                    i3 = i7;
-                                    storyItem.privacy = arrayList3;
-                                    storyItem.pinned = kgbVar.I0 == Integer.MAX_VALUE;
-                                    storyItem.dialogId = b6f.h(i3).n;
-                                    storyItem.attachPath = cebVar.e;
-                                    storyItem.firstFramePath = str;
-                                    storyItem.id = mycVar.id;
-                                    storyItem.justUploaded = !z;
-                                    i8 = i + 1;
-                                    z3 = z;
-                                    i9 = i2;
-                                    i7 = i3;
-                                    aibVar = null;
-                                }
-                            }
-                            i = i8;
-                            z = z3;
-                            i2 = i9;
-                            i3 = i7;
-                            i8 = i + 1;
-                            z3 = z;
-                            i9 = i2;
-                            i7 = i3;
-                            aibVar = null;
-                        }
-                        boolean z4 = z3;
-                        int i16 = i7;
-                        if (cebVar.w) {
-                            dae daeVar = new dae();
-                            daeVar.peer = gj7.w1(i16).n1(j);
-                            daeVar.id.add(Integer.valueOf(i9));
-                            ConnectionsManager.getInstance(i16).sendRequest(daeVar, new zdb(cebVar, (byte) 1));
-                        } else {
-                            if ((i9 == 0 || z4) && storyItem != null) {
-                                lyc lycVar = new lyc();
-                                lycVar.peer = gj7.w1(i16).C1(j);
-                                lycVar.story = storyItem;
-                                nm.h3(new r0b((Object) cebVar, (Object) lycVar, (byte) 25));
-                            }
-                            TLRPC.MessageMedia messageMedia = storyItem.media;
-                            if (messageMedia != null && storyItem.attachPath != null) {
-                                if (messageMedia.document != null) {
-                                    og4.I(i16).h0(storyItem.attachPath, storyItem.media.document);
-                                } else {
-                                    TLRPC.Photo photo = messageMedia.photo;
-                                    if (photo != null) {
-                                        og4.I(i16).h0(storyItem.attachPath, og4.y(photo.sizes, ConnectionsManager.DEFAULT_DATACENTER_ID, false, null, false));
-                                    }
-                                }
-                            }
-                            nm.h3(new eoa((Object) cebVar, j, (Object) storyItem, (byte) 6));
-                            gj7.w1(i16).e4(ezcVar.updates, ezcVar.users, ezcVar.chats, false, ezcVar.date);
-                        }
-                    }
-                } else if (tLObject instanceof mrb) {
-                    cebVar.P = (mrb) tLObject;
-                } else if (tL_error != null && qh4.r(tL_error.text) && kgbVar.c0 != null && (bg7Var = kgbVar.d0) != null) {
-                    bg7Var.a(new beb(cebVar, (byte) 0));
-                    kgbVar.d0 = null;
-                    break;
-                } else if (tL_error != null && !z3) {
-                    nm.h3(new r0b((Object) cebVar, (Object) tL_error, (byte) 26));
-                }
-                nm.h3(new aeb(cebVar, (byte) 1));
+                mebVar.m1.f();
+                break;
+            case 1:
+                mebVar.m1.f();
+                break;
+            case 2:
+                mebVar.dismiss();
+                zz6.e0(mebVar.a).j2(mebVar.getContext(), mebVar.L1, 1, mebVar.E1, false, false);
+                break;
+            case 3:
+                mk7.w1(mebVar.a).M3("stickers", mebVar.E1, 1, null);
                 break;
             default:
-                nm.h3(new gdb(this.b.Q, (byte) 2));
+                mebVar.dismiss();
+                zz6.e0(mebVar.a).j2(mebVar.getContext(), mebVar.L1, 1, mebVar.E1, false, false);
                 break;
         }
     }

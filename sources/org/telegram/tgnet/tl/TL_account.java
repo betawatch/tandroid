@@ -4,11 +4,11 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class TL_account {
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static class TL_businessBotRights extends TLObject {
         public static final int constructor = -1604170505;
         public boolean change_gift_settings;
@@ -151,13 +151,13 @@ public class TL_account {
         }
     }
 
-    /* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
     public static class TL_inputBusinessAwayMessage extends TLObject {
         public static final int constructor = -2094959136;
         public int flags;
         public boolean offline_only;
-        public g2c recipients;
-        public rrb schedule;
+        public x4c recipients;
+        public ztb schedule;
         public int shortcut_id;
 
         @Override // org.telegram.tgnet.TLObject
@@ -166,9 +166,9 @@ public class TL_account {
             this.flags = readInt32;
             this.offline_only = TLObject.hasFlag(readInt32, 1);
             this.shortcut_id = inputSerializedData.readInt32(z);
-            this.schedule = rrb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.schedule = ztb.a(inputSerializedData, inputSerializedData.readInt32(z), z);
             int readInt322 = inputSerializedData.readInt32(z);
-            this.recipients = (g2c) TLObject.TLdeserialize("inputBusinessRecipients", 1871393450 != readInt322 ? null : new g2c(), inputSerializedData, readInt322, z);
+            this.recipients = (x4c) TLObject.TLdeserialize("inputBusinessRecipients", 1871393450 != readInt322 ? null : new x4c(), inputSerializedData, readInt322, z);
         }
 
         @Override // org.telegram.tgnet.TLObject

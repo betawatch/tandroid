@@ -1,511 +1,247 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.text.Spannable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ej4 extends e {
-    public boolean H;
-    public int I;
-    public boolean J;
-    public int K;
-    public int L;
-    public int M;
-    public int N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public fs4 S;
-    public ri4 T;
-    public final wy3 U;
-    public qje a;
-    public dj4 b;
-    public final ni7 c;
-    public final TL_chatlists.TL_exportedChatlistInvite d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList h;
-    public pta n;
-    public int r;
-    public long s;
-    public long w;
-    public d8f x;
-    public d8f y;
+public final class ej4 extends bh9 {
+    public final /* synthetic */ fj4 c;
 
-    public ej4(ni7 ni7Var, TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        super(null);
-        this.e = new ArrayList();
-        this.f = new ArrayList();
-        this.h = new ArrayList();
-        this.r = -5;
-        this.H = false;
-        this.K = 0;
-        this.L = -1;
-        this.M = -1;
-        this.N = -1;
-        this.O = -1;
-        this.P = -1;
-        this.Q = -1;
-        this.R = -1;
-        this.U = new wy3((Object) this, (byte) 28);
-        this.c = ni7Var;
-        this.d = tL_exportedChatlistInvite;
+    public ej4(fj4 fj4Var) {
+        this.c = fj4Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean canBeginSlide() {
-        return h0(true);
+    @Override // bh9
+    public final boolean D(ci9 ci9Var) {
+        return ci9Var.f == 4;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:54:0x0193  */
-    @Override // org.telegram.ui.ActionBar.e
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final View createView(Context context) {
-        ArrayList arrayList;
-        dj4 dj4Var;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        q0(false);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new fi2(this, (byte) 16));
-        this.n = this.simpleActionBar.D(1, ki6.M0(2131745508, null), null, null);
-        i0();
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        qje qjeVar = new qje(context, null, (byte) 7);
-        this.a = qjeVar;
-        qjeVar.setLayoutManager(new tb6(1, false));
-        this.a.setVerticalScrollBarEnabled(false);
-        this.a.z1();
-        this.a.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, nqh.c(-1.0f, -1));
-        qje qjeVar2 = this.a;
-        dj4 dj4Var2 = new dj4(this);
-        this.b = dj4Var2;
-        qjeVar2.setAdapter(dj4Var2);
-        this.a.setOnItemClickListener(new t(this, (byte) 27));
-        gj7 messagesController = getMessagesController();
-        ni7 ni7Var = this.c;
-        messagesController.F5(ni7Var);
-        ArrayList arrayList2 = this.h;
-        arrayList2.clear();
-        ArrayList arrayList3 = this.f;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = this.d;
-        if (tL_exportedChatlistInvite != null) {
-            for (int i = 0; i < tL_exportedChatlistInvite.peers.size(); i++) {
-                long n = fj3.n(tL_exportedChatlistInvite.peers.get(i));
-                arrayList2.add(Long.valueOf(n));
-                this.e.add(Long.valueOf(n));
-                arrayList3.add(Long.valueOf(n));
-            }
-        }
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList4 = ni7Var.k;
-            arrayList = ni7Var.k;
-            if (i2 >= arrayList4.size()) {
-                break;
-            }
-            yxb yxbVar = (yxb) arrayList.get(i2);
-            if (yxbVar != null && !fj3.B(yxbVar.id) && !arrayList2.contains(Long.valueOf(yxbVar.id))) {
-                if (yxbVar.id < 0 ? hk4.r0(getMessagesController().O0(Long.valueOf(-yxbVar.id))) : false) {
-                    arrayList2.add(Long.valueOf(yxbVar.id));
-                    arrayList3.add(Long.valueOf(yxbVar.id));
-                }
-            }
-            i2++;
-        }
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            yxb yxbVar2 = (yxb) arrayList.get(i3);
-            if (yxbVar2 != null && !fj3.B(yxbVar2.id) && !arrayList2.contains(Long.valueOf(yxbVar2.id)) && !arrayList3.contains(Long.valueOf(yxbVar2.id))) {
-                arrayList2.add(Long.valueOf(yxbVar2.id));
-            }
-        }
-        this.K = 1;
-        if (tL_exportedChatlistInvite != null) {
-            this.M = 1;
-            this.L = 2;
-            this.K = 4;
-            this.N = 3;
-        } else {
-            this.M = -1;
-            this.L = -1;
-            this.N = -1;
-            if (arrayList2.isEmpty()) {
-                this.O = -1;
-                this.P = -1;
-                this.Q = -1;
-                this.R = -1;
-                dj4Var = this.b;
-                if (dj4Var != null) {
-                    dj4Var.f();
-                }
-                return this.fragmentView;
-            }
-        }
-        int i4 = this.K;
-        int i5 = i4 + 1;
-        this.O = i4;
-        int i6 = i4 + 2;
-        this.K = i6;
-        this.P = i5;
-        int size = (arrayList2.size() - 1) + i6;
-        this.Q = size;
-        this.K = size + 1;
-        this.R = size;
-        dj4Var = this.b;
-        if (dj4Var != null) {
-        }
-        return this.fragmentView;
+    @Override // gh9
+    public final int b() {
+        return this.c.K;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final kf9 getListViewForSimpleGlass() {
-        return this.a;
+    @Override // gh9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        fj4 fj4Var = this.c;
+        if (i == fj4Var.R || i == fj4Var.N) {
+            return 2;
+        }
+        if (i == fj4Var.L) {
+            return 3;
+        }
+        if (i < fj4Var.P || i >= fj4Var.Q) {
+            return (i == fj4Var.O || i == fj4Var.M) ? 5 : 0;
+        }
+        return 4;
     }
 
-    public final boolean h0(boolean z) {
-        final byte b = 1;
-        if (this.e.isEmpty() || !this.J) {
-            return true;
-        }
-        final byte b2 = 0;
-        if (z) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ki6.M0(2131743284, null);
-            ze zeVar = alertDialog$Builder.a;
-            zeVar.V = M0;
-            zeVar.X = ki6.M0(2131743283, null);
-            alertDialog$Builder.j(ki6.M0(2131754169, null), new re(this) { // from class: qi4
-                public final /* synthetic */ ej4 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // re
-                public final void u(ze zeVar2, int i) {
-                    byte b3 = b2;
-                    ej4 ej4Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            ej4Var.p0();
-                            break;
-                        default:
-                            ej4Var.finishFragment();
-                            break;
-                    }
-                }
-            });
-            alertDialog$Builder.g(ki6.M0(2131747145, null), new re(this) { // from class: qi4
-                public final /* synthetic */ ej4 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // re
-                public final void u(ze zeVar2, int i) {
-                    byte b3 = b;
-                    ej4 ej4Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            ej4Var.p0();
-                            break;
-                        default:
-                            ej4Var.finishFragment();
-                            break;
-                    }
-                }
-            });
-            showDialog(zeVar);
-        }
-        return false;
-    }
-
-    public final void i0() {
-        this.n.a(this.J && !this.e.isEmpty(), true);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    public final void j0() {
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = this.d;
-        if (tL_exportedChatlistInvite == null || tL_exportedChatlistInvite.url == null || !this.J) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        boolean z = true;
-        boolean z2 = arrayList.size() != tL_exportedChatlistInvite.peers.size();
-        if (!z2) {
-            for (int i = 0; i < tL_exportedChatlistInvite.peers.size(); i++) {
-                if (!arrayList.contains(Long.valueOf(fj3.n(tL_exportedChatlistInvite.peers.get(i))))) {
-                    break;
-                }
-            }
-        }
-        z = z2;
-        if (z) {
-            return;
-        }
-        this.J = false;
-        i0();
-    }
-
-    public final void k0(fs4 fs4Var, boolean z) {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        ArrayList arrayList2 = this.f;
-        if (!z) {
-            arrayList.addAll(arrayList2.subList(0, Math.min(l0(), arrayList2.size())));
-        }
-        fs4Var.a(ki6.M0(arrayList.size() >= Math.min(l0(), arrayList2.size()) ? 2131751380 : 2131745226, null), new eg7((Object) this, (Object) fs4Var, z, (byte) 20));
-        this.J = true;
-        j0();
-        i0();
-        s0(true);
-        t0();
-        for (int i = 0; i < this.a.getChildCount(); i++) {
-            View childAt = this.a.getChildAt(i);
-            if (childAt instanceof qj5) {
-                Object tag = childAt.getTag();
-                if (tag instanceof Long) {
-                    ((qj5) childAt).c(arrayList.contains((Long) tag), true);
-                }
-            }
-        }
-    }
-
-    public final int l0() {
-        boolean p = getUserConfig().p();
-        ss ssVar = getMessagesController().r4;
-        return (p ? ssVar.s1 : ssVar.r1).f();
-    }
-
-    public final String m0() {
+    @Override // gh9
+    public final void t(ci9 ci9Var, int i) {
         String str;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = this.d;
-        if (tL_exportedChatlistInvite == null || (str = tL_exportedChatlistInvite.url) == null) {
-            return null;
-        }
-        return str.substring(str.lastIndexOf(47) + 1);
-    }
-
-    public final void n0(int i, View view) {
-        String str;
-        ej4 ej4Var;
-        if (getParentActivity() == null || !(view instanceof qj5)) {
+        String str2;
+        bxb bxbVar;
+        fj4 fj4Var = this.c;
+        ArrayList arrayList = fj4Var.f;
+        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = fj4Var.d;
+        int i2 = ci9Var.f;
+        View view = ci9Var.a;
+        if (i2 == 0) {
+            fj4Var.T = (si4) view;
+            fj4Var.t0();
             return;
         }
-        Long l = (Long) this.h.get(i - this.P);
-        long longValue = l.longValue();
-        ArrayList arrayList = this.e;
-        if (arrayList.contains(l)) {
-            arrayList.remove(l);
-            this.J = true;
-            i0();
-            ((qj5) view).c(false, true);
-            ej4Var = this;
-        } else {
-            if (!this.f.contains(l)) {
-                int i2 = -this.r;
-                this.r = i2;
-                nm.F3(i2, view, null);
-                oy0.H.a();
-                ArrayList arrayList2 = new ArrayList();
-                if (longValue >= 0) {
-                    arrayList2.add(getMessagesController().b2(l));
-                    qzc b2 = getMessagesController().b2(l);
-                    str = (b2 == null || !b2.bot) ? ki6.M0(2131750661, null) : ki6.M0(2131750693, null);
-                } else {
-                    tub O0 = getMessagesController().O0(Long.valueOf(-longValue));
-                    String M0 = pe2.V(O0) ? pe2.t0(O0) ? ki6.M0(2131750691, null) : ki6.M0(2131750664, null) : pe2.t0(O0) ? ki6.M0(2131750680, null) : ki6.M0(2131750663, null);
-                    arrayList2.add(O0);
-                    str = M0;
+        if (i2 == 2) {
+            fje fjeVar = (fje) view;
+            if (i != fj4Var.R) {
+                fjeVar.setFixedSize(12);
+                return;
+            }
+            fjeVar.setFixedSize(0);
+            if (tL_exportedChatlistInvite == null || arrayList.isEmpty()) {
+                fjeVar.setText(fj6.M0(2131750669, null));
+                return;
+            } else {
+                fjeVar.setText(fj6.M0(2131750670, null));
+                return;
+            }
+        }
+        if (i2 == 3) {
+            xi4 xi4Var = (xi4) view;
+            String str3 = tL_exportedChatlistInvite == null ? null : tL_exportedChatlistInvite.url;
+            TextView textView = xi4Var.n;
+            bwa bwaVar = xi4Var.c;
+            ImageView imageView = xi4Var.d;
+            yb ybVar = xi4Var.f;
+            yb ybVar2 = xi4Var.h;
+            xi4Var.s = str3;
+            if (str3 != null) {
+                if (str3.startsWith("http://")) {
+                    str3 = str3.substring(7);
                 }
-                if (this.s != longValue || System.currentTimeMillis() - this.w > 1500) {
-                    this.s = longValue;
-                    this.w = System.currentTimeMillis();
-                    u41.b0(this).g(str, arrayList2).j();
+                if (str3.startsWith("https://")) {
+                    str3 = str3.substring(8);
+                }
+            }
+            bwaVar.l(str3, false);
+            if (xi4Var.w != (str3 == null ? 0 : 1)) {
+                ValueAnimator valueAnimator = xi4Var.x;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                    xi4Var.x = null;
+                }
+                float f = str3 != null ? 1.0f : 0.0f;
+                xi4Var.w = f;
+                wi4 wi4Var = xi4Var.e;
+                wi4Var.d = f;
+                wi4Var.invalidate();
+                ybVar.setAlpha(xi4Var.w);
+                ybVar2.setAlpha(xi4Var.w);
+                imageView.setAlpha(xi4Var.w);
+                xi4Var.n.setAlpha(1.0f - xi4Var.w);
+                bwaVar.setAlpha(xi4Var.w);
+                xi4Var.b.setAlpha(1.0f - xi4Var.w);
+                if (str3 == null) {
+                    textView.setVisibility(0);
+                    imageView.setVisibility(8);
+                    ybVar.setVisibility(8);
+                    ybVar2.setVisibility(8);
                     return;
                 }
+                textView.setVisibility(8);
+                imageView.setVisibility(0);
+                ybVar.setVisibility(0);
+                ybVar2.setVisibility(0);
                 return;
             }
-            if (arrayList.size() + 1 > l0()) {
-                showDialog(new gb6(4, this.currentAccount, null, getParentActivity(), this));
-                return;
-            }
-            ej4Var = this;
-            arrayList.add(l);
-            ej4Var.J = true;
-            ej4Var.i0();
-            ((qj5) view).c(true, true);
-        }
-        ej4Var.j0();
-        ej4Var.s0(true);
-        ej4Var.t0();
-    }
-
-    public final void o0(TLRPC.TL_error tL_error) {
-        ej4 ej4Var;
-        r0(false);
-        this.H = false;
-        if (tL_error == null) {
-            ej4Var = this;
-        } else {
-            if ("INVITES_TOO_MUCH".equals(tL_error.text)) {
-                showDialog(new gb6(12, this.currentAccount, null, getParentActivity(), this));
-                return;
-            }
-            ej4Var = this;
-            if ("INVITE_PEERS_TOO_MUCH".equals(tL_error.text)) {
-                ej4Var.showDialog(new gb6(4, ej4Var.currentAccount, null, ej4Var.getParentActivity(), ej4Var));
-                return;
-            } else if ("CHATLISTS_TOO_MUCH".equals(tL_error.text)) {
-                ej4Var.showDialog(new gb6(13, ej4Var.currentAccount, null, ej4Var.getParentActivity(), ej4Var));
-                return;
-            }
-        }
-        ej4Var.finishFragment();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        return h0(z);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.I != 0) {
-            getConnectionsManager().cancelRequest(this.I, true);
-            this.I = 0;
-        }
-    }
-
-    public final void p0() {
-        ArrayList arrayList;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = this.d;
-        if (tL_exportedChatlistInvite == null || this.H || !this.J) {
             return;
         }
-        byte b = 1;
-        r0(true);
-        this.H = true;
-        tL_exportedChatlistInvite.peers.clear();
-        int i = 0;
-        while (true) {
-            arrayList = this.e;
-            if (i >= arrayList.size()) {
-                break;
+        if (i2 != 4) {
+            if (i2 == 5) {
+                gs4 gs4Var = (gs4) view;
+                if (gs4Var == fj4Var.S) {
+                    fj4Var.S = null;
+                }
+                if (i == fj4Var.M) {
+                    gs4Var.b(fj6.M0(2131748791, null), false);
+                    gs4Var.a("", null);
+                    return;
+                }
+                fj4Var.S = gs4Var;
+                if (tL_exportedChatlistInvite != null && !arrayList.isEmpty()) {
+                    fj4Var.s0(false);
+                    return;
+                } else {
+                    gs4Var.b(fj6.M0(2131750676, null), false);
+                    gs4Var.a("", null);
+                    return;
+                }
             }
-            tL_exportedChatlistInvite.peers.add(getMessagesController().C1(((Long) arrayList.get(i)).longValue()));
-            i++;
-        }
-        hsd hsdVar = new hsd();
-        v2c v2cVar = new v2c();
-        hsdVar.chatlist = v2cVar;
-        v2cVar.filter_id = this.c.a;
-        hsdVar.slug = m0();
-        hsdVar.revoked = tL_exportedChatlistInvite.revoked;
-        hsdVar.flags |= 4;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            hsdVar.peers.add(getMessagesController().n1(((Long) arrayList.get(i2)).longValue()));
-        }
-        getConnectionsManager().sendRequest(hsdVar, new oi4(this, b));
-        d8f d8fVar = this.y;
-        if (d8fVar != null) {
-            d8fVar.a(tL_exportedChatlistInvite);
-        }
-    }
-
-    public final void q0(boolean z) {
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite = this.d;
-        String M0 = TextUtils.isEmpty(tL_exportedChatlistInvite == null ? null : tL_exportedChatlistInvite.title) ? ki6.M0(2131750627, null) : tL_exportedChatlistInvite.title;
-        mta mtaVar = this.simpleActionBar;
-        if (!z) {
-            mtaVar.setTitle(M0);
             return;
         }
-        mtaVar.getClass();
-        h63 h63Var = h63.h;
-        if (mtaVar.O()) {
-            mtaVar.c.f(M0, false, 220L, h63Var);
+        sj5 sj5Var = (sj5) view;
+        Long l = (Long) fj4Var.h.get(i - fj4Var.P);
+        long longValue = l.longValue();
+        if (longValue >= 0) {
+            k2d b2 = fj4Var.getMessagesController().b2(l);
+            str = b2 != null ? faf.r(b2) : null;
+            str2 = null;
+            bxbVar = b2;
         } else {
-            mtaVar.setTitle(M0);
-        }
-    }
-
-    public final void r0(boolean z) {
-        if (!z) {
-            nm.r(this.U);
-        }
-        pta ptaVar = this.n;
-        if (ptaVar != null) {
-            ptaVar.b(z);
-        }
-    }
-
-    public final void s0(boolean z) {
-        fs4 fs4Var = this.S;
-        if (fs4Var != null) {
-            ArrayList arrayList = this.e;
-            fs4Var.b(arrayList.size() <= 0 ? ki6.N0("FilterInviteHeaderChatsEmpty") : ki6.G(arrayList.size(), "FilterInviteHeaderChats", new Object[0]), z);
-            ArrayList arrayList2 = this.f;
-            if (arrayList2.size() > 1) {
-                boolean z2 = arrayList.size() >= Math.min(l0(), arrayList2.size());
-                this.S.a(ki6.M0(!z2 ? 2131745226 : 2131751380, null), new a6f(this, z2, (byte) 19));
+            bxb O0 = fj4Var.getMessagesController().O0(Long.valueOf(-longValue));
+            if (O0 != null) {
+                str = O0.title;
+                if (O0.participants_count != 0) {
+                    boolean V = qe2.V(O0);
+                    int i3 = O0.participants_count;
+                    if (V) {
+                        str2 = fj6.H(',', "Subscribers", i3);
+                        bxbVar = O0;
+                    } else {
+                        str2 = fj6.H(',', "Members", i3);
+                        bxbVar = O0;
+                    }
+                } else if (qe2.V(O0)) {
+                    str2 = fj6.N0("ChannelPublic");
+                    bxbVar = O0;
+                } else {
+                    str2 = fj6.N0("MegaPublic");
+                    bxbVar = O0;
+                }
             } else {
-                this.S.a("", null);
-            }
-            if (z) {
-                nm.k2(((Object) this.S.a.getText()) + ", " + ((Object) this.S.b.getText()));
+                str = null;
+                str2 = null;
+                bxbVar = O0;
             }
         }
+        if (arrayList.contains(l)) {
+            sj5Var.setForbiddenCheck(false);
+            sj5Var.c(fj4Var.e.contains(l), false);
+        } else {
+            sj5Var.setForbiddenCheck(true);
+            sj5Var.c(false, false);
+            if (bxbVar instanceof k2d) {
+                str2 = ((k2d) bxbVar).bot ? fj6.M0(2131750694, null) : fj6.M0(2131750662, null);
+            } else if (bxbVar instanceof bxb) {
+                str2 = qe2.V(bxbVar) ? fj6.M0(2131750692, null) : fj6.M0(2131750681, null);
+            }
+        }
+        sj5Var.setTag(l);
+        sj5Var.d(bxbVar, str, str2);
     }
 
-    public final void t0() {
-        ri4 ri4Var = this.T;
-        if (ri4Var == null) {
-            return;
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        View view;
+        fj4 fj4Var = this.c;
+        View view2 = null;
+        if (i != 0) {
+            if (i == 2) {
+                view2 = new fje(fj4Var.getParentActivity());
+            } else if (i == 3) {
+                View dj4Var = new dj4(this, fj4Var.getParentActivity(), fj4Var);
+                dj4Var.setLayoutParams(new oh9(-1, -2));
+                ane.h(yle.X5, null, dj4Var);
+                view2 = dj4Var;
+            } else if (i == 4) {
+                View sj5Var = new sj5(fj4Var.getParentActivity(), 1, 0, false);
+                ane.h(yle.X5, null, sj5Var);
+                view = sj5Var;
+            } else if (i == 5) {
+                View gs4Var = new gs4(fj4Var.getParentActivity());
+                ane.h(yle.X5, null, gs4Var);
+                view = gs4Var;
+            }
+            return new mg9(view2);
         }
-        if (this.d == null) {
-            String M0 = ki6.M0(2131750673, null);
-            vxa vxaVar = ri4Var.a;
-            vxaVar.setText(M0);
-            vxaVar.s = (byte) 0;
-            return;
-        }
-        Paint.FontMetricsInt fontMetricsInt = ri4Var.getSubtitleTextView().getPaint().getFontMetricsInt();
-        ni7 ni7Var = this.c;
-        Spannable P5 = xa7.P5(nz3.m(ni7Var.b, fontMetricsInt, false, null, 0), ni7Var.c, fontMetricsInt, false);
-        ri4 ri4Var2 = this.T;
-        SpannableStringBuilder W2 = nm.W2(ki6.F("FilterInviteHeader", this.e.size(), P5));
-        boolean z = ni7Var.n;
-        vxa vxaVar2 = ri4Var2.a;
-        vxaVar2.setText(W2);
-        vxaVar2.s = z ? (byte) 26 : (byte) 0;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        Activity parentActivity = fj4Var.getParentActivity();
+        si4 si4Var = new si4(parentActivity);
+        lc9 lc9Var = new lc9(parentActivity);
+        lc9Var.f(R.raw.folder_share, 90, 90, null);
+        lc9Var.setScaleType(ImageView.ScaleType.CENTER);
+        lc9Var.d();
+        lc9Var.setImportantForAccessibility(2);
+        si4Var.addView(lc9Var, euh.d(90, 90.0f, 49, 0.0f, 14.0f, 0.0f, 0.0f));
+        qza qzaVar = new qza(parentActivity);
+        si4Var.a = qzaVar;
+        ane.X(qzaVar, yle.v6, null);
+        qzaVar.setTextSize(1, 14.0f);
+        qzaVar.setGravity(17);
+        qzaVar.setLines(2);
+        si4Var.addView(qzaVar, euh.d(-1, -2.0f, 49, 40.0f, 121.0f, 40.0f, 24.0f));
+        view = si4Var;
+        view2 = view;
+        return new mg9(view2);
     }
 }

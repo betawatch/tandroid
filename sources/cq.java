@@ -4,7 +4,7 @@ import android.view.ViewGroup;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class cq implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,22 +27,22 @@ public final class cq implements Runnable {
                     nqVar.k(0);
                 }
                 if ((nqVar.m0 & TLObject.FLAG_12) != 0) {
-                    nqVar.k(yv7.s1);
+                    nqVar.k(ex7.s1);
                 }
                 nqVar.l0 = false;
                 nqVar.m0 = 0;
                 break;
             default:
                 nqVar.I.showAtLocation(nqVar.H, 55, 0, 0);
-                xff xffVar = nqVar.K;
-                if (xffVar != null) {
-                    xffVar.b();
+                ujf ujfVar = nqVar.K;
+                if (ujfVar != null) {
+                    ujfVar.b();
                 }
                 if (nqVar.M && (viewGroup = nqVar.N) != null) {
-                    WeakHashMap weakHashMap = fef.a;
+                    WeakHashMap weakHashMap = cif.a;
                     if (viewGroup.isLaidOut()) {
                         nqVar.H.setAlpha(0.0f);
-                        xff a = fef.a(nqVar.H);
+                        ujf a = cif.a(nqVar.H);
                         a.a(1.0f);
                         nqVar.K = a;
                         a.d(new dq(this, b2));

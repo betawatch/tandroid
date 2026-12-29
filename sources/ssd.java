@@ -1,42 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class ssd extends TLMethod {
-    public h2c community;
-    public int limit;
-    public String offset;
+    public sbc bot;
+    public boolean enabled;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        b7d b7dVar;
-        if (574926765 != i) {
-            b7dVar = null;
-        } else {
-            b7dVar = new b7d();
-            b7dVar.requests = new ArrayList<>();
-            b7dVar.chats = new ArrayList<>();
-            b7dVar.users = new ArrayList<>();
-        }
-        return (b7d) TLObject.TLdeserialize("communities.peerLinkRequests", b7dVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "communities.getPeerLinkRequests";
+        return "bots.toggleUserEmojiStatusPermission";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1820904636);
-        this.community.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(115237778);
+        this.bot.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

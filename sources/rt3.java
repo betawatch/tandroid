@@ -1,87 +1,57 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class rt3 implements uv7 {
-    public final int a;
-    public final File b;
-    public xa7 c;
-    public final pt3 d;
-    public final qt3 e;
-    public final ot3 f;
+public final /* synthetic */ class rt3 implements ubf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vt3 b;
 
-    public rt3(int i, kgb kgbVar, File file, pt3 pt3Var, qt3 qt3Var, ot3 ot3Var) {
-        this.a = i;
-        this.b = file;
-        this.d = pt3Var;
-        this.e = qt3Var;
-        this.f = ot3Var;
-        if (this.c != null) {
-            return;
-        }
-        yv7.f(i).a(this, yv7.c2);
-        yv7.f(i).a(this, yv7.d2);
-        yv7.f(i).a(this, yv7.e2);
-        TLRPC.TL_message tL_message = new TLRPC.TL_message();
-        tL_message.id = 1;
-        tL_message.attachPath = file.getAbsolutePath();
-        this.c = new xa7(i, tL_message, null, false, false);
-        kgbVar.s(new en3(this, (byte) 4));
+    public /* synthetic */ rt3(vt3 vt3Var, byte b) {
+        this.a = b;
+        this.b = vt3Var;
     }
 
-    public final void a(boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        int i = this.a;
-        yv7.f(i).n(this, yv7.c2);
-        yv7.f(i).n(this, yv7.d2);
-        yv7.f(i).n(this, yv7.e2);
-        if (z) {
-            MediaController.x().c(this.c);
-        }
-        this.c = null;
-    }
-
-    @Override // uv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.c2) {
-            return;
-        }
-        if (i != yv7.d2) {
-            if (i == yv7.e2 && ((xa7) objArr[0]) == this.c) {
-                a(false);
-                try {
-                    File file = this.b;
-                    if (file != null) {
-                        file.delete();
-                    }
-                } catch (Exception unused) {
+    @Override // ubf
+    public final void a(Object obj) {
+        byte b = this.a;
+        vt3 vt3Var = this.b;
+        switch (b) {
+            case 0:
+                Float f = (Float) obj;
+                ut3 ut3Var = vt3Var.n;
+                if (ut3Var != null) {
+                    ut3Var.setProgress(f.floatValue());
+                    break;
                 }
-                this.f.run();
-                return;
-            }
-            return;
-        }
-        if (((xa7) objArr[0]) == this.c) {
-            ((Long) objArr[2]).getClass();
-            long longValue = ((Long) objArr[3]).longValue();
-            Float f = (Float) objArr[4];
-            f.getClass();
-            this.e.a(f);
-            if (longValue > 0) {
-                this.d.run();
-                VideoEncodingService videoEncodingService = VideoEncodingService.e;
-                if (videoEncodingService != null) {
-                    videoEncodingService.stopSelf();
+                break;
+            case 1:
+                Uri uri = (Uri) obj;
+                if (vt3Var.c && vt3Var.r != null) {
+                    vt3Var.n.b(R.raw.ic_save_to_gallery, 3500, fj6.N0("VideoSavedHint"));
+                    vt3Var.c = false;
+                    vt3Var.d();
+                    vt3Var.w = uri;
+                    break;
                 }
-                a(false);
-            }
+                break;
+            default:
+                Uri uri2 = (Uri) obj;
+                vt3Var.c = false;
+                vt3Var.d();
+                ut3 ut3Var2 = vt3Var.n;
+                if (ut3Var2 != null) {
+                    ut3Var2.a();
+                    vt3Var.n = null;
+                }
+                ut3 ut3Var3 = new ut3(vt3Var.getContext());
+                vt3Var.n = ut3Var3;
+                ut3Var3.b(R.raw.ic_save_to_gallery, 2500, fj6.N0("PhotoSavedHint"));
+                vt3Var.b.addView(vt3Var.n);
+                vt3Var.w = uri2;
+                break;
         }
     }
 }

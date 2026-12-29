@@ -3,22 +3,22 @@ package com.google.android.play.core.integrity;
 import android.os.Bundle;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 final class bk extends bi {
     final /* synthetic */ bn c;
-    private final a3g d;
+    private final u6g d;
     private final long e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public bk(bn bnVar, TaskCompletionSource taskCompletionSource, long j) {
         super(bnVar, taskCompletionSource);
         this.c = bnVar;
-        this.d = new a3g("OnRequestIntegrityTokenCallback");
+        this.d = new u6g("OnRequestIntegrityTokenCallback");
         this.e = j;
     }
 
-    @Override // com.google.android.play.core.integrity.bi, q2g
+    @Override // com.google.android.play.core.integrity.bi, k6g
     public final void c(Bundle bundle) {
         k kVar;
         String str;

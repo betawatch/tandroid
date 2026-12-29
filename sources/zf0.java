@@ -2,14 +2,14 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class zf0 extends mw5 {
+public final class zf0 extends ow5 {
     public static final Pattern e = Pattern.compile("`+");
     public static final Pattern f = Pattern.compile("^`+");
 
-    @Override // mw5
-    public final wp6 b() {
+    @Override // ow5
+    public final rq6 b() {
         String a;
         String a2 = a(f);
         if (a2 == null) {
@@ -23,19 +23,19 @@ public final class zf0 extends mw5 {
                 return e(a2);
             }
         } while (!a.equals(a2));
-        rl2 rl2Var = new rl2((byte) 0);
+        sl2 sl2Var = new sl2((byte) 0);
         String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
         if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
             int length = replace.length();
-            if (juh.b(' ', replace, 0, length) != length) {
-                replace = du2.n(1, 1, replace);
+            if (cyh.b(' ', replace, 0, length) != length) {
+                replace = eu2.n(1, 1, replace);
             }
         }
-        rl2Var.h = replace;
-        return rl2Var;
+        sl2Var.h = replace;
+        return sl2Var;
     }
 
-    @Override // mw5
+    @Override // ow5
     public final char c() {
         return '`';
     }

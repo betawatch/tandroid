@@ -1,48 +1,26 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xi5 implements jv4, re, c08 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jj5 b;
+public final class xi5 extends kb6 {
+    public final /* synthetic */ yi5 R2;
 
-    public /* synthetic */ xi5(jj5 jj5Var, byte b) {
-        this.a = b;
-        this.b = jj5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xi5(yi5 yi5Var, yi5 yi5Var2, Activity activity, int i, int i2, ule uleVar) {
+        super(i, i2, uleVar, activity, yi5Var2);
+        this.R2 = yi5Var;
     }
 
-    @Override // jv4
-    public final void a(int i) {
-        this.b.b.a(Math.min(i, r1.g0));
+    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public final void dismiss() {
+        super.dismiss();
+        this.R2.F0 = false;
     }
 
-    @Override // c08
-    public final g0g q1(View view, g0g g0gVar) {
-        int i = nm.J0(g0gVar, false).d;
-        jj5 jj5Var = this.b;
-        jj5Var.q0 = i;
-        u91 u91Var = jj5Var.J;
-        if (u91Var != null) {
-            u91Var.setPadding(0, 0, 0, i);
-        }
-        jj5Var.t0();
-        jj5Var.r0();
-        return g0g.b;
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        jj5 jj5Var = this.b;
-        switch (b) {
-            case 1:
-                jj5Var.A0();
-                break;
-            default:
-                jj5Var.finishFragment();
-                break;
-        }
+    @Override // dz0
+    public final void j0() {
+        this.R2.F0 = false;
     }
 }

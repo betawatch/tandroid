@@ -1,54 +1,86 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+import android.app.Activity;
+import android.app.Fragment;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class sy8 extends tb6 {
-    public final /* synthetic */ ProfileActivity I;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class sy8 extends x54 {
+    final /* synthetic */ ty8 this$0;
 
-    public sy8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
-    }
+    /* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+    public static final class a extends x54 {
+        final /* synthetic */ ty8 this$0;
 
-    @Override // tb6, vf9
-    public final int n0(int i, ij2 ij2Var, hg9 hg9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.J0) {
-            int top = m.getTop() - profileActivity.r2();
-            if (profileActivity.s2) {
-                if (i >= top) {
-                    profileActivity.s2 = false;
-                    i = top;
-                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.t2) {
-                    i /= 2;
-                }
-            } else if (top > i) {
-                if (!profileActivity.r0.b1.isEmpty() && profileActivity.i0.getImageReceiver().D() && !nm.E1() && ((!profileActivity.r2 && !nm.S1()) || profileActivity.M0)) {
-                    profileActivity.s2 = profileActivity.N2 == null;
-                }
-                i = top;
+        public a(ty8 ty8Var) {
+            this.this$0 = ty8Var;
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostResumed(Activity activity) {
+            activity.getClass();
+            this.this$0.a();
+        }
+
+        @Override // android.app.Application.ActivityLifecycleCallbacks
+        public void onActivityPostStarted(Activity activity) {
+            activity.getClass();
+            ty8 ty8Var = this.this$0;
+            int i = ty8Var.a + 1;
+            ty8Var.a = i;
+            if (i == 1 && ty8Var.d) {
+                ty8Var.f.e(x96.ON_START);
+                ty8Var.d = false;
             }
         }
-        if (!profileActivity.R1 || profileActivity.a.T0) {
-            return super.n0(i, ij2Var, hg9Var);
+    }
+
+    public sy8(ty8 ty8Var) {
+        this.this$0 = ty8Var;
+    }
+
+    @Override // x54, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        if (Build.VERSION.SDK_INT < 29) {
+            int i = pl9.b;
+            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
+            findFragmentByTag.getClass();
+            ((pl9) findFragmentByTag).a = this.this$0.n;
         }
-        return 0;
     }
 
-    @Override // tb6, vf9
-    public final boolean x0() {
-        return this.I.u0 != null;
+    @Override // x54, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPaused(Activity activity) {
+        activity.getClass();
+        ty8 ty8Var = this.this$0;
+        int i = ty8Var.b - 1;
+        ty8Var.b = i;
+        if (i == 0) {
+            Handler handler = ty8Var.e;
+            handler.getClass();
+            handler.postDelayed(ty8Var.h, 700L);
+        }
     }
 
-    @Override // tb6
-    public final void y0(hg9 hg9Var, int[] iArr) {
-        super.y0(hg9Var, iArr);
-        int i = iArr[0];
-        RectF rectF = ProfileActivity.o7;
-        iArr[0] = Math.max(i, this.I.q2());
+    @Override // android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityPreCreated(Activity activity, Bundle bundle) {
+        activity.getClass();
+        ry8.a(activity, new a(this.this$0));
+    }
+
+    @Override // x54, android.app.Application.ActivityLifecycleCallbacks
+    public void onActivityStopped(Activity activity) {
+        activity.getClass();
+        ty8 ty8Var = this.this$0;
+        int i = ty8Var.a - 1;
+        ty8Var.a = i;
+        if (i == 0 && ty8Var.c) {
+            ty8Var.f.e(x96.ON_STOP);
+            ty8Var.d = true;
+        }
     }
 }

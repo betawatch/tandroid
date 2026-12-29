@@ -1,44 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class f84 extends kz2 {
-    public static final /* synthetic */ int f = 0;
-    public long c;
-    public boolean d;
-    public vt e;
+public final class f84 implements d79 {
+    public final /* synthetic */ byte a;
+    public final zd3 b;
 
-    public final void i(boolean z) {
-        long j = this.c - (z ? 4294967296L : 1L);
-        this.c = j;
-        if (j > 0 || !this.d) {
-            return;
-        }
-        shutdown();
+    public /* synthetic */ f84(zd3 zd3Var, byte b) {
+        this.a = b;
+        this.b = zd3Var;
     }
 
-    public final void j(boolean z) {
-        this.c = (z ? 4294967296L : 1L) + this.c;
-        if (z) {
-            return;
+    @Override // e79
+    public final Object get() {
+        byte b = this.a;
+        zd3 zd3Var = this.b;
+        switch (b) {
+            case 0:
+                return new e84((f79) zd3Var.b);
+            default:
+                en4 en4Var = (en4) zd3Var.b;
+                en4Var.getClass();
+                vja vjaVar = vja.a;
+                return vja.a(en4Var);
         }
-        this.d = true;
     }
-
-    public abstract long l();
-
-    public final boolean m() {
-        vt vtVar = this.e;
-        if (vtVar == null) {
-            return false;
-        }
-        ps3 ps3Var = (ps3) (vtVar.isEmpty() ? null : vtVar.removeFirst());
-        if (ps3Var == null) {
-            return false;
-        }
-        ps3Var.run();
-        return true;
-    }
-
-    public abstract void shutdown();
 }

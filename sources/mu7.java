@@ -1,47 +1,23 @@
 // default package
 
-import java.util.HashSet;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mu7 implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qu7 b;
+public final class mu7 extends oe4 {
+    public final /* synthetic */ int I;
+    public final /* synthetic */ ap0 J;
 
-    public /* synthetic */ mu7(qu7 qu7Var, byte b) {
-        this.a = b;
-        this.b = qu7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mu7(ap0 ap0Var, Context context, su7 su7Var, ule uleVar, yl7 yl7Var, int i) {
+        super(context, su7Var, uleVar, yl7Var);
+        this.J = ap0Var;
+        this.I = i;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        byte b = this.a;
-        qu7 qu7Var = this.b;
-        switch (b) {
-            case 0:
-                qu7Var.n0((HashSet) obj);
-                break;
-            case 1:
-                qu7Var.t0((String) obj);
-                break;
-            case 2:
-                int parseInt = Integer.parseInt((String) obj);
-                HashSet hashSet = qu7Var.s;
-                if (!hashSet.remove(Integer.valueOf(parseInt))) {
-                    hashSet.add(Integer.valueOf(parseInt));
-                }
-                qu7Var.l0();
-                break;
-            case 3:
-                qu7Var.o0((String) obj);
-                break;
-            case 4:
-                qu7Var.p0((String) obj);
-                break;
-            default:
-                qu7Var.f = true;
-                qu7Var.L = ((Integer) obj).intValue();
-                break;
-        }
+    @Override // oe4, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return !((xu7) this.J.c).b1(this.I) && super.onInterceptTouchEvent(motionEvent);
     }
 }

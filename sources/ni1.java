@@ -1,29 +1,35 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ni1 implements Runnable {
+public final /* synthetic */ class ni1 implements ubf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jj1 b;
+    public final /* synthetic */ kj1 b;
 
-    public /* synthetic */ ni1(jj1 jj1Var, byte b) {
+    public /* synthetic */ ni1(kj1 kj1Var, byte b) {
         this.a = b;
-        this.b = jj1Var;
+        this.b = kj1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // ubf
+    public final void a(Object obj) {
         byte b = this.a;
-        jj1 jj1Var = this.b;
+        kj1 kj1Var = this.b;
         switch (b) {
             case 0:
-                jj1Var.getClass();
-                du2.v(null, 2131752184, u41.b0(jj1Var), R.raw.done, 36);
+                kj1Var.f1((ki1) obj);
+                break;
+            case 1:
+                kj1Var.l1((ujd) obj);
                 break;
             default:
-                jj1Var.g1();
+                m4d m4dVar = (m4d) obj;
+                kj1Var.I = m4dVar;
+                kj1Var.J = m4dVar;
+                kj1Var.K = m4dVar;
+                kj1Var.m1(false);
+                kj1Var.p1(false);
+                nm.i3(new oi1(kj1Var, (byte) 0), 350L);
                 break;
         }
     }

@@ -1,19 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zr2 implements ps2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public /* synthetic */ zr2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class zr2 extends c4 {
+    public static final Parcelable.Creator<zr2> CREATOR = new img(6);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+
+    public zr2(int i, int i2, int i3, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
     }
 
-    @Override // ps2
-    public final Object r0(un2 un2Var) {
-        byte b = this.a;
-        return this.b;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof zr2)) {
+            return false;
+        }
+        zr2 zr2Var = (zr2) obj;
+        return this.a == zr2Var.a && this.b == zr2Var.b && this.c == zr2Var.c && this.d == zr2Var.d;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        int i2 = this.b;
+        int length2 = String.valueOf(i2).length();
+        int i3 = this.c;
+        int length3 = String.valueOf(i3).length();
+        boolean z = this.d;
+        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
+        sb.append("ComplianceOptions{callerProductId=");
+        sb.append(i);
+        sb.append(", dataOwnerProductId=");
+        sb.append(i2);
+        sb.append(", processingReason=");
+        sb.append(i3);
+        sb.append(", isUserData=");
+        sb.append(z);
+        sb.append("}");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

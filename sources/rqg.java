@@ -1,36 +1,19 @@
 // default package
 
-import android.os.Build;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class rqg implements s08 {
+    public static final rqg a = new rqg();
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public abstract class rqg {
-    public static int a(gl0 gl0Var, fl0 fl0Var) {
-        byte b = gl0Var.d;
-        if (b != 0) {
-            return b;
-        }
-        if (fl0Var != null) {
-            return 15;
-        }
-        return yv7.d4;
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)));
     }
 
-    public static boolean b(int i) {
-        return (i & 32768) != 0;
-    }
-
-    public static boolean c(int i) {
-        if (i == 15 || i == 255) {
-            return true;
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 32768) {
-            return Build.VERSION.SDK_INT >= 30;
-        }
-        if (i != 32783) {
-            return i == 33023 || i == 0;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        return i2 < 28 || i2 > 29;
+        throw null;
     }
 }

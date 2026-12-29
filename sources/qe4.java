@@ -1,22 +1,43 @@
 // default package
 
-import android.os.SystemClock;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qe4 implements bt4 {
-    @Override // bt4
-    public final void a() {
-        ue4.b = SystemClock.elapsedRealtime();
+public final /* synthetic */ class qe4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ qe4(int[] iArr, int i) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.b = iArr;
     }
 
-    @Override // bt4
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = ue4.b;
-        if (j != 0 && elapsedRealtime - j > 300000) {
-            ue4.c = elapsedRealtime;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                ve4.k.d(i, iArr[0], 0, false);
+                break;
+            case 1:
+                nm.h3(new qe4((byte) 2, i, iArr));
+                break;
+            default:
+                int i2 = iArr[0];
+                if (i2 != 0) {
+                    ve4.a(ve4.k.d(i, i2, 0, false));
+                    break;
+                }
+                break;
         }
-        ue4.b = 0L;
+    }
+
+    public /* synthetic */ qe4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = iArr;
+        this.c = i;
     }
 }

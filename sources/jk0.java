@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class jk0 {
     public final long a;
@@ -27,6 +27,6 @@ public final class jk0 {
             return j4;
         }
         long j7 = (long) ((j - j2) * ((j5 - j4) / (j3 - j2)));
-        return t7f.k(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
+        return lbf.k(((j7 + j4) - j6) - (j7 / 20), j4, j5 - 1);
     }
 }

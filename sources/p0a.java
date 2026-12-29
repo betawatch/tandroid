@@ -1,48 +1,41 @@
 // default package
 
-import java.util.Iterator;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class p0a extends q0a implements Iterator {
-    public o0a a;
-    public boolean b = true;
-    public final /* synthetic */ r0a c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class p0a implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d1a b;
 
-    public p0a(r0a r0aVar) {
-        this.c = r0aVar;
+    public /* synthetic */ p0a(d1a d1aVar, byte b) {
+        this.a = b;
+        this.b = d1aVar;
     }
 
-    @Override // q0a
-    public final void a(o0a o0aVar) {
-        o0a o0aVar2 = this.a;
-        if (o0aVar == o0aVar2) {
-            o0a o0aVar3 = o0aVar2.d;
-            this.a = o0aVar3;
-            this.b = o0aVar3 == null;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        d1a d1aVar = this.b;
+        switch (b) {
+            case 0:
+                d1aVar.n(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                d1aVar.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gva gvaVar = d1aVar.I;
+                if (gvaVar.getTitleTextView() != null) {
+                    gvaVar.getTitleTextView().invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                d1aVar.a(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                d1aVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d1aVar.f.requestLayout();
+                break;
         }
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        if (this.b) {
-            return this.c.a != null;
-        }
-        o0a o0aVar = this.a;
-        return (o0aVar == null || o0aVar.c == null) ? false : true;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
-            this.b = false;
-            o0a o0aVar = this.c.a;
-            this.a = o0aVar;
-            return o0aVar;
-        }
-        o0a o0aVar2 = this.a;
-        o0a o0aVar3 = o0aVar2 != null ? o0aVar2.c : null;
-        this.a = o0aVar3;
-        return o0aVar3;
     }
 }

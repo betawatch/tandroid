@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ds extends pp6 {
+public final class ds extends kq6 {
     public final /* synthetic */ es f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -11,12 +11,12 @@ public final class ds extends pp6 {
         this.f = esVar;
     }
 
-    @Override // pp6, cs
+    @Override // kq6, cs
     public final void b(int i) {
         super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
     }
 
-    @Override // pp6, cs
+    @Override // kq6, cs
     public final void d(int i) {
         super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
     }

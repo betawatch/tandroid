@@ -1,27 +1,31 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final class sq9 {
-    public String a;
-    public boolean b;
-    public String c;
-    public HashMap d;
-    public final ArrayList e = new ArrayList();
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final c87 h;
+    public final ArrayList i;
+    public final ArrayList j;
 
-    public final String a(String str) {
-        HashMap hashMap = this.d;
-        if (hashMap == null) {
-            return null;
-        }
-        return (String) hashMap.get(str);
-    }
-
-    public final boolean b(String str) {
-        HashMap hashMap = this.d;
-        return hashMap != null && hashMap.containsKey(str);
+    public sq9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, c87 c87Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = c87Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

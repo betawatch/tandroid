@@ -2,153 +2,64 @@
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vw2 implements RequestDelegate {
+public final /* synthetic */ class vw2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ jx2 b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ HashMap e;
 
-    public /* synthetic */ vw2(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    public /* synthetic */ vw2(jx2 jx2Var, ArrayList arrayList, HashMap hashMap, HashMap hashMap2) {
+        this.a = (byte) 4;
+        this.b = jx2Var;
+        this.d = arrayList;
+        this.c = hashMap;
+        this.e = hashMap2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
+        HashMap hashMap = this.e;
+        HashMap hashMap2 = this.c;
+        ArrayList arrayList = this.d;
+        jx2 jx2Var = this.b;
         switch (b) {
             case 0:
-                hx2 hx2Var = (hx2) obj;
-                ArrayList arrayList = hx2Var.x;
-                if (tL_error == null) {
-                    g7d g7dVar = (g7d) tLObject;
-                    int i = 0;
-                    if (j == 0 || !(g7dVar instanceof i7d)) {
-                        hx2Var.getUserConfig().h = g7dVar.saved_count;
-                        hx2Var.getUserConfig().u(false);
-                        nm.h3(new xw2(hx2Var, g7dVar.users, i, g7dVar.contacts, (byte) 0));
-                        break;
-                    } else {
-                        hx2Var.h = true;
-                        if (!arrayList.isEmpty() && hx2Var.r) {
-                            hx2Var.c(arrayList, null, null, null);
-                            arrayList.clear();
-                        }
-                        hx2Var.getUserConfig().r = (int) (System.currentTimeMillis() / 1000);
-                        hx2Var.getUserConfig().u(false);
-                        nm.h3(new mw2(hx2Var, (byte) 7));
-                        if (y21.a) {
-                            tg4.b("load contacts don't change");
-                            break;
-                        }
-                    }
-                }
+                jx2Var.E(hashMap2, arrayList, hashMap, true);
+                jx2Var.N();
+                jx2Var.getNotificationCenter().k(25, new Object[0]);
+                jx2Var.getNotificationCenter().k(26, new Object[0]);
                 break;
             case 1:
-                zf4 zf4Var = (zf4) obj;
-                if (tL_error != null) {
-                    zf4Var.j(0, false);
-                    break;
-                } else if (tLObject instanceof Vector) {
-                    zf4Var.B0 = false;
-                    Vector vector = (Vector) tLObject;
-                    if (!vector.objects.isEmpty()) {
-                        if (zf4Var.p0 == null) {
-                            zf4Var.p0 = new HashMap();
-                        }
-                        for (int i2 = 0; i2 < vector.objects.size(); i2++) {
-                            o0c o0cVar = (o0c) vector.objects.get(i2);
-                            zf4Var.p0.put(Long.valueOf(o0cVar.offset), o0cVar);
-                        }
-                    }
-                    HashMap hashMap = zf4Var.p0;
-                    if (hashMap == null || !hashMap.containsKey(Long.valueOf(j))) {
-                        zf4Var.j(0, false);
-                        break;
-                    } else {
-                        for (int i3 = 0; i3 < zf4Var.F0.size(); i3++) {
-                            yf4 yf4Var = (yf4) zf4Var.F0.get(i3);
-                            if (zf4Var.M != null || zf4Var.Z == yf4Var.e) {
-                                zf4Var.F0.remove(i3);
-                                if (!zf4Var.n(yf4Var, null)) {
-                                    pid pidVar = yf4Var.f;
-                                    if (pidVar != null) {
-                                        pidVar.disableFree = false;
-                                        pidVar.freeResources();
-                                        break;
-                                    } else {
-                                        rid ridVar = yf4Var.g;
-                                        if (ridVar != null) {
-                                            ridVar.disableFree = false;
-                                            ridVar.freeResources();
-                                            break;
-                                        } else {
-                                            mid midVar = yf4Var.h;
-                                            if (midVar != null) {
-                                                midVar.disableFree = false;
-                                                midVar.freeResources();
-                                                break;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        break;
-                    }
-                }
+                jx2Var.E(hashMap2, arrayList, hashMap, true);
+                jx2Var.N();
+                jx2Var.getNotificationCenter().k(25, new Object[0]);
+                jx2Var.getNotificationCenter().k(26, new Object[0]);
                 break;
             case 2:
-                qj6 qj6Var = (qj6) obj;
-                if (tLObject != null) {
-                    nm.h3(new ti6((Object) qj6Var, (Object) tLObject, this.b, (byte) 0));
-                    break;
-                }
+                jx2Var.E(hashMap2, arrayList, hashMap, true);
                 break;
             case 3:
-                ek6 ek6Var = (ek6) obj;
-                if (tL_error == null) {
-                    nm.h3(new ng2((Object) ek6Var, this.b, (Object) tLObject, (byte) 1));
-                    break;
-                }
-                break;
-            case 4:
-                nm.h3(new ti6(obj, (Object) tLObject, this.b, (byte) 29));
-                break;
-            case 5:
-                y5a y5aVar = (y5a) obj;
-                if (j != 0) {
-                    y5aVar.getMessagesStorage().v1(j);
-                    break;
-                }
-                break;
-            case 6:
-                vfa vfaVar = (vfa) obj;
-                if (tL_error == null) {
-                    vfaVar.getMessagesController().f4((ezc) tLObject, false);
-                }
-                if (j != 0) {
-                    vfaVar.getMessagesStorage().v1(j);
-                    break;
-                }
-                break;
-            case 7:
-                nm.h3(new eoa((deb) obj, this.b, tLObject, (byte) 5));
+                jx2Var.E(hashMap2, arrayList, hashMap, true);
+                jx2Var.getNotificationCenter().k(26, new Object[0]);
                 break;
             default:
-                tte tteVar = (tte) obj;
-                tteVar.getClass();
-                nm.h3(new eoa(tteVar, this.b, tLObject, (byte) 12));
+                jx2Var.g0 = arrayList;
+                jx2Var.h0 = hashMap2;
+                jx2Var.f0 = hashMap;
                 break;
         }
+    }
+
+    public /* synthetic */ vw2(jx2 jx2Var, HashMap hashMap, ArrayList arrayList, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = jx2Var;
+        this.c = hashMap;
+        this.d = arrayList;
+        this.e = hashMap2;
     }
 }

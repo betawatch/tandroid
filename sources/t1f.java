@@ -1,29 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class t1f {
-    public final String a;
-    public final float b;
-    public final float c;
-    public final int d;
-    public final int e;
-    public final float f;
-    public final float g;
-    public final int h;
-    public final float i;
-    public final int j;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class t1f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nbf b;
+    public final /* synthetic */ String c;
 
-    public t1f(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
-        this.a = str;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
-        this.e = i2;
-        this.f = f3;
-        this.g = f4;
-        this.h = i3;
-        this.i = f5;
-        this.j = i4;
+    public /* synthetic */ t1f(nbf nbfVar, String str, byte b) {
+        this.a = b;
+        this.b = nbfVar;
+        this.c = str;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        nbf nbfVar = this.b;
+        switch (b) {
+            case 0:
+                nbfVar.a(str, Boolean.FALSE);
+                break;
+            case 1:
+                nbfVar.a(null, str);
+                break;
+            case 2:
+                nbfVar.a(null, str);
+                break;
+            default:
+                nbfVar.a(null, str);
+                break;
+        }
     }
 }

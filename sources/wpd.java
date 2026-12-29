@@ -5,43 +5,31 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class wpd extends TLMethod {
-    public b9c bot;
-    public TLRPC.TL_textWithEntities custom_description;
-    public boolean enabled;
     private int flags;
-    public p5c peer;
+    public w4c intro;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "bots.setCustomVerification";
+        return "account.updateBusinessIntro";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-191600809);
-        int flag = TLObject.setFlag(this.flags, 2, this.enabled);
+        outputSerializedData.writeInt32(-1508585420);
+        int flag = TLObject.setFlag(this.flags, 1, this.intro != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 1, this.bot != null);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.custom_description != null);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
+        outputSerializedData.writeInt32(flag);
         if (TLObject.hasFlag(this.flags, 1)) {
-            this.bot.serializeToStream(outputSerializedData);
-        }
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 4)) {
-            this.custom_description.serializeToStream(outputSerializedData);
+            this.intro.serializeToStream(outputSerializedData);
         }
     }
 }

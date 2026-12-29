@@ -1,28 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class u71 extends la {
-    public final n71 c;
+public final /* synthetic */ class u71 implements i46 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w71 b;
+    public final /* synthetic */ o71 c;
 
-    public u71(int i, n71 n71Var) {
-        super(i, false);
-        this.c = n71Var;
+    public /* synthetic */ u71(w71 w71Var, o71 o71Var, byte b) {
+        this.a = b;
+        this.b = w71Var;
+        this.c = o71Var;
     }
 
-    public final boolean equals(Object obj) {
-        n71 n71Var;
-        if (this == obj) {
-            return true;
+    @Override // i46
+    public final void a(int i) {
+        byte b = this.a;
+        o71 o71Var = this.c;
+        w71 w71Var = this.b;
+        switch (b) {
+            case 0:
+                o71Var.b = i;
+                w71Var.getMessagesController().n4.h(w71Var.e, w71Var.d);
+                nm.a4(w71Var.b);
+                break;
+            default:
+                if (i == 4) {
+                    w71Var.d.remove(o71Var);
+                    w71Var.h0();
+                } else {
+                    o71Var.b = i;
+                    nm.a4(w71Var.b);
+                }
+                w71Var.getMessagesController().n4.h(w71Var.e, w71Var.d);
+                break;
         }
-        if (obj == null || u71.class != obj.getClass()) {
-            return false;
-        }
-        u71 u71Var = (u71) obj;
-        if (this.a != u71Var.a) {
-            return false;
-        }
-        n71 n71Var2 = this.c;
-        return n71Var2 == null || (n71Var = u71Var.c) == null || n71Var2.a == n71Var.a;
     }
 }

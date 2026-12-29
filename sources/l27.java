@@ -1,19 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class l27 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m27 b;
+import android.widget.SeekBar;
 
-    public /* synthetic */ l27(m27 m27Var, byte b) {
-        this.a = b;
-        this.b = m27Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class l27 implements SeekBar.OnSeekBarChangeListener {
+    public final hw6 a = new hw6(this, (byte) 2);
+    public final /* synthetic */ n27 b;
+
+    public l27(n27 n27Var) {
+        this.b = n27Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        this.b.b();
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            v37 v37Var = (v37) seekBar.getTag();
+            short s = n27.J0;
+            v37Var.j(i);
+        }
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        n27 n27Var = this.b;
+        if (n27Var.g0 != null) {
+            n27Var.e0.removeCallbacks(this.a);
+        }
+        n27Var.g0 = (v37) seekBar.getTag();
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.b.e0.postDelayed(this.a, 500L);
     }
 }

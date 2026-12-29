@@ -4,31 +4,31 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lr0 implements w7f {
+public final /* synthetic */ class lr0 implements nbf {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ lr0(byte b) {
         this.a = b;
     }
 
-    @Override // w7f
+    @Override // nbf
     public final void a(Object obj, Object obj2) {
         switch (this.a) {
             case 0:
                 break;
             case 1:
                 ArrayList arrayList = (ArrayList) obj;
-                ArrayList n = i0f.n();
-                int size = n.size();
+                ArrayList p = x3f.p();
+                int size = p.size();
                 int i = 0;
                 while (i < size) {
-                    Object obj3 = n.get(i);
+                    Object obj3 = p.get(i);
                     i++;
                     int i2 = ct0.b;
-                    d3f M = d3f.M(ct0.class);
-                    M.H = (a0f) obj3;
+                    v6f M = v6f.M(ct0.class);
+                    M.H = (p3f) obj3;
                     arrayList.add(M);
                 }
                 break;

@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class t80 implements mz7 {
+public final class t80 implements s08 {
     public static final t80 a = new t80();
-    public static final kf4 b = kf4.c("identifier");
+    public static final lf4 b = lf4.c("identifier");
 
-    @Override // r64
+    @Override // s64
     public final void a(Object obj, Object obj2) {
-        ((nz7) obj2).a(b, ((pb0) ((v13) obj)).a);
+        ((t08) obj2).a(b, ((pb0) ((w13) obj)).a);
     }
 }

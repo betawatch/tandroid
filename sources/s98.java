@@ -1,176 +1,175 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import org.telegram.messenger.PushListenerController;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class s98 extends FrameLayout implements yt3 {
-    public final TextView a;
-    public final TextView b;
-    public final cg0 c;
-    public final ua9 d;
-    public int e;
-    public r6a f;
-    public final int h;
-    public final /* synthetic */ u98 n;
+public final /* synthetic */ class s98 implements t18, NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativePointerRunnable, re, qz4, obf, wwa, OnCompleteListener, ch3, tbf, g05 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s98(u98 u98Var, Activity activity) {
-        super(activity);
-        int i;
-        this.n = u98Var;
-        i = ((e) u98Var).currentAccount;
-        this.h = au3.q(i).k();
-        this.d = new ua9(this);
-        cg0 cg0Var = new cg0(activity);
-        this.c = cg0Var;
-        addView(cg0Var, nqh.d(48, 48.0f, (ki6.a0 ? 5 : 3) | 48, 21.0f, 8.0f, 21.0f, 0.0f));
-        TextView textView = new TextView(activity);
-        this.a = textView;
-        cke.X(textView, aje.A6, null);
-        vs8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((ki6.a0 ? 5 : 3) | 16);
-        boolean z = ki6.a0;
-        addView(textView, nqh.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 21 : 81, 10.0f, z ? 81 : 21, 0.0f));
-        TextView textView2 = new TextView(activity);
-        this.b = textView2;
-        cke.X(textView2, aje.t6, null);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(ki6.a0 ? 5 : 3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setPadding(0, 0, 0, 0);
-        boolean z2 = ki6.a0;
-        addView(textView2, nqh.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 81, 35.0f, z2 ? 81 : 21, 0.0f));
-        setWillNotDraw(false);
+    public /* synthetic */ s98(byte b) {
+        this.a = b;
     }
 
-    @Override // yt3
-    public final void H(boolean z) {
-        a(false);
+    public static /* synthetic */ void d() {
+        throw new IllegalArgumentException();
     }
 
-    @Override // yt3
-    public final void T(String str) {
-        this.d.e(true, 1.0f);
-        a(true);
+    public static /* synthetic */ void e(Object obj, Object obj2, String str) {
+        throw new wr2(str + obj + obj2);
     }
 
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        String t = og4.t(null, this.f);
-        og4.I(b6f.w0);
-        boolean exists = og4.L(this.f).exists();
-        boolean isEmpty = TextUtils.isEmpty(t);
-        ua9 ua9Var = this.d;
-        if (isEmpty) {
-            ua9Var.d(null, false, false);
-            return;
+    @Override // qz4
+    public final void b(Object obj, oz4 oz4Var, int[] iArr) {
+        wh8 wh8Var = (wh8) obj;
+        qq qqVar = wh8Var.e;
+        if (qqVar.s(oz4Var, new sh8(wh8Var, (byte) 1)) || wh8Var.d == null) {
+            byte b = wh8Var.H;
+            wh8Var.d = (b == 1 || b == 2 || b == 10 || !wh8Var.I) ? (ArrayList) qqVar.e : (ArrayList) qqVar.d;
+            FrameLayout frameLayout = wh8Var.w;
+            if (frameLayout != null) {
+                frameLayout.setVisibility(8);
+            }
+            ch9 ch9Var = wh8Var.r;
+            if (ch9Var != null && ch9Var.getEmptyView() == null) {
+                wh8Var.r.setEmptyView(wh8Var.x);
+            }
+            n82 n82Var = wh8Var.s;
+            if (n82Var != null) {
+                n82Var.f();
+            }
+            wh8Var.h = false;
         }
-        r6a r6aVar = this.f;
-        String str = r6aVar.c;
-        u98 u98Var = this.n;
-        if (str != null) {
-            if (r6aVar.d != null) {
-                i4 = ((e) u98Var).currentAccount;
-                au3.q(i4).v(this);
-                ua9Var.d(null, false, z);
-                this.e = -1;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Long lambda$getNativePeerConnectionFactory$13;
+        lambda$getNativePeerConnectionFactory$13 = PeerConnectionFactory.lambda$getNativePeerConnectionFactory$13(j);
+        return lambda$getNativePeerConnectionFactory$13;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        switch (this.a) {
+            case 2:
+                PeerConnection.lambda$dispose$48(j);
+                break;
+            default:
+                PeerConnectionFactory.lambda$dispose$12(j);
+                break;
+        }
+    }
+
+    @Override // tbf
+    public final Boolean f(v6f v6fVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.FALSE;
+    }
+
+    @Override // ch3
+    public final void g(f79 f79Var) {
+        f79Var.get().getClass();
+        throw new ClassCastException();
+    }
+
+    @Override // obf
+    public final Object h(Integer num, Object obj) {
+        return num.intValue() == 0 ? l9b.j1(false, fj6.H(',', "Stars", ((Integer) obj).intValue()), 0.66f, null) : fj6.E(r4.intValue(), ',');
+    }
+
+    @Override // g05
+    public final Object k(Object obj) {
+        int i = gn9.i2;
+        return 0;
+    }
+
+    @Override // wwa
+    public final void m(int i) {
+        apa.X0 = i;
+        apa.z();
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        apa.i = SystemClock.elapsedRealtime();
+        if (task.isSuccessful()) {
+            String str = (String) task.getResult();
+            if (TextUtils.isEmpty(str)) {
                 return;
             }
-            i3 = ((e) u98Var).currentAccount;
-            au3.q(i3).a(this.f.c, null, this);
-            this.e = 1;
-            Float s = xt5.z().s(this.f.c);
-            ua9Var.d(getResources().getDrawable(R.drawable.circle), true, z);
-            ua9Var.e(false, s != null ? s.floatValue() : 0.0f);
-            invalidate();
+            PushListenerController.sendRegistrationToServer(2, str);
             return;
         }
-        if (exists) {
-            i2 = ((e) u98Var).currentAccount;
-            au3.q(i2).v(this);
-            this.e = -1;
-            ua9Var.d(null, false, z);
-            invalidate();
-            return;
+        if (z21.a) {
+            ug4.b("Failed to get regid");
         }
-        i = ((e) u98Var).currentAccount;
-        au3.q(i).a(t, null, this);
-        this.e = 1;
-        Float s2 = xt5.z().s(t);
-        ua9Var.d(getResources().getDrawable(R.drawable.circle), true, z);
-        ua9Var.e(z, s2 != null ? s2.floatValue() : 0.0f);
-        invalidate();
+        apa.g = "__FIREBASE_FAILED__";
+        PushListenerController.sendRegistrationToServer(2, null);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (view == this.c) {
-            this.d.a(canvas);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        PeerConnectionFactory.lambda$stopAecDump$11(j);
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        switch (this.a) {
+            case 6:
+                zeVar.dismiss();
+                break;
+            case 7:
+                zeVar.dismiss();
+                break;
+            case 8:
+            case 12:
+            case 13:
+            default:
+                zeVar.dismiss();
+                break;
+            case 9:
+                Drawable[] drawableArr = PhotoViewer.m9;
+                break;
+            case 10:
+                zeVar.dismiss();
+                break;
+            case 11:
+                zeVar.dismiss();
+                break;
+            case 14:
+                RectF rectF = ProfileActivity.o7;
+                zeVar.dismiss();
+                break;
+            case 15:
+                zeVar.dismiss();
+                break;
         }
-        return drawChild;
     }
 
-    @Override // yt3
-    public int getObserverTag() {
-        return this.h;
+    @Override // t18
+    public final b4g w1(View view, b4g b4gVar) {
+        return b4g.b;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.a.invalidate();
+    public /* synthetic */ s98(Object obj, byte b) {
+        this.a = b;
     }
 
-    @Override // yt3
-    public final void j(long j, long j2) {
-        this.d.e(true, Math.min(1.0f, j / j2));
-        if (this.e != 1) {
-            a(false);
-        }
-    }
-
-    @Override // yt3
-    public final void n(long j, long j2) {
-        this.d.e(true, Math.min(1.0f, j / j2));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(ki6.a0 ? 0.0f : nm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? nm.M(20.0f) : 0), getMeasuredHeight() - 1, aje.h0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        cg0 cg0Var = this.c;
-        int measuredWidth = ((cg0Var.getMeasuredWidth() - nm.M(24.0f)) / 2) + cg0Var.getLeft();
-        int measuredHeight = ((cg0Var.getMeasuredHeight() - nm.M(24.0f)) / 2) + cg0Var.getTop();
-        this.d.f(measuredWidth, measuredHeight, nm.M(24.0f) + measuredWidth, nm.M(24.0f) + measuredHeight);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + 1, TLObject.FLAG_30));
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // wwa
+    public final void o() {
     }
 }

@@ -1,14 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class hu5 {
-    public static final hu5 c = new hu5(-9223372036854775807L, -9223372036854775807L);
-    public final long a;
-    public final long b;
-
-    public hu5(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
+    public au5 a;
+    public String b;
+    public au5 c;
+    public String d;
+    public au5 e;
+    public String f;
+    public Drawable g;
+    public long h;
+    public int i;
+    public Object j;
+    public String k;
 }

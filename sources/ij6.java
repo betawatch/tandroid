@@ -1,58 +1,137 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ij6 implements mpa {
-    public final /* synthetic */ qj6 a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ij6 implements jj6 {
+    public static final Locale[] c = new Locale[0];
+    public final Locale[] a;
+    public final String b;
 
-    public ij6(qj6 qj6Var) {
-        this.a = qj6Var;
-    }
-
-    @Override // mpa
-    public final void d0() {
-        qj6 qj6Var = this.a;
-        jj6 jj6Var = qj6Var.U0;
-        int Y = jj6Var == null ? 0 : jj6Var.Y(8);
-        qj6Var.V0.setText(ki6.G(Y, "LocationStories", new Object[0]));
-        hj6 hj6Var = qj6Var.T;
-        boolean z = Y > 0;
-        if (hj6Var.d0 != z) {
-            hj6Var.d0 = z;
-            hj6Var.f();
-            qj6Var.U.C0(0, nm.M(200.0f), null);
+    static {
+        new Locale("en", "XA");
+        new Locale("ar", "XB");
+        hj6 hj6Var = hj6.b;
+        String[] split = "en-Latn".split("-", -1);
+        if (split.length > 2) {
+            new Locale(split[0], split[1], split[2]);
+            return;
+        }
+        if (split.length > 1) {
+            new Locale(split[0], split[1]);
+        } else if (split.length == 1) {
+            new Locale(split[0]);
+        } else {
+            ej6.j("Can not parse language tag: [en-Latn]");
         }
     }
 
-    @Override // mpa
-    public final tub e() {
+    public ij6(Locale... localeArr) {
+        if (localeArr.length == 0) {
+            this.a = c;
+            this.b = "";
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < localeArr.length; i++) {
+            Locale locale = localeArr[i];
+            if (locale == null) {
+                i3g.j(sh4.p(i, "list[", "] is null"));
+                throw null;
+            }
+            if (!hashSet.contains(locale)) {
+                Locale locale2 = (Locale) locale.clone();
+                arrayList.add(locale2);
+                sb.append(locale2.getLanguage());
+                String country = locale2.getCountry();
+                if (country != null && !country.isEmpty()) {
+                    sb.append('-');
+                    sb.append(locale2.getCountry());
+                }
+                if (i < localeArr.length - 1) {
+                    sb.append(',');
+                }
+                hashSet.add(locale2);
+            }
+        }
+        this.a = (Locale[]) arrayList.toArray(new Locale[0]);
+        this.b = sb.toString();
+    }
+
+    @Override // jj6
+    public final String a() {
+        return this.b;
+    }
+
+    @Override // jj6
+    public final Object b() {
         return null;
     }
 
-    @Override // mpa
-    public final kf9 f() {
-        return this.a.U;
-    }
-
-    @Override // mpa
-    public final boolean f0() {
-        return false;
-    }
-
-    @Override // mpa
-    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override // mpa
-    public final boolean x() {
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof ij6)) {
+            return false;
+        }
+        Locale[] localeArr = ((ij6) obj).a;
+        Locale[] localeArr2 = this.a;
+        if (localeArr2.length != localeArr.length) {
+            return false;
+        }
+        for (int i = 0; i < localeArr2.length; i++) {
+            if (!localeArr2[i].equals(localeArr[i])) {
+                return false;
+            }
+        }
         return true;
     }
 
-    @Override // mpa
-    public final void O() {
+    @Override // jj6
+    public final Locale get(int i) {
+        if (i < 0) {
+            return null;
+        }
+        Locale[] localeArr = this.a;
+        if (i < localeArr.length) {
+            return localeArr[i];
+        }
+        return null;
+    }
+
+    public final int hashCode() {
+        int i = 1;
+        for (Locale locale : this.a) {
+            i = (i * 31) + locale.hashCode();
+        }
+        return i;
+    }
+
+    @Override // jj6
+    public final int size() {
+        return this.a.length;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        int i = 0;
+        while (true) {
+            Locale[] localeArr = this.a;
+            if (i >= localeArr.length) {
+                sb.append("]");
+                return sb.toString();
+            }
+            sb.append(localeArr[i]);
+            if (i < localeArr.length - 1) {
+                sb.append(',');
+            }
+            i++;
+        }
     }
 }

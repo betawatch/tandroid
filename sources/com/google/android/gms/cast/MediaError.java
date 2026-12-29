@@ -6,10 +6,10 @@ import com.google.android.gms.common.internal.ReflectedParcelable;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class MediaError extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<MediaError> CREATOR = new sbg(28);
+    public static final Parcelable.Creator<MediaError> CREATOR = new mfg(28);
     public final String a;
     public final long b;
     public final Integer c;
@@ -26,20 +26,20 @@ public class MediaError extends c4 implements ReflectedParcelable {
     }
 
     public static MediaError b(JSONObject jSONObject) {
-        return new MediaError(jSONObject.optString(TeXSymbolParser.TYPE_ATTR, "ERROR"), jSONObject.optLong("requestId"), jSONObject.has("detailedErrorCode") ? Integer.valueOf(jSONObject.optInt("detailedErrorCode")) : null, gf1.a("reason", jSONObject), jSONObject.has("customData") ? jSONObject.optJSONObject("customData") : null);
+        return new MediaError(jSONObject.optString(TeXSymbolParser.TYPE_ATTR, "ERROR"), jSONObject.optLong("requestId"), jSONObject.has("detailedErrorCode") ? Integer.valueOf(jSONObject.optInt("detailedErrorCode")) : null, hf1.a("reason", jSONObject), jSONObject.has("customData") ? jSONObject.optJSONObject("customData") : null);
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         JSONObject jSONObject = this.f;
         this.e = jSONObject == null ? null : jSONObject.toString();
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 2, this.a);
-        wwh.q(parcel, 3, 8);
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 2, this.a);
+        n0i.q(parcel, 3, 8);
         parcel.writeLong(this.b);
-        wwh.i(parcel, 4, this.c);
-        wwh.l(parcel, 5, this.d);
-        wwh.l(parcel, 6, this.e);
-        wwh.s(parcel, r);
+        n0i.i(parcel, 4, this.c);
+        n0i.l(parcel, 5, this.d);
+        n0i.l(parcel, 6, this.e);
+        n0i.s(parcel, r);
     }
 }

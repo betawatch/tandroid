@@ -6,9 +6,9 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class rt extends jf9 {
+public final class rt extends bh9 {
     public final Context c;
     public final /* synthetic */ st d;
 
@@ -17,17 +17,17 @@ public final class rt extends jf9 {
         this.c = context;
     }
 
-    @Override // jf9
-    public final boolean D(kg9 kg9Var) {
-        return kg9Var.f == 0;
+    @Override // bh9
+    public final boolean D(ci9 ci9Var) {
+        return ci9Var.f == 0;
     }
 
-    @Override // of9
+    @Override // gh9
     public final int b() {
         return this.d.K;
     }
 
-    @Override // of9
+    @Override // gh9
     public final int d(int i) {
         st stVar = this.d;
         if (i >= stVar.y && i < stVar.H) {
@@ -39,24 +39,24 @@ public final class rt extends jf9 {
         return (i == stVar.J || i == stVar.x) ? 2 : 0;
     }
 
-    @Override // of9
-    public final void t(kg9 kg9Var, int i) {
+    @Override // gh9
+    public final void t(ci9 ci9Var, int i) {
         int i2;
-        View view = kg9Var.a;
+        View view = ci9Var.a;
         st stVar = this.d;
         ArrayList arrayList = stVar.h;
         if (d(i) != 0) {
             if (d(i) == 2) {
-                jge jgeVar = (jge) view;
+                fje fjeVar = (fje) view;
                 if (i == stVar.x) {
-                    jgeVar.setTopPadding(17);
-                    jgeVar.setBottomPadding(10);
-                    jgeVar.setText(ki6.M0(stVar.L == 5 ? 2131754088 : 2131754077, null));
+                    fjeVar.setTopPadding(17);
+                    fjeVar.setBottomPadding(10);
+                    fjeVar.setText(fj6.M0(stVar.L == 5 ? 2131754088 : 2131754077, null));
                     return;
                 } else {
-                    jgeVar.setTopPadding(10);
-                    jgeVar.setBottomPadding(17);
-                    jgeVar.setText(null);
+                    fjeVar.setTopPadding(10);
+                    fjeVar.setBottomPadding(17);
+                    fjeVar.setText(null);
                     return;
                 }
             }
@@ -64,41 +64,41 @@ public final class rt extends jf9 {
         }
         int i3 = i - stVar.y;
         pt ptVar = (pt) view;
-        rrc rrcVar = (rrc) arrayList.get(i3);
-        ptVar.b(rrcVar, i3 != arrayList.size() - 1);
-        l49 l49Var = ptVar.f;
+        juc jucVar = (juc) arrayList.get(i3);
+        ptVar.b(jucVar, i3 != arrayList.size() - 1);
+        d69 d69Var = ptVar.f;
         i2 = ((e) stVar).currentAccount;
-        boolean E0 = sy6.e0(i2).E0(rrcVar.set.id, true);
+        boolean E0 = zz6.e0(i2).E0(jucVar.set.id, true);
         ptVar.a(E0, false, false);
-        xo6 xo6Var = stVar.a;
+        sp6 sp6Var = stVar.a;
         if (E0) {
-            xo6Var.l(rrcVar.set.id);
-            if (l49Var != null) {
-                l49Var.a(false, false);
+            sp6Var.l(jucVar.set.id);
+            if (d69Var != null) {
+                d69Var.a(false, false);
             }
         } else {
-            boolean z = xo6Var.h(rrcVar.set.id) >= 0;
-            if (l49Var != null) {
-                l49Var.a(z, false);
+            boolean z = sp6Var.h(jucVar.set.id) >= 0;
+            if (d69Var != null) {
+                d69Var.a(z, false);
             }
         }
-        ptVar.setOnCheckedChangeListener(new n(this, rrcVar, (byte) 13));
+        ptVar.setOnCheckedChangeListener(new n(this, jucVar, (byte) 13));
     }
 
-    @Override // of9
-    public final kg9 x(ViewGroup viewGroup, int i) {
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
         View view = null;
         if (i == 0) {
             pt ptVar = new pt(context, true);
-            cke.h(aje.X5, null, ptVar);
+            ane.h(yle.X5, null, ptVar);
             view = ptVar;
         } else if (i == 1) {
-            view = new ph6(context);
+            view = new th6(context);
         } else if (i == 2) {
-            view = new jge(context);
+            view = new fje(context);
         }
-        view.setLayoutParams(new wf9(-1, -2));
-        return new ue9(view);
+        view.setLayoutParams(new oh9(-1, -2));
+        return new mg9(view);
     }
 }

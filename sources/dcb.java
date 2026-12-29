@@ -1,30 +1,27 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dcb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xd1 b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class dcb extends d1f {
-    public final /* synthetic */ StickersActivity b;
-
-    public dcb(StickersActivity stickersActivity) {
-        this.b = stickersActivity;
+    public /* synthetic */ dcb(xd1 xd1Var, byte b) {
+        this.a = b;
+        this.b = xd1Var;
     }
 
-    @Override // d1f
-    public final void g(rrc rrcVar, boolean z) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        sy6.e0(i).j2(stickersActivity.getParentActivity(), rrcVar, 2, this.b, false, false);
-    }
-
-    @Override // d1f
-    public final void h(rrc rrcVar) {
-        int i;
-        StickersActivity stickersActivity = this.b;
-        i = ((e) stickersActivity).currentAccount;
-        sy6.e0(i).j2(stickersActivity.getParentActivity(), rrcVar, 0, this.b, false, false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xd1 xd1Var = this.b;
+        switch (b) {
+            case 0:
+                xd1Var.c();
+                break;
+            default:
+                xd1Var.c();
+                break;
+        }
     }
 }

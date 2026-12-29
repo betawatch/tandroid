@@ -1,29 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class cr9 extends c3f {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class cr9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fs9 b;
+    public final /* synthetic */ lh9 c;
 
-    static {
-        c3f.h(new cr9());
+    public /* synthetic */ cr9(fs9 fs9Var, lh9 lh9Var, byte b) {
+        this.a = b;
+        this.b = fs9Var;
+        this.c = lh9Var;
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((dr9) view).g((nm0) d3fVar.H, (br9) d3fVar.I);
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new dr9(i, wieVar, context);
-    }
-
-    @Override // c3f
-    public final boolean f() {
-        return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lh9 lh9Var = this.c;
+        fs9 fs9Var = this.b;
+        switch (b) {
+            case 0:
+                fs9Var.setItemAnimator(lh9Var);
+                break;
+            case 1:
+                fs9Var.setItemAnimator(lh9Var);
+                break;
+            default:
+                fs9Var.setItemAnimator(lh9Var);
+                break;
+        }
     }
 }

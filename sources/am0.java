@@ -34,7 +34,7 @@ import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class am0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -47,12 +47,12 @@ public final /* synthetic */ class am0 implements Runnable {
     public final /* synthetic */ Object n;
     public final /* synthetic */ Object r;
 
-    public /* synthetic */ am0(fm0 fm0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, vu5 vu5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
+    public /* synthetic */ am0(fm0 fm0Var, AtomicBoolean atomicBoolean, Bitmap bitmap, xu5 xu5Var, int i, RandomAccessFile randomAccessFile, ArrayList arrayList, CountDownLatch countDownLatch) {
         this.a = (byte) 0;
         this.c = fm0Var;
         this.d = atomicBoolean;
         this.e = bitmap;
-        this.f = vu5Var;
+        this.f = xu5Var;
         this.b = i;
         this.h = randomAccessFile;
         this.n = arrayList;
@@ -87,7 +87,7 @@ public final /* synthetic */ class am0 implements Runnable {
     /* JADX WARN: Type inference failed for: r21v15 */
     /* JADX WARN: Type inference failed for: r21v16 */
     /* JADX WARN: Type inference failed for: r21v18 */
-    /* JADX WARN: Type inference failed for: r2v13, types: [android.view.View, android.view.ViewGroup, aw4] */
+    /* JADX WARN: Type inference failed for: r2v13, types: [android.view.View, android.view.ViewGroup, bw4] */
     /* JADX WARN: Unreachable blocks removed: 2, instructions: 2 */
     @Override // java.lang.Runnable
     /*
@@ -112,7 +112,7 @@ public final /* synthetic */ class am0 implements Runnable {
         Throwable th2;
         long j;
         long j2;
-        r45 n;
+        s45 n;
         String str2 = null;
         boolean z2 = false;
         z2 = false;
@@ -121,7 +121,7 @@ public final /* synthetic */ class am0 implements Runnable {
                 fm0 fm0Var = (fm0) this.c;
                 AtomicBoolean atomicBoolean = (AtomicBoolean) this.d;
                 Bitmap bitmap = (Bitmap) this.e;
-                vu5 vu5Var = (vu5) this.f;
+                xu5 xu5Var = (xu5) this.f;
                 int i = this.b;
                 RandomAccessFile randomAccessFile = (RandomAccessFile) this.h;
                 ArrayList arrayList = (ArrayList) this.n;
@@ -135,27 +135,27 @@ public final /* synthetic */ class am0 implements Runnable {
                             if (Build.VERSION.SDK_INT <= 28) {
                                 compressFormat = Bitmap.CompressFormat.PNG;
                             }
-                            bitmap.compress(compressFormat, fm0Var.l, vu5Var);
-                            int i2 = vu5Var.b;
+                            bitmap.compress(compressFormat, fm0Var.l, xu5Var);
+                            int i2 = xu5Var.b;
                             synchronized (fm0Var.h) {
                                 em0 em0Var = new em0(i);
                                 em0Var.c = (int) randomAccessFile.length();
                                 arrayList.add(em0Var);
-                                randomAccessFile.write(vu5Var.a, 0, i2);
+                                randomAccessFile.write(xu5Var.a, 0, i2);
                                 em0Var.b = i2;
                             }
                         }
                     }
                 } catch (Throwable th3) {
                     try {
-                        tg4.g(th3, true);
+                        ug4.g(th3, true);
                         atomicBoolean.set(true);
                         try {
                             randomAccessFile.close();
                         } catch (Exception unused) {
                         }
                     } finally {
-                        vu5Var.b();
+                        xu5Var.b();
                         countDownLatch.countDown();
                     }
                 }
@@ -165,24 +165,24 @@ public final /* synthetic */ class am0 implements Runnable {
                 ze zeVar = (ze) this.d;
                 TLObject tLObject = (TLObject) this.e;
                 int i3 = this.b;
-                x2d x2dVar = (x2d) this.f;
-                lkd lkdVar = (lkd) this.h;
+                r5d r5dVar = (r5d) this.f;
+                gnd gndVar = (gnd) this.h;
                 String str3 = (String) this.n;
                 String str4 = (String) this.r;
                 ArrayList arrayList2 = ExternalActionActivity.y;
                 try {
                     zeVar.dismiss();
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
                 if (tLObject != null) {
-                    gj7.w1(i3).q4(x2dVar.users, false);
-                    u98 u98Var = new u98(5, lkdVar.bot_id, lkdVar.scope, lkdVar.public_key, str3, str4, (String) null, x2dVar, (p3d) tLObject);
-                    u98Var.G1 = true;
+                    mk7.w1(i3).o4(r5dVar.users, false);
+                    mb8 mb8Var = new mb8(5, gndVar.bot_id, gndVar.scope, gndVar.public_key, str3, str4, (String) null, r5dVar, (j6d) tLObject);
+                    mb8Var.G1 = true;
                     if (nm.S1()) {
-                        externalActionActivity.d.b(-1, u98Var);
+                        externalActionActivity.d.b(-1, mb8Var);
                     } else {
-                        externalActionActivity.c.b(-1, u98Var);
+                        externalActionActivity.c.b(-1, mb8Var);
                     }
                     if (!nm.S1()) {
                         externalActionActivity.e.setVisibility(8);
@@ -199,31 +199,31 @@ public final /* synthetic */ class am0 implements Runnable {
                 int i4 = this.b;
                 String str5 = (String) this.c;
                 boolean[] zArr2 = (boolean[]) this.d;
-                wv4 wv4Var = (wv4) this.e;
-                ?? r2 = (aw4) this.f;
+                xv4 xv4Var = (xv4) this.e;
+                ?? r2 = (bw4) this.f;
                 Activity activity = (Activity) this.h;
-                wie wieVar = (wie) this.n;
-                j8d j8dVar = (j8d) this.r;
-                TL_wallet.nftItem f = f7f.f(i4, str5);
+                ule uleVar = (ule) this.n;
+                dbd dbdVar = (dbd) this.r;
+                TL_wallet.nftItem f = yaf.f(i4, str5);
                 if (f == null || zArr2[0]) {
                     return;
                 }
                 zArr2[0] = true;
-                f7f.d(i4, wv4Var);
-                mj4 mj4Var = new mj4(wv4Var, f, (byte) 19);
-                uv4 uv4Var = new uv4(activity, i4, wv4Var, str5, wieVar, (byte) 0);
-                vv4 vv4Var = new vv4(activity, j8dVar, (byte) 0);
+                yaf.d(i4, xv4Var);
+                nj4 nj4Var = new nj4(xv4Var, f, (byte) 19);
+                vv4 vv4Var = new vv4(activity, i4, xv4Var, str5, uleVar, (byte) 0);
+                wv4 wv4Var = new wv4(activity, dbdVar, (byte) 0);
                 LinearLayout linearLayout = new LinearLayout(r2.getContext());
                 linearLayout.setOrientation(0);
                 int[] iArr = {R.drawable.filled_gift_transfer, R.drawable.filled_user_transfer, R.drawable.filled_gift_sell_on};
-                String[] strArr = {ki6.M0(2131742341, null), ki6.M0(2131750432, null), ki6.M0(2131742445, null)};
-                Runnable[] runnableArr = {mj4Var, uv4Var, vv4Var};
-                r2.I = new y69[3];
+                String[] strArr = {fj6.M0(2131742306, null), fj6.M0(2131750432, null), fj6.M0(2131742410, null)};
+                Runnable[] runnableArr = {nj4Var, vv4Var, wv4Var};
+                r2.I = new r89[3];
                 int i5 = 0;
                 while (true) {
-                    y69[] y69VarArr = r2.I;
-                    if (i5 >= y69VarArr.length) {
-                        r2.addView(linearLayout, nqh.d(-1, 56.0f, 80, 9.0f, 0.0f, 9.0f, 14.0f));
+                    r89[] r89VarArr = r2.I;
+                    if (i5 >= r89VarArr.length) {
+                        r2.addView(linearLayout, euh.d(-1, 56.0f, 80, 9.0f, 0.0f, 9.0f, 14.0f));
                         r2.J = 9.67f;
                         r2.b();
                         r2.getLayoutParams().height = nm.M(268.0f);
@@ -231,36 +231,36 @@ public final /* synthetic */ class am0 implements Runnable {
                         return;
                     }
                     Runnable runnable = runnableArr[i5];
-                    y69VarArr[i5] = new y69(r2.getContext());
+                    r89VarArr[i5] = new r89(r2.getContext());
                     r2.I[i5].a(iArr[i5], strArr[i5], false);
-                    y69 y69Var = r2.I[i5];
-                    y69Var.b = 11.0f;
-                    ((TextView) y69Var.d).setTranslationY(nm.M(-1.0f));
-                    y69 y69Var2 = r2.I[i5];
+                    r89 r89Var = r2.I[i5];
+                    r89Var.b = 11.0f;
+                    ((TextView) r89Var.d).setTranslationY(nm.M(-1.0f));
+                    r89 r89Var2 = r2.I[i5];
                     int[] iArr2 = r2.P;
-                    y69Var2.setBackground(aje.X(ro2.f(0.25f, iArr2[1], iArr2[2]), 285212671, 16, 16));
-                    r2.I[i5].setOnClickListener(new jo3(runnable, (byte) 4));
-                    cxh.b(r2.I[i5], 0.075f, 1.5f);
-                    LinearLayout.LayoutParams p = nqh.p(0, 56, 1.0f, yv7.D1);
+                    r89Var2.setBackground(yle.X(so2.f(0.25f, iArr2[1], iArr2[2]), 285212671, 16, 16));
+                    r2.I[i5].setOnClickListener(new ko3(runnable, (byte) 4));
+                    u0i.b(r2.I[i5], 0.075f, 1.5f);
+                    LinearLayout.LayoutParams p = euh.p(0, 56, 1.0f, ex7.D1);
                     p.rightMargin = i5 != r2.I.length + (-1) ? nm.M(7.33f) : 0;
                     linearLayout.addView(r2.I[i5], p);
                     i5++;
                 }
                 break;
             case 3:
-                oa5 oa5Var = (oa5) this.c;
+                pa5 pa5Var = (pa5) this.c;
                 String str6 = (String) this.d;
                 byte[] bArr2 = (byte[]) this.e;
                 JSONObject jSONObject2 = (JSONObject) this.f;
                 String str7 = (String) this.h;
                 int i6 = this.b;
-                fd5 fd5Var = (fd5) this.n;
+                hd5 hd5Var = (hd5) this.n;
                 c cVar = (c) this.r;
                 try {
                     try {
-                        jSONObject = WalletEngine2.signData(oa5Var, gd5.e(), str6, bArr2, jSONObject2, str7, i6);
+                        jSONObject = WalletEngine2.signData(pa5Var, id5.e(), str6, bArr2, jSONObject2, str7, i6);
                     } catch (Throwable th4) {
-                        oa5Var.close();
+                        pa5Var.close();
                         throw th4;
                     }
                 } catch (Exception e2) {
@@ -268,19 +268,19 @@ public final /* synthetic */ class am0 implements Runnable {
                     jSONObject = null;
                 }
                 try {
-                    byte[] f2 = gd5.f(oa5Var, str6, bArr2);
-                    oa5Var.close();
+                    byte[] f2 = id5.f(pa5Var, str6, bArr2);
+                    pa5Var.close();
                     bArr = f2;
                 } catch (Exception e3) {
                     e = e3;
-                    String h = sc5.h("widget sign data", e);
-                    oa5Var.close();
+                    String h = uc5.h("widget sign data", e);
+                    pa5Var.close();
                     bArr = null;
                     str2 = h;
-                    nm.h3(new xg7((Object) jSONObject, (Object) str2, (Object) fd5Var, (Object) cVar, (Object) str6, (Object) bArr2, (Object) bArr, (byte) 11));
+                    nm.h3(new di7((Object) jSONObject, (Object) str2, (Object) hd5Var, (Object) cVar, (Object) str6, (Object) bArr2, (Object) bArr, (byte) 11));
                     return;
                 }
-                nm.h3(new xg7((Object) jSONObject, (Object) str2, (Object) fd5Var, (Object) cVar, (Object) str6, (Object) bArr2, (Object) bArr, (byte) 11));
+                nm.h3(new di7((Object) jSONObject, (Object) str2, (Object) hd5Var, (Object) cVar, (Object) str6, (Object) bArr2, (Object) bArr, (byte) 11));
                 return;
             case 4:
                 ?? r1 = this.b;
@@ -289,7 +289,7 @@ public final /* synthetic */ class am0 implements Runnable {
                 ze zeVar2 = (ze) this.e;
                 boolean[] zArr3 = (boolean[]) this.f;
                 String str9 = (String) this.h;
-                d8f d8fVar = (d8f) this.n;
+                ubf ubfVar = (ubf) this.n;
                 boolean[] zArr4 = (boolean[]) this.r;
                 ConcurrentHashMap concurrentHashMap = MediaController.N1;
                 try {
@@ -303,11 +303,11 @@ public final /* synthetic */ class am0 implements Runnable {
                                 if (r1 == 0) {
                                     File file3 = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Telegram");
                                     file3.mkdirs();
-                                    file = new File(file3, nm.q0(0, og4.F(file2)));
+                                    file = new File(file3, nm.q0(0, pg4.F(file2)));
                                 } else if (r1 == 1) {
                                     File file4 = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Telegram");
                                     file4.mkdirs();
-                                    file = new File(file4, nm.q0(1, og4.F(file2)));
+                                    file = new File(file4, nm.q0(1, pg4.F(file2)));
                                 } else {
                                     File file5 = new File(r1 == 2 ? Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS) : Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), "Telegram");
                                     file5.mkdirs();
@@ -343,7 +343,7 @@ public final /* synthetic */ class am0 implements Runnable {
                                     } catch (Exception e4) {
                                         e = e4;
                                         c = 0;
-                                        tg4.g(e, true);
+                                        ug4.g(e, true);
                                         c2 = c;
                                         c3 = c;
                                         if (zArr3[c3]) {
@@ -353,14 +353,14 @@ public final /* synthetic */ class am0 implements Runnable {
                                         fromFile = Uri.fromFile(file);
                                         r1 = zArr;
                                         if (c4 != 0) {
-                                            nm.h3(new bu6(d8fVar, fromFile, (byte) 1));
+                                            nm.h3(new hv6(ubfVar, fromFile, (byte) 1));
                                         }
                                         if (zeVar2 != null) {
                                         }
                                     }
                                 } catch (Exception e5) {
                                     e = e5;
-                                    tg4.g(e, true);
+                                    ug4.g(e, true);
                                     c2 = c;
                                     c3 = c;
                                     if (zArr3[c3]) {
@@ -422,7 +422,7 @@ public final /* synthetic */ class am0 implements Runnable {
                                                             }
                                                         }
                                                     } catch (Throwable th9) {
-                                                        tg4.g(th9, true);
+                                                        ug4.g(th9, true);
                                                     }
                                                     long j3 = 0;
                                                     while (j3 < size) {
@@ -465,7 +465,7 @@ public final /* synthetic */ class am0 implements Runnable {
                                                                     currentTimeMillis = System.currentTimeMillis();
                                                                     j = 4096;
                                                                     j2 = j5;
-                                                                    nm.h3(new k23((Object) zeVar2, (int) ((j6 / j2) * 100.0f), (byte) 21));
+                                                                    nm.h3(new l23((Object) zeVar2, (int) ((j6 / j2) * 100.0f), (byte) 21));
                                                                 }
                                                                 j3 = j6 + j;
                                                                 size = j2;
@@ -533,14 +533,14 @@ public final /* synthetic */ class am0 implements Runnable {
                                     throw th;
                                 }
                             }
-                            if (c4 != 0 && d8fVar != null) {
-                                nm.h3(new bu6(d8fVar, fromFile, (byte) 1));
+                            if (c4 != 0 && ubfVar != null) {
+                                nm.h3(new hv6(ubfVar, fromFile, (byte) 1));
                             }
                         } catch (Exception e6) {
                             e = e6;
                             z = true;
                             r1 = zArr4;
-                            tg4.g(e, z);
+                            ug4.g(e, z);
                             if (zeVar2 != null) {
                             }
                         }
@@ -548,7 +548,7 @@ public final /* synthetic */ class am0 implements Runnable {
                         e = e7;
                         z = true;
                         r1 = r1;
-                        tg4.g(e, z);
+                        ug4.g(e, z);
                         if (zeVar2 != null) {
                         }
                     }
@@ -557,43 +557,43 @@ public final /* synthetic */ class am0 implements Runnable {
                     r1 = zArr4;
                 }
                 if (zeVar2 != null) {
-                    nm.h3(new au6(zeVar2, (boolean[]) r1, (byte) 3));
+                    nm.h3(new gv6(zeVar2, (boolean[]) r1, (byte) 3));
                     return;
                 }
                 return;
             case 5:
                 TLObject tLObject2 = (TLObject) this.c;
                 e eVar = (e) this.d;
-                r8c r8cVar = (r8c) this.e;
-                hu8 hu8Var = (hu8) this.f;
-                thg thgVar = (thg) this.h;
+                ibc ibcVar = (ibc) this.e;
+                aw8 aw8Var = (aw8) this.f;
+                nlg nlgVar = (nlg) this.h;
                 int i8 = this.b;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.n;
-                r4e r4eVar = (r4e) this.r;
-                if (!emb.d(hqb.b, tLObject2)) {
-                    qk.c0(i8, tL_error, eVar, r4eVar, new Object[0]);
+                o7e o7eVar = (o7e) this.r;
+                if (!mob.d(psb.b, tLObject2)) {
+                    qk.c0(i8, tL_error, eVar, o7eVar, new Object[0]);
                     return;
                 }
                 Activity parentActivity = eVar != null ? eVar.getParentActivity() : nm.v0();
                 ck0 h2 = ck0.h();
                 j5 accountInstance = eVar.getAccountInstance();
-                fj2 fj2Var = new fj2((byte) 9, z2);
-                fj2Var.m0(ck0.l);
-                hu8Var.a();
-                String str10 = hu8Var.g.a;
+                gj2 gj2Var = new gj2((byte) 9, z2);
+                gj2Var.l0(ck0.l);
+                aw8Var.a();
+                String str10 = aw8Var.g.a;
                 if (TextUtils.isEmpty(str10)) {
-                    ji6.l("offerToken can not be empty");
+                    ej6.j("offerToken can not be empty");
                     return;
                 } else {
-                    fj2Var.c = str10;
-                    h2.l(parentActivity, accountInstance, r8cVar, Collections.singletonList(fj2Var.r()), thgVar, false);
+                    gj2Var.c = str10;
+                    h2.l(parentActivity, accountInstance, ibcVar, Collections.singletonList(gj2Var.r()), nlgVar, false);
                     return;
                 }
             default:
                 Runnable[] runnableArr2 = (Runnable[]) this.c;
                 TextView[] textViewArr = (TextView[]) this.d;
                 int i9 = this.b;
-                wie wieVar2 = (wie) this.e;
+                ule uleVar2 = (ule) this.e;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.f;
                 String[] strArr2 = (String[]) this.h;
                 boolean[] zArr5 = (boolean[]) this.n;
@@ -602,14 +602,14 @@ public final /* synthetic */ class am0 implements Runnable {
                 if (runnable2 != null) {
                     runnable2.run();
                 }
-                e eVar2 = new e((Object) runnableArr2, (Object) textViewArr, i9, (Object) wieVar2, (byte) 11);
+                e eVar2 = new e((Object) runnableArr2, (Object) textViewArr, i9, (Object) uleVar2, (byte) 11);
                 c F = c.F(i9);
                 TL_wallet.nftItem nftitem = wallettransaction.nft;
                 TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
                 if (nftitem != null) {
-                    ga5 ga5Var = new ga5(F, walletTransactionPeer.address, nftitem, strArr2[0], eVar2);
-                    F.H0(ga5Var);
-                    n = new r45(ga5Var, (byte) 5);
+                    ha5 ha5Var = new ha5(F, walletTransactionPeer.address, nftitem, strArr2[0], eVar2);
+                    F.H0(ha5Var);
+                    n = new s45(ha5Var, (byte) 5);
                 } else {
                     n = F.n(walletTransactionPeer.address, wallettransaction.amount, strArr2[0], zArr5[0] ? bArr3 : null, eVar2);
                 }
@@ -642,24 +642,24 @@ public final /* synthetic */ class am0 implements Runnable {
         this.r = obj7;
     }
 
-    public /* synthetic */ am0(ExternalActionActivity externalActionActivity, ze zeVar, TLObject tLObject, int i, x2d x2dVar, lkd lkdVar, String str, String str2) {
+    public /* synthetic */ am0(ExternalActionActivity externalActionActivity, ze zeVar, TLObject tLObject, int i, r5d r5dVar, gnd gndVar, String str, String str2) {
         this.a = (byte) 1;
         this.c = externalActionActivity;
         this.d = zeVar;
         this.e = tLObject;
         this.b = i;
-        this.f = x2dVar;
-        this.h = lkdVar;
+        this.f = r5dVar;
+        this.h = gndVar;
         this.n = str;
         this.r = str2;
     }
 
-    public /* synthetic */ am0(Runnable[] runnableArr, TextView[] textViewArr, int i, wie wieVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
+    public /* synthetic */ am0(Runnable[] runnableArr, TextView[] textViewArr, int i, ule uleVar, TL_wallet.walletTransaction wallettransaction, String[] strArr, boolean[] zArr, byte[] bArr) {
         this.a = (byte) 6;
         this.c = runnableArr;
         this.d = textViewArr;
         this.b = i;
-        this.e = wieVar;
+        this.e = uleVar;
         this.f = wallettransaction;
         this.h = strArr;
         this.n = zArr;

@@ -1,41 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class c6g extends t75 {
-    public static final mp m = new mp("Auth.Api.Identity.SignIn.API", new ry5(8), new kp());
-    public final String l;
+public abstract class c6g {
+    public static final /* synthetic */ int a = 0;
 
-    public c6g(Context context, w6g w6gVar) {
-        super(context, m, w6gVar, s75.c);
-        this.l = e6g.a();
+    static {
+        c6g.class.getClassLoader();
     }
 
-    public static osa f(Intent intent) {
-        Status status = Status.h;
-        if (intent == null) {
-            throw new np(status);
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
         }
-        Parcelable.Creator<Status> creator = Status.CREATOR;
-        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-        Status status2 = (Status) (byteArrayExtra == null ? null : xwh.a(byteArrayExtra, creator));
-        if (status2 == null) {
-            throw new np(Status.r);
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(mob.j(dataAvail, "Parcel data not fully consumed, unread size: "));
         }
-        if (!status2.b()) {
-            throw new np(status2);
-        }
-        Parcelable.Creator<osa> creator2 = osa.CREATOR;
-        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-        osa osaVar = (osa) (byteArrayExtra2 != null ? xwh.a(byteArrayExtra2, creator2) : null);
-        if (osaVar != null) {
-            return osaVar;
-        }
-        throw new np(status);
     }
 }

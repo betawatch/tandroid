@@ -1,54 +1,102 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import j$.util.Objects;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class lof extends vo {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ oof w;
+public final /* synthetic */ class lof implements ubf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sof b;
+    public final /* synthetic */ String[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lof(oof oofVar, Context context, byte b) {
-        super(context, false, true, true, true, true);
-        this.s = b;
-        this.w = oofVar;
+    public /* synthetic */ lof(sof sofVar, String[] strArr, byte b) {
+        this.a = b;
+        this.b = sofVar;
+        this.c = strArr;
     }
 
-    public final /* synthetic */ void e(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    public final /* synthetic */ void f(Canvas canvas) {
-        super.onDraw(canvas);
-    }
-
-    @Override // vo, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        byte b2 = 29;
-        oof oofVar = this.w;
+    @Override // ubf
+    public final void a(Object obj) {
+        rr3 rr3Var;
+        rr3 rr3Var2;
+        vof vofVar;
+        byte b = this.a;
+        String[] strArr = this.c;
+        sof sofVar = this.b;
+        Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                float c = getDrawable().c();
-                float a = oofVar.a();
-                float min = (((c > 0.0f ? Math.min(1.0f, oofVar.c0 / c) : 1.0f) - a) * oofVar.b0) + a;
-                oofVar.b = min;
-                int save = canvas.save();
-                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
-                float f = (1.0f - oofVar.b0) * oofVar.k0.f(false, oofVar.i0);
-                uo drawable = getDrawable();
-                Objects.requireNonNull(drawable);
-                oofVar.c(f, new uce(drawable, b2), new qkf(this, canvas, (byte) 12));
-                canvas.restoreToCount(save);
+                if (num.intValue() != 0) {
+                    String str = strArr[num.intValue() - 1];
+                    yp3 j0 = DictationAsr.j0(str);
+                    boolean z = (j0 == null || DictationAsr.N(j0)) ? false : true;
+                    DictationAsr.C0(str);
+                    DictationAsr.E(j0, str);
+                    if (z && sofVar.c == 2 && sofVar.e0 == null && sofVar.m0 == null) {
+                        sofVar.T.clear();
+                        sofVar.p();
+                    }
+                    String M = nq3.M(str);
+                    sofVar.t0 = M;
+                    iof iofVar = sofVar.R;
+                    if (iofVar != null) {
+                        iofVar.setLanguage(M);
+                    }
+                    if (sofVar.c == 2 && (rr3Var = sofVar.f) != null) {
+                        rr3Var.m(str);
+                    }
+                    sofVar.v();
+                    break;
+                } else {
+                    DictationAsr.D0(true);
+                    break;
+                }
                 break;
             default:
-                float f2 = (1.0f - oofVar.b0) * oofVar.k0.f(false, oofVar.i0);
-                uo drawable2 = getDrawable();
-                Objects.requireNonNull(drawable2);
-                oofVar.c(f2, new uce(drawable2, b2), new qkf(this, canvas, (byte) 13));
+                sofVar.getClass();
+                if (num.intValue() != 0) {
+                    String str2 = strArr[num.intValue() - 1];
+                    yp3 j02 = DictationAsr.j0(str2);
+                    boolean z2 = (j02 == null || DictationAsr.N(j02)) ? false : true;
+                    DictationAsr.C0(str2);
+                    DictationAsr.E(j02, str2);
+                    if (z2 && sofVar.c == 2 && (vofVar = sofVar.h) != null) {
+                        sofVar.n = "";
+                        if (vofVar.V1) {
+                            vofVar.D1 = null;
+                        }
+                        vofVar.q0 = "";
+                        vofVar.E1 = -1;
+                        vofVar.r0 = null;
+                        vofVar.u0.clear();
+                        vofVar.a1 = true;
+                        vofVar.J0 = 0.0f;
+                        vofVar.I0 = 0.0f;
+                        vofVar.K0 = 0.0f;
+                        vofVar.L0 = 0.0f;
+                        vofVar.N0 = -1.0f;
+                        vofVar.M0 = -1.0f;
+                        vofVar.P0 = -1.0f;
+                        vofVar.R0 = false;
+                        vofVar.Y0 = 0L;
+                        vofVar.Z0 = 0.0f;
+                        vofVar.G0 = true;
+                        vofVar.f1 = true;
+                        vofVar.invalidate();
+                    }
+                    vof vofVar2 = sofVar.h;
+                    if (vofVar2 != null) {
+                        vofVar2.setLanguage(nq3.M(str2));
+                    }
+                    if (sofVar.c == 2 && (rr3Var2 = sofVar.f) != null) {
+                        rr3Var2.m(str2);
+                    }
+                    sofVar.v();
+                    break;
+                } else {
+                    DictationAsr.D0(true);
+                    break;
+                }
                 break;
         }
     }

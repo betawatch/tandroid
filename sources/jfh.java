@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class jfh {
-    public static mra a;
+public final class jfh implements s08 {
+    public static final jfh a = new jfh();
 
-    public static final void a() {
-        try {
-            mra mraVar = a;
-            if (mraVar == null) {
-                mraVar = (mra) ((t73) ((do4) dn4.c().b(do4.class))).o.get();
-                mraVar.getClass();
-                a = mraVar;
-            }
-            if (mraVar == null) {
-                uy5.f("sharedSessionRepository");
-                throw null;
-            }
-            if (mraVar.i) {
-                if (mraVar != null) {
-                    mraVar.a();
-                } else {
-                    uy5.f("sharedSessionRepository");
-                    throw null;
-                }
-            }
-        } catch (Exception unused) {
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

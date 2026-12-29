@@ -2,16 +2,16 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzej extends vy2 {
+final class zzej extends xy2 {
     /* synthetic */ Object zza;
     final /* synthetic */ zzeq zzb;
     int zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzej(zzeq zzeqVar, uy2 uy2Var) {
-        super(uy2Var);
+    public zzej(zzeq zzeqVar, wy2 wy2Var) {
+        super(wy2Var);
         this.zzb = zzeqVar;
     }
 
@@ -20,6 +20,6 @@ final class zzej extends vy2 {
         this.zza = obj;
         this.zzc |= TLObject.FLAG_31;
         Object obj2 = this.zzb.execute-gIAlu-s(null, this);
-        return obj2 == qz2.a ? obj2 : new jm9(obj2);
+        return obj2 == sz2.a ? obj2 : new co9(obj2);
     }
 }

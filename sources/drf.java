@@ -1,73 +1,41 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class drf implements w7f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nrf b;
+public final class drf extends TextView {
+    public final zff a;
+    public final /* synthetic */ bb5 b;
 
-    public /* synthetic */ drf(nrf nrfVar, byte b) {
-        this.a = b;
-        this.b = nrfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public drf(Context context, bb5 bb5Var) {
+        super(context);
+        this.b = bb5Var;
+        this.a = new zff(this, (byte) 21);
     }
 
-    @Override // w7f
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        nrf nrfVar = this.b;
-        switch (b) {
-            case 0:
-                nrfVar.y0((d2d) obj);
-                break;
-            case 1:
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                if (wallettransaction != null) {
-                    nrfVar.i0 = wallettransaction.fee;
-                    nrfVar.L0();
-                    break;
-                }
-                break;
-            case 2:
-                d2d d2dVar = (d2d) obj;
-                nrfVar.r = false;
-                if (!TextUtils.equals((String) obj2, "WALLET_USER_UNAVAILABLE")) {
-                    nrfVar.e = d2dVar;
-                    if (d2dVar != null) {
-                        nrfVar.h = d2dVar.address;
-                    }
-                    xa xaVar = nrfVar.a;
-                    if (xaVar != null) {
-                        xaVar.j3.O(true);
-                    }
-                    nrfVar.K0();
-                    nrfVar.A0();
-                    wqf wqfVar = nrfVar.w;
-                    if (wqfVar != null) {
-                        wqfVar.a(nrfVar.f, nrfVar.h);
-                        break;
-                    }
-                } else {
-                    nrfVar.finishFragment();
-                    break;
-                }
-                break;
-            case 3:
-                nrfVar.k0 = (String) obj;
-                nrfVar.l0 = ((Boolean) obj2).booleanValue();
-                nrfVar.T.setText(nrfVar.k0);
-                nrfVar.T.setVisibility(TextUtils.isEmpty(nrfVar.k0) ? 8 : 0);
-                nrfVar.M0();
-                break;
-            default:
-                nrfVar.k0 = (String) obj;
-                nrfVar.l0 = ((Boolean) obj2).booleanValue();
-                nrfVar.T.setText(nrfVar.k0);
-                nrfVar.T.setVisibility(TextUtils.isEmpty(nrfVar.k0) ? 8 : 0);
-                nrfVar.M0();
-                break;
+    public final void a() {
+        zff zffVar = this.a;
+        removeCallbacks(zffVar);
+        int o = this.b.o();
+        setText(o > 0 ? fj6.a0(null, null, 2131742344, bb5.c(o)) : fj6.M0(2131742343, null));
+        if (o <= 0 || !isAttachedToWindow()) {
+            return;
         }
+        postDelayed(zffVar, 1000L);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        removeCallbacks(this.a);
+        super.onDetachedFromWindow();
     }
 }

@@ -1,27 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vnf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wnf b;
+import android.graphics.Canvas;
+import android.view.View;
 
-    public /* synthetic */ vnf(wnf wnfVar, byte b) {
-        this.a = b;
-        this.b = wnfVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class vnf extends View {
+    public txa a;
+    public boolean b;
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        txa txaVar;
+        if (this.b || (txaVar = this.a) == null) {
+            return;
+        }
+        txaVar.b(canvas, this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wnf wnfVar = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new vnf(wnfVar, (byte) 1));
-                break;
-            default:
-                wnfVar.a();
-                break;
-        }
+    public void setState(boolean z) {
+        this.b = z;
+        invalidate();
     }
 }

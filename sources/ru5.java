@@ -1,6 +1,124 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ru5 extends p2 {
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ru5 {
+    public float a;
+    public float b;
+    public float c;
+    public boolean e;
+    public final cpf f;
+    public final cpf g;
+    public ValueAnimator j;
+    public int k;
+    public float d = 0.0f;
+    public boolean h = false;
+    public float i = 1.0f;
+
+    public ru5(int i, int i2, int i3, int i4) {
+        cpf cpfVar = new cpf(i4 - 1);
+        this.f = cpfVar;
+        cpf cpfVar2 = new cpf(i4);
+        this.g = cpfVar2;
+        cpfVar.a = i;
+        cpfVar.b = i2;
+        cpfVar2.a = i - i3;
+        cpfVar2.b = i2 - i3;
+        cpfVar.b();
+        cpfVar2.b();
+        cpfVar.d.setColor(-1);
+        cpfVar.d.setAlpha(20);
+        cpfVar2.d.setColor(-1);
+        cpfVar2.d.setAlpha(36);
+    }
+
+    public final void a(Canvas canvas, float f, float f2, View view) {
+        cpf cpfVar = this.f;
+        Paint paint = cpfVar.d;
+        float f3 = (this.a * 0.4f) + 0.8f;
+        if (this.e || this.d != 0.0f) {
+            canvas.save();
+            float interpolation = i63.f.getInterpolation(this.d) * f3;
+            canvas.scale(interpolation, interpolation, f, f2);
+            cpfVar.g(this.a, this.i);
+            cpfVar.a(f, f2, canvas, paint);
+            float f4 = this.a;
+            float f5 = this.i;
+            cpf cpfVar2 = this.g;
+            cpfVar2.g(f4, f5);
+            cpfVar2.a(f, f2, canvas, paint);
+            canvas.restore();
+        }
+        if (this.h && this.k == 0) {
+            return;
+        }
+        int i = this.k;
+        if (i != 0) {
+            this.k = i - 1;
+        }
+        if (this.d != 0.0f) {
+            view.invalidate();
+        }
+    }
+
+    public final void b(double d) {
+        float f = ((float) d) / 80.0f;
+        float f2 = 0.0f;
+        if (!this.e) {
+            f = 0.0f;
+        }
+        if (f > 1.0f) {
+            f2 = 1.0f;
+        } else if (f >= 0.0f) {
+            f2 = f;
+        }
+        this.b = f2;
+        this.c = (f2 - this.a) / 200.0f;
+    }
+
+    public final void c() {
+        float f = this.b;
+        float f2 = this.a;
+        if (f != f2) {
+            float f3 = this.c;
+            float f4 = (16.0f * f3) + f2;
+            this.a = f4;
+            if (f3 > 0.0f) {
+                if (f4 > f) {
+                    this.a = f;
+                }
+            } else if (f4 < f) {
+                this.a = f;
+            }
+        }
+        boolean z = this.e;
+        if (z) {
+            float f5 = this.d;
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.045714285f;
+                this.d = f6;
+                if (f6 > 1.0f) {
+                    this.d = 1.0f;
+                    return;
+                }
+                return;
+            }
+        }
+        if (z) {
+            return;
+        }
+        float f7 = this.d;
+        if (f7 != 0.0f) {
+            float f8 = f7 - 0.045714285f;
+            this.d = f8;
+            if (f8 < 0.0f) {
+                this.d = 0.0f;
+            }
+        }
+    }
 }

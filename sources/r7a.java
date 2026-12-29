@@ -1,34 +1,43 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class r7a extends q7a {
-    public final ArrayList j;
+public final /* synthetic */ class r7a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t7a b;
+    public final /* synthetic */ ArrayList c;
 
-    public r7a(cb9 cb9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
-        super(cb9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
-        this.j = arrayList2;
+    public /* synthetic */ r7a(t7a t7aVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = t7aVar;
+        this.c = arrayList;
     }
 
-    @Override // v7a
-    public final v7a a() {
-        return new r7a(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
-    }
-
-    @Override // q7a
-    public final long e(long j) {
-        return this.j.size();
-    }
-
-    @Override // q7a
-    public final cb9 i(zj9 zj9Var, long j) {
-        return (cb9) this.j.get((int) (j - this.d));
-    }
-
-    @Override // q7a
-    public final boolean j() {
-        return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        t7a t7aVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    dc7 dc7Var = new dc7(t7aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
+                    dc7Var.C0 = true;
+                    t7aVar.getSendMessagesHelper().j0(0L, dc7Var, true);
+                }
+                break;
+            default:
+                t7aVar.getClass();
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    dc7 dc7Var2 = (dc7) t7aVar.getMessagesController().Y.f(((Long) arrayList.get(i2)).longValue());
+                    if (dc7Var2 != null) {
+                        dc7Var2.Z = true;
+                    }
+                }
+                break;
+        }
     }
 }

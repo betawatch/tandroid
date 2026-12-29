@@ -1,118 +1,25 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class usa implements q40 {
-    public long b;
-    public long c;
-    public m40 d;
-    public m40 e;
-    public ByteBuffer f;
-    public ByteBuffer g;
-    public ByteBuffer h;
-    public long i;
-    public long j;
-    public boolean k;
+public final class usa extends xy2 {
+    public vsa a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ vsa c;
+    public int d;
 
-    @Override // q40
-    public final boolean c() {
-        return this.k && this.i >= this.j && !this.h.hasRemaining();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public usa(vsa vsaVar, xy2 xy2Var) {
+        super(xy2Var);
+        this.c = vsaVar;
     }
 
-    @Override // q40
-    public final ByteBuffer d() {
-        if (this.k && !this.h.hasRemaining()) {
-            long j = this.i;
-            long j2 = this.j;
-            if (j < j2) {
-                long j3 = (j2 - j) * this.d.d;
-                evh.q(j3 >= 0);
-                if (this.g.capacity() == 0) {
-                    this.g = ByteBuffer.allocateDirect(this.d.d << 12).order(ByteOrder.nativeOrder());
-                }
-                this.g.clear();
-                if (j3 < this.g.capacity()) {
-                    this.g.limit((int) j3);
-                }
-                this.i += this.g.remaining() / this.d.d;
-                return this.g;
-            }
-        }
-        ByteBuffer byteBuffer = this.h;
-        this.h = q40.a;
-        return byteBuffer;
-    }
-
-    @Override // q40
-    public final void e(o40 o40Var) {
-        m40 m40Var = this.e;
-        this.d = m40Var;
-        long j = this.c;
-        this.b = j;
-        this.j = t7f.s(m40Var.a, j);
-        this.i = 0L;
-        ByteBuffer byteBuffer = q40.a;
-        this.g = byteBuffer;
-        this.f = byteBuffer;
-        this.h = byteBuffer;
-        this.k = false;
-        evh.q(!isActive() || o40Var.a == 0);
-    }
-
-    @Override // q40
-    public final void f(ByteBuffer byteBuffer) {
-        if (byteBuffer.hasRemaining()) {
-            this.i += byteBuffer.remaining() / this.d.d;
-            int remaining = byteBuffer.remaining();
-            if (this.f.capacity() < remaining) {
-                this.f = ByteBuffer.allocateDirect(remaining).order(ByteOrder.nativeOrder());
-            } else {
-                this.f.clear();
-            }
-            this.f.put(byteBuffer).flip();
-            this.h = this.f;
-        }
-    }
-
-    @Override // q40
-    public final m40 g(m40 m40Var) {
-        if (!t7f.P(m40Var.c)) {
-            throw new p40(m40Var);
-        }
-        this.e = m40Var;
-        return m40Var;
-    }
-
-    @Override // q40
-    public final void h() {
-        this.k = true;
-    }
-
-    @Override // q40
-    public final boolean isActive() {
-        return (this.d.equals(m40.e) || this.b == -9223372036854775807L) ? false : true;
-    }
-
-    @Override // q40
-    public final void reset() {
-        m40 m40Var = m40.e;
-        this.e = m40Var;
-        this.d = m40Var;
-        this.j = 0L;
-        this.b = -9223372036854775807L;
-        this.c = -9223372036854775807L;
-        this.i = 0L;
-        ByteBuffer byteBuffer = q40.a;
-        this.g = byteBuffer;
-        this.f = byteBuffer;
-        this.k = false;
-    }
-
-    @Override // q40
-    public final long i(long j) {
-        return j;
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.a(null, this);
     }
 }

@@ -1,73 +1,44 @@
 // default package
 
-import android.os.Handler;
-import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class cpb {
-    public static final ArrayList b = new ArrayList(50);
-    public final Handler a;
+public abstract class cpb extends zb3 implements vob {
+    public vob a;
+    public long b;
 
-    public cpb(Handler handler) {
-        this.a = handler;
+    @Override // vob
+    public final long G(int i) {
+        vob vobVar = this.a;
+        vobVar.getClass();
+        return vobVar.G(i) + this.b;
     }
 
-    public static bpb e() {
-        bpb bpbVar;
-        ArrayList arrayList = b;
-        synchronized (arrayList) {
-            bpbVar = arrayList.isEmpty() ? new bpb() : (bpb) arrayList.remove(arrayList.size() - 1);
-        }
-        return bpbVar;
+    @Override // vob
+    public final List V(long j) {
+        vob vobVar = this.a;
+        vobVar.getClass();
+        return vobVar.V(j - this.b);
     }
 
-    public final bpb a(int i) {
-        bpb e = e();
-        e.a = this.a.obtainMessage(i);
-        return e;
+    @Override // zb3, p21
+    public final void clear() {
+        super.clear();
+        this.a = null;
     }
 
-    public final bpb b(int i, int i2, int i3) {
-        bpb e = e();
-        e.a = this.a.obtainMessage(i, i2, i3);
-        return e;
+    @Override // vob
+    public final int g(long j) {
+        vob vobVar = this.a;
+        vobVar.getClass();
+        return vobVar.g(j - this.b);
     }
 
-    public final bpb c(int i, Object obj) {
-        bpb e = e();
-        e.a = this.a.obtainMessage(i, obj);
-        return e;
-    }
-
-    public final bpb d(Object obj, int i, int i2, int i3) {
-        bpb e = e();
-        e.a = this.a.obtainMessage(i, i2, i3, obj);
-        return e;
-    }
-
-    public final void f(Runnable runnable) {
-        this.a.post(runnable);
-    }
-
-    public final void g(Runnable runnable, long j) {
-        this.a.postDelayed(runnable, j);
-    }
-
-    public final void h() {
-        this.a.removeCallbacksAndMessages(null);
-    }
-
-    public final void i(int i) {
-        evh.f(i != 0);
-        this.a.removeMessages(i);
-    }
-
-    public final void j(int i) {
-        this.a.sendEmptyMessage(i);
-    }
-
-    public final void k(int i, int i2) {
-        this.a.sendEmptyMessageDelayed(i, i2);
+    @Override // vob
+    public final int o0() {
+        vob vobVar = this.a;
+        vobVar.getClass();
+        return vobVar.o0();
     }
 }

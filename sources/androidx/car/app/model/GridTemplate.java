@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class GridTemplate implements jfe {
+public final class GridTemplate implements fie {
     public static final int ITEM_IMAGE_SHAPE_CIRCLE = 2;
     public static final int ITEM_IMAGE_SHAPE_UNSET = 1;
     public static final int ITEM_SIZE_LARGE = 4;
@@ -83,7 +83,7 @@ public final class GridTemplate implements jfe {
         return "GridTemplate";
     }
 
-    public GridTemplate(pd5 pd5Var) {
+    public GridTemplate(rd5 rd5Var) {
         throw null;
     }
 }

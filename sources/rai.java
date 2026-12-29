@@ -1,43 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class rai extends vgi {
-    private static final rai zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
-    private boolean zzk;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
 
-    static {
-        rai raiVar = new rai();
-        zzb = raiVar;
-        vgi.e(rai.class, raiVar);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class rai extends c4 implements do9 {
+    public static final Parcelable.Creator<rai> CREATOR = new w5i(12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
+
+    @Override // do9
+    public final Status a() {
+        return this.a;
     }
 
-    @Override // vgi
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            q7i q7iVar = q7i.w;
-            return new sii(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", q7iVar, "zzj", q7iVar, "zzk"});
-        }
-        if (i2 == 3) {
-            return new rai();
-        }
-        if (i2 == 4) {
-            return new xah(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.k(parcel, 1, this.a, i);
+        n0i.p(parcel, 2, this.b);
+        n0i.m(parcel, 3, this.c);
+        n0i.s(parcel, r);
     }
 }

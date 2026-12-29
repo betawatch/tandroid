@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class pb0 extends v13 {
+public final class pb0 extends w13 {
     public final String a;
 
     public pb0(String str) {
@@ -13,10 +13,10 @@ public final class pb0 extends v13 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof v13)) {
+        if (!(obj instanceof w13)) {
             return false;
         }
-        return this.a.equals(((pb0) ((v13) obj)).a);
+        return this.a.equals(((pb0) ((w13) obj)).a);
     }
 
     public final int hashCode() {

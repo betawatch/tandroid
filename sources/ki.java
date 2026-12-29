@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ki implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -49,9 +49,9 @@ public final /* synthetic */ class ki implements View.OnClickListener {
                     ofFloat.addUpdateListener(new ry0(dz0Var, (byte) 5));
                     dz0Var.B0.playTogether(ofFloat, ObjectAnimator.ofInt(dz0Var.b0, fp.d, 0));
                     dz0Var.B0.setDuration(dz0Var.Z == 4 ? 330L : 180L);
-                    dz0Var.B0.setInterpolator(h63.g);
+                    dz0Var.B0.setInterpolator(i63.g);
                     dz0Var.B0.addListener(new qo(dz0Var, intValue, b3));
-                    yv7.e().k(101, 512);
+                    ex7.e().k(101, 512);
                     dz0Var.B0.start();
                     if (dz0Var.Z == 4 && (num = dz0Var.a0) != null) {
                         int currentTextColor = ((xy0) arrayList.get(num.intValue())).getTextView().getCurrentTextColor();
@@ -59,13 +59,13 @@ public final /* synthetic */ class ki implements View.OnClickListener {
                         ValueAnimator ofArgb = ValueAnimator.ofArgb(currentTextColor, currentTextColor2);
                         ofArgb.addUpdateListener(new ry0(dz0Var, (byte) 6));
                         ofArgb.setDuration(130L);
-                        h63 h63Var = h63.f;
-                        ofArgb.setInterpolator(h63Var);
+                        i63 i63Var = i63.f;
+                        ofArgb.setInterpolator(i63Var);
                         ofArgb.start();
                         ValueAnimator ofArgb2 = ValueAnimator.ofArgb(currentTextColor2, currentTextColor);
                         ofArgb2.addUpdateListener(new ty0(dz0Var, intValue, b2));
                         ofArgb2.setDuration(130L);
-                        ofArgb2.setInterpolator(h63Var);
+                        ofArgb2.setInterpolator(i63Var);
                         ofArgb2.start();
                         break;
                     }

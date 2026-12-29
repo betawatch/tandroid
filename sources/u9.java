@@ -4,7 +4,7 @@ import android.content.Intent;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class u9 {
     public final /* synthetic */ byte a;
@@ -28,9 +28,9 @@ public final class u9 {
                         }
                         Iterator it = arrayList2.iterator();
                         Iterator it2 = arrayList.iterator();
-                        ArrayList arrayList3 = new ArrayList(Math.min(on2.c(arrayList2, 10), on2.c(arrayList, 10)));
+                        ArrayList arrayList3 = new ArrayList(Math.min(pn2.c(arrayList2, 10), pn2.c(arrayList, 10)));
                         while (it.hasNext() && it2.hasNext()) {
-                            arrayList3.add(new m68(it.next(), it2.next()));
+                            arrayList3.add(new e88(it.next(), it2.next()));
                         }
                         break;
                     }

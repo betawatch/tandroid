@@ -1,35 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.util.SparseArray;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class uk5 {
-    public final axe a;
-    public long b;
-    public boolean c;
-    public int d;
-    public long e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public boolean j;
-    public long k;
+    public final e0f a;
+    public final boolean b;
+    public final boolean c;
+    public final ny4 f;
+    public byte[] g;
+    public int h;
+    public int i;
+    public long j;
     public long l;
-    public boolean m;
+    public long p;
+    public long q;
+    public boolean r;
+    public boolean s;
+    public final SparseArray d = new SparseArray();
+    public final SparseArray e = new SparseArray();
+    public tk5 m = new tk5();
+    public tk5 n = new tk5();
+    public boolean k = false;
+    public boolean o = false;
 
-    public uk5(axe axeVar) {
-        this.a = axeVar;
-    }
-
-    public final void a(int i) {
-        long j = this.l;
-        if (j != -9223372036854775807L) {
-            long j2 = this.b;
-            long j3 = this.k;
-            if (j2 != j3) {
-                int i2 = (int) (j2 - j3);
-                this.a.a(j, this.m ? 1 : 0, i2, i, null);
-            }
-        }
+    public uk5(e0f e0fVar, boolean z, boolean z2) {
+        this.a = e0fVar;
+        this.b = z;
+        this.c = z2;
+        byte[] bArr = new byte[128];
+        this.g = bArr;
+        this.f = new ny4(bArr, 0, 0);
+        tk5 tk5Var = this.n;
+        tk5Var.b = false;
+        tk5Var.a = false;
     }
 }

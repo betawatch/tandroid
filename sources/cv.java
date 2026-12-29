@@ -2,9 +2,9 @@
 
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class cv extends lsg {
+public final class cv extends fwg {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,16 +13,16 @@ public final class cv extends lsg {
         this.b = obj;
     }
 
-    @Override // lsg, yy0
+    @Override // fwg, yy0
     public final void a() {
         switch (this.a) {
             case 3:
-                ((rma) this.b).S1 = true;
+                ((noa) this.b).S1 = true;
                 break;
         }
     }
 
-    @Override // lsg, yy0
+    @Override // fwg, yy0
     public final boolean b() {
         boolean z;
         byte b = this.a;
@@ -30,17 +30,17 @@ public final class cv extends lsg {
         switch (b) {
             case 0:
                 l lVar = (l) obj;
-                che cheVar = lVar.U0;
-                if (cheVar == null || !cheVar.w()) {
+                yje yjeVar = lVar.U0;
+                if (yjeVar == null || !yjeVar.w()) {
                     return true;
                 }
                 lVar.U0.e(false);
                 return false;
             case 1:
-                z = ((pc5) obj).m;
+                z = ((rc5) obj).m;
                 break;
             case 2:
-                z = ((fd5) obj).d;
+                z = ((hd5) obj).d;
                 break;
             default:
                 return super.b();

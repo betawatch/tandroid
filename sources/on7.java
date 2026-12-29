@@ -1,89 +1,64 @@
 // default package
 
+import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.AbstractExecutorService;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class on7 extends AbstractExecutorService implements AutoCloseable, ExecutorService {
-    public final ExecutorService a;
+public final class on7 {
+    public final mn7[] a;
+    public final long b;
 
-    public on7(ExecutorService executorService) {
-        executorService.getClass();
-        this.a = executorService;
+    public on7(List list) {
+        this((mn7[]) list.toArray(new mn7[0]));
     }
 
-    public final se6 a(Callable callable) {
-        return (se6) super.submit(callable);
+    public final on7 a(mn7... mn7VarArr) {
+        if (mn7VarArr.length == 0) {
+            return this;
+        }
+        String str = lbf.a;
+        mn7[] mn7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(mn7VarArr2, mn7VarArr2.length + mn7VarArr.length);
+        System.arraycopy(mn7VarArr, 0, copyOf, mn7VarArr2.length, mn7VarArr.length);
+        return new on7(this.b, (mn7[]) copyOf);
     }
 
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.a.awaitTermination(j, timeUnit);
+    public final on7 b(on7 on7Var) {
+        return on7Var == null ? this : a(on7Var.a);
     }
 
-    @Override // java.lang.AutoCloseable
-    public /* synthetic */ void close() {
-        a3.f(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && on7.class == obj.getClass()) {
+            on7 on7Var = (on7) obj;
+            if (Arrays.equals(this.a, on7Var.a) && this.b == on7Var.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isShutdown() {
-        return this.a.isShutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final boolean isTerminated() {
-        return this.a.isTerminated();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Runnable runnable, Object obj) {
-        return new l1f(Executors.callable(runnable, obj));
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final void shutdown() {
-        this.a.shutdown();
-    }
-
-    @Override // java.util.concurrent.ExecutorService
-    public final List shutdownNow() {
-        return this.a.shutdownNow();
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable) {
-        return (se6) super.submit(runnable);
+    public final int hashCode() {
+        return yuh.b(this.b) + (Arrays.hashCode(this.a) * 31);
     }
 
     public final String toString() {
-        return super.toString() + "[" + this.a + "]";
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        sb.append(j == -9223372036854775807L ? "" : zt6.n(j, ", presentationTimeUs="));
+        return sb.toString();
     }
 
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Runnable runnable, Object obj) {
-        return (se6) super.submit(runnable, obj);
+    public on7(long j, mn7... mn7VarArr) {
+        this.b = j;
+        this.a = mn7VarArr;
     }
 
-    @Override // java.util.concurrent.AbstractExecutorService, java.util.concurrent.ExecutorService
-    public final Future submit(Callable callable) {
-        return (se6) super.submit(callable);
-    }
-
-    @Override // java.util.concurrent.AbstractExecutorService
-    public final RunnableFuture newTaskFor(Callable callable) {
-        return new l1f(callable);
+    public on7(mn7... mn7VarArr) {
+        this(-9223372036854775807L, mn7VarArr);
     }
 }

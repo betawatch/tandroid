@@ -1,173 +1,34 @@
 // default package
 
-import android.text.TextUtils;
-import java.math.RoundingMode;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class lxf implements wb4 {
-    public static final Pattern i = Pattern.compile("LOCAL:([^,]+)");
-    public static final Pattern j = Pattern.compile("MPEGTS:(-?\\d+)");
-    public final String a;
-    public final aoe b;
-    public final egi d;
-    public final boolean e;
-    public yb4 f;
-    public int h;
-    public final z68 c = new z68();
-    public byte[] g = new byte[1024];
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class lxf extends View {
+    public int a;
+    public final /* synthetic */ WallpapersListActivity b;
 
-    public lxf(String str, aoe aoeVar, egi egiVar, boolean z) {
-        this.a = str;
-        this.b = aoeVar;
-        this.d = egiVar;
-        this.e = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lxf(WallpapersListActivity wallpapersListActivity, Context context) {
+        super(context);
+        this.b = wallpapersListActivity;
     }
 
-    @Override // wb4
-    public final int b(xb4 xb4Var, o31 o31Var) {
-        String n;
-        this.f.getClass();
-        int i2 = (int) ((sd3) xb4Var).c;
-        int i3 = this.h;
-        byte[] bArr = this.g;
-        if (i3 == bArr.length) {
-            bArr = Arrays.copyOf(bArr, ((i2 != -1 ? i2 : bArr.length) * 3) / 2);
-            this.g = bArr;
-        }
-        int i4 = this.h;
-        int read = ((sd3) xb4Var).read(bArr, i4, bArr.length - i4);
-        if (read != -1) {
-            int i5 = this.h + read;
-            this.h = i5;
-            if (i2 == -1 || i5 != i2) {
-                return 0;
-            }
-        }
-        z68 z68Var = new z68(this.g);
-        mxf.d(z68Var);
-        String n2 = z68Var.n(StandardCharsets.UTF_8);
-        long j2 = 0;
-        long j3 = 0;
-        while (true) {
-            Matcher matcher = null;
-            if (TextUtils.isEmpty(n2)) {
-                while (true) {
-                    String n3 = z68Var.n(StandardCharsets.UTF_8);
-                    if (n3 == null) {
-                        break;
-                    }
-                    if (mxf.a.matcher(n3).matches()) {
-                        do {
-                            n = z68Var.n(StandardCharsets.UTF_8);
-                            if (n != null) {
-                            }
-                        } while (!n.isEmpty());
-                    } else {
-                        Matcher matcher2 = kxf.a.matcher(n3);
-                        if (matcher2.matches()) {
-                            matcher = matcher2;
-                            break;
-                        }
-                    }
-                }
-                if (matcher == null) {
-                    g(0L);
-                    return -1;
-                }
-                String group = matcher.group(1);
-                group.getClass();
-                long c = mxf.c(group);
-                String str = t7f.a;
-                long b = this.b.b(t7f.g0((j2 + c) - j3, 90000L, 1000000L, RoundingMode.DOWN) % 8589934592L);
-                axe g = g(b - c);
-                byte[] bArr2 = this.g;
-                int i6 = this.h;
-                z68 z68Var2 = this.c;
-                z68Var2.L(i6, bArr2);
-                g.e(this.h, z68Var2);
-                g.a(b, 1, this.h, 0, null);
-                return -1;
-            }
-            if (n2.startsWith("X-TIMESTAMP-MAP")) {
-                Matcher matcher3 = i.matcher(n2);
-                if (!matcher3.find()) {
-                    throw c78.a("X-TIMESTAMP-MAP doesn't contain local timestamp: ".concat(n2), null);
-                }
-                Matcher matcher4 = j.matcher(n2);
-                if (!matcher4.find()) {
-                    throw c78.a("X-TIMESTAMP-MAP doesn't contain media timestamp: ".concat(n2), null);
-                }
-                String group2 = matcher3.group(1);
-                group2.getClass();
-                j3 = mxf.c(group2);
-                String group3 = matcher4.group(1);
-                group3.getClass();
-                long parseLong = Long.parseLong(group3);
-                String str2 = t7f.a;
-                j2 = t7f.g0(parseLong, 1000000L, 90000L, RoundingMode.DOWN);
-            }
-            n2 = z68Var.n(StandardCharsets.UTF_8);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        WallpapersListActivity wallpapersListActivity = this.b;
+        wallpapersListActivity.s.setColor(this.a);
+        canvas.drawCircle(nm.M(25.0f), nm.M(31.0f), nm.M(18.0f), wallpapersListActivity.s);
+        if (this.a == yle.v0(null, yle.X5, false)) {
+            canvas.drawCircle(nm.M(25.0f), nm.M(31.0f), nm.M(18.0f), wallpapersListActivity.w);
         }
     }
 
-    @Override // wb4
-    public final boolean c(xb4 xb4Var) {
-        sd3 sd3Var = (sd3) xb4Var;
-        sd3Var.i(this.g, 0, 6, false);
-        byte[] bArr = this.g;
-        z68 z68Var = this.c;
-        z68Var.L(6, bArr);
-        if (mxf.a(z68Var)) {
-            return true;
-        }
-        sd3Var.i(this.g, 6, 3, false);
-        z68Var.L(9, this.g);
-        return mxf.a(z68Var);
-    }
-
-    @Override // wb4
-    public final void d(long j2, long j3) {
-        throw new IllegalStateException();
-    }
-
-    @Override // wb4
-    public final List e() {
-        xr4 xr4Var = dv5.b;
-        return oh9.e;
-    }
-
-    @Override // wb4
-    public final void f(yb4 yb4Var) {
-        if (this.e) {
-            yb4Var = new sm4(yb4Var, this.d);
-        }
-        this.f = yb4Var;
-        yb4Var.Z0(new pe0(-9223372036854775807L));
-    }
-
-    public final axe g(long j2) {
-        axe X0 = this.f.X0(0, 3);
-        ct4 ct4Var = new ct4();
-        ct4Var.s = sm7.n("text/vtt");
-        ct4Var.d = this.a;
-        ct4Var.x = j2;
-        emb.u(ct4Var, X0);
-        this.f.n0();
-        return X0;
-    }
-
-    @Override // wb4
-    public final wb4 a() {
-        return this;
-    }
-
-    @Override // wb4
-    public final void release() {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(nm.M(50.0f), nm.M(62.0f));
     }
 }

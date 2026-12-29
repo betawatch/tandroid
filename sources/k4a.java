@@ -1,61 +1,98 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.widget.TextView;
+import android.graphics.drawable.Drawable;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class k4a extends TextView {
-    private final Path a;
-    public final RectF b;
-    public final Paint c;
-    public final /* synthetic */ r4a d;
+public final class k4a extends Drawable {
+    public int a = ex7.d4;
+    public final /* synthetic */ ed6 b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ pd2 d;
+    public final /* synthetic */ int[] e;
+    public final /* synthetic */ Bitmap f;
+    public final /* synthetic */ RectF g;
+    public final /* synthetic */ Paint h;
+    public final /* synthetic */ Paint i;
+    public final /* synthetic */ StaticLayout j;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k4a(r4a r4aVar, Context context) {
-        super(context);
-        this.d = r4aVar;
-        this.a = new Path();
-        this.b = new RectF();
-        this.c = new Paint();
+    public k4a(ed6 ed6Var, int[] iArr, pd2 pd2Var, int[] iArr2, Bitmap bitmap, RectF rectF, Paint paint, Paint paint2, StaticLayout staticLayout) {
+        this.b = ed6Var;
+        this.c = iArr;
+        this.d = pd2Var;
+        this.e = iArr2;
+        this.f = bitmap;
+        this.g = rectF;
+        this.h = paint;
+        this.i = paint2;
+        this.j = staticLayout;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int q1 = aje.q1(0.15f, aje.u0(aje.i6, this.d.c));
-        Paint paint = this.c;
-        paint.setColor(q1);
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, width, height);
-        Path path = this.a;
-        Paint paint2 = jd9.T;
-        jd9.h(rectF, nm.P, path);
-        canvas.drawPath(this.a, paint);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int width = getWidth();
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            r4a r4aVar = this.d;
-            if (i5 >= r4aVar.getChildCount()) {
-                setPivotX((width + i6) / 2.0f);
-                return;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.a <= 0) {
+            return;
+        }
+        RectF rectF = nm.P;
+        rectF.set(getBounds());
+        float f = rectF.left;
+        CornerPathEffect cornerPathEffect = ed6.w;
+        rectF.left = f - (nm.M(5.0f) / 2.0f);
+        canvas.save();
+        canvas.saveLayerAlpha(rectF, this.a, 31);
+        int[] iArr = this.c;
+        canvas.translate(iArr[0], iArr[1]);
+        ed6 ed6Var = this.b;
+        pd2 pd2Var = this.d;
+        if (pd2Var == null || !pd2Var.M0()) {
+            canvas.drawPath(ed6Var, this.i);
+        } else {
+            db7 db7Var = pd2Var.T6;
+            if (db7Var == null || db7Var.c == null) {
+                canvas.translate(-iArr[0], -iArr[1]);
+                int[] iArr2 = this.e;
+                canvas.translate(iArr2[0], pd2Var.getPaddingTop() + iArr2[1]);
+                pd2Var.N0(canvas, true, false);
+                canvas.translate(-iArr2[0], (-iArr2[1]) - pd2Var.getPaddingTop());
+                canvas.translate(iArr[0], iArr[1]);
             } else {
-                width = Math.min(width, r4aVar.getChildAt(i5).getLeft());
-                i6 = Math.max(i6, r4aVar.getChildAt(i5).getRight());
-                i5++;
+                canvas.save();
+                pd2Var.setBackgroundTopY(true);
+                canvas.translate(0.0f, -pd2Var.T6.r);
+                canvas.drawPaint(pd2Var.T6.c);
+                canvas.restore();
+            }
+            Bitmap bitmap = this.f;
+            if (bitmap != null) {
+                canvas.save();
+                RectF rectF2 = this.g;
+                canvas.drawBitmap(bitmap, rectF2.left, rectF2.top, this.h);
+                canvas.restore();
             }
         }
+        canvas.clipPath(ed6Var);
+        this.j.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

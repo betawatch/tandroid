@@ -1,41 +1,32 @@
 // default package
 
-import android.view.View;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ho9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dz0 b;
-    public final /* synthetic */ Runnable c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public class ho9 implements Parcelable {
+    public static final Parcelable.Creator<ho9> CREATOR = new y47(18);
+    public rr5 a;
 
-    public /* synthetic */ ho9(dz0 dz0Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = dz0Var;
-        this.c = runnable;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        dz0 dz0Var = this.b;
-        switch (b) {
-            case 0:
-                dz0Var.dismiss();
-                runnable.run();
-                break;
-            case 1:
-                dz0Var.dismiss();
-                runnable.run();
-                break;
-            default:
-                dz0Var.dismiss();
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            rr5 rr5Var = this.a;
+            if (rr5Var == null) {
+                rr5Var = new go9(this);
+                this.a = rr5Var;
+            }
+            parcel.writeStrongBinder(rr5Var.asBinder());
         }
+    }
+
+    public void a(int i, Bundle bundle) {
     }
 }

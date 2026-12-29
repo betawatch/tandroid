@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class xf0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sz4 b;
+    public final /* synthetic */ tz4 b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ xf0(sz4 sz4Var, Object obj, byte b) {
+    public /* synthetic */ xf0(tz4 tz4Var, Object obj, byte b) {
         this.a = b;
-        this.b = sz4Var;
+        this.b = tz4Var;
         this.c = obj;
     }
 
@@ -17,19 +17,19 @@ public final /* synthetic */ class xf0 implements Runnable {
     public final void run() {
         byte b = this.a;
         Object obj = this.c;
-        sz4 sz4Var = this.b;
+        tz4 tz4Var = this.b;
         switch (b) {
             case 0:
-                if (sz4Var.a == 0) {
-                    sz4Var.t(obj);
+                if (tz4Var.a == 0) {
+                    tz4Var.t(obj);
                     break;
                 }
                 break;
             default:
-                int i = sz4Var.a - 1;
-                sz4Var.a = i;
+                int i = tz4Var.a - 1;
+                tz4Var.a = i;
                 if (i == 0) {
-                    sz4Var.t(obj);
+                    tz4Var.t(obj);
                     break;
                 }
                 break;

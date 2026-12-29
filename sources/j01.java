@@ -2,39 +2,39 @@
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class j01 implements a08 {
+public final class j01 implements r18 {
     public long a;
     public long b;
     public Object c;
     public Object d;
 
     public j01(long j, int i) {
-        evh.q(((tk) this.c) == null);
+        wyh.q(((tk) this.c) == null);
         this.a = j;
         this.b = j + i;
     }
 
-    @Override // a08
-    public final void L0(long j) {
-        long[] jArr = (long[]) ((jf4) this.d).b;
-        this.b = jArr[t7f.f(jArr, j, true)];
+    @Override // r18
+    public final void M0(long j) {
+        long[] jArr = (long[]) ((kf4) this.d).b;
+        this.b = jArr[lbf.f(jArr, j, true)];
     }
 
-    @Override // a08
-    public final f7a U() {
-        evh.q(this.a != -1);
-        return new pe0((yo4) this.c, this.a, (byte) 1);
+    @Override // r18
+    public final b9a U() {
+        wyh.q(this.a != -1);
+        return new pe0((zo4) this.c, this.a, (byte) 1);
     }
 
-    public final ve4 a(int i, long j) {
+    public final we4 a(int i, long j) {
         boolean z = j != 0 && j == this.a;
         for (int i2 : (int[]) this.d) {
             z |= i2 == i;
         }
-        ve4 ve4Var = (ve4) this.c;
-        return new ve4(ve4Var.a, ve4Var.b, z ? "opened" : "neighbour");
+        we4 we4Var = (we4) this.c;
+        return new we4(we4Var.a, we4Var.b, z ? "opened" : "neighbour");
     }
 
     public final void b(Exception exc) {
@@ -44,7 +44,7 @@ public final class j01 implements a08 {
             this.c = exc;
         }
         if (this.a == -9223372036854775807L) {
-            ((p60) ((rc3) this.d).r).getClass();
+            ((p60) ((sc3) this.d).r).getClass();
             synchronized (n60.s) {
                 z = n60.u > 0;
             }
@@ -68,8 +68,8 @@ public final class j01 implements a08 {
         throw exc3;
     }
 
-    @Override // a08
-    public final long i(sd3 sd3Var) {
+    @Override // r18
+    public final long i(td3 td3Var) {
         long j = this.b;
         if (j < 0) {
             return -1L;
@@ -86,8 +86,8 @@ public final class j01 implements a08 {
         this.b = j2;
     }
 
-    public j01(rc3 rc3Var) {
-        this.d = rc3Var;
+    public j01(sc3 sc3Var) {
+        this.d = sc3Var;
         this.a = -9223372036854775807L;
         this.b = -9223372036854775807L;
     }

@@ -10,9 +10,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ui implements re, v69, bk0 {
+public final /* synthetic */ class ui implements re, o89, bk0 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -21,21 +21,21 @@ public final /* synthetic */ class ui implements re, v69, bk0 {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ ui(ck0 ck0Var, Activity activity, j5 j5Var, m8c m8cVar, List list, thg thgVar) {
+    public /* synthetic */ ui(ck0 ck0Var, Activity activity, j5 j5Var, dbc dbcVar, List list, nlg nlgVar) {
         this.a = (byte) 1;
         this.c = ck0Var;
         this.d = activity;
         this.b = j5Var;
-        this.e = m8cVar;
+        this.e = dbcVar;
         this.f = list;
-        this.h = thgVar;
+        this.h = nlgVar;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:28:0x0045, code lost:
     
         continue;
      */
-    @Override // v69
+    @Override // o89
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -43,19 +43,19 @@ public final /* synthetic */ class ui implements re, v69, bk0 {
         ck0 ck0Var = (ck0) this.c;
         Activity activity = (Activity) this.d;
         j5 j5Var = (j5) this.b;
-        m8c m8cVar = (m8c) this.e;
+        dbc dbcVar = (dbc) this.e;
         List list2 = (List) this.f;
-        thg thgVar = (thg) this.h;
+        nlg nlgVar = (nlg) this.h;
         if (fk0Var.a != 0) {
             StringBuilder sb = new StringBuilder("BillingController.launchBillingFlow, checked consumables: ");
             sb.append(fk0Var.a);
             sb.append(" ");
-            g59.r(fk0Var.c, sb);
-            ck0Var.l(activity, j5Var, m8cVar, list2, thgVar, false);
+            y69.r(fk0Var.c, sb);
+            ck0Var.l(activity, j5Var, dbcVar, list2, nlgVar, false);
             return;
         }
-        tg4.b("BillingController.launchBillingFlow, checked consumables: OK");
-        jf7 jf7Var = new jf7((Object) ck0Var, (Object) activity, (Object) j5Var, (Object) m8cVar, (Object) list2, (Object) thgVar, (byte) 2);
+        ug4.b("BillingController.launchBillingFlow, checked consumables: OK");
+        qg7 qg7Var = new qg7((Object) ck0Var, (Object) activity, (Object) j5Var, (Object) dbcVar, (Object) list2, (Object) nlgVar, (byte) 2);
         AtomicInteger atomicInteger = new AtomicInteger(0);
         ArrayList arrayList = new ArrayList();
         Iterator it = list.iterator();
@@ -68,16 +68,16 @@ public final /* synthetic */ class ui implements re, v69, bk0 {
                         String str = ((dk0) it2.next()).a.c;
                         if (purchase.c().contains(str)) {
                             atomicInteger.incrementAndGet();
-                            tg4.b("BillingController.launchBillingFlow, consuming " + purchase.b());
+                            ug4.b("BillingController.launchBillingFlow, consuming " + purchase.b());
                             uj0 uj0Var = ck0Var.d;
                             String b = purchase.b();
                             if (b == null) {
-                                ji6.l("Purchase token must be set");
+                                ej6.j("Purchase token must be set");
                                 return;
                             } else {
-                                lv2 lv2Var = new lv2((byte) 0);
-                                lv2Var.b = b;
-                                uj0Var.a(lv2Var, new qi(purchase, arrayList, str, atomicInteger, jf7Var));
+                                mv2 mv2Var = new mv2();
+                                mv2Var.b = b;
+                                uj0Var.a(mv2Var, new qi(purchase, arrayList, str, atomicInteger, qg7Var));
                             }
                         }
                     }
@@ -86,11 +86,11 @@ public final /* synthetic */ class ui implements re, v69, bk0 {
                 atomicInteger.incrementAndGet();
                 g1 a = fk0.a();
                 a.a = 0;
-                ck0Var.m(a.a(), Collections.singletonList(purchase), new jy6((Object) arrayList, (Object) atomicInteger, (Object) jf7Var, (byte) 16));
+                ck0Var.m(a.a(), Collections.singletonList(purchase), new qz6((Object) arrayList, (Object) atomicInteger, (Object) qg7Var, (byte) 17));
             }
         }
         if (atomicInteger.get() == 0) {
-            jf7Var.run();
+            qg7Var.run();
         }
     }
 
@@ -105,20 +105,20 @@ public final /* synthetic */ class ui implements re, v69, bk0 {
         Object obj6 = this.c;
         switch (b) {
             case 2:
-                q8c q8cVar = (q8c) obj6;
-                q8cVar.currency = ((ix8) list.get(0)).a().c;
-                q8cVar.amount = (long) (Math.pow(10.0d, ck0.h().g(((ckc) obj5).currency)) * (r0.b / 1000000.0d));
-                r4e r4eVar = new r4e();
-                r4eVar.purpose = q8cVar;
-                ((ConnectionsManager) obj4).sendRequest(r4eVar, new ip0(obj3, (Object) list, (Object) fk0Var, obj2, obj, (Object) q8cVar, (byte) 0));
+                hbc hbcVar = (hbc) obj6;
+                hbcVar.currency = ((zy8) list.get(0)).a().c;
+                hbcVar.amount = (long) (Math.pow(10.0d, ck0.h().g(((umc) obj5).currency)) * (r0.b / 1000000.0d));
+                o7e o7eVar = new o7e();
+                o7eVar.purpose = hbcVar;
+                ((ConnectionsManager) obj4).sendRequest(o7eVar, new ip0(obj3, (Object) list, (Object) fk0Var, obj2, obj, (Object) hbcVar, (byte) 0));
                 break;
             default:
-                p8c p8cVar = (p8c) obj6;
-                p8cVar.currency = ((ix8) list.get(0)).a().c;
-                p8cVar.amount = (long) (Math.pow(10.0d, ck0.h().g(((ckc) obj5).currency)) * (r0.b / 1000000.0d));
-                r4e r4eVar2 = new r4e();
-                r4eVar2.purpose = p8cVar;
-                ((ConnectionsManager) obj4).sendRequest(r4eVar2, new ip0(obj3, (Object) list, (Object) fk0Var, obj2, obj, (Object) p8cVar, (byte) 1));
+                gbc gbcVar = (gbc) obj6;
+                gbcVar.currency = ((zy8) list.get(0)).a().c;
+                gbcVar.amount = (long) (Math.pow(10.0d, ck0.h().g(((umc) obj5).currency)) * (r0.b / 1000000.0d));
+                o7e o7eVar2 = new o7e();
+                o7eVar2.purpose = gbcVar;
+                ((ConnectionsManager) obj4).sendRequest(o7eVar2, new ip0(obj3, (Object) list, (Object) fk0Var, obj2, obj, (Object) gbcVar, (byte) 1));
                 break;
         }
     }
@@ -135,25 +135,25 @@ public final /* synthetic */ class ui implements re, v69, bk0 {
         byte b2 = 0;
         switch (b) {
             case 0:
-                qzc qzcVar = (qzc) obj6;
+                k2d k2dVar = (k2d) obj6;
                 j5 j5Var = (j5) obj5;
                 yv1 yv1Var = (yv1) obj4;
-                tub tubVar = (tub) obj3;
-                xa7 xa7Var = (xa7) obj2;
-                ni2[] ni2VarArr = (ni2[]) obj;
-                if (qzcVar != null) {
-                    xl7 b0 = xl7.b0(j5Var.a);
-                    b0.a.b(new xj7(b0, yv1Var.a(), qzcVar.id, (byte) 3));
+                bxb bxbVar = (bxb) obj3;
+                dc7 dc7Var = (dc7) obj2;
+                oi2[] oi2VarArr = (oi2[]) obj;
+                if (k2dVar != null) {
+                    cn7 c0 = cn7.c0(j5Var.a);
+                    c0.a.b(new dl7(c0, yv1Var.a(), k2dVar.id, (byte) 3));
                 } else {
-                    xl7 b02 = xl7.b0(j5Var.a);
-                    b02.a.b(new xj7(b02, yv1Var.a(), -tubVar.id, (byte) 3));
+                    cn7 c02 = cn7.c0(j5Var.a);
+                    c02.a.b(new dl7(c02, yv1Var.a(), -bxbVar.id, (byte) 3));
                 }
-                btd btdVar = new btd();
-                btdVar.msg_id = xa7Var.j1();
-                btdVar.delete_message = true;
-                btdVar.delete_history = true;
-                if (ni2VarArr[0].b()) {
-                    btdVar.report_spam = true;
+                wvd wvdVar = new wvd();
+                wvdVar.msg_id = dc7Var.j1();
+                wvdVar.delete_message = true;
+                wvdVar.delete_history = true;
+                if (oi2VarArr[0].b()) {
+                    wvdVar.report_spam = true;
                     if (yv1Var.getParentActivity() != null) {
                         yv1Var.o6();
                         UndoView undoView = yv1Var.R3;
@@ -162,28 +162,28 @@ public final /* synthetic */ class ui implements re, v69, bk0 {
                         }
                     }
                 }
-                ConnectionsManager.getInstance(j5Var.a).sendRequest(btdVar, new fg(j5Var, b2));
+                ConnectionsManager.getInstance(j5Var.a).sendRequest(wvdVar, new fg(j5Var, b2));
                 break;
             default:
-                g98 g98Var = (g98) obj6;
-                u98 u98Var = g98Var.a;
-                u98Var.c0[0].setText((String) obj5);
-                u98Var.c0[1].setText((String) obj4);
-                u98Var.c0[2].setText((String) obj3);
-                u98Var.Y1(true, true);
-                g98Var.c((su7) obj2, (jf4) obj);
+                ya8 ya8Var = (ya8) obj6;
+                mb8 mb8Var = ya8Var.a;
+                mb8Var.c0[0].setText((String) obj5);
+                mb8Var.c0[1].setText((String) obj4);
+                mb8Var.c0[2].setText((String) obj3);
+                mb8Var.Y1(true, true);
+                ya8Var.c((kv7) obj2, (kf4) obj);
                 break;
         }
     }
 
-    public /* synthetic */ ui(qzc qzcVar, j5 j5Var, yv1 yv1Var, tub tubVar, xa7 xa7Var, ni2[] ni2VarArr, wie wieVar) {
+    public /* synthetic */ ui(k2d k2dVar, j5 j5Var, yv1 yv1Var, bxb bxbVar, dc7 dc7Var, oi2[] oi2VarArr, ule uleVar) {
         this.a = (byte) 0;
-        this.c = qzcVar;
+        this.c = k2dVar;
         this.b = j5Var;
         this.d = yv1Var;
-        this.e = tubVar;
-        this.f = xa7Var;
-        this.h = ni2VarArr;
+        this.e = bxbVar;
+        this.f = dc7Var;
+        this.h = oi2VarArr;
     }
 
     public /* synthetic */ ui(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {

@@ -3,47 +3,47 @@
 import android.view.ContextThemeWrapper;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class q30 extends af1 {
+public final class q30 extends bf1 {
     public final /* synthetic */ byte b;
-    public final /* synthetic */ uv7 c;
+    public final /* synthetic */ ax7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ q30(uv7 uv7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
+    public /* synthetic */ q30(ax7 ax7Var, ContextThemeWrapper contextThemeWrapper, byte b) {
         super(contextThemeWrapper);
         this.b = b;
-        this.c = uv7Var;
+        this.c = ax7Var;
     }
 
-    @Override // af1
+    @Override // bf1
     public final void c(boolean z) {
         byte b = this.b;
-        uv7 uv7Var = this.c;
+        ax7 ax7Var = this.c;
         switch (b) {
             case 0:
-                j40 j40Var = (j40) uv7Var;
+                j40 j40Var = (j40) ax7Var;
                 j40Var.updateColors();
-                yi2 yi2Var = j40Var.G1;
-                if (yi2Var != null) {
-                    yi2Var.a(sp.w());
+                zi2 zi2Var = j40Var.G1;
+                if (zi2Var != null) {
+                    zi2Var.a(sp.w());
                     break;
                 }
                 break;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) uv7Var;
+                PhotoViewer photoViewer = (PhotoViewer) ax7Var;
                 a8 a8Var = photoViewer.J0;
                 if (a8Var != null) {
                     a8Var.g(z);
                     photoViewer.J0.setSelectorColor(z ? 259241196 : 268435455);
                 }
-                ccf ccfVar = photoViewer.J2;
-                if (ccfVar != null) {
-                    ccfVar.s0(sp.w() || photoViewer.r);
+                yff yffVar = photoViewer.J2;
+                if (yffVar != null) {
+                    yffVar.s0(sp.w() || photoViewer.r);
                 }
-                yi2 yi2Var2 = photoViewer.A0;
-                if (yi2Var2 != null) {
-                    yi2Var2.a(sp.w());
+                zi2 zi2Var2 = photoViewer.A0;
+                if (zi2Var2 != null) {
+                    zi2Var2.a(sp.w());
                     break;
                 }
                 break;

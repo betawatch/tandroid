@@ -1,48 +1,52 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class fud extends TLMethod {
-    private int flags;
+    public long allow_paid_stars;
+    public int flags;
+    public String hashtag;
     public int limit;
-    public String offset;
+    public int offset_id;
+    public g8c offset_peer;
+    public int offset_rate;
     public String query;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        b8d b8dVar;
-        if (173820154 != i) {
-            b8dVar = null;
-        } else {
-            b8dVar = new b8d();
-            b8dVar.items = new ArrayList<>();
-            b8dVar.chats = new ArrayList<>();
-            b8dVar.users = new ArrayList<>();
-        }
-        return (b8d) TLObject.TLdeserialize("feed.hiddenChannels", b8dVar, inputSerializedData, i, z);
+        return ifd.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "feed.getHiddenChannels";
+        return "channels.searchPosts";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-310642645);
-        int flag = TLObject.setFlag(this.flags, 1, this.query != null);
+        outputSerializedData.writeInt32(-221973939);
+        int flag = TLObject.setFlag(this.flags, 1, this.hashtag != null);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        int flag2 = TLObject.setFlag(flag, 2, this.query != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
         if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.hashtag);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
             outputSerializedData.writeString(this.query);
         }
-        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.offset_rate);
+        this.offset_peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.offset_id);
         outputSerializedData.writeInt32(this.limit);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt64(this.allow_paid_stars);
+        }
     }
 }

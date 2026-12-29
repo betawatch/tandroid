@@ -1,39 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class j4i extends vgi {
-    private static final zgi zzb = new w9f();
-    private static final j4i zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private ygi zzh = wgi.d;
+import android.os.Build;
+import android.os.Trace;
+import android.util.Log;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-    static {
-        j4i j4iVar = new j4i();
-        zzd = j4iVar;
-        vgi.e(j4i.class, j4iVar);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class j4i {
+    public static long a;
+    public static Method b;
+
+    public static void a(String str) {
+        if (str.length() > 127) {
+            str = str.substring(0, ex7.K1);
+        }
+        Trace.beginSection(str);
     }
 
-    @Override // vgi
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static boolean b() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return sze.a();
         }
-        if (i2 == 2) {
-            return new sii(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", q7i.H});
+        try {
+            Method method = b;
+            if (method == null) {
+                a = Trace.class.getField("TRACE_TAG_APP").getLong(null);
+                method = Trace.class.getMethod("isTagEnabled", Long.TYPE);
+                b = method;
+            }
+            return ((Boolean) method.invoke(null, Long.valueOf(a))).booleanValue();
+        } catch (Exception e) {
+            if (!(e instanceof InvocationTargetException)) {
+                Log.v("Trace", "Unable to call isTagEnabled via reflection", e);
+                return false;
+            }
+            Throwable cause = e.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            cze.i(cause);
+            return false;
         }
-        if (i2 == 3) {
-            return new j4i();
-        }
-        if (i2 == 4) {
-            return new xah(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
     }
 }

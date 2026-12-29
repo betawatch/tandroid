@@ -10,32 +10,32 @@ import android.util.Log;
 import com.google.android.gms.tasks.Task;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class p90 {
     public static final long a = SystemClock.elapsedRealtime();
     public static final /* synthetic */ int b = 0;
 
     public static void a(Task task, Activity activity) {
-        kjg kjgVar = new kjg();
-        int incrementAndGet = kjg.f.incrementAndGet();
-        kjgVar.a = incrementAndGet;
-        kjg.e.put(incrementAndGet, kjgVar);
-        kjg.d.postDelayed(kjgVar, 600000L);
-        task.addOnCompleteListener(kjgVar);
+        eng engVar = new eng();
+        int incrementAndGet = eng.f.incrementAndGet();
+        engVar.a = incrementAndGet;
+        eng.e.put(incrementAndGet, engVar);
+        eng.d.postDelayed(engVar, 600000L);
+        task.addOnCompleteListener(engVar);
         FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
-        int i = kjgVar.a;
+        int i = engVar.a;
         Bundle bundle = new Bundle();
         bundle.putInt("resolveCallId", i);
         bundle.putInt("requestCode", 991);
         bundle.putLong("initializationElapsedRealtime", a);
-        lpg lpgVar = new lpg();
-        lpgVar.setArguments(bundle);
-        int i2 = kjgVar.a;
+        ftg ftgVar = new ftg();
+        ftgVar.setArguments(bundle);
+        int i2 = engVar.a;
         StringBuilder sb = new StringBuilder(58);
         sb.append("com.google.android.gms.wallet.AutoResolveHelper");
         sb.append(i2);
-        beginTransaction.add(lpgVar, sb.toString()).commit();
+        beginTransaction.add(ftgVar, sb.toString()).commit();
     }
 
     public static void b(Activity activity, int i, int i2, Intent intent) {

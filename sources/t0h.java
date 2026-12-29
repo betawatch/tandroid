@@ -1,31 +1,18 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class t0h implements IInterface {
-    public final IBinder a;
+public interface t0h {
+    Object a();
 
-    public t0h(IBinder iBinder) {
-        this.a = iBinder;
-    }
+    void b(Object obj);
 
-    public final void a(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.a.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, vgg vggVar);
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
-    }
+    void d(vog vogVar, vog vogVar2);
+
+    int e(vog vogVar);
+
+    boolean f(vog vogVar, vog vogVar2);
+
+    boolean g(Object obj);
 }

@@ -1,151 +1,46 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public abstract class nsh {
-    public static tn7 a(float[] fArr, float[] fArr2, float f, float f2, int[] iArr, float f3) {
-        int[][] iArr2;
-        float f4;
-        float f5;
-        int[][] iArr3;
-        int length = fArr.length;
-        tn7 tn7Var = new tn7();
-        float f6 = 0.0f;
-        if (length == 0) {
-            tn7Var.a = Math.max(f, Math.min(f2, f3 > 0.0f ? f3 : 1.0f));
-            tn7Var.b = new float[0];
-            tn7Var.c = new int[0];
-            tn7Var.e = new int[0];
-            return tn7Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class nsh extends h5g {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nsh(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
+    }
+
+    @Override // h5g
+    public final void P(Status status, iw5 iw5Var) {
+        switch (this.b) {
+            case 0:
+                break;
+            default:
+                status.getClass();
+                o3i.a(status, iw5Var, this.c);
+                break;
         }
-        tn7Var.f = Float.MAX_VALUE;
-        Integer[] numArr = new Integer[length];
-        for (int i = 0; i < length; i++) {
-            numArr[i] = Integer.valueOf(i);
+    }
+
+    @Override // h5g
+    public final void f(Status status, u84 u84Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                o3i.a(status, u84Var, this.c);
+                break;
         }
-        if (iArr != null) {
-            Arrays.sort(numArr, new a11(iArr, (byte) 8));
-        }
-        int[] iArr4 = new int[length];
-        for (int i2 = 0; i2 < length; i2++) {
-            iArr4[i2] = numArr[i2].intValue();
-        }
-        int i3 = 1;
-        if (length <= 1) {
-            iArr2 = new int[][]{iArr4};
-        } else {
-            Integer[] numArr2 = new Integer[length];
-            for (int i4 = 0; i4 < length; i4++) {
-                numArr2[i4] = Integer.valueOf(iArr4[i4]);
-            }
-            Arrays.sort(numArr2, new lp3(fArr, (byte) 3));
-            int[] iArr5 = new int[length];
-            int[] iArr6 = new int[length];
-            for (int i5 = 0; i5 < length; i5++) {
-                iArr5[i5] = numArr2[i5].intValue();
-                iArr6[(length - 1) - i5] = numArr2[i5].intValue();
-            }
-            iArr2 = Arrays.equals(iArr5, iArr4) ? new int[][]{iArr4, iArr6} : Arrays.equals(iArr6, iArr4) ? new int[][]{iArr4, iArr5} : new int[][]{iArr4, iArr5, iArr6};
-        }
-        int[][] iArr7 = iArr2;
-        if (length <= 8) {
-            int i6 = length - 1;
-            int i7 = 1 << i6;
-            iArr3 = new int[i7][];
-            int i8 = 0;
-            while (i8 < i7) {
-                int[] iArr8 = new int[Integer.bitCount(i8) + 1];
-                float f7 = f6;
-                int i9 = 0;
-                int i10 = 1;
-                for (int i11 = 0; i11 < i6; i11++) {
-                    if ((i8 & (1 << i11)) != 0) {
-                        iArr8[i9] = i10;
-                        i10 = 1;
-                        i9++;
-                    } else {
-                        i10++;
-                    }
-                }
-                iArr8[i9] = i10;
-                iArr3[i8] = iArr8;
-                i8++;
-                f6 = f7;
-            }
-            f4 = f6;
-            f5 = 1.0f;
-        } else {
-            f4 = 0.0f;
-            ArrayList arrayList = new ArrayList();
-            int i12 = 1;
-            while (i12 <= length) {
-                int i13 = length / i12;
-                int i14 = length % i12;
-                int[] iArr9 = new int[i12];
-                int[] iArr10 = new int[i12];
-                int i15 = 0;
-                while (i15 < i12) {
-                    iArr9[i15] = i13 + (i15 < i14 ? i3 : 0);
-                    iArr10[i15] = (i15 >= i12 - i14 ? 1 : 0) + i13;
-                    i15++;
-                    i3 = 1;
-                }
-                arrayList.add(iArr9);
-                if (i14 != 0) {
-                    arrayList.add(iArr10);
-                }
-                i12++;
-                i3 = 1;
-            }
-            f5 = 1.0f;
-            iArr3 = (int[][]) arrayList.toArray(new int[0][]);
-        }
-        float[] fArr3 = new float[length];
-        for (int i16 = 0; i16 < length; i16++) {
-            float f8 = fArr[i16];
-            fArr3[i16] = f8 > f4 ? f5 / f8 : f4;
-        }
-        float[] fArr4 = new float[length];
-        for (int i17 = 0; i17 < length; i17++) {
-            fArr4[i17] = fArr2[i17];
-        }
-        sn7 sn7Var = new sn7(f, f2, f3, fArr, fArr4);
-        sn7 sn7Var2 = new sn7(f5 / f2, f5 / f, f3 > f4 ? f5 / f3 : f4, fArr3, fArr4);
-        int length2 = iArr7.length;
-        int i18 = 0;
-        while (i18 < length2) {
-            int[] iArr11 = iArr7[i18];
-            int i19 = 0;
-            for (int i20 = 0; i20 < iArr11.length; i20++) {
-                if (iArr11[i20] != iArr4[i20]) {
-                    i19++;
-                }
-            }
-            float f9 = i19 * 0.05f;
-            int length3 = iArr3.length;
-            int i21 = 0;
-            while (i21 < length3) {
-                int[] iArr12 = iArr3[i21];
-                sn7 sn7Var3 = sn7Var;
-                int[] iArr13 = iArr11;
-                float f10 = f9;
-                tn7 tn7Var2 = tn7Var;
-                sn7Var3.a(iArr13, iArr12, f10, tn7Var2, false);
-                if (iArr12.length > 1) {
-                    sn7Var2.a(iArr13, iArr12, f10, tn7Var2, true);
-                }
-                i21++;
-                tn7Var = tn7Var2;
-                sn7Var = sn7Var3;
-                iArr11 = iArr13;
-                f9 = f10;
-            }
-            i18++;
-            sn7Var = sn7Var;
-        }
-        return tn7Var;
+    }
+
+    private final void T(Status status, u84 u84Var) {
+    }
+
+    private final void U(Status status, iw5 iw5Var) {
     }
 }

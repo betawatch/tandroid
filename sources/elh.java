@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class elh implements mz7 {
-    public static final elh a = new elh();
+public final class elh {
+    public final Long a;
+    public final wmh b;
+    public final Boolean c;
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)));
-    }
-
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public /* synthetic */ elh(sbg sbgVar) {
+        this.a = (Long) sbgVar.b;
+        this.b = (wmh) sbgVar.c;
+        this.c = (Boolean) sbgVar.d;
     }
 }

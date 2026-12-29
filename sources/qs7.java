@@ -1,29 +1,54 @@
 // default package
 
-import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qs7 implements View.OnClickListener {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class qs7 extends q48 implements Serializable {
+    public static final qs7 b = new qs7(0);
+    public static final qs7 c = new qs7(1);
     public final /* synthetic */ byte a;
-    public final /* synthetic */ st7 b;
 
-    public /* synthetic */ qs7(st7 st7Var, byte b) {
-        this.a = b;
-        this.b = st7Var;
+    public /* synthetic */ qs7(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        st7 st7Var = this.b;
-        switch (b) {
+    @Override // q48
+    public final q48 a() {
+        switch (this.a) {
             case 0:
-                st7Var.k1();
-                break;
+                return c;
             default:
-                st7Var.finishPreviewFragment();
-                break;
+                return b;
+        }
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
         }
     }
 }

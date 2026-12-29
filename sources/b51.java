@@ -1,57 +1,90 @@
 // default package
 
 import android.os.Bundle;
-import android.os.IBinder;
-import java.util.Arrays;
+import android.os.SharedMemory;
+import android.system.OsConstants;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class b51 {
-    public static final int b = h71.a;
-    public final w41 a;
+    public final SharedMemory a;
 
-    public b51(byte[] bArr) {
-        bv5 p = dv5.p();
-        int length = bArr.length;
-        int i = b;
-        int g = t7f.g(length, i);
-        for (int i2 = 0; i2 < g; i2++) {
-            Bundle bundle = new Bundle();
-            int i3 = i2 * i;
-            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
-            p.c(bundle);
-        }
-        this.a = new w41(p.g());
+    public b51(SharedMemory sharedMemory) {
+        this.a = sharedMemory;
     }
 
-    public static byte[] a(Bundle bundle) {
-        IBinder binder = bundle.getBinder(c51.g);
-        if (binder != null) {
-            try {
-                dv5 a = w41.a(binder);
-                if (a.isEmpty()) {
-                    return t7f.b;
-                }
-                byte[] byteArray = ((Bundle) pph.c(a)).getByteArray("bytes");
-                if (byteArray != null) {
-                    int size = a.size() - 1;
-                    int i = b;
-                    int i2 = size * i;
-                    byte[] bArr = new byte[byteArray.length + i2];
-                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
-                    for (int i3 = 0; i3 < size; i3++) {
-                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
-                        if (byteArray2 != null && byteArray2.length == i) {
-                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
-                        }
-                    }
-                    return bArr;
-                }
-            } catch (RuntimeException e) {
-                cdg.h("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
-                return null;
-            }
+    public static b51 a(byte[] bArr) {
+        SharedMemory sharedMemory;
+        try {
+            sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
+        } catch (Exception e) {
+            e = e;
+            sharedMemory = null;
         }
-        return null;
+        try {
+            ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
+            mapReadWrite.put(bArr);
+            SharedMemory.unmap(mapReadWrite);
+            sharedMemory.setProtect(OsConstants.PROT_READ);
+            return new b51(sharedMemory);
+        } catch (Exception e2) {
+            e = e2;
+            tgg.h("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            if (sharedMemory != null) {
+                sharedMemory.close();
+            }
+            return null;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] b(Bundle bundle) {
+        ByteBuffer byteBuffer;
+        Throwable th;
+        SharedMemory sharedMemory = (SharedMemory) bundle.getParcelable(d51.f);
+        if (sharedMemory == null) {
+            return null;
+        }
+        try {
+            byteBuffer = sharedMemory.mapReadOnly();
+            try {
+                try {
+                    byte[] bArr = new byte[sharedMemory.getSize()];
+                    byteBuffer.get(bArr);
+                    SharedMemory.unmap(byteBuffer);
+                    sharedMemory.close();
+                    return bArr;
+                } catch (Exception e) {
+                    e = e;
+                    tgg.h("BundleableByteArray", "Failed to read byte array from shared memory", e);
+                    if (byteBuffer != null) {
+                        SharedMemory.unmap(byteBuffer);
+                    }
+                    sharedMemory.close();
+                    return null;
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                if (byteBuffer != null) {
+                    SharedMemory.unmap(byteBuffer);
+                }
+                sharedMemory.close();
+                throw th;
+            }
+        } catch (Exception e2) {
+            e = e2;
+            byteBuffer = null;
+        } catch (Throwable th3) {
+            byteBuffer = null;
+            th = th3;
+            if (byteBuffer != null) {
+            }
+            sharedMemory.close();
+            throw th;
+        }
     }
 }

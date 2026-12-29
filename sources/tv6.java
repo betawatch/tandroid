@@ -1,136 +1,147 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.graphics.Matrix;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tv6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sy6 b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class tv6 extends TLObject {
+    public Matrix B;
+    public boolean C;
+    public float a;
+    public float b;
+    public float d;
+    public int i;
+    public int j;
+    public int k;
+    public boolean l;
+    public float m;
+    public float o;
+    public Matrix r;
+    public int s;
+    public int t;
+    public boolean u;
+    public float v;
+    public int z;
+    public float c = 1.0f;
+    public float e = 1.0f;
+    public float f = 1.0f;
 
-    public /* synthetic */ tv6(sy6 sy6Var, boolean z, byte b) {
-        this.a = b;
-        this.b = sy6Var;
-        this.c = z;
+    /* renamed from: a, reason: merged with bridge method [inline-methods] */
+    public final tv6 clone() {
+        tv6 tv6Var = new tv6();
+        tv6Var.a = this.a;
+        tv6Var.b = this.b;
+        tv6Var.c = this.c;
+        tv6Var.d = this.d;
+        tv6Var.e = this.e;
+        tv6Var.f = this.f;
+        tv6Var.i = this.i;
+        tv6Var.j = this.j;
+        tv6Var.k = this.k;
+        tv6Var.l = this.l;
+        tv6Var.m = this.m;
+        tv6Var.o = this.o;
+        tv6Var.r = this.r;
+        tv6Var.s = this.s;
+        tv6Var.t = this.t;
+        tv6Var.u = this.u;
+        tv6Var.v = this.v;
+        tv6Var.z = this.z;
+        tv6Var.C = this.C;
+        tv6Var.B = this.B;
+        return tv6Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00bf  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        ArrayList arrayList;
-        long j;
-        int i2;
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                int i3 = 0;
-                sy6 sy6Var = this.b;
-                boolean z3 = this.c;
-                ArrayList arrayList2 = new ArrayList();
-                SQLiteCursor sQLiteCursor = null;
-                r4 = null;
-                r4 = null;
-                ArrayList arrayList3 = null;
-                long j2 = 0;
-                try {
-                    SQLiteDatabase sQLiteDatabase = sy6Var.getMessagesStorage().b;
-                    StringBuilder sb = new StringBuilder("SELECT data, unread, date, hash, premium FROM stickers_featured WHERE emoji = ");
-                    sb.append(z3 ? 1 : 0);
-                    sb.append(" AND id = ");
-                    sb.append(z3 ? 2 : 1);
-                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
-                    try {
-                        if (queryFinalized.next()) {
-                            NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                            if (byteBufferValue != null) {
-                                arrayList = new ArrayList();
-                                try {
-                                    int readInt32 = byteBufferValue.readInt32(false);
-                                    for (int i4 = 0; i4 < readInt32; i4++) {
-                                        arrayList.add(rrc.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false));
-                                    }
-                                    byteBufferValue.reuse();
-                                    arrayList3 = arrayList;
-                                } catch (Throwable th) {
-                                    th = th;
-                                    i = 0;
-                                    sQLiteCursor = queryFinalized;
-                                    try {
-                                        tg4.g(th, true);
-                                        if (sQLiteCursor != null) {
-                                            sQLiteCursor.dispose();
-                                        }
-                                        i2 = i;
-                                        arrayList3 = arrayList;
-                                        j = j2;
-                                        z = false;
-                                        sy6Var.w1(z3, arrayList3, arrayList2, z, true, i2, j);
-                                        return;
-                                    } finally {
-                                    }
-                                }
-                            }
-                            NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
-                            if (byteBufferValue2 != null) {
-                                int readInt322 = byteBufferValue2.readInt32(false);
-                                for (int i5 = 0; i5 < readInt322; i5++) {
-                                    arrayList2.add(Long.valueOf(byteBufferValue2.readInt64(false)));
-                                }
-                                byteBufferValue2.reuse();
-                            }
-                            i = queryFinalized.intValue(2);
-                            try {
-                                j2 = queryFinalized.longValue(3);
-                                z2 = queryFinalized.intValue(4) == 1;
-                                i3 = i;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                arrayList = arrayList3;
-                                sQLiteCursor = queryFinalized;
-                                tg4.g(th, true);
-                                if (sQLiteCursor != null) {
-                                }
-                                i2 = i;
-                                arrayList3 = arrayList;
-                                j = j2;
-                                z = false;
-                                sy6Var.w1(z3, arrayList3, arrayList2, z, true, i2, j);
-                                return;
-                            }
-                        } else {
-                            z2 = false;
-                        }
-                        queryFinalized.dispose();
-                        i2 = i3;
-                        j = j2;
-                        z = z2;
-                    } catch (Throwable th3) {
-                        th = th3;
-                        i = 0;
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    i = 0;
-                    arrayList = null;
-                }
-                sy6Var.w1(z3, arrayList3, arrayList2, z, true, i2, j);
-                return;
-            default:
-                sy6 sy6Var2 = this.b;
-                boolean[] zArr = sy6Var2.A0;
-                boolean z4 = this.c;
-                zArr[z4 ? 1 : 0] = false;
-                sy6Var2.B0[z4 ? 1 : 0] = true;
-                return;
+    public final boolean b() {
+        Matrix matrix = this.r;
+        if (matrix != null && !matrix.isIdentity()) {
+            return false;
         }
+        Matrix matrix2 = this.B;
+        return (matrix2 == null || matrix2.isIdentity()) && this.e == 1.0f && this.f == 1.0f && this.c == 1.0f && this.d == 0.0f && this.i == 0 && this.j == 0 && this.k == 0 && !this.l && this.m == 0.0f && this.o == 0.0f && this.s == 0 && this.t == 0 && !this.u && this.v == 0.0f;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.a = inputSerializedData.readFloat(z);
+        this.b = inputSerializedData.readFloat(z);
+        this.c = inputSerializedData.readFloat(z);
+        this.d = inputSerializedData.readFloat(z);
+        this.e = inputSerializedData.readFloat(z);
+        this.f = inputSerializedData.readFloat(z);
+        this.i = inputSerializedData.readInt32(z);
+        this.j = inputSerializedData.readInt32(z);
+        this.k = inputSerializedData.readInt32(z);
+        this.l = inputSerializedData.readBool(z);
+        this.m = inputSerializedData.readFloat(z);
+        this.o = inputSerializedData.readFloat(z);
+        float[] fArr = new float[9];
+        for (int i = 0; i < 9; i++) {
+            fArr[i] = inputSerializedData.readFloat(z);
+        }
+        Matrix matrix = new Matrix();
+        this.r = matrix;
+        matrix.setValues(fArr);
+        this.s = inputSerializedData.readInt32(z);
+        this.t = inputSerializedData.readInt32(z);
+        this.u = inputSerializedData.readBool(z);
+        this.v = inputSerializedData.readFloat(z);
+        if (inputSerializedData.readInt32(z) == 178403937) {
+            for (int i2 = 0; i2 < 9; i2++) {
+                fArr[i2] = inputSerializedData.readFloat(z);
+            }
+            Matrix matrix2 = new Matrix();
+            this.B = matrix2;
+            matrix2.setValues(fArr);
+        }
+        this.C = inputSerializedData.readBool(z);
+        this.z = inputSerializedData.readInt32(z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1151577037);
+        outputSerializedData.writeFloat(this.a);
+        outputSerializedData.writeFloat(this.b);
+        outputSerializedData.writeFloat(this.c);
+        outputSerializedData.writeFloat(this.d);
+        outputSerializedData.writeFloat(this.e);
+        outputSerializedData.writeFloat(this.f);
+        outputSerializedData.writeInt32(this.i);
+        outputSerializedData.writeInt32(this.j);
+        outputSerializedData.writeInt32(this.k);
+        outputSerializedData.writeBool(this.l);
+        outputSerializedData.writeFloat(this.m);
+        outputSerializedData.writeFloat(this.o);
+        float[] fArr = new float[9];
+        Matrix matrix = this.r;
+        if (matrix != null) {
+            matrix.getValues(fArr);
+        } else {
+            for (int i = 0; i < 9; i++) {
+                fArr[i] = 0.0f;
+            }
+        }
+        for (int i2 = 0; i2 < 9; i2++) {
+            outputSerializedData.writeFloat(fArr[i2]);
+        }
+        outputSerializedData.writeInt32(this.s);
+        outputSerializedData.writeInt32(this.t);
+        outputSerializedData.writeBool(this.u);
+        outputSerializedData.writeFloat(this.v);
+        if (this.B == null) {
+            outputSerializedData.writeInt32(1450380236);
+        } else {
+            outputSerializedData.writeInt32(178403937);
+            this.B.getValues(fArr);
+            for (int i3 = 0; i3 < 9; i3++) {
+                outputSerializedData.writeFloat(fArr[i3]);
+            }
+        }
+        outputSerializedData.writeBool(this.C);
+        outputSerializedData.writeInt32(this.z);
     }
 }

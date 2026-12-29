@@ -7,9 +7,9 @@ import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.json.TLJsonParser;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tb implements e8f {
+public final /* synthetic */ class tb implements vbf {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ tb(byte b) {
@@ -18,13 +18,13 @@ public final /* synthetic */ class tb implements e8f {
 
     /* JADX WARN: Code restructure failed: missing block: B:37:0x0084, code lost:
     
-        if (e21.h(r4) != false) goto L46;
+        if (f21.h(r4) != false) goto L46;
      */
     /* JADX WARN: Code restructure failed: missing block: B:46:0x0099, code lost:
     
-        if (e21.h(r4) != false) goto L46;
+        if (f21.h(r4) != false) goto L46;
      */
-    @Override // e8f
+    @Override // vbf
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -33,28 +33,28 @@ public final /* synthetic */ class tb implements e8f {
             case 0:
                 return String.format(Locale.US, "%.1f%%", Float.valueOf(((Integer) obj).intValue() / 10.0f));
             case 1:
-                return ki6.G(((Integer) obj).intValue(), "Hours", new Object[0]);
+                return fj6.G(((Integer) obj).intValue(), "Hours", new Object[0]);
             case 2:
-                return ki6.G(((Integer) obj).intValue(), "Minutes", new Object[0]);
+                return fj6.G(((Integer) obj).intValue(), "Minutes", new Object[0]);
             case 3:
-                xa7 xa7Var = (xa7) obj;
-                return Boolean.valueOf((xa7Var == null || xa7Var.V0() == null) ? false : true);
+                dc7 dc7Var = (dc7) obj;
+                return Boolean.valueOf((dc7Var == null || dc7Var.V0() == null) ? false : true);
             case 4:
-                xa7 xa7Var2 = (xa7) obj;
-                return Boolean.valueOf((xa7Var2 == null || xa7Var2.Q0() == null) ? false : true);
+                dc7 dc7Var2 = (dc7) obj;
+                return Boolean.valueOf((dc7Var2 == null || dc7Var2.Q0() == null) ? false : true);
             case 5:
-                ube ubeVar = new ube();
-                ubeVar.password = (w2c) obj;
-                return ubeVar;
+                ree reeVar = new ree();
+                reeVar.password = (n5c) obj;
+                return reeVar;
             case 6:
-                sbe sbeVar = new sbe();
-                sbeVar.password = (w2c) obj;
-                return sbeVar;
+                pee peeVar = new pee();
+                peeVar.password = (n5c) obj;
+                return peeVar;
             case 7:
-                ece eceVar = new ece();
-                eceVar.wallet = new p9c();
-                eceVar.password = (w2c) obj;
-                return eceVar;
+                afe afeVar = new afe();
+                afeVar.wallet = new gcc();
+                afeVar.password = (n5c) obj;
+                return afeVar;
             case 8:
                 String str = (String) obj;
                 if (!TextUtils.isEmpty(str)) {
@@ -67,7 +67,7 @@ public final /* synthetic */ class tb implements e8f {
                 return Boolean.valueOf(r1);
             case 9:
                 String str2 = (String) obj;
-                h63 h63Var = y79.D0;
+                i63 i63Var = t99.D0;
                 if (!TextUtils.isEmpty(str2)) {
                     if (!str2.startsWith("tg:")) {
                         break;
@@ -78,17 +78,17 @@ public final /* synthetic */ class tb implements e8f {
                 return Boolean.valueOf(r1);
             case 10:
                 View view = (View) obj;
-                return Boolean.valueOf(((view instanceof jge) || (view instanceof yka) || (view instanceof am4) || (view instanceof id5) || (view instanceof fn2) || Objects.equals(view.getTag(), -33024)) ? false : true);
+                return Boolean.valueOf(((view instanceof fje) || (view instanceof tma) || (view instanceof bm4) || (view instanceof kd5) || (view instanceof gn2) || Objects.equals(view.getTag(), -33024)) ? false : true);
             case 11:
                 return TLRPC.TL_textWithEntities.TLJsonDeserialize((TLJsonParser) obj);
             case 12:
                 return TLRPC.MessageEntity.TLJsonDeserialize((TLJsonParser) obj);
             case 13:
-                return Boolean.valueOf(o4f.K(((Integer) obj).intValue()));
+                return Boolean.valueOf(f8f.K(((Integer) obj).intValue()));
             case 14:
-                return Boolean.valueOf(cof.F0(cof.y1((String) obj)));
+                return Boolean.valueOf(wrf.F0(wrf.y1((String) obj)));
             default:
-                return Boolean.valueOf(wrf.t0((String) obj) != null);
+                return Boolean.valueOf(pvf.t0((String) obj) != null);
         }
     }
 }

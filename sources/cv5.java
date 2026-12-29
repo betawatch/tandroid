@@ -1,72 +1,89 @@
 // default package
 
-import java.util.Iterator;
-import java.util.ListIterator;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class cv5 extends dv5 {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ dv5 e;
+public final class cv5 implements Serializable {
+    public static final cv5 c = new cv5(new int[0], 0);
+    public final int[] a;
+    public final int b;
 
-    public cv5(dv5 dv5Var, int i, int i2) {
-        this.e = dv5Var;
-        this.c = i;
-        this.d = i2;
+    public cv5(int[] iArr, int i) {
+        this.a = iArr;
+        this.b = i;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        evh.j(i, this.d);
-        return this.e.get(i + this.c);
+    public static cv5 c(int... iArr) {
+        wyh.e("the total number of elements must fit in an int", iArr.length <= 2147483646);
+        int length = iArr.length + 1;
+        int[] iArr2 = new int[length];
+        iArr2[0] = 0;
+        System.arraycopy(iArr, 0, iArr2, 1, iArr.length);
+        return new cv5(iArr2, length);
     }
 
-    @Override // yu5
-    public final Object[] h() {
-        return this.e.h();
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            if (i2 >= this.b) {
+                i2 = -1;
+                break;
+            }
+            if (this.a[i2] == i) {
+                break;
+            }
+            i2++;
+        }
+        return i2 >= 0;
     }
 
-    @Override // dv5, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return listIterator(0);
+    public final int b(int i) {
+        wyh.j(i, this.b);
+        return this.a[i];
     }
 
-    @Override // yu5
-    public final int k() {
-        return this.e.l() + this.c + this.d;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof cv5) {
+            cv5 cv5Var = (cv5) obj;
+            int i = cv5Var.b;
+            int i2 = this.b;
+            if (i2 == i) {
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if (b(i3) == cv5Var.b(i3)) {
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // yu5
-    public final int l() {
-        return this.e.l() + this.c;
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + this.a[i2];
+        }
+        return i;
     }
 
-    @Override // dv5, java.util.List
-    public final ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // yu5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
-    }
-
-    @Override // dv5, java.util.List
-    /* renamed from: y */
-    public final dv5 subList(int i, int i2) {
-        evh.n(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override // dv5, java.util.List
-    public final /* bridge */ /* synthetic */ ListIterator listIterator(int i) {
-        return listIterator(i);
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        int[] iArr = this.a;
+        sb.append(iArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(iArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

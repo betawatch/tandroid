@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzfq extends dob implements kx4 {
+final class zzfq extends lqb implements lx4 {
     Object zza;
     double zzb;
     int zzc;
@@ -15,8 +15,8 @@ final class zzfq extends dob implements kx4 {
     private /* synthetic */ Object zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfq(zzgb zzgbVar, long j, String str, RecaptchaAction recaptchaAction, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzfq(zzgb zzgbVar, long j, String str, RecaptchaAction recaptchaAction, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzd = zzgbVar;
         this.zze = j;
         this.zzf = str;
@@ -24,15 +24,15 @@ final class zzfq extends dob implements kx4 {
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        zzfq zzfqVar = new zzfq(this.zzd, this.zze, this.zzf, this.zzg, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        zzfq zzfqVar = new zzfq(this.zzd, this.zze, this.zzf, this.zzg, wy2Var);
         zzfqVar.zzh = obj;
         return zzfqVar;
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfq) create((zzhk) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzfq) create((zzhk) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x011e, code lost:
@@ -67,11 +67,11 @@ final class zzfq extends dob implements kx4 {
         Object zzo;
         zzyg zzygVar2;
         int i = this.zzc;
-        qz2 qz2Var = qz2.a;
+        sz2 sz2Var = sz2.a;
         try {
             switch (i) {
                 case 0:
-                    gwh.b(obj);
+                    wzh.b(obj);
                     zzhkVar = (zzhk) this.zzh;
                     zzgb zzgbVar = this.zzd;
                     long j = this.zze;
@@ -79,13 +79,13 @@ final class zzfq extends dob implements kx4 {
                     this.zza = zzhkVar;
                     this.zzc = 1;
                     obj = new zzhg(new zzfu(zzgbVar, j, null));
-                    if (obj != qz2Var) {
+                    if (obj != sz2Var) {
                         zzhkVar2 = zzhkVar;
                         this.zzh = zzhkVar2;
                         this.zza = null;
                         this.zzc = 2;
                         obj = ((zzhg) obj).zza(zzhkVar, this);
-                        if (obj != qz2Var) {
+                        if (obj != sz2Var) {
                             zzhkVar3 = zzhkVar2;
                             double longValue = ((Number) obj).longValue();
                             zzfpVar = this.zzd.zza;
@@ -97,14 +97,14 @@ final class zzfq extends dob implements kx4 {
                             this.zzb = d;
                             this.zzc = 3;
                             obj = zzfpVar.zzl(str, (long) d2, this);
-                            if (obj != qz2Var) {
+                            if (obj != sz2Var) {
                                 zzhkVar4 = zzhkVar3;
                                 this.zzh = zzhkVar4;
                                 this.zza = null;
                                 this.zzb = d;
                                 this.zzc = 4;
                                 obj = ((zzhf) obj).zza(zzhkVar3, this);
-                                if (obj != qz2Var) {
+                                if (obj != sz2Var) {
                                     zzhkVar5 = zzhkVar4;
                                     zzxx zzxxVar = (zzxx) obj;
                                     zzgb zzgbVar2 = this.zzd;
@@ -120,13 +120,13 @@ final class zzfq extends dob implements kx4 {
                                     this.zza = zzhkVar5;
                                     this.zzc = 5;
                                     obj = zzfpVar3.zzm(zzk, (long) d, this);
-                                    if (obj != qz2Var) {
+                                    if (obj != sz2Var) {
                                         zzhkVar6 = zzhkVar5;
                                         this.zzh = zzhkVar6;
                                         this.zza = null;
                                         this.zzc = 6;
                                         obj = ((zzhf) obj).zza(zzhkVar5, this);
-                                        if (obj != qz2Var) {
+                                        if (obj != sz2Var) {
                                             zzhkVar7 = zzhkVar6;
                                             zzygVar = (zzyg) obj;
                                             zzfpVar4 = this.zzd.zza;
@@ -141,21 +141,21 @@ final class zzfq extends dob implements kx4 {
                             }
                         }
                     }
-                    return qz2Var;
+                    return sz2Var;
                 case 1:
                     zzhkVar = (zzhk) this.zza;
                     zzhkVar2 = (zzhk) this.zzh;
-                    gwh.b(obj);
+                    wzh.b(obj);
                     this.zzh = zzhkVar2;
                     this.zza = null;
                     this.zzc = 2;
                     obj = ((zzhg) obj).zza(zzhkVar, this);
-                    if (obj != qz2Var) {
+                    if (obj != sz2Var) {
                     }
-                    return qz2Var;
+                    return sz2Var;
                 case 2:
                     zzhkVar3 = (zzhk) this.zzh;
-                    gwh.b(obj);
+                    wzh.b(obj);
                     double longValue2 = ((Number) obj).longValue();
                     zzfpVar = this.zzd.zza;
                     String str2 = this.zzf;
@@ -166,26 +166,26 @@ final class zzfq extends dob implements kx4 {
                     this.zzb = d;
                     this.zzc = 3;
                     obj = zzfpVar.zzl(str2, (long) d22, this);
-                    if (obj != qz2Var) {
+                    if (obj != sz2Var) {
                     }
-                    return qz2Var;
+                    return sz2Var;
                 case 3:
                     d = this.zzb;
                     zzhkVar3 = (zzhk) this.zza;
                     zzhkVar4 = (zzhk) this.zzh;
-                    gwh.b(obj);
+                    wzh.b(obj);
                     this.zzh = zzhkVar4;
                     this.zza = null;
                     this.zzb = d;
                     this.zzc = 4;
                     obj = ((zzhf) obj).zza(zzhkVar3, this);
-                    if (obj != qz2Var) {
+                    if (obj != sz2Var) {
                     }
-                    return qz2Var;
+                    return sz2Var;
                 case 4:
                     d = this.zzb;
                     zzhkVar5 = (zzhk) this.zzh;
-                    gwh.b(obj);
+                    wzh.b(obj);
                     zzxx zzxxVar2 = (zzxx) obj;
                     zzgb zzgbVar22 = this.zzd;
                     zzfpVar2 = zzgbVar22.zza;
@@ -199,23 +199,23 @@ final class zzfq extends dob implements kx4 {
                     this.zza = zzhkVar5;
                     this.zzc = 5;
                     obj = zzfpVar3.zzm(zzk2, (long) d, this);
-                    if (obj != qz2Var) {
+                    if (obj != sz2Var) {
                     }
-                    return qz2Var;
+                    return sz2Var;
                 case 5:
                     zzhkVar5 = (zzhk) this.zza;
                     zzhkVar6 = (zzhk) this.zzh;
-                    gwh.b(obj);
+                    wzh.b(obj);
                     this.zzh = zzhkVar6;
                     this.zza = null;
                     this.zzc = 6;
                     obj = ((zzhf) obj).zza(zzhkVar5, this);
-                    if (obj != qz2Var) {
+                    if (obj != sz2Var) {
                     }
-                    return qz2Var;
+                    return sz2Var;
                 case 6:
                     zzhkVar7 = (zzhk) this.zzh;
-                    gwh.b(obj);
+                    wzh.b(obj);
                     zzygVar = (zzyg) obj;
                     zzfpVar4 = this.zzd.zza;
                     this.zzh = zzygVar;
@@ -226,20 +226,20 @@ final class zzfq extends dob implements kx4 {
                 case 7:
                     zzhkVar7 = (zzhk) this.zza;
                     zzyg zzygVar3 = (zzyg) this.zzh;
-                    gwh.b(obj);
+                    wzh.b(obj);
                     zzo = obj;
                     zzygVar = zzygVar3;
                     this.zzh = zzygVar;
                     this.zza = null;
                     this.zzc = 8;
-                    if (zzhj.zzb(zzhkVar7, (zzhf) zzo, this) != qz2Var) {
+                    if (zzhj.zzb(zzhkVar7, (zzhf) zzo, this) != sz2Var) {
                         zzygVar2 = zzygVar;
                         return zzygVar2.zzj();
                     }
-                    return qz2Var;
+                    return sz2Var;
                 default:
                     zzygVar2 = (zzyg) this.zzh;
-                    gwh.b(obj);
+                    wzh.b(obj);
                     return zzygVar2.zzj();
             }
         } catch (zzcg e) {

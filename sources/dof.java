@@ -1,135 +1,286 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import org.telegram.messenger.a;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.Inflater;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class dof extends ReplacementSpan {
-    public static Typeface x;
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final wie e;
-    public final TextPaint f;
-    public final Paint h;
-    public final RectF n;
-    public LinearGradient r;
-    public float s;
-    public int w;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class dof implements fpb {
+    public static final n63 e;
+    public final r88 a = new r88();
+    public final r88 b = new r88();
+    public final cof c;
+    public Inflater d;
 
-    public dof(String str, String str2, String str3, String str4, wie wieVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.h = new Paint(1);
-        this.n = new RectF();
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = wieVar;
-        Typeface typeface = x;
-        if (typeface == null) {
-            if (Build.VERSION.SDK_INT >= 26) {
-                ml.e();
-                typeface = new Typeface.Builder(a.b.getAssets(), "fonts/rmono_var.ttf").setFontVariationSettings("'wght' 500").setWeight(500).build();
-                x = typeface;
-            } else {
-                typeface = nm.r1("fonts/rmono.ttf");
-                x = typeface;
+    static {
+        yr4 yr4Var = fv5.b;
+        e = new n63(-9223372036854775807L, -9223372036854775807L, gj9.e);
+    }
+
+    public dof(List list) {
+        int i;
+        cof cofVar = new cof();
+        this.c = cofVar;
+        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
+        String str = lbf.a;
+        for (String str2 : trim.split("\\r?\\n", -1)) {
+            if (str2.startsWith("palette: ")) {
+                String[] split = str2.substring(9).split(",", -1);
+                cofVar.f = new int[split.length];
+                for (int i2 = 0; i2 < split.length; i2++) {
+                    int[] iArr = cofVar.f;
+                    try {
+                        i = Integer.parseInt(split[i2].trim(), 16);
+                    } catch (RuntimeException e2) {
+                        tgg.h("VobsubParser", "Parsing color failed", e2);
+                        i = 0;
+                    }
+                    iArr[i2] = i;
+                }
+            } else if (str2.startsWith("size: ")) {
+                String[] split2 = str2.substring(6).trim().split("x", -1);
+                if (split2.length != 2) {
+                    tgg.g("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
+                } else {
+                    try {
+                        cofVar.g = Integer.parseInt(split2[0]);
+                        cofVar.h = Integer.parseInt(split2[1]);
+                        cofVar.d = true;
+                    } catch (RuntimeException e3) {
+                        tgg.h("VobsubParser", "Parsing IDX failed", e3);
+                    }
+                }
             }
         }
-        textPaint.setTypeface(typeface);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        float f3;
-        float textSize = paint.getTextSize() * 0.95f;
-        Paint paint2 = this.f;
-        paint2.setTextSize(textSize);
-        int color = paint.getColor();
-        paint2.setColor(color);
-        int u0 = aje.u0(aje.U6, this.e);
-        Paint paint3 = this.h;
-        paint3.setColor(u0);
-        Paint.FontMetricsInt fontMetricsInt = paint2.getFontMetricsInt();
-        float f4 = i4;
-        float f5 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2.0f) + f4;
-        float M = nm.M(6.0f);
-        float M2 = nm.M(21.0f);
-        float M3 = nm.M(5.0f);
-        String str = this.a;
-        float f6 = M2 / 2.0f;
-        float f7 = f5 - f6;
-        float f8 = 2.0f * M3;
-        float measureText = paint2.measureText(str) + f + f8;
-        float f9 = f5 + f6;
-        RectF rectF = this.n;
-        rectF.set(f, f7, measureText, f9);
-        canvas.drawRoundRect(rectF, M, M, paint3);
-        canvas.drawText(str, f + M3, f4, paint2);
-        float M4 = nm.M(3.0f) + rectF.right;
-        String str2 = this.b;
-        float measureText2 = (paint2.measureText(" ") * 0.3f) + paint2.measureText(str2);
-        String str3 = this.c;
-        float measureText3 = paint2.measureText(str3) + measureText2;
-        rectF.set(M4, f7, M4 + measureText3 + f8, f9);
-        canvas.drawRoundRect(rectF, M, M, paint3);
-        float f10 = M4 + M3;
-        LinearGradient linearGradient = this.r;
-        if (linearGradient != null && this.s == f10 && this.w == color) {
-            f2 = f8;
-            f3 = f10;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Failed to find 'out' block for switch in B:76:0x00b7. Please report as an issue. */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0269  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x027c  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0282  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0276  */
+    @Override // fpb
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void k0(byte[] bArr, int i, int i2, epb epbVar, ov2 ov2Var) {
+        n63 n63Var;
+        boolean z;
+        long j;
+        boolean z2;
+        boolean z3;
+        k63 k63Var;
+        long j2;
+        long j3;
+        gj9 gj9Var;
+        Rect rect;
+        r88 r88Var = this.a;
+        r88Var.L(i + i2, bArr);
+        r88Var.N(i);
+        Inflater inflater = this.d;
+        if (inflater == null) {
+            inflater = new Inflater();
+            this.d = inflater;
+        }
+        r88 r88Var2 = this.b;
+        if (lbf.V(r88Var, r88Var2, inflater)) {
+            r88Var.L(r88Var2.c, r88Var2.a);
+        }
+        cof cofVar = this.c;
+        long j4 = -9223372036854775807L;
+        cofVar.b = -9223372036854775807L;
+        cofVar.c = -9223372036854775807L;
+        boolean z4 = false;
+        cofVar.e = false;
+        cofVar.i = null;
+        cofVar.j = -1;
+        cofVar.k = -1;
+        int a = r88Var.a();
+        if (a < 2 || r88Var.H() != a) {
+            n63Var = e;
         } else {
-            float max = Math.max(0.0f, Math.min(0.4f, paint2.measureText("0") / measureText3));
-            f2 = f8;
-            float min = Math.min(0.49f, ((0.5f - max) * 0.75f) + max);
-            int q1 = aje.q1(0.0f, color);
-            linearGradient = new LinearGradient(f10, 0.0f, f10 + measureText3, 0.0f, new int[]{color, color, q1, q1, color, color}, new float[]{0.0f, max, min, 1.0f - min, 1.0f - max, 1.0f}, Shader.TileMode.CLAMP);
-            f3 = f10;
-            this.r = linearGradient;
-            this.s = f3;
-            this.w = color;
+            if (cofVar.f == null) {
+                tgg.g("VobsubParser", "Skipping SPU (no palette)");
+            } else if (cofVar.d) {
+                int i3 = r88Var.b - 2;
+                r88Var.N(r88Var.H() + i3);
+                while (true) {
+                    if (r88Var.a() < 4) {
+                        j = j4;
+                        z2 = z4;
+                        z = z2;
+                    } else {
+                        int i4 = r88Var.b;
+                        int H = r88Var.H() * 10000;
+                        int H2 = r88Var.H() + i3;
+                        z = (H2 == i4 || H2 >= r88Var.c) ? z4 : true;
+                        int i5 = z ? H2 : r88Var.c;
+                        j = j4;
+                        boolean z5 = true;
+                        while (r88Var.b < i5 && z5) {
+                            long j5 = H;
+                            int[] iArr = cofVar.a;
+                            boolean z6 = z4;
+                            int A = r88Var.A();
+                            if (A != 255) {
+                                switch (A) {
+                                    case 0:
+                                        z3 = true;
+                                        break;
+                                    case 1:
+                                        cofVar.b = j5;
+                                        z3 = true;
+                                        break;
+                                    case 2:
+                                        cofVar.c = j5;
+                                        z3 = true;
+                                        break;
+                                    case 3:
+                                        if (r88Var.a() >= 2) {
+                                            int A2 = r88Var.A();
+                                            int A3 = r88Var.A();
+                                            iArr[3] = cof.a(cofVar.f, A2 >> 4);
+                                            iArr[2] = cof.a(cofVar.f, A2 & 15);
+                                            iArr[1] = cof.a(cofVar.f, A3 >> 4);
+                                            iArr[z6 ? 1 : 0] = cof.a(cofVar.f, A3 & 15);
+                                            cofVar.e = true;
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            tgg.g("VobsubParser", "Incomplete color command");
+                                            break;
+                                        }
+                                    case 4:
+                                        if (r88Var.a() >= 2) {
+                                            if (!cofVar.e) {
+                                                tgg.g("VobsubParser", "Ignoring alpha command before color command");
+                                                break;
+                                            } else {
+                                                int A4 = r88Var.A();
+                                                int A5 = r88Var.A();
+                                                iArr[3] = cof.c(iArr[3], A4 >> 4);
+                                                iArr[2] = cof.c(iArr[2], A4 & 15);
+                                                iArr[1] = cof.c(iArr[1], A5 >> 4);
+                                                iArr[z6 ? 1 : 0] = cof.c(iArr[z6 ? 1 : 0], A5 & 15);
+                                                z3 = true;
+                                                break;
+                                            }
+                                        } else {
+                                            tgg.g("VobsubParser", "Incomplete alpha command");
+                                            break;
+                                        }
+                                    case 5:
+                                        if (r88Var.a() >= 6) {
+                                            int A6 = r88Var.A();
+                                            int A7 = r88Var.A();
+                                            int i6 = (A6 << 4) | (A7 >> 4);
+                                            int A8 = ((A7 & 15) << 8) | r88Var.A();
+                                            int A9 = r88Var.A();
+                                            int A10 = r88Var.A();
+                                            cofVar.i = new Rect(i6, (A9 << 4) | (A10 >> 4), A8 + 1, (((A10 & 15) << 8) | r88Var.A()) + 1);
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            tgg.g("VobsubParser", "Incomplete area command");
+                                            break;
+                                        }
+                                    case 6:
+                                        if (r88Var.a() >= 4) {
+                                            cofVar.j = r88Var.H();
+                                            cofVar.k = r88Var.H();
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            tgg.g("VobsubParser", "Incomplete offsets command");
+                                            break;
+                                        }
+                                    default:
+                                        nu8.q(A, "Unrecognized command: ", "VobsubParser");
+                                        break;
+                                }
+                                z4 = z6 ? 1 : 0;
+                                z5 = z3;
+                            }
+                            z3 = z6 ? 1 : 0;
+                            z4 = z6 ? 1 : 0;
+                            z5 = z3;
+                        }
+                        z2 = z4;
+                        if (z) {
+                            r88Var.N(H2);
+                        }
+                    }
+                    if (z) {
+                        j4 = j;
+                        z4 = z2;
+                    } else {
+                        if (cofVar.f != null || !cofVar.d || !cofVar.e || (rect = cofVar.i) == null || cofVar.j == -1 || cofVar.k == -1 || rect.width() < 2 || cofVar.i.height() < 2) {
+                            k63Var = null;
+                        } else {
+                            Rect rect2 = cofVar.i;
+                            int[] iArr2 = new int[rect2.height() * rect2.width()];
+                            pf1 pf1Var = new pf1();
+                            r88Var.N(cofVar.j);
+                            pf1Var.k(r88Var);
+                            cofVar.b(pf1Var, true, rect2, iArr2);
+                            r88Var.N(cofVar.k);
+                            pf1Var.k(r88Var);
+                            cofVar.b(pf1Var, z2, rect2, iArr2);
+                            k63Var = new k63(null, null, null, Bitmap.createBitmap(iArr2, rect2.width(), rect2.height(), Bitmap.Config.ARGB_8888), rect2.top / cofVar.h, 0, 0, rect2.left / cofVar.g, 0, TLObject.FLAG_31, -3.4028235E38f, rect2.width() / cofVar.g, rect2.height() / cofVar.h, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+                        }
+                        j2 = cofVar.c;
+                        if (j2 == j) {
+                            long j6 = cofVar.b;
+                            if (j6 != j && j2 > j6) {
+                                j2 -= j6;
+                            }
+                            j3 = j2;
+                        } else {
+                            j3 = j;
+                        }
+                        if (k63Var == null) {
+                            gj9Var = fv5.u(k63Var);
+                        } else {
+                            yr4 yr4Var = fv5.b;
+                            gj9Var = gj9.e;
+                        }
+                        n63Var = new n63(cofVar.b, j3, gj9Var);
+                    }
+                }
+            } else {
+                tgg.g("VobsubParser", "Skipping SPU (no plane)");
+            }
+            j = -9223372036854775807L;
+            z2 = false;
+            if (cofVar.f != null) {
+            }
+            k63Var = null;
+            j2 = cofVar.c;
+            if (j2 == j) {
+            }
+            if (k63Var == null) {
+            }
+            n63Var = new n63(cofVar.b, j3, gj9Var);
         }
-        paint2.setShader(linearGradient);
-        canvas.drawText(str2, f3, f4, paint2);
-        canvas.drawText(str3, (f3 + measureText3) - paint2.measureText(str3), f4, paint2);
-        paint2.setShader(null);
-        float M5 = nm.M(3.0f) + rectF.right;
-        String str4 = this.d;
-        rectF.set(M5, f7, paint2.measureText(str4) + M5 + f2, f9);
-        canvas.drawRoundRect(rectF, M, M, paint3);
-        canvas.drawText(str4, M5 + M3, f4, paint2);
+        ov2Var.accept(n63Var);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        float textSize = paint.getTextSize() * 0.95f;
-        TextPaint textPaint = this.f;
-        textPaint.setTextSize(textSize);
-        if (fontMetricsInt != null) {
-            Paint.FontMetricsInt fontMetricsInt2 = textPaint.getFontMetricsInt();
-            float f = (fontMetricsInt2.ascent + fontMetricsInt2.descent) / 2.0f;
-            int floor = (int) Math.floor(f - (nm.M(21.0f) / 2.0f));
-            fontMetricsInt.top = floor;
-            fontMetricsInt.ascent = floor;
-            int ceil = (int) Math.ceil((nm.M(21.0f) / 2.0f) + f);
-            fontMetricsInt.bottom = ceil;
-            fontMetricsInt.descent = ceil;
-            fontMetricsInt.leading = 0;
-        }
-        float M = nm.M(5.0f) * 2.0f;
-        return (int) Math.ceil((nm.M(3.0f) * 2.0f) + textPaint.measureText(this.d) + textPaint.measureText(this.c) + (textPaint.measureText(" ") * 0.3f) + textPaint.measureText(this.b) + textPaint.measureText(this.a) + M + M + M);
+    @Override // fpb
+    public final int m0() {
+        return 2;
+    }
+
+    @Override // fpb
+    public final /* synthetic */ vob q(int i, int i2, byte[] bArr) {
+        return mob.e(this, bArr, i2);
+    }
+
+    @Override // fpb
+    public final void reset() {
     }
 }

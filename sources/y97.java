@@ -1,9 +1,68 @@
 // default package
 
-import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public interface y97 {
-    void a(Canvas canvas);
+    boolean a();
+
+    void b(pva pvaVar, r7 r7Var);
+
+    boolean c(r7 r7Var, RectF rectF);
+
+    boolean d();
+
+    boolean f();
+
+    boolean g(r7 r7Var);
+
+    int getButtonsGlassBackgroundColor();
+
+    an0 getButtonsGlassColorProvider();
+
+    int getMenuAnchorTint();
+
+    int getMenuDimAlpha();
+
+    int getMenuExtraBelow();
+
+    an0 getMenuGlassColorProvider();
+
+    View getMenuHostView();
+
+    int getMenuLiftedClipTop();
+
+    View getMenuLiftedView();
+
+    int getMenuMaxHeight();
+
+    ule getMenuResourcesProvider();
+
+    int getMenuRise();
+
+    int getMenuShiftX();
+
+    int getMenuShiftY();
+
+    View getMenuView();
+
+    pva getOpenMenuOverlay();
+
+    boolean h();
+
+    boolean i();
+
+    float j(RectF rectF);
+
+    boolean k();
+
+    boolean l(r7 r7Var);
+
+    in0 m(pva pvaVar);
+
+    boolean n();
+
+    void setMenuGlassFrostedProgress(float f);
 }

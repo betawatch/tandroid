@@ -1,76 +1,136 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class tq8 extends od2 {
-    private final Path Ke;
-    public final Paint Le;
-    public final /* synthetic */ byte[] Me;
-    public final /* synthetic */ int Ne;
-    public final /* synthetic */ int Oe;
-    public final /* synthetic */ vq8 Pe;
+public final class tq8 extends xbb {
+    public boolean a = false;
+    public final Paint b = new Paint(1);
+    public final int c = t9f.w0;
+    public long d = 0;
+    public boolean e = false;
+    public final RectF f = new RectF();
+    public float g;
+    public final boolean h;
+    public final ule i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tq8(vq8 vq8Var, Context context, int i, wie wieVar, byte[] bArr, int i2, int i3) {
-        super(context, i, false, null, wieVar);
-        this.Pe = vq8Var;
-        this.Me = bArr;
-        this.Ne = i2;
-        this.Oe = i3;
-        this.Ke = new Path();
-        this.Le = new Paint(1);
+    public tq8(ule uleVar, boolean z) {
+        this.h = z;
+        this.i = uleVar;
     }
 
-    @Override // od2
-    public final void l1(Canvas canvas) {
-        this.Y4 = 0;
-        this.Z4 = this.W4.size() - 1;
-        this.a5 = (-nm.M(7.0f)) * this.Pe.H;
-        super.l1(canvas);
+    @Override // xbb
+    public final void c(boolean z) {
+        this.a = z;
     }
 
-    @Override // od2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int c2 = c2(this.Me);
-        float b2 = b2(c2);
-        float a2 = a2(c2);
-        RectF rectF = nm.P;
-        rectF.set(getPollButtonsLeft(), b2, getPollButtonsRight(), a2);
-        float f = rectF.top;
-        float M = nm.M(3.0f);
-        vq8 vq8Var = this.Pe;
-        rectF.top = nm.V1(M, vq8Var.Z ? -nm.M(3.0f) : 0.0f, vq8Var.H) + f;
-        float f2 = rectF.bottom;
-        boolean z = vq8Var.Z;
-        float M2 = nm.M(3.0f);
-        if (!z) {
-            M2 = nm.V1(M2, 0.0f, vq8Var.H);
+    @Override // xbb
+    public final void d() {
+        this.d = System.currentTimeMillis();
+        this.e = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M = nm.M(10.0f);
+        int M2 = ((nm.M(18.0f) - M) / 2) + getBounds().top;
+        if (!this.a) {
+            M2 += nm.M(1.0f);
         }
-        rectF.bottom = f2 + M2;
-        this.Ke.rewind();
-        this.Ke.addRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), Path.Direction.CW);
-        Paint paint = this.Le;
-        paint.setColor(0);
-        paint.setShadowLayer(nm.M(2.0f), 0.0f, nm.M(0.66f), aje.q1(vq8Var.H * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), paint);
-        canvas.clipPath(this.Ke);
-        f1(canvas);
-        canvas.restore();
+        int i = M2;
+        boolean z = this.h;
+        int u0 = yle.u0(z ? yle.j9 : yle.ja, this.i);
+        Paint paint = this.b;
+        paint.setColor(u0);
+        RectF rectF = this.f;
+        rectF.set(0.0f, i, M, i + M);
+        float f = this.g;
+        float f2 = 0.5f;
+        int u = (int) (f < 0.5f ? y69.u(f, 0.5f, 1.0f, 35.0f) : ((f - 0.5f) * 35.0f) / 0.5f);
+        int i2 = 0;
+        while (i2 < 3) {
+            float M3 = nm.M(9.2f) + (nm.M(5.0f) * i2);
+            float M4 = nm.M(5.0f);
+            float f3 = f2;
+            float f4 = this.g;
+            float f5 = M3 - (M4 * f4);
+            if (i2 == 2) {
+                paint.setAlpha(Math.min(ex7.d4, (int) ((f4 * 255.0f) / f3)));
+            } else if (i2 != 0) {
+                paint.setAlpha(ex7.d4);
+            } else if (f4 > f3) {
+                paint.setAlpha((int) ((1.0f - ((f4 - f3) / f3)) * 255.0f));
+            } else {
+                paint.setAlpha(ex7.d4);
+            }
+            canvas.drawCircle(f5, (M / 2) + i, nm.M(1.2f), paint);
+            i2++;
+            f2 = f3;
+        }
+        paint.setAlpha(ex7.d4);
+        canvas.drawArc(rectF, u, 360 - (u << 1), true, paint);
+        paint.setColor(yle.v0(null, z ? yle.X5 : yle.m8, false));
+        canvas.drawCircle(nm.M(4.0f), ((M / 2) + i) - nm.M(2.0f), nm.M(1.0f), paint);
+        f();
     }
 
-    @Override // od2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.Ne, this.Oe);
+    @Override // xbb
+    public final void e() {
+        this.g = 0.0f;
+        this.e = false;
     }
 
-    @Override // od2, android.view.View
-    public final void setPressed(boolean z) {
+    public final void f() {
+        if (this.e) {
+            if (ex7.f(this.c).g()) {
+                nm.i3(new zh8(this, (byte) 23), 100L);
+                return;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.d;
+            this.d = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f = this.g;
+            if (f >= 1.0f) {
+                f = 0.0f;
+                this.g = 0.0f;
+            }
+            float f2 = (j / 300.0f) + f;
+            this.g = f2;
+            if (f2 > 1.0f) {
+                this.g = 1.0f;
+            }
+            a();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return nm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return nm.M(20.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

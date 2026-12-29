@@ -1,16 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class e0f {
-    public mu0 a;
-    public String e;
-    public int g;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int f = 80;
-    public int h = -1;
+public interface e0f {
+    void a(long j, int i, int i2, int i3, d0f d0fVar);
+
+    void b(r88 r88Var, int i, int i2);
+
+    int c(a93 a93Var, int i, boolean z);
+
+    void d(long j);
+
+    void e(int i, r88 r88Var);
+
+    int f(a93 a93Var, int i, boolean z);
+
+    void g(et4 et4Var);
 }

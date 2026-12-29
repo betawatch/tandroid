@@ -1,30 +1,31 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class use implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zse b;
-
-    public /* synthetic */ use(zse zseVar, byte b) {
-        this.a = b;
-        this.b = zseVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum use extends wue {
+    public use() {
+        super("ScriptDataEscaped", 21);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zse zseVar = this.b;
-        switch (b) {
-            case 0:
-                new lt8((e) zseVar, 11, false).show();
-                break;
-            default:
-                zseVar.e.requestFocus();
-                nm.J3(zseVar.e);
-                break;
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        if (yl1Var.j()) {
+            gseVar.l(this);
+            gseVar.c = wue.a;
+            return;
+        }
+        char i = yl1Var.i();
+        if (i == 0) {
+            gseVar.m(this);
+            yl1Var.a();
+            gseVar.f((char) 65533);
+        } else if (i == '-') {
+            gseVar.f('-');
+            gseVar.a(wue.P);
+        } else if (i != '<') {
+            gseVar.h(yl1Var.g('-', '<', 0));
+        } else {
+            gseVar.a(wue.R);
         }
     }
 }

@@ -1,110 +1,35 @@
 // default package
 
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class nu3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xl7 b;
-    public final /* synthetic */ ou3 c;
+    public final /* synthetic */ ubf b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ nu3(xl7 xl7Var, ou3 ou3Var, byte b) {
+    public /* synthetic */ nu3(ubf ubfVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = xl7Var;
-        this.c = ou3Var;
+        this.b = ubfVar;
+        this.c = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        SQLiteDatabase sQLiteDatabase;
-        SQLiteDatabase sQLiteDatabase2;
         byte b = this.a;
-        int i = 0;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        ou3 ou3Var = this.c;
-        xl7 xl7Var = this.b;
+        ArrayList arrayList = this.c;
+        ubf ubfVar = this.b;
         switch (b) {
             case 0:
-                try {
-                    try {
-                        sQLiteDatabase2 = xl7Var.b;
-                    } catch (Exception e) {
-                        tg4.g(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    if (sQLiteDatabase2 != null) {
-                        sQLitePreparedStatement = sQLiteDatabase2.executeFast("REPLACE INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(true);
-                        ou3Var.b(nativeByteBuffer);
-                        NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(nativeByteBuffer.length());
-                        ou3Var.b(nativeByteBuffer2);
-                        sQLitePreparedStatement.bindLong(1, ou3Var.a);
-                        sQLitePreparedStatement.bindLong(2, ou3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer2);
-                        if (ou3Var.G) {
-                            i = 1;
-                        } else if (ou3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer2.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
+                ubfVar.a(arrayList);
+                break;
             default:
-                try {
-                    try {
-                        sQLiteDatabase = xl7Var.b;
-                    } catch (Exception e2) {
-                        tg4.g(e2, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    if (sQLiteDatabase != null) {
-                        sQLitePreparedStatement = sQLiteDatabase.executeFast("INSERT INTO story_drafts VALUES (?, ?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(true);
-                        ou3Var.b(nativeByteBuffer3);
-                        NativeByteBuffer nativeByteBuffer4 = new NativeByteBuffer(nativeByteBuffer3.length());
-                        ou3Var.b(nativeByteBuffer4);
-                        sQLitePreparedStatement.bindLong(1, ou3Var.a);
-                        sQLitePreparedStatement.bindLong(2, ou3Var.b);
-                        sQLitePreparedStatement.bindByteBuffer(3, nativeByteBuffer4);
-                        if (ou3Var.G) {
-                            i = 1;
-                        } else if (ou3Var.M) {
-                            i = 2;
-                        }
-                        sQLitePreparedStatement.bindInteger(4, i);
-                        sQLitePreparedStatement.step();
-                        nativeByteBuffer4.reuse();
-                        sQLitePreparedStatement.dispose();
-                        sQLitePreparedStatement.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th2) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th2;
+                if (ubfVar != null) {
+                    ubfVar.a(arrayList);
+                    break;
                 }
+                break;
         }
     }
 }

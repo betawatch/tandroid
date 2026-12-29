@@ -1,28 +1,30 @@
 // default package
 
+import android.text.style.CharacterStyle;
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ev extends d21 {
-    public final /* synthetic */ byte d = 0;
+public final class ev extends e21 {
+    public final /* synthetic */ byte d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object g;
 
-    public ev(kv1 kv1Var, xa7 xa7Var, od2 od2Var) {
-        this.g = kv1Var;
-        this.e = xa7Var;
-        this.f = od2Var;
+    public ev(mp5 mp5Var, kx kxVar, pd6 pd6Var) {
+        this.d = (byte) 0;
+        this.e = mp5Var;
+        this.f = kxVar;
+        this.g = pd6Var;
     }
 
-    @Override // d21
+    @Override // e21
     public final void b() {
         switch (this.d) {
             case 0:
-                kp5 kp5Var = (kp5) this.e;
-                kp5Var.c.m(kp5Var.w, true);
-                View view = kp5Var.s;
+                mp5 mp5Var = (mp5) this.e;
+                mp5Var.c.m(mp5Var.w, true);
+                View view = mp5Var.s;
                 if (view != null) {
                     view.invalidate();
                 }
@@ -34,12 +36,18 @@ public final class ev extends d21 {
         }
     }
 
-    @Override // d21
+    @Override // e21
     public final void c(boolean z) {
         switch (this.d) {
             case 1:
                 if (!z) {
-                    nm.i3(new kq1(((kv1) this.g).a, (byte) 9), 250L);
+                    nm.i3(new mq1(((kv1) this.g).a, (byte) 9), 250L);
+                    break;
+                }
+                break;
+            case 2:
+                if (!z) {
+                    nm.i3(new kv7((od6) this.e, (byte) 1), 240L);
                     break;
                 }
                 break;
@@ -49,47 +57,52 @@ public final class ev extends d21 {
         }
     }
 
-    @Override // d21
+    @Override // e21
     public final void d() {
         byte b = this.d;
         Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.g;
+        Object obj2 = this.g;
+        Object obj3 = this.e;
         switch (b) {
             case 0:
-                ld6 ld6Var = (ld6) obj3;
-                kp5 kp5Var = (kp5) obj2;
-                kp5Var.getClass();
-                hd6 hd6Var = kp5Var.c;
+                pd6 pd6Var = (pd6) obj2;
+                mp5 mp5Var = (mp5) obj3;
+                mp5Var.getClass();
+                ld6 ld6Var = mp5Var.c;
                 kx kxVar = (kx) obj;
-                kp5Var.s = kxVar != null ? kxVar.b : null;
-                hd6Var.m(kp5Var.w, true);
+                mp5Var.s = kxVar != null ? kxVar.b : null;
+                ld6Var.m(mp5Var.w, true);
                 if (kxVar != null) {
-                    kp5Var.w = hd6.j(kxVar.d, ld6Var.i, 0.0f);
-                    int v0 = aje.v0(null, aje.we, false);
-                    kp5Var.w.h(aje.q1(0.8f, v0), aje.q1(1.3f, v0), aje.q1(1.0f, v0), aje.q1(4.0f, v0));
-                    kp5Var.w.x.setStrokeWidth(nm.O(1.25f));
-                    hd6Var.b(kp5Var.w, kxVar);
+                    mp5Var.w = ld6.j(kxVar.d, pd6Var.i, 0.0f);
+                    int v0 = yle.v0(null, yle.we, false);
+                    mp5Var.w.g(yle.q1(0.8f, v0), yle.q1(1.3f, v0), yle.q1(1.0f, v0), yle.q1(4.0f, v0));
+                    mp5Var.w.x.setStrokeWidth(nm.O(1.25f));
+                    ld6Var.b(mp5Var.w, kxVar);
                 }
-                View view = kp5Var.s;
+                View view = mp5Var.s;
                 if (view != null) {
                     view.invalidate();
                 }
                 super.d();
                 break;
-            default:
-                yv1 yv1Var = ((kv1) obj3).a;
-                yv1Var.Gc = ((xa7) obj2).j1();
+            case 1:
+                yv1 yv1Var = ((kv1) obj2).a;
+                yv1Var.Gc = ((dc7) obj3).j1();
                 yv1Var.Hc = 0;
                 yv1Var.Ic = null;
-                ((od2) obj).invalidate();
+                ((pd2) obj).invalidate();
+                break;
+            default:
+                od6 od6Var = (od6) obj3;
+                od6Var.setLoading(((ov7) obj2).u(od6Var, (CharacterStyle) obj));
                 break;
         }
     }
 
-    public ev(kp5 kp5Var, kx kxVar, ld6 ld6Var) {
-        this.e = kp5Var;
-        this.f = kxVar;
-        this.g = ld6Var;
+    public /* synthetic */ ev(Object obj, Object obj2, Object obj3, byte b) {
+        this.d = b;
+        this.g = obj;
+        this.e = obj2;
+        this.f = obj3;
     }
 }

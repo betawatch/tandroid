@@ -1,116 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ave extends e {
-    public yue a;
-    public kf9 b;
-    public long c;
-    public ArrayList d;
-    public HashSet e;
+public final class ave extends n7 {
+    public boolean a = false;
+    public final /* synthetic */ eve b;
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new ff0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new uv8(this, (byte) 26));
-        this.simpleActionBar.setTitle(ki6.M0(2131747477, null));
-        kf9 kf9Var = new kf9(context, null);
-        this.b = kf9Var;
-        kf9Var.z1();
-        this.b.setSectionsDrawBackground(true);
-        qe3 qe3Var = new qe3();
-        qe3Var.C = false;
-        qe3Var.m = false;
-        this.b.setItemAnimator(qe3Var);
-        this.b.setLayoutManager(new tb6());
-        kf9 kf9Var2 = this.b;
-        yue yueVar = new yue(this);
-        this.a = yueVar;
-        kf9Var2.setAdapter(yueVar);
-        this.b.setOnItemClickListener(new xue(this));
-        frameLayout.addView(this.b);
-        return this.fragmentView;
+    public ave(eve eveVar) {
+        this.b = eveVar;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final kf9 getListViewForSimpleGlass() {
-        return this.b;
+    @Override // n7
+    public final void h() {
+        eve eveVar = this.b;
+        byte b = 0;
+        if (eveVar.a.getVisibility() != 0) {
+            eveVar.a.setVisibility(0);
+            eveVar.a.setAlpha(0.0f);
+        }
+        eveVar.r.setVisibility(8);
+        eveVar.d.f();
+        eveVar.a.animate().alpha(1.0f).setDuration(150L).setListener(null).start();
+        eveVar.s.animate().alpha(0.0f).setDuration(150L).setListener(new zue(this, b)).start();
+        this.a = false;
     }
 
-    public final void h0(int i) {
-        ly7 ly7Var = getNotificationsController().k0;
-        ly7Var.getClass();
-        String p = xx7.p(this.c, i, true);
-        ly7Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
-        hnd hndVar = new hnd();
-        hndVar.settings = new q5c();
-        f5c f5cVar = new f5c();
-        f5cVar.peer = getMessagesController().n1(this.c);
-        f5cVar.top_msg_id = i;
-        hndVar.peer = f5cVar;
-        getConnectionsManager().sendRequest(hndVar, new ag1((byte) 2));
-    }
-
-    public final void i0() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        if (this.isPaused || this.a == null) {
-            arrayList = null;
+    @Override // n7
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
+        String obj = editTextBoldCursor.getText().toString();
+        tha thaVar = this.b.e;
+        if (((dve) thaVar.h) != null) {
+            Utilities.g.a((dve) thaVar.h);
+            thaVar.h = null;
+        }
+        byte b = 0;
+        byte b2 = 1;
+        if (TextUtils.isEmpty(obj)) {
+            ((ArrayList) thaVar.e).clear();
+            ((ArrayList) thaVar.f).clear();
+            thaVar.f();
+            ((eve) thaVar.n).r.setVisibility(8);
         } else {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
+            int i = thaVar.d + 1;
+            thaVar.d = i;
+            js3 js3Var = Utilities.g;
+            dve dveVar = new dve(thaVar, obj, i, b);
+            thaVar.h = dveVar;
+            js3Var.c(dveVar, 300L);
         }
-        arrayList2.clear();
-        arrayList2.add(new zue(1, null));
-        ArrayList m = getMessagesController().m4.m(-this.c);
-        int i = 0;
-        if (m != null) {
-            int i2 = 0;
-            while (i < m.size()) {
-                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) m.get(i)).id))) {
-                    arrayList2.add(new zue(2, (TLRPC.TL_forumTopic) m.get(i)));
-                    i2 = 1;
-                }
-                i++;
+        if (this.a || TextUtils.isEmpty(obj)) {
+            if (this.a && TextUtils.isEmpty(obj)) {
+                h();
+                return;
             }
-            i = i2;
+            return;
         }
-        if (i != 0) {
-            arrayList2.add(new zue(3, null));
-            arrayList2.add(new zue(4, null));
+        if (this.b.s.getVisibility() != 0) {
+            this.b.s.setVisibility(0);
+            this.b.s.setAlpha(0.0f);
         }
-        arrayList2.add(new zue(3, null));
-        yue yueVar = this.a;
-        if (yueVar != null) {
-            yueVar.E(arrayList, arrayList2);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.c = this.arguments.getLong("dialog_id");
-        i0();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        this.b.a.animate().alpha(0.0f).setDuration(150L).setListener(new zue(this, b2)).start();
+        ((ArrayList) this.b.e.f).clear();
+        ((ArrayList) this.b.e.e).clear();
+        this.b.e.f();
+        this.b.s.animate().setListener(null).alpha(1.0f).setDuration(150L).start();
+        this.a = true;
     }
 }

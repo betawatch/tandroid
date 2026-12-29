@@ -2,13 +2,8 @@
 
 import android.media.MediaCodecInfo;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class nd3 extends v37 {
-    public final faf h;
-
-    public nd3(MediaCodecInfo mediaCodecInfo, dt4 dt4Var, faf fafVar) {
-        super(mediaCodecInfo, dt4Var, (byte) 23);
-        this.h = fafVar;
-    }
+public interface nd3 {
+    int a(MediaCodecInfo mediaCodecInfo);
 }

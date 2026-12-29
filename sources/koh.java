@@ -1,17 +1,35 @@
 // default package
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public abstract class koh {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, ww5 ww5Var) {
-        if (editorInfo != null) {
-            return Build.VERSION.SDK_INT >= 25 ? new uw5(inputConnection, ww5Var) : oy3.a(editorInfo).length == 0 ? inputConnection : new vw5(inputConnection, ww5Var);
+    public static xe4 a(long j, int i, long j2, float f, float f2, float f3, float f4, we4 we4Var) {
+        float f5 = f4 - f3;
+        float max = Math.max(f, f3);
+        float min = Math.min(f2, f4);
+        if (f5 <= 0.0f || max >= min) {
+            return null;
         }
-        i1g.h("editorInfo must be non-null");
+        float f6 = f2 - f;
+        if (min - max >= Math.min(f6, f5) / 2.0f) {
+            return new xe4(j, i, j2, max - f, min - f, f6, f5, we4Var);
+        }
         return null;
+    }
+
+    public static String b(String str, boolean z) {
+        if (str == null) {
+            return null;
+        }
+        String lowerCase = str.indexOf(58) > 0 ? str.substring(0, str.indexOf(58)).toLowerCase() : "";
+        String lowerCase2 = str.toLowerCase();
+        if (str.startsWith("@") || lowerCase.equals("tg")) {
+            return "in_app";
+        }
+        if (!lowerCase.equals("http") && !lowerCase.equals("https") && !lowerCase.equals("tonsite")) {
+            return null;
+        }
+        String str2 = lowerCase2.substring(lowerCase.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
+        return (str2.equals("telegra.ph") || str2.equals("te.legra.ph") || str2.equals("graph.org")) ? "iv" : (str2.equals("telegram.org") && lowerCase2.matches(".*telegram\\.org/(faq|privacy|blog).*")) ? "iv" : !z ? "external" : "in_app";
     }
 }

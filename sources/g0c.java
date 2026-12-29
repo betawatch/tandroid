@@ -1,50 +1,58 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class g0c extends TLObject {
-    public String country;
-    private int flags;
-    public long hash;
-    public boolean need_check;
-    public TLRPC.TL_textWithEntities text;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class g0c extends TLObject {
+    public long community_id;
+    public d1c draft;
+    public int flags;
+    public int folder_id;
+    public long id;
+    public boolean isFolder;
+    public int last_message_date;
+    public zkc notify_settings;
+    public ukc peer;
+    public boolean pinned;
+    public int pinnedNum;
+    public int pts;
+    public int read_inbox_max_id;
+    public int read_outbox_max_id;
+    public boolean spam;
+    public int top_message;
+    public int ttl_period;
+    public int unread_count;
+    public boolean unread_mark;
+    public int unread_mentions_count;
+    public int unread_poll_votes_count;
+    public int unread_reactions_count;
+    public boolean view_forum_as_messages;
 
-    public static g0c a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (g0c) TLObject.TLdeserialize("factCheck", -1197736753 != i ? null : new g0c(), inputSerializedData, i, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "factCheck";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.flags = readInt32;
-        this.need_check = TLObject.hasFlag(readInt32, 1);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            this.country = inputSerializedData.readString(z);
-            this.text = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    public static g0c TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject tL_dialog_layer149;
+        switch (i) {
+            case TLRPC.TL_dialog_layer149.constructor /* -1460809483 */:
+                tL_dialog_layer149 = new TLRPC.TL_dialog_layer149();
+                break;
+            case TLRPC.TL_dialog_layer223.constructor /* -712374074 */:
+                tL_dialog_layer149 = new TLRPC.TL_dialog_layer223();
+                break;
+            case -141948557:
+                tL_dialog_layer149 = new r0c();
+                break;
+            case q0c.constructor /* -58066957 */:
+                tL_dialog_layer149 = new q0c();
+                break;
+            case 1908216652:
+                tL_dialog_layer149 = new s0c();
+                break;
+            default:
+                tL_dialog_layer149 = null;
+                break;
         }
-        this.hash = inputSerializedData.readInt64(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1197736753);
-        int flag = TLObject.setFlag(this.flags, 1, this.need_check);
-        this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.country);
-            this.text.serializeToStream(outputSerializedData);
-        }
-        outputSerializedData.writeInt64(this.hash);
+        return (g0c) TLObject.TLdeserialize("Dialog", tL_dialog_layer149, inputSerializedData, i, z);
     }
 }

@@ -22,7 +22,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class u4 {
     public static boolean a(float[] fArr) {
@@ -50,50 +50,50 @@ public abstract class u4 {
         }
     }
 
-    public static o7c c(TelephonyManager telephonyManager, int i, int i2, int i3) {
-        o7c o7cVar = new o7c();
-        o7cVar.subscription_id = i;
+    public static fac c(TelephonyManager telephonyManager, int i, int i2, int i3) {
+        fac facVar = new fac();
+        facVar.subscription_id = i;
         if (i2 >= 0 && i2 <= 7) {
-            o7cVar.slot_index = i2;
-            o7cVar.flags |= 1;
+            facVar.slot_index = i2;
+            facVar.flags |= 1;
         }
         if (i3 >= 0) {
-            o7cVar.sim_state = i3;
-            o7cVar.flags |= 2;
+            facVar.sim_state = i3;
+            facVar.flags |= 2;
         }
         if (Build.VERSION.SDK_INT >= 24) {
             try {
                 String simOperator = telephonyManager.createForSubscriptionId(i).getSimOperator();
                 if (simOperator != null && simOperator.matches("[0-9]{5,6}")) {
-                    o7cVar.home_mcc_mnc = simOperator;
+                    facVar.home_mcc_mnc = simOperator;
                 }
             } catch (Throwable unused) {
             }
         }
-        return o7cVar;
+        return facVar;
     }
 
-    public static s23 d(Intent intent) {
+    public static t23 d(Intent intent) {
         CreateCredentialException createCredentialException = (CreateCredentialException) intent.getSerializableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_EXCEPTION", CreateCredentialException.class);
         if (createCredentialException == null) {
             return null;
         }
         String type = createCredentialException.getType();
         type.getClass();
-        return mdh.a(createCredentialException.getMessage(), type);
+        return chh.a(createCredentialException.getMessage(), type);
     }
 
-    public static z23 e(String str, Intent intent) {
+    public static a33 e(String str, Intent intent) {
         CreateCredentialResponse createCredentialResponse = (CreateCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.CREATE_CREDENTIAL_RESPONSE", CreateCredentialResponse.class);
         if (createCredentialResponse == null) {
             return null;
         }
         Bundle data = createCredentialResponse.getData();
         data.getClass();
-        return kfh.a(str, data);
+        return djh.a(str, data);
     }
 
-    public static q05 f(Intent intent) {
+    public static r05 f(Intent intent) {
         intent.getClass();
         GetCredentialException getCredentialException = (GetCredentialException) intent.getSerializableExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION", GetCredentialException.class);
         if (getCredentialException == null) {
@@ -101,10 +101,10 @@ public abstract class u4 {
         }
         String type = getCredentialException.getType();
         type.getClass();
-        return mdh.b(getCredentialException.getMessage(), type);
+        return chh.b(getCredentialException.getMessage(), type);
     }
 
-    public static t05 g(Intent intent) {
+    public static u05 g(Intent intent) {
         intent.getClass();
         GetCredentialResponse getCredentialResponse = (GetCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE", GetCredentialResponse.class);
         if (getCredentialResponse == null) {
@@ -116,7 +116,7 @@ public abstract class u4 {
         type.getClass();
         Bundle data = credential.getData();
         data.getClass();
-        return new t05(ofh.a(type, data));
+        return new u05(hjh.a(type, data));
     }
 
     public static void h(Context context, TelephonyManager telephonyManager, ArrayList arrayList, ArrayList arrayList2) {
@@ -144,7 +144,7 @@ public abstract class u4 {
                     }
                 }
             } catch (Throwable th) {
-                tg4.g(th, true);
+                ug4.g(th, true);
             }
         }
     }
@@ -236,12 +236,12 @@ public abstract class u4 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static p68 q(android.content.Context r13) {
+    public static h88 q(android.content.Context r13) {
         /*
             Method dump skipped, instructions count: 286
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: u4.q(android.content.Context):p68");
+        throw new UnsupportedOperationException("Method not decompiled: u4.q(android.content.Context):h88");
     }
 
     public static ArrayList r(Context context, int[] iArr) {
@@ -303,7 +303,7 @@ public abstract class u4 {
                 }
                 return null;
             } catch (Throwable th) {
-                tg4.g(th, true);
+                ug4.g(th, true);
                 return null;
             }
         }
@@ -327,7 +327,7 @@ public abstract class u4 {
         fg0Var.h("uGainmapGamma", gamma);
         fg0Var.g("uDisplayRatioHdr", gainmap.getDisplayRatioForFullHdr());
         fg0Var.g("uDisplayRatioSdr", gainmap.getMinDisplayRatioForHdrTransition());
-        ncg.d();
+        agg.d();
     }
 
     public static int t(Context context, int i) {

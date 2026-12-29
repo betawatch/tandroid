@@ -1,25 +1,52 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class kse extends w1 {
-    public static final Parcelable.Creator<kse> CREATOR = new v1((byte) 3);
-    public int c;
-    public boolean d;
-
-    public kse(Parcel parcel, ClassLoader classLoader) {
-        super(parcel, classLoader);
-        this.c = parcel.readInt();
-        this.d = parcel.readInt() != 0;
+public enum kse extends wue {
+    public kse() {
+        super("RCDATAEndTagName", 12);
     }
 
-    @Override // w1, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.c);
-        parcel.writeInt(this.d ? 1 : 0);
+    public static void e(gse gseVar, yl1 yl1Var) {
+        gseVar.h("</".concat(gseVar.h.toString()));
+        yl1Var.q();
+        gseVar.c = wue.c;
+    }
+
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        if (yl1Var.o()) {
+            String e = yl1Var.e();
+            gseVar.i.y(e);
+            gseVar.h.append(e);
+            return;
+        }
+        char d = yl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            if (gseVar.n()) {
+                gseVar.c = wue.a0;
+                return;
+            } else {
+                e(gseVar, yl1Var);
+                return;
+            }
+        }
+        if (d == '/') {
+            if (gseVar.n()) {
+                gseVar.c = wue.i0;
+                return;
+            } else {
+                e(gseVar, yl1Var);
+                return;
+            }
+        }
+        if (d != '>') {
+            e(gseVar, yl1Var);
+        } else if (!gseVar.n()) {
+            e(gseVar, yl1Var);
+        } else {
+            gseVar.k();
+            gseVar.c = wue.a;
+        }
     }
 }

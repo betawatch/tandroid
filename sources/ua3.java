@@ -1,69 +1,68 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ua3 extends s71 {
-    public final /* synthetic */ va3 i0;
+public final /* synthetic */ class ua3 implements ng9, re {
+    public final /* synthetic */ ya3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ua3(va3 va3Var, Context context, int i, int[] iArr, int[] iArr2) {
-        super(context, i, iArr, 1, iArr2);
-        this.i0 = va3Var;
+    public /* synthetic */ ua3(ya3 ya3Var) {
+        this.a = ya3Var;
     }
 
-    @Override // s71
-    public final int b() {
-        return yv7.s3;
+    @Override // ng9
+    public final int run() {
+        ya3 ya3Var = this.a;
+        ArrayList arrayList = ya3Var.n3;
+        int i = 0;
+        while (true) {
+            if (i >= arrayList.size()) {
+                i = -1;
+                break;
+            }
+            if (((ta3) arrayList.get(i)).a == 5) {
+                break;
+            }
+            i++;
+        }
+        if (i < 0) {
+            return -1;
+        }
+        ya3Var.k3.g1(i, nm.M(60.0f));
+        return i;
     }
 
-    @Override // s71
-    public final void c(int i, boolean z) {
+    @Override // re
+    public final void u(ze zeVar, int i) {
         int i2;
-        xa3 xa3Var = (xa3) this.i0.e;
-        if (!z) {
-            xa3Var.u1();
-            return;
-        }
-        if (i < 0 || i >= xa3Var.r3.length) {
-            return;
-        }
-        int i3 = 0;
+        int i3;
+        int i4;
+        ya3 ya3Var = this.a;
+        bb3 bb3Var = ya3Var.z3;
+        ArrayList arrayList = ya3Var.q3;
+        arrayList.clear();
+        int i5 = 0;
         while (true) {
-            wa3[] wa3VarArr = xa3Var.r3;
-            i2 = -1;
-            if (i3 >= wa3VarArr.length) {
-                i3 = -1;
-                break;
-            } else if (wa3VarArr[i3].d == i) {
-                break;
-            } else {
-                i3++;
+            xa3[] xa3VarArr = ya3Var.r3;
+            if (i5 >= xa3VarArr.length) {
+                i2 = ((e) bb3Var).currentAccount;
+                ubb.c(i2).l(0);
+                i3 = ((e) bb3Var).currentAccount;
+                ubb.c(i3).l(1);
+                i4 = ((e) bb3Var).currentAccount;
+                ubb.c(i4).l(2);
+                ya3Var.i3 = true;
+                ya3Var.L1();
+                ya3Var.M1(true);
+                return;
             }
-        }
-        int i4 = 0;
-        while (true) {
-            if (i4 < xa3Var.n3.size()) {
-                sa3 sa3Var = (sa3) xa3Var.n3.get(i4);
-                if (sa3Var != null && sa3Var.a == 2 && sa3Var.h == i3) {
-                    i2 = i4;
-                    break;
-                }
-                i4++;
-            } else {
-                break;
+            xa3 xa3Var = xa3VarArr[i5];
+            if (xa3Var.c > 0) {
+                arrayList.add(Integer.valueOf(xa3Var.d));
             }
+            i5++;
         }
-        if (i2 >= 0) {
-            xa3Var.l1(new xf(i2, (byte) 3), 0, true);
-        } else {
-            xa3Var.u1();
-        }
-    }
-
-    @Override // s71
-    public final int d() {
-        return 10;
     }
 }

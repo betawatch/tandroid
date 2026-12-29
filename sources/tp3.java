@@ -2,28 +2,28 @@
 
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class tp3 implements up3 {
-    public long a;
+public final /* synthetic */ class tp3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yp3 b;
 
-    @Override // up3
-    public final int c(int i, int i2, float[] fArr) {
-        int nativeDecodeRead;
-        long j = this.a;
-        if (j == 0) {
-            return 0;
-        }
-        nativeDecodeRead = DictationAsr.nativeDecodeRead(j, fArr, i, i2);
-        return Math.max(0, nativeDecodeRead);
+    public /* synthetic */ tp3(yp3 yp3Var, byte b) {
+        this.a = b;
+        this.b = yp3Var;
     }
 
-    @Override // java.lang.AutoCloseable
-    public final synchronized void close() {
-        long j = this.a;
-        if (j != 0) {
-            DictationAsr.nativeDecodeClose(j);
-            this.a = 0L;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yp3 yp3Var = this.b;
+        switch (b) {
+            case 0:
+                DictationAsr.e0(yp3Var);
+                break;
+            default:
+                DictationAsr.e0(yp3Var);
+                break;
         }
     }
 }

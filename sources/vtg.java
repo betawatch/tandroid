@@ -1,33 +1,46 @@
 // default package
 
-import java.io.IOException;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public abstract class vtg {
-    protected int zza;
+public final class vtg extends ssg {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    public final byte[] a() {
-        try {
-            g4h g4hVar = (g4h) this;
-            int e = g4hVar.e();
-            byte[] bArr = new byte[e];
-            gyg gygVar = new gyg(e, bArr);
-            cdh a = kch.c.a(g4hVar.getClass());
-            vrf vrfVar = gygVar.a;
-            if (vrfVar == null) {
-                vrfVar = new vrf(gygVar);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ssg
+    public final void b(vog vogVar, vog vogVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) s5h.l(j, vogVar2);
+        int size = list.size();
+        List list2 = (List) s5h.l(j, vogVar);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof osg ? new dsg(size) : new ArrayList(size);
+            s5h.d(j, vogVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof c5h) {
+                c5h c5hVar = (c5h) list2;
+                dsg dsgVar = new dsg(c5hVar.a.size() + size);
+                dsgVar.addAll(c5hVar);
+                arrayList = dsgVar;
             }
-            a.a(g4hVar, vrfVar);
-            if (e - gygVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            wte.i(ss6.o("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
+            s5h.d(j, vogVar, arrayList);
+            list2 = arrayList;
         }
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
+        }
+        if (size2 > 0) {
+            list = list2;
+        }
+        s5h.d(j, vogVar, list);
     }
-
-    public abstract int b(cdh cdhVar);
 }

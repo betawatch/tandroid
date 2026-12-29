@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum xpe extends vre {
-    public xpe() {
-        super("ScriptDataEscapedEndTagOpen", 25);
-    }
+public final class xpe {
+    public final long a;
+    public final long b;
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        if (!xl1Var.o()) {
-            fpeVar.h("</");
-            fpeVar.c = vre.O;
-            return;
-        }
-        fpeVar.d(false);
-        ape apeVar = fpeVar.i;
-        char i = xl1Var.i();
-        apeVar.getClass();
-        apeVar.y(String.valueOf(i));
-        fpeVar.h.append(xl1Var.i());
-        fpeVar.a(vre.T);
+    public xpe(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

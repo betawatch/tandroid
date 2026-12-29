@@ -1,88 +1,18 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class asg extends g4h {
-    private static final asg zzb;
-    private e5h zzd = qch.e;
+public final class asg implements s08 {
+    public static final asg a = new asg();
 
     static {
-        asg asgVar = new asg();
-        zzb = asgVar;
-        g4h.k(asg.class, asgVar);
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static trg n() {
-        return (trg) zzb.f();
-    }
-
-    public static void o(asg asgVar, ArrayList arrayList) {
-        e5h e5hVar = asgVar.zzd;
-        if (!((fug) e5hVar).a) {
-            e5hVar = e5hVar.zzd(e5hVar.size() << 1);
-            asgVar.zzd = e5hVar;
-        }
-        Charset charset = l5h.a;
-        int size = arrayList.size();
-        if (e5hVar instanceof ArrayList) {
-            ((ArrayList) e5hVar).ensureCapacity(e5hVar.size() + size);
-        } else if (e5hVar instanceof qch) {
-            qch qchVar = (qch) e5hVar;
-            int i = qchVar.c + size;
-            int length = qchVar.b.length;
-            if (i > length) {
-                if (length != 0) {
-                    while (length < i) {
-                        length = Math.max(((length * 3) / 2) + 1, 10);
-                    }
-                    qchVar.b = Arrays.copyOf(qchVar.b, length);
-                } else {
-                    qchVar.b = new Object[Math.max(i, 10)];
-                }
-            }
-        }
-        int size2 = e5hVar.size();
-        int size3 = arrayList.size();
-        for (int i2 = 0; i2 < size3; i2++) {
-            Object obj = arrayList.get(i2);
-            if (obj == null) {
-                String p = rh4.p(e5hVar.size() - size2, "Element at index ", " is null.");
-                int size4 = e5hVar.size();
-                while (true) {
-                    size4--;
-                    if (size4 < size2) {
-                        i1g.h(p);
-                        return;
-                    }
-                    e5hVar.remove(size4);
-                }
-            } else {
-                e5hVar.add(obj);
-            }
-        }
-    }
-
-    @Override // g4h
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wch(zzb, "\u0004\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzd", mrg.class});
-        }
-        if (i2 == 3) {
-            return new asg();
-        }
-        if (i2 == 4) {
-            return new trg(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

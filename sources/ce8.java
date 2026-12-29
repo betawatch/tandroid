@@ -1,13 +1,19 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ce8 extends hba {
+    public final /* synthetic */ fe8 e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class ce8 implements RequestDelegate {
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ce8(fe8 fe8Var, be8 be8Var) {
+        super(be8Var);
+        this.e = fe8Var;
+    }
+
+    @Override // hba, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.s0 = null;
     }
 }

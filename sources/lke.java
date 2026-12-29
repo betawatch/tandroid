@@ -1,34 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lke implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ple b;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ lke(ple pleVar, byte b) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lke implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mke b;
+
+    public /* synthetic */ lke(mke mkeVar, byte b) {
         this.a = b;
-        this.b = pleVar;
+        this.b = mkeVar;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        ple pleVar = this.b;
+        mke mkeVar = this.b;
         switch (b) {
             case 0:
-                pleVar.s1 = ((Float) obj).floatValue();
-                pleVar.C0.invalidate();
-                pleVar.f1();
+                mkeVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mkeVar.invalidate();
                 break;
             case 1:
-                pleVar.a2 = (ahd) obj;
-                pleVar.Z1 = true;
-                pleVar.u1(true);
-                pleVar.Y1 = false;
+                mkeVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mkeVar.invalidate();
+                break;
+            case 2:
+                mkeVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mkeVar.invalidate();
+                break;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mkeVar.s = floatValue;
+                mkeVar.x = (int) ((mkeVar.h * floatValue) + 0.0f);
+                mkeVar.invalidate();
                 break;
             default:
-                pleVar.g1((ji1) obj);
+                mkeVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mkeVar.y = mkeVar.r + ((int) Math.ceil((mkeVar.n - r0) * r4));
+                mkeVar.invalidate();
                 break;
         }
     }

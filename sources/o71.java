@@ -1,16 +1,13 @@
 // default package
 
-import java.io.File;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class o71 {
-    public final File a;
-    public int b = -1;
-    public int c = 2;
-    public boolean d;
+public final class o71 {
+    public final long a;
+    public int b;
 
-    public o71(File file) {
-        this.a = file;
+    public o71(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 }

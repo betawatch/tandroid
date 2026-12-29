@@ -1,40 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class oxd extends TLMethod {
-    public int hash;
+    public g8c peer;
+    public String suggestion;
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        had hadVar;
-        if (i == -1626924713) {
-            hadVar = new had();
-        } else if (i != 1989032621) {
-            hadVar = null;
-        } else {
-            gad gadVar = new gad();
-            gadVar.reactions = new ArrayList<>();
-            hadVar = gadVar;
-        }
-        return (fad) TLObject.TLdeserialize("messages.AvailableReactions", hadVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getAvailableReactions";
+        return "help.dismissSuggestion";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(417243308);
-        outputSerializedData.writeInt32(this.hash);
+        outputSerializedData.writeInt32(-183649631);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeString(this.suggestion);
     }
 }

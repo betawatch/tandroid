@@ -1,23 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class wo6 implements d46 {
-    public static final wo6 a = new wo6();
-    public static final cv8 b = new cv8("kotlin.Long", bv8.e);
+import android.view.View;
 
-    @Override // d46
-    public final void b(d50 d50Var, Object obj) {
-        d50Var.e(((Number) obj).longValue());
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wo6 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ zo6 b;
+
+    public /* synthetic */ wo6(zo6 zo6Var) {
+        this.b = zo6Var;
     }
 
-    @Override // d46
-    public final Object c(iii iiiVar) {
-        return Long.valueOf(iiiVar.f());
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        zo6 zo6Var = this.b;
+        switch (b) {
+            case 0:
+                zo6Var.a();
+                break;
+            default:
+                zo6Var.a();
+                break;
+        }
     }
 
-    @Override // d46
-    public final uga d() {
-        return b;
+    public /* synthetic */ wo6(zo6 zo6Var, be3 be3Var) {
+        this.b = zo6Var;
     }
 }

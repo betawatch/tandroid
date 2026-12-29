@@ -1,59 +1,67 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class dj8 implements rg8 {
-    public final /* synthetic */ PhotoViewer a;
+public final /* synthetic */ class dj8 implements re, ok, sg9, k8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kj8 b;
 
-    public /* synthetic */ dj8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public /* synthetic */ dj8(kj8 kj8Var, byte b) {
+        this.a = b;
+        this.b = kj8Var;
     }
 
-    public final void a() {
-        zfb zfbVar;
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.s7 == null) {
-            return;
-        }
-        ecf ecfVar = photoViewer.o7;
-        boolean z = false;
-        boolean z2 = (ecfVar == null || (zfbVar = ecfVar.b) == null || zfbVar.f == null) ? false : true;
-        if (z2 && ecfVar.d) {
-            z = true;
-        }
-        photoViewer.s0.Q(yv7.J1, z2);
-        photoViewer.t7.a(z, true);
-        photoViewer.s7.setSubtext(ki6.M0(z ? 2131743035 : 2131743036, null));
-    }
-
-    public final void b(boolean z) {
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.Z0.isClickable() != z2) {
-            photoViewer.Z0.setClickable(z2);
-            photoViewer.Z0.setVisibility(0);
-            photoViewer.Z0.clearAnimation();
-            photoViewer.Z0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(h63.f).setDuration(150L).withEndAction(new dc8((Object) photoViewer, z2, (byte) 1));
+    @Override // ok
+    public final void C(int i, int i2, boolean z) {
+        byte b = this.a;
+        kj8 kj8Var = this.b;
+        switch (b) {
+            case 1:
+                kj8Var.r0(i, z);
+                break;
+            default:
+                kj8Var.r0(i, z);
+                break;
         }
     }
 
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        ccf ccfVar = photoViewer.J2;
-        if (ccfVar == null) {
-            return;
+    @Override // sg9
+    public final boolean f(int i, View view) {
+        kj8 kj8Var = this.b;
+        if (kj8Var.c0) {
+            kj8Var.n0(view, kj8Var.N.e.get(i));
+            return true;
         }
-        ccfVar.o0((long) (ccfVar.U() * photoViewer.G8));
-        photoViewer.J2.f0();
-        photoViewer.c8.setProgress(photoViewer.G8);
-        photoViewer.n();
-        hh8 hh8Var = new hh8(this, (byte) 8);
-        photoViewer.L2 = hh8Var;
-        nm.i3(hh8Var, 860L);
+        if (!(view instanceof ei8)) {
+            return false;
+        }
+        gi9 gi9Var = kj8Var.Z;
+        boolean z = !((ei8) view).d();
+        kj8Var.b0 = z;
+        gi9Var.d(i, view, z);
+        return false;
+    }
+
+    @Override // k8
+    public final void n(KeyEvent keyEvent) {
+        kj8 kj8Var;
+        m8 m8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (kj8Var = this.b).q0) != null && m8Var.isShowing()) {
+            kj8Var.q0.d(true);
+        }
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        kj8 kj8Var = this.b;
+        jj8 jj8Var = kj8Var.x0;
+        if (jj8Var != null) {
+            jj8Var.b();
+        } else {
+            kj8Var.k0();
+        }
     }
 }

@@ -1,75 +1,25 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.webkit.WebView;
-import org.telegram.ui.m;
+import java.util.TimerTask;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class hb8 extends WebView {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ Object b;
+public final class hb8 extends TimerTask {
+    public final /* synthetic */ ib8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hb8(m mVar, Context context) {
-        super(context);
-        this.b = mVar;
+    public hb8(ib8 ib8Var) {
+        this.a = ib8Var;
     }
 
-    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                nm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        ib8 ib8Var = this.a;
+        if (ib8Var.w == null) {
+            return;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                nm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.webkit.WebView, android.widget.AbsoluteLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((ViewGroup) ((m) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hb8(Activity activity, Activity activity2) {
-        super(activity);
-        this.b = activity2;
+        double currentTimeMillis = System.currentTimeMillis();
+        ib8Var.H = (int) (ib8Var.H - (currentTimeMillis - ib8Var.J));
+        ib8Var.J = currentTimeMillis;
+        nm.h3(new kv7(this, (byte) 21));
     }
 }

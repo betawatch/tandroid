@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class n11 {
     public final String a;
-    public final int b;
-    public final int c;
-    public final byte[] d;
-    public final int e;
+    public int b;
+    public int c;
+    public d11 d;
+    public d11 e;
+    public int f;
+    public long g;
+    public boolean h;
+    public byte[] i;
+    public int j;
 
-    public n11(String str, int i, int i2, byte[] bArr, int i3) {
+    public n11(String str, int i, int i2) {
         this.a = str;
         this.b = i;
         this.c = i2;
-        this.d = bArr;
-        this.e = i3;
     }
 }

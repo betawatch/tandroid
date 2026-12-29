@@ -1,81 +1,165 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class lb7 extends dhe {
-    public final /* synthetic */ qb7 w0;
+public final class lb7 implements ule {
+    public final TextPaint a = new TextPaint();
+    public final TextPaint b = new TextPaint();
+    public final TextPaint c = new TextPaint();
+    public final via d = new via();
+    public final /* synthetic */ i78 e;
 
-    public lb7(qb7 qb7Var) {
-        this.w0 = qb7Var;
-        this.g0 = qb7Var.g0.J;
+    public lb7(i78 i78Var) {
+        this.e = i78Var;
+        for (int i : nu8.G(3)) {
+            this.d.i(i).c.a(-16777216);
+        }
+        this.a.setTextSize(nm.M(Math.max(16, apa.S0) - 2));
+        this.b.setTextSize(nm.M(Math.max(16, apa.S0) - 2));
+        this.c.setTextSize(nm.M(15.0f));
+        this.c.setTypeface(nm.o());
     }
 
-    @Override // ohe
-    public final void H(int i, int i2, xa7 xa7Var) {
-        pv1 pv1Var;
-        xa7 xa7Var2;
-        qb7 qb7Var = this.w0;
-        lb7 lb7Var = qb7Var.e;
-        int i3 = lb7Var.v - lb7Var.u;
-        wb7 wb7Var = qb7Var.g0;
-        if (i3 > gj7.w1(wb7Var.x).r4.d2.f()) {
-            qb7Var.f();
-            return;
-        }
-        bb7 bb7Var = wb7Var.d;
-        bb7Var.e = lb7Var.u;
-        bb7Var.f = lb7Var.v;
-        xa7 a = qb7Var.a(xa7Var);
-        if (a != null && ((pv1Var = wb7Var.d.d) == null || pv1Var.m || (xa7Var2 = pv1Var.a) == null || xa7Var2.j1() != a.j1())) {
-            wb7Var.d.d = pv1.b(i, i2, a);
-        }
-        wb7Var.b();
-        wb7Var.a(true);
-    }
-
-    @Override // ohe
+    @Override // ule
     public final boolean a() {
-        xa7 a;
-        TLRPC.Message message;
-        qb7 qb7Var = this.w0;
-        if (qb7Var.a == 0 && (a = qb7Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
-            return false;
-        }
-        bb7 bb7Var = qb7Var.g0.d;
-        return bb7Var == null || !bb7Var.s;
+        return this.e.G0;
     }
 
-    @Override // ohe
-    public final boolean d() {
-        xa7 a;
-        TLRPC.Message message;
-        qb7 qb7Var = this.w0;
-        int i = qb7Var.a;
-        if (i != 0 || qb7Var.g0.d.i) {
-            return false;
-        }
-        return i != 0 || (a = qb7Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || jt9.c(qb7Var.a(null));
+    @Override // ule
+    public final ColorFilter b() {
+        return yle.p3;
     }
 
-    @Override // ohe
-    public final wie p() {
-        return this.g0;
-    }
-
-    @Override // dhe, ohe
-    public final void v() {
-        super.v();
-        ov ovVar = this.w0.f;
-        if (ovVar != null) {
-            ovVar.invalidate();
+    @Override // ule
+    public final Paint c(String str) {
+        str.getClass();
+        switch (str) {
+            case "paintChatActionText2":
+                return this.b;
+            case "paintChatBotButton":
+                return this.c;
+            case "paintChatActionText":
+                return this.a;
+            default:
+                return yle.W0(str);
         }
     }
 
-    @Override // ohe
-    public final boolean y(xa7 xa7Var) {
-        qb7 qb7Var = this.w0;
-        return qb7Var.a == 0 && !qb7Var.g0.d.i && w();
+    @Override // ule
+    public final via d() {
+        return this.d;
+    }
+
+    @Override // ule
+    public final boolean e() {
+        return apa.B0;
+    }
+
+    @Override // ule
+    public final int f(int i) {
+        return h(i);
+    }
+
+    @Override // ule
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // ule
+    public final Drawable getDrawable(String str) {
+        i78 i78Var = this.e;
+        lb7 lb7Var = i78Var.I0;
+        if (str.equals("drawableMsgIn")) {
+            db7 db7Var = i78Var.J0;
+            if (db7Var != null) {
+                return db7Var;
+            }
+            db7 db7Var2 = new db7(0, false, false, lb7Var);
+            i78Var.J0 = db7Var2;
+            return db7Var2;
+        }
+        if (str.equals("drawableMsgInSelected")) {
+            db7 db7Var3 = i78Var.K0;
+            if (db7Var3 != null) {
+                return db7Var3;
+            }
+            db7 db7Var4 = new db7(0, false, true, lb7Var);
+            i78Var.K0 = db7Var4;
+            return db7Var4;
+        }
+        if (str.equals("drawableMsgOut")) {
+            db7 db7Var5 = i78Var.L0;
+            if (db7Var5 != null) {
+                return db7Var5;
+            }
+            db7 db7Var6 = new db7(0, true, false, lb7Var);
+            i78Var.L0 = db7Var6;
+            return db7Var6;
+        }
+        if (str.equals("drawableMsgOutSelected")) {
+            db7 db7Var7 = i78Var.M0;
+            if (db7Var7 != null) {
+                return db7Var7;
+            }
+            db7 db7Var8 = new db7(0, true, true, lb7Var);
+            i78Var.M0 = db7Var8;
+            return db7Var8;
+        }
+        if (str.equals("drawableMsgInMedia")) {
+            db7 db7Var9 = i78Var.N0;
+            if (db7Var9 == null) {
+                db7Var9 = new db7(1, false, false, lb7Var);
+                i78Var.N0 = db7Var9;
+            }
+            db7Var9.invalidateSelf();
+            return i78Var.N0;
+        }
+        if (str.equals("drawableMsgInMediaSelected")) {
+            db7 db7Var10 = i78Var.O0;
+            if (db7Var10 != null) {
+                return db7Var10;
+            }
+            db7 db7Var11 = new db7(1, false, true, lb7Var);
+            i78Var.O0 = db7Var11;
+            return db7Var11;
+        }
+        if (str.equals("drawableMsgOutMedia")) {
+            db7 db7Var12 = i78Var.P0;
+            if (db7Var12 != null) {
+                return db7Var12;
+            }
+            db7 db7Var13 = new db7(1, true, false, lb7Var);
+            i78Var.P0 = db7Var13;
+            return db7Var13;
+        }
+        if (!str.equals("drawableMsgOutMediaSelected")) {
+            return yle.R0(str);
+        }
+        db7 db7Var14 = i78Var.Q0;
+        if (db7Var14 != null) {
+            return db7Var14;
+        }
+        db7 db7Var15 = new db7(1, true, true, lb7Var);
+        i78Var.Q0 = db7Var15;
+        return db7Var15;
+    }
+
+    @Override // ule
+    public final int h(int i) {
+        return this.e.H0.get(i, yle.v0(null, i, false));
+    }
+
+    @Override // ule
+    public final int j(int i) {
+        return h(i);
+    }
+
+    @Override // ule
+    public final void i(int i, int i2) {
     }
 }

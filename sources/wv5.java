@@ -1,21 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wv5 implements xv5 {
-    public final ev7 a;
-
-    public wv5(ev7 ev7Var) {
-        this.a = ev7Var;
-    }
-
-    @Override // xv5
-    public final ev7 b() {
-        return this.a;
-    }
-
-    @Override // xv5
-    public final boolean isActive() {
-        return false;
+public final class wv5 {
+    public final gj9 a(int i) {
+        if (i == 2) {
+            return rp7.h;
+        }
+        if (i == 1) {
+            return rp7.n;
+        }
+        yr4 yr4Var = fv5.b;
+        return gj9.e;
     }
 }

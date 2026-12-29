@@ -1,67 +1,74 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
+import android.util.SparseIntArray;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ar1 implements View.OnClickListener {
-    public final /* synthetic */ ec7 a;
-    public final /* synthetic */ kf9 b;
-    public final /* synthetic */ LinearLayout c;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ yv1 f;
+public final class ar1 implements yif {
+    public final /* synthetic */ AtomicBoolean a;
+    public final /* synthetic */ LinearLayout b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ HorizontalScrollView d;
+    public final /* synthetic */ SparseIntArray e;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout f;
+    public final /* synthetic */ int[] g;
 
-    public ar1(yv1 yv1Var, ec7 ec7Var, kf9 kf9Var, LinearLayout linearLayout, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.f = yv1Var;
-        this.a = ec7Var;
-        this.b = kf9Var;
-        this.c = linearLayout;
-        this.d = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.e = iArr;
+    public ar1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.a = atomicBoolean;
+        this.b = linearLayout;
+        this.c = i;
+        this.d = horizontalScrollView;
+        this.e = sparseIntArray;
+        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.g = iArr;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ec7 ec7Var = this.a;
-        ArrayList arrayList = ec7Var.b;
-        ArrayList arrayList2 = ec7Var.c;
-        yv1 yv1Var = this.f;
-        if (yv1Var.p9 == null || arrayList2.isEmpty()) {
+    @Override // yif
+    public final void a(int i) {
+        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
+    }
+
+    @Override // yif
+    public final void b(float f, int i, int i2) {
+        HorizontalScrollView horizontalScrollView;
+        if (this.a.get()) {
             return;
         }
-        if (arrayList2.size() == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject != null) {
-                Bundle bundle = new Bundle();
-                if (tLObject instanceof qzc) {
-                    bundle.putLong("user_id", ((qzc) tLObject).id);
-                } else if (tLObject instanceof tub) {
-                    bundle.putLong("chat_id", ((tub) tLObject).id);
-                }
-                yv1Var.presentFragment(new ProfileActivity(bundle, null));
-                yv1Var.T5(true);
-                return;
+        float f2 = -1.0f;
+        float f3 = -1.0f;
+        int i3 = 0;
+        while (true) {
+            LinearLayout linearLayout = this.b;
+            int childCount = linearLayout.getChildCount();
+            horizontalScrollView = this.d;
+            if (i3 >= childCount) {
+                break;
             }
-            return;
+            xd9 xd9Var = (xd9) linearLayout.getChildAt(i3);
+            xd9Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
+            if (i3 == i) {
+                f2 = xd9Var.getX() - ((horizontalScrollView.getWidth() - xd9Var.getWidth()) / 2.0f);
+            }
+            if (i3 == i + 1) {
+                f3 = xd9Var.getX() - ((horizontalScrollView.getWidth() - xd9Var.getWidth()) / 2.0f);
+            }
+            i3++;
         }
-        if (fna.Y0 > 0 && yv1Var.q1.getKeyboardHeight() < nm.M(20.0f)) {
-            n41 t = new u41(h31.a(yv1Var.getParentActivity()), yv1Var.Na).t(nm.X2(ki6.M0(2131748127, null)), null);
-            yv1Var.G1 = t;
-            t.j = 4000;
-            t.j();
-            fna.Q(fna.Y0 - 1);
+        if (f2 != -1.0f && f3 != -1.0f) {
+            horizontalScrollView.setScrollX((int) sh4.z(f3, f2, f, f2));
         }
-        kf9 kf9Var = this.b;
-        kf9Var.requestLayout();
-        this.c.requestLayout();
-        kf9Var.getAdapter().f();
-        this.d.getSwipeBack().e(this.e[0]);
+        SparseIntArray sparseIntArray = this.e;
+        this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
+    }
+
+    @Override // yif
+    public final void c(int i) {
+        if (i == 0) {
+            this.a.set(false);
+        }
     }
 }

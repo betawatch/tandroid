@@ -1,295 +1,413 @@
 // default package
 
-import android.os.AsyncTask;
-import java.net.URLEncoder;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.webrtc.MediaStreamTrack;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.LinearInterpolator;
+import android.view.animation.PathInterpolator;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class tvf extends AsyncTask {
-    public final /* synthetic */ byte a;
-    public String b;
-    public final String[] c;
-    public final /* synthetic */ awf d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class tvf {
+    public final w22 a;
+    public final ViewGroup b;
+    public final View c;
+    public final btf d;
+    public final wrf e;
+    public final TL_wallet.walletTransaction f;
+    public final Runnable g;
+    public final rvf h;
+    public final btf i;
+    public final ivf j = new ivf();
+    public final PathInterpolator k = new PathInterpolator(0.3f, 0.0f, 0.8f, 0.15f);
+    public final float l;
+    public final AnimatorSet m;
+    public final RectF n;
+    public final RectF o;
+    public r0f p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public final long t;
+    public final qvf u;
 
-    public tvf(awf awfVar, String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = awfVar;
-                this.c = new String[4];
-                this.b = str;
-                break;
-            case 2:
-                this.d = awfVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-            case 3:
-                this.d = awfVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-            case 4:
-                this.d = awfVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-            default:
-                this.d = awfVar;
-                this.c = new String[2];
-                this.b = str;
-                break;
-        }
-    }
+    /* JADX WARN: Type inference failed for: r1v3, types: [qvf] */
+    public tvf(ViewGroup viewGroup, View view, btf btfVar, wrf wrfVar, TL_wallet.walletTransaction wallettransaction, Runnable runnable, w22 w22Var) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        this.m = animatorSet;
+        this.o = new RectF();
+        this.t = SystemClock.uptimeMillis();
+        final byte b = 0;
+        this.u = new Runnable(this) { // from class: qvf
+            public final /* synthetic */ tvf b;
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        byte b = this.a;
-        awf awfVar = this.d;
-        String[] strArr = this.c;
-        switch (b) {
-            case 0:
-                Locale locale = Locale.US;
-                String str = "http://www.aparat.com/video/video/embed/vt/frame/showvideo/yes/videohash/" + this.b;
-                awfVar.getClass();
-                String c = awf.c(this, str, null, true);
-                if (!isCancelled()) {
-                    try {
-                        Matcher matcher = awf.v0.matcher(c);
-                        if (matcher.find()) {
-                            JSONArray b2 = twh.b(matcher.group(1));
-                            for (int i = 0; i < b2.length(); i++) {
-                                JSONArray jSONArray = b2.getJSONArray(i);
-                                if (jSONArray.length() != 0) {
-                                    JSONObject jSONObject = jSONArray.getJSONObject(0);
-                                    if (jSONObject.has("file")) {
-                                        strArr[0] = jSONObject.getString("file");
-                                        strArr[1] = "other";
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                r0f r0fVar;
+                TL_wallet.walletTransaction wallettransaction2;
+                byte b2 = b;
+                tvf tvfVar = this.b;
+                switch (b2) {
+                    case 0:
+                        btf btfVar2 = tvfVar.d;
+                        ViewGroup viewGroup2 = tvfVar.b;
+                        AnimatorSet animatorSet2 = tvfVar.m;
+                        btf btfVar3 = tvfVar.i;
+                        RectF rectF = tvfVar.o;
+                        RectF rectF2 = tvfVar.n;
+                        if (!tvfVar.s && !tvfVar.r) {
+                            tvfVar.e();
+                            tvfVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            wrf wrfVar2 = tvfVar.e;
+                            TL_wallet.walletTransaction wallettransaction3 = tvfVar.f;
+                            l8f l8fVar = wrfVar2.C0[0];
+                            r0f r0fVar2 = null;
+                            if (l8fVar != null) {
+                                int i = 0;
+                                while (true) {
+                                    if (i < l8fVar.getChildCount()) {
+                                        View childAt = l8fVar.getChildAt(i);
+                                        if ((childAt instanceof r0f) && (wallettransaction2 = (r0fVar = (r0f) childAt).c0) != null && p0f.j(wallettransaction2, wallettransaction3)) {
+                                            r0fVar2 = r0fVar;
+                                        } else {
+                                            i++;
+                                        }
                                     }
                                 }
                             }
-                        }
-                    } catch (Exception e) {
-                        tg4.g(e, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                Locale locale2 = Locale.US;
-                String str2 = "https://coub.com/api/v2/coubs/" + this.b + ".json";
-                awfVar.getClass();
-                String c2 = awf.c(this, str2, null, true);
-                if (!isCancelled()) {
-                    try {
-                        JSONObject jSONObject2 = twh.c(c2).getJSONObject("file_versions").getJSONObject("mobile");
-                        String string = jSONObject2.getString(MediaStreamTrack.VIDEO_TRACK_KIND);
-                        String string2 = jSONObject2.getJSONArray(MediaStreamTrack.AUDIO_TRACK_KIND).getString(0);
-                        if (string != null && string2 != null) {
-                            strArr[0] = string;
-                            strArr[1] = "other";
-                            strArr[2] = string2;
-                            strArr[3] = "other";
-                        }
-                    } catch (Exception e2) {
-                        tg4.g(e2, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                String str3 = this.b;
-                awfVar.getClass();
-                String c3 = awf.c(this, str3, null, false);
-                if (!isCancelled()) {
-                    try {
-                        Matcher matcher2 = awf.w0.matcher(c3);
-                        if (matcher2.find()) {
-                            strArr[0] = twh.c(matcher2.group(1)).getJSONArray("quality_options").getJSONObject(0).getString("source");
-                            strArr[1] = "other";
-                        }
-                    } catch (Exception e3) {
-                        tg4.g(e3, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                HashMap hashMap = new HashMap();
-                hashMap.put("Client-ID", "jzkbprff40iqj646a697cyrvl0zt2m6");
-                int indexOf = this.b.indexOf(38);
-                if (indexOf > 0) {
-                    this.b = this.b.substring(0, indexOf);
-                }
-                Locale locale3 = Locale.US;
-                String str4 = "https://api.twitch.tv/kraken/streams/" + this.b + "?stream_type=all";
-                awfVar.getClass();
-                String c4 = awf.c(this, str4, hashMap, false);
-                if (!isCancelled()) {
-                    try {
-                        twh.c(c4).getJSONObject("stream");
-                        JSONObject c5 = twh.c(awf.c(this, "https://api.twitch.tv/api/channels/" + this.b + "/access_token", hashMap, false));
-                        String encode = URLEncoder.encode(c5.getString("sig"), "UTF-8");
-                        String encode2 = URLEncoder.encode(c5.getString("token"), "UTF-8");
-                        URLEncoder.encode("https://youtube.googleapis.com/v/" + this.b, "UTF-8");
-                        String str5 = "allow_source=true&allow_audio_only=true&allow_spectre=true&player=twitchweb&segment_preference=4&p=" + ((int) (Math.random() * 1.0E7d)) + "&sig=" + encode + "&token=" + encode2;
-                        strArr[0] = "https://usher.ttvnw.net/api/channel/hls/" + this.b + ".m3u8?" + str5;
-                        strArr[1] = "hls";
-                    } catch (Exception e4) {
-                        tg4.g(e4, true);
-                    }
-                    if (!isCancelled()) {
-                        break;
-                    }
-                }
-                break;
-            default:
-                Locale locale4 = Locale.US;
-                String str6 = "https://player.vimeo.com/video/" + this.b + "/config";
-                awfVar.getClass();
-                String c6 = awf.c(this, str6, null, true);
-                if (!isCancelled()) {
-                    try {
-                        JSONObject jSONObject3 = twh.c(c6).getJSONObject("request").getJSONObject("files");
-                        if (jSONObject3.has("hls")) {
-                            JSONObject jSONObject4 = jSONObject3.getJSONObject("hls");
-                            try {
-                                strArr[0] = jSONObject4.getString("url");
-                            } catch (Exception unused) {
-                                strArr[0] = jSONObject4.getJSONObject("cdns").getJSONObject(jSONObject4.getString("default_cdn")).getString("url");
+                            if (r0fVar2 != null && r0fVar2.getWidth() > 0) {
+                                r0f r0fVar3 = tvfVar.p;
+                                if (r0fVar3 != r0fVar2) {
+                                    if (r0fVar3 != null) {
+                                        r0fVar3.f(false);
+                                    }
+                                    tvfVar.p = r0fVar2;
+                                    r0fVar2.f(true);
+                                }
+                                btf pendingDiamond = tvfVar.p.getPendingDiamond();
+                                if (tvfVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !tvfVar.p.isLayoutRequested()) {
+                                    rectF.set(tvfVar.d(pendingDiamond));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
+                                        tvfVar.r = true;
+                                        btfVar3.c(btfVar2);
+                                        btfVar3.setAlpha(1.0f);
+                                        btfVar2.setAlpha(0.0f);
+                                        tvfVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    }
+                                }
                             }
-                            strArr[1] = "hls";
-                        } else if (jSONObject3.has("progressive")) {
-                            strArr[1] = "other";
-                            strArr[0] = jSONObject3.getJSONArray("progressive").getJSONObject(0).getString("url");
+                            if (SystemClock.uptimeMillis() - tvfVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
+                                tvfVar.h.postOnAnimation(tvfVar.u);
+                                break;
+                            } else {
+                                tvfVar.r = true;
+                                btfVar3.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
+                            }
                         }
-                    } catch (Exception e5) {
-                        tg4.g(e5, true);
-                    }
-                    if (!isCancelled()) {
                         break;
+                    default:
+                        tvfVar.q = true;
+                        break;
+                }
+            }
+        };
+        this.a = w22Var;
+        this.b = viewGroup;
+        this.c = view;
+        this.d = btfVar;
+        this.l = btfVar.getAlpha();
+        this.e = wrfVar;
+        this.f = wallettransaction;
+        this.g = runnable;
+        RectF a = a(btfVar, viewGroup);
+        this.n = a;
+        rvf rvfVar = new rvf(this, viewGroup.getContext());
+        this.h = rvfVar;
+        rvfVar.setClipChildren(false);
+        rvfVar.setClipToPadding(false);
+        final byte b2 = 1;
+        rvfVar.setClickable(true);
+        btf btfVar2 = new btf(60, viewGroup.getContext(), true);
+        this.i = btfVar2;
+        btfVar2.setContinuousRotation(540.0f);
+        btfVar2.c(btfVar);
+        btfVar2.setAlpha(0.0f);
+        rvfVar.addView(btfVar2, euh.e(60, 60, 51));
+        viewGroup.addView(rvfVar, new ViewGroup.LayoutParams(-1, -1));
+        c(a.centerX(), a.centerY(), a.width());
+        btfVar2.l(new Runnable(this) { // from class: qvf
+            public final /* synthetic */ tvf b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                r0f r0fVar;
+                TL_wallet.walletTransaction wallettransaction2;
+                byte b22 = b2;
+                tvf tvfVar = this.b;
+                switch (b22) {
+                    case 0:
+                        btf btfVar22 = tvfVar.d;
+                        ViewGroup viewGroup2 = tvfVar.b;
+                        AnimatorSet animatorSet2 = tvfVar.m;
+                        btf btfVar3 = tvfVar.i;
+                        RectF rectF = tvfVar.o;
+                        RectF rectF2 = tvfVar.n;
+                        if (!tvfVar.s && !tvfVar.r) {
+                            tvfVar.e();
+                            tvfVar.c(rectF2.centerX(), rectF2.centerY(), rectF2.width());
+                            wrf wrfVar2 = tvfVar.e;
+                            TL_wallet.walletTransaction wallettransaction3 = tvfVar.f;
+                            l8f l8fVar = wrfVar2.C0[0];
+                            r0f r0fVar2 = null;
+                            if (l8fVar != null) {
+                                int i = 0;
+                                while (true) {
+                                    if (i < l8fVar.getChildCount()) {
+                                        View childAt = l8fVar.getChildAt(i);
+                                        if ((childAt instanceof r0f) && (wallettransaction2 = (r0fVar = (r0f) childAt).c0) != null && p0f.j(wallettransaction2, wallettransaction3)) {
+                                            r0fVar2 = r0fVar;
+                                        } else {
+                                            i++;
+                                        }
+                                    }
+                                }
+                            }
+                            if (r0fVar2 != null && r0fVar2.getWidth() > 0) {
+                                r0f r0fVar3 = tvfVar.p;
+                                if (r0fVar3 != r0fVar2) {
+                                    if (r0fVar3 != null) {
+                                        r0fVar3.f(false);
+                                    }
+                                    tvfVar.p = r0fVar2;
+                                    r0fVar2.f(true);
+                                }
+                                btf pendingDiamond = tvfVar.p.getPendingDiamond();
+                                if (tvfVar.q && pendingDiamond != null && pendingDiamond.getWidth() > 0 && !tvfVar.p.isLayoutRequested()) {
+                                    rectF.set(tvfVar.d(pendingDiamond));
+                                    if (rectF.centerY() > 0.0f && rectF.centerY() < viewGroup2.getHeight()) {
+                                        tvfVar.r = true;
+                                        btfVar3.c(btfVar22);
+                                        btfVar3.setAlpha(1.0f);
+                                        btfVar22.setAlpha(0.0f);
+                                        tvfVar.j.b(rectF2.centerX(), rectF2.centerY());
+                                        animatorSet2.start();
+                                        break;
+                                    }
+                                }
+                            }
+                            if (SystemClock.uptimeMillis() - tvfVar.t <= 450 && viewGroup2.isAttachedToWindow()) {
+                                tvfVar.h.postOnAnimation(tvfVar.u);
+                                break;
+                            } else {
+                                tvfVar.r = true;
+                                btfVar3.setAlpha(0.0f);
+                                animatorSet2.setDuration(180L);
+                                animatorSet2.start();
+                                break;
+                            }
+                        }
+                        break;
+                    default:
+                        tvfVar.q = true;
+                        break;
+                }
+            }
+        });
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.setDuration(600L);
+        ofFloat.setInterpolator(new LinearInterpolator());
+        ofFloat.addUpdateListener(new mtf(this, (byte) 5));
+        animatorSet.playTogether(ofFloat);
+        animatorSet.addListener(new svf(this, w22Var, btfVar));
+        wrfVar.h1();
+        wrfVar.q1(false);
+        xa xaVar = wrfVar.a;
+        if (xaVar != null) {
+            xaVar.I0();
+            wrfVar.a.i3.g1(0, 0);
+            l8f l8fVar = wrfVar.C0[0];
+            if (l8fVar != null) {
+                f8f f8fVar = l8fVar.j3;
+                l8fVar.I0();
+                f8fVar.O(false);
+                for (int i = 0; i < f8fVar.H.size(); i++) {
+                    v6f G = f8fVar.G(i);
+                    if (G != null) {
+                        Object obj = G.H;
+                        if (obj instanceof TL_wallet.walletTransaction) {
+                            TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) obj;
+                            int i2 = p0f.b;
+                            if ((wallettransaction2 instanceof o0f ? ((o0f) wallettransaction2).a : wallettransaction2) == wallettransaction || c.D0((TL_wallet.walletTransaction) obj, wallettransaction)) {
+                                l8fVar.i3.g1(i, 0);
+                                break;
+                            }
+                        } else {
+                            continue;
+                        }
                     }
                 }
-                break;
+            }
         }
-        return strArr[0];
+        this.h.post(this.u);
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        byte b = this.a;
-        String[] strArr = this.c;
-        awf awfVar = this.d;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                if (str == null) {
-                    if (!isCancelled()) {
-                        awfVar.h();
-                        break;
-                    }
-                } else {
-                    awfVar.x = true;
-                    awfVar.y = str;
-                    awfVar.H = strArr[1];
-                    if (awfVar.s) {
-                        awfVar.i();
-                    }
-                    awfVar.j(false, true);
-                    awfVar.j0.d(true, true);
-                    break;
-                }
+    public static RectF a(View view, ViewGroup viewGroup) {
+        RectF rectF = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
+        while (view != viewGroup) {
+            view.getMatrix().mapRect(rectF);
+            rectF.offset(view.getLeft(), view.getTop());
+            Object parent = view.getParent();
+            if (!(parent instanceof View)) {
                 break;
-            case 1:
-                String str2 = (String) obj;
-                if (str2 == null) {
-                    if (!isCancelled()) {
-                        awfVar.h();
-                        break;
+            }
+            view = (View) parent;
+            rectF.offset(-view.getScrollX(), -view.getScrollY());
+        }
+        return rectF;
+    }
+
+    public static void f(View view, View view2, ViewGroup viewGroup, RectF rectF) {
+        if (!view.isAttachedToWindow() || view.getWidth() <= 0 || view.getHeight() <= 0) {
+            return;
+        }
+        RectF rectF2 = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
+        while (view != viewGroup) {
+            view.getMatrix().mapRect(rectF2);
+            if (view == view2) {
+                rectF2.offset(0.0f, -view2.getTranslationY());
+            }
+            rectF2.offset(view.getLeft(), view.getTop());
+            Object parent = view.getParent();
+            if (!(parent instanceof View)) {
+                return;
+            }
+            view = (View) parent;
+            rectF2.offset(-view.getScrollX(), -view.getScrollY());
+        }
+        rectF.set(rectF2);
+    }
+
+    public final void b() {
+        TL_wallet.walletTransaction wallettransaction;
+        if (this.s) {
+            return;
+        }
+        this.s = true;
+        qvf qvfVar = this.u;
+        rvf rvfVar = this.h;
+        rvfVar.removeCallbacks(qvfVar);
+        btf btfVar = this.i;
+        btfVar.l(null);
+        r0f r0fVar = this.p;
+        if (r0fVar != null && (wallettransaction = r0fVar.c0) != null && p0f.j(wallettransaction, this.f)) {
+            btf pendingDiamond = this.p.getPendingDiamond();
+            if (pendingDiamond != null) {
+                pendingDiamond.c(btfVar);
+            }
+            this.p.f(false);
+            RectF rectF = this.o;
+            if (!rectF.isEmpty()) {
+                float centerY = (((rectF.centerY() - (Math.min(this.n.centerY(), rectF.centerY()) - nm.M(150.0f))) * 2.0f) / 0.6f) / nm.p;
+                r0f r0fVar2 = this.p;
+                r0fVar2.d();
+                sza szaVar = new sza(new pp4(0.0f));
+                r0fVar2.P = szaVar;
+                tza tzaVar = new tza(0.0f);
+                tzaVar.a(0.65f);
+                tzaVar.b(200.0f);
+                szaVar.m = tzaVar;
+                r0fVar2.P.f(0.001f);
+                r0fVar2.P.a = Math.max(20.0f, Math.min(36.0f, centerY * 0.04f));
+                r0fVar2.P.b(new j30(r0fVar2, (byte) 18));
+                r0fVar2.P.h();
+            }
+        }
+        btfVar.setPaused(true);
+        rvfVar.removeView(btfVar);
+        rvfVar.setClickable(false);
+        this.d.setAlpha(this.l);
+        w22 w22Var = this.a;
+        ViewGroup viewGroup = this.b;
+        if (w22Var == null) {
+            this.c.setTranslationY(0.0f);
+        } else {
+            w22Var.V0(1.0f);
+            if (this.j.d()) {
+                wrf wrfVar = this.e;
+                if (wrfVar.getParentLayout() != null) {
+                    ViewGroup view = wrfVar.getParentLayout().getView();
+                    if (view.isAttachedToWindow()) {
+                        viewGroup.getLocationOnScreen(new int[2]);
+                        view.getLocationOnScreen(new int[2]);
+                        viewGroup.removeView(rvfVar);
+                        rvfVar.setTranslationX(r6[0] - r4[0]);
+                        rvfVar.setTranslationY(r6[1] - r4[1]);
+                        view.addView(rvfVar, new ViewGroup.LayoutParams(-1, -1));
+                        viewGroup = view;
                     }
-                } else {
-                    awfVar.x = true;
-                    awfVar.y = str2;
-                    awfVar.H = strArr[1];
-                    awfVar.I = strArr[2];
-                    awfVar.J = strArr[3];
-                    if (awfVar.s) {
-                        awfVar.i();
-                    }
-                    awfVar.j(false, true);
-                    awfVar.j0.d(true, true);
-                    break;
                 }
-                break;
-            case 2:
-                String str3 = (String) obj;
-                if (str3 == null) {
-                    if (!isCancelled()) {
-                        awfVar.h();
-                        break;
-                    }
-                } else {
-                    awfVar.x = true;
-                    awfVar.y = str3;
-                    awfVar.H = strArr[1];
-                    if (awfVar.s) {
-                        awfVar.i();
-                    }
-                    awfVar.j(false, true);
-                    awfVar.j0.d(true, true);
-                    break;
-                }
-                break;
-            case 3:
-                String str4 = (String) obj;
-                if (str4 == null) {
-                    if (!isCancelled()) {
-                        awfVar.h();
-                        break;
-                    }
-                } else {
-                    awfVar.x = true;
-                    awfVar.y = str4;
-                    awfVar.H = strArr[1];
-                    if (awfVar.s) {
-                        awfVar.i();
-                    }
-                    awfVar.j(false, true);
-                    awfVar.j0.d(true, true);
-                    break;
-                }
-                break;
-            default:
-                String str5 = (String) obj;
-                if (str5 == null) {
-                    if (!isCancelled()) {
-                        awfVar.h();
-                        break;
-                    }
-                } else {
-                    awfVar.x = true;
-                    awfVar.y = str5;
-                    awfVar.H = strArr[1];
-                    if (awfVar.s) {
-                        awfVar.i();
-                    }
-                    awfVar.j(false, true);
-                    awfVar.j0.d(true, true);
-                    break;
-                }
-                break;
+            }
+        }
+        this.g.run();
+        nm.i3(new lkf(this, viewGroup, (byte) 29), 650L);
+    }
+
+    public final void c(float f, float f2, float f3) {
+        float M = nm.M(60.0f);
+        rvf rvfVar = this.h;
+        float f4 = M / 2.0f;
+        btf btfVar = this.i;
+        btfVar.setTranslationX((f - rvfVar.getLeft()) - f4);
+        btfVar.setTranslationY((f2 - rvfVar.getTop()) - f4);
+        float f5 = f3 / M;
+        btfVar.setScaleX(f5);
+        btfVar.setScaleY(f5);
+    }
+
+    public final RectF d(btf btfVar) {
+        w22 w22Var = this.a;
+        ViewGroup viewGroup = this.b;
+        if (w22Var == null) {
+            return a(btfVar, viewGroup);
+        }
+        ViewGroup viewGroup2 = (ViewGroup) btfVar.getRootView();
+        RectF a = a(btfVar, viewGroup2);
+        int[] iArr = new int[2];
+        viewGroup2.getLocationOnScreen(iArr);
+        a.offset(iArr[0], iArr[1]);
+        viewGroup.getLocationOnScreen(iArr);
+        a.offset(-iArr[0], -iArr[1]);
+        return a;
+    }
+
+    public final void e() {
+        RectF rectF = this.n;
+        ViewGroup viewGroup = this.b;
+        w22 w22Var = this.a;
+        btf btfVar = this.d;
+        if (w22Var == null) {
+            f(btfVar, this.c, viewGroup, rectF);
+        } else if (btfVar.isAttachedToWindow() && btfVar.getRootView() == viewGroup.getRootView()) {
+            rectF.set(a(btfVar, viewGroup));
+            rectF.offset(0.0f, -w22Var.H1);
         }
     }
 }

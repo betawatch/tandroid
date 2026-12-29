@@ -1,37 +1,16 @@
 // default package
 
-import android.util.Log;
+import android.util.Base64;
+import java.security.SecureRandom;
 
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class y9g extends p8g {
-    public final /* synthetic */ byte i;
+public abstract class y9g {
+    public static final SecureRandom a = new SecureRandom();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ y9g(y7g y7gVar, String str, Object obj, byte b) {
-        super(y7gVar, str, obj);
-        this.i = b;
-    }
-
-    @Override // p8g
-    public final /* synthetic */ Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (qji.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (qji.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
-        }
+    public static String a() {
+        byte[] bArr = new byte[16];
+        a.nextBytes(bArr);
+        return Base64.encodeToString(bArr, 11);
     }
 }

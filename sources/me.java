@@ -19,9 +19,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class me extends LinearLayout implements tie {
+public final class me extends LinearLayout implements rle {
     public boolean a;
     public Paint b;
     public final Rect c;
@@ -53,8 +53,8 @@ public final class me extends LinearLayout implements tie {
         ((View) getParent()).getLocationOnScreen(this.d);
         float scaleX = getScaleX();
         float scaleY = getScaleY();
-        float z = rh4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + r2[0]);
-        float z2 = rh4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + r2[1]);
+        float z = sh4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + r2[0]);
+        float z2 = sh4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + r2[1]);
         if (z == this.f && z2 == this.h && scaleX == this.n && scaleY == this.r) {
             return false;
         }
@@ -180,7 +180,7 @@ public final class me extends LinearLayout implements tie {
         int i3;
         int measuredHeight;
         int i4;
-        ib6 ib6Var;
+        mb6 mb6Var;
         ViewGroup viewGroup;
         ze zeVar = this.w;
         byte b = zeVar.j0;
@@ -199,7 +199,7 @@ public final class me extends LinearLayout implements tie {
         }
         int paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
         int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        int g = vs8.g(48.0f, paddingLeft, TLObject.FLAG_30);
+        int g = nu8.g(48.0f, paddingLeft, TLObject.FLAG_30);
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30);
         ViewGroup viewGroup2 = zeVar.x0;
         if (viewGroup2 != null) {
@@ -212,7 +212,7 @@ public final class me extends LinearLayout implements tie {
                 }
                 View childAt = viewGroup.getChildAt(i6);
                 if (childAt instanceof TextView) {
-                    ((TextView) childAt).setMaxWidth(nm.M(vs8.E(24.0f, paddingLeft, 2)));
+                    ((TextView) childAt).setMaxWidth(nm.M(nu8.E(24.0f, paddingLeft, 2)));
                 }
                 i6++;
             }
@@ -222,9 +222,9 @@ public final class me extends LinearLayout implements tie {
         } else {
             i3 = paddingTop;
         }
-        vxa vxaVar = zeVar.f;
-        if (vxaVar != null) {
-            vxaVar.measure(g, i2);
+        qza qzaVar = zeVar.f;
+        if (qzaVar != null) {
+            qzaVar.measure(g, i2);
         }
         FrameLayout frameLayout = zeVar.s;
         if (frameLayout != null) {
@@ -238,9 +238,9 @@ public final class me extends LinearLayout implements tie {
             LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) zeVar.h.getLayoutParams();
             i3 -= (zeVar.h.getMeasuredHeight() + layoutParams3.bottomMargin) + layoutParams3.topMargin;
         }
-        sa9 sa9Var = zeVar.o0;
-        if (sa9Var != null) {
-            sa9Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(zeVar.e0), TLObject.FLAG_30));
+        lc9 lc9Var = zeVar.o0;
+        if (lc9Var != null) {
+            lc9Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(zeVar.e0), TLObject.FLAG_30));
             i3 -= zeVar.o0.getMeasuredHeight();
         }
         View view = zeVar.Z;
@@ -283,18 +283,18 @@ public final class me extends LinearLayout implements tie {
                 measuredHeight = zeVar.r.getMeasuredHeight() + layoutParams5.bottomMargin;
                 i4 = layoutParams5.topMargin;
             } else {
-                ry3 ry3Var = zeVar.n;
-                if (ry3Var != null) {
-                    ry3Var.measure(g, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
+                sy3 sy3Var = zeVar.n;
+                if (sy3Var != null) {
+                    sy3Var.measure(g, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
                     if (zeVar.n.getVisibility() != 8) {
                         LinearLayout.LayoutParams layoutParams6 = (LinearLayout.LayoutParams) zeVar.n.getLayoutParams();
                         measuredHeight = zeVar.n.getMeasuredHeight() + layoutParams6.bottomMargin;
                         i4 = layoutParams6.topMargin;
                     }
                 }
-                ib6Var = zeVar.y0;
-                if (ib6Var != null) {
-                    ib6Var.measure(g, View.MeasureSpec.makeMeasureSpec(nm.M(4.0f), TLObject.FLAG_30));
+                mb6Var = zeVar.y0;
+                if (mb6Var != null) {
+                    mb6Var.measure(g, View.MeasureSpec.makeMeasureSpec(nm.M(4.0f), TLObject.FLAG_30));
                     LinearLayout.LayoutParams layoutParams7 = (LinearLayout.LayoutParams) zeVar.y0.getLayoutParams();
                     int measuredHeight2 = i3 - ((zeVar.y0.getMeasuredHeight() + layoutParams7.bottomMargin) + layoutParams7.topMargin);
                     zeVar.z0.measure(g, View.MeasureSpec.makeMeasureSpec(measuredHeight2, TLObject.FLAG_31));
@@ -303,8 +303,8 @@ public final class me extends LinearLayout implements tie {
                 }
             }
             i3 -= measuredHeight + i4;
-            ib6Var = zeVar.y0;
-            if (ib6Var != null) {
+            mb6Var = zeVar.y0;
+            if (mb6Var != null) {
             }
         }
         setMeasuredDimension(size, (getPaddingBottom() + (getPaddingTop() + (paddingTop - i3))) - (zeVar.a0 ? nm.M(8.0f) : 0));
@@ -333,7 +333,7 @@ public final class me extends LinearLayout implements tie {
         super.requestLayout();
     }
 
-    @Override // tie
+    @Override // rle
     public final void updateColors() {
         int f;
         int f2;
@@ -349,7 +349,7 @@ public final class me extends LinearLayout implements tie {
                 }
                 FrameLayout frameLayout = zeVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    aje.B1(zeVar.V0, zeVar.r.getBackground());
+                    yle.B1(zeVar.V0, zeVar.r.getBackground());
                 }
                 in0 in0Var = zeVar.H0;
                 if (in0Var != null) {
@@ -360,40 +360,40 @@ public final class me extends LinearLayout implements tie {
                     meVar.invalidate();
                 }
             }
-            ib6 ib6Var = zeVar.y0;
-            if (ib6Var != null) {
-                ib6Var.setProgressColor(zeVar.f(aje.z5));
-                zeVar.y0.setBackColor(zeVar.f(aje.A5));
+            mb6 mb6Var = zeVar.y0;
+            if (mb6Var != null) {
+                mb6Var.setProgressColor(zeVar.f(yle.z5));
+                zeVar.y0.setBackColor(zeVar.f(yle.A5));
                 zeVar.y0.invalidate();
             }
-            if (zeVar.w != null && (f = zeVar.f(aje.u5)) != zeVar.e1) {
+            if (zeVar.w != null && (f = zeVar.f(yle.u5)) != zeVar.e1) {
                 zeVar.e1 = f;
                 nm.z3(zeVar.w, f);
             }
             if (zeVar.h1) {
                 return;
             }
-            vxa vxaVar = zeVar.f;
-            if (vxaVar != null && vxaVar.getCurrentTextColor() == zeVar.f1) {
-                vxa vxaVar2 = zeVar.f;
-                int f3 = zeVar.f(aje.d5);
+            qza qzaVar = zeVar.f;
+            if (qzaVar != null && qzaVar.getCurrentTextColor() == zeVar.f1) {
+                qza qzaVar2 = zeVar.f;
+                int f3 = zeVar.f(yle.d5);
                 zeVar.f1 = f3;
-                vxaVar2.setTextColor(f3);
+                qzaVar2.setTextColor(f3);
             }
-            ry3 ry3Var = zeVar.n;
-            if (ry3Var == null || ry3Var.getCurrentTextColor() != zeVar.g1) {
+            sy3 sy3Var = zeVar.n;
+            if (sy3Var == null || sy3Var.getCurrentTextColor() != zeVar.g1) {
                 return;
             }
-            ry3 ry3Var2 = zeVar.n;
-            int f4 = zeVar.f(zeVar.a0 ? aje.s6 : aje.d5);
+            sy3 sy3Var2 = zeVar.n;
+            int f4 = zeVar.f(zeVar.a0 ? yle.s6 : yle.d5);
             zeVar.g1 = f4;
-            ry3Var2.setTextColor(f4);
+            sy3Var2.setTextColor(f4);
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
     }
 }

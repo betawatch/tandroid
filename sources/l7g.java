@@ -1,37 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class l7g extends c4 {
-    public static final Parcelable.Creator<l7g> CREATOR = new sbg(16);
-    public final String a;
+public final class l7g extends d7g {
+    public final WeakReference c;
 
-    public l7g(String str) {
-        this.a = str;
+    public l7g(n7g n7gVar) {
+        super((byte) 1);
+        this.c = new WeakReference(n7gVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // d7g
+    public final void U(g9g g9gVar) {
+        n7g n7gVar = (n7g) this.c.get();
+        if (n7gVar == null) {
+            return;
         }
-        if (obj instanceof l7g) {
-            return gf1.d(this.a, ((l7g) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 2, this.a);
-        wwh.s(parcel, r);
+        j7g j7gVar = new j7g(this, n7gVar, n7gVar, g9gVar);
+        o7g o7gVar = n7gVar.a.e;
+        o7gVar.sendMessage(o7gVar.obtainMessage(1, j7gVar));
     }
 }

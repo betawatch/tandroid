@@ -1,190 +1,153 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
+import android.graphics.Color;
+import android.graphics.RecordingCanvas;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.RuntimeShader;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class i65 extends s55 {
-    public j65 H;
-    public j65 I;
-    public j65 J;
-    public z65 K;
-    public int L;
-    public short M;
-    public int N;
-    public short O;
-    public final RectF P;
-    public final u65 f;
-    public final d65 h;
-    public final tmh n;
-    public final tmh r;
-    public tmh s;
-    public boolean w = true;
-    public boolean x = true;
-    public int y = 1;
+public final class i65 extends iqh {
+    public final RenderNode a = aw1.s();
+    public final RuntimeShader b = ed.d();
+    public int c = -1;
+    public int d = -1;
+    public int e;
+    public RenderEffect[] f;
+    public float[] g;
+    public float[] h;
+    public final /* synthetic */ j65 i;
 
-    public i65(u65 u65Var) {
-        j65 j65Var = j65.b;
-        this.H = j65Var;
-        this.I = j65Var;
-        this.J = j65Var;
-        this.M = (short) 255;
-        this.O = (short) 255;
-        this.P = new RectF();
-        this.f = u65Var;
-        this.h = u65Var instanceof d65 ? (d65) u65Var : null;
-        char c = u65Var instanceof b75 ? (char) 2 : (char) 1;
-        int i = Build.VERSION.SDK_INT;
-        if (c == 2) {
-            tmh f65Var = i >= 29 ? new f65(this) : new e65(this, false);
-            this.n = f65Var;
-            this.r = f65Var;
-        } else if (i >= 33) {
-            this.n = new h65(this);
-            this.r = new f65(this);
-        } else if (i >= 31) {
-            this.n = new g65(this);
-            this.r = new f65(this);
+    public i65(j65 j65Var) {
+        this.i = j65Var;
+    }
+
+    @Override // iqh
+    public final void a(Rect rect, RectF rectF) {
+        float f;
+        float f2;
+        int i;
+        e65 e65Var;
+        int i2;
+        float f3;
+        float f4;
+        int i3;
+        int a;
+        int a2;
+        int f5;
+        int f6;
+        j65 j65Var = this.i;
+        e65 e65Var2 = j65Var.h;
+        int i4 = (e65Var2 == null || !e65Var2.h() || e65Var2.e() <= 0) ? 0 : 1;
+        if (i4 != 0) {
+            int e = e65Var2.e();
+            float f7 = i4 * e;
+            f = j65.k(rectF.left, e65Var2.f(), e) - f7;
+            f2 = j65.k(rectF.top, e65Var2.a(), e) - f7;
+            i = e;
         } else {
-            this.n = new e65(this, true);
-            this.r = new e65(this, false);
+            f = rectF.left;
+            f2 = rectF.top;
+            i = 1;
         }
-        g(this.b);
-    }
-
-    public static float k(float f, int i, int i2) {
-        return (((float) Math.floor((f - r3) / r4)) * i2) + i;
-    }
-
-    @Override // s55
-    public final void a() {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty()) {
-            this.s.b();
-            return;
-        }
-        RectF rectF = this.P;
-        rectF.set(bounds);
-        rectF.offset(this.d, this.e);
-        this.s.a(bounds, rectF);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x002a, code lost:
-    
-        if ((r0 instanceof e65) != false) goto L10;
-     */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds.isEmpty() || this.c <= 0) {
-            return;
-        }
-        canvas.save();
-        canvas.clipRect(bounds);
-        canvas.translate(bounds.left, bounds.top);
-        if (!canvas.isHardwareAccelerated()) {
-            tmh tmhVar = this.s;
-            tmhVar.getClass();
-        }
-        this.s.c(canvas);
-        canvas.restore();
-    }
-
-    @Override // s55
-    public final boolean e() {
-        return this.s.d();
-    }
-
-    @Override // s55
-    public final void f(int i) {
-        this.s.e(i / 255.0f);
-        invalidateSelf();
-    }
-
-    @Override // s55
-    public final void g(t65 t65Var) {
-        boolean z = t65Var.a;
-        tmh tmhVar = this.r;
-        tmh tmhVar2 = z ? this.n : tmhVar;
-        tmh tmhVar3 = this.s;
-        if (tmhVar3 != tmhVar2) {
-            if (tmhVar3 != null) {
-                tmhVar3.b();
-            }
-            this.s = tmhVar2;
-            tmhVar2.e(this.c / 255.0f);
-            if (this.s == tmhVar) {
-                this.x = true;
+        int i5 = i4;
+        float f8 = f2;
+        float f9 = f - rectF.left;
+        float f10 = f8 - rectF.top;
+        float f11 = i;
+        int ceil = ((int) Math.ceil((rectF.right - f) / f11)) + i5;
+        int ceil2 = ((int) Math.ceil((rectF.bottom - f8) / f11)) + i5;
+        if (!j65Var.w && this.c == rect.width() && this.d == rect.height() && this.e == i) {
+            e65Var = e65Var2;
+            f4 = f8;
+            i2 = ceil;
+            f3 = f11;
+            i3 = ceil2;
+        } else {
+            int i6 = j65Var.y;
+            float height = (i6 == 1 || i6 == 4) ? rect.height() : rect.width();
+            RuntimeShader runtimeShader = this.b;
+            k65 k65Var = j65Var.H;
+            k65Var.getClass();
+            e65Var = e65Var2;
+            i2 = ceil;
+            f3 = f11;
+            f4 = f8;
+            i3 = ceil2;
+            runtimeShader.setInputShader("alphaMask", j65Var.l(k65Var, height, 0.0f, -1, i));
+            RuntimeShader runtimeShader2 = this.b;
+            k65 k65Var2 = j65Var.I;
+            k65Var2.getClass();
+            runtimeShader2.setInputShader("overlay", j65Var.l(k65Var2, height, 0.0f, j65Var.L, i));
+            this.b.setFloatUniform("background_color_premultiplied", Color.red(j65Var.L) / 255.0f, Color.green(j65Var.L) / 255.0f, Color.blue(j65Var.L) / 255.0f, 1.0f);
+            this.c = rect.width();
+            this.d = rect.height();
+            this.e = i;
+            int i7 = i * i;
+            RenderEffect[] renderEffectArr = this.f;
+            if (renderEffectArr == null || renderEffectArr.length != i7) {
+                this.f = new RenderEffect[i7];
+                this.g = new float[i7];
+                this.h = new float[i7];
             } else {
-                this.w = true;
+                Arrays.fill(renderEffectArr, (Object) null);
             }
-            invalidateSelf();
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // s55
-    public final boolean j() {
-        this.s.getClass();
-        return !(r0 instanceof e65);
-    }
-
-    public final LinearGradient l(j65 j65Var, float f, float f2, int i, int i2) {
-        int i3 = j65Var == null ? -1 : j65Var.a;
-        float f3 = 0.0f;
-        float f4 = f - 0.0f;
-        float max = Math.max(0.0f, f4 - f2);
-        if (i3 != -1) {
-            max = Math.min(i3, max);
+        int i8 = (((i5 == 0 || (a2 = (a = e65Var.a()) % i) == 0) ? 0 : (((a ^ i) >> 31) | 1) > 0 ? a2 : a2 + i) * i) + ((i5 == 0 || (f6 = (f5 = e65Var.f()) % i) == 0) ? 0 : (((f5 ^ i) >> 31) | 1) > 0 ? f6 : f6 + i);
+        float f12 = f9 / f3;
+        float f13 = f10 / f3;
+        RenderEffect renderEffect = this.f[i8];
+        if (renderEffect == null || this.g[i8] != f12 || this.h[i8] != f13) {
+            this.b.setFloatUniform("shader_offset", f12, f13);
+            renderEffect = RenderEffect.createRuntimeShaderEffect(this.b, "content");
+            this.f[i8] = renderEffect;
+            this.g[i8] = f12;
+            this.h[i8] = f13;
         }
-        float f5 = 1.0f / i2;
-        int i4 = this.y;
-        boolean z = i4 == 1 || i4 == 2;
-        if (z) {
-            f3 = -0.0f;
+        this.a.setPosition(0, 0, i2, i3);
+        this.a.setPivotX(0.0f);
+        this.a.setPivotY(0.0f);
+        this.a.setScaleX(f3);
+        this.a.setScaleY(f3);
+        this.a.setTranslationX(f9);
+        this.a.setTranslationY(f10);
+        RecordingCanvas beginRecording = this.a.beginRecording();
+        if (i5 != 0) {
+            j65Var.h.d(f, f4, i, beginRecording, rectF);
         } else {
-            f4 = 0.0f;
+            beginRecording.save();
+            beginRecording.translate(-rectF.left, -rectF.top);
+            j65Var.f.n(rectF.left, rectF.top, rectF.right, rectF.bottom, beginRecording);
+            beginRecording.restore();
         }
-        float f6 = (f4 + f3) * f5;
-        float max2 = (Math.max(max * f5, 0.001f) * (z ? -1.0f : 1.0f)) + f6;
-        int[] iArr = new int[8];
-        z85.a(z85.i, i, iArr);
-        int i5 = this.y;
-        return (i5 == 1 || i5 == 4) ? new LinearGradient(0.0f, max2, 0.0f, f6, iArr, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(max2, 0.0f, f6, 0.0f, iArr, (float[]) null, Shader.TileMode.CLAMP);
+        this.a.endRecording();
+        this.a.setRenderEffect(renderEffect);
+        j65Var.w = false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.w = true;
-        this.x = true;
+    @Override // iqh
+    public final void b() {
+        this.a.discardDisplayList();
+        this.c = -1;
     }
 
-    @Override // s55
-    public final void updateColors() {
-        z65 z65Var = this.K;
-        if (z65Var != null) {
-            this.L = aje.q1(this.M / 255.0f, z65Var.b);
-            this.N = aje.q1(this.O / 255.0f, this.K.b);
-        }
-        this.w = true;
-        this.x = true;
+    @Override // iqh
+    public final void c(Canvas canvas) {
+        canvas.drawRenderNode(this.a);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // iqh
+    public final boolean d() {
+        return this.a.hasDisplayList();
+    }
+
+    @Override // iqh
+    public final void e(float f) {
+        this.a.setAlpha(f);
     }
 }

@@ -3,34 +3,28 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class jgd extends TLObject {
-    public ArrayList<tub> chats;
-    public TL_stars.StarGift gift;
-    public ArrayList<qzc> users;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class jgd extends igd {
+    public ArrayList<uoc> tags = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.uniqueStarGift";
+        return "messages.savedReactionTags";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.chats = Vector.deserialize(inputSerializedData, new wbe((byte) 13), z);
-        this.users = Vector.deserialize(inputSerializedData, new wbe((byte) 6), z);
+        this.tags = Vector.deserialize(inputSerializedData, new bgd((byte) 1), z);
+        this.hash = inputSerializedData.readInt64(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1097619176);
-        this.gift.serializeToStream(outputSerializedData);
-        Vector.serialize(outputSerializedData, this.chats);
-        Vector.serialize(outputSerializedData, this.users);
+        outputSerializedData.writeInt32(844731658);
+        Vector.serialize(outputSerializedData, this.tags);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

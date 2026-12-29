@@ -1,15 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class kkh {
-    public static void a(cb4 cb4Var, oh9 oh9Var, String str, String str2) {
-        cb4Var.a.d(oh9Var);
-        if (str != null) {
-            cb4Var.g = str;
-        }
-        if (str2 != null) {
-            cb4Var.n = str2;
-        }
+public final class kkh extends IOException {
+    public kkh(Exception exc) {
+        super("Error in decoding CborValue from bytes", exc);
     }
 }

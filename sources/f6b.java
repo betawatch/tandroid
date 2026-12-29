@@ -1,45 +1,39 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class f6b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ dz0[] c;
+    public final /* synthetic */ h7b b;
+    public final /* synthetic */ aid c;
 
-    public /* synthetic */ f6b(dz0[] dz0VarArr, EditTextBoldCursor editTextBoldCursor) {
-        this.a = (byte) 0;
-        this.c = dz0VarArr;
-        this.b = editTextBoldCursor;
+    public /* synthetic */ f6b(h7b h7bVar, aid aidVar, byte b) {
+        this.a = b;
+        this.b = h7bVar;
+        this.c = aidVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        dz0[] dz0VarArr = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        aid aidVar = this.c;
+        h7b h7bVar = this.b;
         switch (b) {
             case 0:
-                dz0VarArr[0].s0(true);
-                editTextBoldCursor.requestFocus();
-                nm.h3(new k(editTextBoldCursor, (byte) 6));
+                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
                 break;
             case 1:
-                nm.x1(editTextBoldCursor);
-                dz0VarArr[0].dismiss();
+                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
+                break;
+            case 2:
+                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
+                break;
+            case 3:
+                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
                 break;
             default:
-                nm.x1(editTextBoldCursor);
-                dz0VarArr[0].dismiss();
+                mk7.w1(h7bVar.a).d4(aidVar.updates, false);
                 break;
         }
-    }
-
-    public /* synthetic */ f6b(EditTextBoldCursor editTextBoldCursor, dz0[] dz0VarArr, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
-        this.c = dz0VarArr;
     }
 }

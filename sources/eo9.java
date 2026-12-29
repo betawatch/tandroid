@@ -1,74 +1,51 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class eo9 {
+    public static final eo9 a;
+    public static final eo9 b;
+    public static final eo9 c;
+    public static final eo9 d;
+    public static final eo9 e;
+    public static final eo9 f;
+    public static final /* synthetic */ eo9[] h;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class eo9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xo9 b;
-    public final /* synthetic */ nm0 c;
+    /* JADX INFO: Fake field, exist only in values array */
+    eo9 EF0;
 
-    public /* synthetic */ eo9(xo9 xo9Var, nm0 nm0Var, byte b) {
-        this.a = b;
-        this.b = xo9Var;
-        this.c = nm0Var;
+    static {
+        eo9 eo9Var = new eo9("OTHER", 0);
+        eo9 eo9Var2 = new eo9("ORIENTATION", 1);
+        eo9 eo9Var3 = new eo9("BYTE_SEGMENTS", 2);
+        a = eo9Var3;
+        eo9 eo9Var4 = new eo9("ERROR_CORRECTION_LEVEL", 3);
+        b = eo9Var4;
+        eo9 eo9Var5 = new eo9("ERRORS_CORRECTED", 4);
+        c = eo9Var5;
+        eo9 eo9Var6 = new eo9("ERASURES_CORRECTED", 5);
+        eo9 eo9Var7 = new eo9("ISSUE_NUMBER", 6);
+        eo9 eo9Var8 = new eo9("SUGGESTED_PRICE", 7);
+        eo9 eo9Var9 = new eo9("POSSIBLE_COUNTRY", 8);
+        eo9 eo9Var10 = new eo9("UPC_EAN_EXTENSION", 9);
+        eo9 eo9Var11 = new eo9("PDF417_EXTRA_METADATA", 10);
+        eo9 eo9Var12 = new eo9("READER_INIT", 11);
+        eo9 eo9Var13 = new eo9("STRUCTURED_APPEND_SEQUENCE", 12);
+        d = eo9Var13;
+        eo9 eo9Var14 = new eo9("STRUCTURED_APPEND_PARITY", 13);
+        e = eo9Var14;
+        eo9 eo9Var15 = new eo9("SYMBOLOGY_IDENTIFIER", 14);
+        f = eo9Var15;
+        h = new eo9[]{eo9Var, eo9Var2, eo9Var3, eo9Var4, eo9Var5, eo9Var6, eo9Var7, eo9Var8, eo9Var9, eo9Var10, eo9Var11, eo9Var12, eo9Var13, eo9Var14, eo9Var15};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nm0 nm0Var = this.c;
-        xo9 xo9Var = this.b;
-        switch (b) {
-            case 0:
-                View L1 = xo9Var.T.L1(nm0Var);
-                boolean z = L1 instanceof dr9;
-                mq9 mq9Var = xo9Var.T;
-                if (!z) {
-                    mq9Var.j3.O(false);
-                    break;
-                } else {
-                    ((dr9) L1).g(nm0Var, mq9Var.getMapDelegate());
-                    break;
-                }
-            case 1:
-                mq9 mq9Var2 = xo9Var.T;
-                ArrayList arrayList = mq9.D4;
-                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
-                pageblockpullquote.caption = new TL_iv.textEmpty();
-                mq9Var2.g5(this.c, pageblockpullquote, 0, 0, false, false);
-                break;
-            case 2:
-                xo9Var.T.h5(nm0Var, new TL_iv.pageBlockPreformatted());
-                break;
-            case 3:
-                xo9Var.T.h5(nm0Var, new TL_iv.pageBlockFooter());
-                break;
-            case 4:
-                xo9Var.T.h5(nm0Var, new TL_iv.pageBlockParagraph());
-                break;
-            case 5:
-                mq9 mq9Var3 = xo9Var.T;
-                ArrayList arrayList2 = mq9.D4;
-                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
-                pageblockblockquote.caption = new TL_iv.textEmpty();
-                mq9Var3.g5(this.c, pageblockblockquote, 0, 0, false, false);
-                break;
-            case 6:
-                xo9Var.T.i5(nm0Var, 0);
-                break;
-            case 7:
-                xo9Var.T.i5(nm0Var, 1);
-                break;
-            case 8:
-                xo9Var.T.i5(nm0Var, 2);
-                break;
-            default:
-                xo9Var.T.i5(nm0Var, 3);
-                break;
-        }
+    public static eo9 valueOf(String str) {
+        return (eo9) Enum.valueOf(eo9.class, str);
+    }
+
+    public static eo9[] values() {
+        return (eo9[]) h.clone();
     }
 }

@@ -1,192 +1,251 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class oua implements ny5 {
-    public final oq7 a = new oq7();
-    public final yu9 b = new yu9((byte) 7);
-    public final f98 c = new f98((Object) new nua(2, null), (byte) 19);
+public final class oua extends dh0 {
+    public int i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public int m;
+    public byte[] n;
+    public int o;
+    public int p;
+    public byte[] q;
 
-    public oua(String str) {
-    }
-
-    @Override // ny5
-    public final Object a(na3 na3Var) {
-        return new Integer(((AtomicInteger) this.b.b).incrementAndGet());
-    }
-
-    @Override // ny5
-    public final Object b(uy2 uy2Var) {
-        return new Integer(((AtomicInteger) this.b.b).get());
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x005a, code lost:
-    
-        if (r8 != r5) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x005c, code lost:
-    
-        return r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x004e, code lost:
-    
-        if (r8 != r5) goto L20;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x003f  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
-    /* JADX WARN: Type inference failed for: r6v0, types: [oua] */
-    /* JADX WARN: Type inference failed for: r6v1 */
-    /* JADX WARN: Type inference failed for: r6v6, types: [oq7] */
-    @Override // ny5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(ww4 ww4Var, uy2 uy2Var) {
-        lua luaVar;
-        int i;
-        Object obj;
-        Object obj2;
-        try {
-            if (uy2Var instanceof lua) {
-                luaVar = (lua) uy2Var;
-                int i2 = luaVar.e;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    luaVar.e = i2 - TLObject.FLAG_31;
-                    Object obj3 = luaVar.c;
-                    i = luaVar.e;
-                    qz2 qz2Var = qz2.a;
-                    if (i != 0) {
-                        gwh.b(obj3);
-                        luaVar.a = ww4Var;
-                        oq7 oq7Var = this.a;
-                        luaVar.b = oq7Var;
-                        luaVar.e = 1;
-                        Object d = oq7Var.d(luaVar);
-                        obj = oq7Var;
-                    } else {
-                        if (i != 1) {
-                            if (i != 2) {
-                                vce.b("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            Object obj4 = (mq7) luaVar.a;
-                            gwh.b(obj3);
-                            obj2 = obj4;
-                            return obj3;
-                        }
-                        Object obj5 = luaVar.b;
-                        ww4Var = (ww4) luaVar.a;
-                        gwh.b(obj3);
-                        obj = obj5;
-                    }
-                    luaVar.a = obj;
-                    luaVar.b = null;
-                    luaVar.e = 2;
-                    obj3 = ww4Var.invoke(luaVar);
-                    obj2 = obj;
-                }
+    @Override // dh0
+    public final void b() {
+        if (isActive()) {
+            int i = this.b.b << 1;
+            this.i = i;
+            int i2 = ((((((int) ((100000 * r0.a) / 1000000)) * i) / 2) / i) * i) << 1;
+            if (this.n.length != i2) {
+                this.n = new byte[i2];
+                this.q = new byte[i2];
             }
-            if (i != 0) {
-            }
-            luaVar.a = obj;
-            luaVar.b = null;
-            luaVar.e = 2;
-            obj3 = ww4Var.invoke(luaVar);
-            obj2 = obj;
-        } finally {
-            ((oq7) this).f(null);
         }
-        luaVar = new lua(this, uy2Var);
-        Object obj32 = luaVar.c;
-        i = luaVar.e;
-        qz2 qz2Var2 = qz2.a;
+        this.k = false;
+        this.l = 0L;
+        this.m = 0;
+        this.o = 0;
+        this.p = 0;
     }
 
-    @Override // ny5
-    public final er4 d() {
-        return this.c;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0054  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
-    @Override // ny5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(kx4 kx4Var, uy2 uy2Var) {
-        mua muaVar;
-        int i;
-        oq7 oq7Var;
-        boolean z;
-        Throwable th;
-        if (uy2Var instanceof mua) {
-            muaVar = (mua) uy2Var;
-            int i2 = muaVar.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                muaVar.e = i2 - TLObject.FLAG_31;
-                Object obj = muaVar.c;
-                i = muaVar.e;
-                if (i != 0) {
-                    gwh.b(obj);
-                    oq7 oq7Var2 = this.a;
-                    boolean e = oq7Var2.e();
-                    try {
-                        Object valueOf = Boolean.valueOf(e);
-                        muaVar.a = oq7Var2;
-                        muaVar.b = e;
-                        muaVar.e = 1;
-                        Object invoke = kx4Var.invoke(valueOf, muaVar);
-                        Object obj2 = qz2.a;
-                        if (invoke == obj2) {
-                            return obj2;
-                        }
-                        oq7Var = oq7Var2;
-                        z = e;
-                        obj = invoke;
-                    } catch (Throwable th2) {
-                        oq7Var = oq7Var2;
-                        z = e;
-                        th = th2;
-                        if (z) {
-                            oq7Var.f(null);
-                        }
-                        throw th;
+    @Override // q40
+    public final void f(ByteBuffer byteBuffer) {
+        int limit;
+        int position;
+        while (byteBuffer.hasRemaining() && !this.g.hasRemaining()) {
+            boolean z = this.k;
+            if (!z) {
+                int limit2 = byteBuffer.limit();
+                byteBuffer.limit(Math.min(limit2, byteBuffer.position() + this.n.length));
+                int limit3 = byteBuffer.limit() - 1;
+                while (true) {
+                    if (limit3 < byteBuffer.position()) {
+                        position = byteBuffer.position();
+                        break;
                     }
+                    if (Math.abs((byteBuffer.get(limit3 - 1) & 255) | (byteBuffer.get(limit3) << 8)) > 1024) {
+                        int i = this.i;
+                        position = ((limit3 / i) * i) + i;
+                        break;
+                    }
+                    limit3 -= 2;
+                }
+                if (position == byteBuffer.position()) {
+                    this.k = true;
                 } else {
-                    if (i != 1) {
-                        vce.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    z = muaVar.b;
-                    oq7Var = muaVar.a;
-                    try {
-                        gwh.b(obj);
-                    } catch (Throwable th3) {
-                        th = th3;
-                        if (z) {
-                        }
-                        throw th;
-                    }
+                    byteBuffer.limit(Math.min(position, byteBuffer.capacity()));
+                    l(byteBuffer.remaining()).put(byteBuffer).flip();
                 }
-                if (z) {
-                    oq7Var.f(null);
+                byteBuffer.limit(limit2);
+            } else {
+                if (!z) {
+                    rfe.a();
+                    return;
                 }
-                return obj;
+                wyh.q(this.o < this.n.length);
+                int limit4 = byteBuffer.limit();
+                int position2 = byteBuffer.position() + 1;
+                while (true) {
+                    if (position2 >= byteBuffer.limit()) {
+                        limit = byteBuffer.limit();
+                        break;
+                    }
+                    if (Math.abs((byteBuffer.get(position2 - 1) & 255) | (byteBuffer.get(position2) << 8)) > 1024) {
+                        int i2 = this.i;
+                        limit = (position2 / i2) * i2;
+                        break;
+                    }
+                    position2 += 2;
+                }
+                int position3 = limit - byteBuffer.position();
+                int i3 = this.o;
+                int i4 = this.p;
+                int i5 = i3 + i4;
+                byte[] bArr = this.n;
+                if (i5 < bArr.length) {
+                    i3 = bArr.length;
+                } else {
+                    i5 = i4 - (bArr.length - i3);
+                }
+                int i6 = i3 - i5;
+                boolean z2 = limit < limit4;
+                int min = Math.min(position3, i6);
+                byteBuffer.limit(byteBuffer.position() + min);
+                byteBuffer.get(this.n, i5, min);
+                int i7 = this.p + min;
+                this.p = i7;
+                wyh.q(i7 <= this.n.length);
+                boolean z3 = z2 && position3 < i6;
+                n(z3);
+                if (z3) {
+                    this.k = false;
+                    this.m = 0;
+                }
+                byteBuffer.limit(limit4);
             }
         }
-        muaVar = new mua(this, uy2Var);
-        Object obj3 = muaVar.c;
-        i = muaVar.e;
-        if (i != 0) {
+    }
+
+    @Override // dh0, q40
+    public final boolean isActive() {
+        return super.isActive() && this.j;
+    }
+
+    @Override // dh0
+    public final void j() {
+        if (this.p > 0) {
+            n(true);
+            this.m = 0;
         }
-        if (z) {
+    }
+
+    @Override // dh0
+    public final void k() {
+        this.j = false;
+        byte[] bArr = lbf.b;
+        this.n = bArr;
+        this.q = bArr;
+    }
+
+    public final int m(int i) {
+        int length = ((((int) ((2000000 * this.b.a) / 1000000)) - this.m) * this.i) - (this.n.length / 2);
+        wyh.q(length >= 0);
+        int min = (int) Math.min((i * 0.2f) + 0.5f, length);
+        int i2 = this.i;
+        return (min / i2) * i2;
+    }
+
+    public final void n(boolean z) {
+        int length;
+        int m;
+        int i = this.p;
+        byte[] bArr = this.n;
+        if (i == bArr.length || z) {
+            if (this.m == 0) {
+                if (z) {
+                    o(i, 3);
+                    length = i;
+                } else {
+                    wyh.q(i >= bArr.length / 2);
+                    length = this.n.length / 2;
+                    o(length, 0);
+                }
+                m = length;
+            } else if (z) {
+                int length2 = i - (bArr.length / 2);
+                int length3 = (bArr.length / 2) + length2;
+                int m2 = m(length2) + (this.n.length / 2);
+                o(m2, 2);
+                m = m2;
+                length = length3;
+            } else {
+                length = i - (bArr.length / 2);
+                m = m(length);
+                o(m, 1);
+            }
+            wyh.o(length, "bytesConsumed is not aligned to frame size: %s", length % this.i == 0);
+            wyh.q(i >= m);
+            this.p -= length;
+            int i2 = this.o + length;
+            this.o = i2;
+            this.o = i2 % this.n.length;
+            this.m = (m / this.i) + this.m;
+            this.l += (length - m) / r2;
         }
-        return obj3;
+    }
+
+    public final void o(int i, int i2) {
+        if (i == 0) {
+            return;
+        }
+        wyh.f(this.p >= i);
+        int i3 = this.o;
+        if (i2 == 2) {
+            int i4 = this.p;
+            int i5 = i3 + i4;
+            byte[] bArr = this.n;
+            if (i5 <= bArr.length) {
+                System.arraycopy(bArr, i5 - i, this.q, 0, i);
+            } else {
+                int length = i4 - (bArr.length - i3);
+                byte[] bArr2 = this.q;
+                if (length >= i) {
+                    System.arraycopy(bArr, length - i, bArr2, 0, i);
+                } else {
+                    int i6 = i - length;
+                    System.arraycopy(bArr, bArr.length - i6, bArr2, 0, i6);
+                    System.arraycopy(this.n, 0, this.q, i6, length);
+                }
+            }
+        } else {
+            int i7 = i3 + i;
+            byte[] bArr3 = this.n;
+            int length2 = bArr3.length;
+            byte[] bArr4 = this.q;
+            if (i7 <= length2) {
+                System.arraycopy(bArr3, i3, bArr4, 0, i);
+            } else {
+                int length3 = bArr3.length - i3;
+                System.arraycopy(bArr3, i3, bArr4, 0, length3);
+                System.arraycopy(this.n, 0, this.q, length3, i - length3);
+            }
+        }
+        wyh.c(i, "sizeToOutput is not aligned to frame size: %s", i % this.i == 0);
+        wyh.q(this.o < this.n.length);
+        byte[] bArr5 = this.q;
+        wyh.c(i, "byteOutput size is not aligned to frame size %s", i % this.i == 0);
+        if (i2 != 3) {
+            int i8 = (i / this.i) - 1;
+            for (int i9 = 0; i9 < i; i9 += 2) {
+                int i10 = i9 + 1;
+                int i11 = (bArr5[i9] & 255) | (bArr5[i10] << 8);
+                int i12 = 10;
+                if (i2 == 0) {
+                    int i13 = i9 / this.i;
+                    if (i8 != 0) {
+                        i12 = ((((i13 * 1000) / i8) * (-90)) / 1000) + 100;
+                    }
+                } else if (i2 == 2) {
+                    i12 = i8 == 0 ? 100 : ((((i9 / this.i) * 90000) / i8) / 1000) + 10;
+                }
+                int i14 = (i11 * i12) / 100;
+                if (i14 >= 32767) {
+                    bArr5[i9] = -1;
+                    bArr5[i10] = Byte.MAX_VALUE;
+                } else if (i14 <= -32768) {
+                    bArr5[i9] = 0;
+                    bArr5[i10] = Byte.MIN_VALUE;
+                } else {
+                    bArr5[i9] = (byte) (i14 & ex7.d4);
+                    bArr5[i10] = (byte) (i14 >> 8);
+                }
+            }
+        }
+        l(i).put(bArr5, 0, i).flip();
     }
 }

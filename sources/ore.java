@@ -1,29 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public enum ore extends vre {
-    public ore() {
-        super("AfterDoctypeSystemIdentifier", 64);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ore extends pd2 {
+    private final Path Ye;
+    public final Paint Ze;
+    public final /* synthetic */ int af;
+    public final /* synthetic */ int bf;
+    public final /* synthetic */ int cf;
+    public final /* synthetic */ pre df;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ore(pre preVar, Context context, int i, ule uleVar, int i2, int i3, int i4) {
+        super(context, i, false, null, uleVar);
+        this.df = preVar;
+        this.af = i2;
+        this.bf = i3;
+        this.cf = i4;
+        this.Ye = new Path();
+        this.Ze = new Paint(1);
     }
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        char d = xl1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        qpe qpeVar = vre.a;
-        if (d == '>') {
-            fpeVar.j();
-            fpeVar.c = qpeVar;
-        } else if (d != 65535) {
-            fpeVar.m(this);
-            fpeVar.c = vre.G0;
-        } else {
-            fpeVar.l(this);
-            fpeVar.j();
-            fpeVar.c = qpeVar;
-        }
+    @Override // pd2
+    public final void l1(Canvas canvas) {
+        this.Y4 = 0;
+        this.Z4 = this.W4.size() - 1;
+        super.l1(canvas);
+    }
+
+    @Override // pd2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int l2 = l2(this.af);
+        float d2 = d2(l2);
+        float c2 = c2(l2);
+        RectF rectF = nm.P;
+        rectF.set(getPollButtonsLeft(), d2, getPollButtonsRight(), c2);
+        this.Ye.rewind();
+        this.Ye.addRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), Path.Direction.CW);
+        Paint paint = this.Ze;
+        paint.setColor(0);
+        paint.setShadowLayer(nm.M(2.0f), 0.0f, nm.M(0.66f), yle.q1(this.df.y * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, nm.M(8.0f), nm.M(8.0f), paint);
+        canvas.clipPath(this.Ye);
+        f1(canvas);
+        canvas.restore();
+    }
+
+    @Override // pd2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.bf, this.cf);
+    }
+
+    @Override // pd2, android.view.View
+    public final void setPressed(boolean z) {
     }
 }

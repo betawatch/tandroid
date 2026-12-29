@@ -1,16 +1,9 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class bh9 extends c4 {
-    public static final Parcelable.Creator<bh9> CREATOR = new r37((byte) 15);
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        wwh.s(parcel, wwh.r(parcel, 20293));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public abstract class bh9 extends gh9 {
+    public boolean D(ci9 ci9Var) {
+        return true;
     }
 }

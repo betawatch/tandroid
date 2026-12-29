@@ -5,22 +5,22 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class pv extends uf9 {
+public final class pv extends mh9 {
     public final /* synthetic */ vv a;
 
     public pv(vv vvVar) {
         this.a = vvVar;
     }
 
-    @Override // uf9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, hg9 hg9Var) {
+    @Override // mh9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, zh9 zh9Var) {
         uv uvVar = this.a.w;
         int i = 0;
         rect.bottom = 0;
-        oa7 oa7Var = view instanceof lw ? (oa7) uvVar.b.get(((lw) view).R) : view instanceof gx ? (oa7) uvVar.b.get(((gx) view).P) : null;
-        if (oa7Var == null || oa7Var.m == null) {
+        ub7 ub7Var = view instanceof lw ? (ub7) uvVar.b.get(((lw) view).R) : view instanceof gx ? (ub7) uvVar.b.get(((gx) view).P) : null;
+        if (ub7Var == null || ub7Var.m == null) {
             return;
         }
         Point point = nm.q;
@@ -28,21 +28,21 @@ public final class pv extends uf9 {
         int i2 = 0;
         int i3 = 0;
         while (true) {
-            if (i2 >= oa7Var.m.length) {
+            if (i2 >= ub7Var.m.length) {
                 break;
             }
             i3 += (int) Math.ceil(r2[i2] * max);
             i2++;
         }
-        int N = (nm.N(11.0f) * (oa7Var.d - oa7Var.c)) + i3;
+        int N = (nm.N(11.0f) * (ub7Var.d - ub7Var.c)) + i3;
         int size = uvVar.a.size();
         while (true) {
             if (i < size) {
-                oa7 oa7Var2 = (oa7) uvVar.a.get(i);
-                byte b = oa7Var2.c;
-                byte b2 = oa7Var.c;
-                if (b == b2 && ((oa7Var2.a != oa7Var.a || oa7Var2.b != oa7Var.b || b != b2 || oa7Var2.d != oa7Var.d) && b == b2)) {
-                    N = g59.f(4.0f, (int) Math.ceil(max * oa7Var2.f), N);
+                ub7 ub7Var2 = (ub7) uvVar.a.get(i);
+                byte b = ub7Var2.c;
+                byte b2 = ub7Var.c;
+                if (b == b2 && ((ub7Var2.a != ub7Var.a || ub7Var2.b != ub7Var.b || b != b2 || ub7Var2.d != ub7Var.d) && b == b2)) {
+                    N = y69.f(4.0f, (int) Math.ceil(max * ub7Var2.f), N);
                     break;
                 }
                 i++;

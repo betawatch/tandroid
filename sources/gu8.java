@@ -1,19 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class gu8 {
-    public final byte a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public int e;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class gu8 {
+    public static final /* synthetic */ int[] a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public gu8(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
+    static {
+        int[] iArr = new int[nu8.G(9).length];
+        try {
+            iArr[0] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[1] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[2] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[3] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[4] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[5] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            iArr[7] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
+        try {
+            iArr[8] = 9;
+        } catch (NoSuchFieldError unused9) {
+        }
+        a = iArr;
     }
 }

@@ -1,36 +1,37 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.RectF;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class wya extends d01 {
-    public rn3 R1;
+public final class wya {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public long e;
+    public float f;
+    public final /* synthetic */ xya g;
 
-    public wya(Context context) {
-        super(context, (e) null, true, false, (wie) null);
-        D();
-        this.x1 = true;
-        this.w1 = true;
-        P0();
-        kf9 kf9Var = this.m1;
-        int i = this.v0;
-        kf9Var.setPadding(i, 0, i, 0);
-        this.m1.l(new hsa(this, (byte) 1));
-        this.m1.setOnItemClickListener(new i79(this, (byte) 12));
+    public wya(xya xyaVar) {
+        this.g = xyaVar;
     }
 
-    @Override // d01
-    public final jf9 C0(kf9 kf9Var) {
-        rn3 rn3Var = new rn3(kf9Var, getContext(), this.a, 0, true, this.K0);
-        this.R1 = rn3Var;
-        rn3Var.r = false;
-        return rn3Var;
-    }
-
-    @Override // d01
-    public final CharSequence F0() {
-        return ki6.M0(2131745383, null);
+    public final void a(long j, boolean z) {
+        xya xyaVar = this.g;
+        RectF rectF = xyaVar.a;
+        c5g c5gVar = Utilities.c;
+        this.e = j + 2000 + c5gVar.nextInt(1000);
+        RectF rectF2 = z ? xyaVar.b : rectF;
+        float abs = Math.abs(((int) c5gVar.nextLong()) % rectF2.width()) + rectF2.left;
+        float abs2 = Math.abs(((int) c5gVar.nextLong()) % rectF2.height()) + rectF2.top;
+        this.a = abs;
+        this.b = abs2;
+        double atan2 = Math.atan2(abs - rectF.centerX(), this.b - rectF.centerY());
+        this.c = (float) Math.sin(atan2);
+        this.d = (float) Math.cos(atan2);
+        c5gVar.nextInt(50);
+        this.f = 0.0f;
     }
 }

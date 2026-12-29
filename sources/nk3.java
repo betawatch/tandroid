@@ -1,146 +1,142 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.ThemeActivity;
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final /* synthetic */ class nk3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zm3 b;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public /* synthetic */ nk3(zm3 zm3Var, byte b) {
-        this.a = b;
-        this.b = zm3Var;
+    public /* synthetic */ nk3(an3 an3Var, ze zeVar, TLObject tLObject, k2d k2dVar, bxb bxbVar, long j, TLRPC.TL_error tL_error, nyd nydVar) {
+        this.a = (byte) 0;
+        this.c = an3Var;
+        this.d = zeVar;
+        this.e = tLObject;
+        this.f = k2dVar;
+        this.h = bxbVar;
+        this.b = j;
+        this.n = tL_error;
+        this.r = nydVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        zm3 zm3Var = this.b;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        Object obj6 = this.d;
+        Object obj7 = this.c;
         switch (b) {
             case 0:
-                zm3Var.fragmentView.dispatchTouchEvent(nm.S());
+                ((an3) obj7).a4((ze) obj6, (TLObject) obj5, (k2d) obj4, (bxb) obj3, this.b, (TLRPC.TL_error) obj2, (nyd) obj);
                 break;
             case 1:
-                zm3Var.presentFragment(new ThemeActivity(1));
+                Context context = (Context) obj6;
+                ule uleVar = (ule) obj5;
+                ml9 ml9Var = new ml9(context, uleVar, this.b, (byte[]) obj4);
+                ml9Var.F0((l9d) obj7);
+                ml9Var.t1 = new vn2((Runnable) obj3, (v41) obj2, context, uleVar, (Runnable) obj, (byte) 13);
+                ml9Var.show();
                 break;
             case 2:
-                zm3Var.getMessagesController().d5(zm3Var.E3(), false);
+                v4b v4bVar = (v4b) obj7;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                CharSequence charSequence = (CharSequence) obj;
+                v4bVar.getClass();
+                ((e21) obj4).c(false);
+                ((ze) obj6).dismiss();
+                if (!(((TLObject) obj5) instanceof aid)) {
+                    if (tL_error != null) {
+                        if (!"BALANCE_TOO_LOW".equalsIgnoreCase(tL_error.text)) {
+                            v4bVar.i().g0(tL_error, false);
+                            break;
+                        } else {
+                            new a9b(v4bVar.getContext(), v4bVar.K0, this.b, 16, null, new o1b((Object) v4bVar, (Object) charSequence, (byte) 11), 0L).show();
+                            break;
+                        }
+                    }
+                } else {
+                    int i = 0;
+                    while (i < tL_starGiftUnique.attributes.size()) {
+                        if (tL_starGiftUnique.attributes.get(i) instanceof nsc) {
+                            tL_starGiftUnique.attributes.remove(i);
+                            i--;
+                        }
+                        i++;
+                    }
+                    voc vocVar = v4bVar.C2;
+                    v4bVar.o2(tL_starGiftUnique, vocVar != null ? vocVar.refunded : false, null, null);
+                    nm.h3(new o1b((Object) v4bVar, (Object) tL_starGiftUnique, (byte) 10));
+                    break;
+                }
                 break;
             case 3:
-                if (LaunchActivity.R() != null) {
-                    zm3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                    break;
-                }
-                break;
-            case 4:
-                ym3[] ym3VarArr = zm3Var.i0;
-                if (ym3VarArr != null) {
-                    for (ym3 ym3Var : ym3VarArr) {
-                        ym3Var.a.requestLayout();
-                    }
-                }
-                zm3Var.w5();
-                View view = zm3Var.fragmentView;
-                if (view != null) {
-                    view.invalidate();
-                    break;
-                }
-                break;
-            case 5:
-                hm3 hm3Var = zm3Var.G0;
-                if (hm3Var == null || !hm3Var.E0) {
-                    zm3Var.b0.r.getText().clear();
-                    nm.x1(zm3Var.b0.r);
-                    zm3Var.b0.r.clearFocus();
-                    zm3Var.c0.b(false);
-                    break;
-                } else {
-                    hm3Var.R(false);
-                    break;
-                }
-            case 6:
-                if (zm3Var.W0 != 10) {
-                    zm3Var.I3(false);
-                }
-                if (!zm3Var.P || !zm3Var.C3().H()) {
-                    zm3Var.Z4(true, true);
-                    break;
-                } else {
-                    zm3Var.I0.h();
-                    break;
-                }
-                break;
-            case 7:
-                tb2 tb2Var = zm3Var.D1;
-                if (tb2Var != null) {
-                    tb2Var.d();
-                }
-                zm3Var.V2();
-                zm3Var.W2();
-                ll3 ll3Var = zm3Var.H1;
-                if (ll3Var != null) {
-                    ll3Var.setTranslationY(-zm3Var.w.d());
-                    break;
-                }
-                break;
-            case 8:
-                zm3Var.E4();
-                break;
-            case 9:
-                zm3Var.c4();
-                break;
-            case 10:
-                zm3Var.getNotificationCenter().k(24, new Object[0]);
-                break;
-            case 11:
-                zm3Var.p3();
-                break;
-            case 12:
-                zm3Var.y5();
-                break;
-            case 13:
-                zm3Var.Y3();
-                break;
-            case 14:
-                zm3Var.T3();
-                break;
-            case 15:
-                zm3Var.getMessagesController().C4(0L, "SETUP_LOGIN_EMAIL");
-                break;
-            case 16:
-                ym5 ym5Var = zm3Var.u0;
-                if (ym5Var != null) {
-                    ym5Var.f(true);
-                }
-                zm3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
-                break;
-            case 17:
-                zm3Var.i0[0].a.requestLayout();
-                tl3 tl3Var = zm3Var.K3;
-                uue uueVar = (tl3Var == null || !(tl3Var.getFragment() instanceof uue)) ? null : (uue) zm3Var.K3.getFragment();
-                if (uueVar != null) {
-                    uueVar.K0();
-                }
-                zm3Var.j3(false);
-                zm3Var.w5();
-                hm3 hm3Var2 = zm3Var.G0;
-                if (hm3Var2 != null) {
-                    hm3Var2.invalidate();
-                    break;
-                }
-                break;
-            case 18:
-                zm3Var.G5();
+                x3f x3fVar = (x3f) obj7;
+                dc7 dc7Var = (dc7) obj6;
+                p31 p31Var = (p31) obj2;
+                x3fVar.getClass();
+                TLRPC.Message message = dc7Var.k;
+                message.translatedToLanguage = (String) obj5;
+                message.translatedText = h2f.L0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
+                x3fVar.getMessagesStorage().e2(p31Var.a, dc7Var.k);
+                x3fVar.V.remove(p31Var);
+                nm.i3((pk8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
                 break;
             default:
-                n41.e();
-                zm3Var.presentFragment(new SessionsActivity(0));
+                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (pbf) obj);
                 break;
         }
+    }
+
+    public /* synthetic */ nk3(v4b v4bVar, e21 e21Var, ze zeVar, TLObject tLObject, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_error tL_error, long j, CharSequence charSequence) {
+        this.a = (byte) 2;
+        this.c = v4bVar;
+        this.f = e21Var;
+        this.d = zeVar;
+        this.e = tLObject;
+        this.h = tL_starGiftUnique;
+        this.n = tL_error;
+        this.b = j;
+        this.r = charSequence;
+    }
+
+    public /* synthetic */ nk3(x3f x3fVar, dc7 dc7Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, p31 p31Var, pk8 pk8Var, long j) {
+        this.a = (byte) 3;
+        this.c = x3fVar;
+        this.d = dc7Var;
+        this.e = str;
+        this.f = tL_textWithEntities;
+        this.h = tL_textWithEntities2;
+        this.n = p31Var;
+        this.r = pk8Var;
+        this.b = j;
+    }
+
+    public /* synthetic */ nk3(Object obj, Object obj2, Object obj3, long j, byte[] bArr, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = j;
+        this.f = bArr;
+        this.h = obj4;
+        this.n = obj5;
+        this.r = obj6;
     }
 }

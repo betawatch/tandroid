@@ -1,18 +1,32 @@
 // default package
 
-import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class tb7 {
-    public final byte a;
-    public final qfe b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
+public final /* synthetic */ class tb7 implements zm {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tb7(int i, String str) {
-        this.a = i;
-        this.b = new qfe(str, 14.0f, nm.o());
+    public /* synthetic */ tb7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // zm
+    public final void a(TLRPC.Document document) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                nm.h3(new y57((dc7) obj, document, (byte) 4));
+                break;
+            case 1:
+                nm.h3(new b99((m99) obj, document));
+                break;
+            default:
+                nm.h3(new o1b(obj, (Object) document, (byte) 22));
+                break;
+        }
     }
 }

@@ -1,41 +1,116 @@
 // default package
 
-import java.util.Comparator;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.Set;
+import org.telegram.tgnet.TLObject;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class oah implements Comparator {
-    public static final oah a;
-    public static final /* synthetic */ oah[] b;
+public abstract class oah extends o5g implements Set, j$.util.Set {
+    public static final /* synthetic */ int r = 0;
+    public transient s9h n;
 
-    static {
-        oah oahVar = new oah("INSTANCE", 0);
-        a = oahVar;
-        b = new oah[]{oahVar};
+    public static int y(int i) {
+        int max = Math.max(i, 2);
+        if (max < 751619276) {
+            int highestOneBit = Integer.highestOneBit(max - 1);
+            do {
+                highestOneBit <<= 1;
+            } while (highestOneBit * 0.7d < max);
+            return highestOneBit;
+        }
+        if (max < 1073741824) {
+            return TLObject.FLAG_30;
+        }
+        ej6.j("collection too large");
+        return 0;
     }
 
-    public static oah[] values() {
-        return (oah[]) b.clone();
-    }
-
-    @Override // java.util.Comparator
-    public final /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
-        byte[] bArr = (byte[]) obj;
-        byte[] bArr2 = (byte[]) obj2;
-        int min = Math.min(bArr.length, bArr2.length);
-        for (int i = 0; i < min; i++) {
-            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
-            if (i2 != 0) {
-                return i2;
+    public static oah z(int i, Object... objArr) {
+        if (i == 0) {
+            return cdh.J;
+        }
+        if (i == 1) {
+            Object obj = objArr[0];
+            obj.getClass();
+            return new odh(obj);
+        }
+        int y = y(i);
+        Object[] objArr2 = new Object[y];
+        int i2 = y - 1;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < i; i5++) {
+            Object obj2 = objArr[i5];
+            if (obj2 == null) {
+                i3g.j(mob.j(i5, "at index "));
+                return null;
+            }
+            int hashCode = obj2.hashCode();
+            int a = dai.a(hashCode);
+            while (true) {
+                int i6 = a & i2;
+                Object obj3 = objArr2[i6];
+                if (obj3 == null) {
+                    objArr[i4] = obj2;
+                    objArr2[i6] = obj2;
+                    i3 += hashCode;
+                    i4++;
+                    break;
+                }
+                if (!obj3.equals(obj2)) {
+                    a++;
+                }
             }
         }
-        return bArr.length - bArr2.length;
+        Arrays.fill(objArr, i4, i, (Object) null);
+        if (i4 == 1) {
+            Object obj4 = objArr[0];
+            obj4.getClass();
+            return new odh(obj4);
+        }
+        if (y(i4) < y / 2) {
+            return z(i4, objArr);
+        }
+        int length = objArr.length;
+        if (i4 < (length >> 1) + (length >> 2)) {
+            objArr = Arrays.copyOf(objArr, i4);
+        }
+        return new cdh(i3, i2, i4, objArr, objArr2);
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof oah) && (this instanceof cdh) && (((oah) obj) instanceof cdh) && hashCode() != obj.hashCode()) {
+            return false;
+        }
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

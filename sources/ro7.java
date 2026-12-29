@@ -1,69 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.Build;
+import java.lang.reflect.Method;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class ro7 {
-    public int a;
-    public String b;
-    public int c;
-    public int d;
-    public byte e;
-    public int f;
-    public int g;
+    public Method a;
+    public Method b;
+    public Method c;
 
-    public final boolean a(int i) {
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
-            return false;
+    public ro7(Method method, Method method2, Method method3) {
+        this.a = method;
+        this.b = method2;
+        this.c = method3;
+    }
+
+    public static void a() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
         }
-        this.a = i2;
-        this.b = kdg.c[3 - i3];
-        int i6 = kdg.d[i5];
-        this.d = i6;
-        if (i2 == 2) {
-            i6 /= 2;
-            this.d = i6;
-        } else if (i2 == 0) {
-            i6 /= 4;
-            this.d = i6;
-        }
-        int i7 = (i >>> 9) & 1;
-        int i8 = 1152;
-        if (i3 != 1) {
-            if (i3 != 2) {
-                if (i3 != 3) {
-                    q78.d();
-                    return false;
-                }
-                i8 = 384;
-            }
-        } else if (i2 != 3) {
-            i8 = 576;
-        }
-        this.g = i8;
-        if (i3 == 3) {
-            int i9 = i2 == 3 ? kdg.e[i4 - 1] : kdg.f[i4 - 1];
-            this.f = i9;
-            this.c = g59.g(i9, 12, i6, i7) << 2;
-        } else {
-            int i10 = yv7.Z1;
-            if (i2 == 3) {
-                int i11 = i3 == 2 ? kdg.g[i4 - 1] : kdg.h[i4 - 1];
-                this.f = i11;
-                this.c = g59.g(i11, yv7.Z1, i6, i7);
-            } else {
-                int i12 = kdg.i[i4 - 1];
-                this.f = i12;
-                if (i3 == 1) {
-                    i10 = 72;
-                }
-                this.c = g59.g(i10, i12, i6, i7);
-            }
-        }
-        this.e = ((i >> 6) & 3) == 3 ? (byte) 1 : (byte) 2;
-        return true;
     }
 }

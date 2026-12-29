@@ -1,31 +1,33 @@
 // default package
 
-import android.content.DialogInterface;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c36 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class c36 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ g36 b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ h36 b;
+    public final /* synthetic */ ndd c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ c36(g36 g36Var, boolean z, byte b) {
+    public /* synthetic */ c36(h36 h36Var, ndd nddVar, long j, byte b) {
         this.a = b;
-        this.b = g36Var;
-        this.c = z;
+        this.b = h36Var;
+        this.c = nddVar;
+        this.d = j;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        g36 g36Var = this.b;
+        ndd nddVar = this.c;
+        h36 h36Var = this.b;
         switch (b) {
             case 0:
-                g36.A0(g36Var.getContext(), g36Var.m1, g36Var.r1, z);
+                mk7.w1(h36Var.a).o4(nddVar.users, false);
+                xr0.b(h36Var.a).c(this.d, nddVar.bot_id, nddVar.query_id, false);
                 break;
             default:
-                g36.A0(g36Var.getContext(), g36Var.m1, g36Var.r1, z);
+                mk7.w1(h36Var.a).o4(nddVar.users, false);
+                xr0.b(h36Var.a).c(this.d, nddVar.bot_id, nddVar.query_id, false);
                 break;
         }
     }

@@ -2,9 +2,9 @@
 
 import android.graphics.drawable.Animatable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class go extends rog {
+public final class go extends hsg {
     public final /* synthetic */ byte a;
     public final Animatable b;
 
@@ -13,7 +13,7 @@ public final class go extends rog {
         this.b = animatable;
     }
 
-    @Override // rog
+    @Override // hsg
     public final void c() {
         switch (this.a) {
             case 0:
@@ -25,7 +25,7 @@ public final class go extends rog {
         }
     }
 
-    @Override // rog
+    @Override // hsg
     public final void d() {
         switch (this.a) {
             case 0:

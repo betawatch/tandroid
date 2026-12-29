@@ -1,47 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public interface jne {
-    void F(float f);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jne implements ubf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ooe b;
 
-    void H(boolean z);
+    public /* synthetic */ jne(ooe ooeVar, byte b) {
+        this.a = b;
+        this.b = ooeVar;
+    }
 
-    void K(float f, int i);
-
-    void O(float f);
-
-    void T(long j);
-
-    void X(boolean z);
-
-    void Y(float f, int i);
-
-    void Z(float f);
-
-    void c0(float f);
-
-    void d(int i);
-
-    void d0(float f, int i);
-
-    void f0(float f);
-
-    void g(float f);
-
-    void h0();
-
-    void k0(float f);
-
-    void m0(int i, long j);
-
-    void n(float f);
-
-    void r(long j, boolean z);
-
-    void s0(long j);
-
-    void u();
-
-    void z(boolean z, float f);
+    @Override // ubf
+    public final void a(Object obj) {
+        byte b = this.a;
+        ooe ooeVar = this.b;
+        switch (b) {
+            case 0:
+                ooeVar.s1 = ((Float) obj).floatValue();
+                ooeVar.C0.invalidate();
+                ooeVar.f1();
+                break;
+            case 1:
+                ooeVar.a2 = (ujd) obj;
+                ooeVar.Z1 = true;
+                ooeVar.v1(true);
+                ooeVar.Y1 = false;
+                break;
+            default:
+                ooeVar.g1((ki1) obj);
+                break;
+        }
+    }
 }

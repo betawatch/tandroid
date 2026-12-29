@@ -8,13 +8,13 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class nt extends e implements uv7 {
-    public kf9 a;
-    public va3 b;
+public final class nt extends e implements ax7 {
+    public ch9 a;
+    public wa3 b;
     public boolean c;
-    public x0c d;
+    public o3c d;
     public int e;
     public final ArrayList f;
     public final ArrayList h;
@@ -33,52 +33,52 @@ public final class nt extends e implements uv7 {
         byte b = 1;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(ki6.M0(2131754096, null));
+        this.simpleActionBar.setTitle(fj6.M0(2131754096, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new s8(this, b));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        kf9 kf9Var = new kf9(context, null);
-        this.a = kf9Var;
-        kf9Var.z1();
+        ch9 ch9Var = new ch9(context, null);
+        this.a = ch9Var;
+        ch9Var.z1();
         this.a.setLayoutManager(new lt((byte) 0, b, 0 == true ? 1 : 0));
         this.a.setVerticalScrollBarEnabled(false);
         this.a.setSectionsDrawBackground(true);
         this.a.setLayoutAnimation(null);
-        kf9 kf9Var2 = this.a;
-        va3 va3Var = new va3(this, b);
-        this.b = va3Var;
-        kf9Var2.setAdapter(va3Var);
-        qe3 qe3Var = new qe3();
-        qe3Var.n(350L);
-        qe3Var.o(h63.h);
-        qe3Var.C = false;
-        qe3Var.m = false;
-        this.a.setItemAnimator(qe3Var);
-        frameLayout.addView(this.a, nqh.c(-1.0f, -1));
+        ch9 ch9Var2 = this.a;
+        wa3 wa3Var = new wa3(this, b);
+        this.b = wa3Var;
+        ch9Var2.setAdapter(wa3Var);
+        re3 re3Var = new re3();
+        re3Var.n(350L);
+        re3Var.o(i63.h);
+        re3Var.C = false;
+        re3Var.m = false;
+        this.a.setItemAnimator(re3Var);
+        frameLayout.addView(this.a, euh.c(-1.0f, -1));
         this.a.setOnItemClickListener(new t(this, (byte) 4));
         getContactsController().B();
-        x0c x0cVar = getContactsController().b0;
-        this.d = x0cVar;
-        if (x0cVar == null) {
-            this.d = new y0c();
+        o3c o3cVar = getContactsController().b0;
+        this.d = o3cVar;
+        if (o3cVar == null) {
+            this.d = new p3c();
         }
         h0(false);
         return this.fragmentView;
     }
 
-    @Override // uv7
+    @Override // ax7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != yv7.m0) {
-            if (i == yv7.P2) {
+        if (i != ex7.m0) {
+            if (i == ex7.P2) {
                 h0(true);
                 return;
             }
             return;
         }
-        x0c x0cVar = getContactsController().b0;
-        this.d = x0cVar;
-        if (x0cVar == null) {
-            this.d = new y0c();
+        o3c o3cVar = getContactsController().b0;
+        this.d = o3cVar;
+        if (o3cVar == null) {
+            this.d = new p3c();
         }
         if (this.a != null) {
             for (int i3 = 0; i3 < this.a.getChildCount(); i3++) {
@@ -90,11 +90,11 @@ public final class nt extends e implements uv7 {
                     if (U < arrayList.size()) {
                         byte b = ((mt) arrayList.get(U)).d;
                         if (b == 1) {
-                            ((xfe) childAt).setChecked(this.d.keep_archived_unmuted);
+                            ((tie) childAt).setChecked(this.d.keep_archived_unmuted);
                         } else if (b == 4) {
-                            ((xfe) childAt).setChecked(this.d.keep_archived_folders);
+                            ((tie) childAt).setChecked(this.d.keep_archived_folders);
                         } else if (b == 7) {
-                            ((xfe) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
+                            ((tie) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
                         }
                     }
                 }
@@ -104,7 +104,7 @@ public final class nt extends e implements uv7 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final kf9 getListViewForSimpleGlass() {
+    public final ch9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -114,25 +114,25 @@ public final class nt extends e implements uv7 {
         ArrayList arrayList2 = this.h;
         arrayList.addAll(arrayList2);
         arrayList2.clear();
-        arrayList2.add(new mt(0, 0, ki6.N0("ArchiveSettingUnmutedFolders")));
-        arrayList2.add(new mt(1, 1, ki6.N0("ArchiveSettingUnmutedFoldersCheck")));
-        arrayList2.add(new mt(2, 2, ki6.N0("ArchiveSettingUnmutedFoldersInfo")));
+        arrayList2.add(new mt(0, 0, fj6.N0("ArchiveSettingUnmutedFolders")));
+        arrayList2.add(new mt(1, 1, fj6.N0("ArchiveSettingUnmutedFoldersCheck")));
+        arrayList2.add(new mt(2, 2, fj6.N0("ArchiveSettingUnmutedFoldersInfo")));
         if (getMessagesController().V0().size() > 1) {
-            arrayList2.add(new mt(0, 3, ki6.N0("ArchiveSettingUnmutedChats")));
-            arrayList2.add(new mt(1, 4, ki6.N0("ArchiveSettingUnmutedChatsCheck")));
-            arrayList2.add(new mt(2, 5, ki6.N0("ArchiveSettingUnmutedChatsInfo")));
+            arrayList2.add(new mt(0, 3, fj6.N0("ArchiveSettingUnmutedChats")));
+            arrayList2.add(new mt(1, 4, fj6.N0("ArchiveSettingUnmutedChatsCheck")));
+            arrayList2.add(new mt(2, 5, fj6.N0("ArchiveSettingUnmutedChatsInfo")));
         }
-        arrayList2.add(new mt(0, 6, ki6.N0("NewChatsFromNonContacts")));
-        arrayList2.add(new mt(1, 7, ki6.N0("NewChatsFromNonContactsCheck")));
-        arrayList2.add(new mt(2, 8, ki6.N0("ArchiveAndMuteInfo")));
-        va3 va3Var = this.b;
-        if (va3Var == null) {
+        arrayList2.add(new mt(0, 6, fj6.N0("NewChatsFromNonContacts")));
+        arrayList2.add(new mt(1, 7, fj6.N0("NewChatsFromNonContactsCheck")));
+        arrayList2.add(new mt(2, 8, fj6.N0("ArchiveAndMuteInfo")));
+        wa3 wa3Var = this.b;
+        if (wa3Var == null) {
             return;
         }
         if (z) {
-            va3Var.E(arrayList, arrayList2);
+            wa3Var.E(arrayList, arrayList2);
         } else {
-            va3Var.f();
+            wa3Var.f();
         }
     }
 
@@ -143,18 +143,18 @@ public final class nt extends e implements uv7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, yv7.m0);
+        getNotificationCenter().b(this, ex7.m0);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, yv7.m0);
+        getNotificationCenter().n(this, ex7.m0);
         super.onFragmentDestroy();
         if (this.c) {
-            omd omdVar = new omd();
-            omdVar.settings = this.d;
-            getConnectionsManager().sendRequest(omdVar, new ag1((byte) 2));
+            jpd jpdVar = new jpd();
+            jpdVar.settings = this.d;
+            getConnectionsManager().sendRequest(jpdVar, new bg1((byte) 2));
             this.c = false;
         }
     }

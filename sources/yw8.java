@@ -1,36 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class yw8 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yw8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ex8 b;
 
-    public yw8(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public /* synthetic */ yw8(ex8 ex8Var, byte b) {
+        this.a = b;
+        this.b = ex8Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ex8 ex8Var = this.b;
+        switch (b) {
+            case 0:
+                xl2 xl2Var = ex8Var.h;
+                if (xl2Var != null) {
+                    xl2Var.close();
+                    break;
+                }
+                break;
+            default:
+                ex8Var.a();
+                break;
         }
-        if (!(obj instanceof yw8)) {
-            return false;
-        }
-        yw8 yw8Var = (yw8) obj;
-        return this.a.equals(yw8Var.a) && this.b == yw8Var.b && this.c == yw8Var.c && this.d == yw8Var.d;
-    }
-
-    public final int hashCode() {
-        return (((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + (this.d ? 1231 : 1237);
-    }
-
-    public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

@@ -1,291 +1,234 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.Build;
-import android.text.TextUtils;
+import android.graphics.Rect;
+import android.view.Choreographer;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
-import java.util.Arrays;
-import java.util.Random;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.TreeSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.b;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class vqf extends View {
-    public ValueAnimator H;
-    public final /* synthetic */ wqf I;
-    public final Paint a;
-    public final char[] b;
-    public final Random c;
-    public final int[] d;
-    public final float[] e;
-    public final float f;
-    public final float h;
-    public final float n;
-    public final float r;
-    public final Paint.FontMetrics s;
-    public String w;
-    public float x;
-    public boolean y;
+public final class vqf extends qjf {
+    public boolean c0;
+    public final uqf d0;
+    public final /* synthetic */ ArrayList e0;
+    public final /* synthetic */ b f0;
+    public final /* synthetic */ int g0;
+    public final /* synthetic */ Rect h0;
+    public final /* synthetic */ View[] i0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vqf(wqf wqfVar, Context context) {
-        super(context);
-        this.I = wqfVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new char[1];
-        this.c = new Random();
-        this.d = new int[48];
-        this.e = new float[48];
-        paint.setTypeface(nm.r1("fonts/rmono.ttf"));
-        paint.setTextSize(nm.M(12.0f));
-        this.f = paint.measureText("U");
-        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-        this.s = fontMetrics;
-        float f = fontMetrics.top;
-        this.n = -f;
-        float f2 = fontMetrics.descent - fontMetrics.ascent;
-        this.h = f2;
-        this.r = (fontMetrics.bottom - f) + f2;
-        setImportantForAccessibility(1);
-        setContentDescription(ki6.M0(2131748418, null));
-    }
-
-    public final float a() {
-        String str = this.w;
-        int min = str != null ? Math.min(24, str.length()) : 24;
-        return this.f * (Math.max(0, (min - 1) / 4) + min);
-    }
-
-    public final int b() {
-        int max = Math.max(0, Math.min(24, this.w.length()) - 1);
-        return (((max / 4) + max) * 18) + 560;
-    }
-
-    public final void c(String str, boolean z) {
-        if (TextUtils.isEmpty(str)) {
-            str = null;
-        }
-        if (z || !TextUtils.equals(this.w, str)) {
-            ValueAnimator valueAnimator = this.H;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.H = null;
-            }
-            this.w = str;
-            this.x = 0.0f;
-            Arrays.fill(this.d, -1);
-            String str2 = this.w;
-            this.y = str2 != null;
-            if (str2 == null) {
-                str2 = ki6.M0(2131748418, null);
-            }
-            setContentDescription(str2);
-            requestLayout();
-            d();
-            invalidate();
-        }
-    }
-
-    public final void d() {
-        if (this.y && isAttachedToWindow() && isShown()) {
-            this.y = false;
-            int b = b();
-            if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
-                this.x = b;
-                invalidate();
-                return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, b);
-            this.H = ofFloat;
-            ofFloat.setDuration(b);
-            this.H.setInterpolator(new LinearInterpolator());
-            this.H.addUpdateListener(new spf(this, (byte) 1));
-            this.H.start();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        d();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        ValueAnimator valueAnimator = this.H;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.H = null;
-        }
-        if (this.w != null && !this.y) {
-            this.x = b();
-        }
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        float f;
-        float f2;
-        Paint paint;
-        int i2;
-        float f3;
-        float f4;
-        float f5;
-        int i3;
-        float f6;
-        float cos;
-        float f7;
-        char charAt;
-        float[] fArr;
-        float f8;
-        int i4;
-        int i5;
-        super.onDraw(canvas);
-        int i6 = aje.x6;
-        wie wieVar = this.I.a;
-        int u0 = aje.u0(i6, wieVar);
-        int u02 = aje.u0(aje.A6, wieVar);
-        String str = this.w;
-        int min = str != null ? Math.min(48, str.length()) : 48;
-        int i7 = 0;
-        while (true) {
-            int i8 = i7 << 2;
-            if (i8 >= min) {
-                return;
-            }
-            int i9 = i8 / 24;
-            int i10 = (i7 % 6) * 5;
-            float f9 = this.f;
-            float f10 = i10 * f9;
-            float f11 = i9 * this.h;
-            float f12 = this.n;
-            float f13 = f11 + f12;
-            float max = this.w == null ? 1.0f : 1.0f - Math.max(0.0f, Math.min(1.0f, (this.x - (r1 * 90)) / 180.0f));
-            float f14 = 0.0f;
-            Paint.FontMetrics fontMetrics = this.s;
-            Paint paint2 = this.a;
-            if (max > 0.0f) {
-                paint2.setColor(u0);
-                paint2.setAlpha(Math.round(paint2.getAlpha() * 0.22f * max));
-                i = i10;
-                float x = rh4.x(fontMetrics.ascent, fontMetrics.descent, 2.0f, f13);
-                f = f9;
-                f2 = f12;
-                i2 = i7;
-                f3 = 1.0f;
-                f5 = f13;
-                canvas2 = canvas;
-                canvas2.drawRoundRect(f10, x - nm.M(2.0f), (Math.min(4, min - i8) * f9) + f10, x + nm.M(2.0f), nm.M(2.0f), nm.M(2.0f), paint2);
-                paint = paint2;
-                f4 = f10;
-            } else {
-                canvas2 = canvas;
-                i = i10;
-                f = f9;
-                f2 = f12;
-                paint = paint2;
-                i2 = i7;
-                f3 = 1.0f;
-                f4 = f10;
-                f5 = f13;
-            }
-            if (this.w != null) {
-                int i11 = 0;
-                int i12 = 4;
-                while (i11 < i12) {
-                    int i13 = i8 + i11;
-                    if (i13 < min) {
-                        float f15 = this.x - ((i + i11) * 18);
-                        if (f15 <= f14) {
-                            i5 = i12;
-                            i3 = i8;
-                            f8 = f14;
-                            i4 = i11;
-                        } else {
-                            if (ss6.z(f15, 560.0f, f3, f14) >= f3) {
-                                f6 = f15;
-                                i3 = i8;
-                                cos = 0.0f;
-                            } else {
-                                i3 = i8;
-                                f6 = f15;
-                                cos = (float) (Math.cos(r5 * 12.0f) * Math.exp((-8.0f) * r5));
-                            }
-                            int i14 = (int) (f6 / 50.0f);
-                            boolean z = f6 < 260.0f;
-                            if (z) {
-                                f7 = f6;
-                                charAt = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".charAt(((i14 * 13) + (i13 * 17)) % 64);
-                            } else {
-                                f7 = f6;
-                                charAt = this.w.charAt(i13);
-                            }
-                            this.b[0] = charAt;
-                            float[] fArr2 = this.e;
-                            if (z) {
-                                int[] iArr = this.d;
-                                fArr = fArr2;
-                                if (iArr[i13] != i14) {
-                                    iArr[i13] = i14;
-                                    fArr[i13] = this.c.nextFloat();
-                                }
-                            } else {
-                                fArr = fArr2;
-                            }
-                            paint.setColor(z ? ro2.f(fArr[i13], u0, u02) : (i2 + i9) % 2 == 0 ? u0 : u02);
-                            paint.setAlpha(Math.round(Math.max(0.0f, Math.min(1.0f, f7 / 100.0f)) * paint.getAlpha()));
-                            int save = canvas2.save();
-                            float M = nm.M(1.0f) + f2 + fontMetrics.descent;
-                            float f16 = i9 == 0 ? 0.0f : M;
-                            float width = getWidth();
-                            if (i9 != 0) {
-                                M = getHeight();
-                            }
-                            f8 = 0.0f;
-                            canvas2.clipRect(0.0f, f16, width, M);
-                            i4 = i11;
-                            i5 = 4;
-                            canvas2.drawText(this.b, 0, 1, (i11 * f) + f4, f5 - (nm.M(24.0f) * cos), paint);
-                            canvas2.restoreToCount(save);
+    /* JADX WARN: Type inference failed for: r1v1, types: [uqf] */
+    public vqf(Context context, ule uleVar, final ArrayList arrayList, final b bVar, int i, Rect rect, View[] viewArr) {
+        super(context, uleVar);
+        this.e0 = arrayList;
+        this.f0 = bVar;
+        this.g0 = i;
+        this.h0 = rect;
+        this.i0 = viewArr;
+        this.d0 = new ax7() { // from class: uqf
+            @Override // ax7
+            public final void didReceivedNotification(int i2, int i3, Object[] objArr) {
+                ArrayList arrayList2 = arrayList;
+                ArrayList arrayList3 = bVar.c;
+                c[] cVarArr = c.U;
+                IdentityHashMap identityHashMap = new IdentityHashMap();
+                HashMap hashMap = new HashMap();
+                for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                    c.N(identityHashMap, hashMap, i4, (TL_wallet.walletTransaction) arrayList2.get(i4), true);
+                }
+                int size = arrayList3.size();
+                int i5 = 0;
+                while (i5 < size) {
+                    Object obj = arrayList3.get(i5);
+                    i5++;
+                    TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                    TreeSet treeSet = (TreeSet) identityHashMap.get(wallettransaction);
+                    int intValue = (treeSet == null || treeSet.isEmpty()) ? -1 : ((Integer) treeSet.first()).intValue();
+                    ArrayList C0 = c.C0(wallettransaction);
+                    int size2 = C0.size();
+                    int i6 = 0;
+                    while (i6 < size2) {
+                        Object obj2 = C0.get(i6);
+                        i6++;
+                        TreeSet treeSet2 = (TreeSet) hashMap.get((String) obj2);
+                        if (treeSet2 != null && !treeSet2.isEmpty()) {
+                            int intValue2 = ((Integer) treeSet2.first()).intValue();
+                            intValue = intValue < 0 ? intValue2 : Math.min(intValue, intValue2);
                         }
-                        i11 = i4 + 1;
-                        f14 = f8;
-                        i12 = i5;
-                        i8 = i3;
-                        f3 = 1.0f;
+                    }
+                    if (intValue >= 0) {
+                        TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) arrayList2.get(intValue);
+                        if (wallettransaction2 != wallettransaction) {
+                            c.N(identityHashMap, hashMap, intValue, wallettransaction2, false);
+                            arrayList2.set(intValue, wallettransaction);
+                            c.N(identityHashMap, hashMap, intValue, wallettransaction, true);
+                        }
+                    } else {
+                        arrayList2.add(wallettransaction);
+                        c.N(identityHashMap, hashMap, arrayList2.size() - 1, wallettransaction, true);
                     }
                 }
             }
-            i7 = i2 + 1;
-        }
+        };
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.resolveSize((int) Math.ceil(a()), i), View.resolveSize((int) Math.ceil(this.r), i2));
-    }
-
-    @Override // android.view.View
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        if (isShown()) {
-            d();
-            return;
-        }
-        ValueAnimator valueAnimator = this.H;
-        if (valueAnimator != null) {
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.H = null;
+    @Override // qjf
+    public final void F(View view, float f) {
+        view.setTranslationX(f);
+        if (getMeasuredWidth() > 0) {
+            float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
+            view.setTranslationX(f - ((2.0f * i) * this.h0.left));
+            view.setPivotX(i > 0.0f ? 0.0f : view.getMeasuredWidth());
+            view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
+            view.setScaleX(1.0f - Math.abs(0.25f * i));
+            view.setRotationY(10.0f * i);
+            btf btfVar = (btf) view.findViewWithTag(btf.class);
+            if (btfVar != null) {
+                boolean z = this.c0;
+                long nanoTime = System.nanoTime();
+                if (!btfVar.W) {
+                    btfVar.W = true;
+                    btfVar.R = i;
+                    btfVar.V = nanoTime;
+                    return;
+                }
+                float f2 = i - btfVar.R;
+                btfVar.R = i;
+                if (!z) {
+                    btfVar.U = 0.0f;
+                    btfVar.V = nanoTime;
+                } else if (f2 != 0.0f) {
+                    float z2 = zt6.z(nanoTime - btfVar.V, 1.0E9f, 0.033333335f, 0.008333334f);
+                    btfVar.V = nanoTime;
+                    float f3 = f2 / z2;
+                    float M = (-(f3 - btfVar.U)) * nm.M(140.0f);
+                    btfVar.U = f3;
+                    if (btfVar.S == null) {
+                        sza szaVar = new sza(btfVar, sza.o);
+                        btfVar.S = szaVar;
+                        tza tzaVar = new tza(0.0f);
+                        tzaVar.a(0.32f);
+                        tzaVar.b(300.0f);
+                        szaVar.m = tzaVar;
+                        btfVar.S.b(new wsf(btfVar, (byte) 1));
+                    }
+                    float y = mob.y(btfVar.T, M, nm.M(1600.0f), -nm.M(1600.0f));
+                    btfVar.T = y;
+                    sza szaVar2 = btfVar.S;
+                    szaVar2.a = y;
+                    szaVar2.c(0.0f);
+                }
+                if (f2 != 0.0f) {
+                    btfVar.b0 = Math.max(-720.0f, Math.min(720.0f, btfVar.b0 - (f2 * 300.0f)));
+                    if (btfVar.d0 || !btfVar.n) {
+                        return;
+                    }
+                    btfVar.d0 = true;
+                    btfVar.c0 = 0L;
+                    Choreographer.getInstance().postFrameCallback(btfVar.e0);
+                }
             }
-            this.x = this.w == null ? 0.0f : b();
+        }
+    }
+
+    public final void L() {
+        if (this.b >= this.e0.size() - 2) {
+            b bVar = this.f0;
+            if (bVar.l || bVar.i) {
+                return;
+            }
+            bVar.i();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        Rect rect = this.h0;
+        canvas.clipRect(rect.left, -getHeight(), getWidth() - rect.right, getHeight() << 1);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.c0 = true;
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            this.c0 = false;
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // qjf
+    public final float getAvailableTranslationX() {
+        int measuredWidth = getMeasuredWidth();
+        Rect rect = this.h0;
+        return Math.max(1, (measuredWidth - rect.left) - rect.right);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ex7.f(this.g0).b(this.d0, ex7.j4);
+        L();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ex7.f(this.g0).n(this.d0, ex7.j4);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = getViewPages()[0];
+        if (view != null) {
+            view.measure(i, 0);
+            int measuredHeight = view.getMeasuredHeight();
+            View view2 = getViewPages()[1];
+            if (view2 != null && view2.getVisibility() == 0 && getMeasuredWidth() > 0) {
+                view2.measure(i, 0);
+                measuredHeight = nm.Y1(Utilities.i(Math.abs(view.getTranslationX()) / getAvailableTranslationX(), 1.0f, 0.0f), measuredHeight, view2.getMeasuredHeight());
+            }
+            i2 = View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30);
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // qjf
+    public final void t(View view, View view2, int i, int i2) {
+        requestLayout();
+        View childAt = ((FrameLayout) view).getChildAt(0);
+        if (childAt != null && (childAt.getTag() instanceof Runnable)) {
+            ((Runnable) childAt.getTag()).run();
+        }
+        L();
+        o41 o41Var = o41.x;
+        if (o41Var != null) {
+            o41Var.c(0L, false);
+        }
+    }
+
+    @Override // qjf
+    public final void w(boolean z) {
+        requestLayout();
+        View view = this.i0[0];
+        if (view != null) {
+            view.invalidate();
         }
     }
 }

@@ -1,45 +1,37 @@
 // default package
 
-import android.os.SystemClock;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class ao9 extends oh0 implements vx4 {
+    public final byte a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class ao9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ do9 b;
-
-    public /* synthetic */ ao9(do9 do9Var, byte b) {
-        this.a = b;
-        this.b = do9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ao9(int i, wy2 wy2Var) {
+        super(wy2Var);
+        if (wy2Var == null || wy2Var.getContext() == a64.a) {
+            this.a = i;
+        } else {
+            ej6.j("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        do9 do9Var = this.b;
-        switch (b) {
-            case 0:
-                if (do9Var.D2 >= 0) {
-                    long uptimeMillis = (do9Var.C2 + 500) - SystemClock.uptimeMillis();
-                    if (uptimeMillis > 0 && do9Var.isFocused()) {
-                        do9Var.postDelayed(this, uptimeMillis);
-                        break;
-                    } else {
-                        int i = do9Var.D2;
-                        do9Var.D2 = -1;
-                        do9Var.setInputType(i);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (!aje.g1()) {
-                    do9Var.K();
-                    break;
-                } else {
-                    do9Var.postDelayed(this, 100L);
-                    break;
-                }
+    @Override // vx4
+    public final int getArity() {
+        return this.a;
+    }
+
+    @Override // wy2
+    public final jz2 getContext() {
+        return a64.a;
+    }
+
+    @Override // oh0
+    public final String toString() {
+        if (getCompletion() != null) {
+            return super.toString();
         }
+        pi9.a.getClass();
+        return qi9.a(this);
     }
 }

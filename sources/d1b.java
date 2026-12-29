@@ -1,37 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class d1b extends AnimatorListenerAdapter {
+public final /* synthetic */ class d1b implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dc8 b;
-    public final /* synthetic */ c3b c;
+    public final /* synthetic */ v4b b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
+    public final /* synthetic */ boolean d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public d1b(c3b c3bVar, int i, dc8 dc8Var) {
-        this.c = c3bVar;
-        this.a = i;
-        this.b = dc8Var;
+    public /* synthetic */ d1b(v4b v4bVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
+        this.a = b;
+        this.b = v4bVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        c3b c3bVar = this.c;
-        c3bVar.O1();
-        l1b l1bVar = c3bVar.a2;
-        byte b = this.a;
-        l1bVar.setVisibility(b == 0 ? 0 : 8);
-        c3bVar.p2.setVisibility(b == 1 ? 0 : 8);
-        c3bVar.y2.setVisibility(b == 2 ? 0 : 8);
-        c3bVar.A2.setVisibility(b == 3 ? 0 : 8);
-        c3bVar.F2();
-        c3bVar.d3 = null;
-        dc8 dc8Var = this.b;
-        if (dc8Var != null) {
-            dc8Var.run();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                nm.h3(new k1b(this.b, tL_error, this.c, tLObject, this.d));
+                break;
+            default:
+                nm.h3(new k1b(this.b, tLObject, this.c, this.d, tL_error));
+                break;
         }
     }
 }

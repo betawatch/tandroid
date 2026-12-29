@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class lb0 extends q13 {
+public final class lb0 extends r13 {
     public final String a;
     public final String b;
 
@@ -15,8 +15,8 @@ public final class lb0 extends q13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof q13) {
-            lb0 lb0Var = (lb0) ((q13) obj);
+        if (obj instanceof r13) {
+            lb0 lb0Var = (lb0) ((r13) obj);
             if (this.a.equals(lb0Var.a) && this.b.equals(lb0Var.b)) {
                 return true;
             }

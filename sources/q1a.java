@@ -1,45 +1,54 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.Surface;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.EglBase;
+import org.webrtc.SurfaceTextureHelper;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class q1a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s1a b;
+public final class q1a implements o1a {
+    public final CopyOnWriteArrayList a = new CopyOnWriteArrayList();
+    public SurfaceTextureHelper b;
+    public Surface c;
 
-    public /* synthetic */ q1a(s1a s1aVar, byte b) {
-        this.a = b;
-        this.b = s1aVar;
+    public q1a() {
+        EglBase eglBase = VideoCapturerDevice.getEglBase();
+        SurfaceTextureHelper create = SurfaceTextureHelper.create("RtmpStreamTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
+        this.b = create;
+        if (create != null) {
+            this.c = new Surface(this.b.getSurfaceTexture());
+            this.b.startListening(new u11(this, (byte) 1));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        s1a s1aVar = this.b;
-        switch (b) {
-            case 0:
-                s1aVar.o = false;
-                s1aVar.l = false;
-                break;
-            case 1:
-                s1aVar.o = false;
-                break;
-            case 2:
-                s1aVar.k();
-                break;
-            case 3:
-                s1aVar.g(false);
-                break;
-            default:
-                if (!s1aVar.o) {
-                    s1aVar.o = true;
-                    ArrayList arrayList = new ArrayList(s1aVar.j);
-                    xl7 b0 = xl7.b0(s1aVar.a);
-                    b0.a.b(new d89((Object) s1aVar, (Object) b0, (Object) arrayList, (byte) 18));
-                    break;
-                }
-                break;
+    @Override // o1a
+    public final void a(int i, int i2) {
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        if (surfaceTextureHelper != null) {
+            surfaceTextureHelper.setTextureSize(i, i2);
+            this.b.setFrameRotation(0);
         }
+    }
+
+    @Override // o1a
+    public final boolean b() {
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            VideoSink videoSink = (VideoSink) it.next();
+            if (!(videoSink instanceof VoIPService.ProxyVideoSink) || !((VoIPService.ProxyVideoSink) videoSink).isUnused()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // o1a
+    public final Surface getSurface() {
+        return this.c;
     }
 }

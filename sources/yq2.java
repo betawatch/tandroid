@@ -1,63 +1,85 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class yq2 implements w7f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ br2 b;
-
-    public /* synthetic */ yq2(br2 br2Var, byte b) {
-        this.a = b;
-        this.b = br2Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class yq2 extends u6f {
+    static {
+        u6f.h(new yq2());
     }
 
-    @Override // w7f
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        br2 br2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                br2Var.q.dismiss();
-                br2Var.q = null;
-                br2Var.r = 0;
-                if (tL_error == null) {
-                    ar2 ar2Var = br2Var.h;
-                    if (ar2Var != null) {
-                        ar2Var.close();
-                        break;
-                    }
-                } else {
-                    br2Var.c.g0(tL_error, false);
-                    break;
-                }
-                break;
-            case 1:
-                b7d b7dVar = (b7d) obj;
-                br2Var.m = false;
-                if (b7dVar != null) {
-                    br2Var.j.addAll(b7dVar.requests);
-                    String str = b7dVar.next_offset;
-                    br2Var.k = str;
-                    br2Var.l = b7dVar.total_count;
-                    br2Var.n = str == null;
-                    br2Var.a();
-                    ar2 ar2Var2 = br2Var.h;
-                    if (ar2Var2 != null) {
-                        ar2Var2.O();
-                        break;
-                    }
-                }
-                break;
-            default:
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                if (tL_error2 != null) {
-                    br2Var.c.g0(tL_error2, false);
-                    break;
-                }
-                break;
+    public static v6f i(rj7 rj7Var, ui3 ui3Var) {
+        k2d k2dVar = rj7Var.c;
+        if (k2dVar != null) {
+            v6f M = v6f.M(yq2.class);
+            long j = k2dVar.id;
+            M.C = j;
+            M.d = (int) (j ^ (j >>> 32));
+            M.H = k2dVar;
+            M.I = ui3Var;
+            return M;
         }
+        bxb bxbVar = rj7Var.b;
+        v6f M2 = v6f.M(yq2.class);
+        long j2 = bxbVar != null ? -bxbVar.id : 0L;
+        M2.C = j2;
+        M2.d = (int) (j2 ^ (j2 >>> 32));
+        M2.H = bxbVar;
+        M2.I = ui3Var;
+        return M2;
+    }
+
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        yi3 yi3Var = (yi3) view;
+        yi3Var.setDialogCellDelegate((ui3) v6fVar.I);
+        Object obj = v6fVar.H;
+        if (obj instanceof bxb) {
+            bxb bxbVar = (bxb) obj;
+            yi3Var.T0 = qe2.e0(t9f.w0, bxbVar);
+            g0c U0 = mk7.w1(t9f.w0).U0(-bxbVar.id);
+            yi3Var.S0 = U0 == null;
+            if (U0 != null) {
+                yi3Var.setCustomMessageWithoutRebuild(null);
+                yi3Var.e0(U0, 0, 0);
+                return;
+            } else {
+                yi3Var.setCustomMessageWithoutRebuild(fj6.G(bxbVar.participants_count, "Members", new Object[0]));
+                yi3Var.d0(-bxbVar.id, null, 0, false, false);
+                return;
+            }
+        }
+        if (obj instanceof k2d) {
+            k2d k2dVar = (k2d) obj;
+            yi3Var.T0 = qe2.f0(t9f.w0, k2dVar);
+            g0c U02 = mk7.w1(t9f.w0).U0(k2dVar.id);
+            yi3Var.S0 = U02 == null;
+            if (U02 != null) {
+                yi3Var.setCustomMessageWithoutRebuild(null);
+                yi3Var.e0(U02, 0, 0);
+            } else {
+                yi3Var.setCustomMessageWithoutRebuild(fj6.M0(2131753111, null));
+                yi3Var.d0(k2dVar.id, null, 0, false, false);
+            }
+        }
+    }
+
+    @Override // u6f
+    public final boolean c(v6f v6fVar, v6f v6fVar2) {
+        return v6fVar.d == v6fVar2.d;
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        yi3 yi3Var = new yi3(null, context, false, i, uleVar);
+        yi3Var.R0 = true;
+        return yi3Var;
+    }
+
+    @Override // u6f
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        return v6fVar.d == v6fVar2.d;
     }
 }

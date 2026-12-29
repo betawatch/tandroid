@@ -1,31 +1,18 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class p0i {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            ose.a(view, charSequence);
-            return;
-        }
-        qse qseVar = qse.w;
-        if (qseVar != null && qseVar.a == view) {
-            qse.b(null);
-        }
-        if (!TextUtils.isEmpty(charSequence)) {
-            new qse(view, charSequence);
-            return;
-        }
-        qse qseVar2 = qse.x;
-        if (qseVar2 != null && qseVar2.a == view) {
-            qseVar2.a();
-        }
-        view.setOnLongClickListener(null);
-        view.setLongClickable(false);
-        view.setOnHoverListener(null);
+    public static m2a a(byte[] bArr, Parcelable.Creator creator) {
+        ryh.h(creator);
+        Parcel obtain = Parcel.obtain();
+        obtain.unmarshall(bArr, 0, bArr.length);
+        obtain.setDataPosition(0);
+        m2a m2aVar = (m2a) creator.createFromParcel(obtain);
+        obtain.recycle();
+        return m2aVar;
     }
 }

@@ -1,59 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public enum iqe extends vre {
-    public iqe() {
-        super("AfterAttributeName", 35);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class iqe implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rqe b;
+
+    public /* synthetic */ iqe(rqe rqeVar, byte b) {
+        this.a = b;
+        this.b = rqeVar;
     }
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        char d = xl1Var.d();
-        hqe hqeVar = vre.b0;
-        if (d == 0) {
-            fpeVar.m(this);
-            fpeVar.i.u((char) 65533);
-            fpeVar.c = hqeVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    fpeVar.c = vre.i0;
-                    return;
-                }
-                qpe qpeVar = vre.a;
-                if (d == 65535) {
-                    fpeVar.l(this);
-                    fpeVar.c = qpeVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case yv7.w0 /* 60 */:
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rqe rqeVar = this.b;
+        switch (b) {
+            case 0:
+                rqeVar.x();
+                break;
+            case 1:
+                pqe pqeVar = rqeVar.Q;
+                if (pqeVar != null) {
+                    long j = pqeVar.a;
+                    if (j > 0) {
+                        rqeVar.L = j;
                         break;
-                    case yv7.x0 /* 61 */:
-                        fpeVar.c = vre.d0;
-                        break;
-                    case yv7.y0 /* 62 */:
-                        fpeVar.k();
-                        fpeVar.c = qpeVar;
-                        break;
-                    default:
-                        fpeVar.i.A();
-                        xl1Var.q();
-                        fpeVar.c = hqeVar;
-                        break;
+                    }
                 }
-                return;
-            }
-            fpeVar.m(this);
-            fpeVar.i.A();
-            fpeVar.i.u(d);
-            fpeVar.c = hqeVar;
+                break;
+            case 2:
+                kqe kqeVar = rqeVar.a;
+                if (kqeVar != null) {
+                    kqeVar.g0();
+                    break;
+                }
+                break;
+            default:
+                kqe kqeVar2 = rqeVar.a;
+                if (kqeVar2 != null) {
+                    kqeVar2.u();
+                    break;
+                }
+                break;
         }
     }
 }

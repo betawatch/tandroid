@@ -1,11 +1,21 @@
 // default package
 
-import android.view.View;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class fv3 {
-    public static void a(View view, float f, float f2) {
-        view.drawableHotspotChanged(f, f2);
-    }
+public interface fv3 {
+    public static final yji u = new yji(19);
+
+    void a();
+
+    zu3 b(cv3 cv3Var, et4 et4Var);
+
+    ev3 d(cv3 cv3Var, et4 et4Var);
+
+    void o(Looper looper, mq8 mq8Var);
+
+    void release();
+
+    int v(et4 et4Var);
 }

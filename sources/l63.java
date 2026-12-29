@@ -1,17 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.List;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface l63 {
-    dv5 C(long j);
+public final class l63 {
+    public static final x61 c = new x61(new h51(2), qs7.b);
+    public static final l63 d;
+    public static final String e;
+    public static final String f;
+    public final gj9 a;
+    public final long b;
 
-    long W(long j);
+    static {
+        yr4 yr4Var = fv5.b;
+        d = new l63(0L, gj9.e);
+        String str = lbf.a;
+        e = "0";
+        f = "1";
+    }
 
-    void clear();
-
-    long f(long j);
-
-    boolean j(m63 m63Var, long j);
-
-    void n0(long j);
+    public l63(long j, List list) {
+        this.a = fv5.x(c, list);
+        this.b = j;
+    }
 }

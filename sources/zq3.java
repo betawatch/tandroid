@@ -1,34 +1,25 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zq3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CountDownLatch b;
+public final class zq3 {
+    public final String a;
+    public final float b;
+    public final boolean c;
 
-    public /* synthetic */ zq3(CountDownLatch countDownLatch, byte b) {
-        this.a = b;
-        this.b = countDownLatch;
+    public zq3(String str, float f, boolean z) {
+        this.a = str;
+        this.b = f;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CountDownLatch countDownLatch = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    countDownLatch.await(20000L, TimeUnit.MILLISECONDS);
-                    break;
-                } catch (InterruptedException unused) {
-                    return;
-                }
-            default:
-                countDownLatch.countDown();
-                break;
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.a);
+        sb.append(String.format(Locale.US, " %.2f", Float.valueOf(this.b)));
+        sb.append(this.c ? " sure" : "");
+        return sb.toString();
     }
 }

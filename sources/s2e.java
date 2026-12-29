@@ -1,52 +1,46 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class s2e extends TLMethod {
-    public boolean emojis;
-    public String emoticon;
+    public boolean exclude_pinned;
     private int flags;
     public long hash;
-    public ArrayList<String> lang_code;
     public int limit;
-    public int offset;
-    public String q;
+    public int offset_date;
+    public int offset_id;
+    public g8c offset_peer;
+    public g8c parent_peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        ecd ecdVar;
-        if (i != -2100698480) {
-            ecdVar = i != 1611711796 ? null : new gcd();
-        } else {
-            fcd fcdVar = new fcd();
-            fcdVar.stickers = new ArrayList<>();
-            ecdVar = fcdVar;
-        }
-        return (ecd) TLObject.TLdeserialize("messages.FoundStickers", ecdVar, inputSerializedData, i, z);
+        return agd.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.searchStickers";
+        return "messages.getSavedDialogs";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(699516522);
-        int flag = TLObject.setFlag(this.flags, 1, this.emojis);
+        outputSerializedData.writeInt32(512883865);
+        int flag = TLObject.setFlag(this.flags, 1, this.exclude_pinned);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.q);
-        outputSerializedData.writeString(this.emoticon);
-        Vector.serializeString(outputSerializedData, this.lang_code);
-        outputSerializedData.writeInt32(this.offset);
+        int flag2 = TLObject.setFlag(flag, 2, this.parent_peer != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.offset_date);
+        outputSerializedData.writeInt32(this.offset_id);
+        this.offset_peer.serializeToStream(outputSerializedData);
         outputSerializedData.writeInt32(this.limit);
         outputSerializedData.writeInt64(this.hash);
     }

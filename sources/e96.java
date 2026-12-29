@@ -1,73 +1,78 @@
 // default package
 
-import java.util.logging.Logger;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class e96 {
-    public final Object a;
-    public final Object b;
-    public volatile Object c;
+public final class e96 extends c4 {
+    public static final Parcelable.Creator<e96> CREATOR = new mfg((byte) 26);
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final d53 d;
 
-    public e96(Class cls, byte b) {
-        switch (b) {
-            case 3:
-                this.b = new hb1();
-                this.a = cls.getName();
-                break;
-            default:
-                this.b = new Object();
-                this.a = cls.getName();
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public e96() {
+        this(false, r1.toString(), false, null);
+        Locale locale = Locale.getDefault();
+        Pattern pattern = hf1.a;
+        StringBuilder sb = new StringBuilder(20);
+        sb.append(locale.getLanguage());
+        String country = locale.getCountry();
+        if (!TextUtils.isEmpty(country)) {
+            sb.append('-');
+            sb.append(country);
+        }
+        String variant = locale.getVariant();
+        if (!TextUtils.isEmpty(variant)) {
+            sb.append('-');
+            sb.append(variant);
         }
     }
 
-    public final Logger a() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        synchronized (this.b) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
+        if (!(obj instanceof e96)) {
+            return false;
         }
+        e96 e96Var = (e96) obj;
+        return this.a == e96Var.a && hf1.d(this.b, e96Var.b) && this.c == e96Var.c && hf1.d(this.d, e96Var.d);
     }
 
-    public final synchronized int[] b() {
-        if (((int[]) this.c) == null) {
-            this.c = ((lv8) this.a).b(this);
-        }
-        return (int[]) this.c;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
     }
 
-    public final Logger c() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (((hb1) this.b)) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
+    public final String toString() {
+        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
     }
 
-    public e96(String str, f98 f98Var, ww4 ww4Var, pz2 pz2Var) {
-        this.a = str;
-        this.b = new Object();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        n0i.l(parcel, 3, this.b);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        n0i.k(parcel, 5, this.d, i);
+        n0i.s(parcel, r);
     }
 
-    public e96(int[] iArr, lv8 lv8Var) {
-        this.b = iArr;
-        this.a = lv8Var;
+    public e96(boolean z, String str, boolean z2, d53 d53Var) {
+        this.a = z;
+        this.b = str;
+        this.c = z2;
+        this.d = d53Var;
     }
 }

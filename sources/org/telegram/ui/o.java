@@ -3,7 +3,7 @@ package org.telegram.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class o extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -17,10 +17,10 @@ public final class o extends AnimatorListenerAdapter {
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        if (this.b.b.u8) {
+        if (this.b.b.y8) {
             PhotoViewer photoViewer = this.b.b;
             if (photoViewer.v1) {
-                photoViewer.Q2();
+                photoViewer.R2();
             }
         }
         if (this.a == 3) {
@@ -33,15 +33,15 @@ public final class o extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         PhotoViewer photoViewer = this.b.b;
         photoViewer.T0.setVisibility(0);
-        if (photoViewer.U2()) {
+        if (photoViewer.V2()) {
             photoViewer.r0.setVisibility(0);
         } else {
             photoViewer.W0.setVisibility(0);
         }
         photoViewer.J.setVisibility(0);
         if (photoViewer.m2) {
-            gl8 gl8Var = photoViewer.U1;
-            gl8Var.setVisibility(gl8Var.getTag() != null ? 0 : 4);
+            ym8 ym8Var = photoViewer.U1;
+            ym8Var.setVisibility(ym8Var.getTag() != null ? 0 : 4);
         }
         if (photoViewer.h2 || photoViewer.i2) {
             return;

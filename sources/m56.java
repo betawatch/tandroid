@@ -1,30 +1,192 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class m56 extends ui9 {
-    public final /* synthetic */ Bitmap I;
-    public final /* synthetic */ rk8 J;
+public final class m56 implements w44 {
+    public final /* synthetic */ u56 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m56(rk8 rk8Var, Context context, i68 i68Var, Bitmap bitmap, Bitmap bitmap2) {
-        super(context, i68Var, bitmap, null, null);
-        this.J = rk8Var;
-        this.I = bitmap2;
+    public m56(u56 u56Var) {
+        this.a = u56Var;
     }
 
-    @Override // ui9
-    public final void g(n21 n21Var) {
-        int indexOf = n21.a.indexOf(n21Var);
-        int i = indexOf + 1;
-        if (i <= 1 || this.I != null) {
-            indexOf = i;
+    @Override // w44
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // w44
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // w44
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // w44
+    public final int d() {
+        return 0;
+    }
+
+    @Override // w44
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // w44
+    public final boolean g() {
+        return false;
+    }
+
+    @Override // w44
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // w44
+    public final boolean j() {
+        by3 editText = ((pje) this.a.w0).getEditText();
+        if (editText == null || editText.length() == 0) {
+            return false;
         }
-        rk8 rk8Var = this.J;
-        rk8Var.X0.b(indexOf);
-        rk8Var.s(n21Var);
+        editText.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override // w44
+    public final void k(String str) {
+        pje pjeVar;
+        by3 editText;
+        lz3[] lz3VarArr;
+        o74 o74Var = this.a.w0;
+        if (!(o74Var instanceof pje) || (editText = (pjeVar = (pje) o74Var).getEditText()) == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = oz3.m(str, pjeVar.getFontMetricsInt(), false, null, 0);
+            if ((m instanceof Spanned) && (lz3VarArr = (lz3[]) ((Spanned) m).getSpans(0, m.length(), lz3.class)) != null) {
+                for (lz3 lz3Var : lz3VarArr) {
+                    lz3Var.b = 0.85f;
+                }
+            }
+            editText.setText(editText.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+    }
+
+    @Override // w44
+    public final void n() {
+        u56 u56Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, u56Var.v1, u56Var.getContext());
+        String M0 = fj6.M0(2131751991, null);
+        ze zeVar = alertDialog$Builder.a;
+        zeVar.V = M0;
+        zeVar.X = fj6.M0(2131751992, null);
+        alertDialog$Builder.j(fj6.M0(2131752022, null), new t15((Object) this, (byte) 23));
+        alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override // w44
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override // w44
+    public final void v(long j, TLRPC.Document document, String str, boolean z) {
+        by3 editText = ((pje) this.a.w0).getEditText();
+        if (editText == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            spannableString.setSpan(document != null ? new nn(document, editText.getPaint().getFontMetricsInt()) : new nn(j, editText.getPaint().getFontMetricsInt()), 0, spannableString.length(), 33);
+            editText.setText(editText.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+    }
+
+    @Override // w44
+    public final boolean y() {
+        return false;
+    }
+
+    @Override // w44
+    public final void p() {
+    }
+
+    @Override // w44
+    public final void s() {
+    }
+
+    @Override // w44
+    public final void u() {
+    }
+
+    @Override // w44
+    public final void f(y4f y4fVar) {
+    }
+
+    @Override // w44
+    public final void h(int i) {
+    }
+
+    @Override // w44
+    public final void m(juc jucVar) {
+    }
+
+    @Override // w44
+    public final void q(int i) {
+    }
+
+    @Override // w44
+    public final void r(ArrayList arrayList) {
+    }
+
+    @Override // w44
+    public final void x(long j) {
+    }
+
+    @Override // w44
+    public final void z(juc jucVar) {
+    }
+
+    @Override // w44
+    public final void c(Object obj, Object obj2) {
+    }
+
+    @Override // w44
+    public final void l(TLRPC.StickerSet stickerSet, oac oacVar, boolean z) {
+    }
+
+    @Override // w44
+    public final void t(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // w44
+    public final void w(View view, TLRPC.Document document, String str, Object obj, yb7 yb7Var, boolean z, int i) {
     }
 }

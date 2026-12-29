@@ -3,22 +3,22 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class cd extends c3f {
+public final class cd extends u6f {
     public static final /* synthetic */ int b = 0;
 
     static {
-        c3f.h(new cd());
+        u6f.h(new cd());
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((dd) view).a((z4d) d3fVar.H, null, false, d3fVar.e, d3fVar.A == 1, z);
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        ((dd) view).a((t7d) v6fVar.H, null, false, v6fVar.e, v6fVar.A == 1, z);
     }
 
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new dd(i, wieVar, context);
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        return new dd(i, uleVar, context);
     }
 }

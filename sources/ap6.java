@@ -1,61 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ap6 extends qt4 {
-    public final /* synthetic */ byte f;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ap6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jp6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ap6(cne cneVar, byte b) {
-        super(cneVar);
-        this.f = b;
+    public /* synthetic */ ap6(jp6 jp6Var, byte b) {
+        this.a = b;
+        this.b = jp6Var;
     }
 
-    @Override // qt4, cne
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jp6 jp6Var = this.b;
+        switch (b) {
             case 0:
-                cne cneVar = this.e;
-                int e = cneVar.e(i, i2, z);
-                return e == -1 ? cneVar.a(z) : e;
-            default:
-                return super.e(i, i2, z);
-        }
-    }
-
-    @Override // qt4, cne
-    public final zme f(int i, zme zmeVar, boolean z) {
-        switch (this.f) {
+                hp6 hp6Var = jp6Var.a;
+                kp6 kp6Var = jp6Var.m0;
+                hp6 hp6Var2 = jp6Var.b;
+                if (hp6Var2 != null) {
+                    if (kp6Var.g0) {
+                        hp6Var.clearFocus();
+                        hp6Var2.clearFocus();
+                    } else if (hp6Var.length() != 0) {
+                        hp6Var2.requestFocus();
+                        if (!jp6Var.c0) {
+                            hp6Var2.setSelection(hp6Var2.length());
+                        }
+                        kp6Var.d2(hp6Var2);
+                    } else {
+                        hp6Var.requestFocus();
+                        kp6Var.d2(hp6Var);
+                    }
+                }
+                if (kp6Var.J == 0) {
+                    jp6Var.t();
+                    break;
+                }
+                break;
             case 1:
-                super.f(i, zmeVar, z);
-                zmeVar.f = true;
-                return zmeVar;
+                jp6Var.postDelayed(new ap6(jp6Var, (byte) 2), 200L);
+                break;
+            case 2:
+                jp6Var.h(null);
+                break;
+            case 3:
+                jp6Var.m0.d2(jp6Var.b);
+                break;
+            case 4:
+                jp6Var.R = true;
+                jp6Var.h(null);
+                break;
             default:
-                return super.f(i, zmeVar, z);
-        }
-    }
-
-    @Override // qt4, cne
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                cne cneVar = this.e;
-                int k = cneVar.k(i, i2, z);
-                return k == -1 ? cneVar.c(z) : k;
-            default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override // qt4, cne
-    public final bne m(int i, bne bneVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, bneVar, j);
-                bneVar.j = true;
-                return bneVar;
-            default:
-                return super.m(i, bneVar, j);
+                jp6Var.u(true);
+                break;
         }
     }
 }

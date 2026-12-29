@@ -1,20 +1,40 @@
 // default package
 
-import java.util.Map;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class a64 extends ev5 {
-    public static final a64 h = new a64(th9.h, 0);
+public final class a64 implements jz2, Serializable {
+    public static final a64 a = new a64();
 
-    @Override // ev5, r3
-    public final Map a() {
-        return this.e;
+    @Override // jz2
+    public final hz2 get(iz2 iz2Var) {
+        iz2Var.getClass();
+        return null;
     }
 
-    @Override // ev5
-    /* renamed from: m */
-    public final hv5 a() {
-        return this.e;
+    public final int hashCode() {
+        return 0;
+    }
+
+    @Override // jz2
+    public final jz2 minusKey(iz2 iz2Var) {
+        iz2Var.getClass();
+        return this;
+    }
+
+    @Override // jz2
+    public final jz2 plus(jz2 jz2Var) {
+        jz2Var.getClass();
+        return jz2Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // jz2
+    public final Object fold(Object obj, lx4 lx4Var) {
+        return obj;
     }
 }

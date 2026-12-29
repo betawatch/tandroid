@@ -1,29 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class zei extends vdi implements Runnable {
-    public final Runnable n;
+public final class zei extends c4 {
+    public static final Parcelable.Creator<zei> CREATOR = new w5i((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
 
-    public zei(Runnable runnable) {
-        runnable.getClass();
-        this.n = runnable;
-    }
-
-    @Override // vdi
-    public final String a() {
-        return ss6.o("task=[", this.n.toString(), "]");
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            this.n.run();
-        } catch (Error | RuntimeException e) {
-            if (vdi.f.f(this, null, new odi(e))) {
-                vdi.g(this);
-            }
-            throw e;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.m(parcel, 1, this.a);
+        n0i.g(parcel, 2, this.b);
+        n0i.k(parcel, 3, this.c, i);
+        n0i.c(parcel, 4, this.d);
+        n0i.s(parcel, r);
     }
 }

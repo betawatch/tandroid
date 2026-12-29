@@ -1,30 +1,42 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class yw3 {
-    public static final yw3 a;
-    public static final yw3 b;
-    public static final yw3 c;
-    public static final /* synthetic */ yw3[] d;
+public final class yw3 extends kh9 {
+    public final xw3[] a = new xw3[4];
+    public final ArrayList b = new ArrayList();
 
-    static {
-        yw3 yw3Var = new yw3("NONE", 0);
-        a = yw3Var;
-        yw3 yw3Var2 = new yw3("VERTICAL", 1);
-        b = yw3Var2;
-        yw3 yw3Var3 = new yw3("FULL", 2);
-        c = yw3Var3;
-        d = new yw3[]{yw3Var, yw3Var2, yw3Var3};
+    @Override // kh9
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        xw3[] xw3VarArr = this.a;
+        xw3 xw3Var = xw3VarArr[i];
+        byte b = 0;
+        if (xw3Var != null) {
+            xw3Var.c.removeCallbacks(xw3Var.d);
+            if (xw3Var.e) {
+                xw3Var.e = false;
+                ww3 ww3Var = xw3Var.b;
+                if (ww3Var != null) {
+                    ww3Var.a(xw3Var.a, false);
+                }
+            }
+            xw3Var.f = true;
+        }
+        xw3 xw3Var2 = new xw3(recyclerView, i, new ww3(this, b));
+        xw3VarArr[i] = xw3Var2;
+        return xw3Var2;
     }
 
-    public static yw3 valueOf(String str) {
-        return (yw3) Enum.valueOf(yw3.class, str);
-    }
-
-    public static yw3[] values() {
-        return (yw3[]) d.clone();
+    public final float b(int i) {
+        xw3 xw3Var = this.a[i];
+        if (Build.VERSION.SDK_INT < 31 || xw3Var == null || xw3Var.isFinished()) {
+            return 0.0f;
+        }
+        return xw3Var.getDistance();
     }
 }

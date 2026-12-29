@@ -1,19 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class rwh implements mz7 {
-    public static final rwh a = new rwh();
-
-    static {
-        fhg.l(fhg.h(mkg.class, new hig(1)));
-    }
-
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class rwh {
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x001f, code lost:
+    
+        if (r0.b <= 4294967295L) goto L20;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean a(mn7 mn7Var) {
+        if (!(mn7Var instanceof sp7) && !(mn7Var instanceof qp7)) {
+            if (mn7Var instanceof tp7) {
+                tp7 tp7Var = (tp7) mn7Var;
+                if (tp7Var.a <= 4294967295L) {
+                }
+            }
+            if (!(mn7Var instanceof au6)) {
+                return false;
+            }
+            int i = ((au6) mn7Var).d;
+            if (i != 1 && i != 23) {
+                return false;
+            }
         }
-        throw null;
+        return true;
     }
 }

@@ -1,23 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class x43 extends m43 {
-    public final Context e;
-    public c43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final l33 i;
+public final /* synthetic */ class x43 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d43 b;
+    public final /* synthetic */ r05 c;
 
-    public x43(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new l33(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    public /* synthetic */ x43(d43 d43Var, r05 r05Var, byte b) {
+        this.a = b;
+        this.b = d43Var;
+        this.c = r05Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.c;
+        d43 d43Var = this.b;
+        switch (b) {
+            case 0:
+                d43Var.r(obj);
+                break;
+            case 1:
+                if (obj == null) {
+                    obj = new q05("No provider data returned", (byte) 2);
+                }
+                d43Var.r(obj);
+                break;
+            default:
+                d43Var.r(obj);
+                break;
+        }
     }
 }

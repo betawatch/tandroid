@@ -1,48 +1,52 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class cxe {
-    public static final String c;
-    public static final String d;
-    public final wwe a;
-    public final dv5 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class cxe extends sh9 {
+    public int a;
+    public int b;
+    public final /* synthetic */ xxe c;
 
-    static {
-        String str = t7f.a;
-        c = "0";
-        d = "1";
+    public cxe(xxe xxeVar) {
+        this.c = xxeVar;
     }
 
-    public cxe(wwe wweVar, List list) {
-        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= wweVar.a)) {
-            throw new IndexOutOfBoundsException();
-        }
-        this.a = wweVar;
-        this.b = dv5.q(list);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && cxe.class == obj.getClass()) {
-            cxe cxeVar = (cxe) obj;
-            if (this.a.equals(cxeVar.a) && this.b.equals(cxeVar.b)) {
-                return true;
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
+    @Override // sh9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        boolean z;
+        boolean z2;
+        xxe xxeVar = this.c;
+        int K0 = xxeVar.J.K0();
+        if (K0 != -1) {
+            ci9 N = recyclerView.N(K0);
+            int top = N != null ? N.a.getTop() : 0;
+            int i3 = this.a;
+            if (i3 == K0) {
+                int i4 = this.b;
+                int i5 = i4 - top;
+                z = top < i4;
+                if (Math.abs(i5) <= 1) {
+                    z2 = false;
+                    if (z2) {
+                        xxeVar.P0(z || !xxeVar.O, true);
+                    }
+                    this.a = K0;
+                    this.b = top;
+                }
+            } else {
+                z = K0 > i3;
             }
+            z2 = true;
+            if (z2) {
+            }
+            this.a = K0;
+            this.b = top;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (this.b.hashCode() * 31) + this.a.hashCode();
-    }
-
-    public cxe(wwe wweVar, int i) {
-        this(wweVar, dv5.u(Integer.valueOf(i)));
     }
 }

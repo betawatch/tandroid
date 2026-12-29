@@ -1,31 +1,11 @@
 // default package
 
-import android.view.DisplayCutout;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class rs3 {
-    public final DisplayCutout a;
+public abstract class rs3 {
+    public static final kf3 a = kf3.d;
 
-    public rs3(DisplayCutout displayCutout) {
-        this.a = displayCutout;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || rs3.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((rs3) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "DisplayCutoutCompat{" + this.a + "}";
+    static {
+        int i = j7f.c;
     }
 }

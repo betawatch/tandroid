@@ -1,54 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class zn7 implements hm7 {
-    public final long a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
+public final class zn7 {
+    public final jo7 a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final zn7 e;
+    public final int f;
 
-    public zn7(long j, long j2, long j3, long j4, long j5) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-        this.d = j4;
-        this.e = j5;
-    }
-
-    @Override // hm7
-    public final dt4 a() {
-        return null;
-    }
-
-    @Override // hm7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zn7(tm4 tm4Var, jo7 jo7Var, int i, int i2, int i3, zn7 zn7Var, fdf fdfVar) {
+        this.a = jo7Var;
+        this.b = i;
+        jo7 jo7Var2 = jo7.h;
+        int i4 = (jo7Var == jo7Var2 || zn7Var == null) ? i2 : zn7Var.c;
+        this.c = i4;
+        this.d = i3;
+        this.e = zn7Var;
+        boolean z = false;
+        int i5 = zn7Var != null ? zn7Var.f : 0;
+        if ((jo7Var == jo7Var2 && zn7Var == null && i4 != 0) || (zn7Var != null && i4 != zn7Var.c)) {
+            z = true;
         }
-        if (obj != null && zn7.class == obj.getClass()) {
-            zn7 zn7Var = (zn7) obj;
-            if (this.a == zn7Var.a && this.b == zn7Var.b && this.c == zn7Var.c && this.d == zn7Var.d && this.e == zn7Var.e) {
-                return true;
+        i5 = (zn7Var == null || jo7Var != zn7Var.a || z) ? i5 + jo7Var.a(fdfVar) + 4 : i5;
+        int ordinal = jo7Var.ordinal();
+        if (ordinal != 1) {
+            if (ordinal == 2) {
+                i5 += i3 != 1 ? 11 : 6;
+            } else if (ordinal == 4) {
+                i5 += ((String) tm4Var.c).substring(i, i3 + i).getBytes(((nw3) tm4Var.d).a[i2].charset()).length << 3;
+                if (z) {
+                    i5 += 12;
+                }
+            } else if (ordinal == 6) {
+                i5 += 13;
             }
+        } else {
+            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return frh.b(this.e) + ((frh.b(this.d) + ((frh.b(this.c) + ((frh.b(this.b) + ((frh.b(this.a) + 527) * 31)) * 31)) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Motion photo metadata: photoStartPosition=" + this.a + ", photoSize=" + this.b + ", photoPresentationTimestampUs=" + this.c + ", videoStartPosition=" + this.d + ", videoSize=" + this.e;
-    }
-
-    @Override // hm7
-    public final void b(tz6 tz6Var) {
+        this.f = i5;
     }
 }

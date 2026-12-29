@@ -1,66 +1,158 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
+import android.content.SharedPreferences;
+import android.util.LongSparseArray;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public abstract class q0i {
-    public static Bitmap a(dm5 dm5Var, int i, int i2) {
-        int ceil = (int) Math.ceil(nm.p * 1.9f);
-        int b = b(dm5Var) << 1;
-        float max = Math.max(1.0f, nm.p * 2.5f);
-        float f = 1.9f * nm.p;
-        float f2 = i;
-        int ceil2 = (int) Math.ceil(f2 / max);
-        int i3 = ceil2 + 1;
-        float[] fArr = new float[i3];
-        int i4 = 0;
-        while (i4 < i3) {
-            int i5 = ((i2 ^ 40503) * 668265263) + (374761393 * i4);
-            int i6 = (i5 ^ (i5 >>> 13)) * 1274126177;
-            int i7 = i4;
-            fArr[i7] = (float) (((((i6 ^ (i6 >>> 16)) >>> 8) / 1.6777216E7d) - 0.5d) * 2.0d * f);
-            i4 = i7 + 1;
+    public static h3a a;
+    public static h3a b;
+    public static h3a c;
+
+    public static h3a a(int i) {
+        if (i == 1) {
+            return a;
         }
-        Bitmap createBitmap = Bitmap.createBitmap(i, b, Bitmap.Config.ALPHA_8);
-        Canvas canvas = new Canvas(createBitmap);
-        float f3 = ceil;
-        float f4 = b - ceil;
-        float max2 = Math.max(1.0f, 2.5f * nm.p);
-        Path path = new Path();
-        for (int i8 = 0; i8 < i3; i8++) {
-            float min = Math.min(i8 * max2, f2);
-            float f5 = fArr[i8] + f3;
-            if (i8 == 0) {
-                path.moveTo(min, f5);
-            } else {
-                path.lineTo(min, f5);
+        if (i == 2) {
+            return b;
+        }
+        if (i == 4) {
+            return c;
+        }
+        return null;
+    }
+
+    public static void b(SharedPreferences sharedPreferences) {
+        int i = (sharedPreferences.getBoolean("save_gallery", false) && z21.b) ? 7 : sharedPreferences.getInt("save_gallery_flags", -1);
+        if (i != -1) {
+            sharedPreferences.edit().remove("save_gallery").remove("save_gallery_flags").apply();
+            h3a h3aVar = new h3a();
+            a = h3aVar;
+            boolean z = (i & 1) != 0;
+            h3aVar.b = z;
+            h3aVar.a = z;
+            h3aVar.c = 104857600L;
+            h3aVar.e("user", sharedPreferences);
+            h3a h3aVar2 = new h3a();
+            b = h3aVar2;
+            h3a h3aVar3 = a;
+            boolean z2 = (i & 2) != 0;
+            h3aVar3.b = z2;
+            h3aVar2.a = z2;
+            h3aVar2.c = 104857600L;
+            h3aVar2.e("groups", sharedPreferences);
+            h3a h3aVar4 = new h3a();
+            c = h3aVar4;
+            boolean z3 = (i & 4) != 0;
+            h3aVar4.b = z3;
+            h3aVar4.a = z3;
+            h3aVar4.c = 104857600L;
+            h3aVar4.e("channels", sharedPreferences);
+        } else {
+            a = h3a.d("user", sharedPreferences);
+            b = h3a.d("groups", sharedPreferences);
+            c = h3a.d("channels", sharedPreferences);
+        }
+        a.d = (byte) 1;
+        b.d = (byte) 2;
+        c.d = (byte) 4;
+    }
+
+    public static LongSparseArray c(SharedPreferences sharedPreferences) {
+        LongSparseArray longSparseArray = new LongSparseArray();
+        int i = sharedPreferences.getInt("count", 0);
+        for (int i2 = 0; i2 < i; i2++) {
+            f3a f3aVar = new f3a();
+            f3aVar.d = sharedPreferences.getLong(i2 + "_dialog_id", 0L);
+            f3aVar.a = sharedPreferences.getBoolean(i2 + "_photo", false);
+            f3aVar.b = sharedPreferences.getBoolean(i2 + "_video", false);
+            f3aVar.c = sharedPreferences.getLong(i2 + "_limitVideo", 104857600L);
+            long j = f3aVar.d;
+            if (j != 0) {
+                longSparseArray.put(j, f3aVar);
             }
         }
-        while (ceil2 >= 0) {
-            path.lineTo(Math.min(ceil2 * max2, f2), fArr[ceil2] + f4);
-            ceil2--;
+        return longSparseArray;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x003b, code lost:
+    
+        if (dc7.Z4(r9.k) == false) goto L19;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0047  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0056  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x004c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean d(int i, bh4 bh4Var, dc7 dc7Var, int i2) {
+        h3a h3aVar;
+        boolean z;
+        if (i == 1) {
+            h3aVar = a;
+        } else {
+            if (i != 4) {
+                if (i == 2) {
+                    h3aVar = b;
+                }
+            }
+            h3aVar = c;
         }
-        path.close();
-        Paint paint = new Paint(1);
-        paint.setColor(-16777216);
-        canvas.drawPath(path, paint);
-        return createBitmap;
+        h3aVar.getClass();
+        f3a f3aVar = (f3a) t9f.h(i2).l(h3aVar.d).get(bh4Var.a);
+        if (dc7Var != null) {
+            if (!dc7Var.c4() && !dc7Var.y4()) {
+            }
+        }
+        if (bh4Var.c != 3) {
+            z = false;
+            long a2 = dc7Var == null ? dc7Var.a2() : bh4Var.d;
+            boolean z2 = h3aVar.b;
+            boolean z3 = h3aVar.a;
+            long j = h3aVar.c;
+            if (f3aVar != null) {
+                z2 = f3aVar.b;
+                z3 = f3aVar.a;
+                j = f3aVar.c;
+            }
+            return z ? z3 : !(!z2 || (j != -1 && a2 >= j));
+        }
+        z = true;
+        if (dc7Var == null) {
+        }
+        boolean z22 = h3aVar.b;
+        boolean z32 = h3aVar.a;
+        long j2 = h3aVar.c;
+        if (f3aVar != null) {
+        }
+        if (z) {
+        }
     }
 
-    public static int b(dm5 dm5Var) {
-        dm5Var.getClass();
-        return Math.max(1, (int) Math.ceil(0.5f * nm.p)) + (((int) Math.ceil(1.9f * nm.p)) << 1);
+    public static void e(SharedPreferences sharedPreferences, LongSparseArray longSparseArray) {
+        sharedPreferences.edit().clear().apply();
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putInt("count", longSparseArray.size());
+        for (int i = 0; i < longSparseArray.size(); i++) {
+            f3a f3aVar = (f3a) longSparseArray.valueAt(i);
+            edit.putLong(oq1.o(i, "_dialog_id"), f3aVar.d);
+            edit.putBoolean(i + "_photo", f3aVar.a);
+            edit.putBoolean(i + "_video", f3aVar.b);
+            edit.putLong(i + "_limitVideo", f3aVar.c);
+        }
+        edit.apply();
     }
 
-    public static void c(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
-        int min = Math.min(i, bitmap.getWidth());
-        int i4 = (int) f;
-        int i5 = (int) f2;
-        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
+    public static void f(int i) {
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
+        if (i == 1) {
+            a.e("user", sharedPreferences);
+        } else if (i == 2) {
+            b.e("groups", sharedPreferences);
+        } else if (i == 4) {
+            c.e("channels", sharedPreferences);
+        }
     }
 }

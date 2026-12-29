@@ -4,15 +4,15 @@ import java.util.Comparator;
 import java.util.SortedMap;
 import java.util.SortedSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class k3 extends f3 implements SortedSet {
-    public final /* synthetic */ sp7 d;
+    public final /* synthetic */ xq7 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k3(sp7 sp7Var, SortedMap sortedMap) {
-        super(sp7Var, sortedMap);
-        this.d = sp7Var;
+    public k3(xq7 xq7Var, SortedMap sortedMap) {
+        super(xq7Var, sortedMap);
+        this.d = xq7Var;
     }
 
     public SortedMap c() {

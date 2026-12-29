@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final class d {
     public long A;
@@ -89,7 +89,7 @@ public final class d {
         }
         AudioRecorderNative audioRecorderNative = this.t;
         if (audioRecorderNative == null || audioRecorderNative.g(i, byteBuffer) == 0) {
-            vce.b("Native Opus encoding failed");
+            rfe.b("Native Opus encoding failed");
         }
     }
 
@@ -118,12 +118,12 @@ public final class d {
                 throw new IllegalStateException("AudioRecord read failed: " + read);
             }
             byteBuffer.limit(read);
-            ykf ykfVar = i2i.a;
-            if (ykfVar != null && read > 0) {
+            sof sofVar = p5i.a;
+            if (sofVar != null && read > 0) {
                 try {
-                    ykfVar.n(read, byteBuffer);
+                    sofVar.n(read, byteBuffer);
                 } catch (Throwable th) {
-                    tg4.g(th, true);
+                    ug4.g(th, true);
                 }
             }
             int i = read / 2;
@@ -152,9 +152,9 @@ public final class d {
                                 long k = j50Var.k();
                                 double d = sqrt;
                                 if (d >= 0.0d) {
-                                    MediaController mediaController = ((gu6) j50Var.f.b).a;
+                                    MediaController mediaController = ((mv6) j50Var.f.b).a;
                                     mediaController.l1 = k;
-                                    yv7.f(mediaController.j1).k(yv7.m2, Integer.valueOf(mediaController.i1), Double.valueOf(d / 2.0d));
+                                    ex7.f(mediaController.j1).k(ex7.m2, Integer.valueOf(mediaController.i1), Double.valueOf(d / 2.0d));
                                 }
                             }
                         }

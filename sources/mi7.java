@@ -1,17 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class mi7 {
-    public final mxb a;
-    public final tub b;
-    public final qzc c;
-    public final yxb d;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.c;
 
-    public mi7(tub tubVar, mxb mxbVar, yxb yxbVar, qzc qzcVar) {
-        this.a = mxbVar;
-        this.b = tubVar;
-        this.c = qzcVar;
-        this.d = yxbVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mi7 implements nbf {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ax7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ mi7(mk7 mk7Var, long j, e eVar, qzd qzdVar, boolean z) {
+        this.d = mk7Var;
+        this.c = j;
+        this.e = eVar;
+        this.f = qzdVar;
+        this.b = z;
+    }
+
+    @Override // nbf
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        Object obj3 = this.f;
+        boolean z = this.b;
+        Object obj4 = this.e;
+        ax7 ax7Var = this.d;
+        switch (b) {
+            case 0:
+                mk7 mk7Var = (mk7) ax7Var;
+                e eVar = (e) obj4;
+                qzd qzdVar = (qzd) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (tL_error != null) {
+                    qk.c0(mk7Var.currentAccount, tL_error, eVar, qzdVar, Boolean.valueOf(z));
+                    break;
+                } else {
+                    mk7Var.getClass();
+                    nm.i3(new ki7(mk7Var, this.c, (byte) 20), 1000L);
+                    break;
+                }
+            default:
+                gvf gvfVar = (gvf) ax7Var;
+                String str = (String) obj4;
+                c cVar = (c) obj3;
+                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                String str2 = (String) obj2;
+                if (str2 == null) {
+                    wallettransaction.peer = c.i(gvfVar.f, gvfVar.h, gvfVar.n);
+                    wallettransaction.comment = str;
+                    wallettransaction.comment_encrypted = z;
+                    wallettransaction.date = gvfVar.getConnectionsManager().getCurrentTime();
+                    nm.x1(gvfVar.L);
+                    wrf.V0(gvfVar.getParentActivity(), gvfVar.getCurrentAccount(), wallettransaction, new yuf(gvfVar, cVar, this.c, (byte) 1), new wuf(gvfVar, (byte) 4), gvfVar.v0(), null, gvfVar.getResourceProvider());
+                    nm.i3(new uuf(gvfVar, (byte) 3), 1000L);
+                    break;
+                } else {
+                    gvfVar.h0.setLoading(false);
+                    v41.b0(gvfVar).f0(str2, false);
+                    break;
+                }
+        }
+    }
+
+    public /* synthetic */ mi7(gvf gvfVar, String str, boolean z, c cVar, long j) {
+        this.d = gvfVar;
+        this.e = str;
+        this.b = z;
+        this.f = cVar;
+        this.c = j;
     }
 }

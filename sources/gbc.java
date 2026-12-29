@@ -1,43 +1,53 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class gbc extends uac {
-    public String address;
-    public t0c geo;
-    public String provider;
-    public String title;
-    public String venue_id;
-    public String venue_type;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class gbc extends dbc {
+    public long amount;
+    public g8c boost_peer;
+    public String currency;
+    public int flags;
+    public TLRPC.TL_textWithEntities message;
+    public ArrayList<sbc> users = new ArrayList<>();
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "mediaAreaVenue";
+        return "inputStorePaymentPremiumGiftCode";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.coordinates = vac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.geo = t0c.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.title = inputSerializedData.readString(z);
-        this.address = inputSerializedData.readString(z);
-        this.provider = inputSerializedData.readString(z);
-        this.venue_id = inputSerializedData.readString(z);
-        this.venue_type = inputSerializedData.readString(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.users = Vector.deserialize(inputSerializedData, new xrb((byte) 8), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.boost_peer = g8c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.currency = inputSerializedData.readString(z);
+        this.amount = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1098720356);
-        this.coordinates.serializeToStream(outputSerializedData);
-        this.geo.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.title);
-        outputSerializedData.writeString(this.address);
-        outputSerializedData.writeString(this.provider);
-        outputSerializedData.writeString(this.venue_id);
-        outputSerializedData.writeString(this.venue_type);
+        outputSerializedData.writeInt32(-75955309);
+        outputSerializedData.writeInt32(this.flags);
+        Vector.serialize(outputSerializedData, this.users);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.boost_peer.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeString(this.currency);
+        outputSerializedData.writeInt64(this.amount);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.message.serializeToStream(outputSerializedData);
+        }
     }
 }

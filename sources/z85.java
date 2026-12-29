@@ -1,152 +1,405 @@
 // default package
 
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.animation.PathInterpolator;
+import android.util.Pair;
+import android.util.SparseIntArray;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class z85 extends Drawable {
-    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
-    public final PathInterpolator a;
-    public final GradientDrawable b;
-    public final byte e;
-    public final int[] f;
-    public int g;
-    public final Paint c = new Paint(1);
-    public final Rect d = new Rect();
-    public int h = yv7.d4;
+public abstract class z85 extends e {
+    public ys0 H;
+    public int I;
+    public xb6 J;
+    public boolean K;
+    public boolean L;
+    public int M;
+    public int N;
+    public final Paint O;
+    public int P;
+    public boolean Q;
+    public int R;
+    public int S;
+    public int T;
+    public int U;
+    public final w85 a;
+    public final w85 b;
+    public ch9 c;
+    public Drawable d;
+    public c5b e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public int r;
+    public y85 s;
+    public float w;
+    public final Canvas x;
+    public float y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public z85(int i2) {
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        this.b = gradientDrawable;
-        this.a = i;
-        this.f = new int[8];
-        this.e = i2;
-        if (i2 == 1) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
-        } else if (i2 == 2) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
-        } else if (i2 == 4) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
-        } else if (i2 == 8) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
-        }
-        b(0);
+    public z85() {
+        super(null);
+        int i = yle.yk;
+        int i2 = yle.zk;
+        int i3 = yle.Ak;
+        int i4 = yle.Bk;
+        this.a = new w85(i, i2, i3, i4, null, (byte) 0);
+        w85 w85Var = new w85(i, i2, i3, i4, null, (byte) 1);
+        this.b = w85Var;
+        this.x = new Canvas(Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888));
+        this.I = -1;
+        this.K = true;
+        this.O = new Paint();
+        w85Var.n = true;
+        this.T = -1;
     }
 
-    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
-        int length = iArr.length - 1;
-        int alpha = Color.alpha(i2);
-        for (int i3 = length; i3 >= 0; i3--) {
-            iArr[i3] = ro2.p(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
-        }
-    }
-
-    public final void b(int i2) {
-        if (this.g == i2) {
+    public void C0() {
+        View view;
+        int i;
+        ch9 ch9Var = this.c;
+        if (ch9Var == null || ch9Var.getChildCount() <= 0) {
             return;
         }
-        this.g = i2;
-        PathInterpolator pathInterpolator = this.a;
-        int[] iArr = this.f;
-        a(pathInterpolator, i2, iArr);
-        this.b.setColors(iArr);
-        this.c.setColor(aje.q1(this.h / 255.0f, this.g));
-    }
-
-    public final void c(int i2, int i3) {
-        Rect rect = this.d;
-        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
-            return;
-        }
-        rect.set(0, i2, 0, i3);
-        onBoundsChange(getBounds());
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        GradientDrawable gradientDrawable;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        Rect bounds = getBounds();
-        if (!bounds.isEmpty()) {
-            Paint paint = this.c;
-            Rect rect = this.d;
-            byte b = this.e;
-            if (b == 1 && (i5 = rect.left) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(bounds.left, bounds.top, Math.min(bounds.right, r2 + i5), bounds.bottom, paint);
-            } else if (b == 2 && (i4 = rect.top) > 0) {
-                float f = bounds.left;
-                int i6 = bounds.top;
-                float f2 = i6;
-                float f3 = bounds.right;
-                float min = Math.min(bounds.bottom, i6 + i4);
-                canvas2 = canvas;
-                canvas2.drawRect(f, f2, f3, min, paint);
-            } else if (b == 4 && (i3 = rect.right) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(Math.max(bounds.left, bounds.right - i3), bounds.top, bounds.right, bounds.bottom, paint);
-            } else if (b == 8 && (i2 = rect.bottom) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(bounds.left, Math.max(bounds.top, bounds.bottom - i2), bounds.right, bounds.bottom, paint);
+        int i2 = 0;
+        while (true) {
+            if (i2 >= this.c.getChildCount()) {
+                view = null;
+                i = -1;
+                break;
             }
-            gradientDrawable = this.b;
-            if (gradientDrawable.getBounds().isEmpty()) {
-                gradientDrawable.draw(canvas2);
+            view = this.c.getChildAt(i2);
+            this.c.getClass();
+            i = RecyclerView.U(view);
+            if (i >= 0 && view.getTop() < Integer.MAX_VALUE) {
+                view.getTop();
+                break;
+            }
+            i2++;
+        }
+        if (view != null) {
+            this.T = i;
+            this.U = view.getTop();
+        }
+    }
+
+    public final Paint D0(float f, float f2) {
+        int measuredWidth = this.s.getMeasuredWidth();
+        int measuredHeight = this.s.getMeasuredHeight();
+        w85 w85Var = this.b;
+        w85Var.d(0, (-f) - ((this.s.getMeasuredWidth() * 0.1f) * this.n), 0, measuredWidth, -f2, measuredHeight);
+        return w85Var.f;
+    }
+
+    public final void E0() {
+        if (this.s.getMeasuredWidth() == 0 || this.s.getMeasuredHeight() == 0 || this.H == null) {
+            return;
+        }
+        int measuredWidth = this.s.getMeasuredWidth();
+        int measuredHeight = this.s.getMeasuredHeight();
+        w85 w85Var = this.a;
+        w85Var.d(0, 0.0f, 0, measuredWidth, 0.0f, measuredHeight);
+        Canvas canvas = this.x;
+        canvas.save();
+        canvas.scale(100.0f / this.s.getMeasuredWidth(), 100.0f / this.s.getMeasuredHeight());
+        canvas.drawRect(0.0f, 0.0f, this.s.getMeasuredWidth(), this.s.getMeasuredHeight(), w85Var.f);
+        canvas.restore();
+    }
+
+    public final void F0() {
+        if (this.H != null) {
+            if (this.actionBar == null && this.simpleActionBar == null) {
                 return;
             }
+            this.O.setColor(getThemedColor(yle.b5));
+            if (this.actionBar != null) {
+                int v0 = yle.v0(null, yle.Ck, false);
+                if (v0 != this.R) {
+                    this.R = v0;
+                    this.actionBar.M(v0, false);
+                }
+                int p = so2.p(v0, 60);
+                a aVar = this.actionBar;
+                if (aVar.t0 != p) {
+                    aVar.L(p, false);
+                }
+            }
+            this.e.a.g();
+            ys0 ys0Var = this.H;
+            if (ys0Var != null) {
+                boolean z = this.Q;
+                TextView textView = (TextView) ys0Var.b;
+                if (z) {
+                    int i = yle.A6;
+                    textView.setTextColor(yle.v0(null, i, false));
+                    ((od6) this.H.c).setTextColor(yle.v0(null, i, false));
+                    ((od6) this.H.c).setLinkTextColor(yle.v0(null, yle.Rc, false));
+                } else {
+                    int i2 = yle.Ck;
+                    textView.setTextColor(yle.v0(null, i2, false));
+                    ((od6) this.H.c).setTextColor(yle.v0(null, i2, false));
+                    ((od6) this.H.c).setLinkTextColor(yle.v0(null, yle.Rc, false));
+                }
+            }
+            E0();
+        }
+    }
+
+    public final void G0(boolean z) {
+        if (z != this.f) {
+            this.f = z;
+            this.e.setPaused(z);
+            this.s.invalidate();
+        }
+    }
+
+    public boolean H0() {
+        return this instanceof l9b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public View createView(Context context) {
+        this.hasOwnBackground = true;
+        Rect rect = new Rect();
+        Drawable mutate = context.getDrawable(R.drawable.sheet_shadow_round).mutate();
+        this.d = mutate;
+        int themedColor = getThemedColor(yle.b5);
+        this.S = themedColor;
+        mutate.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+        this.d.getPadding(rect);
+        lr5 lr5Var = this.parentLayout;
+        this.M = (lr5Var == null || !((ActionBarLayout) lr5Var).W0) ? nm.m : 0;
+        this.s = new y85(this, getParentActivity());
+        if (this.simpleActionBar == null) {
+            lr5 lr5Var2 = this.parentLayout;
+            if (lr5Var2 != null && ((ActionBarLayout) lr5Var2).W0) {
+                this.actionBar.setOccupyStatusBar(false);
+            }
+            this.actionBar.setAddToContainer(false);
+        }
+        this.c = new ch9(context, null);
+        xb6 t0 = t0(context);
+        this.J = t0;
+        this.c.setLayoutManager(t0);
+        xb6 xb6Var = this.J;
+        if (xb6Var instanceof ni4) {
+            ((ni4) xb6Var).R = true;
+        }
+        gh9 s0 = s0();
+        this.c.setAdapter(s0);
+        boolean z = s0 instanceof f8f;
+        ch9 ch9Var = this.c;
+        if (z) {
+            y22 y22Var = new y22(this, (byte) 2);
+            int M = nm.M(12.0f);
+            float M2 = nm.M(16.0f);
+            ch9Var.getClass();
+            SparseIntArray sparseIntArray = new SparseIntArray();
+            Pair pair = new Pair(new q(ch9Var, y22Var, sparseIntArray, (byte) 3), new y22(sparseIntArray, (byte) 8));
+            ch9Var.B1((vbf) pair.first, (vbf) pair.second, M, M2, true);
+        } else {
+            ch9Var.setSections(true);
+        }
+        this.c.setClipToPadding(false);
+        this.c.l(new fq2(this, (byte) 18));
+        this.H = new ys0(context);
+        y85 y85Var = this.s;
+        c5b u0 = u0();
+        this.e = u0;
+        y85Var.addView(u0, euh.c(-2.0f, -1));
+        this.s.addView(this.H, euh.c(-2.0f, -1));
+        q0();
+        this.s.addView(x0());
+        this.fragmentView = this.s;
+        gi2 gi2Var = new gi2(this, (byte) 22);
+        gva gvaVar = this.simpleActionBar;
+        if (gvaVar != null) {
+            gvaVar.setBackground(null);
+            this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+            this.simpleActionBar.setActionBarMenuOnItemClick(gi2Var);
+            this.simpleActionBar.setForceSkipTouches(true);
+        } else {
+            this.actionBar.setBackground(null);
+            this.actionBar.setCastShadows(false);
+            this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+            this.actionBar.setActionBarMenuOnItemClick(gi2Var);
+            this.actionBar.setForceSkipTouches(true);
+        }
+        F0();
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return i1i.a(new v20(this, (byte) 7), yle.uk, yle.vk, yle.wk, yle.xk, yle.yk, yle.zk, yle.Ak, yle.Bk, yle.Ck, yle.Ek, yle.Fk, yle.Dk, yle.Ik);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isActionBarCrossfadeEnabled() {
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return this.Q && !yle.I.o();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onDialogDismiss(Dialog dialog) {
+        super.onDialogDismiss(dialog);
+        G0(false);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onInsets(int i, int i2, int i3, int i4) {
+        this.c.setPadding(0, 0, 0, i4);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onPause() {
+        super.onPause();
+        c5b c5bVar = this.e;
+        if (c5bVar != null) {
+            c5bVar.setPaused(true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public void onResume() {
+        super.onResume();
+        this.e.setPaused(false);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            int themedColor = getThemedColor(yle.b5);
+            Drawable drawable = this.d;
+            if (drawable != null && themedColor != this.S) {
+                this.S = themedColor;
+                drawable.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+            }
+            c5b c5bVar = this.e;
+            if (c5bVar == null || c5bVar.a == null || this.s == null) {
+                return;
+            }
+            F0();
+        } catch (Exception e) {
+            ug4.g(e, true);
+        }
+    }
+
+    public void p0() {
+        ch9 ch9Var = this.c;
+        if (ch9Var == null || this.J == null || this.T < 0) {
             return;
         }
-        canvas2 = canvas;
-        gradientDrawable = this.b;
-        if (gradientDrawable.getBounds().isEmpty()) {
+        int i = this.U;
+        ch9Var.N(0);
+        this.J.g1(this.T, i);
+        this.T = -1;
+    }
+
+    public void q0() {
+        this.s.addView(this.c, euh.c(-1.0f, -1));
+    }
+
+    public final void r0(String str, CharSequence charSequence, FrameLayout frameLayout, ie ieVar) {
+        ys0 ys0Var = this.H;
+        FrameLayout frameLayout2 = (FrameLayout) ys0Var.e;
+        ((TextView) ys0Var.b).setText(str);
+        od6 od6Var = (od6) ys0Var.c;
+        od6Var.setText(charSequence);
+        od6Var.setMaxWidth(an5.a(od6Var.getText(), od6Var.getPaint()));
+        FrameLayout frameLayout3 = (FrameLayout) ys0Var.d;
+        if (frameLayout != null) {
+            frameLayout3.removeAllViews();
+            frameLayout3.addView(frameLayout, euh.e(-1, -2, 1));
+            frameLayout3.setClickable(frameLayout.isClickable());
+        } else {
+            frameLayout3.setClickable(false);
         }
+        if (ieVar != null) {
+            frameLayout2.removeAllViews();
+            frameLayout2.addView(ieVar, euh.e(-1, -2, 1));
+            frameLayout2.setClickable(ieVar.isClickable());
+        } else {
+            frameLayout2.setClickable(false);
+        }
+        ys0Var.requestLayout();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.h;
+    public abstract gh9 s0();
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final Dialog showDialog(Dialog dialog) {
+        Dialog showDialog = super.showDialog(dialog);
+        G0(showDialog != null);
+        return showDialog;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    public xb6 t0(Context context) {
+        return this.K ? new ni4((nm.M(68.0f) + this.M) - nm.M(16.0f), this.c) : new xb6();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        int i2 = rect.left;
-        Rect rect2 = this.d;
-        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
+    public c5b u0() {
+        return new wb(getParentActivity(), (byte) 3);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i2) {
-        this.h = i2;
-        this.b.setAlpha(i2);
-        this.c.setColor(aje.q1(this.h / 255.0f, this.g));
+    public boolean v0() {
+        return !(this instanceof l9b);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
+    public View w0(Context context) {
+        ub ubVar = new ub((byte) 14, (Activity) context, this);
+        ubVar.setTag(-33024);
+        return ubVar;
+    }
+
+    public final FrameLayout x0() {
+        gva gvaVar = this.simpleActionBar;
+        return gvaVar != null ? gvaVar : this.actionBar;
+    }
+
+    public float y0() {
+        return 0.0f;
+    }
+
+    public View z0() {
+        return this.c;
+    }
+
+    public void A0(boolean z) {
+    }
+
+    public void B0(float f) {
     }
 }

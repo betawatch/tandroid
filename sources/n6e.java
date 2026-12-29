@@ -4,49 +4,42 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class n6e extends TLMethod {
-    public boolean ascending;
     private int flags;
-    public boolean inbound;
-    public int limit;
-    public String offset;
-    public boolean outbound;
-    public p5c peer;
-    public String subscription_id;
-    public boolean ton;
+    public int id;
+    public g8c peer;
+    public String to_lang;
+    public String tone;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ggd.TLdeserialize(inputSerializedData, i, z);
+        return TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getStarsTransactions";
+        return "messages.summarizeText";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1775912279);
-        int flag = TLObject.setFlag(this.flags, 1, this.inbound);
+        outputSerializedData.writeInt32(-1413754042);
+        int flag = TLObject.setFlag(this.flags, 1, this.to_lang != null);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.outbound);
+        int flag2 = TLObject.setFlag(flag, 4, this.tone != null);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.ascending);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 16, this.ton);
-        this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 8, this.subscription_id != null);
-        this.flags = flag5;
-        outputSerializedData.writeInt32(flag5);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            outputSerializedData.writeString(this.subscription_id);
-        }
+        outputSerializedData.writeInt32(flag2);
         this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.to_lang);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.tone);
+        }
     }
 }

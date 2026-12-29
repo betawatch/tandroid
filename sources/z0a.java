@@ -1,29 +1,31 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class z0a extends a2 {
-    public z0a() {
-        super("stsd");
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class z0a extends in0 {
+    public final RectF m0;
+
+    public z0a(a1a a1aVar) {
+        super(a1aVar, a1aVar, a1aVar);
+        this.m0 = new RectF();
     }
 
-    @Override // a2, g01
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(e());
-        ByteBuffer allocate = ByteBuffer.allocate(8);
-        mph.f(0, allocate);
-        mph.e(0, allocate);
-        allocate.putInt(this.b.size());
-        writableByteChannel.write((ByteBuffer) allocate.rewind());
-        d(writableByteChannel);
-    }
-
-    @Override // a2, g01
-    public final long getSize() {
-        long b = b();
-        return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
+    @Override // in0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.V.m;
+        if (rect.isEmpty() || this.c == 0) {
+            return;
+        }
+        RectF rectF = this.m0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        p99.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
     }
 }

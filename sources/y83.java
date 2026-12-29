@@ -1,115 +1,115 @@
 // default package
 
+import android.content.Context;
 import android.content.SharedPreferences;
-import java.util.ArrayList;
+import android.os.Build;
+import java.io.File;
 import java.util.Iterator;
-import java.util.List;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class y83 extends dob implements kx4 {
-    public Iterator a;
-    public cra b;
-    public Object c;
-    public byte d;
-    public /* synthetic */ Object e;
-    public final /* synthetic */ List f;
-    public final /* synthetic */ ArrayList h;
+public final class y83 extends lqb implements xw4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y83(List list, ArrayList arrayList, uy2 uy2Var) {
-        super(2, uy2Var);
-        this.f = list;
-        this.h = arrayList;
+    public /* synthetic */ y83(Object obj, wy2 wy2Var, byte b) {
+        super(1, wy2Var);
+        this.a = b;
+        this.c = obj;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        y83 y83Var = new y83(this.f, this.h, uy2Var);
-        y83Var.e = obj;
-        return y83Var;
-    }
-
-    @Override // kx4
-    public final Object invoke(Object obj, Object obj2) {
-        return ((y83) create(obj, (uy2) obj2)).invokeSuspend(j4f.a);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0066  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0093  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0095 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0043  */
-    @Override // oh0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        Iterator it;
-        List list;
-        cra craVar;
-        Iterator it2;
-        Object obj2;
-        byte b = this.d;
-        uy2 uy2Var = null;
-        qz2 qz2Var = qz2.a;
-        if (b == 0) {
-            gwh.b(obj);
-            obj = this.e;
-            it = this.f.iterator();
-            list = this.h;
-        } else if (b == 1) {
-            obj2 = this.c;
-            cra craVar2 = this.b;
-            it2 = this.a;
-            List list2 = (List) this.e;
-            gwh.b(obj);
-            craVar = craVar2;
-            list = list2;
-            if (!((Boolean) obj).booleanValue()) {
-                list.add(new x83(craVar, uy2Var, (byte) 0));
-                this.e = list;
-                this.a = it2;
-                this.b = null;
-                this.c = null;
-                this.d = (byte) 2;
-                obj = craVar.b.a(new gra((SharedPreferences) craVar.e.getValue(), craVar.f), obj2, this);
-                if (obj != qz2Var) {
-                    it = it2;
-                }
-                return qz2Var;
-            }
-            obj = obj2;
-            it = it2;
-        } else {
-            if (b != 2) {
-                vce.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-            it = this.a;
-            list = (List) this.e;
-            gwh.b(obj);
+    public final wy2 create(wy2 wy2Var) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                return new y83((vsa) obj, wy2Var, (byte) 0);
+            default:
+                return new y83((la3) obj, wy2Var, (byte) 1);
         }
-        if (!it.hasNext()) {
-            cra craVar3 = (cra) it.next();
-            this.e = list;
-            this.a = it;
-            this.b = craVar3;
-            this.c = obj;
-            this.d = (byte) 1;
-            Object a = craVar3.a(obj, this);
-            if (a != qz2Var) {
-                Iterator it3 = it;
-                obj2 = obj;
-                obj = a;
-                craVar = craVar3;
-                it2 = it3;
-                if (!((Boolean) obj).booleanValue()) {
+    }
+
+    @Override // xw4
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        a8f a8fVar = a8f.a;
+        wy2 wy2Var = (wy2) obj;
+        switch (b) {
+        }
+        return ((y83) create(wy2Var)).invokeSuspend(a8fVar);
+    }
+
+    @Override // oh0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.c;
+        sz2 sz2Var = sz2.a;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                a8f a8fVar = a8f.a;
+                if (z) {
+                    if (z) {
+                        wzh.b(obj);
+                        return a8fVar;
+                    }
+                    rfe.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
                 }
-                if (!it.hasNext()) {
+                wzh.b(obj);
+                vsa vsaVar = (vsa) obj2;
+                this.b = true;
+                SharedPreferences.Editor edit = ((SharedPreferences) vsaVar.e.getValue()).edit();
+                LinkedHashSet linkedHashSet = vsaVar.f;
+                if (linkedHashSet == null) {
+                    edit.clear();
+                } else {
+                    Iterator it = linkedHashSet.iterator();
+                    while (it.hasNext()) {
+                        edit.remove((String) it.next());
+                    }
+                }
+                if (!edit.commit()) {
+                    ej6.n("Unable to delete migrated keys from SharedPreferences.");
+                    return null;
+                }
+                if (((SharedPreferences) vsaVar.e.getValue()).getAll().isEmpty()) {
+                    Context context = vsaVar.c;
+                    String str = vsaVar.d;
+                    if (Build.VERSION.SDK_INT >= 24) {
+                        tsa.a(context, str);
+                    } else {
+                        File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str.concat(".xml"));
+                        File file2 = new File(file.getPath() + ".bak");
+                        file.delete();
+                        file2.delete();
+                    }
+                }
+                if (linkedHashSet != null) {
+                    linkedHashSet.clear();
+                }
+                if (a8fVar == sz2Var) {
+                    return sz2Var;
+                }
+                return a8fVar;
+            default:
+                boolean z2 = this.b;
+                if (!z2) {
+                    wzh.b(obj);
+                    this.b = true;
+                    Object invoke = ((la3) obj2).invoke(this);
+                    return invoke == sz2Var ? sz2Var : invoke;
+                }
+                if (z2) {
+                    wzh.b(obj);
                     return obj;
                 }
-            }
-            return qz2Var;
+                rfe.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
         }
     }
 }

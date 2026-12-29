@@ -1,21 +1,33 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public abstract class dsc extends TLObject {
-    public int forwards_count;
-    public boolean has_viewers;
-    public int reactions_count;
-    public int views_count;
-    public ArrayList<TLRPC.ReactionCount> reactions = new ArrayList<>();
-    public ArrayList<Long> recent_viewers = new ArrayList<>();
-
     public static dsc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (dsc) TLObject.TLdeserialize("StoryViews", i != -1923523370 ? i != -968094825 ? i != -748199729 ? null : new fsc((byte) 0) : new fsc((byte) 1) : new esc(), inputSerializedData, i, z);
+        TLObject gscVar;
+        switch (i) {
+            case -822614104:
+                gscVar = new gsc();
+                break;
+            case -607231095:
+                gscVar = new isc();
+                break;
+            case -259174037:
+                gscVar = new hsc();
+                break;
+            case 910391095:
+                gscVar = new esc();
+                break;
+            case 2029777832:
+                gscVar = new fsc();
+                break;
+            default:
+                gscVar = null;
+                break;
+        }
+        return (dsc) TLObject.TLdeserialize("StarGiftAttributeRarity", gscVar, inputSerializedData, i, z);
     }
 }

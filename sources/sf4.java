@@ -1,32 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sf4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zf4 b;
-    public final /* synthetic */ yf4 c;
+    public final /* synthetic */ ag4 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ sf4(zf4 zf4Var, yf4 yf4Var, byte b) {
+    public /* synthetic */ sf4(ag4 ag4Var, int i, byte b) {
         this.a = b;
-        this.b = zf4Var;
-        this.c = yf4Var;
+        this.b = ag4Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        yf4 yf4Var = this.c;
-        zf4 zf4Var = this.b;
+        int i = this.c;
+        ag4 ag4Var = this.b;
         switch (b) {
             case 0:
-                zf4Var.n(yf4Var, null);
-                yf4Var.f.freeResources();
+                ng4 ng4Var = ag4Var.f0;
+                if (ng4Var != null) {
+                    ng4Var.b(ag4Var, i);
+                }
+                ag4Var.i();
+                break;
+            case 1:
+                ag4Var.C0.add(Integer.valueOf(i));
+                break;
+            case 2:
+                ag4Var.C0.remove(Integer.valueOf(i));
                 break;
             default:
-                yf4Var.m = null;
-                zf4Var.E0.remove(yf4Var);
-                yf4Var.l = true;
+                ag4Var.C0.remove(Integer.valueOf(i));
                 break;
         }
     }

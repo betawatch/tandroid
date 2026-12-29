@@ -1,45 +1,32 @@
 // default package
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qg2 implements ResultCallback {
-    public final /* synthetic */ hke a;
-    public final /* synthetic */ qm1 b;
+public final /* synthetic */ class qg2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Bitmap c;
 
-    public qg2(hke hkeVar, qm1 qm1Var) {
-        this.a = hkeVar;
-        this.b = qm1Var;
+    public /* synthetic */ qg2(long j, Bitmap bitmap, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = bitmap;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        qm1 qm1Var;
-        x24 x24Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            qm1Var = this.b;
-            if (!hasNext) {
-                qm1Var.onComplete(null);
-                return;
-            }
-            x24Var = (x24) it.next();
-        } while (!this.a.equals(x24Var.c));
-        x24Var.l();
-        qm1Var.onComplete(x24Var);
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Bitmap bitmap = this.c;
+        long j = this.b;
+        switch (b) {
+            case 0:
+                f6i.d(f6i.c(j), bitmap);
+                break;
+            default:
+                f6i.d("thumb_" + j, bitmap);
+                break;
+        }
     }
 }

@@ -1,29 +1,36 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qf5 extends rma {
-    public final /* synthetic */ mg5 T2;
+public final class qf5 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ og5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qf5(mg5 mg5Var, Context context, String str, String str2, String str3, String str4) {
-        super(context, null, str, str2, false, str3, str4, true);
-        this.T2 = mg5Var;
+    public /* synthetic */ qf5(og5 og5Var, byte b) {
+        this.a = b;
+        this.b = og5Var;
     }
 
-    @Override // rma
-    public final void H0(xo6 xo6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = xo6Var.m();
-            mg5 mg5Var = this.T2;
-            if (m == 1) {
-                mg5Var.Y0().m(((yxb) xo6Var.n(0)).id, Integer.valueOf(i), 41);
-            } else {
-                mg5Var.Y0().k(0L, 41, Integer.valueOf(i), Integer.valueOf(xo6Var.m()), null, null);
-            }
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        og5 og5Var = this.b;
+        switch (b) {
+            case 0:
+                og5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
+                og5Var.S3.h(null);
+                nm.a4(og5Var.d4);
+                og5Var.b.requestLayout();
+                break;
+            default:
+                og5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
+                og5Var.S3.h(null);
+                nm.a4(og5Var.d4);
+                og5Var.b.requestLayout();
+                break;
         }
+        return false;
     }
 }

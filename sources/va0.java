@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class va0 extends t13 {
+public final class va0 extends u13 {
     public final long a;
     public final String b;
     public final xa0 c;
@@ -35,10 +35,10 @@ public final class va0 extends t13 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof t13)) {
+        if (!(obj instanceof u13)) {
             return false;
         }
-        va0 va0Var = (va0) ((t13) obj);
+        va0 va0Var = (va0) ((u13) obj);
         if (this.a != va0Var.a || !this.b.equals(va0Var.b) || !this.c.equals(va0Var.c) || !this.d.equals(va0Var.d)) {
             return false;
         }

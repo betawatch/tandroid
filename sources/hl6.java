@@ -1,44 +1,43 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hl6 implements OnSuccessListener {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ po6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ r5d d;
-    public final /* synthetic */ Bundle e;
-    public final /* synthetic */ boolean f;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class hl6 extends c4 {
+    public static final Parcelable.Creator<hl6> CREATOR = new zag((byte) 8);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final boolean f;
 
-    public /* synthetic */ hl6(po6 po6Var, Bundle bundle, r5d r5dVar, String str, boolean z) {
-        this.b = po6Var;
-        this.e = bundle;
-        this.d = r5dVar;
-        this.c = str;
-        this.f = z;
+    public hl6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+        this.f = z6;
     }
 
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        switch (this.a) {
-            case 0:
-                this.b.J1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
-                break;
-            default:
-                this.b.K1(this.c, this.d, this.e, this.f, (w0a) obj);
-                break;
-        }
-    }
-
-    public /* synthetic */ hl6(po6 po6Var, String str, r5d r5dVar, Bundle bundle, boolean z) {
-        this.b = po6Var;
-        this.c = str;
-        this.d = r5dVar;
-        this.e = bundle;
-        this.f = z;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        n0i.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        n0i.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        n0i.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        n0i.s(parcel, r);
     }
 }

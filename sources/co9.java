@@ -1,29 +1,39 @@
 // default package
 
-import android.text.Editable;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public interface co9 {
-    boolean C1(boolean z);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class co9 implements Serializable {
+    public final Object a;
 
-    void D(do9 do9Var, int i, int i2);
+    public static final Throwable a(Object obj) {
+        if (obj instanceof bo9) {
+            return ((bo9) obj).a;
+        }
+        return null;
+    }
 
-    void F0(CharSequence charSequence);
+    public final boolean equals(Object obj) {
+        if (obj instanceof co9) {
+            return vy5.a(this.a, ((co9) obj).a);
+        }
+        return false;
+    }
 
-    boolean M(do9 do9Var);
+    public final int hashCode() {
+        Object obj = this.a;
+        if (obj == null) {
+            return 0;
+        }
+        return obj.hashCode();
+    }
 
-    boolean S(do9 do9Var);
-
-    void a(do9 do9Var);
-
-    boolean h();
-
-    void h1(Editable editable);
-
-    void q0();
-
-    void w1(do9 do9Var);
-
-    void x(int i, int i2);
+    public final String toString() {
+        Object obj = this.a;
+        if (obj instanceof bo9) {
+            return ((bo9) obj).toString();
+        }
+        return "Success(" + obj + ')';
+    }
 }

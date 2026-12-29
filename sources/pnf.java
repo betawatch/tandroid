@@ -1,37 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class pnf extends oof {
-    public final /* synthetic */ cof q0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pnf implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qnf b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pnf(cof cofVar, Context context) {
-        super(context);
-        this.q0 = cofVar;
+    public /* synthetic */ pnf(qnf qnfVar, byte b) {
+        this.a = b;
+        this.b = qnfVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        cof cofVar = this.q0;
-        if (cofVar.r <= 0 || getMeasuredHeight() <= cofVar.r) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        qnf qnfVar = this.b;
+        switch (b) {
+            case 0:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                qnfVar.d = intValue;
+                qnfVar.e = intValue;
+                qnfVar.f = intValue;
+                qnfVar.h = intValue;
+                qnfVar.n = intValue;
+                qnfVar.invalidate();
+                break;
+            default:
+                qnfVar.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qnfVar.d = nm.Y1(floatValue, qnfVar.J, nm.M(56.0f));
+                qnfVar.e = nm.Y1(floatValue, qnfVar.J, nm.M(36.0f));
+                qnfVar.f = nm.Y1(floatValue, qnfVar.J, nm.M(60.0f));
+                qnfVar.h = nm.Y1(floatValue, qnfVar.J, nm.M(36.0f));
+                qnfVar.n = nm.Y1(floatValue, qnfVar.J, nm.M(64.0f));
+                qnfVar.r = nm.Y1(floatValue, 0, nm.M(50.0f));
+                qnfVar.s = nm.Y1(floatValue, 0, nm.M(20.0f));
+                qnfVar.w = nm.Y1(floatValue, 0, 0);
+                qnfVar.x = nm.Y1(floatValue, 0, nm.M(-20.0f));
+                qnfVar.y = nm.Y1(floatValue, 0, nm.M(-40.0f));
+                qnfVar.invalidate();
+                break;
         }
-        int paddingRight = getPaddingRight() + getPaddingLeft();
-        int paddingBottom = getPaddingBottom() + getPaddingTop();
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, cofVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
-    }
-
-    @Override // oof
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        cof cofVar = this.q0;
-        cofVar.n1(cofVar.I0);
-        cofVar.o1(fArr);
     }
 }

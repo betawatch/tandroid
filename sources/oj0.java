@@ -6,7 +6,7 @@ import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class oj0 {
     public static oj0 m;
@@ -44,7 +44,7 @@ public final class oj0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return "";
         }
     }
@@ -53,7 +53,7 @@ public final class oj0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
             return 0;
         }
     }
@@ -81,7 +81,7 @@ public final class oj0 {
             if (a.x) {
                 j = 86400000;
             } else {
-                boolean z2 = y21.a;
+                boolean z2 = z21.a;
                 j = 1200000;
             }
             if (currentTimeMillis < j) {
@@ -94,7 +94,7 @@ public final class oj0 {
         }
         this.h = true;
         this.g = false;
-        new bp5(new x0(this, runnable, (byte) 5)).execute("null");
+        new dp5(new x0(this, runnable, (byte) 5)).execute("https://telegram.org/dl/android/apk-public-beta.json");
     }
 
     public final void b(boolean z) {
@@ -105,16 +105,16 @@ public final class oj0 {
         this.j = true;
         this.k = 0.0f;
         final byte b2 = 0;
-        yv7.e().k(yv7.a5, new Object[0]);
+        ex7.e().k(ex7.a5, new Object[0]);
         if (!TextUtils.isEmpty(this.f)) {
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new d8f(this) { // from class: nj0
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new ubf(this) { // from class: nj0
                 public final /* synthetic */ oj0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // d8f
+                @Override // ubf
                 public final void a(Object obj) {
                     byte b3 = b2;
                     oj0 oj0Var = this.b;
@@ -124,18 +124,18 @@ public final class oj0 {
                             break;
                         default:
                             oj0Var.k = ((Float) obj).floatValue();
-                            yv7.e().k(yv7.a5, new Object[0]);
+                            ex7.e().k(ex7.a5, new Object[0]);
                             break;
                     }
                 }
-            }, new d8f(this) { // from class: nj0
+            }, new ubf(this) { // from class: nj0
                 public final /* synthetic */ oj0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // d8f
+                @Override // ubf
                 public final void a(Object obj) {
                     byte b3 = b;
                     oj0 oj0Var = this.b;
@@ -145,7 +145,7 @@ public final class oj0 {
                             break;
                         default:
                             oj0Var.k = ((Float) obj).floatValue();
-                            yv7.e().k(yv7.a5, new Object[0]);
+                            ex7.e().k(ex7.a5, new Object[0]);
                             break;
                     }
                 }

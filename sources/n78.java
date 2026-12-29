@@ -1,41 +1,51 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n78 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a88 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class n78 extends FrameLayout {
+    Path a;
+    public final /* synthetic */ o78 b;
 
-    public /* synthetic */ n78(a88 a88Var, byte b) {
-        this.a = b;
-        this.b = a88Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n78(o78 o78Var, Context context) {
+        super(context);
+        this.b = o78Var;
+        this.a = new Path();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a88 a88Var = this.b;
-        switch (b) {
-            case 0:
-                EditTextBoldCursor editTextBoldCursor = a88Var.r;
-                if (!a88Var.T && a88Var.isAttachedToWindow() && a88Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    nm.J3(editTextBoldCursor);
-                    break;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        float f;
+        o78 o78Var = this.b;
+        if (o78Var.h != null) {
+            if (o78Var.f) {
+                if (view == o78Var.d) {
+                    f = o78Var.e;
+                    canvas.save();
+                    this.a.rewind();
+                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                    canvas.clipPath(this.a);
+                    boolean drawChild = super.drawChild(canvas, view, j);
+                    canvas.restore();
+                    return drawChild;
                 }
-                break;
-            default:
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(a88Var.e0, 0.0f);
-                a88Var.W = ofFloat;
-                ofFloat.addUpdateListener(new o78(a88Var, (byte) 0));
-                ofFloat.addListener(new gx7(a88Var, (byte) 5));
-                ofFloat.setDuration(420L);
-                ofFloat.setInterpolator(h63.h);
-                ofFloat.start();
-                break;
+            } else if (view == o78Var.c) {
+                f = 1.0f - o78Var.e;
+                canvas.save();
+                this.a.rewind();
+                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
+                canvas.clipPath(this.a);
+                boolean drawChild2 = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild2;
+            }
         }
+        return super.drawChild(canvas, view, j);
     }
 }

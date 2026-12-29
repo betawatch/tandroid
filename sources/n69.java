@@ -1,52 +1,134 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.net.Uri;
+import android.os.Looper;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class n69 extends c4 {
-    public static final Parcelable.Creator<n69> CREATOR = new f7g((byte) 29);
-    public final String a;
-    public final String b;
-    public final String c;
+public final class n69 extends ri0 {
+    public final g93 i;
+    public final c18 j;
+    public final fv3 k;
+    public final d8i l;
+    public final int m;
+    public final et4 n;
+    public boolean o = true;
+    public long p = -9223372036854775807L;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public b1f t;
+    public u07 u;
 
-    public n69(String str, String str2, String str3) {
-        dvh.h(str);
-        this.a = str;
-        dvh.h(str2);
-        this.b = str2;
-        this.c = str3;
+    public n69(u07 u07Var, g93 g93Var, c18 c18Var, fv3 fv3Var, d8i d8iVar, int i, et4 et4Var) {
+        this.u = u07Var;
+        this.i = g93Var;
+        this.j = c18Var;
+        this.k = fv3Var;
+        this.l = d8iVar;
+        this.m = i;
+        this.n = et4Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof n69)) {
-            return false;
+    @Override // ri0
+    public final boolean a(u07 u07Var) {
+        p07 p07Var = i().b;
+        p07Var.getClass();
+        p07 p07Var2 = u07Var.b;
+        return p07Var2 != null && p07Var2.a.equals(p07Var.a) && p07Var2.h == p07Var.h && Objects.equals(p07Var2.f, p07Var.f);
+    }
+
+    @Override // ri0
+    public final m17 c(h77 h77Var, cl2 cl2Var, long j) {
+        i93 createDataSource = this.i.createDataSource();
+        b1f b1fVar = this.t;
+        if (b1fVar != null) {
+            createDataSource.addTransferListener(b1fVar);
         }
-        n69 n69Var = (n69) obj;
-        return tth.a(this.a, n69Var.a) && tth.a(this.b, n69Var.b) && tth.a(this.c, n69Var.c);
+        p07 p07Var = i().b;
+        p07Var.getClass();
+        Uri uri = p07Var.a;
+        this.g.getClass();
+        return new l69(uri, createDataSource, new d57(this.j.b, (byte) 12), this.k, new cv3(this.d.c, 0, h77Var), this.l, b(h77Var), this, cl2Var, p07Var.f, this.m, this.n, lbf.X(p07Var.h), null);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+    @Override // ri0
+    public final synchronized u07 i() {
+        return this.u;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
-        sb.append(this.a);
-        sb.append("', \n name='");
-        sb.append(this.b);
-        sb.append("', \n icon='");
-        return h50.k(sb, this.c, "'}");
+    @Override // ri0
+    public final void m(b1f b1fVar) {
+        this.t = b1fVar;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        mq8 mq8Var = this.g;
+        mq8Var.getClass();
+        fv3 fv3Var = this.k;
+        fv3Var.o(myLooper, mq8Var);
+        fv3Var.a();
+        u();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 2, this.a);
-        wwh.l(parcel, 3, this.b);
-        wwh.l(parcel, 4, this.c);
-        wwh.s(parcel, r);
+    @Override // ri0
+    public final void o(m17 m17Var) {
+        l69 l69Var = (l69) m17Var;
+        if (l69Var.S) {
+            for (w2a w2aVar : l69Var.P) {
+                w2aVar.l();
+                zu3 zu3Var = w2aVar.h;
+                if (zu3Var != null) {
+                    zu3Var.c(w2aVar.e);
+                    w2aVar.h = null;
+                    w2aVar.g = null;
+                }
+            }
+        }
+        l69Var.y.Y(l69Var);
+        l69Var.L.removeCallbacksAndMessages(null);
+        l69Var.M = null;
+        l69Var.n0 = true;
+    }
+
+    @Override // ri0
+    public final void q() {
+        this.k.release();
+    }
+
+    @Override // ri0
+    public final synchronized void t(u07 u07Var) {
+        this.u = u07Var;
+    }
+
+    public final void u() {
+        long j = this.p;
+        boolean z = this.q;
+        boolean z2 = this.r;
+        u07 i = i();
+        dqe ewaVar = new ewa(-9223372036854775807L, -9223372036854775807L, j, j, 0L, 0L, z, false, false, null, i, z2 ? i.c : null);
+        if (this.o) {
+            ewaVar = new vp6(ewaVar, (byte) 1);
+        }
+        n(ewaVar);
+    }
+
+    public final void v(long j, b9a b9aVar, boolean z) {
+        if (this.s && b9aVar.e()) {
+            return;
+        }
+        this.s = !b9aVar.e();
+        if (j == -9223372036854775807L) {
+            j = this.p;
+        }
+        boolean d = b9aVar.d();
+        if (!this.o && this.p == j && this.q == d && this.r == z) {
+            return;
+        }
+        this.p = j;
+        this.q = d;
+        this.r = z;
+        this.o = false;
+        u();
     }
 }

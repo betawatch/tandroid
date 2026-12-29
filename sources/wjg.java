@@ -1,51 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wjg extends dkg {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ dkg w;
+public final class wjg extends dgg {
+    public final /* synthetic */ bkg h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wjg(dkg dkgVar, int i, int i2) {
-        super((byte) 4);
-        this.w = dkgVar;
-        this.r = i;
-        this.s = i2;
+    public wjg(bkg bkgVar) {
+        super((byte) 0);
+        this.h = bkgVar;
     }
 
     @Override // java.util.List
-    public final Object get(int i) {
-        y3i.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // u1g
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // u1g
-    public final int s() {
-        return this.w.s() + this.r;
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        bkg bkgVar = this.h;
+        bci.a(i, bkgVar.r ? 1 : 0);
+        Object[] objArr = bkgVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.s;
-    }
-
-    @Override // u1g
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // dkg, java.util.List
-    /* renamed from: z */
-    public final dkg subList(int i, int i2) {
-        y3i.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+        return this.h.r ? 1 : 0;
     }
 }

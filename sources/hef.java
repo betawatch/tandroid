@@ -1,11 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class hef {
-    public static final /* synthetic */ int a = 0;
+public final class hef extends Exception {
+    public hef(Throwable th, long j) {
+        super(j == -9223372036854775807L ? " @UNSET" : zt6.n(j, " @"), th);
+    }
 
-    static {
-        g0g.b.g();
+    public static hef a(Exception exc, long j) {
+        return exc instanceof hef ? (hef) exc : new hef(exc, j);
+    }
+
+    public hef(String str) {
+        super(str.concat(" @UNSET"));
+    }
+
+    public hef(Throwable th) {
+        this(th, -9223372036854775807L);
     }
 }

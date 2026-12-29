@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class uih extends i2h {
-    public final void c(nkh nkhVar) {
-        b();
-        gjh.q((gjh) this.b, (glh) nkhVar.a());
-    }
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-    public final void d(wsh wshVar) {
-        b();
-        gjh.s((gjh) this.b, (eth) wshVar.a());
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class uih {
+    public static final byte[] a;
+
+    static {
+        Charset.forName("US-ASCII");
+        Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        a = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

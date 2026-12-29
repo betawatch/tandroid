@@ -3,27 +3,27 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class v35 extends c3f {
+public final class v35 extends u6f {
     public static final /* synthetic */ int b = 0;
 
     static {
-        c3f.h(new v35());
+        u6f.h(new v35());
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        hba hbaVar = (hba) view;
-        hbaVar.setUser((qzc) d3fVar.H);
-        hbaVar.c(d3fVar.e, false);
-        hbaVar.setDivider(z);
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        bda bdaVar = (bda) view;
+        bxb bxbVar = (bxb) v6fVar.H;
+        bdaVar.h(bxbVar.participants_count, bxbVar);
+        bdaVar.setDivider(z);
     }
 
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        hba hbaVar = new hba(context, false, true, wieVar, false);
-        hbaVar.setCellBackgroundVisible(false);
-        return hbaVar;
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        bda bdaVar = new bda(context, false, false, uleVar, false);
+        bdaVar.setCellBackgroundVisible(false);
+        return bdaVar;
     }
 }

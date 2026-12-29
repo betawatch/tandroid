@@ -2,20 +2,16 @@
 
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class sz2 {
     public static final sz2 a;
-    public static final sz2 b;
-    public static final /* synthetic */ sz2[] c;
+    public static final /* synthetic */ sz2[] b;
 
     static {
-        sz2 sz2Var = new sz2("DEFAULT", 0);
+        sz2 sz2Var = new sz2("COROUTINE_SUSPENDED", 0);
         a = sz2Var;
-        sz2 sz2Var2 = new sz2("LAZY", 1);
-        sz2 sz2Var3 = new sz2("ATOMIC", 2);
-        b = sz2Var3;
-        c = new sz2[]{sz2Var, sz2Var2, sz2Var3, new sz2("UNDISPATCHED", 3)};
+        b = new sz2[]{sz2Var, new sz2("UNDECIDED", 1), new sz2("RESUMED", 2)};
     }
 
     public static sz2 valueOf(String str) {
@@ -23,6 +19,6 @@ public final class sz2 {
     }
 
     public static sz2[] values() {
-        return (sz2[]) c.clone();
+        return (sz2[]) b.clone();
     }
 }

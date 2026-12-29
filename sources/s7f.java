@@ -1,54 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class s7f {
-    public static final q7f a;
+public final class s7f implements hz2, iz2 {
+    public static final s7f a = new s7f();
 
-    static {
-        a = (j5f.e && j5f.d && !dl.a()) ? new q7f((byte) 1) : new q7f((byte) 0);
+    @Override // jz2
+    public final Object fold(Object obj, lx4 lx4Var) {
+        return lx4Var.invoke(obj, this);
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
-        }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new r7f(i, length2);
-                            }
-                            i++;
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
-        }
-        if (i2 >= length) {
-            return i2;
-        }
-        i1g.g(i2 + 4294967296L);
-        return 0;
+    @Override // jz2
+    public final hz2 get(iz2 iz2Var) {
+        return ghh.a(this, iz2Var);
+    }
+
+    @Override // jz2
+    public final jz2 minusKey(iz2 iz2Var) {
+        return ghh.b(this, iz2Var);
+    }
+
+    @Override // jz2
+    public final jz2 plus(jz2 jz2Var) {
+        return ghh.c(this, jz2Var);
+    }
+
+    @Override // hz2
+    public final iz2 getKey() {
+        return this;
     }
 }

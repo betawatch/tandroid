@@ -1,53 +1,59 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bj8 implements Runnable {
-    public final /* synthetic */ PhotoViewer a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ ek8 c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ AnimatorSet f;
+public final class bj8 extends ch9 {
+    public final Paint i3;
+    public final Paint j3;
+    public boolean k3;
+    public boolean l3;
+    public final sn m3;
+    public final sn n3;
 
-    public /* synthetic */ bj8(PhotoViewer photoViewer, View view, ek8 ek8Var, float f, float f2, AnimatorSet animatorSet) {
-        this.a = photoViewer;
-        this.b = view;
-        this.c = ek8Var;
-        this.d = f;
-        this.e = f2;
-        this.f = animatorSet;
+    public bj8(Context context) {
+        super(context, null);
+        Paint paint = new Paint(1);
+        this.i3 = paint;
+        Paint paint2 = new Paint(1);
+        this.j3 = paint2;
+        this.m3 = new sn(this);
+        this.n3 = new sn(this);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode));
+        paint2.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, nm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Drawable[] drawableArr = PhotoViewer.i9;
-        View view = this.b;
-        ek8 ek8Var = this.c;
-        view.setOutlineProvider(ek8Var);
-        view.setClipToOutline(true);
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A3.setOutlineProvider(ek8Var);
-        photoViewer.A3.setClipToOutline(true);
-        il8 il8Var = photoViewer.I2;
-        if (il8Var != null) {
-            il8Var.setOutlineProvider(ek8Var);
-            photoViewer.I2.setClipToOutline(true);
+    @Override // ch9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int f = (int) (this.m3.f(false, this.k3 ? 1.0f : 0.0f) * 255.0f);
+        Paint paint = this.i3;
+        paint.setAlpha(f);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), nm.M(8.0f), paint);
+        int f2 = (int) (this.n3.f(false, this.l3 ? 1.0f : 0.0f) * 255.0f);
+        Paint paint2 = this.j3;
+        paint2.setAlpha(f2);
+        canvas.save();
+        canvas.translate(0.0f, getHeight() - nm.M(8.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), nm.M(8.0f), paint2);
+        canvas.restore();
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void q0(int i) {
+        boolean canScrollVertically = canScrollVertically(-1);
+        boolean canScrollVertically2 = canScrollVertically(1);
+        if (canScrollVertically == this.k3 && canScrollVertically2 == this.l3) {
+            return;
         }
-        photoViewer.A3.setTranslationY(this.d);
-        float f = this.e;
-        view.setTranslationY(f);
-        il8 il8Var2 = photoViewer.I2;
-        if (il8Var2 != null) {
-            il8Var2.setTranslationY(f);
-        }
-        photoViewer.a6 = 0.0f;
-        photoViewer.i0.invalidate();
-        this.f.start();
+        this.k3 = canScrollVertically;
+        this.l3 = canScrollVertically2;
+        invalidate();
     }
 }

@@ -2,16 +2,16 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qh implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d8f b;
+    public final /* synthetic */ ubf b;
     public final /* synthetic */ HashMap c;
 
-    public /* synthetic */ qh(d8f d8fVar, HashMap hashMap, byte b) {
+    public /* synthetic */ qh(ubf ubfVar, HashMap hashMap, byte b) {
         this.a = b;
-        this.b = d8fVar;
+        this.b = ubfVar;
         this.c = hashMap;
     }
 
@@ -19,13 +19,13 @@ public final /* synthetic */ class qh implements Runnable {
     public final void run() {
         byte b = this.a;
         HashMap hashMap = this.c;
-        d8f d8fVar = this.b;
+        ubf ubfVar = this.b;
         switch (b) {
             case 0:
-                d8fVar.a(hashMap);
+                ubfVar.a(hashMap);
                 break;
             default:
-                d8fVar.a(hashMap);
+                ubfVar.a(hashMap);
                 break;
         }
     }

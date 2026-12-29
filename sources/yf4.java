@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class yf4 {
-    public int a;
+    public long a;
     public long b;
-    public int c;
-    public int d;
-    public long e;
-    public pid f;
-    public rid g;
-    public mid h;
-    public boolean i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public Runnable m;
+
+    public yf4(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final String toString() {
+        return "Range{start=" + this.a + ", end=" + this.b + '}';
+    }
 }

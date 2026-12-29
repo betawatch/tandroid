@@ -1,32 +1,13 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class gng implements Executor {
-    public static final gng a;
-    public static final /* synthetic */ gng[] b;
+public final class gng {
+    public final jzg a;
+    public final x84 b;
 
-    static {
-        gng gngVar = new gng("INSTANCE", 0);
-        a = gngVar;
-        b = new gng[]{gngVar};
-    }
-
-    public static gng[] values() {
-        return (gng[]) b.clone();
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
+    public gng(jzg jzgVar, x84 x84Var) {
+        this.a = jzgVar;
+        this.b = x84Var;
     }
 }

@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rg implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ol7 b;
+    public final /* synthetic */ tm7 b;
 
-    public /* synthetic */ rg(ol7 ol7Var, byte b) {
+    public /* synthetic */ rg(tm7 tm7Var, byte b) {
         this.a = b;
-        this.b = ol7Var;
+        this.b = tm7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ol7 ol7Var = this.b;
+        tm7 tm7Var = this.b;
         switch (b) {
             case 0:
-                ol7Var.n(false);
+                tm7Var.n(false);
                 break;
             case 1:
-                ol7Var.n(false);
+                tm7Var.n(false);
                 break;
             default:
-                ol7Var.n(true);
+                tm7Var.n(true);
                 break;
         }
     }

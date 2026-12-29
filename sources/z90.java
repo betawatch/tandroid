@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class z90 {
     public final int a;
@@ -8,7 +8,7 @@ public final class z90 {
 
     public z90(int i, long j) {
         if (i == 0) {
-            i1g.h("Null status");
+            i3g.j("Null status");
             throw null;
         }
         this.a = i;
@@ -23,11 +23,11 @@ public final class z90 {
             return false;
         }
         z90 z90Var = (z90) obj;
-        return vs8.c(this.a, z90Var.a) && this.b == z90Var.b;
+        return nu8.c(this.a, z90Var.a) && this.b == z90Var.b;
     }
 
     public final int hashCode() {
-        int F = (vs8.F(this.a) ^ 1000003) * 1000003;
+        int F = (nu8.F(this.a) ^ 1000003) * 1000003;
         long j = this.b;
         return F ^ ((int) ((j >>> 32) ^ j));
     }
@@ -37,6 +37,6 @@ public final class z90 {
         int i = this.a;
         sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
         sb.append(", nextRequestWaitMillis=");
-        return ss6.r(sb, this.b, "}");
+        return zt6.r(sb, this.b, "}");
     }
 }

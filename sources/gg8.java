@@ -1,46 +1,102 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gg8 implements rbf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ og8 b;
+    public final /* synthetic */ rg8 c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class gg8 extends FrameLayout {
-    public ImageView a;
-    public ImageView b;
-    public TextView c;
-    public int d;
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getMode(i) == 1073741824 ? View.MeasureSpec.getSize(i) : this.d;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    public /* synthetic */ gg8(og8 og8Var, rg8 rg8Var, byte b) {
+        this.a = b;
+        this.b = og8Var;
+        this.c = rg8Var;
     }
 
-    public void setItemSize(int i) {
-        this.d = i;
-    }
-
-    public void setType(int i) {
-        TextView textView = this.c;
-        ImageView imageView = this.b;
-        ImageView imageView2 = this.a;
-        if (i == 0) {
-            imageView2.setImageResource(R.drawable.permissions_camera1);
-            imageView.setImageResource(R.drawable.permissions_camera2);
-            textView.setText(ki6.M0(2131752536, null));
-            imageView2.setLayoutParams(nqh.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            imageView.setLayoutParams(nqh.d(44, 44.0f, 17, 5.0f, 0.0f, 0.0f, 27.0f));
-            return;
+    @Override // rbf
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        rg8 rg8Var = this.c;
+        og8 og8Var = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Boolean bool = (Boolean) obj3;
+                long currentTimeMillis = System.currentTimeMillis();
+                tg8 tg8Var = og8Var.x;
+                d50 d50Var = tg8Var.q2;
+                kmb kmbVar = (kmb) d50Var.c;
+                if (kmbVar != null) {
+                    kmbVar.firstFrameRendered = false;
+                    d50Var.a = false;
+                    kmbVar.setOnReadyListener(new gf8(runnable, currentTimeMillis, (byte) 1));
+                    ((cmb) tg8Var.u1).g(false);
+                    lc9 lc9Var = tg8Var.d0;
+                    if (lc9Var != null) {
+                        lc9Var.setAnimation(rg8Var.u);
+                    }
+                    if (tg8Var.v2 > 0 && l.longValue() > tg8Var.v2 - 1400) {
+                        l = 0L;
+                    }
+                    tg8Var.I0(l.longValue(), true);
+                    tg8Var.x3 = false;
+                    nm.i3(runnable, 400L);
+                    if (bool.booleanValue()) {
+                        tg8Var.W0(false);
+                        break;
+                    }
+                } else {
+                    ((cmb) tg8Var.u1).g(false);
+                    tg8Var.setActive(true);
+                    tg8Var.x3 = false;
+                    tg8Var.M0 = new bv2(runnable, (byte) 5);
+                    if (bool.booleanValue()) {
+                        tg8Var.W0(false);
+                    }
+                    nm.i3(runnable, 400L);
+                    break;
+                }
+                break;
+            default:
+                Long l2 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Boolean bool2 = (Boolean) obj3;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                tg8 tg8Var2 = og8Var.x;
+                d50 d50Var2 = tg8Var2.q2;
+                kmb kmbVar2 = (kmb) d50Var2.c;
+                if (kmbVar2 != null) {
+                    kmbVar2.firstFrameRendered = false;
+                    d50Var2.a = false;
+                    kmbVar2.setOnReadyListener(new gf8(runnable2, currentTimeMillis2, (byte) 2));
+                    ((cmb) tg8Var2.u1).g(false);
+                    lc9 lc9Var2 = tg8Var2.d0;
+                    if (lc9Var2 != null) {
+                        lc9Var2.setAnimation(rg8Var.u);
+                    }
+                    if (tg8Var2.v2 > 0 && l2.longValue() > tg8Var2.v2 - 1400) {
+                        l2 = 0L;
+                    }
+                    tg8Var2.I0(l2.longValue(), true);
+                    tg8Var2.x3 = false;
+                    nm.i3(runnable2, 400L);
+                    if (bool2.booleanValue()) {
+                        tg8Var2.W0(false);
+                        break;
+                    }
+                } else {
+                    ((cmb) tg8Var2.u1).g(false);
+                    tg8Var2.setActive(true);
+                    tg8Var2.x3 = false;
+                    tg8Var2.M0 = new bv2(runnable2, (byte) 6);
+                    if (bool2.booleanValue()) {
+                        tg8Var2.W0(false);
+                    }
+                    nm.i3(runnable2, 400L);
+                    break;
+                }
+                break;
         }
-        imageView2.setImageResource(R.drawable.permissions_gallery1);
-        imageView.setImageResource(R.drawable.permissions_gallery2);
-        textView.setText(ki6.M0(2131750356, null));
-        imageView2.setLayoutParams(nqh.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
-        imageView.setLayoutParams(nqh.d(44, 44.0f, 17, 0.0f, 0.0f, 2.0f, 27.0f));
     }
 }

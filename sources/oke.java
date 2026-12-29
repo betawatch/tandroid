@@ -1,92 +1,80 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oke implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ple b;
+public final class oke {
+    public int a;
+    public int b;
+    public int c;
+    public TLRPC.MessageEntity d;
+    public boolean e;
 
-    public /* synthetic */ oke(ple pleVar, byte b) {
-        this.a = b;
-        this.b = pleVar;
+    public oke(oke okeVar) {
+        this.a = okeVar.a;
+        this.b = okeVar.b;
+        this.c = okeVar.c;
+        this.d = okeVar.d;
+        this.e = okeVar.e;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final ple pleVar = this.b;
-        switch (b) {
-            case 0:
-                pleVar.getClass();
-                final byte b2 = 1;
-                nm.h3(new Runnable() { // from class: nke
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        ple pleVar2 = pleVar;
-                        switch (b3) {
-                            case 0:
-                                pleVar2.i1(tLObject2);
-                                break;
-                            default:
-                                pleVar2.getClass();
-                                if (tLObject2 instanceof w1d) {
-                                    w1d w1dVar = (w1d) tLObject2;
-                                    if (w1dVar.pattern) {
-                                        pleVar2.b1 = w1dVar;
-                                        pleVar2.o1(false);
-                                        pleVar2.w1();
-                                        pleVar2.Z0.add(0, pleVar2.b1);
-                                        nle nleVar = pleVar2.V0;
-                                        if (nleVar != null) {
-                                            nleVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                nm.h3(new Runnable() { // from class: nke
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        ple pleVar2 = pleVar;
-                        switch (b32) {
-                            case 0:
-                                pleVar2.i1(tLObject2);
-                                break;
-                            default:
-                                pleVar2.getClass();
-                                if (tLObject2 instanceof w1d) {
-                                    w1d w1dVar = (w1d) tLObject2;
-                                    if (w1dVar.pattern) {
-                                        pleVar2.b1 = w1dVar;
-                                        pleVar2.o1(false);
-                                        pleVar2.w1();
-                                        pleVar2.Z0.add(0, pleVar2.b1);
-                                        nle nleVar = pleVar2.V0;
-                                        if (nleVar != null) {
-                                            nleVar.f();
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    public final void a(TextPaint textPaint) {
+        Typeface b = b();
+        if (b != null) {
+            textPaint.setTypeface(b);
         }
+        if ((this.a & 16) != 0) {
+            textPaint.setFlags(textPaint.getFlags() | 8);
+        } else {
+            textPaint.setFlags(textPaint.getFlags() & (-9));
+        }
+        int i = this.a;
+        if ((i & 8) == 0 && (i & TLObject.FLAG_13) == 0) {
+            textPaint.setFlags(textPaint.getFlags() & (-17));
+        } else {
+            textPaint.setFlags(textPaint.getFlags() | 16);
+        }
+        if ((this.a & 512) != 0) {
+            textPaint.bgColor = yle.v0(null, yle.L9, false);
+        }
+        int i2 = this.a;
+        if ((i2 & TLObject.FLAG_13) != 0) {
+            textPaint.setColor(yle.v0(null, yle.k7, false));
+        } else if ((i2 & TLObject.FLAG_12) != 0) {
+            textPaint.setColor(yle.v0(null, yle.xi, false));
+        }
+    }
+
+    public final Typeface b() {
+        boolean z = this.e;
+        int i = this.a;
+        if (z) {
+            return (i & 2) != 0 ? nm.r1("fonts/mw_bolditalic.ttf") : nm.r1("fonts/mw_bold.ttf");
+        }
+        if ((i & 4) != 0 || (i & 2048) != 0) {
+            return Typeface.MONOSPACE;
+        }
+        int i2 = i & 1;
+        int i3 = i & 2;
+        if (i2 != 0) {
+            return i3 != 0 ? nm.r1("fonts/rmediumitalic.ttf") : nm.o();
+        }
+        if (i3 != 0) {
+            return nm.r1("fonts/ritalic.ttf");
+        }
+        return null;
+    }
+
+    public final void c(oke okeVar) {
+        TLRPC.MessageEntity messageEntity;
+        this.a |= okeVar.a;
+        if (this.d != null || (messageEntity = okeVar.d) == null) {
+            return;
+        }
+        this.d = messageEntity;
     }
 }

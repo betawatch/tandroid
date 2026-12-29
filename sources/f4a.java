@@ -1,50 +1,7 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class f4a {
-    public static ArrayList d;
-    public final String a;
-    public final String b;
-    public final String c;
-
-    public f4a(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public static f4a a() {
-        ArrayList b = b();
-        return b.isEmpty() ? new f4a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=") : (f4a) b.get(Utilities.j(fna.k0, b.size() - 1, 0));
-    }
-
-    public static ArrayList b() {
-        if (d == null) {
-            d = new ArrayList();
-            int i = 1;
-            while (true) {
-                String c = c(ki6.N0("SearchEngine" + i + "Name"));
-                if (c == null) {
-                    break;
-                }
-                String c2 = c(ki6.N0("SearchEngine" + i + "SearchURL"));
-                String c3 = c(ki6.N0("SearchEngine" + i + "AutocompleteURL"));
-                c(ki6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
-                d.add(new f4a(c, c2, c3));
-                i++;
-            }
-        }
-        return d;
-    }
-
-    public static String c(String str) {
-        if (str.startsWith("LOC_ERR") || "reserved".equals(str)) {
-            return null;
-        }
-        return str;
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class f4a {
+    public final /* synthetic */ byte a;
 }

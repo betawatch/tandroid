@@ -1,40 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zda implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vfa b;
-    public final /* synthetic */ TLRPC.Message c;
-    public final /* synthetic */ boolean d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class zda extends wda {
+    public final /* synthetic */ aea g0;
 
-    public /* synthetic */ zda(vfa vfaVar, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = vfaVar;
-        this.c = message;
-        this.d = z;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        vfa vfaVar = this.b;
-        switch (b) {
-            case 0:
-                vfaVar.c0(message.id);
-                vfaVar.h0(message.id, z);
-                break;
-            case 1:
-                vfaVar.c0(message.id);
-                vfaVar.h0(message.id, z);
-                break;
-            default:
-                vfaVar.f0(message, z);
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zda(aea aeaVar, lmb lmbVar, Context context, kda kdaVar, fq9 fq9Var) {
+        super(lmbVar, context, kdaVar, fq9Var);
+        this.g0 = aeaVar;
     }
 }

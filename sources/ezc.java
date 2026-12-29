@@ -1,66 +1,55 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ezc extends TLObject {
-    public long chat_id;
-    public int date;
-    public int flags;
-    public long from_id;
-    public hfc fwd_from;
-    public int id;
-    public boolean media_unread;
-    public boolean mentioned;
-    public String message;
-    public boolean out;
-    public int pts;
-    public int pts_count;
-    public TLRPC.MessageReplyHeader reply_to;
-    public int seq;
-    public int seq_start;
-    public boolean silent;
-    public int ttl_period;
-    public zsc update;
-    public long user_id;
-    public long via_bot_id;
-    public ArrayList<zsc> updates = new ArrayList<>();
-    public ArrayList<qzc> users = new ArrayList<>();
-    public ArrayList<tub> chats = new ArrayList<>();
-    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
+public final class ezc extends rvc {
+    public zkc notify_settings;
+    public mjc peer;
 
-    public static ezc a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject izcVar;
-        switch (i) {
-            case -1877614335:
-                izcVar = new izc();
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateNotifySettings";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        TLObject rjcVar;
+        int readInt32 = inputSerializedData.readInt32(z);
+        switch (readInt32) {
+            case -1613493288:
+                rjcVar = new rjc();
                 break;
-            case -484987010:
-                izcVar = new lzc();
+            case -1261946036:
+                rjcVar = new sjc();
                 break;
-            case 826001400:
-                izcVar = new hzc();
+            case -1103664743:
+                rjcVar = new pjc();
                 break;
-            case 1299050149:
-                izcVar = new gzc();
+            case -1073230141:
+                rjcVar = new ojc();
                 break;
-            case 1918567619:
-                izcVar = new kzc();
+            case -703403793:
+                rjcVar = new njc();
                 break;
-            case 1957577280:
-                izcVar = new jzc();
-                break;
-            case 2027216577:
-                izcVar = new fzc();
+            case 577659656:
+                rjcVar = new qjc();
                 break;
             default:
-                izcVar = null;
+                rjcVar = null;
                 break;
         }
-        return (ezc) TLObject.TLdeserialize("Updates", izcVar, inputSerializedData, i, z);
+        this.peer = (mjc) TLObject.TLdeserialize("NotifyPeer", rjcVar, inputSerializedData, readInt32, z);
+        this.notify_settings = zkc.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1094555409);
+        this.peer.serializeToStream(outputSerializedData);
+        this.notify_settings.serializeToStream(outputSerializedData);
     }
 }

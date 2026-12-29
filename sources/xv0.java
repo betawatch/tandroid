@@ -2,28 +2,28 @@
 
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xv0 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ String[] b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ cx0 d;
-    public final /* synthetic */ ex0 e;
+    public final /* synthetic */ dx0 d;
+    public final /* synthetic */ fx0 e;
 
-    public /* synthetic */ xv0(String[] strArr, int i, cx0 cx0Var, ex0 ex0Var, byte b) {
+    public /* synthetic */ xv0(String[] strArr, int i, dx0 dx0Var, fx0 fx0Var, byte b) {
         this.a = b;
         this.b = strArr;
         this.c = i;
-        this.d = cx0Var;
-        this.e = ex0Var;
+        this.d = dx0Var;
+        this.e = fx0Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ex0 ex0Var = this.e;
-        cx0 cx0Var = this.d;
+        fx0 fx0Var = this.e;
+        dx0 dx0Var = this.d;
         int i = this.c;
         String[] strArr = this.b;
         switch (b) {
@@ -32,10 +32,10 @@ public final /* synthetic */ class xv0 implements Runnable {
                     try {
                         JSONObject jSONObject = new JSONObject();
                         jSONObject.put("status", strArr[0]);
-                        hx0.t(i, cx0Var, ex0Var, "phone_requested", jSONObject);
+                        hx0.t(i, dx0Var, fx0Var, "phone_requested", jSONObject);
                         break;
                     } catch (Exception e) {
-                        tg4.g(e, true);
+                        ug4.g(e, true);
                     }
                 }
                 break;
@@ -43,10 +43,10 @@ public final /* synthetic */ class xv0 implements Runnable {
                 try {
                     JSONObject jSONObject2 = new JSONObject();
                     jSONObject2.put("status", strArr[0]);
-                    hx0.t(i, cx0Var, ex0Var, "write_access_requested", jSONObject2);
+                    hx0.t(i, dx0Var, fx0Var, "write_access_requested", jSONObject2);
                     break;
                 } catch (Exception e2) {
-                    tg4.g(e2, true);
+                    ug4.g(e2, true);
                     return;
                 }
         }

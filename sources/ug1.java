@@ -1,35 +1,69 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import j$.util.function.Function$-CC;
+import java.util.List;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ug1 implements Runnable {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ug1 implements Function {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jh1 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ug1(jh1 jh1Var, byte b) {
+    public /* synthetic */ ug1(Object obj, byte b) {
         this.a = b;
-        this.b = jh1Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final /* synthetic */ Function andThen(Function function) {
         byte b = this.a;
-        jh1 jh1Var = this.b;
+        return Function$-CC.$default$andThen(this, function);
+    }
+
+    @Override // java.util.function.Function
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                jh1Var.i1(false);
-                jh1Var.I.f();
-                break;
-            case 1:
-                jh1Var.L0 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                jh1Var.q1();
-                jh1Var.M0 = null;
-                break;
+                kh1 kh1Var = (kh1) obj2;
+                Long l = (Long) obj;
+                if (l.longValue() >= 0) {
+                    return faf.l(kh1Var.getMessagesController().b2(l));
+                }
+                bxb O0 = kh1Var.getMessagesController().O0(Long.valueOf(-l.longValue()));
+                if (O0 != null) {
+                    return O0.title;
+                }
+                return null;
             default:
-                jh1Var.h1();
-                break;
+                va0 va0Var = (va0) obj2;
+                d13 d13Var = (d13) obj;
+                ua0 a = va0Var.a();
+                xa0 xa0Var = va0Var.c;
+                wa0 a2 = xa0Var.a();
+                ya0 ya0Var = xa0Var.a;
+                List list = ya0Var.a;
+                ab0 ab0Var = ya0Var.b;
+                y03 y03Var = ya0Var.c;
+                bb0 bb0Var = ya0Var.e;
+                List list2 = ya0Var.f;
+                if (list2 != null) {
+                    a2.a = new ya0(list, ab0Var, y03Var, d13Var, bb0Var, list2);
+                    a.d = a2.a();
+                    return a.a();
+                }
+                StringBuilder sb = new StringBuilder();
+                if (list2 == null) {
+                    sb.append(" binaries");
+                }
+                rfe.b(eu2.o("Missing required properties:", sb));
+                return null;
         }
+    }
+
+    public final /* synthetic */ Function compose(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$compose(this, function);
     }
 }

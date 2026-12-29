@@ -11,37 +11,37 @@ import java.util.Arrays;
 import java.util.Locale;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class lt0 extends FrameLayout implements pyf, lp5 {
+public final class lt0 extends FrameLayout implements j2g, np5 {
     public boolean H;
     public boolean I;
     public boolean J;
     public final int a;
     public final long b;
-    public final wie c;
-    public final pp6 d;
-    public final qyf e;
+    public final ule c;
+    public final kq6 d;
+    public final k2g e;
     public final he f;
     public final ub h;
     public final FrameLayout n;
-    public final v61 r;
+    public final w61 r;
     public final int s;
-    public lyf w;
+    public f2g w;
     public final Rect x;
     public int y;
 
-    public lt0(Context context, int i, long j, wie wieVar, pp6 pp6Var) {
+    public lt0(Context context, int i, long j, ule uleVar, kq6 kq6Var) {
         super(context);
         this.x = new Rect();
         this.I = true;
         this.a = i;
         this.b = j;
-        this.c = wieVar;
-        this.d = pp6Var;
-        this.e = new qyf(this, nm.p);
-        this.s = aje.u0(aje.X5, wieVar);
-        he heVar = new he(context, pp6Var);
+        this.c = uleVar;
+        this.d = kq6Var;
+        this.e = new k2g(this, nm.p);
+        this.s = yle.u0(yle.X5, uleVar);
+        he heVar = new he(context, kq6Var);
         this.f = heVar;
         heVar.setFillViewport(true);
         heVar.setVerticalScrollBarEnabled(false);
@@ -49,34 +49,34 @@ public final class lt0 extends FrameLayout implements pyf, lp5 {
         ub ubVar = new ub((byte) 2, context, this);
         this.h = ubVar;
         heVar.addView(ubVar, new FrameLayout.LayoutParams(-1, -2));
-        addView(heVar, nqh.c(-1.0f, -1));
+        addView(heVar, euh.c(-1.0f, -1));
         FrameLayout frameLayout = new FrameLayout(context);
         this.n = frameLayout;
-        v61 h = emb.h(24, wieVar, context, true);
+        w61 h = mob.h(24, uleVar, context, true);
         this.r = h;
         h.setOnClickListener(new j1(this, (byte) 24));
-        frameLayout.addView(h, nqh.d(-1, 48.0f, yv7.D1, 16.0f, 12.0f, 16.0f, 12.0f));
-        addView(frameLayout, nqh.e(-1, -2, 80));
+        frameLayout.addView(h, euh.d(-1, 48.0f, ex7.D1, 16.0f, 12.0f, 16.0f, 12.0f));
+        addView(frameLayout, euh.e(-1, -2, 80));
         k();
     }
 
-    @Override // lp5
-    public final void a(wmb wmbVar, RectF rectF) {
-        wmbVar.b = true;
+    @Override // np5
+    public final void a(epb epbVar, RectF rectF) {
+        epbVar.b = true;
     }
 
-    @Override // pyf
+    @Override // j2g
     public final void b(boolean z) {
         this.f.requestDisallowInterceptTouchEvent(z);
     }
 
-    @Override // pyf
+    @Override // j2g
     public final void d() {
         this.h.invalidate();
         this.d.A();
     }
 
-    @Override // lp5
+    @Override // np5
     public final void e(Canvas canvas, RectF rectF) {
         canvas.drawColor(this.s);
         if (canvas.isHardwareAccelerated()) {
@@ -92,23 +92,23 @@ public final class lt0 extends FrameLayout implements pyf, lp5 {
 
     public final void f() {
         i();
-        lyf lyfVar = this.w;
-        if (lyfVar != null) {
-            cyf g = fyf.g(lyfVar);
+        f2g f2gVar = this.w;
+        if (f2gVar != null) {
+            w1g g = z1g.g(f2gVar);
             if (g != null) {
                 g.p = null;
             }
-            lyf lyfVar2 = this.w;
-            cyf g2 = fyf.g(lyfVar2);
+            f2g f2gVar2 = this.w;
+            w1g g2 = z1g.g(f2gVar2);
             if (g2 != null && g2.o) {
-                fyf.i();
+                z1g.i();
                 g2.p = null;
-                fyf.a.remove(g2.a);
-                lyfVar2.n();
-                lyfVar2.f = null;
-                lyfVar2.g = null;
-                lyfVar2.d = null;
-                fyf.E();
+                z1g.a.remove(g2.a);
+                f2gVar2.n();
+                f2gVar2.f = null;
+                f2gVar2.g = null;
+                f2gVar2.d = null;
+                z1g.E();
             }
             this.w = null;
         }
@@ -123,35 +123,35 @@ public final class lt0 extends FrameLayout implements pyf, lp5 {
         this.J = true;
         this.w.m(getWidth());
         j();
-        lyf lyfVar = this.w;
-        int[] iArr = wyf.a;
-        wie wieVar = this.c;
-        boolean a = wieVar != null ? wieVar.a() : aje.I.o();
+        f2g f2gVar = this.w;
+        int[] iArr = q2g.a;
+        ule uleVar = this.c;
+        boolean a = uleVar != null ? uleVar.a() : yle.I.o();
         try {
             JSONObject jSONObject = new JSONObject();
             jSONObject.put("colorScheme", a ? "dark" : "light");
-            JSONObject u = ny0.u(wieVar, true);
+            JSONObject u = ny0.u(uleVar, true);
             if (u != null) {
                 jSONObject.put("params", u);
             }
-            JSONObject f = wyf.f();
+            JSONObject f = q2g.f();
             f.put("padding", "8px 16px");
             jSONObject.put("text", f);
             d = jSONObject.toString();
         } catch (Exception e) {
-            tg4.g(e, true);
-            d = wyf.d(a);
+            ug4.g(e, true);
+            d = q2g.d(a);
         }
-        lyfVar.k(d);
-        lyf lyfVar2 = this.w;
-        qyf qyfVar = this.e;
-        qyfVar.b(lyfVar2);
-        qyfVar.q(true);
-        cyf g = fyf.g(this.w);
+        f2gVar.k(d);
+        f2g f2gVar2 = this.w;
+        k2g k2gVar = this.e;
+        k2gVar.b(f2gVar2);
+        k2gVar.q(true);
+        w1g g = z1g.g(this.w);
         if (g != null) {
             g.p = this;
         }
-        fyf.u(this.w);
+        z1g.u(this.w);
         ub ubVar = this.h;
         ubVar.requestLayout();
         ubVar.invalidate();
@@ -165,7 +165,7 @@ public final class lt0 extends FrameLayout implements pyf, lp5 {
         return this.h;
     }
 
-    @Override // pyf
+    @Override // j2g
     public final void h() {
         this.h.requestLayout();
     }
@@ -173,12 +173,12 @@ public final class lt0 extends FrameLayout implements pyf, lp5 {
     public final void i() {
         if (this.J) {
             this.J = false;
-            qyf qyfVar = this.e;
-            qyfVar.q(false);
-            qyfVar.r();
-            lyf lyfVar = this.w;
-            if (lyfVar != null) {
-                fyf.r(lyfVar);
+            k2g k2gVar = this.e;
+            k2gVar.q(false);
+            k2gVar.r();
+            f2g f2gVar = this.w;
+            if (f2gVar != null) {
+                z1g.r(f2gVar);
             }
         }
     }
@@ -189,7 +189,7 @@ public final class lt0 extends FrameLayout implements pyf, lp5 {
         }
         float f = nm.p;
         float M = nm.M(72.0f);
-        lyf lyfVar = this.w;
+        f2g f2gVar = this.w;
         Rect rect = this.x;
         float f2 = rect.top / f;
         float f3 = rect.bottom / f;
@@ -198,28 +198,28 @@ public final class lt0 extends FrameLayout implements pyf, lp5 {
         float f6 = this.y / f;
         float f7 = M / f;
         float height = getHeight() / f;
-        synchronized (lyfVar) {
+        synchronized (f2gVar) {
             String format = String.format(Locale.US, "{\"device\":{\"top\":%.2f,\"right\":%.2f,\"bottom\":%.2f,\"left\":%.2f},\"content\":{\"top\":%.2f,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":0},\"viewportHeight\":%.2f}", Float.valueOf(f2), Float.valueOf(f5), Float.valueOf(f3), Float.valueOf(f4), Float.valueOf(f6), Float.valueOf(f7), Float.valueOf(height));
-            if (format.equals(lyfVar.w)) {
+            if (format.equals(f2gVar.w)) {
                 return;
             }
-            lyfVar.w = format;
-            lyfVar.x = true;
-            nm.h3(new kyf(lyfVar, (byte) 1));
+            f2gVar.w = format;
+            f2gVar.x = true;
+            nm.h3(new e2g(f2gVar, (byte) 1));
         }
     }
 
     public final void k() {
         String M0;
-        pp6 pp6Var = this.d;
-        kt0 kt0Var = (kt0) pp6Var.b;
-        kt0 kt0Var2 = (kt0) pp6Var.b;
-        yxb U0 = kt0Var.getMessagesController().U0(kt0Var.a);
+        kq6 kq6Var = this.d;
+        kt0 kt0Var = (kt0) kq6Var.b;
+        kt0 kt0Var2 = (kt0) kq6Var.b;
+        g0c U0 = kt0Var.getMessagesController().U0(kt0Var.a);
         if (U0 == null || U0.top_message == 0 || kt0Var2.m0()) {
-            M0 = ki6.M0(2131744368, null);
+            M0 = fj6.M0(2131744335, null);
         } else {
-            qzc b2 = kt0Var2.getMessagesController().b2(Long.valueOf(kt0Var2.a));
-            M0 = (b2 == null || !b2.bot_has_main_app) ? ki6.M0(2131752955, null) : ki6.M0(2131746272, null);
+            k2d b2 = kt0Var2.getMessagesController().b2(Long.valueOf(kt0Var2.a));
+            M0 = (b2 == null || !b2.bot_has_main_app) ? fj6.M0(2131752955, null) : fj6.M0(2131746239, null);
         }
         this.r.i(M0, false, true);
     }
@@ -241,9 +241,9 @@ public final class lt0 extends FrameLayout implements pyf, lp5 {
     @Override // android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
-        lyf lyfVar = this.w;
-        if (lyfVar != null && this.J) {
-            lyfVar.m(i);
+        f2g f2gVar = this.w;
+        if (f2gVar != null && this.J) {
+            f2gVar.m(i);
             j();
         }
         nm.h3(new qz(this, (byte) 28));
@@ -269,11 +269,11 @@ public final class lt0 extends FrameLayout implements pyf, lp5 {
         j();
     }
 
-    public void setWidget(nrb nrbVar) {
-        lyf lyfVar;
-        ConcurrentHashMap concurrentHashMap = fyf.a;
-        if (nrbVar == null || nrbVar.payload == null) {
-            lyfVar = null;
+    public void setWidget(vtb vtbVar) {
+        f2g f2gVar;
+        ConcurrentHashMap concurrentHashMap = z1g.a;
+        if (vtbVar == null || vtbVar.payload == null) {
+            f2gVar = null;
         } else {
             StringBuilder sb = new StringBuilder("tg-widget:profile/");
             int i = this.a;
@@ -282,37 +282,37 @@ public final class lt0 extends FrameLayout implements pyf, lp5 {
             long j = this.b;
             sb.append(j);
             sb.append("/");
-            sb.append(Arrays.hashCode(nrbVar.payload));
+            sb.append(Arrays.hashCode(vtbVar.payload));
             sb.append("/");
-            sb.append(nrbVar.can_query ? 1 : 0);
-            sb.append(nrbVar.background_query ? 1 : 0);
+            sb.append(vtbVar.can_query ? 1 : 0);
+            sb.append(vtbVar.background_query ? 1 : 0);
             String sb2 = sb.toString();
-            ConcurrentHashMap concurrentHashMap2 = fyf.a;
-            cyf cyfVar = (cyf) concurrentHashMap2.get(sb2);
-            if (cyfVar == null) {
-                cyf cyfVar2 = new cyf(sb2, i, j, nrbVar);
-                concurrentHashMap2.put(sb2, cyfVar2);
-                xl7 b0 = xl7.b0(cyfVar2.b);
-                b0.a.b(new gvf(b0, cyfVar2, (byte) 8));
+            ConcurrentHashMap concurrentHashMap2 = z1g.a;
+            w1g w1gVar = (w1g) concurrentHashMap2.get(sb2);
+            if (w1gVar == null) {
+                w1g w1gVar2 = new w1g(sb2, i, j, vtbVar);
+                concurrentHashMap2.put(sb2, w1gVar2);
+                cn7 c0 = cn7.c0(w1gVar2.b);
+                c0.a.b(new jxf(c0, w1gVar2, (byte) 15));
             } else {
-                cyfVar.s = nrbVar.public_data_hash;
-                fyf.a(cyfVar, fyf.C(nrbVar.chat_data), fyf.C(nrbVar.public_data));
+                w1gVar.s = vtbVar.public_data_hash;
+                z1g.a(w1gVar, z1g.C(vtbVar.chat_data), z1g.C(vtbVar.public_data));
             }
-            lyfVar = fyf.h(sb2);
+            f2gVar = z1g.h(sb2);
         }
-        if (lyfVar == this.w) {
+        if (f2gVar == this.w) {
             return;
         }
         f();
-        this.w = lyfVar;
+        this.w = f2gVar;
         g();
     }
 
-    @Override // pyf
+    @Override // j2g
     public final void c() {
     }
 
-    @Override // pyf
+    @Override // j2g
     public void setCursor(String str) {
     }
 }

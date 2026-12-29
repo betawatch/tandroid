@@ -1,7 +1,8 @@
 // default package
 
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class pbg {
-    private static boolean zzey = false;
-    protected int zzex;
+public final class pbg extends m3 implements RandomAccess {
 }

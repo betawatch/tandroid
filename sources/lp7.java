@@ -1,27 +1,48 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class lp7 extends vy2 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ np7 e;
-    public int f;
+public final class lp7 extends k16 {
+    public final long e;
+    public final ArrayList f;
+    public final ArrayList g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lp7(np7 np7Var, uy2 uy2Var) {
-        super(uy2Var);
-        this.e = np7Var;
+    public lp7(int i, long j) {
+        super(i, (byte) 1);
+        this.e = j;
+        this.f = new ArrayList();
+        this.g = new ArrayList();
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.c(null, this);
+    @Override // k16
+    public final String toString() {
+        return k16.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
+    }
+
+    public final lp7 u(int i) {
+        ArrayList arrayList = this.g;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            lp7 lp7Var = (lp7) arrayList.get(i2);
+            if (lp7Var.b == i) {
+                return lp7Var;
+            }
+        }
+        return null;
+    }
+
+    public final mp7 v(int i) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            mp7 mp7Var = (mp7) arrayList.get(i2);
+            if (mp7Var.b == i) {
+                return mp7Var;
+            }
+        }
+        return null;
     }
 }

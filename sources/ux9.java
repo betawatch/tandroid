@@ -1,96 +1,69 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.lang.reflect.Array;
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ux9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx9 b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public abstract class ux9 {
-    public static final String[] a = {"round_video_switch_back_to_front_ms", "round_video_switch_front_to_back_ms"};
-    public static final int[][] b = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, 2, 8);
-    public static final int[] c = new int[2];
-    public static final int[] d = new int[2];
-    public static boolean e;
-
-    public static int a(int i) {
-        int i2 = c[i];
-        if (i2 == 0) {
-            return i == 0 ? 680 : 630;
-        }
-        int i3 = 0;
-        for (int i4 = 0; i4 < i2; i4++) {
-            i3 += b[i][i4];
-        }
-        return Math.round(i3 / i2);
+    public /* synthetic */ ux9(yx9 yx9Var, byte b) {
+        this.a = b;
+        this.b = yx9Var;
     }
 
-    public static void b() {
-        int[] iArr = c;
-        if (e) {
-            return;
-        }
-        e = true;
-        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i >= 2) {
-                return;
-            }
-            String string = sharedPreferences.getString(strArr[i], null);
-            if (string != null && !string.isEmpty()) {
-                String[] split = string.split(",");
-                for (int max = Math.max(0, split.length - 8); max < split.length; max++) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yx9 yx9Var = this.b;
+        switch (b) {
+            case 0:
+                if (yx9Var.W0) {
                     try {
-                        int max2 = Math.max(yv7.d3, Math.min(2000, Integer.parseInt(split[max])));
-                        int[] iArr2 = b[i];
-                        int i2 = iArr[i];
-                        iArr[i] = i2 + 1;
-                        iArr2[i2] = max2;
-                    } catch (NumberFormatException unused) {
+                        if (yx9Var.Z == null) {
+                            yx9Var.Z = new jb6();
+                        }
+                        if (yx9Var.p && yx9Var.Y == null) {
+                            yx9Var.Y = new jy9();
+                        }
+                        if (yx9Var.a0 == null) {
+                            yx9Var.a0 = new tz9();
+                            break;
+                        }
+                    } catch (RuntimeException e) {
+                        yx9Var.z(e);
+                        return;
                     }
                 }
-                d[i] = iArr[i] % 8;
-            }
-            i++;
+                break;
+            case 1:
+                yx9Var.j();
+                break;
+            case 2:
+                yx9Var.L1 = 0L;
+                yx9Var.I();
+                break;
+            case 3:
+                yx9Var.j2 = false;
+                if (yx9Var.W0) {
+                    if (yx9Var.N0 && yx9Var.z0 != 0) {
+                        yx9Var.j();
+                        break;
+                    } else if (yx9Var.d0 != 0) {
+                        yx9Var.g();
+                        yx9Var.s();
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                yx9Var.I();
+                break;
+            default:
+                if (yx9Var.z0 != 0) {
+                    yx9Var.y0 = true;
+                    break;
+                }
+                break;
         }
-    }
-
-    public static void c(int i) {
-        int i2 = c[i];
-        int i3 = i2 == 8 ? d[i] : 0;
-        StringBuilder sb = new StringBuilder(i2 * 5);
-        for (int i4 = 0; i4 < i2; i4++) {
-            if (i4 > 0) {
-                sb.append(',');
-            }
-            sb.append(b[i][(i3 + i4) % 8]);
-        }
-        a.b.getSharedPreferences("mainconfig", 0).edit().putString(a[i], sb.toString()).apply();
-    }
-
-    public static synchronized int d(ix9 ix9Var, ix9 ix9Var2, int i) {
-        int a2;
-        synchronized (ux9.class) {
-            b();
-            if (ix9Var == ix9Var2) {
-                throw new IllegalArgumentException("Camera switch direction must change");
-            }
-            int i2 = ix9Var == ix9.b ? 0 : 1;
-            int max = Math.max(yv7.d3, Math.min(2000, i));
-            int[] iArr = b[i2];
-            int[] iArr2 = d;
-            iArr[iArr2[i2]] = max;
-            iArr2[i2] = (iArr2[i2] + 1) % 8;
-            int[] iArr3 = c;
-            int i3 = iArr3[i2];
-            if (i3 < 8) {
-                iArr3[i2] = i3 + 1;
-            }
-            c(i2);
-            a2 = a(i2);
-        }
-        return a2;
     }
 }

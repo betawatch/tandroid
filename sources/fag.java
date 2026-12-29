@@ -1,197 +1,92 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import android.content.Context;
+import android.content.Intent;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Scope;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Iterator;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class fag extends c4 {
-    public static final Parcelable.Creator<fag> CREATOR = new f7g((byte) 21);
-    public static final byte[] b = "WebAuthn PRF\u0000".getBytes(StandardCharsets.UTF_8);
-    public final byte[][] a;
+public final class fag extends q75 {
+    public final GoogleSignInOptions F;
 
-    public fag(byte[][] bArr) {
-        dvh.b(bArr != null);
-        dvh.b(1 == ((bArr.length & 1) ^ 1));
-        int i = 0;
-        while (i < bArr.length) {
-            dvh.b(i == 0 || bArr[i] != null);
-            int i2 = i + 1;
-            dvh.b(bArr[i2] != null);
-            int length = bArr[i2].length;
-            dvh.b(length == 32 || length == 64);
-            i += 2;
+    public fag(Context context, Looper looper, bi4 bi4Var, GoogleSignInOptions googleSignInOptions, x75 x75Var, y75 y75Var) {
+        super(91, bi4Var, x75Var, y75Var, context, looper);
+        q85 q85Var;
+        Set<Scope> set = (Set) bi4Var.c;
+        if (googleSignInOptions != null) {
+            q85Var = new q85();
+            q85Var.a = new HashSet();
+            q85Var.h = new HashMap();
+            q85Var.a = new HashSet(googleSignInOptions.b);
+            q85Var.b = googleSignInOptions.e;
+            q85Var.c = googleSignInOptions.f;
+            q85Var.d = googleSignInOptions.d;
+            q85Var.e = googleSignInOptions.h;
+            q85Var.f = googleSignInOptions.c;
+            q85Var.g = googleSignInOptions.n;
+            q85Var.h = GoogleSignInOptions.d(googleSignInOptions.r);
+            q85Var.i = googleSignInOptions.s;
+        } else {
+            q85Var = new q85();
+            q85Var.a = new HashSet();
+            q85Var.h = new HashMap();
         }
-        this.a = bArr;
+        q85Var.i = y9g.a();
+        if (!set.isEmpty()) {
+            for (Scope scope : set) {
+                HashSet hashSet = q85Var.a;
+                hashSet.add(scope);
+                hashSet.addAll(Arrays.asList(new Scope[0]));
+            }
+        }
+        HashSet hashSet2 = q85Var.a;
+        if (hashSet2.contains(GoogleSignInOptions.I)) {
+            Scope scope2 = GoogleSignInOptions.H;
+            if (hashSet2.contains(scope2)) {
+                hashSet2.remove(scope2);
+            }
+        }
+        if (q85Var.d && (q85Var.f == null || !hashSet2.isEmpty())) {
+            hashSet2.add(GoogleSignInOptions.y);
+        }
+        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), q85Var.f, q85Var.d, q85Var.b, q85Var.c, q85Var.e, q85Var.g, q85Var.h, q85Var.i);
     }
 
-    public static fag b(JSONObject jSONObject, boolean z) {
-        ArrayList arrayList = new ArrayList();
-        try {
-            if (jSONObject.has("eval")) {
-                arrayList.add(null);
-                if (z) {
-                    arrayList.add(f(jSONObject.getJSONObject("eval")));
-                } else {
-                    arrayList.add(i(jSONObject.getJSONObject("eval")));
-                }
-            }
-            if (jSONObject.has("evalByCredential")) {
-                JSONObject jSONObject2 = jSONObject.getJSONObject("evalByCredential");
-                Iterator<String> keys = jSONObject2.keys();
-                while (keys.hasNext()) {
-                    String next = keys.next();
-                    arrayList.add(grg.a(next));
-                    if (z) {
-                        arrayList.add(f(jSONObject2.getJSONObject(next)));
-                    } else {
-                        arrayList.add(i(jSONObject2.getJSONObject(next)));
-                    }
-                }
-            }
-            return new fag((byte[][]) arrayList.toArray(new byte[0][]));
-        } catch (IllegalArgumentException unused) {
-            throw new JSONException("invalid base64url value");
-        }
-    }
-
-    public static JSONObject d(byte[] bArr) {
-        JSONObject jSONObject = new JSONObject();
-        if (bArr.length == 32) {
-            jSONObject.put("first", Base64.encodeToString(bArr, 11));
-            return jSONObject;
-        }
-        jSONObject.put("first", Base64.encodeToString(bArr, 0, 32, 11));
-        jSONObject.put("second", Base64.encodeToString(bArr, 32, 32, 11));
-        return jSONObject;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:24:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0036  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] e(byte[] bArr) {
-        q8f q8fVar;
-        int i = f7h.a;
-        k8h k8hVar = e7h.a;
-        int i2 = k8hVar.b;
-        MessageDigest messageDigest = k8hVar.a;
-        try {
-            if (k8hVar.c) {
-                try {
-                    q8fVar = new q8f((MessageDigest) messageDigest.clone(), i2);
-                } catch (CloneNotSupportedException unused) {
-                }
-                MessageDigest messageDigest2 = (MessageDigest) q8fVar.c;
-                byte[] bArr2 = b;
-                bArr2.getClass();
-                int length = bArr2.length;
-                if (!q8fVar.a) {
-                    vce.b("Cannot re-use a Hasher after calling hash() on it");
-                    return null;
-                }
-                messageDigest2.update(bArr2, 0, length);
-                bArr.getClass();
-                int length2 = bArr.length;
-                if (q8fVar.a) {
-                    vce.b("Cannot re-use a Hasher after calling hash() on it");
-                    return null;
-                }
-                messageDigest2.update(bArr, 0, length2);
-                if (q8fVar.a) {
-                    vce.b("Cannot re-use a Hasher after calling hash() on it");
-                    return null;
-                }
-                q8fVar.a = true;
-                int i3 = q8fVar.b;
-                return (byte[]) (i3 == messageDigest2.getDigestLength() ? new f6h(messageDigest2.digest()) : new f6h(Arrays.copyOf(messageDigest2.digest(), i3))).b.clone();
-            }
-            q8fVar = new q8f(MessageDigest.getInstance(messageDigest.getAlgorithm()), i2);
-            MessageDigest messageDigest22 = (MessageDigest) q8fVar.c;
-            byte[] bArr22 = b;
-            bArr22.getClass();
-            int length3 = bArr22.length;
-            if (!q8fVar.a) {
-            }
-        } catch (NoSuchAlgorithmException e) {
-            yl7.j(e);
+    @Override // hi0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
             return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
+        return queryLocalInterface instanceof pag ? (pag) queryLocalInterface : new pag(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
     }
 
-    public static byte[] f(JSONObject jSONObject) {
-        byte[] a = grg.a(jSONObject.getString("first"));
-        if (a.length != 32) {
-            throw new JSONException("hashed PRF value with wrong length");
-        }
-        if (!jSONObject.has("second")) {
-            return a;
-        }
-        byte[] a2 = grg.a(jSONObject.getString("second"));
-        if (a2.length == 32) {
-            return w7i.a(a, a2);
-        }
-        throw new JSONException("hashed PRF value with wrong length");
+    @Override // hi0
+    public final int i() {
+        return 12451000;
     }
 
-    public static byte[] i(JSONObject jSONObject) {
-        byte[] e = e(grg.a(jSONObject.getString("first")));
-        return !jSONObject.has("second") ? e : w7i.a(e, e(grg.a(jSONObject.getString("second"))));
+    @Override // hi0
+    public final String l() {
+        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof fag) {
-            return Arrays.deepEquals(this.a, ((fag) obj).a);
-        }
-        return false;
+    @Override // hi0
+    public final Intent m() {
+        return nag.a(this.h, this.F);
     }
 
-    public final int hashCode() {
-        int i = 0;
-        for (byte[] bArr : this.a) {
-            if (bArr != null) {
-                i ^= Arrays.hashCode(new Object[]{bArr});
-            }
-        }
-        return i;
-    }
-
-    public final String toString() {
-        byte[][] bArr = this.a;
-        try {
-            JSONObject jSONObject = new JSONObject();
-            JSONObject jSONObject2 = null;
-            for (int i = 0; i < bArr.length; i += 2) {
-                if (bArr[i] == null) {
-                    jSONObject.put("eval", d(bArr[i + 1]));
-                } else {
-                    if (jSONObject2 == null) {
-                        jSONObject2 = new JSONObject();
-                        jSONObject.put("evalByCredential", jSONObject2);
-                    }
-                    jSONObject2.put(grg.b(bArr[i]), d(bArr[i + 1]));
-                }
-            }
-            return "PrfExtension{" + jSONObject.toString() + "}";
-        } catch (JSONException e) {
-            return ss6.o("PrfExtension{Exception:", e.getMessage(), "}");
-        }
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.d(parcel, 1, this.a);
-        wwh.s(parcel, r);
+    @Override // hi0
+    public final String n() {
+        return "com.google.android.gms.auth.api.signin.service.START";
     }
 }

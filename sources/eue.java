@@ -1,24 +1,41 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class eue extends k06 {
-    public final /* synthetic */ long t2;
-    public final /* synthetic */ gue u2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eue(gue gueVar, Context context, int i, xo6 xo6Var, long j, e eVar, long j2) {
-        super(context, i, xo6Var, j, eVar, null);
-        this.u2 = gueVar;
-        this.t2 = j2;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum eue extends wue {
+    public eue() {
+        super("AfterDoctypePublicKeyword", 54);
     }
 
-    @Override // k06
-    public final boolean I0() {
-        tub O0 = this.u2.b.getMessagesController().O0(Long.valueOf(this.t2));
-        return O0 != null && pe2.y(3, O0);
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            gseVar.c = wue.w0;
+            return;
+        }
+        if (d == '\"') {
+            gseVar.m(this);
+            gseVar.c = wue.x0;
+            return;
+        }
+        if (d == '\'') {
+            gseVar.m(this);
+            gseVar.c = wue.y0;
+            return;
+        }
+        rse rseVar = wue.a;
+        if (d == '>') {
+            gseVar.m(this);
+            gseVar.j();
+            gseVar.c = rseVar;
+        } else if (d != 65535) {
+            gseVar.m(this);
+            gseVar.c = wue.G0;
+        } else {
+            gseVar.l(this);
+            gseVar.j();
+            gseVar.c = rseVar;
+        }
     }
 }

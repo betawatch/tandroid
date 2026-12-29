@@ -7,7 +7,7 @@ import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class n50 implements Runnable {
     public final /* synthetic */ byte a;
@@ -46,24 +46,24 @@ public final /* synthetic */ class n50 implements Runnable {
         Object obj = this.e;
         switch (b) {
             case 0:
-                q50 q50Var = (q50) ((v37) obj).c;
-                String str = t7f.a;
-                ic3 ic3Var = ((y94) q50Var).a.s;
-                al U = ic3Var.U();
-                ic3Var.V(U, 1011, new hc3(U, this.b, this.c, this.d));
+                q50 q50Var = (q50) ((c57) obj).c;
+                String str = lbf.a;
+                jc3 jc3Var = ((z94) q50Var).a.s;
+                al U = jc3Var.U();
+                jc3Var.V(U, 1011, new ic3(U, this.b, this.c, this.d));
                 break;
             case 1:
-                ic3 ic3Var2 = ((ig0) obj).b;
-                qq qqVar = ic3Var2.d;
-                al R = ic3Var2.R(((dv5) qqVar.b).isEmpty() ? null : (a67) pph.c((dv5) qqVar.b));
-                ic3Var2.V(R, 1006, new ch(R, this.b, this.c, this.d));
+                jc3 jc3Var2 = ((ig0) obj).b;
+                qq qqVar = jc3Var2.d;
+                al R = jc3Var2.R(((fv5) qqVar.b).isEmpty() ? null : (h77) gth.c((fv5) qqVar.b));
+                jc3Var2.V(R, 1006, new ch(R, this.b, this.c, this.d));
                 break;
             case 2:
-                yv7.f(i5).k(yv7.Z1, (String) obj, Long.valueOf(j5), Long.valueOf(j4));
+                ex7.f(i5).k(ex7.Z1, (String) obj, Long.valueOf(j5), Long.valueOf(j4));
                 break;
             case 3:
-                sy6 sy6Var = (sy6) obj;
-                sy6Var.getClass();
+                zz6 zz6Var = (zz6) obj;
+                zz6Var.getClass();
                 try {
                     int[] iArr = new int[9];
                     iArr[0] = -1;
@@ -101,11 +101,11 @@ public final /* synthetic */ class n50 implements Runnable {
                     int i8 = 4;
                     long j7 = this.d;
                     if (j6 != 0) {
-                        SQLiteDatabase sQLiteDatabase = sy6Var.getMessagesStorage().b;
+                        SQLiteDatabase sQLiteDatabase = zz6Var.getMessagesStorage().b;
                         Locale locale = Locale.US;
                         queryFinalized = sQLiteDatabase.queryFinalized("SELECT type, count, old FROM media_counts_topics WHERE uid = " + j7 + " AND topic_id = " + j6, new Object[0]);
                     } else {
-                        SQLiteDatabase sQLiteDatabase2 = sy6Var.getMessagesStorage().b;
+                        SQLiteDatabase sQLiteDatabase2 = zz6Var.getMessagesStorage().b;
                         Locale locale2 = Locale.US;
                         queryFinalized = sQLiteDatabase2.queryFinalized("SELECT type, count, old FROM media_counts_v2 WHERE uid = " + j7, new Object[0]);
                     }
@@ -119,50 +119,50 @@ public final /* synthetic */ class n50 implements Runnable {
                         }
                     }
                     queryFinalized.dispose();
-                    if (!fj3.B(j7)) {
-                        c0e c0eVar = new c0e();
-                        c0eVar.peer = sy6Var.getMessagesController().n1(j7);
+                    if (!gj3.B(j7)) {
+                        z2e z2eVar = new z2e();
+                        z2eVar.peer = zz6Var.getMessagesController().n1(j7);
                         if (j6 != 0) {
-                            if (j7 == sy6Var.getUserConfig().e()) {
-                                c0eVar.saved_peer_id = sy6Var.getMessagesController().n1(j6);
-                                c0eVar.flags |= 4;
+                            if (j7 == zz6Var.getUserConfig().e()) {
+                                z2eVar.saved_peer_id = zz6Var.getMessagesController().n1(j6);
+                                z2eVar.flags |= 4;
                             } else {
-                                c0eVar.top_msg_id = (int) j6;
-                                c0eVar.flags |= 1;
+                                z2eVar.top_msg_id = (int) j6;
+                                z2eVar.flags |= 1;
                             }
                         }
                         int i9 = 0;
                         boolean z = false;
                         while (i9 < 9) {
-                            if (c0eVar.peer == null) {
+                            if (z2eVar.peer == null) {
                                 iArr[i9] = i3;
                             } else if (iArr[i9] == -1 || iArr3[i9] == 1) {
                                 if (i9 == 0) {
                                     i = i3;
-                                    c0eVar.filters.add(new ggc());
+                                    z2eVar.filters.add(new yic());
                                 } else {
                                     i = i3;
                                     if (i9 == 1) {
-                                        c0eVar.filters.add(new cgc());
+                                        z2eVar.filters.add(new uic());
                                     } else if (i9 == i4) {
-                                        c0eVar.filters.add(new jgc());
+                                        z2eVar.filters.add(new bjc());
                                     } else if (i9 == 3) {
-                                        c0eVar.filters.add(new kgc());
+                                        z2eVar.filters.add(new cjc());
                                     } else if (i9 == i8) {
-                                        c0eVar.filters.add(new egc());
+                                        z2eVar.filters.add(new wic());
                                     } else {
-                                        ArrayList<agc> arrayList = c0eVar.filters;
+                                        ArrayList<sic> arrayList = z2eVar.filters;
                                         if (i9 == 6) {
                                             i2 = i4;
-                                            arrayList.add(new hgc());
+                                            arrayList.add(new zic());
                                         } else {
                                             i2 = i4;
                                             if (i9 == i7) {
-                                                arrayList.add(new lgc());
+                                                arrayList.add(new djc());
                                             } else if (i9 == i6) {
-                                                arrayList.add(new igc());
+                                                arrayList.add(new ajc());
                                             } else {
-                                                arrayList.add(new dgc());
+                                                arrayList.add(new vic());
                                             }
                                         }
                                         if (iArr[i9] != -1) {
@@ -197,26 +197,26 @@ public final /* synthetic */ class n50 implements Runnable {
                             i7 = 7;
                             i8 = 4;
                         }
-                        if (c0eVar.filters.isEmpty()) {
+                        if (z2eVar.filters.isEmpty()) {
                             j = j7;
                             j2 = j6;
                         } else {
-                            ConnectionsManager connectionsManager = sy6Var.getConnectionsManager();
-                            yv6 yv6Var = new yv6(sy6Var, iArr, j7, j6, (byte) 0);
-                            sy6Var = sy6Var;
+                            ConnectionsManager connectionsManager = zz6Var.getConnectionsManager();
+                            ex6 ex6Var = new ex6(zz6Var, iArr, j7, j6, (byte) 0);
+                            zz6Var = zz6Var;
                             j = j7;
                             j2 = j6;
-                            sy6Var.getConnectionsManager().bindRequestToGuid(connectionsManager.sendRequest(c0eVar, yv6Var), i5);
+                            zz6Var.getConnectionsManager().bindRequestToGuid(connectionsManager.sendRequest(z2eVar, ex6Var), i5);
                         }
-                        if (!z || sy6Var.getConnectionsManager().getConnectionState() != 3) {
-                            nm.h3(new xv6(sy6Var, j, j2, iArr2, (byte) 1));
+                        if (!z || zz6Var.getConnectionsManager().getConnectionState() != 3) {
+                            nm.h3(new dx6(zz6Var, j, j2, iArr2, (byte) 1));
                             break;
                         }
                     } else {
                         int i10 = 0;
                         while (i10 < 9) {
                             if (iArr[i10] == -1) {
-                                SQLiteDatabase sQLiteDatabase3 = sy6Var.getMessagesStorage().b;
+                                SQLiteDatabase sQLiteDatabase3 = zz6Var.getMessagesStorage().b;
                                 Locale locale3 = Locale.US;
                                 SQLiteCursor queryFinalized2 = sQLiteDatabase3.queryFinalized("SELECT COUNT(mid) FROM media_v4 WHERE uid = " + j7 + " AND type = " + i10 + " LIMIT 1", new Object[0]);
                                 if (queryFinalized2.next()) {
@@ -227,7 +227,7 @@ public final /* synthetic */ class n50 implements Runnable {
                                 queryFinalized2.dispose();
                                 j3 = j6;
                                 long j8 = j7;
-                                sy6Var.M1(i10, iArr[i10], j8, j3);
+                                zz6Var.M1(i10, iArr[i10], j8, j3);
                                 j7 = j8;
                             } else {
                                 j3 = j6;
@@ -235,24 +235,24 @@ public final /* synthetic */ class n50 implements Runnable {
                             i10++;
                             j6 = j3;
                         }
-                        nm.h3(new xv6(sy6Var, j7, j6, iArr, (byte) 0));
+                        nm.h3(new dx6(zz6Var, j7, j6, iArr, (byte) 0));
                         break;
                     }
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                     return;
                 }
                 break;
             case 4:
-                ((gj7) obj).p0(this.c, this.b, this.d);
+                ((mk7) obj).p0(this.c, this.b, this.d);
                 break;
             default:
-                tte tteVar = (tte) obj;
+                wwe wweVar = (wwe) obj;
                 long j9 = -j5;
-                TLRPC.TL_forumTopic g = tteVar.g(j9, j4);
+                TLRPC.TL_forumTopic g = wweVar.g(j9, j4);
                 if (g != null) {
                     g.unread_mentions_count = i5;
-                    tteVar.z(j9, true);
+                    wweVar.z(j9, true);
                     break;
                 }
                 break;

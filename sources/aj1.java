@@ -1,82 +1,111 @@
 // default package
 
 import android.app.Activity;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class aj1 extends FrameLayout implements tie {
-    public final wie a;
-    public final qje b;
-    public final tb6 c;
-    public final int d;
-    public int e;
+public final class aj1 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    private final Path e;
+    private final Path f;
+    public boolean h;
+    public boolean n;
+    public final m61 r;
+    public boolean s;
+    public final sn w;
+    public final /* synthetic */ bj1 x;
 
-    public aj1(int i, wie wieVar, Activity activity) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aj1(bj1 bj1Var, Activity activity) {
         super(activity);
-        this.d = i;
-        this.a = wieVar;
-        qje qjeVar = new qje(activity, wieVar, (byte) 1);
-        this.b = qjeVar;
-        qjeVar.setPadding(nm.M(6.0f), nm.M(5.0f), nm.M(6.0f), 0);
-        qjeVar.setClipToPadding(false);
-        qjeVar.setAdapter(new yi1(this, activity, wieVar, i));
-        tb6 tb6Var = new tb6();
-        this.c = tb6Var;
-        tb6Var.i1(0);
-        qjeVar.setLayoutManager(tb6Var);
-        addView(qjeVar, nqh.c(-1.0f, -1));
+        this.x = bj1Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Path();
+        this.f = new Path();
+        this.r = new m61(this);
+        this.w = new sn(this, 0L, 320L, i63.h);
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void a(int i, boolean z) {
-        l01 l01Var = gj7.w1(this.d).K3;
-        int i2 = 0;
-        if (l01Var != null) {
-            ArrayList arrayList = (ArrayList) l01Var.d;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= arrayList.size()) {
-                    break;
-                }
-                if (((xi7) arrayList.get(i3)).c == i) {
-                    i2 = i3;
-                    break;
-                }
-                i3++;
-            }
+    public final void a(ck7 ck7Var) {
+        ule uleVar = this.x.a;
+        boolean a = uleVar != null ? uleVar.a() : yle.I.o();
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        if (a && ck7Var.g() != ck7Var.f() && ck7Var.i() == ck7Var.f()) {
+            paint2.setColor(ck7Var.e(1, uleVar));
+            paint.setColor(ck7Var.e(0, uleVar));
+        } else {
+            paint2.setColor(ck7Var.e(0, uleVar));
+            paint.setColor(ck7Var.e(1, uleVar));
         }
-        if (i2 != this.e) {
-            this.e = i2;
-            if (!z) {
-                this.c.g1(i2, (nm.q.x - nm.M(56.0f)) / 2);
-            }
-            nm.e0(this.b, new ta(this, z, (byte) 1));
+        this.d.setColor(ck7Var.e(2, uleVar));
+        this.h = ck7Var.g() != ck7Var.f();
+        this.n = ck7Var.i() != ck7Var.f();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        float a = this.r.a(0.05f);
+        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        canvas.save();
+        canvas.clipPath(this.e);
+        canvas.drawPaint(this.b);
+        if (this.h) {
+            canvas.drawPath(this.f, this.c);
         }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            ViewParent parent = getParent();
-            boolean z = true;
-            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                z = false;
-            }
-            parent.requestDisallowInterceptTouchEvent(z);
+        canvas.restore();
+        if (this.n) {
+            canvas.save();
+            RectF rectF = nm.P;
+            rectF.set((getMeasuredWidth() - nm.M(12.4f)) / 2.0f, (getMeasuredHeight() - nm.M(12.4f)) / 2.0f, (nm.M(12.4f) + getMeasuredWidth()) / 2.0f, (nm.M(12.4f) + getMeasuredHeight()) / 2.0f);
+            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+            canvas.drawRoundRect(rectF, nm.M(2.33f), nm.M(2.33f), this.d);
+            canvas.restore();
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        float e = this.w.e(this.s);
+        if (e > 0.0f) {
+            float O = nm.O(2.0f);
+            Paint paint = this.a;
+            paint.setStrokeWidth(O);
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, nm.V1((paint.getStrokeWidth() * 0.5f) + nm.M(20.0f), nm.M(20.0f) - (paint.getStrokeWidth() * 2.0f), e), paint);
+        }
+        canvas.restore();
     }
 
-    @Override // tie
-    public final void updateColors() {
-        nm.e0(this.b, new x0(this, gj7.w1(this.d).K3, (byte) 17));
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(nm.M(56.0f), nm.M(56.0f));
+        this.e.rewind();
+        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, nm.M(20.0f), Path.Direction.CW);
+        this.f.rewind();
+        this.f.moveTo(getMeasuredWidth(), 0.0f);
+        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
+        this.f.lineTo(0.0f, getMeasuredHeight());
+        this.f.close();
     }
 
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.view.View
+    public final void setBackgroundColor(int i) {
+        this.a.setColor(i);
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        super.setPressed(z);
+        this.r.c(z);
     }
 }

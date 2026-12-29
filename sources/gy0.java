@@ -5,7 +5,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gy0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,11 +22,11 @@ public final /* synthetic */ class gy0 implements Runnable {
         iy0 iy0Var = this.b;
         switch (b) {
             case 0:
-                xpd xpdVar = new xpd();
+                ssd ssdVar = new ssd();
                 ny0 ny0Var = iy0Var.d;
-                xpdVar.bot = gj7.w1(ny0Var.L).s1(ny0Var.M);
-                xpdVar.enabled = false;
-                ConnectionsManager.getInstance(ny0Var.L).sendRequest(xpdVar, new hy0(iy0Var, (byte) 1));
+                ssdVar.bot = mk7.w1(ny0Var.L).s1(ny0Var.M);
+                ssdVar.enabled = false;
+                ConnectionsManager.getInstance(ny0Var.L).sendRequest(ssdVar, new hy0(iy0Var, (byte) 1));
                 break;
             case 1:
                 ny0 ny0Var2 = iy0Var.d;
@@ -36,7 +36,7 @@ public final /* synthetic */ class gy0 implements Runnable {
                 ny0 ny0Var3 = iy0Var.d;
                 e T = LaunchActivity.T();
                 if (T != null && T.getParentLayout() != null) {
-                    jr5 parentLayout = T.getParentLayout();
+                    lr5 parentLayout = T.getParentLayout();
                     T.presentFragment(ProfileActivity.m3(ny0Var3.M));
                     nm.k3(parentLayout, "botPermissionLocation");
                     ny0Var3.m(true);

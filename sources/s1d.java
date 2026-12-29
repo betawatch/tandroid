@@ -1,47 +1,28 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class s1d extends TLObject {
-    public long access_hash;
-    public boolean creator;
-    public boolean dark;
-    public TLRPC.Document document;
-    public int flags;
-    public long id;
-    public boolean isDefault;
-    public boolean pattern;
-    public t1d settings;
-    public String slug;
-    public Bitmap stripedThumb;
-    public Drawable thumbDrawable;
-    public String uploadingImage;
+public final class s1d extends rvc {
+    public ArrayList<Long> session_ids;
 
-    public static s1d TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tL_wallPaperNoFile_layer128;
-        switch (i) {
-            case TLRPC.TL_wallPaperNoFile_layer128.constructor /* -1963717851 */:
-                tL_wallPaperNoFile_layer128 = new TLRPC.TL_wallPaperNoFile_layer128();
-                break;
-            case w1d.constructor /* -1539849235 */:
-                tL_wallPaperNoFile_layer128 = new w1d();
-                break;
-            case x1d.constructor /* -528465642 */:
-                tL_wallPaperNoFile_layer128 = new x1d();
-                break;
-            case TLRPC.TL_wallPaper_layer94.constructor /* -263220756 */:
-                tL_wallPaperNoFile_layer128 = new TLRPC.TL_wallPaper_layer94();
-                break;
-            default:
-                tL_wallPaperNoFile_layer128 = null;
-                break;
-        }
-        return (s1d) TLObject.TLdeserialize("WallPaper", tL_wallPaperNoFile_layer128, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updateWalletTonConnectPendingDisconnect";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.session_ids = Vector.deserializeLong(inputSerializedData, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-772898407);
+        Vector.serializeLong(outputSerializedData, this.session_ids);
     }
 }

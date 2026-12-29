@@ -1,42 +1,39 @@
 // default package
 
-import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class s5g implements w75, x75 {
-    public final mp a;
-    public final boolean b;
-    public b4g c;
+public final class s5g extends r5g {
+    public static final s5g s = new s5g(new Object[0]);
+    public final transient Object[] r;
 
-    public s5g(mp mpVar, boolean z) {
-        this.a = mpVar;
-        this.b = z;
+    public s5g(Object[] objArr) {
+        super((byte) 0);
+        this.r = objArr;
     }
 
-    @Override // w75
-    public final void onConnected(Bundle bundle) {
-        dvh.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
+    @Override // r5g, o5g
+    public final int c(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
     }
 
-    @Override // x75
-    public final void onConnectionFailed(vu2 vu2Var) {
-        mp mpVar = this.a;
-        boolean z = this.b;
-        dvh.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        b4g b4gVar = this.c;
-        b4gVar.a.lock();
-        try {
-            b4gVar.m.p0(vu2Var, mpVar, z);
-        } finally {
-            b4gVar.a.unlock();
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        p6i.a(i, 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // w75
-    public final void onConnectionSuspended(int i) {
-        dvh.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    @Override // o5g
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return 0;
     }
 }

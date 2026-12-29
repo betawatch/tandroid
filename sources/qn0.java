@@ -2,37 +2,37 @@
 
 import android.graphics.Color;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class qn0 extends nn0 {
-    public final /* synthetic */ wie s;
+    public final /* synthetic */ ule s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qn0(wie wieVar, wie wieVar2) {
-        super(wieVar);
-        this.s = wieVar2;
+    public qn0(ule uleVar, ule uleVar2) {
+        super(uleVar);
+        this.s = uleVar2;
     }
 
     @Override // nn0, an0
     public final int D0() {
-        wie wieVar = this.s;
-        if (aje.h1(wieVar)) {
-            return aje.u0(aje.qa, wieVar);
+        ule uleVar = this.s;
+        if (yle.h1(uleVar)) {
+            return yle.u0(yle.qa, uleVar);
         }
         return 0;
     }
 
     @Override // nn0, an0
-    public final int M1() {
-        wie wieVar = this.s;
-        return aje.h1(wieVar) ? aje.u0(aje.ra, wieVar) : a(this.b);
+    public final int N1() {
+        ule uleVar = this.s;
+        return yle.h1(uleVar) ? yle.u0(yle.ra, uleVar) : a(this.b);
     }
 
     @Override // nn0, an0
     public final int O0() {
         int a = a(this.d);
-        wie wieVar = this.s;
-        if (!aje.h1(wieVar) || Color.alpha(aje.u0(aje.qa, wieVar)) == 0) {
+        ule uleVar = this.s;
+        if (!yle.h1(uleVar) || Color.alpha(yle.u0(yle.qa, uleVar)) == 0) {
             return a;
         }
         return 0;
@@ -40,19 +40,19 @@ public final class qn0 extends nn0 {
 
     @Override // nn0
     public final float b() {
-        return aje.h1(this.s) ? nm.O(1.0f) : this.r;
+        return yle.h1(this.s) ? nm.O(1.0f) : this.r;
     }
 
     @Override // nn0
     public final float c() {
-        return aje.h1(this.s) ? nm.O(2.25f) : this.n;
+        return yle.h1(this.s) ? nm.O(2.25f) : this.n;
     }
 
     @Override // nn0, an0
-    public final int l0() {
+    public final int k0() {
         int a = a(this.c);
-        wie wieVar = this.s;
-        if (!aje.h1(wieVar) || Color.alpha(aje.u0(aje.qa, wieVar)) == 0) {
+        ule uleVar = this.s;
+        if (!yle.h1(uleVar) || Color.alpha(yle.u0(yle.qa, uleVar)) == 0) {
             return a;
         }
         return 0;
@@ -65,9 +65,9 @@ public final class qn0 extends nn0 {
 
     @Override // nn0, an0
     public final int v1() {
-        wie wieVar = this.s;
-        if (aje.h1(wieVar)) {
-            return aje.u0(aje.sa, wieVar);
+        ule uleVar = this.s;
+        if (yle.h1(uleVar)) {
+            return yle.u0(yle.sa, uleVar);
         }
         return 0;
     }

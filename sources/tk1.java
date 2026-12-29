@@ -1,71 +1,46 @@
 // default package
 
 import android.app.Activity;
-import android.view.View;
-import java.util.ArrayList;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class tk1 extends lff {
-    public final Activity a;
-    public final int b;
+public final class tk1 extends FrameLayout {
+    public final l8f a;
+    public final ule b;
     public final int c;
-    public final wie d;
-    public final ArrayList e = new ArrayList();
-    public final /* synthetic */ uk1 f;
+    public final int d;
+    public final xe e;
+    public final /* synthetic */ vk1 f;
 
-    public tk1(uk1 uk1Var, Activity activity, int i, long j, int i2, wie wieVar) {
-        this.f = uk1Var;
-        this.a = activity;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tk1(vk1 vk1Var, Activity activity, int i, int i2, int i3, xe xeVar, ule uleVar) {
+        super(activity);
+        this.f = vk1Var;
+        this.d = i;
         this.c = i2;
-        this.d = wieVar;
-        i();
-    }
-
-    @Override // lff
-    public final void b(View view, int i, int i2) {
-        this.f.b.L(view);
-    }
-
-    @Override // lff
-    public final View d(int i) {
-        return new sk1(this.f, this.a, i, this.b, this.c, new xe((Object) this, i, (byte) 14), this.d);
-    }
-
-    @Override // lff
-    public final int e() {
-        return this.e.size();
-    }
-
-    @Override // lff
-    public final CharSequence g(int i) {
-        int h = h(i);
-        return h != 0 ? h != 1 ? "" : ki6.M0(2131747986, null) : ki6.M0(2131747987, null);
-    }
-
-    @Override // lff
-    public final int h(int i) {
-        if (i < 0) {
-            return 1;
+        this.b = uleVar;
+        this.e = xeVar;
+        l8f l8fVar = new l8f(activity, i2, i3, true, new d(this, (byte) 25), new md1((Object) this, (byte) 5), null, uleVar);
+        this.a = l8fVar;
+        setClipChildren(false);
+        setClipToPadding(false);
+        l8fVar.setClipToPadding(false);
+        l8fVar.A1(nm.M(12.0f), nm.M(16.0f), false);
+        l8fVar.j3.r = false;
+        l8fVar.setCaptureSectionsDecoratorAllowed(true);
+        l8fVar.setOverScrollMode(0);
+        addView(l8fVar, euh.c(-1.0f, -1));
+        l8fVar.setOnScrollListener(new sk1(this, xeVar, (byte) 0));
+        d65 d65Var = vk1Var.y.g1;
+        if (d65Var != null) {
+            d65Var.b(l8fVar);
         }
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            return ((d3f) arrayList.get(i)).A;
-        }
-        return 1;
     }
 
-    public final void i() {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        uk1 uk1Var = this.f;
-        if (!uk1Var.r.isEmpty()) {
-            arrayList.add(d3f.F(1));
-        }
-        if (uk1Var.s.isEmpty()) {
-            return;
-        }
-        arrayList.add(d3f.F(0));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.j3.O(false);
     }
 }

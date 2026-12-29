@@ -1,179 +1,155 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class tf1 extends Drawable {
-    public final /* synthetic */ byte a;
-    public float b;
-    public final Drawable c;
-    public final Object d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class tf1 implements wob {
+    public final ArrayDeque a = new ArrayDeque();
+    public final ArrayDeque b;
+    public final ArrayDeque c;
+    public rf1 d;
+    public long e;
+    public long f;
+    public long g;
 
-    public tf1(Context context, int i) {
-        this.a = (byte) 2;
-        this.b = 0.75f;
-        this.c = h50.e(context, R.drawable.filled_stream_crown);
-        qfe qfeVar = new qfe(String.valueOf(i), 8.0f, nm.r1("fonts/num.otf"));
-        this.d = qfeVar;
-        qfeVar.a.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    public tf1() {
+        for (int i = 0; i < 10; i++) {
+            this.a.add(new rf1());
+        }
+        this.b = new ArrayDeque();
+        for (int i2 = 0; i2 < 2; i2++) {
+            ArrayDeque arrayDeque = this.b;
+            md1 md1Var = new md1((Object) this, (byte) 3);
+            sf1 sf1Var = new sf1();
+            sf1Var.c = md1Var;
+            arrayDeque.add(sf1Var);
+        }
+        this.c = new ArrayDeque();
+        this.g = -9223372036854775807L;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Drawable drawable = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                uf1 uf1Var = (uf1) obj;
-                int i = uf1Var.e;
-                Matrix matrix = uf1Var.i;
-                uf1Var.f = getBounds().width();
-                RectF rectF = nm.P;
-                rectF.set(getBounds());
-                uf1Var.a(this.b, canvas, rectF, null);
-                lob lobVar = (lob) drawable;
-                if (lobVar != null) {
-                    lobVar.c = uf1Var.a;
-                    int i2 = uf1Var.f;
-                    float f = (((i << 1) + i2) * uf1Var.g) - i;
-                    int i3 = (int) (i2 * 0.5f);
-                    int width = getBounds().width();
-                    float f2 = width / lobVar.d;
-                    float height = getBounds().height() / lobVar.e;
-                    float max = lobVar.r ? Math.max(f2, height) : Math.min(f2, height);
-                    matrix.reset();
-                    matrix.setScale(1.0f / max, 0.0f, i / 2.0f, 0.0f);
-                    matrix.setTranslate((f - lobVar.getBounds().left) - (i / max), 0.0f);
-                    uf1Var.b.setLocalMatrix(matrix);
-                    int i4 = i3 / 2;
-                    lobVar.setBounds(getBounds().centerX() - i4, getBounds().centerY() - i4, getBounds().centerX() + i4, getBounds().centerY() + i4);
-                    lobVar.draw(canvas);
+    @Override // sb3
+    public final void a(long j) {
+        this.g = j;
+    }
+
+    @Override // wob
+    public final void b(long j) {
+        this.e = j;
+    }
+
+    @Override // sb3
+    public final Object d() {
+        wyh.q(this.d == null);
+        ArrayDeque arrayDeque = this.a;
+        if (arrayDeque.isEmpty()) {
+            return null;
+        }
+        rf1 rf1Var = (rf1) arrayDeque.pollFirst();
+        this.d = rf1Var;
+        return rf1Var;
+    }
+
+    @Override // sb3
+    public final void e(Object obj) {
+        bpb bpbVar = (bpb) obj;
+        wyh.f(bpbVar == this.d);
+        rf1 rf1Var = (rf1) bpbVar;
+        if (!rf1Var.isEndOfStream()) {
+            long j = rf1Var.e;
+            if (j != Long.MIN_VALUE) {
+                long j2 = this.g;
+                if (j2 != -9223372036854775807L && j < j2) {
+                    rf1Var.clear();
+                    this.a.add(rf1Var);
+                    this.d = null;
                 }
-                uf1Var.o.invalidate();
+            }
+        }
+        long j3 = this.f;
+        this.f = 1 + j3;
+        rf1Var.s = j3;
+        this.c.add(rf1Var);
+        this.d = null;
+    }
+
+    public abstract oag f();
+
+    @Override // sb3
+    public void flush() {
+        ArrayDeque arrayDeque;
+        this.f = 0L;
+        this.e = 0L;
+        while (true) {
+            ArrayDeque arrayDeque2 = this.c;
+            boolean isEmpty = arrayDeque2.isEmpty();
+            arrayDeque = this.a;
+            if (isEmpty) {
                 break;
-            case 1:
-                float f3 = getBounds().left;
-                float f4 = getBounds().top;
-                float f5 = getBounds().right;
-                float f6 = getBounds().bottom;
-                float f7 = this.b;
-                canvas.drawRoundRect(f3, f4, f5, f6, f7, f7, (Paint) obj);
-                ru3.e(this.c, getBounds().exactCenterX(), getBounds().exactCenterY(), nm.M(36.0f), nm.M(36.0f), 17);
-                drawable.draw(canvas);
-                break;
-            default:
-                Rect bounds = getBounds();
-                canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, yv7.d4, 31);
-                drawable.setBounds(bounds);
-                drawable.draw(canvas);
-                ((qfe) obj).c(bounds.centerX() - (((qfe) obj).c / 2.0f), nm.M(0.15f) + bounds.centerY(), drawable.getAlpha() / 255.0f, -1, canvas);
-                canvas.restore();
-                break;
+            }
+            rf1 rf1Var = (rf1) arrayDeque2.poll();
+            String str = lbf.a;
+            rf1Var.clear();
+            arrayDeque.add(rf1Var);
+        }
+        rf1 rf1Var2 = this.d;
+        if (rf1Var2 != null) {
+            rf1Var2.clear();
+            arrayDeque.add(rf1Var2);
+            this.d = null;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        switch (this.a) {
-            case 2:
-                return this.c.getAlpha();
-            default:
-                return super.getAlpha();
+    public abstract void g(rf1 rf1Var);
+
+    @Override // sb3
+    /* renamed from: h, reason: merged with bridge method [inline-methods] */
+    public cpb c() {
+        ArrayDeque arrayDeque = this.b;
+        if (arrayDeque.isEmpty()) {
+            return null;
+        }
+        while (true) {
+            ArrayDeque arrayDeque2 = this.c;
+            if (arrayDeque2.isEmpty()) {
+                return null;
+            }
+            rf1 rf1Var = (rf1) arrayDeque2.peek();
+            String str = lbf.a;
+            if (rf1Var.e > this.e) {
+                return null;
+            }
+            rf1 rf1Var2 = (rf1) arrayDeque2.poll();
+            boolean isEndOfStream = rf1Var2.isEndOfStream();
+            ArrayDeque arrayDeque3 = this.a;
+            if (isEndOfStream) {
+                cpb cpbVar = (cpb) arrayDeque.pollFirst();
+                cpbVar.addFlag(4);
+                rf1Var2.clear();
+                arrayDeque3.add(rf1Var2);
+                return cpbVar;
+            }
+            g(rf1Var2);
+            if (i()) {
+                oag f = f();
+                cpb cpbVar2 = (cpb) arrayDeque.pollFirst();
+                long j = rf1Var2.e;
+                cpbVar2.timeUs = j;
+                cpbVar2.a = f;
+                cpbVar2.b = j;
+                rf1Var2.clear();
+                arrayDeque3.add(rf1Var2);
+                return cpbVar2;
+            }
+            rf1Var2.clear();
+            arrayDeque3.add(rf1Var2);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicHeight() * this.b);
-            default:
-                return super.getIntrinsicHeight();
-        }
-    }
+    public abstract boolean i();
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return (int) (this.c.getIntrinsicWidth() * this.b);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-            case 1:
-                return -3;
-            default:
-                return -2;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                uf1 uf1Var = (uf1) this.d;
-                uf1Var.a.setAlpha(i);
-                uf1Var.c.setAlpha(i);
-                break;
-            case 1:
-                break;
-            default:
-                this.c.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-            case 1:
-                break;
-            default:
-                this.c.setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    public tf1(uf1 uf1Var, lob lobVar) {
-        this.a = (byte) 0;
-        this.d = uf1Var;
-        this.c = lobVar;
-    }
-
-    public tf1(Context context, float f) {
-        this.a = (byte) 1;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.c = context.getResources().getDrawable(R.drawable.msg_filled_menu_groups);
-        paint.setColor(aje.q1(0.1552f, -16777216));
-        this.b = f;
+    @Override // sb3
+    public void release() {
     }
 }

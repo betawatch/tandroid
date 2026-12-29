@@ -5,13 +5,13 @@ import java.lang.Thread;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class kl extends c2 implements fz2 {
+public final class kl extends c2 implements hz2 {
     private volatile Object _preHandler;
 
     public kl() {
-        super(gn7.a);
+        super(lo7.a);
         this._preHandler = this;
     }
 

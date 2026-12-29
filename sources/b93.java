@@ -1,43 +1,96 @@
 // default package
 
-import org.telegram.ui.DataSettingsActivity;
+import android.net.Uri;
+import android.util.Base64;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b93 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ DataSettingsActivity b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class b93 extends qh0 {
+    public o93 a;
+    public byte[] b;
+    public int c;
+    public int d;
 
-    public /* synthetic */ b93(DataSettingsActivity dataSettingsActivity, byte b) {
-        this.a = b;
-        this.b = dataSettingsActivity;
+    @Override // i93
+    public final void close() {
+        if (this.b != null) {
+            this.b = null;
+            transferEnded();
+        }
+        this.a = null;
     }
 
-    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
-    @Override // java.lang.Runnable
-    public final void run() {
-        ?? r9;
-        byte b = this.a;
-        DataSettingsActivity dataSettingsActivity = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                dataSettingsActivity.getMediaDataController().H(true);
-                break;
-            case 1:
-                dataSettingsActivity.a0 = true;
-                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.A0(r9 == true ? 1 : 0);
-                    break;
-                }
-                break;
-            default:
-                s81.n0 = null;
-                DataSettingsActivity dataSettingsActivity2 = this.b;
-                b93 b93Var = new b93(dataSettingsActivity2, b2);
-                nm.i3(b93Var, 100L);
-                s81.l0(new wze((Object) dataSettingsActivity2, (Object) b93Var, System.currentTimeMillis(), (byte) 1));
-                break;
+    @Override // i93
+    public final Uri getUri() {
+        o93 o93Var = this.a;
+        if (o93Var != null) {
+            return o93Var.a;
         }
+        return null;
+    }
+
+    @Override // i93
+    public final long open(o93 o93Var) {
+        byte[] decode;
+        transferInitializing(o93Var);
+        this.a = o93Var;
+        Uri uri = o93Var.a;
+        long j = o93Var.f;
+        Uri normalizeScheme = uri.normalizeScheme();
+        String scheme = normalizeScheme.getScheme();
+        wyh.h("data".equals(scheme), "Unsupported scheme: %s", scheme);
+        String schemeSpecificPart = normalizeScheme.getSchemeSpecificPart();
+        String str = lbf.a;
+        String[] split = schemeSpecificPart.split(",", -1);
+        if (split.length != 2) {
+            throw new u88("Unexpected URI format: " + normalizeScheme, null, true, 0);
+        }
+        String str2 = split[1];
+        if (split[0].contains(";base64")) {
+            try {
+                decode = Base64.decode(str2, 0);
+                this.b = decode;
+            } catch (IllegalArgumentException e) {
+                throw new u88(h50.i("Error while parsing Base64 encoded string: ", str2), e, true, 0);
+            }
+        } else {
+            decode = URLDecoder.decode(str2, StandardCharsets.US_ASCII.name()).getBytes(StandardCharsets.UTF_8);
+            this.b = decode;
+        }
+        long j2 = o93Var.e;
+        if (j2 > decode.length) {
+            this.b = null;
+            throw new l93(2008);
+        }
+        int i = (int) j2;
+        this.c = i;
+        int length = decode.length - i;
+        this.d = length;
+        if (j != -1) {
+            this.d = (int) Math.min(length, j);
+        }
+        transferStarted(o93Var);
+        return j != -1 ? j : this.d;
+    }
+
+    @Override // a93
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        int i3 = this.d;
+        if (i3 == 0) {
+            return -1;
+        }
+        int min = Math.min(i2, i3);
+        byte[] bArr2 = this.b;
+        String str = lbf.a;
+        System.arraycopy(bArr2, this.c, bArr, i, min);
+        this.c += min;
+        this.d -= min;
+        bytesTransferred(min);
+        return min;
     }
 }

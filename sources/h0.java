@@ -4,9 +4,9 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class h0 extends xfe {
+public final class h0 extends tie {
     public boolean O;
     public float P;
     public float Q;
@@ -29,7 +29,7 @@ public final class h0 extends xfe {
         valueTextView.setAlpha(this.P);
     }
 
-    @Override // xfe, android.widget.FrameLayout, android.view.View
+    @Override // tie, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         setMeasuredDimension(getMeasuredWidth(), Math.round(nm.Y1(this.P, nm.M(50.0f), nm.M(60.0f))));

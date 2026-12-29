@@ -1,73 +1,111 @@
 // default package
 
-import android.hardware.camera2.CameraAccessException;
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CaptureRequest;
-import android.view.Surface;
+import android.graphics.Rect;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class dv9 implements Runnable {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class dv9 implements ike {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ov9 b;
-    public final /* synthetic */ boolean c;
+    public final Object b;
+    public final int c;
+    public final int d;
 
-    public /* synthetic */ dv9(ov9 ov9Var, boolean z, byte b) {
+    public /* synthetic */ dv9(Object obj, int i, int i2, byte b) {
         this.a = b;
-        this.b = ov9Var;
-        this.c = z;
+        this.b = obj;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        CameraDevice cameraDevice;
-        mv9 mv9Var;
-        Surface surface;
-        boolean z = false;
+    @Override // ike
+    public final Layout a() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return (Layout) obj;
+            case 1:
+                return (Layout) obj;
+            case 2:
+                return (Layout) obj;
+            default:
+                return ((ike) obj).a();
+        }
+    }
+
+    @Override // ike
+    public final Rect c() {
+        byte b = this.a;
+        return null;
+    }
+
+    @Override // ike
+    public final CharSequence getPrefix() {
         switch (this.a) {
             case 0:
-                ov9 ov9Var = this.b;
-                boolean z2 = this.c;
-                if (ov9Var.P != z2) {
-                    ov9Var.P = z2;
-                    CameraCaptureSession cameraCaptureSession = ov9Var.A;
-                    rv9 rv9Var = ov9Var.j;
-                    StringBuilder sb = new StringBuilder("standby torch requested: enabled=");
-                    sb.append(z2);
-                    sb.append(", available=");
-                    mv9 mv9Var2 = ov9Var.t0;
-                    if (mv9Var2 != null && mv9Var2.b == ix9.b && ov9.D(mv9Var2.c)) {
-                        z = true;
-                    }
-                    sb.append(z);
-                    sb.append(", standbyId=");
-                    CameraDevice cameraDevice2 = ov9Var.s0;
-                    sb.append(cameraDevice2 != null ? cameraDevice2.getId() : null);
-                    rv9Var.b(sb.toString());
-                    if (ov9Var.n0 && cameraCaptureSession != null && (cameraDevice = ov9Var.s0) != null && (mv9Var = ov9Var.t0) != null && (surface = ov9Var.u) != null) {
-                        try {
-                            CaptureRequest.Builder v = ov9Var.v(cameraDevice, surface, mv9Var, false, false);
-                            ov9Var.C = v;
-                            cameraCaptureSession.setRepeatingRequest(v.build(), ov9Var.B1, ov9Var.n);
-                            break;
-                        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e) {
-                            ov9Var.j.b("standby torch request failed: " + e.getMessage());
-                            return;
-                        }
-                    }
-                }
-                break;
+            case 1:
+            case 2:
+                return null;
             default:
-                ov9 ov9Var2 = this.b;
-                boolean z3 = this.c;
-                ov9Var2.O = z3;
-                ov9Var2.Q = ov9Var2.I();
-                ov9Var2.R = 0;
-                ov9Var2.S = 0;
-                ov9Var2.j.b("torch requested: enabled=" + z3 + ", available=" + ov9Var2.I() + ", cameraId=" + ov9Var2.o + ", facing=" + ov9Var2.F);
-                ov9Var2.a();
-                break;
+                return ((ike) this.b).getPrefix();
+        }
+    }
+
+    @Override // ike
+    public final int getRow() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return 0;
+            case 2:
+                return 1;
+            default:
+                return ((ike) this.b).getRow();
+        }
+    }
+
+    @Override // ike
+    public final CharSequence getText() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((Layout) obj).getText();
+            case 1:
+                return ((Layout) obj).getText();
+            case 2:
+                return ((Layout) obj).getText();
+            default:
+                return ((ike) obj).getText();
+        }
+    }
+
+    @Override // ike
+    public final int getX() {
+        switch (this.a) {
+            case 0:
+                return this.c;
+            case 1:
+                return this.c;
+            case 2:
+                return this.c;
+            default:
+                return ((ike) this.b).getX() + this.c;
+        }
+    }
+
+    @Override // ike
+    public final int getY() {
+        switch (this.a) {
+            case 0:
+                return this.d;
+            case 1:
+                return this.d;
+            case 2:
+                return this.d;
+            default:
+                return ((ike) this.b).getY() + this.d;
         }
     }
 }

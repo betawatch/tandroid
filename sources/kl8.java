@@ -1,35 +1,26 @@
 // default package
 
-import java.io.File;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public interface kl8 {
-    boolean a(int i);
+public final class kl8 implements lk5 {
+    public final /* synthetic */ PhotoViewer a;
 
-    File b(int i);
+    public kl8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
+    }
 
-    String c(int i);
-
-    TLObject d(int i);
-
-    boolean e(int i);
-
-    TLRPC.PhotoSize f(TLObject tLObject, int[] iArr);
-
-    Object g();
-
-    TL_iv.PageBlock get(int i);
-
-    List getAll();
-
-    void h(TL_iv.PageBlock pageBlock);
-
-    CharSequence i(int i);
-
-    int j();
+    public final void a(int i) {
+        PhotoViewer photoViewer = this.a;
+        photoViewer.R4 = -1;
+        cu5 cu5Var = photoViewer.l5;
+        if (cu5Var != null) {
+            cu5Var.a();
+            photoViewer.l5 = null;
+        }
+        photoViewer.n5 = true;
+        photoViewer.L1(i);
+        photoViewer.n5 = false;
+    }
 }

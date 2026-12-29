@@ -1,23 +1,30 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class m4f extends View {
+public final class m4f implements twa {
     public int a;
+    public boolean b;
+    public final /* synthetic */ n4f c;
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    public m4f(n4f n4fVar) {
+        this.c = n4fVar;
     }
 
-    public void setHeight(int i) {
-        if (this.a == i) {
+    @Override // twa
+    public final void R(int i, boolean z) {
+        if (this.a == i && this.b == z) {
             return;
         }
         this.a = i;
-        requestLayout();
+        this.b = z;
+        if (i > nm.M(20.0f)) {
+            n4f n4fVar = this.c;
+            if (n4fVar.b0) {
+                return;
+            }
+            n4fVar.i0.s0 = false;
+            n4fVar.b0 = true;
+        }
     }
 }

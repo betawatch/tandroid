@@ -1,29 +1,38 @@
 // default package
 
-import android.content.Context;
+import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class b7f extends y5f {
-    public final wie f0;
-    public vo2 g0;
-    public boolean h0;
+public final class b7f extends URLSpan {
+    public final oke a;
+    public boolean b;
 
-    public b7f(Context context, wie wieVar) {
-        super(6, 0, wieVar, context, false, false);
-        this.f0 = wieVar;
-        this.c.setTextSize(14);
-        this.b.setTranslationY(-nm.O(0.33f));
-        this.c.setTranslationY(-nm.O(0.67f));
+    public b7f(String str, oke okeVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = okeVar;
     }
 
-    @Override // y5f
-    public final void i(int i) {
-        vo2 vo2Var;
-        super.i(i);
-        if (!this.h0 || (vo2Var = this.g0) == null) {
-            return;
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).a1 = true;
         }
-        this.a.setImageDrawable(vo2Var);
+        f21.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        oke okeVar = this.a;
+        if (okeVar != null) {
+            okeVar.a(textPaint);
+            textPaint.setUnderlineText(textPaint.linkColor == color);
+        }
     }
 }

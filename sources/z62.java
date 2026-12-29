@@ -1,48 +1,32 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.TextView;
+import android.view.View;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class z62 extends TextView {
-    public float a;
-    public boolean b;
-    public final /* synthetic */ Paint c;
+public final class z62 extends yb6 {
+    public final /* synthetic */ s32 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z62(Context context, Paint paint) {
+    public z62(s32 s32Var, Context context) {
         super(context);
-        this.c = paint;
-        this.a = 0.0f;
+        this.r = s32Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = (int) ((this.a * 130.0f) + 125.0f);
-        Paint paint = this.c;
-        paint.setAlpha(i);
-        boolean z = this.b;
-        float f = this.a;
-        if (z) {
-            float f2 = f + 0.026666667f;
-            this.a = f2;
-            if (f2 >= 1.0f) {
-                this.a = 1.0f;
-                this.b = false;
-            }
-        } else {
-            float f3 = f - 0.026666667f;
-            this.a = f3;
-            if (f3 <= 0.0f) {
-                this.a = 0.0f;
-                this.b = true;
-            }
-        }
-        super.onDraw(canvas);
-        canvas.drawCircle(nm.M(14.0f), getMeasuredHeight() / 2, nm.M(4.0f), paint);
-        invalidate();
+    @Override // yb6
+    public final int k(int i, View view) {
+        int topScrollOffset;
+        int k = super.k(i, view);
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.r.R;
+        int paddingTop = chatAttachAlertPhotoLayout.T.getPaddingTop();
+        topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
+        return k - (paddingTop - topScrollOffset);
+    }
+
+    @Override // yb6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

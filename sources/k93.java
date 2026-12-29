@@ -1,28 +1,49 @@
 // default package
 
-import java.io.IOException;
+import android.content.Context;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class k93 extends IOException {
-    public final int a;
+public final class k93 implements ul0 {
+    public static final ypb e = t2i.a(new o60((byte) 1));
+    public final to7 a;
+    public final gj2 b;
+    public final BitmapFactory.Options c;
+    public final int d;
 
-    public k93(int i) {
-        this.a = i;
+    public k93(cmi cmiVar) {
+        this.b = new gj2((Context) cmiVar.b, (byte) 24);
+        to7 to7Var = (to7) cmiVar.c;
+        if (to7Var == null) {
+            to7Var = (to7) e.get();
+            to7Var.getClass();
+        }
+        this.a = to7Var;
+        this.c = (BitmapFactory.Options) cmiVar.d;
+        this.d = cmiVar.a;
     }
 
-    public k93(Exception exc, int i) {
-        super(exc);
-        this.a = i;
+    @Override // ul0
+    public final we6 D0(byte[] bArr) {
+        return this.a.a(new j93(this, bArr, (byte) 0));
     }
 
-    public k93(String str, int i) {
-        super(str);
-        this.a = i;
+    @Override // ul0
+    public final we6 Z(c17 c17Var) {
+        byte[] bArr = c17Var.k;
+        if (bArr != null) {
+            return D0(bArr);
+        }
+        Uri uri = c17Var.n;
+        if (uri != null) {
+            return a(uri);
+        }
+        return null;
     }
 
-    public k93(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
+    public final we6 a(Uri uri) {
+        return this.a.a(new j93(this, uri, (byte) 1));
     }
 }

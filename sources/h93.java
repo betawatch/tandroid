@@ -1,18 +1,11 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface h93 extends z83 {
-    void addTransferListener(yxe yxeVar);
+public interface h93 extends Closeable {
+    long position();
 
-    void close();
-
-    Map getResponseHeaders();
-
-    Uri getUri();
-
-    long open(n93 n93Var);
+    void position();
 }

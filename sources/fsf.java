@@ -1,62 +1,55 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class fsf extends Drawable {
-    public final Paint a = new Paint(1);
-    public final boolean b;
-    public final int c;
+public final class fsf extends vo {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ isf w;
 
-    public fsf(int i, boolean z) {
-        this.b = z;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fsf(isf isfVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = isfVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float exactCenterX = bounds.exactCenterX();
-        float exactCenterY = bounds.exactCenterY();
-        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
-        Paint paint = this.a;
-        paint.setColor(-1);
-        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
-        paint.setColor(this.c);
-        float f = 0.5927778f * min;
-        float f2 = min * 0.14833334f;
-        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
-        if (this.b) {
-            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
+    public final /* synthetic */ void e(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    public final /* synthetic */ void f(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    @Override // vo, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        byte b2 = 4;
+        isf isfVar = this.w;
+        switch (b) {
+            case 0:
+                float c = getDrawable().c();
+                float a = isfVar.a();
+                float min = (((c > 0.0f ? Math.min(1.0f, isfVar.c0 / c) : 1.0f) - a) * isfVar.b0) + a;
+                isfVar.b = min;
+                int save = canvas.save();
+                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
+                float f = (1.0f - isfVar.b0) * isfVar.k0.f(false, isfVar.i0);
+                uo drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                isfVar.c(f, new nhf(drawable, b2), new lkf(this, canvas, (byte) 19));
+                canvas.restoreToCount(save);
+                break;
+            default:
+                float f2 = (1.0f - isfVar.b0) * isfVar.k0.f(false, isfVar.i0);
+                uo drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                isfVar.c(f2, new nhf(drawable2, b2), new lkf(this, canvas, (byte) 20));
+                break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return nm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return nm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

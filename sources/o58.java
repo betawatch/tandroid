@@ -1,113 +1,200 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Build;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class o58 extends v04 {
-    public final /* synthetic */ int C1;
-    public final /* synthetic */ y58 D1;
+public final class o58 extends View {
+    public final int a;
+    public final RectF b;
+    public final uo c;
+    public final m58 d;
+    public final ArrayList e;
+    public final int[] f;
+    public final ArrayList h;
+    public float n;
+    public ValueAnimator r;
+    public boolean s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o58(y58 y58Var, Context context, hr5 hr5Var, int i) {
-        super(hr5Var, context, false, false);
-        this.D1 = y58Var;
-        this.C1 = i;
+    public o58(Context context, int i) {
+        super(context);
+        this.b = new RectF();
+        i63 i63Var = i63.f;
+        uo uoVar = new uo(false, false, false);
+        this.c = uoVar;
+        this.e = new ArrayList();
+        this.f = new int[]{R.raw.star_reaction_effect1, R.raw.star_reaction_effect2, R.raw.star_reaction_effect3, R.raw.star_reaction_effect4, R.raw.star_reaction_effect5};
+        this.h = new ArrayList();
+        this.s = true;
+        this.a = i;
+        uoVar.setCallback(this);
+        uoVar.r(false, true);
+        uoVar.w(nm.M(40.0f));
+        uoVar.x(nm.r1("fonts/num.otf"));
+        uoVar.s(nm.M(12.0f), nm.M(3.5f), 0);
+        uoVar.N = nm.q.x;
+        uoVar.u(-1);
+        uoVar.b = 17;
+        this.d = new m58(this, (byte) 0);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:5:0x0040 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0041 A[RETURN] */
-    @Override // v04
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean A0(Integer num) {
-        vd1 vd1Var;
-        y58 y58Var = this.D1;
-        u58 u58Var = y58Var.v0;
+    public final void a(float f, m58 m58Var) {
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            this.r = null;
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, f);
+        this.r = ofFloat;
+        ofFloat.addUpdateListener(new na6(this, (byte) 11));
+        this.r.addListener(new gp4(this, f, m58Var, (byte) 2));
+        this.r.setInterpolator(i63.h);
+        this.r.setDuration(320L);
+        this.r.start();
+    }
+
+    public final void b() {
+        this.s = true;
+        nm.r(this.d);
+        this.c.t("", true, true);
+        invalidate();
+        a(0.0f, new m58(this, (byte) 1));
+    }
+
+    public final void c(p58 p58Var) {
+        this.b.set(p58Var.getX() - getX(), p58Var.getY() - getY(), (p58Var.getX() - getX()) + p58Var.getWidth(), (p58Var.getY() - getY()) + p58Var.getHeight());
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        RectF rectF;
+        int i;
+        o58 o58Var = this;
+        Canvas canvas2 = canvas;
+        float f3 = 1.0f;
+        float V1 = nm.V1(1.0f, 1.8f, o58Var.n);
+        float f4 = 90.0f;
+        int M = (int) (nm.M(90.0f) * V1);
         boolean z = false;
-        if (y58Var.D1) {
-            return num.intValue() == 2;
-        }
-        if (num.intValue() == 5) {
-            int i = 0;
-            while (true) {
-                if (i >= u58Var.getChildCount()) {
-                    break;
-                }
-                if (u58Var.getChildAt(i) instanceof nuf) {
-                    z = true;
-                    break;
-                }
-                i++;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = o58Var.e;
+            int size = arrayList.size();
+            f = 255.0f;
+            f2 = 2.0f;
+            rectF = o58Var.b;
+            if (i2 >= size) {
+                break;
             }
-            return !z;
+            ic9 ic9Var = (ic9) arrayList.get(i2);
+            if (ic9Var.e0 >= ic9Var.e[0]) {
+                arrayList.remove(i2);
+                i2--;
+            } else {
+                float f5 = M / 2.0f;
+                ic9Var.setBounds((int) (((nm.M(15.0f) * V1) + rectF.left) - f5), (int) (rectF.centerY() - f5), (int) eu2.i(nm.M(15.0f), V1, rectF.left, f5), (int) (rectF.centerY() + f5));
+                ic9Var.setAlpha((int) (o58Var.n * 255.0f));
+                ic9Var.draw(canvas2);
+            }
+            i2++;
         }
-        if (num.intValue() != 6 || ((vd1Var = y58Var.Q1) != null && vd1Var.c())) {
+        float centerX = rectF.centerX();
+        float M2 = rectF.top - nm.M(1.0f);
+        canvas2.save();
+        canvas2.translate(centerX, M2);
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList2 = o58Var.h;
+            if (i3 >= arrayList2.size()) {
+                canvas2.restore();
+                return;
+            }
+            n58 n58Var = (n58) arrayList2.get(i3);
+            float f6 = n58Var.c;
+            float f7 = n58Var.b;
+            ImageReceiver imageReceiver = n58Var.f;
+            float f8 = n58Var.i.f(z, f3);
+            float e = n58Var.j.e(n58Var.h);
+            float f9 = f4;
+            float M3 = nm.M(23.0f) + n58Var.g.c;
+            float M4 = nm.M(18.0f);
+            float f10 = f;
+            float f11 = f2;
+            float f12 = f3;
+            float V12 = nm.V1(0.0f, nm.V1(f3, 0.0f, e), Utilities.l(Math.min(nm.B1(f8, f3, 0.85f), nm.B1(f8, 0.0f, 0.12f))));
+            Paint paint = n58Var.e;
+            int i4 = (int) (V12 * f10);
+            paint.setAlpha(i4);
+            ic9 ic9Var2 = n58Var.d;
+            if (ic9Var2 != null) {
+                ic9Var2.setAlpha(i4);
+            }
+            imageReceiver.setAlpha(V12);
+            canvas2.save();
+            double d = f8;
+            float sin = (float) Math.sin(Math.pow(d, 0.44999998807907104d) * 3.141592653589793d * 3.0d);
+            float f13 = (f7 * f11) - f12;
+            canvas2.translate(nm.M(4.0f) * f13, 0.0f);
+            float f14 = 1.5f * ((f6 * f11) - f12);
+            canvas2.rotate(f14);
+            int i5 = i3;
+            canvas2.translate(0.0f, ((float) Math.pow(d, 0.800000011920929d)) * (-nm.M(200.0f)));
+            canvas2.translate(nm.M(5.0f) * sin * ((float) Math.pow(d, 0.5d)), 0.0f);
+            canvas2.rotate(((float) (Math.sin((Math.pow(d, 0.44999998807907104d) - 0.15000000596046448d) * 3.141592653589793d * 3.0d) * Utilities.l((float) Math.pow(d, 0.20000000298023224d)))) * (-6.0f));
+            float V13 = nm.V1(0.4f, f12, V12);
+            canvas2.scale(V13, V13);
+            canvas2.translate((-M3) / f11, (-M4) / f11);
+            float f15 = M4 / f11;
+            canvas2.drawRoundRect(0.0f, 0.0f, M3, M4, f15, f15, paint);
+            imageReceiver.g(canvas2);
+            Canvas canvas3 = canvas2;
+            n58Var.g.c(nm.M(18.0f), f15, V12, -1, canvas3);
+            canvas2 = canvas3;
+            canvas2.restore();
+            if (ic9Var2 != null) {
+                canvas2.save();
+                canvas2.translate(nm.M(4.0f) * f13, 0.0f);
+                canvas2.rotate(f14);
+                canvas2.translate(0.0f, (-nm.M(200.0f)) * ((float) Math.pow(d, 0.800000011920929d)));
+                canvas2.translate(sin * nm.M(5.0f) * ((float) Math.pow(d, 0.5d)), 0.0f);
+                int M5 = nm.M(f9);
+                int i6 = (-M5) / 2;
+                int i7 = M5 / 2;
+                ic9Var2.setBounds(i6, nm.M(8.0f) + i6, i7, nm.M(8.0f) + i7);
+                ic9Var2.draw(canvas2);
+                canvas2.restore();
+            }
+            if (f8 >= 1.0f || e >= 1.0f) {
+                ((n58) arrayList2.get(i5)).f.J();
+                arrayList2.remove(i5);
+                i = i5 - 1;
+            } else {
+                i = i5;
+            }
+            i3 = i + 1;
+            o58Var = this;
+            f4 = f9;
+            f = f10;
+            f2 = f11;
+            f3 = 1.0f;
+            z = false;
         }
     }
 
-    @Override // v04
-    public final boolean B0(Runnable runnable) {
-        xjb xjbVar = ((bjb) this.D1).k2;
-        Activity activity = xjbVar.b;
-        if (activity == null) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT >= 33) {
-            if (activity.checkSelfPermission("android.permission.READ_MEDIA_AUDIO") == 0) {
-                return true;
-            }
-            activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_AUDIO"}, yv7.z1);
-            xjbVar.C2 = (k23) runnable;
-            return false;
-        }
-        if (activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") == 0) {
-            return true;
-        }
-        activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, yv7.z1);
-        xjbVar.C2 = (k23) runnable;
-        return false;
-    }
-
-    @Override // dz0
-    public final void h0() {
-        this.D1.L0(this.C1);
-    }
-
-    @Override // v04
-    public final boolean z0(Integer num) {
-        u58 u58Var = this.D1.v0;
-        if (num.intValue() == 3) {
-            int i = 0;
-            for (int i2 = 0; i2 < u58Var.getChildCount(); i2++) {
-                if (u58Var.getChildAt(i2) instanceof hc9) {
-                    i++;
-                }
-            }
-            int f = gj7.w1(this.a).r4.N1.f();
-            uy0 uy0Var = this.c;
-            if (i >= f && !b6f.h(this.a).p()) {
-                String G = ki6.G(gj7.w1(this.a).r4.O1.f(), "StoryPremiumWidgets2", new Object[0]);
-                try {
-                    uy0Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-                new u41(uy0Var, this.K0).I(R.raw.star_premium_2, ki6.M0(2131748841, null), nm.S2(G, aje.Rc, 0, new wy3((Object) this, (byte) 4), this.K0)).k(true);
-                return false;
-            }
-            if (i >= gj7.w1(this.a).r4.O1.f()) {
-                try {
-                    uy0Var.performHapticFeedback(3);
-                } catch (Exception unused2) {
-                }
-                new u41(uy0Var, this.K0).I(R.raw.chats_infotip, ki6.M0(2131748617, "LimitReached"), ki6.G(gj7.w1(this.a).r4.O1.f(), "StoryReactionsWidgetLimit2", new Object[0])).k(true);
-                return false;
-            }
-        }
-        return true;
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.c || super.verifyDrawable(drawable);
     }
 }

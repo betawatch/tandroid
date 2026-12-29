@@ -1,74 +1,46 @@
 // default package
 
-import android.util.SparseIntArray;
-import android.widget.HorizontalScrollView;
-import android.widget.LinearLayout;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class yq1 implements bff {
-    public final /* synthetic */ AtomicBoolean a;
-    public final /* synthetic */ LinearLayout b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ HorizontalScrollView d;
-    public final /* synthetic */ SparseIntArray e;
-    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final /* synthetic */ int[] g;
+public final class yq1 extends f24 {
+    public final /* synthetic */ byte P1;
+    public final /* synthetic */ Object Q1;
 
-    public yq1(AtomicBoolean atomicBoolean, LinearLayout linearLayout, int i, HorizontalScrollView horizontalScrollView, SparseIntArray sparseIntArray, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.a = atomicBoolean;
-        this.b = linearLayout;
-        this.c = i;
-        this.d = horizontalScrollView;
-        this.e = sparseIntArray;
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.g = iArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yq1(Object obj, e eVar, Context context, ule uleVar, ArrayList arrayList, byte b) {
+        super(eVar, context, uleVar, arrayList);
+        this.P1 = b;
+        this.Q1 = obj;
     }
 
-    @Override // bff
-    public final void a(int i) {
-        this.f.getSwipeBack().f(this.g[0], this.e.get(i), true);
-    }
-
-    @Override // bff
-    public final void b(float f, int i, int i2) {
-        HorizontalScrollView horizontalScrollView;
-        if (this.a.get()) {
-            return;
-        }
-        float f2 = -1.0f;
-        float f3 = -1.0f;
-        int i3 = 0;
-        while (true) {
-            LinearLayout linearLayout = this.b;
-            int childCount = linearLayout.getChildCount();
-            horizontalScrollView = this.d;
-            if (i3 >= childCount) {
+    @Override // f24
+    public final void C0() {
+        byte b = this.P1;
+        Object obj = this.Q1;
+        switch (b) {
+            case 1:
+                ((f24) obj).dismiss();
                 break;
-            }
-            fc9 fc9Var = (fc9) linearLayout.getChildAt(i3);
-            fc9Var.setOutlineProgress(i3 == i ? 1.0f - f : i3 == (i + 1) % this.c ? f : 0.0f);
-            if (i3 == i) {
-                f2 = fc9Var.getX() - ((horizontalScrollView.getWidth() - fc9Var.getWidth()) / 2.0f);
-            }
-            if (i3 == i + 1) {
-                f3 = fc9Var.getX() - ((horizontalScrollView.getWidth() - fc9Var.getWidth()) / 2.0f);
-            }
-            i3++;
+            case 2:
+                ((pv8) obj).dismiss();
+                break;
         }
-        if (f2 != -1.0f && f3 != -1.0f) {
-            horizontalScrollView.setScrollX((int) rh4.z(f3, f2, f, f2));
-        }
-        SparseIntArray sparseIntArray = this.e;
-        this.f.getSwipeBack().f(this.g[0], (int) ((sparseIntArray.get(i + 1, 0) * f) + ((1.0f - f) * sparseIntArray.get(i, 0))), false);
     }
 
-    @Override // bff
-    public final void c(int i) {
-        if (i == 0) {
-            this.a.set(false);
+    @Override // f24, dz0, android.app.Dialog, android.content.DialogInterface, zh0
+    public final void dismiss() {
+        switch (this.P1) {
+            case 0:
+                super.dismiss();
+                ((zq1) this.Q1).p.F6(false, true, 0.0f);
+                break;
+            default:
+                super.dismiss();
+                break;
         }
     }
 }

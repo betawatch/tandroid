@@ -4,28 +4,53 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class sae extends TLMethod {
-    public int max_id;
-    public p5c peer;
+    public y6c call;
+    public int flags;
+    public boolean muted;
+    public g8c participant;
+    public boolean presentation_paused;
+    public boolean raise_hand;
+    public boolean video_paused;
+    public boolean video_stopped;
+    public int volume;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.TLDeserializeInt(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.readStories";
+        return "phone.editGroupCallParticipant";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1521034552);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.max_id);
+        outputSerializedData.writeInt32(-1524155713);
+        outputSerializedData.writeInt32(this.flags);
+        this.call.serializeToStream(outputSerializedData);
+        this.participant.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeBool(this.muted);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt32(this.volume);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeBool(this.raise_hand);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeBool(this.video_stopped);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            outputSerializedData.writeBool(this.video_paused);
+        }
+        if (TLObject.hasFlag(this.flags, 32)) {
+            outputSerializedData.writeBool(this.presentation_paused);
+        }
     }
 }

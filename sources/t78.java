@@ -1,214 +1,205 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.graphics.Point;
-import android.util.Property;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import android.view.animation.DecelerateInterpolator;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class t78 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ j66 c;
-    public final /* synthetic */ a88 d;
+public final class t78 extends View {
+    public final sn H;
+    public mk9 I;
+    public float J;
+    public float K;
+    public vqb L;
+    public Runnable M;
+    public boolean N;
+    public s78 O;
+    public final Paint a;
+    public final Paint b;
+    private Path c;
+    public final cf3 d;
+    public final RectF e;
+    public boolean f;
+    public boolean h;
+    public float n;
+    public float r;
+    public long s;
+    public boolean w;
+    public final sn x;
+    public final sn y;
 
-    public t78(a88 a88Var, int i, int i2, j66 j66Var) {
-        this.d = a88Var;
-        this.a = i;
-        this.b = i2;
-        this.c = j66Var;
+    public t78(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.c = new Path();
+        this.e = new RectF();
+        this.w = true;
+        this.x = new sn(this);
+        this.y = new sn(this);
+        this.H = new sn(this);
+        this.L = new vqb(1.0f, 0.016773745f, -1);
+        this.N = true;
+        this.d = new cf3(context, new r78(this));
+        paint2.setColor(-1);
+        paint2.setShadowLayer(nm.M(4.0f), 0.0f, nm.M(2.0f), 1342177280);
+        paint.setColor(1090519039);
+        paint.setShadowLayer(nm.M(3.0f), 0.0f, nm.M(1.0f), 637534208);
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        float f;
-        int M;
-        a6 a6Var;
-        AnimatorSet animatorSet;
-        AnimatorSet animatorSet2;
-        float f2;
-        float f3;
-        float f4;
-        ObjectAnimator objectAnimator;
-        int[] iArr;
-        int i;
-        a88 a88Var = this.d;
-        a6 a6Var2 = a88Var.e;
-        ArrayList arrayList = a88Var.d0;
-        int[] iArr2 = a88Var.l0;
-        sa9 sa9Var = a88Var.Q;
-        a88Var.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-        if (a88Var.T || !a88Var.isAttachedToWindow()) {
-            return;
+    public final void a(float f, float f2, float f3, Canvas canvas, boolean z) {
+        if (z) {
+            RectF rectF = nm.P;
+            rectF.set((f - f3) - nm.M(6.0f), (f2 - f3) - nm.M(6.0f), f + f3 + nm.M(6.0f), f2 + f3 + nm.M(6.0f));
+            canvas.saveLayerAlpha(rectF, (int) (this.r * 255.0f), 31);
         }
-        a88Var.setAlpha(1.0f);
-        byte b = 0;
-        sa9Var.getAnimatedDrawable().J(0, false, false);
-        sa9Var.getAnimatedDrawable().L(37);
-        sa9Var.d();
-        a88Var.o(true);
-        nm.i3(new su7(this, (byte) 14), 350L);
-        AnimatorSet animatorSet3 = new AnimatorSet();
-        a88Var.U = animatorSet3;
-        ArrayList arrayList2 = new ArrayList();
-        Point point = nm.q;
-        int i2 = point.x;
-        int i3 = point.y + nm.m;
-        int i4 = this.a;
-        int i5 = i2 - i4;
-        int i6 = i5 * i5;
-        int i7 = this.b;
-        int i8 = i3 - i7;
-        int i9 = i8 * i8;
-        double sqrt = Math.sqrt(i9 + i6);
-        int i10 = i4 * i4;
-        int i11 = 1;
-        double sqrt2 = Math.sqrt(i9 + i10);
-        int i12 = i7 * i7;
-        final double max = Math.max(Math.max(Math.max(sqrt, sqrt2), Math.sqrt(i12 + i10)), Math.sqrt(i12 + i6));
-        arrayList.clear();
-        int childCount = a6Var2.getChildCount();
-        int i13 = 0;
-        while (i13 < childCount) {
-            View childAt = a6Var2.getChildAt(i13);
-            childAt.setScaleX(0.7f);
-            childAt.setScaleY(0.7f);
-            childAt.setAlpha(0.0f);
-            w78 w78Var = new w78();
-            childAt.getLocationInWindow(iArr2);
-            int measuredWidth = i4 - ((childAt.getMeasuredWidth() / 2) + iArr2[0]);
-            int measuredHeight = i7 - ((childAt.getMeasuredHeight() / 2) + iArr2[i11]);
-            w78Var.b = ((float) Math.sqrt((measuredHeight * measuredHeight) + (measuredWidth * measuredWidth))) - nm.M(40.0f);
-            if (i13 != -1) {
-                animatorSet2 = new AnimatorSet();
-                Property property = View.SCALE_X;
-                a6Var = a6Var2;
-                int i14 = i11;
-                float[] fArr = new float[i14];
-                fArr[0] = 1.0f;
-                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property, fArr);
-                Property property2 = View.SCALE_Y;
-                float[] fArr2 = new float[i14];
-                fArr2[0] = 1.0f;
-                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property2, fArr2);
-                Animator[] animatorArr = new Animator[2];
-                animatorArr[0] = ofFloat;
-                animatorArr[i14] = ofFloat2;
-                animatorSet2.playTogether(animatorArr);
-                animatorSet = animatorSet3;
-                animatorSet2.setDuration(140L);
-                animatorSet2.setInterpolator(new DecelerateInterpolator());
-            } else {
-                a6Var = a6Var2;
-                animatorSet = animatorSet3;
-                animatorSet2 = null;
-            }
-            AnimatorSet animatorSet4 = new AnimatorSet();
-            w78Var.a = animatorSet4;
-            Property property3 = View.SCALE_X;
-            float f5 = 0.6f;
-            if (i13 == -1) {
-                f3 = 1.0f;
-                f2 = 0.9f;
-            } else {
-                f2 = 0.6f;
-                f3 = 1.04f;
-            }
-            AnimatorSet animatorSet5 = animatorSet;
-            ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property3, f2, f3);
-            Property property4 = View.SCALE_Y;
-            if (i13 == -1) {
-                f4 = 1.0f;
-                f5 = 0.9f;
-                objectAnimator = ofFloat3;
-                i = 2;
-                iArr = iArr2;
-            } else {
-                f4 = 1.04f;
-                objectAnimator = ofFloat3;
-                iArr = iArr2;
-                i = 2;
-            }
-            float[] fArr3 = new float[i];
-            fArr3[0] = f5;
-            fArr3[1] = f4;
-            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property4, fArr3);
-            float[] fArr4 = new float[i];
-            // fill-array-data instruction
-            fArr4[0] = 0.0f;
-            fArr4[1] = 1.0f;
-            ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, fArr4);
-            Animator[] animatorArr2 = new Animator[3];
-            animatorArr2[0] = objectAnimator;
-            animatorArr2[1] = ofFloat4;
-            animatorArr2[i] = ofFloat5;
-            animatorSet4.playTogether(animatorArr2);
-            w78Var.a.addListener(new gx7(animatorSet2, (byte) 6));
-            w78Var.a.setDuration(i13 == -1 ? 232L : 200L);
-            w78Var.a.setInterpolator(new DecelerateInterpolator());
-            arrayList.add(w78Var);
-            i13++;
-            a6Var2 = a6Var;
-            iArr2 = iArr;
-            animatorSet3 = animatorSet5;
-            i11 = 1;
+        canvas.drawCircle(f, f2, f3, this.b);
+        if (z) {
+            canvas.restore();
         }
-        AnimatorSet animatorSet6 = animatorSet3;
-        arrayList2.add(ObjectAnimator.ofFloat(a88Var.w, (Property<u6a, Float>) View.ALPHA, 0.0f, 1.0f));
-        ValueAnimator ofFloat6 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        arrayList2.add(ofFloat6);
-        ofFloat6.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: r78
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                a88 a88Var2 = t78.this.d;
-                double animatedFraction = max * valueAnimator.getAnimatedFraction();
-                int i15 = 0;
-                while (true) {
-                    ArrayList arrayList3 = a88Var2.d0;
-                    if (i15 >= arrayList3.size()) {
-                        return;
-                    }
-                    w78 w78Var2 = (w78) arrayList3.get(i15);
-                    if (w78Var2.b <= animatedFraction) {
-                        w78Var2.a.start();
-                        arrayList3.remove(i15);
-                        i15--;
-                    }
-                    i15++;
-                }
+    }
+
+    public final void b(float f, float f2) {
+        this.J = f;
+        this.K = f2;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.s);
+        this.s = System.currentTimeMillis();
+        s78 s78Var = this.O;
+        float f = this.x.f(false, s78Var != null ? s78Var.get() : this.L.c);
+        float f2 = this.y.f(false, this.J);
+        float f3 = this.H.f(false, this.K);
+        boolean z = this.h;
+        float f4 = this.n;
+        if (z) {
+            if (f4 != 1.0f) {
+                this.n = zt6.B(min, 200.0f, f4, 1.0f);
+                invalidate();
             }
-        });
-        h63 h63Var = h63.h;
-        animatorSet6.setInterpolator(h63Var);
-        animatorSet6.setDuration(500L);
-        ValueAnimator ofFloat7 = ValueAnimator.ofFloat(a88Var.e0, 1.0f);
-        ofFloat7.addUpdateListener(new ja6(this, (byte) 14));
-        ofFloat7.addListener(new s78(this, b));
-        ofFloat7.setDuration(420L);
-        ofFloat7.setInterpolator(h63Var);
-        arrayList2.add(ofFloat7);
-        animatorSet6.playTogether(arrayList2);
-        animatorSet6.addListener(new s78(this, (byte) 1));
-        animatorSet6.start();
-        AnimatorSet animatorSet7 = new AnimatorSet();
-        a88Var.V = animatorSet7;
-        animatorSet7.setDuration(332L);
-        if (nm.S1() || a88Var.getContext().getResources().getConfiguration().orientation != 2) {
-            f = i2 / 2.0f;
-            M = nm.M(29.0f);
-        } else {
-            f = (fna.p == 0 ? i2 / 2.0f : i2) / 2.0f;
-            M = nm.M(30.0f);
+        } else if (f4 != 0.0f) {
+            this.n = oq1.v(min, 200.0f, f4, 0.0f);
+            invalidate();
         }
-        animatorSet7.playTogether(ObjectAnimator.ofFloat(sa9Var, (Property<sa9, Float>) View.TRANSLATION_X, i4 - nm.M(29.0f), f - M), ObjectAnimator.ofFloat(sa9Var, (Property<sa9, Float>) View.TRANSLATION_Y, i7 - nm.M(29.0f), a88Var.P), ObjectAnimator.ofFloat(sa9Var, (Property<sa9, Float>) View.SCALE_X, 0.5f, 1.0f), ObjectAnimator.ofFloat(sa9Var, (Property<sa9, Float>) View.SCALE_Y, 0.5f, 1.0f));
-        animatorSet7.setInterpolator(h63.g);
-        animatorSet7.start();
+        boolean z2 = this.f;
+        float f5 = this.r;
+        if (z2) {
+            if (f5 != 1.0f) {
+                this.r = zt6.B(min, 200.0f, f5, 1.0f);
+                invalidate();
+            }
+        } else if (f5 != 0.0f) {
+            this.r = oq1.v(min, 200.0f, f5, 0.0f);
+            invalidate();
+        }
+        RectF rectF = this.e;
+        float height = rectF.height();
+        int M = nm.M(16.0f);
+        int M2 = nm.M(3.0f);
+        int M3 = nm.M(3.0f);
+        this.c.rewind();
+        this.c.moveTo(0.0f, 0.0f);
+        RectF rectF2 = nm.P;
+        int i = -M3;
+        int i2 = -M;
+        rectF2.set(nm.Y1(this.r, i, i2), 0.0f, nm.Y1(this.r, M3, M), nm.Y1(this.r, M3, M) << 1);
+        this.c.arcTo(rectF2, -90.0f, 90.0f);
+        this.c.lineTo(nm.Y1(this.r, M3, M2), height);
+        rectF2.set(nm.Y1(this.r, i, -M2), height - (M2 << 1), nm.Y1(this.r, M3, M2), height);
+        this.c.arcTo(rectF2, 0.0f, 180.0f);
+        float f6 = M;
+        this.c.lineTo(nm.Y1(this.r, i, i2), f6);
+        rectF2.set(nm.Y1(this.r, i, i2), 0.0f, nm.Y1(this.r, M3, M), M << 1);
+        this.c.arcTo(rectF2, -180.0f, 90.0f);
+        this.c.close();
+        if (this.n != 0.0f) {
+            rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.saveLayerAlpha(rectF2, (int) ((1.0f - this.n) * 255.0f), 31);
+        }
+        canvas.save();
+        float M4 = nm.M(32.0f);
+        i63 i63Var = i63.f;
+        canvas.translate(i63Var.getInterpolation(this.r) * M4, rectF.top);
+        canvas.drawPath(this.c, this.a);
+        canvas.restore();
+        float f7 = (f - f2) / (f3 - f2);
+        float f8 = M2 * 1.5f;
+        a(i63Var.getInterpolation(this.r) * nm.M(32.0f), mvh.a(sh4.z(1.0f, f7, rectF.height(), rectF.top), rectF.top + f6, rectF.bottom - Math.min(f8, f6)), nm.V1(nm.M(12.0f), nm.V1(Math.min(f8, f6), f6, f7), this.r), canvas, false);
+        if (this.N && this.r != 0.0f && this.w && this.I != null) {
+            mk9 mk9Var = this.I;
+            float f9 = mk9Var.c.g.a;
+            a(getWidth() / 2.0f, getHeight() / 2.0f, mk9Var.getCurrentBrush().g() * h50.y(f9, 0.043945312f, f, 0.00390625f * f9) * this.I.getCurrentBrush().f(), canvas, true);
+        }
+        if (this.n != 0.0f) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int height = (int) (getHeight() * 0.3f);
+        this.e.set(0.0f, (getHeight() - height) / 2.0f, nm.M(32.0f), (getHeight() + height) / 2.0f);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean onTouchEvent = ((GestureDetector) this.d.b).onTouchEvent(motionEvent);
+        if (motionEvent.getActionMasked() != 1 && motionEvent.getActionMasked() != 3) {
+            return onTouchEvent;
+        }
+        this.f = false;
+        invalidate();
+        return onTouchEvent;
+    }
+
+    public void setBrushWeight(float f) {
+        this.L.c = f;
+        invalidate();
+    }
+
+    public void setColorSwatch(vqb vqbVar) {
+        this.L = vqbVar;
+        invalidate();
+    }
+
+    public void setDrawCenter(boolean z) {
+        this.N = z;
+        invalidate();
+    }
+
+    public void setOnUpdate(Runnable runnable) {
+        this.M = runnable;
+    }
+
+    public void setRenderView(mk9 mk9Var) {
+        this.I = mk9Var;
+    }
+
+    public void setShowPreview(boolean z) {
+        this.w = z;
+        invalidate();
+    }
+
+    public void setValueOverride(s78 s78Var) {
+        this.O = s78Var;
+        invalidate();
+    }
+
+    public void setViewHidden(boolean z) {
+        this.h = z;
+        invalidate();
     }
 }

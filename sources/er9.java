@@ -1,29 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class er9 extends c3f {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class er9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fs9 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    static {
-        c3f.h(new er9());
+    public /* synthetic */ er9(fs9 fs9Var, int i, int i2, byte b) {
+        this.a = b;
+        this.b = fs9Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((fr9) view).g((nm0) d3fVar.H, (sp9) d3fVar.I);
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new fr9(context, wieVar);
-    }
-
-    @Override // c3f
-    public final boolean f() {
-        return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.d2(this.c, this.d);
+                break;
+            default:
+                this.b.p4(this.c, this.d);
+                break;
+        }
     }
 }

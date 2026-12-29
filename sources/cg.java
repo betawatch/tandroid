@@ -5,9 +5,9 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cg implements re, Continuation, ti7 {
+public final /* synthetic */ class cg implements re, Continuation, yj7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Runnable b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class cg implements re, Continuation, ti7 {
         this.b = runnable;
     }
 
-    @Override // ti7
+    @Override // yj7
     public final boolean b(TLRPC.TL_error tL_error) {
         byte b = this.a;
         Runnable runnable = this.b;

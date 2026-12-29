@@ -5,37 +5,26 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class trd extends TLMethod {
-    public boolean apply_to_invites;
-    public h2c channel;
-    public boolean enabled;
-    private int flags;
-    public b9c guard_bot;
+    public String phone_code_hash;
+    public String phone_number;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return l8d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.toggleJoinRequest";
+        return "auth.resetLoginEmail";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(248260120);
-        int flag = TLObject.setFlag(this.flags, 2, this.apply_to_invites);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 1, this.guard_bot != null);
-        this.flags = flag2;
-        outputSerializedData.writeInt32(flag2);
-        this.channel.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.enabled);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.guard_bot.serializeToStream(outputSerializedData);
-        }
+        outputSerializedData.writeInt32(2123760019);
+        outputSerializedData.writeString(this.phone_number);
+        outputSerializedData.writeString(this.phone_code_hash);
     }
 }

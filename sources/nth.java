@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class nth implements mz7 {
-    public static final nth a = new nth();
-
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
+public abstract class nth {
+    public static final void a(fs6 fs6Var, String str) {
+        fs6Var.m(fs6Var.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+        throw null;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static final CharSequence b(int i, CharSequence charSequence) {
+        charSequence.getClass();
+        if (charSequence.length() >= 200) {
+            if (i != -1) {
+                int i2 = i - 30;
+                int i3 = i + 30;
+                String str = i2 <= 0 ? "" : ".....";
+                String str2 = i3 >= charSequence.length() ? "" : ".....";
+                StringBuilder sb = new StringBuilder(str);
+                if (i2 < 0) {
+                    i2 = 0;
+                }
+                int length = charSequence.length();
+                if (i3 > length) {
+                    i3 = length;
+                }
+                sb.append(charSequence.subSequence(i2, i3).toString());
+                sb.append(str2);
+                return sb.toString();
+            }
+            int length2 = charSequence.length() - 60;
+            if (length2 > 0) {
+                return "....." + charSequence.subSequence(length2, charSequence.length()).toString();
+            }
         }
-        throw null;
+        return charSequence;
     }
 }

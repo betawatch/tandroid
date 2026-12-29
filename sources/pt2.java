@@ -1,81 +1,12 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class pt2 {
-    public static final /* synthetic */ long a;
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ int c = 0;
-    private volatile /* synthetic */ Object _next$volatile;
-    private volatile /* synthetic */ Object _prev$volatile;
-
-    static {
-        Unsafe unsafe = ny.a;
-        a = unsafe.objectFieldOffset(pt2.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(pt2.class.getDeclaredField("_prev$volatile"));
-    }
-
-    public pt2(p7a p7aVar) {
-        this._prev$volatile = p7aVar;
-    }
-
-    public final void b() {
-        ny.a.putObjectVolatile(this, b, (Object) null);
-    }
-
-    public final pt2 c() {
-        Object objectVolatile = ny.a.getObjectVolatile(this, a);
-        if (objectVolatile == eu3.c) {
-            return null;
-        }
-        return (pt2) objectVolatile;
-    }
-
-    public abstract boolean d();
-
-    public final void e() {
-        pt2 pt2Var;
-        Unsafe unsafe;
-        if (c() == null) {
-            return;
-        }
-        while (true) {
-            Unsafe unsafe2 = ny.a;
-            long j = b;
-            pt2 pt2Var2 = (pt2) unsafe2.getObjectVolatile(this, j);
-            while (pt2Var2 != null && pt2Var2.d()) {
-                pt2Var2 = (pt2) ny.a.getObjectVolatile(pt2Var2, j);
-            }
-            pt2 c2 = c();
-            c2.getClass();
-            do {
-                pt2Var = c2;
-                if (!pt2Var.d()) {
-                    break;
-                } else {
-                    c2 = pt2Var.c();
-                }
-            } while (c2 != null);
-            while (true) {
-                Object objectVolatile = ny.a.getObjectVolatile(pt2Var, j);
-                pt2 pt2Var3 = ((pt2) objectVolatile) == null ? null : pt2Var2;
-                do {
-                    unsafe = ny.a;
-                    if (unsafe.compareAndSwapObject(pt2Var, b, objectVolatile, pt2Var3)) {
-                        break;
-                    }
-                } while (unsafe.getObjectVolatile(pt2Var, j) == objectVolatile);
-            }
-            if (pt2Var2 != null) {
-                unsafe.putObjectVolatile(pt2Var2, a, pt2Var);
-            }
-            if (!pt2Var.d() || pt2Var.c() == null) {
-                if (pt2Var2 == null || !pt2Var2.d()) {
-                    return;
-                }
-            }
-        }
+    public static Handler a(Looper looper) {
+        return Handler.createAsync(looper);
     }
 }

@@ -8,7 +8,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class cj0 extends Drawable {
     public TextPaint a;
@@ -49,7 +49,7 @@ public final class cj0 extends Drawable {
         this.i = ofFloat;
         ofFloat.addUpdateListener(new f0(this, (byte) 15));
         this.i.addListener(new t7(this, max, (byte) 1));
-        this.i.setInterpolator(h63.h);
+        this.i.setInterpolator(i63.h);
         this.i.setDuration(200L);
         this.i.start();
     }

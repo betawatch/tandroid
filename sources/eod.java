@@ -2,29 +2,49 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class eod extends TLMethod {
-    public int num;
-    public r1c tone;
+    public nsb base_theme;
+    public boolean dark;
+    private int flags;
+    public String format;
+    public nbc theme;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (mpb) TLObject.TLdeserialize("aiComposeToneExample", -237623060 != i ? null : new mpb(), inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "aicompose.getToneExample";
+        return "account.installTheme";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-776688876);
-        this.tone.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.num);
+        outputSerializedData.writeInt32(-953697477);
+        int flag = TLObject.setFlag(this.flags, 1, this.dark);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.theme != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 4, this.format != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 8, this.base_theme != null);
+        this.flags = flag4;
+        outputSerializedData.writeInt32(flag4);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.theme.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeString(this.format);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.base_theme.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,43 +1,80 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class sd4 {
-    public final View a;
-    public final Bitmap b;
-    public boolean c;
-    public final Paint d = new Paint(2);
-    public float e;
+public final class sd4 extends cg0 {
+    public boolean K;
+    public int L;
+    public dc7 M;
+    public float N;
+    public final Paint O;
+    public final bu6 P;
 
-    public sd4(View view, Bitmap bitmap) {
-        this.a = view;
-        this.b = bitmap;
+    public sd4(Context context) {
+        super(context);
+        this.N = 1.0f;
+        Paint paint = new Paint(1);
+        this.O = paint;
+        bu6 bu6Var = new bu6();
+        this.P = bu6Var;
+        paint.setColor(1711276032);
+        bu6Var.d(0, false);
+        bu6Var.c(-1);
     }
 
-    public static sd4 a(View view) {
-        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
-            return null;
+    @Override // cg0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        n92.g(this);
+    }
+
+    @Override // cg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        sd4 sd4Var;
+        Canvas canvas2;
+        dc7 dc7Var;
+        super.onDraw(canvas);
+        if (this.K || (dc7Var = this.M) == null || PhotoViewer.O0(dc7Var)) {
+            sd4Var = this;
+            canvas2 = canvas;
+            n92.g(sd4Var);
+        } else {
+            rn l = getImageReceiver().l();
+            if (l != null) {
+                sd4Var = this;
+                canvas2 = canvas;
+                n92.b(sd4Var, canvas2, this.L, this.M, l, getImageReceiver(), 34);
+            } else {
+                sd4Var = this;
+                canvas2 = canvas;
+                n92.g(sd4Var);
+            }
         }
-        int width = view.getWidth();
-        int height = view.getHeight();
-        if (width <= 0 || height <= 0 || width * height > 4000000) {
-            return null;
+        if (!sd4Var.K || sd4Var.N <= 0.0f) {
+            return;
         }
-        try {
-            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            float alpha = view.getAlpha();
-            view.setAlpha(1.0f);
-            view.draw(canvas);
-            view.setAlpha(alpha);
-            return new sd4(view, createBitmap);
-        } catch (Throwable unused) {
-            return null;
-        }
+        int width = sd4Var.getWidth() / 2;
+        int height = sd4Var.getHeight() / 2;
+        int M = nm.M(22.0f);
+        float V1 = nm.V1(0.5f, 1.0f, sd4Var.N);
+        canvas2.save();
+        float f = width;
+        float f2 = height;
+        canvas2.scale(V1, V1, f, f2);
+        int i = (int) (sd4Var.N * 102.0f);
+        Paint paint = sd4Var.O;
+        paint.setAlpha(i);
+        canvas2.drawCircle(f, f2, M, paint);
+        float f3 = sd4Var.N;
+        bu6 bu6Var = sd4Var.P;
+        bu6Var.o = f3;
+        bu6Var.setBounds(width - M, height - M, width + M, height + M);
+        bu6Var.draw(canvas2);
+        canvas2.restore();
     }
 }

@@ -1,11 +1,7 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public interface d66 extends Closeable, ca6, t28 {
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @t08(t96.ON_DESTROY)
-    void close();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public interface d66 {
+    void a(String str);
 }

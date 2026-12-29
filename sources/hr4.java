@@ -2,17 +2,20 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class hr4 extends vy2 {
-    public Throwable a;
-    public /* synthetic */ Object b;
-    public int c;
+public final class hr4 extends xy2 {
+    public gr4 a;
+    public vy8 b;
+    public s21 c;
+    public boolean d;
+    public /* synthetic */ Object e;
+    public int f;
 
     @Override // oh0
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return llh.a(null, null, null, this);
+        this.e = obj;
+        this.f |= TLObject.FLAG_31;
+        return xoh.a(null, null, false, this);
     }
 }

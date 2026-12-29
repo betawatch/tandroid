@@ -1,27 +1,24 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface h26 extends fz2 {
-    ri2 attachChild(ui2 ui2Var);
+public enum h26 {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(h71.class, h71.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    void cancel(CancellationException cancellationException);
+    public final Class a;
 
-    CancellationException getCancellationException();
-
-    iga getChildren();
-
-    ts3 invokeOnCompletion(ww4 ww4Var);
-
-    ts3 invokeOnCompletion(boolean z, boolean z2, ww4 ww4Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(uy2 uy2Var);
-
-    boolean start();
+    h26(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

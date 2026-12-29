@@ -2,28 +2,28 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class so0 implements re, c08, z55 {
+public final /* synthetic */ class so0 implements re, t18, a65 {
     public final /* synthetic */ dz0 a;
 
     public /* synthetic */ so0(dz0 dz0Var) {
         this.a = dz0Var;
     }
 
-    @Override // z55
+    @Override // a65
     public final int k() {
-        return aje.u0(aje.b5, this.a.K0);
-    }
-
-    @Override // c08
-    public final g0g q1(View view, g0g g0gVar) {
-        return this.a.V(g0gVar);
+        return yle.u0(yle.b5, this.a.K0);
     }
 
     @Override // re
     public final void u(ze zeVar, int i) {
         this.a.dismiss();
-        z35.c1(false, null);
+        a45.c1(false, null);
+    }
+
+    @Override // t18
+    public final b4g w1(View view, b4g b4gVar) {
+        return this.a.W(b4gVar);
     }
 }

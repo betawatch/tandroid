@@ -1,44 +1,30 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.hardware.display.DisplayManager;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class tef implements View.OnAttachStateChangeListener {
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        sef a;
-        uef uefVar = (uef) view.getTag(R.id.tag_view_on_post_draw_state);
-        if (uefVar == null || (a = u1i.a(view, uefVar)) == null) {
-            return;
-        }
-        ArrayList arrayList = uefVar.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((wg9) a.a.c).add((u55) obj);
-        }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class tef implements DisplayManager.DisplayListener {
+    public final Choreographer a;
+    public final DisplayManager b;
+    public volatile long c = -9223372036854775807L;
+    public volatile long d = -9223372036854775807L;
+
+    public tef(Choreographer choreographer, DisplayManager displayManager) {
+        this.a = choreographer;
+        this.b = displayManager;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        sef sefVar;
-        uef uefVar = (uef) view.getTag(R.id.tag_view_on_post_draw_state);
-        if (uefVar == null || (sefVar = uefVar.b) == null) {
-            return;
-        }
-        ArrayList arrayList = uefVar.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((wg9) sefVar.a.c).remove((u55) obj);
-        }
-        uefVar.b = null;
+    public abstract void a();
+
+    public abstract void b();
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayAdded(int i) {
+    }
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayRemoved(int i) {
     }
 }

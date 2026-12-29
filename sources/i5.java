@@ -5,17 +5,17 @@ import android.util.Log;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class i5 {
     public final /* synthetic */ byte a;
     public final String b;
     public final String c;
 
-    public i5(fj2 fj2Var) {
+    public i5(gj2 gj2Var) {
         this.a = (byte) 2;
-        Context context = (Context) fj2Var.b;
-        int e = ep2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
+        Context context = (Context) gj2Var.b;
+        int e = fp2.e(context, "com.google.firebase.crashlytics.unity_version", "string");
         if (e != 0) {
             this.b = "Unity";
             String string = context.getResources().getString(e);
@@ -63,7 +63,7 @@ public final class i5 {
         if (str.length() > 0) {
             return;
         }
-        ji6.l("userId should not be empty");
+        ej6.j("userId should not be empty");
         throw null;
     }
 

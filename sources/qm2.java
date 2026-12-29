@@ -1,43 +1,72 @@
 // default package
 
-import java.io.IOException;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qm2 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public qm2(int i, int i2) {
-        super(r0.toString());
-        StringBuilder sb = new StringBuilder(yv7.s1);
-        sb.append("CodedOutputStream was writing to a flat byte array and ran out of space (pos ");
-        sb.append(i);
-        sb.append(" limit ");
-        sb.append(i2);
-        sb.append(").");
-    }
+public abstract class qm2 {
+    public int a;
+    public bh0 b;
 
-    public /* synthetic */ qm2(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
-    }
+    public abstract void a(int i);
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public qm2(long j, long j2, int i, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(r3.toString()), indexOutOfBoundsException);
-        Locale locale = Locale.US;
-        StringBuilder o = vs8.o(j, "Pos: ", ", limit: ");
-        o.append(j2);
-        o.append(", len: ");
-        o.append(i);
-    }
+    public abstract int b();
 
-    public qm2(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str), indexOutOfBoundsException);
+    public abstract boolean c();
+
+    public abstract void d(int i);
+
+    public abstract int e(int i);
+
+    public abstract boolean f();
+
+    public abstract h71 g();
+
+    public abstract double h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u == 0) {
+                return;
+            }
+            int i = this.a;
+            if (i >= 100) {
+                throw new ez5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            }
+            this.a = i + 1;
+            this.a--;
+        } while (x(u));
     }
 }

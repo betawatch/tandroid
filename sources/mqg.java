@@ -1,23 +1,9 @@
 // default package
 
-import java.nio.charset.Charset;
+import java.util.List;
+import java.util.RandomAccess;
 
 /* loaded from: classes.dex */
-public final class mqg {
-    public static final ykg b = new ykg((byte) 1);
-    public final arg a;
-
-    public mqg() {
-        ssg ssgVar;
-        try {
-            ssgVar = (ssg) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            ssgVar = b;
-        }
-        ssg[] ssgVarArr = {ykg.b, ssgVar};
-        arg argVar = new arg();
-        argVar.a = ssgVarArr;
-        Charset charset = klg.a;
-        this.a = argVar;
-    }
+public interface mqg extends List, RandomAccess {
+    mqg i(int i);
 }

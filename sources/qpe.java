@@ -1,53 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum qpe extends vre {
-    public qpe() {
-        super("Data", 0);
+public final class qpe {
+    public static final ppe Companion = new ppe();
+    public final long a;
+    public final long b;
+    public final long c;
+
+    public /* synthetic */ qpe(int i, long j, long j2, long j3) {
+        if (1 != (i & 1)) {
+            lyh.a(i, 1, ope.a.d());
+            throw null;
+        }
+        this.a = j;
+        this.b = (i & 2) == 0 ? j * 1000 : j2;
+        if ((i & 4) == 0) {
+            this.c = j / 1000;
+        } else {
+            this.c = j3;
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
-    
-        r6 = xl1.c(r3, r8.h, r0, r4 - r0);
-     */
-    @Override // vre
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        char c;
-        char i = xl1Var.i();
-        if (i == 0) {
-            fpeVar.m(this);
-            fpeVar.f(xl1Var.d());
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i == '&') {
-            fpeVar.a(vre.b);
-            return;
-        }
-        if (i == '<') {
-            fpeVar.a(vre.h);
-            return;
-        }
-        if (i == 65535) {
-            fpeVar.g(new xoe());
-            return;
-        }
-        xl1Var.b();
-        int i2 = xl1Var.e;
-        int i3 = xl1Var.c;
-        char[] cArr = xl1Var.a;
-        while (true) {
-            int i4 = xl1Var.e;
-            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
-                break;
-            } else {
-                xl1Var.e = i4 + 1;
-            }
-        }
-        String str = "";
-        fpeVar.h(str);
+        return (obj instanceof qpe) && this.a == ((qpe) obj).a;
+    }
+
+    public final int hashCode() {
+        long j = this.a;
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public final String toString() {
+        return "Time(ms=" + this.a + ')';
+    }
+
+    public qpe(long j) {
+        this.a = j;
+        this.b = j * 1000;
+        this.c = j / 1000;
     }
 }

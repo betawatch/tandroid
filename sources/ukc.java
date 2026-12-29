@@ -1,28 +1,40 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ukc extends kkc {
-    public ArrayList<Long> chats;
+public abstract class ukc extends TLObject {
+    public long channel_id;
+    public long chat_id;
+    public long user_id;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "privacyValueDisallowChatParticipants";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.chats = Vector.deserializeLong(inputSerializedData, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1103656293);
-        Vector.serializeLong(outputSerializedData, this.chats);
+    public static ukc a(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject mlcVar;
+        switch (i) {
+            case -1649296275:
+                mlcVar = new mlc();
+                break;
+            case -1566230754:
+                mlcVar = new hlc();
+                break;
+            case -1160714821:
+                mlcVar = new klc();
+                break;
+            case -1109531342:
+                mlcVar = new ilc();
+                break;
+            case 918946202:
+                mlcVar = new jlc();
+                break;
+            case 1498486562:
+                mlcVar = new llc();
+                break;
+            default:
+                mlcVar = null;
+                break;
+        }
+        return (ukc) TLObject.TLdeserialize("Peer", mlcVar, inputSerializedData, i, z);
     }
 }

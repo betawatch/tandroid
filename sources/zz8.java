@@ -1,29 +1,40 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
+import android.graphics.RectF;
+import java.util.List;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class zz8 extends URLSpan {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ i09 b;
+public final /* synthetic */ class zz8 implements tm7, bw2 {
+    public final /* synthetic */ ProfileActivity a;
+    public final /* synthetic */ k2d b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zz8(i09 i09Var, String str, String str2) {
-        super(str);
-        this.b = i09Var;
-        this.a = str2;
+    public /* synthetic */ zz8(ProfileActivity profileActivity, k2d k2dVar) {
+        this.a = profileActivity;
+        this.b = k2dVar;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        e21.u(this.b.e.getParentActivity(), this.a);
+    @Override // bw2
+    public final void b() {
+        RectF rectF = ProfileActivity.o7;
+        this.a.d3(this.b);
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(true);
+    @Override // tm7
+    public final void n(boolean z) {
+        RectF rectF = ProfileActivity.o7;
+        ProfileActivity profileActivity = this.a;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (((fragmentStack == null || fragmentStack.size() < 2) ? null : (e) oq1.n(2, fragmentStack)) instanceof yv1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).a0(fragmentStack.size() - 2);
+            }
+        }
+        profileActivity.Q1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(ex7.L2, Long.valueOf(profileActivity.l1), this.b, profileActivity.I2, Boolean.valueOf(z));
     }
 }

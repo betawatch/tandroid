@@ -1,30 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wo7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cp7 b;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-    public /* synthetic */ wo7(cp7 cp7Var, byte b) {
-        this.a = b;
-        this.b = cp7Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class wo7 extends to7 implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
+
+    public wo7(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cp7 cp7Var = this.b;
-        switch (b) {
-            case 0:
-                cp7Var.dismiss();
-                break;
-            case 1:
-                cp7Var.X0(true, false);
-                break;
-            default:
-                cp7Var.X0(true, false);
-                break;
-        }
+    @Override // to7, java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.g(this);
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        d5f d5fVar = new d5f(Executors.callable(runnable, null));
+        return new uo7(d5fVar, this.b.schedule(d5fVar, j, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        vo7 vo7Var = new vo7(runnable);
+        return new uo7(vo7Var, this.b.scheduleAtFixedRate(vo7Var, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        vo7 vo7Var = new vo7(runnable);
+        return new uo7(vo7Var, this.b.scheduleWithFixedDelay(vo7Var, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        d5f d5fVar = new d5f(callable);
+        return new uo7(d5fVar, this.b.schedule(d5fVar, j, timeUnit));
     }
 }

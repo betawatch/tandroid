@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class rb0 {
     public final Integer a;
     public final Object b;
-    public final dv8 c;
+    public final ww8 c;
     public final lc0 d;
 
-    public rb0(Integer num, Object obj, dv8 dv8Var, lc0 lc0Var) {
+    public rb0(Integer num, Object obj, ww8 ww8Var, lc0 lc0Var) {
         this.a = num;
         if (obj == null) {
-            i1g.h("Null payload");
+            i3g.j("Null payload");
             throw null;
         }
         this.b = obj;
-        this.c = dv8Var;
+        this.c = ww8Var;
         this.d = lc0Var;
     }
 
     public static rb0 a(Object obj) {
-        return new rb0(null, obj, dv8.a, null);
+        return new rb0(null, obj, ww8.a, null);
     }
 
     public final boolean equals(Object obj) {

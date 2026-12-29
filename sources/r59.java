@@ -1,158 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class r59 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public final Paint c;
-    public final RectF d;
-    public int e;
-    public long f;
-    public float g;
-    public boolean h;
-    public boolean i;
+public final class r59 {
+    public final int a;
+    public final ImageReceiver b;
+    public int c;
+    public boolean d;
+    public float e;
+    public final sn f;
+    public final sn g;
+    public final sn h;
+    public float i;
+    public float j;
+    public float k;
+    public final boolean l;
+    public final RectF m;
+    public final RectF n;
 
-    public r59(Context context) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RectF();
-        this.e = 0;
-        this.a = h50.e(context, R.drawable.outline_shield_plain_24);
-        this.b = h50.e(context, R.drawable.outline_shield_check);
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(nm.M(1.66f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        this.f = SystemClock.elapsedRealtime();
-    }
-
-    public final void a(Drawable drawable) {
-        Rect bounds = getBounds();
-        drawable.setBounds(mq1.z(2, bounds.centerX(), drawable), mq1.y(2, bounds.centerY(), drawable), mq1.w(2, bounds.centerX(), drawable), mq1.j(2, bounds.centerY(), drawable));
-    }
-
-    public final void b(boolean z, boolean z2, boolean z3) {
-        this.i = z;
-        this.h = z2;
-        this.f = SystemClock.elapsedRealtime();
-        if (!z3) {
-            this.g = this.h ? 1.0f : 0.0f;
+    public r59(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
+        TLRPC.Photo photo;
+        ArrayList<TLRPC.PhotoSize> arrayList;
+        sd0 sd0Var = new sd0((ule) null);
+        ImageReceiver imageReceiver = new ImageReceiver(null);
+        this.b = imageReceiver;
+        this.c = 0;
+        this.d = false;
+        this.e = 1.0f;
+        i63 i63Var = i63.h;
+        this.f = new sn(420L, profileStoriesView, i63Var);
+        this.g = new sn(420L, profileStoriesView, i63Var);
+        this.h = new sn(420L, profileStoriesView, i63Var);
+        this.m = new RectF();
+        this.n = new RectF();
+        this.a = storyItem.id;
+        imageReceiver.o0(nm.M(200.0f));
+        imageReceiver.n0(profileStoriesView);
+        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
+        if (profileStoriesView.y) {
+            imageReceiver.H();
         }
-        invalidateSelf();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00a3  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00b6  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        boolean z;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.f;
-        this.f = elapsedRealtime;
-        boolean z2 = this.i;
-        Drawable drawable = this.a;
-        if (!z2) {
-            a(drawable);
-            drawable.draw(canvas);
-        } else if (!this.h || this.g != 1.0f) {
-            a(drawable);
-            drawable.draw(canvas);
-            int i = (int) ((1.0f - this.g) * 255.0f);
-            Paint paint = this.c;
-            paint.setAlpha(i);
-            this.e += (int) ((360 * j) / 1000.0f);
-            int width = getBounds().width();
-            int height = getBounds().height();
-            int M = nm.M(4.0f);
-            RectF rectF = this.d;
-            rectF.set((width / 2) - M, (height / 2) - M, r0 + M + M, r4 + M + M);
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, this.e - 90, 90.0f, false, paint);
-            invalidateSelf();
-            if (this.i && (this.h || this.g != 0.0f)) {
-                int i2 = (int) (this.g * 255.0f);
-                Drawable drawable2 = this.b;
-                drawable2.setAlpha(i2);
-                a(drawable2);
-                drawable2.draw(canvas2);
-            }
-            z = this.h;
-            float f = this.g;
-            if (z) {
-                if (f != 0.0f) {
-                    float f2 = f - (j / 300.0f);
-                    this.g = f2;
-                    if (f2 < 0.0f) {
-                        this.g = 0.0f;
-                    }
-                    invalidateSelf();
-                    return;
-                }
-                return;
-            }
-            if (f != 1.0f) {
-                float f3 = (j / 300.0f) + f;
-                this.g = f3;
-                if (f3 > 1.0f) {
-                    this.g = 1.0f;
-                }
-                invalidateSelf();
-                return;
-            }
+        b95[] b95VarArr = mgb.a;
+        TLRPC.MessageMedia messageMedia = storyItem.media;
+        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+            TLObject f2 = mk7.w1(imageReceiver.d).f2(storyItem.dialogId);
+            sd0Var.n(f2);
+            imageReceiver.S(f2, sd0Var, null);
             return;
         }
-        canvas2 = canvas;
-        if (this.i) {
-            int i22 = (int) (this.g * 255.0f);
-            Drawable drawable22 = this.b;
-            drawable22.setAlpha(i22);
-            a(drawable22);
-            drawable22.draw(canvas2);
+        if (messageMedia != null) {
+            TLRPC.Document document = messageMedia.document;
+            if (document != null) {
+                imageReceiver.X(au5.c(pg4.y(document.thumbs, nm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, zt5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
+                return;
+            }
+            photo = messageMedia.photo;
+        } else {
+            photo = null;
         }
-        z = this.h;
-        float f4 = this.g;
-        if (z) {
+        if (photo == null || (arrayList = photo.sizes) == null) {
+            imageReceiver.f();
+        } else {
+            imageReceiver.W(null, null, au5.i(pg4.y(arrayList, nm.M(25.0f), false, null, true), photo), "25_25", null, null, zt5.i(photo.sizes), 0L, null, storyItem, 0);
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return nm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return nm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
     }
 }

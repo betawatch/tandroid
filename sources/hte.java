@@ -1,31 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hte implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tte b;
-    public final /* synthetic */ long c;
-
-    public /* synthetic */ hte(tte tteVar, long j, byte b) {
-        this.a = b;
-        this.b = tteVar;
-        this.c = j;
+public enum hte extends wue {
+    public hte() {
+        super("BeforeAttributeName", 33);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        tte tteVar = this.b;
-        switch (b) {
-            case 0:
-                tteVar.c.put(j, 0);
-                tteVar.getNotificationCenter().k(yv7.z5, Long.valueOf(j), Boolean.FALSE);
-                break;
-            default:
-                tteVar.o(0, j, false);
-                break;
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        ite iteVar = wue.b0;
+        if (d == 0) {
+            gseVar.m(this);
+            gseVar.i.A();
+            yl1Var.q();
+            gseVar.c = iteVar;
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '\'') {
+                if (d == '/') {
+                    gseVar.c = wue.i0;
+                    return;
+                }
+                rse rseVar = wue.a;
+                if (d == 65535) {
+                    gseVar.l(this);
+                    gseVar.c = rseVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                switch (d) {
+                    case ex7.w0 /* 60 */:
+                    case ex7.x0 /* 61 */:
+                        break;
+                    case ex7.y0 /* 62 */:
+                        gseVar.k();
+                        gseVar.c = rseVar;
+                        break;
+                    default:
+                        gseVar.i.A();
+                        yl1Var.q();
+                        gseVar.c = iteVar;
+                        break;
+                }
+                return;
+            }
+            gseVar.m(this);
+            gseVar.i.A();
+            gseVar.i.u(d);
+            gseVar.c = iteVar;
         }
     }
 }

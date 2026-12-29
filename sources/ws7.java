@@ -1,36 +1,83 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ScrollView;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ws7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ st7 b;
-
-    public /* synthetic */ ws7(st7 st7Var, byte b) {
-        this.a = b;
-        this.b = st7Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ws7 extends r4 {
+    @Override // r4
+    public final void b(View view, AccessibilityEvent accessibilityEvent) {
+        super.b(view, accessibilityEvent);
+        NestedScrollView nestedScrollView = (NestedScrollView) view;
+        accessibilityEvent.setClassName(ScrollView.class.getName());
+        accessibilityEvent.setScrollable(nestedScrollView.getScrollRange() > 0);
+        accessibilityEvent.setScrollX(nestedScrollView.getScrollX());
+        accessibilityEvent.setScrollY(nestedScrollView.getScrollY());
+        accessibilityEvent.setMaxScrollX(nestedScrollView.getScrollX());
+        accessibilityEvent.setMaxScrollY(nestedScrollView.getScrollRange());
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        st7 st7Var = this.b;
-        switch (b) {
-            case 0:
-                nm.h3(new yj7(st7Var, tLObject, (byte) 21));
-                break;
-            default:
-                if (!(tLObject instanceof ezc)) {
-                    st7Var.getClass();
-                    break;
-                } else {
-                    st7Var.getMessagesController().f4((ezc) tLObject, false);
-                    break;
-                }
+    @Override // r4
+    public final void c(View view, v4 v4Var) {
+        int scrollRange;
+        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
+        this.a.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
+        NestedScrollView nestedScrollView = (NestedScrollView) view;
+        v4Var.i("android.widget.ScrollView");
+        if (!nestedScrollView.isEnabled() || (scrollRange = nestedScrollView.getScrollRange()) <= 0) {
+            return;
         }
+        accessibilityNodeInfo.setScrollable(true);
+        if (nestedScrollView.getScrollY() > 0) {
+            v4Var.b(s4.g);
+            v4Var.b(s4.h);
+        }
+        if (nestedScrollView.getScrollY() < scrollRange) {
+            v4Var.b(s4.f);
+            v4Var.b(s4.i);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x003e, code lost:
+    
+        if (r5 != 16908346) goto L29;
+     */
+    @Override // r4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(View view, int i, Bundle bundle) {
+        if (super.d(view, i, bundle)) {
+            return true;
+        }
+        NestedScrollView nestedScrollView = (NestedScrollView) view;
+        if (nestedScrollView.isEnabled()) {
+            int height = nestedScrollView.getHeight();
+            Rect rect = new Rect();
+            if (nestedScrollView.getMatrix().isIdentity() && nestedScrollView.getGlobalVisibleRect(rect)) {
+                height = rect.height();
+            }
+            if (i != 4096) {
+                if (i == 8192 || i == 16908344) {
+                    int max = Math.max(nestedScrollView.getScrollY() - ((height - nestedScrollView.getPaddingBottom()) - nestedScrollView.getPaddingTop()), 0);
+                    if (max != nestedScrollView.getScrollY()) {
+                        nestedScrollView.z(0 - nestedScrollView.getScrollX(), max - nestedScrollView.getScrollY(), true);
+                        return true;
+                    }
+                }
+            }
+            int min = Math.min(nestedScrollView.getScrollY() + ((height - nestedScrollView.getPaddingBottom()) - nestedScrollView.getPaddingTop()), nestedScrollView.getScrollRange());
+            if (min != nestedScrollView.getScrollY()) {
+                nestedScrollView.z(0 - nestedScrollView.getScrollX(), min - nestedScrollView.getScrollY(), true);
+                return true;
+            }
+        }
+        return false;
     }
 }

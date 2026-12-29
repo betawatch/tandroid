@@ -1,51 +1,33 @@
 // default package
 
-import android.graphics.BitmapShader;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ComposeShader;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class xs2 extends vs2 {
-    public int d;
-    public boolean e;
-    public final /* synthetic */ byte f;
+public final class xs2 extends ws2 {
+    public final rma d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xs2(byte b) {
+    public xs2() {
         super((byte) 0);
-        this.f = b;
+        this.d = new rma(Shader.TileMode.CLAMP);
     }
 
-    @Override // jtf
-    public final void a0(Canvas canvas, xsf xsfVar) {
-        switch (this.f) {
-            case 0:
-                u(canvas, xsfVar, xsfVar.b(), -16777216);
-                break;
-            default:
-                u(canvas, xsfVar, xsfVar.e(), xsfVar.j);
-                break;
-        }
-    }
-
-    public final void u(Canvas canvas, xsf xsfVar, int i, int i2) {
-        r(xsfVar.k, xsfVar);
+    @Override // exf
+    public final void Z(Canvas canvas, rwf rwfVar) {
         Paint paint = (Paint) this.a;
-        Shader shader = paint.getShader();
-        BitmapShader bitmapShader = ((wka) this.b).d;
-        if (shader != bitmapShader) {
-            paint.setShader(bitmapShader);
+        boolean r = r(rwfVar.c(), rwfVar);
+        Bitmap a = rwfVar.a();
+        rma rmaVar = this.d;
+        boolean c = r | rmaVar.c(a);
+        rmaVar.d.setLocalMatrix(rwfVar.c);
+        if (c || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(rmaVar.d, ((rma) this.b).d, PorterDuff.Mode.SRC_OVER));
         }
-        if (!this.e || this.d != i2) {
-            this.e = true;
-            this.d = i2;
-            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
-        }
-        paint.setColor(i);
-        c(canvas, xsfVar);
+        c(canvas, rwfVar);
     }
 }

@@ -3,7 +3,7 @@ package com.google.android.play.core.integrity;
 import com.google.android.gms.common.api.Status;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class IntegrityServiceException extends np {
     private final Throwable a;
@@ -15,7 +15,7 @@ public class IntegrityServiceException extends np {
         if (i != 0) {
             this.a = th;
         } else {
-            ji6.l("ErrorCode should not be 0.");
+            ej6.j("ErrorCode should not be 0.");
             throw null;
         }
     }

@@ -8,17 +8,17 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class i10 extends p45 {
+public final class i10 extends q45 {
     public final RectF B0;
     public final RectF C0;
     Path D0;
     public final /* synthetic */ l10 E0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i10(l10 l10Var, Context context, int i, wie wieVar) {
-        super(i, wieVar, context);
+    public i10(l10 l10Var, Context context, int i, ule uleVar) {
+        super(i, uleVar, context);
         this.E0 = l10Var;
         this.B0 = new RectF();
         this.C0 = new RectF();
@@ -40,11 +40,11 @@ public final class i10 extends p45 {
             FrameLayout frameLayout2 = g10Var.b;
             f10 f10Var = l10Var.S1;
             RectF rectF = this.B0;
-            if (!wff.c(frameLayout2, f10Var, rectF)) {
+            if (!tjf.c(frameLayout2, f10Var, rectF)) {
                 return true;
             }
             RectF rectF2 = this.C0;
-            if (!wff.c(frameLayout, this, rectF2)) {
+            if (!tjf.c(frameLayout, this, rectF2)) {
                 return true;
             }
             float centerX = rectF2.centerX() - nm.M(40.0f);
@@ -53,7 +53,7 @@ public final class i10 extends p45 {
                 canvas.save();
                 canvas.clipPath(this.D0);
                 canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
-                g59.m(g10Var.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (g10Var.getWidth() / 2.0f), canvas);
+                y69.m(g10Var.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (g10Var.getWidth() / 2.0f), canvas);
                 g10Var.b(g10Var.getWidth() / 2.0f, nm.M(104.0f), g10Var.getWidth(), g10Var.getHeight(), canvas);
                 g10Var.c(g10Var.getWidth() / 2.0f, nm.M(104.0f), g10Var.getWidth(), g10Var.getHeight(), canvas);
                 canvas.restore();

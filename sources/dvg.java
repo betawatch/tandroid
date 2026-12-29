@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class dvg {
-    public static final Object a(hz2 hz2Var, Object obj, Object obj2, kx4 kx4Var, uy2 uy2Var) {
-        Object c = wfg.c(hz2Var, obj2);
-        try {
-            jya jyaVar = new jya(uy2Var, hz2Var);
-            s2f.a(2, kx4Var);
-            Object invoke = kx4Var.invoke(obj, jyaVar);
-            wfg.a(hz2Var, c);
-            if (invoke == qz2.a) {
-                uy2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            wfg.a(hz2Var, c);
-            throw th;
+public final class dvg implements s08 {
+    public static final dvg a = new dvg();
+
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

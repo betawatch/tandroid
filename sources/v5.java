@@ -6,7 +6,7 @@ import android.animation.AnimatorSet;
 import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class v5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -48,8 +48,8 @@ public final class v5 extends AnimatorListenerAdapter {
                 }
                 break;
             default:
-                hua huaVar = aVar.n[1];
-                if (huaVar != null && huaVar.getParent() != null) {
+                bwa bwaVar = aVar.n[1];
+                if (bwaVar != null && bwaVar.getParent() != null) {
                     ((ViewGroup) aVar.n[1].getParent()).removeView(aVar.n[1]);
                 }
                 aVar.S0.J(aVar.n[1]);

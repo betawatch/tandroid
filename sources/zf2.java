@@ -1,21 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class zf2 extends ple {
-    public final /* synthetic */ byte p2;
+public final /* synthetic */ class zf2 implements noe {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w22 b;
+    public final /* synthetic */ ni1 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zf2(Object obj, Bitmap bitmap, boolean z, byte b) {
-        super(obj, bitmap, z);
-        this.p2 = b;
+    public /* synthetic */ zf2(w22 w22Var, ni1 ni1Var, byte b) {
+        this.a = b;
+        this.b = w22Var;
+        this.c = ni1Var;
     }
 
-    @Override // ple
-    public final boolean e1() {
-        byte b = this.p2;
-        return true;
+    @Override // noe
+    public final void a(m4d m4dVar) {
+        byte b = this.a;
+        ni1 ni1Var = this.c;
+        w22 w22Var = this.b;
+        switch (b) {
+            case 0:
+                w22Var.d();
+                ni1Var.a(m4dVar);
+                break;
+            default:
+                w22Var.d();
+                ni1Var.a(m4dVar);
+                break;
+        }
     }
 }

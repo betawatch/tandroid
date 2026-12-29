@@ -1,30 +1,24 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class j56 extends xbb {
-    public final /* synthetic */ t56 D0;
+public final class j56 extends w04 {
+    public final /* synthetic */ u56 C1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j56(t56 t56Var, Context context, PointF pointF, float f, float f2, uua uuaVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, uuaVar, document, obj);
-        this.D0 = t56Var;
+    public j56(u56 u56Var, Context context, v46 v46Var) {
+        super(v46Var, context, false, false);
+        this.C1 = u56Var;
     }
 
-    @Override // xbb
-    public final void q(pa9 pa9Var) {
-        PhotoViewer photoViewer = ((rk8) this.D0).Y1;
-        ccf ccfVar = photoViewer.J2;
-        if (ccfVar == null) {
-            return;
+    @Override // w04
+    public final boolean A0(Integer num) {
+        if (num.intValue() != 6) {
+            return num.intValue() == 2;
         }
-        long S = ccfVar.S();
-        long j = photoViewer.w8;
-        pa9Var.Q(S - (j > 0 ? j / 1000 : 0L));
+        wd1 wd1Var = this.C1.E1;
+        return wd1Var != null && wd1Var.c();
     }
 }

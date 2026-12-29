@@ -1,52 +1,48 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class chc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public ArrayList<String> crypto_currencies;
-    private int flags;
-    public String id;
-    public String name;
-    public boolean supports_base_currencies;
-    public boolean supports_limits;
-    public boolean supports_quote;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "onrampProviderInfo";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
+public final class chc extends ygc {
+    @Override // ygc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z) & (-491521);
         this.flags = readInt32;
-        this.supports_base_currencies = TLObject.hasFlag(readInt32, 1);
-        this.supports_limits = TLObject.hasFlag(this.flags, 2);
-        this.supports_quote = TLObject.hasFlag(this.flags, 4);
-        this.id = inputSerializedData.readString(z);
-        this.name = inputSerializedData.readString(z);
-        this.crypto_currencies = Vector.deserializeString(inputSerializedData, z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(230847874);
-        int flag = TLObject.setFlag(this.flags, 1, this.supports_base_currencies);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.supports_limits);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.supports_quote);
-        this.flags = flag3;
-        outputSerializedData.writeInt32(flag3);
-        outputSerializedData.writeString(this.id);
-        outputSerializedData.writeString(this.name);
-        Vector.serializeString(outputSerializedData, this.crypto_currencies);
+        this.upgrade = TLObject.hasFlag(readInt32, 1);
+        this.transferred = TLObject.hasFlag(this.flags, 2);
+        this.saved = TLObject.hasFlag(this.flags, 4);
+        this.refunded = TLObject.hasFlag(this.flags, 32);
+        this.prepaid_upgrade = TLObject.hasFlag(this.flags, 2048);
+        this.assigned = TLObject.hasFlag(this.flags, TLObject.FLAG_13);
+        this.from_offer = TLObject.hasFlag(this.flags, TLObject.FLAG_14);
+        this.gift = TL_stars.StarGift.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.can_export_at = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.transfer_stars = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 64)) {
+            this.from_id = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 128)) {
+            this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+            this.saved_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 256)) {
+            this.resale_amount = TL_stars.StarsAmount.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if (TLObject.hasFlag(this.flags, 512)) {
+            this.can_transfer_at = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            this.can_resell_at = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_12)) {
+            this.drop_original_details_stars = inputSerializedData.readInt64(z);
+        }
     }
 }

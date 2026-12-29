@@ -1,104 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class c9h extends o9g {
-    public static final c9h n = new c9h(null, new Object[0], 0);
-    public final transient Object e;
-    public final transient Object[] f;
-    public final transient int h;
+public final class c9h implements s08 {
+    public static final c9h a = new c9h();
 
-    public c9h(Object obj, Object[] objArr, int i) {
-        super((byte) 4);
-        this.e = obj;
-        this.f = objArr;
-        this.h = i;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0096 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0095 A[RETURN] */
-    @Override // o9g, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
-            int i = this.h;
-            Object[] objArr = this.f;
-            if (i == 1) {
-                Object obj3 = objArr[0];
-                obj3.getClass();
-                if (obj3.equals(obj)) {
-                    obj2 = objArr[1];
-                    obj2.getClass();
-                }
-            } else {
-                Object obj4 = this.e;
-                if (obj4 != null) {
-                    if (obj4 instanceof byte[]) {
-                        byte[] bArr = (byte[]) obj4;
-                        int length = bArr.length - 1;
-                        int a = m6i.a(obj.hashCode());
-                        while (true) {
-                            int i2 = a & length;
-                            int i3 = bArr[i2] & 255;
-                            if (i3 == 255) {
-                                break;
-                            }
-                            if (obj.equals(objArr[i3])) {
-                                obj2 = objArr[i3 ^ 1];
-                                break;
-                            }
-                            a = i2 + 1;
-                        }
-                    } else if (obj4 instanceof short[]) {
-                        short[] sArr = (short[]) obj4;
-                        int length2 = sArr.length - 1;
-                        int a2 = m6i.a(obj.hashCode());
-                        while (true) {
-                            int i4 = a2 & length2;
-                            char c = (char) sArr[i4];
-                            if (c == 65535) {
-                                break;
-                            }
-                            if (obj.equals(objArr[c])) {
-                                obj2 = objArr[c ^ 1];
-                                break;
-                            }
-                            a2 = i4 + 1;
-                        }
-                    } else {
-                        int[] iArr = (int[]) obj4;
-                        int length3 = iArr.length - 1;
-                        int a3 = m6i.a(obj.hashCode());
-                        while (true) {
-                            int i5 = a3 & length3;
-                            int i6 = iArr[i5];
-                            if (i6 == -1) {
-                                break;
-                            }
-                            if (obj.equals(objArr[i6])) {
-                                obj2 = objArr[i6 ^ 1];
-                                break;
-                            }
-                            a3 = i5 + 1;
-                        }
-                    }
-                }
-            }
-            if (obj2 != null) {
-                return null;
-            }
-            return obj2;
+            throw new ClassCastException();
         }
-        obj2 = null;
-        if (obj2 != null) {
-        }
-    }
-
-    @Override // java.util.Map
-    public final int size() {
-        return this.h;
+        throw null;
     }
 }

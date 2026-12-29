@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class cch implements mz7 {
-    public static final cch a = new cch();
+import android.os.Bundle;
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class cch extends tag {
+    public final /* synthetic */ hi0 g;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cch(hi0 hi0Var, int i, Bundle bundle) {
+        super(hi0Var, i, bundle);
+        this.g = hi0Var;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // tag
+    public final boolean a() {
+        this.g.o.a(wu2.f);
+        return true;
+    }
+
+    @Override // tag
+    public final void b(wu2 wu2Var) {
+        hi0 hi0Var = this.g;
+        hi0Var.o.a(wu2Var);
+        hi0Var.s(wu2Var);
     }
 }

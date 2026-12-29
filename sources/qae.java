@@ -5,47 +5,35 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class qae extends TLMethod {
+    public long connection_id;
+    public int duration;
     private int flags;
-    public boolean forwards_first;
-    public int id;
-    public boolean just_contacts;
-    public int limit;
-    public String offset;
-    public p5c peer;
-    public String q;
-    public boolean reactions_first;
+    public u8c peer;
+    public plc reason;
+    public boolean video;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return xhd.TLdeserialize(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.getStoryViewsList";
+        return "phone.discardCall";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2127707223);
-        int flag = TLObject.setFlag(this.flags, 1, this.just_contacts);
+        outputSerializedData.writeInt32(-1295269440);
+        int flag = TLObject.setFlag(this.flags, 1, this.video);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.reactions_first);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 8, this.forwards_first);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 2, this.q != null);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt32(flag);
         this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 2)) {
-            outputSerializedData.writeString(this.q);
-        }
-        outputSerializedData.writeInt32(this.id);
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        outputSerializedData.writeInt32(this.duration);
+        this.reason.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt64(this.connection_id);
     }
 }

@@ -1,11 +1,35 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.RectF;
+import java.io.File;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class cn8 {
-    public Bitmap a;
-    public final RectF b = new RectF();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public interface cn8 {
+    boolean a(int i);
+
+    File b(int i);
+
+    String c(int i);
+
+    TLObject d(int i);
+
+    boolean e(int i);
+
+    TLRPC.PhotoSize f(TLObject tLObject, int[] iArr);
+
+    Object g();
+
+    TL_iv.PageBlock get(int i);
+
+    List getAll();
+
+    void h(TL_iv.PageBlock pageBlock);
+
+    CharSequence i(int i);
+
+    int j();
 }

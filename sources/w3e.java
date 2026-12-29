@@ -6,29 +6,35 @@ import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class w3e extends TLMethod {
-    public boolean disabled;
     private int flags;
-    public p5c peer;
+    public g8c parent_peer;
+    public u5c peer;
+    public boolean unread;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new dhd((byte) 14));
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.togglePeerTranslations";
+        return "messages.markDialogUnread";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-461589127);
-        int flag = TLObject.setFlag(this.flags, 1, this.disabled);
+        outputSerializedData.writeInt32(-1940912392);
+        int flag = TLObject.setFlag(this.flags, 1, this.unread);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
+        int flag2 = TLObject.setFlag(flag, 2, this.parent_peer != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.parent_peer.serializeToStream(outputSerializedData);
+        }
         this.peer.serializeToStream(outputSerializedData);
     }
 }

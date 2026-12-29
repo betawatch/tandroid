@@ -1,38 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class wr9 extends c3f {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class wr9 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ fs9 e;
 
-    static {
-        c3f.h(new wr9());
+    public wr9(fs9 fs9Var, int i, int i2, int i3, int i4) {
+        this.e = fs9Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        xr9 xr9Var = (xr9) view;
-        xr9Var.set((ylc) d3fVar.H);
-        xr9Var.setTranslationLoading(d3fVar.e);
-    }
-
-    @Override // c3f
-    public final boolean c(d3f d3fVar, d3f d3fVar2) {
-        return d3fVar.d == d3fVar2.d && d3fVar.H == d3fVar2.H && d3fVar.e == d3fVar2.e;
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        xr9 xr9Var = new xr9(i, wieVar, context);
-        xr9Var.setPadding(nm.M(20.0f), 0, nm.M(20.0f), nm.M(16.0f));
-        return xr9Var;
-    }
-
-    @Override // c3f
-    public final boolean e(d3f d3fVar, d3f d3fVar2) {
-        return d3fVar.d == d3fVar2.d;
+    public final qoc a() {
+        fs9 fs9Var = this.e;
+        ArrayList arrayList = fs9Var.w3;
+        int i = this.a;
+        nm0 nm0Var = (nm0) arrayList.get(i);
+        ArrayList arrayList2 = fs9Var.w3;
+        int i2 = this.b;
+        nm0 nm0Var2 = (nm0) arrayList2.get(i2);
+        TL_iv.PageBlock pageBlock = nm0Var.b;
+        TL_iv.PageBlock pageBlock2 = nm0Var2.b;
+        int i3 = this.d;
+        TL_iv.PageBlock T4 = fs9Var.T4(nm0Var, this.c, i == i2 ? i3 : -1);
+        TL_iv.PageBlock T42 = i == i2 ? null : fs9Var.T4(nm0Var2, 0, i3);
+        if (T4 != null) {
+            nm0Var.b = T4;
+        }
+        if (T42 != null) {
+            nm0Var2.b = T42;
+        }
+        try {
+            ArrayList<TL_iv.PageBlock> d3 = fs9Var.d3(i, i2 + 1, 0, false);
+            ArrayList<TLRPC.Photo> F2 = fs9Var.F2(i, i2);
+            ArrayList<TLRPC.Document> E2 = fs9Var.E2(i, i2);
+            nm0Var.b = pageBlock;
+            nm0Var2.b = pageBlock2;
+            qoc qocVar = new qoc();
+            qocVar.blocks = d3;
+            qocVar.photos = F2;
+            qocVar.documents = E2;
+            return qocVar;
+        } catch (Throwable th) {
+            nm0Var.b = pageBlock;
+            nm0Var2.b = pageBlock2;
+            throw th;
+        }
     }
 }

@@ -1,29 +1,12 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class b59 {
-    public static final j59 a;
-
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(b59.class, m90.a);
-        hashMap2.remove(b59.class);
-        hashMap.put(al2.class, f90.a);
-        hashMap2.remove(al2.class);
-        hashMap.put(wme.class, o90.a);
-        hashMap2.remove(wme.class);
-        hashMap.put(bl6.class, i90.a);
-        hashMap2.remove(bl6.class);
-        hashMap.put(zk6.class, h90.a);
-        hashMap2.remove(zk6.class);
-        hashMap.put(n75.class, g90.a);
-        hashMap2.remove(n75.class);
-        hashMap.put(ddb.class, n90.a);
-        hashMap2.remove(ddb.class);
-        a = new j59(new HashMap(hashMap), new HashMap(hashMap2));
-    }
+public final class b59 {
+    public double a;
+    public double b;
+    public double c;
+    public final double[] d = new double[3];
+    public final double[] e = new double[3];
+    public int f;
 }

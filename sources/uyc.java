@@ -2,28 +2,45 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class uyc extends zsc {
-    public n0d status;
-    public long user_id;
+public final class uyc extends rvc {
+    public int date;
+    public String device;
+    private int flags;
+    public long hash;
+    public String location;
+    public boolean unconfirmed;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateUserStatus";
+        return "updateNewAuthorization";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.status = n0d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.unconfirmed = TLObject.hasFlag(readInt32, 1);
+        this.hash = inputSerializedData.readInt64(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.date = inputSerializedData.readInt32(z);
+            this.device = inputSerializedData.readString(z);
+            this.location = inputSerializedData.readString(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-440534818);
-        outputSerializedData.writeInt64(this.user_id);
-        this.status.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-1991136273);
+        outputSerializedData.writeInt32(this.flags);
+        outputSerializedData.writeInt64(this.hash);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.date);
+            outputSerializedData.writeString(this.device);
+            outputSerializedData.writeString(this.location);
+        }
     }
 }

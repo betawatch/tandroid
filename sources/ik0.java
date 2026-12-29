@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ik0 implements f7a {
+public final class ik0 implements b9a {
     public final kk0 a;
     public final long b;
     public final long c;
@@ -19,23 +19,23 @@ public final class ik0 implements f7a {
         this.f = j5;
     }
 
-    @Override // f7a
+    @Override // b9a
     public final boolean d() {
         return true;
     }
 
-    @Override // f7a
+    @Override // b9a
     public final boolean e() {
         return false;
     }
 
-    @Override // f7a
-    public final e7a f(long j) {
-        h7a h7aVar = new h7a(j, jk0.a(this.a.g(j), 0L, this.c, this.d, this.e, this.f));
-        return new e7a(h7aVar, h7aVar);
+    @Override // b9a
+    public final a9a f(long j) {
+        d9a d9aVar = new d9a(j, jk0.a(this.a.g(j), 0L, this.c, this.d, this.e, this.f));
+        return new a9a(d9aVar, d9aVar);
     }
 
-    @Override // f7a
+    @Override // b9a
     public final long h() {
         return this.b;
     }

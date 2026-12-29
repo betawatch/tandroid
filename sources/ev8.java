@@ -1,40 +1,138 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class ev8 {
-    public static final SparseArray a = new SparseArray();
-    public static final HashMap b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public class ev8 extends FrameLayout {
+    public final bwa a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public boolean e;
+    public zv8 f;
+    public an h;
+    public Drawable n;
 
-    static {
-        HashMap hashMap = new HashMap();
-        b = hashMap;
-        hashMap.put(dv8.a, 0);
-        hashMap.put(dv8.b, 1);
-        hashMap.put(dv8.c, 2);
-        for (dv8 dv8Var : hashMap.keySet()) {
-            a.append(((Integer) b.get(dv8Var)).intValue(), dv8Var);
+    public ev8(Context context, ule uleVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        setClipChildren(false);
+        linearLayout.setClipChildren(false);
+        bwa bwaVar = new bwa(context);
+        this.a = bwaVar;
+        bwaVar.setTypeface(nm.o());
+        bwaVar.setTextSize(15);
+        ane.W(bwaVar, yle.A6, uleVar);
+        linearLayout.addView(bwaVar, euh.o(-1, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 14.0f);
+        ane.X(textView, yle.s6, uleVar);
+        textView.setLineSpacing(nm.M(2.0f), 1.0f);
+        linearLayout.addView(textView, euh.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
+        addView(linearLayout, euh.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
+        imageView.setScaleType(scaleType);
+        addView(imageView, euh.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.d = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.msg_arrowright);
+        ane.s(imageView2, yle.G6, uleVar, PorterDuff.Mode.SRC_ATOP);
+        addView(imageView2, euh.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+    }
+
+    public final void a(zv8 zv8Var, boolean z) {
+        boolean p = t9f.h(t9f.w0).p();
+        ImageView imageView = this.d;
+        if (p && zv8Var.a == 12 && zv8Var.b == R.drawable.filled_premium_status2) {
+            imageView.setVisibility(8);
+            if (this.h == null) {
+                this.h = new an(nm.M(24.0f), 13, this, false);
+                if (isAttachedToWindow()) {
+                    this.h.a();
+                }
+            }
+            Long h = faf.h(t9f.h(t9f.w0).f());
+            b(h == null ? 0L : h.longValue(), false);
+        } else {
+            imageView.setVisibility(0);
+            an anVar = this.h;
+            if (anVar != null) {
+                anVar.b();
+                this.h = null;
+            }
+        }
+        this.f = zv8Var;
+        this.a.l(zv8Var.c, false);
+        this.b.setText(zv8Var.d);
+        this.c.setImageResource(zv8Var.b);
+        this.e = z;
+    }
+
+    public final void b(long j, boolean z) {
+        if (this.h == null) {
+            this.h = new an(nm.M(24.0f), 13, this, false);
+            if (isAttachedToWindow()) {
+                this.h.a();
+            }
+        }
+        if (j != 0) {
+            this.h.j(j, z);
+            return;
+        }
+        if (this.n == null) {
+            Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_premium_prolfilestar).mutate();
+            this.n = mutate;
+            ane.x(this, mutate, yle.p6, null, PorterDuff.Mode.SRC_IN);
+        }
+        this.h.g(this.n, z);
+    }
+
+    public final void c() {
+        this.h.setBounds((getWidth() - this.h.s) - nm.M(21.0f), (getHeight() - this.h.s) / 2, getWidth() - nm.M(21.0f), (getHeight() + this.h.s) / 2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.h != null) {
+            c();
+            this.h.k(Integer.valueOf(yle.v0(null, yle.p6, false)));
+            this.h.draw(canvas);
+        }
+        if (this.e) {
+            canvas.drawRect(nm.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), yle.h0);
         }
     }
 
-    public static int a(dv8 dv8Var) {
-        Integer num = (Integer) b.get(dv8Var);
-        if (num != null) {
-            return num.intValue();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        an anVar = this.h;
+        if (anVar != null) {
+            anVar.a();
         }
-        fn4.f(dv8Var, "PriorityMapping is missing known Priority value ");
-        return 0;
+        super.onAttachedToWindow();
     }
 
-    public static dv8 b(int i) {
-        dv8 dv8Var = (dv8) a.get(i);
-        if (dv8Var != null) {
-            return dv8Var;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        an anVar = this.h;
+        if (anVar != null) {
+            anVar.b();
         }
-        ji6.l(emb.j(i, "Unknown Priority for value "));
-        return null;
+        super.onDetachedFromWindow();
     }
 }

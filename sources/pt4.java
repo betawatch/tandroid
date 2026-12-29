@@ -1,31 +1,171 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class pt4 implements f7a {
-    public final f7a a;
+public final class pt4 implements fq8 {
+    public final fq8 a;
 
-    public pt4(f7a f7aVar) {
-        this.a = f7aVar;
+    public pt4(sq8 sq8Var, fq8 fq8Var) {
+        this.a = fq8Var;
     }
 
-    @Override // f7a
-    public final boolean d() {
-        return this.a.d();
+    @Override // fq8
+    public final void A(l0f l0fVar) {
+        this.a.A(l0fVar);
     }
 
-    @Override // f7a
-    public final boolean e() {
-        return this.a.e();
+    @Override // fq8
+    public final void B(int i, gq8 gq8Var, gq8 gq8Var2) {
+        this.a.B(i, gq8Var, gq8Var2);
     }
 
-    @Override // f7a
-    public e7a f(long j) {
-        return this.a.f(j);
+    @Override // fq8
+    public final void C(c17 c17Var) {
+        this.a.C(c17Var);
     }
 
-    @Override // f7a
-    public long h() {
-        return this.a.h();
+    @Override // fq8
+    public final void D(c17 c17Var) {
+        this.a.D(c17Var);
+    }
+
+    @Override // fq8
+    public final void E(dqe dqeVar, int i) {
+        this.a.E(dqeVar, i);
+    }
+
+    @Override // fq8
+    public final void F(o94 o94Var) {
+        this.a.F(o94Var);
+    }
+
+    @Override // fq8
+    public final void G(o94 o94Var) {
+        this.a.G(o94Var);
+    }
+
+    @Override // fq8
+    public final void H(gj9 gj9Var) {
+        this.a.H(gj9Var);
+    }
+
+    @Override // fq8
+    public final void I(int i, boolean z) {
+        this.a.I(i, z);
+    }
+
+    @Override // fq8
+    public final void K(rp8 rp8Var) {
+        this.a.K(rp8Var);
+    }
+
+    @Override // fq8
+    public final void L(dq8 dq8Var) {
+        this.a.L(dq8Var);
+    }
+
+    @Override // fq8
+    public final void M(on7 on7Var) {
+        this.a.M(on7Var);
+    }
+
+    @Override // fq8
+    public final void N(int i, int i2) {
+        this.a.N(i, i2);
+    }
+
+    @Override // fq8
+    public final void P(boolean z) {
+        this.a.P(z);
+    }
+
+    @Override // fq8
+    public final void c(int i) {
+        this.a.c(i);
+    }
+
+    @Override // fq8
+    public final void e(ahf ahfVar) {
+        this.a.e(ahfVar);
+    }
+
+    @Override // fq8
+    public final void f(int i) {
+        this.a.f(i);
+    }
+
+    @Override // fq8
+    public final void g(int i) {
+        this.a.g(i);
+    }
+
+    @Override // fq8
+    public final void h(boolean z) {
+        this.a.h(z);
+    }
+
+    @Override // fq8
+    public final void i(eq8 eq8Var) {
+        this.a.i(eq8Var);
+    }
+
+    @Override // fq8
+    public final void j(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override // fq8
+    public final void k(int i) {
+        this.a.k(i);
+    }
+
+    @Override // fq8
+    public final void l(n10 n10Var) {
+        this.a.l(n10Var);
+    }
+
+    @Override // fq8
+    public final void m(j0f j0fVar) {
+        this.a.m(j0fVar);
+    }
+
+    @Override // fq8
+    public final void o(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override // fq8
+    public final void onRenderedFirstFrame() {
+        this.a.onRenderedFirstFrame();
+    }
+
+    @Override // fq8
+    public final void p(int i, boolean z) {
+        this.a.p(i, z);
+    }
+
+    @Override // fq8
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override // fq8
+    public final void r(int i, u07 u07Var) {
+        this.a.r(i, u07Var);
+    }
+
+    @Override // fq8
+    public final void t(int i) {
+        this.a.t(i);
+    }
+
+    @Override // fq8
+    public final void v(boolean z) {
+        this.a.v(z);
+    }
+
+    @Override // fq8
+    public final void y(l63 l63Var) {
+        this.a.y(l63Var);
     }
 }

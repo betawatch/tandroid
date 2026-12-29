@@ -7,26 +7,36 @@ import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class nae extends TLMethod {
-    public ArrayList<Integer> id = new ArrayList<>();
-    public p5c peer;
+    public byte[] block;
+    public y6c call;
+    private int flags;
+    public ArrayList<Long> ids = new ArrayList<>();
+    public boolean kick;
+    public boolean only_left;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return uhd.a(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "stories.getStoriesByID";
+        return "phone.deleteConferenceCallParticipants";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1467271796);
-        this.peer.serializeToStream(outputSerializedData);
-        Vector.serializeInt(outputSerializedData, this.id);
+        outputSerializedData.writeInt32(-1935276763);
+        int flag = TLObject.setFlag(this.flags, 1, this.only_left);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 2, this.kick);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.call.serializeToStream(outputSerializedData);
+        Vector.serializeLong(outputSerializedData, this.ids);
+        outputSerializedData.writeByteArray(this.block);
     }
 }

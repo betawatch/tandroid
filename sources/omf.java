@@ -1,85 +1,45 @@
 // default package
 
-import android.view.View;
-import java.util.Locale;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class omf implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cof b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class omf implements NativeInstance.AudioLevelsCallback, Instance.OnStateUpdatedListener, Instance.OnSignalBarsUpdatedListener, Instance.OnSignalingDataListener, Instance.OnRemoteMediaStateUpdatedListener, NativeInstance.BroadcastStateCallback {
+    public final /* synthetic */ VoIPService a;
 
-    public /* synthetic */ omf(cof cofVar, byte b) {
-        this.a = b;
-        this.b = cofVar;
+    public /* synthetic */ omf(VoIPService voIPService) {
+        this.a = voIPService;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        byte b = this.a;
-        byte b2 = 9;
-        cof cofVar = this.b;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) obj;
-                cofVar.M0.setClickable(!bool.booleanValue());
-                cofVar.N0.setClickable(!bool.booleanValue());
-                if (bool.booleanValue()) {
-                    cofVar.n0 = 1;
-                    cofVar.A0.setPosition(1);
-                    cofVar.A0.post(new kmf(cofVar, b2));
-                    break;
-                }
-                break;
-            case 1:
-                cofVar.t0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
-                t4f[] t4fVarArr = cofVar.C0;
-                t4f t4fVar = t4fVarArr[1];
-                if (t4fVar != null) {
-                    cof.r1(t4fVar, true);
-                    t4fVarArr[1].B0(0);
-                    t4fVarArr[1].post(new kmf(cofVar, b2));
-                    break;
-                }
-                break;
-            case 2:
-                float floatValue = ((Float) obj).floatValue();
-                if (cofVar.L0 != floatValue) {
-                    cofVar.L0 = floatValue;
-                    float v = mq1.v(floatValue, 0.6f, 1.0f, 0.0f);
-                    int i = 0;
-                    while (true) {
-                        int childCount = cofVar.K0.getChildCount();
-                        oje ojeVar = cofVar.K0;
-                        if (i >= childCount) {
-                            ojeVar.setImportantForAccessibility(floatValue != 0.0f ? 4 : 0);
-                            cofVar.K0.requestLayout();
-                            break;
-                        } else {
-                            View childAt = ojeVar.getChildAt(i);
-                            childAt.setAlpha(v);
-                            childAt.setPivotY(0.0f);
-                            childAt.setScaleY(1.0f - floatValue);
-                            i++;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                cofVar.P0((String) obj);
-                break;
-            default:
-                qzc qzcVar = (qzc) obj;
-                if (!cofVar.isFinished) {
-                    if (qzcVar != null) {
-                        cofVar.presentFragment(new nrf(qzcVar));
-                        break;
-                    } else {
-                        nm.h3(new kmf(cofVar, (byte) 18));
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
+    public final void onBroadcastStateChanged(boolean z, boolean z2) {
+        this.a.lambda$createGroupInstance$77(z, z2);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnRemoteMediaStateUpdatedListener
+    public final void onMediaStateUpdated(int i, int i2) {
+        this.a.lambda$initiateActualEncryptedCall$84(i, i2);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnSignalBarsUpdatedListener
+    public final void onSignalBarsUpdated(int i) {
+        this.a.onSignalBarCountChanged(i);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnSignalingDataListener
+    public final void onSignalingData(byte[] bArr) {
+        this.a.onSignalingData(bArr);
+    }
+
+    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
+    public final void onStateUpdated(int i, boolean z) {
+        this.a.onConnectionStateChanged(i, z);
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.a.lambda$initiateActualEncryptedCall$82(iArr, fArr, zArr);
     }
 }

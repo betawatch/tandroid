@@ -1,12 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class um3 extends yxb {
-    public final byte a;
+import java.util.ArrayList;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public um3(int i) {
-        this.a = i;
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public interface um3 {
+    boolean K();
+
+    boolean t(an3 an3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, xxe xxeVar);
+
+    boolean w(an3 an3Var);
 }

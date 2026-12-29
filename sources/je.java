@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class je extends yhe {
+public final class je extends wke {
     public final /* synthetic */ byte d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -35,24 +35,24 @@ public final class je extends yhe {
         }
     }
 
-    @Override // yhe, android.widget.TextView
+    @Override // wke, android.widget.TextView
     public final void setTextColor(int i) {
         switch (this.d) {
             case 0:
                 super.setTextColor(i);
-                setBackground(aje.H0(nm.M(20.0f), i));
+                setBackground(yle.H0(nm.M(20.0f), i));
                 break;
             case 1:
                 super.setTextColor(i);
-                setBackground(aje.H0(nm.M(20.0f), i));
+                setBackground(yle.H0(nm.M(20.0f), i));
                 break;
             case 2:
                 super.setTextColor(i);
-                setBackground(aje.H0(nm.M(20.0f), i));
+                setBackground(yle.H0(nm.M(20.0f), i));
                 break;
             default:
                 super.setTextColor(i);
-                setBackgroundDrawable(aje.H0(nm.M(20.0f), i));
+                setBackgroundDrawable(yle.H0(nm.M(20.0f), i));
                 break;
         }
     }

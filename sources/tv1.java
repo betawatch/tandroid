@@ -3,7 +3,7 @@
 import android.util.SparseIntArray;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tv1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -16,8 +16,8 @@ public final /* synthetic */ class tv1 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        jr5 jr5Var;
-        jr5 jr5Var2;
+        lr5 lr5Var;
+        lr5 lr5Var2;
         byte b = this.a;
         wv1 wv1Var = this.b;
         switch (b) {
@@ -29,17 +29,17 @@ public final /* synthetic */ class tv1 implements Runnable {
                     wv1Var.n();
                     wv1Var.o();
                 }
-                x97 x97Var = (x97) yv1Var.getThemedDrawable("drawableMsgOut");
-                wv1Var.o = x97Var;
-                jr5Var = ((e) yv1Var).parentLayout;
-                x97Var.J = jr5Var.getMessageDrawableOutStart();
-                x97 x97Var2 = (x97) yv1Var.getThemedDrawable("drawableMsgOutMedia");
-                wv1Var.p = x97Var2;
-                jr5Var2 = ((e) yv1Var).parentLayout;
-                x97Var2.J = jr5Var2.getMessageDrawableOutMediaStart();
+                db7 db7Var = (db7) yv1Var.getThemedDrawable("drawableMsgOut");
+                wv1Var.o = db7Var;
+                lr5Var = ((e) yv1Var).parentLayout;
+                db7Var.J = lr5Var.getMessageDrawableOutStart();
+                db7 db7Var2 = (db7) yv1Var.getThemedDrawable("drawableMsgOutMedia");
+                wv1Var.p = db7Var2;
+                lr5Var2 = ((e) yv1Var).parentLayout;
+                db7Var2.J = lr5Var2.getMessageDrawableOutMediaStart();
                 wv1Var.o.K = 0.0f;
                 wv1Var.p.K = 0.0f;
-                yv1Var.vd();
+                yv1Var.xd();
                 wv1Var.v(0.0f);
                 break;
             default:

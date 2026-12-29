@@ -1,67 +1,475 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class a67 {
-    public final Object a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ProfileActivity;
 
-    public a67(Object obj, int i, int i2, long j, int i3) {
-        this.a = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class a67 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ a67(kk9 kk9Var, boolean z, boolean z2, Bitmap[] bitmapArr, CountDownLatch countDownLatch) {
+        this.a = (byte) 3;
+        this.d = kk9Var;
+        this.b = z;
+        this.c = z2;
+        this.e = bitmapArr;
+        this.f = countDownLatch;
     }
 
-    public final a67 a(Object obj) {
-        if (this.a.equals(obj)) {
-            return this;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ubf ubfVar;
+        boolean z;
+        byte b = this.a;
+        byte b2 = 4;
+        boolean z2 = this.c;
+        boolean z3 = this.b;
+        final byte b3 = 1;
+        Object obj = this.f;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                j47 j47Var = (j47) obj;
+                l57 l57Var = ((d67) ((i64) obj3).e).j;
+                l57Var.t();
+                sq8 sq8Var = l57Var.t;
+                wvh.b(sq8Var, (k47) obj2);
+                int h = sq8Var.h();
+                if (z3) {
+                    if (h == 1) {
+                        if (sq8Var.m0(2)) {
+                            sq8Var.a();
+                        }
+                    } else if (h == 4 && sq8Var.m0(4)) {
+                        sq8Var.E();
+                    }
+                }
+                if (z2 && sq8Var.m0(1)) {
+                    sq8Var.i();
+                }
+                cq8 cq8Var = new cq8();
+                cq8Var.a.g(31, 2);
+                cq8Var.a(1, z2);
+                cq8Var.b();
+                l57Var.n(j47Var);
+                break;
+            case 1:
+                rw5 rw5Var = (rw5) obj;
+                ((a88) obj3).l((ub8) obj2, z3, z2);
+                if (rw5Var != null) {
+                    rw5Var.run();
+                    break;
+                }
+                break;
+            case 2:
+                RectF rectF = ProfileActivity.o7;
+                ((ProfileActivity) obj3).b3((k2d) obj2, (String) obj, z3, z2);
+                break;
+            case 3:
+                Bitmap[] bitmapArr = (Bitmap[]) obj2;
+                CountDownLatch countDownLatch = (CountDownLatch) obj;
+                a88 a88Var = ((kk9) obj3).H.c;
+                owa owaVar = a88Var.g;
+                ey3 h2 = a88Var.h(new RectF(0.0f, 0.0f, owaVar.a, owaVar.b), false, z3, z2);
+                if (h2 != null) {
+                    bitmapArr[0] = (Bitmap) h2.b;
+                }
+                countDownLatch.countDown();
+                break;
+            case 4:
+                final qba qbaVar = (qba) obj3;
+                final String str = (String) obj2;
+                String[] strArr = (String[]) obj;
+                final LinkedHashSet linkedHashSet = new LinkedHashSet();
+                final LinkedHashSet linkedHashSet2 = new LinkedHashSet();
+                final HashMap hashMap = zz6.e0(qbaVar.c0).r;
+                final ArrayList arrayList = new ArrayList();
+                final ArrayList arrayList2 = new ArrayList();
+                boolean d = oz3.d(str);
+                final ArrayList arrayList3 = new ArrayList();
+                HashMap hashMap2 = new HashMap();
+                final ArrayList arrayList4 = new ArrayList();
+                final boolean z4 = this.b;
+                final boolean z5 = this.c;
+                ubf ubfVar2 = new ubf() { // from class: x9a
+                    @Override // ubf
+                    public final void a(Object obj4) {
+                        final qba qbaVar2 = qba.this;
+                        final String str2 = str;
+                        final boolean z6 = z4;
+                        final ArrayList arrayList5 = arrayList;
+                        final HashMap hashMap3 = hashMap;
+                        final ArrayList arrayList6 = arrayList2;
+                        final LinkedHashSet linkedHashSet3 = linkedHashSet;
+                        final LinkedHashSet linkedHashSet4 = linkedHashSet2;
+                        final ArrayList arrayList7 = arrayList4;
+                        final ArrayList arrayList8 = arrayList3;
+                        final boolean z7 = z5;
+                        nm.h3(new Runnable() { // from class: baa
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                qba qbaVar3 = qba.this;
+                                t9a t9aVar = qbaVar3.N1;
+                                if (t9aVar != null) {
+                                    nm.r(t9aVar);
+                                    qbaVar3.N1 = null;
+                                }
+                                String str3 = qbaVar3.E1;
+                                String str4 = str2;
+                                if (str4 != str3) {
+                                    return;
+                                }
+                                qbaVar3.D1 = true;
+                                qbaVar3.y(true, z6);
+                                iaa iaaVar = qbaVar3.j0;
+                                if (iaaVar != null) {
+                                    iaaVar.d(true);
+                                }
+                                ArrayList arrayList9 = qbaVar3.F1;
+                                if (arrayList9 == null) {
+                                    qbaVar3.F1 = new ArrayList();
+                                } else {
+                                    arrayList9.clear();
+                                }
+                                ArrayList arrayList10 = qbaVar3.I1;
+                                if (arrayList10 == null) {
+                                    qbaVar3.I1 = new ArrayList();
+                                } else {
+                                    arrayList10.clear();
+                                }
+                                ArrayList arrayList11 = qbaVar3.H1;
+                                if (arrayList11 == null) {
+                                    qbaVar3.H1 = new ArrayList();
+                                } else {
+                                    arrayList11.clear();
+                                }
+                                ArrayList arrayList12 = qbaVar3.G1;
+                                if (arrayList12 == null) {
+                                    qbaVar3.G1 = new ArrayList();
+                                } else {
+                                    arrayList12.clear();
+                                }
+                                int i = 0;
+                                qbaVar3.m0.B0(0);
+                                int i2 = qbaVar3.d0;
+                                if (i2 == 1 || i2 == 14 || i2 == 11 || i2 == 2) {
+                                    ArrayList arrayList13 = arrayList5;
+                                    if (arrayList13.isEmpty()) {
+                                        lsb lsbVar = (lsb) hashMap3.get(str4);
+                                        if (lsbVar != null) {
+                                            qbaVar3.F1.add(af9.b(lsbVar));
+                                        }
+                                    } else {
+                                        qbaVar3.F1.addAll(arrayList13);
+                                    }
+                                    ArrayList arrayList14 = arrayList6;
+                                    if (!arrayList14.isEmpty()) {
+                                        qbaVar3.G1.addAll(arrayList14);
+                                    }
+                                }
+                                Iterator it = linkedHashSet3.iterator();
+                                while (it.hasNext()) {
+                                    Long l = (Long) it.next();
+                                    l.getClass();
+                                    ArrayList arrayList15 = qbaVar3.F1;
+                                    af9 af9Var = new af9();
+                                    long longValue = l.longValue();
+                                    af9Var.g = longValue;
+                                    af9Var.h = longValue;
+                                    arrayList15.add(af9Var);
+                                }
+                                Iterator it2 = linkedHashSet4.iterator();
+                                while (it2.hasNext()) {
+                                    qbaVar3.F1.add(af9.c((String) it2.next()));
+                                }
+                                qbaVar3.I1.addAll(arrayList7);
+                                ArrayList arrayList16 = arrayList8;
+                                int size = arrayList16.size();
+                                while (i < size) {
+                                    Object obj5 = arrayList16.get(i);
+                                    i++;
+                                    qbaVar3.H1.addAll((ArrayList) obj5);
+                                }
+                                qbaVar3.u0.E(!z7);
+                            }
+                        });
+                    }
+                };
+                int i = qbaVar.d0;
+                if (i == 13) {
+                    final byte b4 = 0;
+                    Utilities.v(0, new ubf() { // from class: y9a
+                        @Override // ubf
+                        public final void a(Object obj4) {
+                            switch (b4) {
+                                case 0:
+                                    zz6.e0(qbaVar.c0).Y(qba.f2, str, false, new hv9((Object) linkedHashSet2, obj4, (byte) 6), false, false, false, false, 0);
+                                    break;
+                                default:
+                                    qba qbaVar2 = qbaVar;
+                                    String str2 = str;
+                                    zz6 e0 = zz6.e0(qbaVar2.c0);
+                                    aaa aaaVar = new aaa(linkedHashSet2, (Runnable) obj4, (byte) 0);
+                                    if (str2 != null) {
+                                        Utilities.g.b(new me5(str2, (Serializable) e0.u0(5), (Serializable) e0.w0[1], (Object) aaaVar, (byte) 29));
+                                        break;
+                                    } else {
+                                        aaaVar.a(new ArrayList());
+                                        break;
+                                    }
+                            }
+                        }
+                    }, ubfVar2);
+                    break;
+                } else if (i == 14) {
+                    if (d) {
+                        final byte b5 = 0;
+                        ubfVar = new ubf() { // from class: z9a
+                            @Override // ubf
+                            public final void a(Object obj4) {
+                                switch (b5) {
+                                    case 0:
+                                        String str2 = str;
+                                        Runnable runnable = (Runnable) obj4;
+                                        wcd G0 = mk7.w1(qbaVar.c0).G0();
+                                        if (G0 != null) {
+                                            for (int i2 = 0; i2 < G0.effects.size(); i2++) {
+                                                try {
+                                                    ksb ksbVar = G0.effects.get(i2);
+                                                    if (str2.contains(ksbVar.emoticon)) {
+                                                        (ksbVar.effect_animation_id == 0 ? arrayList2 : arrayList).add(af9.d(ksbVar));
+                                                    }
+                                                } catch (Exception unused) {
+                                                }
+                                            }
+                                        }
+                                        runnable.run();
+                                        break;
+                                    default:
+                                        qba qbaVar2 = qbaVar;
+                                        zz6.e0(qbaVar2.c0).Y(qba.f2, str, false, new yu((Object) qbaVar2, (Object) arrayList2, (Object) arrayList, obj4, (byte) 19), false, false, false, false, 0);
+                                        break;
+                                }
+                            }
+                        };
+                    } else {
+                        final byte b6 = 1;
+                        ubfVar = new ubf() { // from class: z9a
+                            @Override // ubf
+                            public final void a(Object obj4) {
+                                switch (b6) {
+                                    case 0:
+                                        String str2 = str;
+                                        Runnable runnable = (Runnable) obj4;
+                                        wcd G0 = mk7.w1(qbaVar.c0).G0();
+                                        if (G0 != null) {
+                                            for (int i2 = 0; i2 < G0.effects.size(); i2++) {
+                                                try {
+                                                    ksb ksbVar = G0.effects.get(i2);
+                                                    if (str2.contains(ksbVar.emoticon)) {
+                                                        (ksbVar.effect_animation_id == 0 ? arrayList2 : arrayList).add(af9.d(ksbVar));
+                                                    }
+                                                } catch (Exception unused) {
+                                                }
+                                            }
+                                        }
+                                        runnable.run();
+                                        break;
+                                    default:
+                                        qba qbaVar2 = qbaVar;
+                                        zz6.e0(qbaVar2.c0).Y(qba.f2, str, false, new yu((Object) qbaVar2, (Object) arrayList2, (Object) arrayList, obj4, (byte) 19), false, false, false, false, 0);
+                                        break;
+                                }
+                            }
+                        };
+                    }
+                    Utilities.v(0, ubfVar, ubfVar2);
+                    break;
+                } else {
+                    Utilities.v(0, new n62(d, str, linkedHashSet, b2), new ubf() { // from class: y9a
+                        @Override // ubf
+                        public final void a(Object obj4) {
+                            switch (b3) {
+                                case 0:
+                                    zz6.e0(qbaVar.c0).Y(qba.f2, str, false, new hv9((Object) linkedHashSet, obj4, (byte) 6), false, false, false, false, 0);
+                                    break;
+                                default:
+                                    qba qbaVar2 = qbaVar;
+                                    String str2 = str;
+                                    zz6 e0 = zz6.e0(qbaVar2.c0);
+                                    aaa aaaVar = new aaa(linkedHashSet, (Runnable) obj4, (byte) 0);
+                                    if (str2 != null) {
+                                        Utilities.g.b(new me5(str2, (Serializable) e0.u0(5), (Serializable) e0.w0[1], (Object) aaaVar, (byte) 29));
+                                        break;
+                                    } else {
+                                        aaaVar.a(new ArrayList());
+                                        break;
+                                    }
+                            }
+                        }
+                    }, new bw0((Object) qbaVar, (Object) strArr, (Object) str, (Object) linkedHashSet, (byte) 20), new d09(qbaVar, d, linkedHashSet, str, hashMap, arrayList), new bw0((Object) qbaVar, str, (Object) arrayList3, (Object) hashMap2, (byte) 21), new wy6((Object) qbaVar, (Object) str, (Object) arrayList4, (byte) 10), ubfVar2);
+                    break;
+                }
+            case 5:
+                xfb xfbVar = (xfb) obj3;
+                fde fdeVar = (fde) obj2;
+                TLObject tLObject = (TLObject) obj;
+                int i2 = xfbVar.a;
+                SharedPreferences sharedPreferences = xfbVar.l;
+                if (z3) {
+                    xfbVar.r = false;
+                } else {
+                    xfbVar.q = false;
+                }
+                ug4.b("StoriesController loaded stories from server state=" + fdeVar.state + " more=" + fdeVar.next + "  " + tLObject);
+                if (tLObject instanceof jkd) {
+                    jkd jkdVar = (jkd) tLObject;
+                    cn7.c0(i2).s1(jkdVar.users, null, true, true);
+                    int i3 = jkdVar.count;
+                    if (z3) {
+                        xfbVar.v = i3;
+                        xfbVar.z = jkdVar.has_more;
+                        xfbVar.y = jkdVar.state;
+                        sharedPreferences.edit().putString("last_stories_state_hidden", xfbVar.y).putBoolean("last_stories_has_more_hidden", xfbVar.z).putInt("total_stores_hidden", xfbVar.v).apply();
+                    } else {
+                        xfbVar.u = i3;
+                        xfbVar.p = jkdVar.has_more;
+                        xfbVar.o = jkdVar.state;
+                        sharedPreferences.edit().putString("last_stories_state", xfbVar.o).putBoolean("last_stories_has_more", xfbVar.p).putInt("total_stores", xfbVar.u).apply();
+                    }
+                    xfbVar.a0(jkdVar, z3, false, z2);
+                    break;
+                } else if (tLObject instanceof kkd) {
+                    if (z3) {
+                        xfbVar.z = sharedPreferences.getBoolean("last_stories_has_more_hidden", false);
+                        xfbVar.y = ((kkd) tLObject).state;
+                        sharedPreferences.edit().putString("last_stories_state_hidden", xfbVar.y).apply();
+                        z = xfbVar.z;
+                    } else {
+                        xfbVar.p = sharedPreferences.getBoolean("last_stories_has_more", false);
+                        xfbVar.o = ((kkd) tLObject).state;
+                        sharedPreferences.edit().putString("last_stories_state", xfbVar.o).apply();
+                        z = xfbVar.p;
+                    }
+                    if (z) {
+                        ex7.f(i2).k(ex7.E5, new Object[0]);
+                        break;
+                    }
+                }
+                break;
+            default:
+                igb igbVar = (igb) obj3;
+                ArrayList arrayList5 = (ArrayList) obj2;
+                sd sdVar = (sd) obj;
+                int i4 = igbVar.a;
+                cn7 cn7Var = igbVar.b;
+                SQLiteDatabase sQLiteDatabase = cn7Var.b;
+                for (int i5 = 0; i5 < arrayList5.size(); i5++) {
+                    flc flcVar = (flc) arrayList5.get(i5);
+                    long n = gj3.n(flcVar.peer);
+                    try {
+                        ArrayList<TL_stories.StoryItem> arrayList6 = flcVar.stories;
+                        for (int i6 = 0; i6 < arrayList6.size(); i6++) {
+                            if (arrayList6.get(i6) instanceof TL_stories.TL_storyItemSkipped) {
+                                TL_stories.StoryItem e = igbVar.e(arrayList6.get(i6).id, n);
+                                if (e instanceof TL_stories.TL_storyItem) {
+                                    arrayList6.set(i6, e);
+                                }
+                            }
+                        }
+                    } catch (Exception e2) {
+                        ug4.g(e2, true);
+                    }
+                }
+                if (!z3) {
+                    try {
+                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT DISTINCT dialog_id FROM stories", new Object[0]);
+                        ArrayList arrayList7 = new ArrayList();
+                        while (queryFinalized.next()) {
+                            long longValue = queryFinalized.longValue(0);
+                            if (longValue > 0) {
+                                k2d b22 = mk7.w1(i4).b2(Long.valueOf(longValue));
+                                if (b22 == null) {
+                                    b22 = cn7.c0(i4).k0(longValue);
+                                }
+                                if (b22 == null || (b22.stories_hidden == z2 && !arrayList7.contains(Long.valueOf(longValue)))) {
+                                    arrayList7.add(Long.valueOf(longValue));
+                                }
+                            } else {
+                                long j = -longValue;
+                                bxb O0 = mk7.w1(i4).O0(Long.valueOf(j));
+                                if (O0 == null) {
+                                    O0 = cn7.c0(i4).R(j);
+                                }
+                                if (O0 == null || (O0.stories_hidden == z2 && !arrayList7.contains(Long.valueOf(longValue)))) {
+                                    arrayList7.add(Long.valueOf(longValue));
+                                }
+                            }
+                        }
+                        if (z21.a) {
+                            ug4.b("StoriesStorage delete dialogs " + TextUtils.join(",", arrayList7));
+                        }
+                        Locale locale = Locale.US;
+                        sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id IN(" + TextUtils.join(",", arrayList7) + ")").stepThis().dispose();
+                    } catch (Throwable th) {
+                        cn7Var.p(th, true);
+                    }
+                }
+                for (int i7 = 0; i7 < arrayList5.size(); i7++) {
+                    flc flcVar2 = (flc) arrayList5.get(i7);
+                    igbVar.g(gj3.n(flcVar2.peer), flcVar2);
+                }
+                nm.h3(sdVar);
+                break;
         }
-        return new a67(obj, this.b, this.c, this.d, this.e);
     }
 
-    public final boolean b(a67 a67Var) {
-        if (a67Var == null) {
-            return false;
-        }
-        if (this == a67Var) {
-            return true;
-        }
-        return this.a.equals(a67Var.a) && this.b == a67Var.b && this.c == a67Var.c && this.d == a67Var.d;
+    public /* synthetic */ a67(xfb xfbVar, boolean z, fde fdeVar, TLObject tLObject, boolean z2) {
+        this.a = (byte) 5;
+        this.d = xfbVar;
+        this.b = z;
+        this.e = fdeVar;
+        this.f = tLObject;
+        this.c = z2;
     }
 
-    public final boolean c() {
-        return this.b != -1;
+    public /* synthetic */ a67(Object obj, Object obj2, boolean z, boolean z2, Object obj3, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+        this.b = z;
+        this.c = z2;
+        this.f = obj3;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof a67)) {
-            return false;
-        }
-        a67 a67Var = (a67) obj;
-        return b(a67Var) && this.e == a67Var.e;
-    }
-
-    public final int hashCode() {
-        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
-    }
-
-    public a67(long j, Object obj) {
-        this(obj, -1, -1, j, -1);
-    }
-
-    public a67(Object obj, long j, int i) {
-        this(obj, -1, -1, j, i);
-    }
-
-    public a67(Object obj) {
-        this(-1L, obj);
+    public /* synthetic */ a67(ProfileActivity profileActivity, k2d k2dVar, String str, boolean z, boolean z2) {
+        this.a = (byte) 2;
+        this.d = profileActivity;
+        this.e = k2dVar;
+        this.f = str;
+        this.b = z;
+        this.c = z2;
     }
 }

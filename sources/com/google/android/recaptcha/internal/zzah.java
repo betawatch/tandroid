@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzah extends dob implements kx4 {
+final class zzah extends lqb implements lx4 {
     Object zza;
     Object zzb;
     Object zzc;
@@ -15,21 +15,21 @@ final class zzah extends dob implements kx4 {
     final /* synthetic */ zzhk zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzah(zzxn zzxnVar, zzaj zzajVar, zzhk zzhkVar, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzah(zzxn zzxnVar, zzaj zzajVar, zzhk zzhkVar, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zze = zzxnVar;
         this.zzf = zzajVar;
         this.zzg = zzhkVar;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        return new zzah(this.zze, this.zzf, this.zzg, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzah(this.zze, this.zzf, this.zzg, wy2Var);
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzah) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzah) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
@@ -46,16 +46,16 @@ final class zzah extends dob implements kx4 {
         Iterator it2;
         zzhk zzhkVar;
         int i = this.zzd;
-        qz2 qz2Var = qz2.a;
+        sz2 sz2Var = sz2.a;
         if (i == 0) {
-            gwh.b(obj);
+            wzh.b(obj);
             zzxn zzxnVar = this.zze;
             if (!zzxnVar.zzU()) {
-                return new jm9(new im9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new co9(new bo9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzk = zzxnVar.zzk();
             if (zzk.zzi().zzn()) {
-                return new jm9(new im9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new co9(new bo9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzaj zzajVar = this.zzf;
             zzajVar.zzb = zzk.zzi();
@@ -66,23 +66,23 @@ final class zzah extends dob implements kx4 {
                 zzhkVar = (zzhk) this.zzc;
                 it2 = (Iterator) this.zzb;
                 zzxpVar = (zzxp) this.zza;
-                gwh.b(obj);
+                wzh.b(obj);
                 this.zza = zzxpVar;
                 this.zzb = it2;
                 this.zzc = null;
                 this.zzd = 2;
-                if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != qz2Var) {
+                if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != sz2Var) {
                     it = it2;
                     zzk = zzxpVar;
                 }
-                return qz2Var;
+                return sz2Var;
             }
             it = (Iterator) this.zzb;
             zzk = (zzxp) this.zza;
-            gwh.b(obj);
+            wzh.b(obj);
         }
         if (!it.hasNext()) {
-            return new jm9(j4f.a);
+            return new co9(a8f.a);
         }
         zzar zzarVar = (zzar) it.next();
         zzhk zzhkVar2 = this.zzg;
@@ -91,7 +91,7 @@ final class zzah extends dob implements kx4 {
         this.zzc = zzhkVar2;
         this.zzd = 1;
         obj = zzarVar.zzd(zzk, this);
-        if (obj != qz2Var) {
+        if (obj != sz2Var) {
             zzxp zzxpVar2 = zzk;
             it2 = it;
             zzhkVar = zzhkVar2;
@@ -100,9 +100,9 @@ final class zzah extends dob implements kx4 {
             this.zzb = it2;
             this.zzc = null;
             this.zzd = 2;
-            if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != qz2Var) {
+            if (zzhj.zzb(zzhkVar, (zzhf) obj, this) != sz2Var) {
             }
         }
-        return qz2Var;
+        return sz2Var;
     }
 }

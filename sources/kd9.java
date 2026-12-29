@@ -1,46 +1,38 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kd9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ e c;
+public final class kd9 extends cg0 {
+    public final /* synthetic */ boolean K;
+    public final /* synthetic */ ld9 L;
 
-    public /* synthetic */ kd9(long j, e eVar) {
-        this.b = j;
-        this.c = eVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public kd9(ld9 ld9Var, Context context, int i) {
+        super(context);
+        this.L = ld9Var;
+        this.K = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(z9b.m0(eVar.getMessagesController().O0(Long.valueOf(-j)), true));
-                break;
-            default:
-                Bundle bundle = new Bundle();
-                if (j >= 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
-                }
-                bundle.putBoolean("my_profile", true);
-                bundle.putBoolean("open_gifts", true);
-                eVar.presentFragment(new ProfileActivity(bundle, null));
-                break;
+    @Override // cg0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        ld9 ld9Var = this.L;
+        r92 r92Var = ld9Var.I;
+        gd7 gd7Var = ld9.L;
+        if (!this.K) {
+            super.onDraw(canvas);
+        } else {
+            r92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            mgb.h(ld9Var.H, canvas, getImageReceiver(), r92Var);
         }
     }
 
-    public /* synthetic */ kd9(e eVar, long j) {
-        this.c = eVar;
-        this.b = j;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.L.I.a(this, motionEvent);
     }
 }

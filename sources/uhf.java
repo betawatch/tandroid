@@ -1,33 +1,72 @@
 // default package
 
-import android.app.Activity;
-import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uhf implements re {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ Intent c;
-
-    public /* synthetic */ uhf(Activity activity, Intent intent, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = intent;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class uhf {
+    public static void a(WindowInsets windowInsets, View view) {
+        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback);
+        if (onApplyWindowInsetsListener != null) {
+            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
+        }
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        Intent intent = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                activity.startActivity(intent);
-                break;
-            default:
-                activity.startActivity(intent);
-                break;
+    public static b4g b(View view, b4g b4gVar, Rect rect) {
+        WindowInsets g = b4gVar.g();
+        if (g != null) {
+            return b4g.h(view, view.computeSystemWindowInsets(g, rect));
         }
+        rect.setEmpty();
+        return b4gVar;
+    }
+
+    public static ColorStateList c(View view) {
+        return view.getBackgroundTintList();
+    }
+
+    public static PorterDuff.Mode d(View view) {
+        return view.getBackgroundTintMode();
+    }
+
+    public static float e(View view) {
+        return view.getElevation();
+    }
+
+    public static void f(View view, ColorStateList colorStateList) {
+        view.setBackgroundTintList(colorStateList);
+    }
+
+    public static void g(View view, PorterDuff.Mode mode) {
+        view.setBackgroundTintMode(mode);
+    }
+
+    public static void h(View view, float f) {
+        view.setElevation(f);
+    }
+
+    public static void i(View view, t18 t18Var) {
+        thf thfVar = t18Var != null ? new thf(view, t18Var) : null;
+        if (Build.VERSION.SDK_INT < 30) {
+            view.setTag(R.id.tag_on_apply_window_listener, thfVar);
+        }
+        if (view.getTag(R.id.tag_compat_insets_dispatch) != null) {
+            return;
+        }
+        if (thfVar != null) {
+            view.setOnApplyWindowInsetsListener(thfVar);
+        } else {
+            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback));
+        }
+    }
+
+    public static void j(View view) {
+        view.stopNestedScroll();
     }
 }

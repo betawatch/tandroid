@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzd extends dob implements kx4 {
+final class zzd extends lqb implements lx4 {
     int zza;
     final /* synthetic */ zzg zzb;
     final /* synthetic */ long zzc;
@@ -10,23 +10,23 @@ final class zzd extends dob implements kx4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzd(zzg zzgVar, long j, zzxn zzxnVar, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzd(zzg zzgVar, long j, zzxn zzxnVar, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzb = zzgVar;
         this.zzc = j;
         this.zzd = zzxnVar;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        zzd zzdVar = new zzd(this.zzb, this.zzc, this.zzd, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        zzd zzdVar = new zzd(this.zzb, this.zzc, this.zzd, wy2Var);
         zzdVar.zze = obj;
         return zzdVar;
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzd) create((zzgr) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzd) create((zzgr) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:23:0x003e, code lost:
@@ -43,8 +43,8 @@ final class zzd extends dob implements kx4 {
     */
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        j4f j4fVar = j4f.a;
-        qz2 qz2Var = qz2.a;
+        a8f a8fVar = a8f.a;
+        sz2 sz2Var = sz2.a;
         try {
         } catch (Exception e) {
             zzg zzgVar = this.zzb;
@@ -53,37 +53,37 @@ final class zzd extends dob implements kx4 {
             obj = zzgVar.zzf(e, this);
         }
         if (i == 0) {
-            gwh.b(obj);
+            wzh.b(obj);
             zzgr zzgrVar = (zzgr) this.zze;
             zzg zzgVar2 = this.zzb;
             if (zzgVar2.zzi()) {
-                return j4fVar;
+                return a8fVar;
             }
             long j = this.zzc;
             zzc zzcVar = new zzc(zzgrVar, zzgVar2, this.zzd, null);
             this.zza = 1;
-            obj = i0i.a(j, zzcVar, this);
+            obj = z3i.a(j, zzcVar, this);
         } else {
             if (i != 1) {
                 if (i != 2) {
                     zzcg zzcgVar = (zzcg) this.zze;
-                    gwh.b(obj);
+                    wzh.b(obj);
                     throw zzcgVar;
                 }
-                gwh.b(obj);
+                wzh.b(obj);
                 zzg zzgVar3 = this.zzb;
                 zzcg zzcgVar2 = (zzcg) obj;
                 this.zze = zzcgVar2;
                 this.zza = 3;
-                if (zzgVar3.zzc(zzcgVar2, this) != qz2Var) {
+                if (zzgVar3.zzc(zzcgVar2, this) != sz2Var) {
                     throw zzcgVar2;
                 }
-                return qz2Var;
+                return sz2Var;
             }
-            gwh.b(obj);
+            wzh.b(obj);
         }
-        gwh.b(((jm9) obj).a);
+        wzh.b(((co9) obj).a);
         this.zzb.zza = true;
-        return j4fVar;
+        return a8fVar;
     }
 }

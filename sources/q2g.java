@@ -1,50 +1,120 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import java.util.Locale;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class q2g extends d2g {
-    @Override // d2g
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            Bundle bundle = (Bundle) i2g.a(parcel);
-            i2g.b(parcel);
-            e(bundle);
-            return true;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public abstract class q2g {
+    public static final int[] a = {yle.la, yle.Pc, yle.Yd, yle.Rc, yle.Hd};
+    public static final int[] b = {yle.lb, yle.Qc, yle.dc, yle.Sc, yle.Nb};
+    public static final int[] c = {yle.ob, yle.pb, yle.qb};
+
+    public static String a(ule uleVar, boolean z) {
+        boolean a2 = uleVar != null ? uleVar.a() : yle.I.o();
+        int[] iArr = z ? b : a;
+        try {
+            int s = yle.s(a2 ? -16777216 : -1, b(uleVar, z));
+            int u0 = yle.u0(iArr[1], uleVar);
+            int u02 = yle.u0(iArr[2], uleVar);
+            int u03 = yle.u0(iArr[3], uleVar);
+            int u04 = yle.u0(iArr[4], uleVar);
+            int u05 = yle.u0(yle.xi, uleVar);
+            int u06 = yle.u0(yle.Bi, uleVar);
+            int s2 = yle.s(s, yle.q1(0.1f, u04));
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("bg_color", c(s, s));
+            jSONObject.put("text_color", c(u0, s));
+            jSONObject.put("hint_color", c(u02, s));
+            jSONObject.put("link_color", c(u03, s));
+            jSONObject.put("button_color", c(u05, s));
+            jSONObject.put("button_text_color", c(u06, u05));
+            jSONObject.put("secondary_bg_color", c(s2, s));
+            jSONObject.put("accent_text_color", c(u04, s));
+            jSONObject.put("subtitle_text_color", c(u02, s));
+            jSONObject.put("destructive_text_color", c(yle.u0(yle.j7, uleVar), s));
+            jSONObject.put("section_bg_color", c(s, s));
+            jSONObject.put("section_header_text_color", c(u04, s));
+            jSONObject.put("section_separator_color", c(yle.q1(0.12f, u0), s));
+            jSONObject.put("header_bg_color", c(s2, s));
+            jSONObject.put("bottom_bar_bg_color", c(s2, s));
+            JSONObject jSONObject2 = new JSONObject();
+            jSONObject2.put("text", c(u04, s));
+            JSONObject jSONObject3 = new JSONObject();
+            jSONObject3.put("colorScheme", a2 ? "dark" : "light");
+            jSONObject3.put("params", jSONObject);
+            jSONObject3.put("button", jSONObject2);
+            jSONObject3.put("text", f());
+            return jSONObject3.toString();
+        } catch (Exception e) {
+            ug4.g(e, true);
+            return h50.k(new StringBuilder("{\"colorScheme\":\""), a2 ? "dark" : "light", "\"}");
         }
-        if (i == 3) {
-            Parcelable.Creator creator2 = Bundle.CREATOR;
-            Bundle bundle2 = (Bundle) i2g.a(parcel);
-            i2g.b(parcel);
-            c(bundle2);
-            return true;
-        }
-        if (i == 4) {
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            Bundle bundle3 = (Bundle) i2g.a(parcel);
-            i2g.b(parcel);
-            d(bundle3);
-            return true;
-        }
-        if (i != 5) {
-            return false;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        Bundle bundle4 = (Bundle) i2g.a(parcel);
-        i2g.b(parcel);
-        b(bundle4);
-        return true;
     }
 
-    public abstract void b(Bundle bundle);
+    public static int b(ule uleVar, boolean z) {
+        int u0 = yle.u0(z ? b[0] : a[0], uleVar);
+        if (z) {
+            int[] iArr = c;
+            int i = iArr[0];
+            if ((uleVar != null ? uleVar.j(i) : yle.dm.get(i)) != 0) {
+                int red = Color.red(u0);
+                int green = Color.green(u0);
+                int blue = Color.blue(u0);
+                int i2 = 1;
+                for (int i3 : iArr) {
+                    int j = uleVar != null ? uleVar.j(i3) : yle.dm.get(i3);
+                    if (j != 0) {
+                        int red2 = Color.red(j) + red;
+                        int green2 = Color.green(j) + green;
+                        i2++;
+                        blue = Color.blue(j) + blue;
+                        green = green2;
+                        red = red2;
+                    }
+                }
+                return Color.argb(Color.alpha(u0), red / i2, green / i2, blue / i2);
+            }
+        }
+        return u0;
+    }
 
-    public abstract void c(Bundle bundle);
+    public static String c(int i, int i2) {
+        int s = yle.s(i2, i);
+        return String.format(Locale.US, "#%02x%02x%02x", Integer.valueOf(Color.red(s)), Integer.valueOf(Color.green(s)), Integer.valueOf(Color.blue(s)));
+    }
 
-    public abstract void d(Bundle bundle);
+    public static String d(boolean z) {
+        return h50.k(new StringBuilder("{\"colorScheme\":\""), z ? "dark" : "light", "\"}");
+    }
 
-    public abstract void e(Bundle bundle);
+    public static int e(ule uleVar, boolean z) {
+        int i = (uleVar == null ? !yle.I.o() : !uleVar.a()) ? 0 : 1;
+        for (int i2 : z ? b : a) {
+            i = (i * 31) + yle.u0(i2, uleVar);
+        }
+        if (z) {
+            for (int i3 : c) {
+                i = (i * 31) + (uleVar != null ? uleVar.j(i3) : yle.dm.get(i3));
+            }
+        }
+        int u0 = (((yle.u0(yle.j7, uleVar) + ((yle.u0(yle.Bi, uleVar) + ((yle.u0(yle.xi, uleVar) + (i * 31)) * 31)) * 31)) * 31) + apa.S0) * 31;
+        TextPaint textPaint = yle.i2;
+        return ew9.k0() + ((u0 + (textPaint != null ? Float.floatToIntBits(textPaint.getTextSize()) : 0)) * 31);
+    }
+
+    public static JSONObject f() {
+        JSONObject jSONObject = new JSONObject();
+        jSONObject.put("fontSize", apa.S0);
+        TextPaint textPaint = yle.i2;
+        if (textPaint != null && textPaint.getTextSize() > 0.0f) {
+            Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+            jSONObject.put("lineHeight", Math.round(Math.max(1.0f, Math.min(3.0f, ((fontMetrics.descent - fontMetrics.ascent) + fontMetrics.leading) / textPaint.getTextSize())) * 100.0f) / 100.0d);
+        }
+        jSONObject.put("padding", "8px " + Math.round(ew9.k0() / nm.p) + "px");
+        return jSONObject;
+    }
 }

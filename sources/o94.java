@@ -1,118 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.os.Looper;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Bundle;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class o94 {
-    public static final short E;
-    public static final boolean F;
-    public boolean A;
-    public final String B;
-    public boolean C;
-    public final boolean D;
-    public final Context a;
-    public final apb b;
-    public qnb c;
-    public qnb d;
-    public qnb e;
-    public qnb f;
-    public final x10 g;
-    public final g51 h;
-    public Looper i;
-    public final int j;
-    public final n10 k;
-    public final boolean l;
-    public final boolean m;
-    public final g7a n;
-    public final j3a o;
-    public final short p;
-    public final short q;
-    public final short r;
-    public final te3 s;
-    public final short t;
-    public final short u;
-    public int v;
-    public int w;
-    public int x;
-    public final int y;
-    public boolean z;
+public final class o94 extends Exception {
+    public static final String H;
+    public static final String I;
+    public static final String J;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public final int a;
+    public final long b;
+    public final Bundle c;
+    public final byte d;
+    public final String e;
+    public final int f;
+    public final et4 h;
+    public final int n;
+    public final h77 r;
+    public final boolean s;
 
     static {
-        E = t7f.S() ? (short) 30000 : (short) 10000;
-        F = true;
+        String str = lbf.a;
+        w = "0";
+        x = "1";
+        y = "2";
+        H = "3";
+        I = "4";
+        J = "5";
     }
 
-    public o94(Context context, qnb qnbVar, qnb qnbVar2) {
-        x10 x10Var = new x10(context, (byte) 4);
-        o60 o60Var = new o60((byte) 3);
-        x10 x10Var2 = new x10(context, (byte) 5);
-        g51 g51Var = new g51((byte) 6);
-        context.getClass();
-        this.a = context;
-        this.c = qnbVar;
-        this.d = qnbVar2;
-        this.e = x10Var;
-        this.f = o60Var;
-        this.g = x10Var2;
-        this.h = g51Var;
-        this.i = t7f.B();
-        this.k = n10.i;
-        this.l = true;
-        this.m = true;
-        this.n = g7a.f;
-        this.p = (short) 5000;
-        this.q = (short) 15000;
-        this.r = (short) 3000;
-        this.o = j3a.b;
-        this.s = new te3(t7f.X(20L), t7f.X(500L));
-        this.b = apb.a;
-        this.t = (short) 500;
-        this.u = (short) 2000;
-        this.v = 600000;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        boolean z = F;
-        this.w = z ? E : (short) 2147483647;
-        this.x = z ? 60000 : i;
-        this.y = 600000;
-        this.z = true;
-        this.B = "";
-        this.j = -1000;
-        new kl2();
-        this.C = true;
-        this.D = true;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public o94(int i, Throwable th, int i2, String str, int i3, et4 et4Var, int i4, h77 h77Var, boolean z) {
+        this(r0, th, i2, i, r5, r6, r7, i4, h77Var, SystemClock.elapsedRealtime(), z);
+        String str2;
+        int i5;
+        et4 et4Var2;
+        String str3;
+        String str4;
+        if (i == 0) {
+            str2 = str;
+            i5 = i3;
+            et4Var2 = et4Var;
+            str3 = "Source error";
+        } else if (i != 1) {
+            str3 = i != 3 ? "Unexpected runtime error" : "Remote error";
+            str2 = str;
+            i5 = i3;
+            et4Var2 = et4Var;
+        } else {
+            StringBuilder sb = new StringBuilder();
+            str2 = str;
+            sb.append(str2);
+            sb.append(" error, index=");
+            i5 = i3;
+            sb.append(i5);
+            sb.append(", format=");
+            et4Var2 = et4Var;
+            sb.append(et4Var2);
+            sb.append(", format_supported=");
+            String str5 = lbf.a;
+            if (i4 == 0) {
+                str4 = "NO";
+            } else if (i4 == 1) {
+                str4 = "NO_UNSUPPORTED_SUBTYPE";
+            } else if (i4 == 2) {
+                str4 = "NO_UNSUPPORTED_DRM";
+            } else if (i4 == 3) {
+                str4 = "NO_EXCEEDS_CAPABILITIES";
+            } else {
+                if (i4 != 4) {
+                    rfe.a();
+                    throw null;
+                }
+                str4 = "YES";
+            }
+            sb.append(str4);
+            str3 = sb.toString();
+        }
     }
 
-    public final ea4 a() {
-        evh.q(!this.A);
-        this.A = true;
-        return new ea4(this);
+    public final o94 a(h77 h77Var) {
+        String message = getMessage();
+        String str = lbf.a;
+        return new o94(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, h77Var, this.b, this.s);
     }
 
-    public final void b() {
-        evh.q(!this.A);
-        this.C = false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public o94(String str, Throwable th, int i, int i2, String str2, int i3, et4 et4Var, int i4, h77 h77Var, long j, boolean z) {
+        super(str, th);
+        Bundle bundle = Bundle.EMPTY;
+        Bundle bundle2 = Bundle.EMPTY;
+        this.a = i;
+        this.c = bundle2;
+        this.b = j;
+        wyh.f(!z || i2 == 1);
+        wyh.f(th != null || i2 == 3);
+        this.d = i2;
+        this.e = str2;
+        this.f = i3;
+        this.h = et4Var;
+        this.n = i4;
+        this.r = h77Var;
+        this.s = z;
     }
 
-    public final void c(ve3 ve3Var) {
-        evh.q(!this.A);
-        ve3Var.getClass();
-        this.f = new ye3(ve3Var, (byte) 1);
-    }
-
-    public final void d(gg3 gg3Var) {
-        evh.q(!this.A);
-        gg3Var.getClass();
-        this.e = new ye3(gg3Var, (byte) 3);
-    }
-
-    public o94(Context context, xi9 xi9Var) {
-        this(context, new ye3(xi9Var, (byte) 5), new x10(context, (byte) 1));
-    }
-
-    public o94(Context context) {
-        this(context, new x10(context, (byte) 2), new x10(context, (byte) 3));
+    public o94(int i, Exception exc, int i2) {
+        this(i, exc, i2, null, -1, null, 4, null, false);
     }
 }

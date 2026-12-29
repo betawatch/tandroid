@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.function.Predicate;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rf implements Predicate {
     public final /* synthetic */ byte a;
@@ -39,20 +39,20 @@ public final /* synthetic */ class rf implements Predicate {
         switch (b) {
             case 0:
                 TLObject tLObject = (TLObject) obj;
-                if (!(tLObject instanceof qzc)) {
-                    if (tLObject instanceof tub) {
+                if (!(tLObject instanceof k2d)) {
+                    if (tLObject instanceof bxb) {
                         break;
                     }
-                } else if (((qzc) tLObject).id != j) {
+                } else if (((k2d) tLObject).id != j) {
                 }
                 break;
             case 1:
-                if (((qzc) obj).id != j) {
+                if (((k2d) obj).id != j) {
                     break;
                 }
                 break;
             case 2:
-                if (((qzc) obj).id != j) {
+                if (((k2d) obj).id != j) {
                     break;
                 }
                 break;

@@ -1,63 +1,63 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class cvf extends FrameLayout {
-    public final /* synthetic */ byte a;
+public final class cvf extends ReplacementSpan {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public float d;
+    public int e;
+    public int f;
+    public evf h;
+    public evf n;
+    public final /* synthetic */ fvf r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cvf(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public cvf(fvf fvfVar, String str, boolean z, boolean z2) {
+        this.r = fvfVar;
+        this.a = str;
+        this.b = z ? fvfVar.T : "";
+        this.c = z2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    public final int a() {
+        return Math.round((fvf.W.getInterpolation(this.r.M) * (this.f - r0)) + this.e);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.drawChild(canvas, view, j);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        Canvas canvas2;
+        Paint paint2;
+        int i6;
+        float textSize = paint.getTextSize();
+        if (this.c) {
+            paint.setTextSize((28.0f * textSize) / 44.0f);
         }
+        float f2 = f - this.d;
+        evf evfVar = this.n;
+        if (evfVar != null) {
+            paint2 = paint;
+            i6 = i4;
+            canvas2 = canvas;
+            evfVar.b(canvas2, paint2, this.b, f2, i6);
+        } else {
+            canvas2 = canvas;
+            paint2 = paint;
+            i6 = i4;
+        }
+        this.h.b(canvas2, paint2, this.a, f2, i6);
+        paint2.setTextSize(textSize);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(500.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(500.0f), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                setPivotY(getMeasuredHeight());
-                break;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+        return a();
     }
 }

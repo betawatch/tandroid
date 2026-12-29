@@ -1,82 +1,69 @@
 // default package
 
-import android.util.Log;
-import java.io.File;
-import java.io.IOException;
-import java.nio.charset.Charset;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class f99 implements ug4 {
-    public static final Charset c = Charset.forName("UTF-8");
-    public final File a;
-    public e99 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class f99 extends gh9 {
+    public final /* synthetic */ z99 c;
 
-    public f99(File file) {
-        this.a = file;
+    public f99(z99 z99Var) {
+        this.c = z99Var;
     }
 
-    @Override // ug4
-    public final void a() {
-        ep2.b(this.b, "There was a problem closing the Crashlytics log file.");
-        this.b = null;
+    @Override // gh9
+    public final int b() {
+        return this.c.s;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
-    @Override // ug4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String b() {
-        ch0 ch0Var;
-        byte[] bArr;
-        File file = this.a;
-        if (file.exists()) {
-            if (this.b == null) {
-                try {
-                    this.b = new e99(file);
-                } catch (IOException e) {
-                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
-                }
-            }
-            e99 e99Var = this.b;
-            if (e99Var != null) {
-                int[] iArr = {0};
-                int i = 16;
-                if (e99Var.c != 0) {
-                    b99 b99Var = e99Var.e;
-                    int i2 = b99Var.b;
-                    int i3 = e99Var.d.b;
-                    int i4 = b99Var.c;
-                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + e99Var.b) - i3;
-                }
-                byte[] bArr2 = new byte[i];
-                try {
-                    e99Var.a(new jf4(bArr2, iArr, (byte) 28));
-                } catch (IOException e2) {
-                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
-                }
-                ch0Var = new ch0(iArr[0], bArr2);
-                if (ch0Var != null) {
-                    bArr = null;
-                } else {
-                    int i5 = ch0Var.b;
-                    bArr = new byte[i5];
-                    System.arraycopy(ch0Var.a, 0, bArr, 0, i5);
-                }
-                if (bArr == null) {
-                    return new String(bArr, c);
-                }
-                return null;
-            }
+    @Override // gh9
+    public final int d(int i) {
+        z99 z99Var = this.c;
+        j99 j99Var = (j99) z99Var.n.get(z99Var.f(i));
+        return (j99Var.b == null || i != j99Var.d) ? 1 : 0;
+    }
+
+    @Override // gh9
+    public final void t(ci9 ci9Var, int i) {
+        z99 z99Var = this.c;
+        j99 j99Var = (j99) z99Var.n.get(z99Var.f(i));
+        int i2 = ci9Var.f;
+        View view = ci9Var.a;
+        if (i2 != 0) {
+            ((g99) view).set((TLRPC.Document) j99Var.c.get((i - j99Var.d) - (j99Var.b == null ? 0 : 1)));
+            return;
         }
-        ch0Var = null;
-        if (ch0Var != null) {
+        i99 i99Var = (i99) view;
+        String str = j99Var.b;
+        int i3 = (z99Var.x || j99Var.a != 2) ? 0 : 1;
+        TextView textView = i99Var.b;
+        TextView textView2 = i99Var.a;
+        textView2.setText(str != null ? str.replace('\n', ' ') : null);
+        textView2.setTextColor(i99Var.c.y);
+        textView.setVisibility(i3 != 0 ? 0 : 8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M = nm.M(15.0f) + (i3 != 0 ? nm.M(6.0f) + nm.M(20.0f) + nm.M(12.0f) + ((int) Math.ceil(nu8.e(textView, textView.getPaint()))) : 0);
+        if (layoutParams.rightMargin != M) {
+            layoutParams.rightMargin = M;
+            textView2.setLayoutParams(layoutParams);
         }
-        if (bArr == null) {
+    }
+
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        View g99Var;
+        z99 z99Var = this.c;
+        if (i == 0) {
+            g99Var = new i99(z99Var, viewGroup.getContext());
+            g99Var.setLayoutParams(new oh9(-1, nm.M(44.0f)));
+        } else {
+            g99Var = new g99(viewGroup.getContext(), z99Var.a);
+            g99Var.setLayoutParams(new oh9(-1, -2));
         }
+        return new e99(g99Var);
     }
 }

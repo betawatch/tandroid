@@ -22,9 +22,9 @@ import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tg implements re, nv2, b8f, gp7, z7f, py6, xob, NativeInstance.PayloadCallback {
+public final /* synthetic */ class tg implements re, ov2, sbf, lq7, qbf, wz6, frb, NativeInstance.PayloadCallback {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
@@ -39,100 +39,100 @@ public final /* synthetic */ class tg implements re, nv2, b8f, gp7, z7f, py6, xo
 
     /* JADX WARN: Removed duplicated region for block: B:11:0x002a  */
     /* JADX WARN: Removed duplicated region for block: B:13:0x002c  */
-    @Override // nv2
+    @Override // ov2
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void accept(Object obj) {
-        mia miaVar;
-        d47 d47Var = (d47) this.c;
-        c37 c37Var = (c37) this.d;
+        gka gkaVar;
+        l57 l57Var = (l57) this.c;
+        j47 j47Var = (j47) this.d;
         try {
-            miaVar = (mia) ((se6) obj).get();
-            evh.l(miaVar, "SessionResult must not be null");
+            gkaVar = (gka) ((we6) obj).get();
+            wyh.l(gkaVar, "SessionResult must not be null");
         } catch (InterruptedException e) {
             e = e;
-            cdg.h("MediaSessionStub", "Session operation failed", e);
-            miaVar = new mia(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
+            tgg.h("MediaSessionStub", "Session operation failed", e);
+            gkaVar = new gka(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
         } catch (CancellationException e2) {
-            cdg.h("MediaSessionStub", "Session operation cancelled", e2);
-            miaVar = new mia(1);
+            tgg.h("MediaSessionStub", "Session operation cancelled", e2);
+            gkaVar = new gka(1);
         } catch (ExecutionException e3) {
             e = e3;
-            cdg.h("MediaSessionStub", "Session operation failed", e);
-            miaVar = new mia(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
+            tgg.h("MediaSessionStub", "Session operation failed", e);
+            gkaVar = new gka(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
         }
-        x57.W(d47Var, c37Var, this.b, miaVar);
+        f77.W(l57Var, j47Var, this.b, gkaVar);
     }
 
-    @Override // gp7
+    @Override // lq7
     public final void b(Canvas canvas) {
-        et9 et9Var = (et9) this.c;
+        wu9 wu9Var = (wu9) this.c;
         View view = (View) this.d;
-        AtomicReference atomicReference = et9Var.H;
-        StaticLayout staticLayout = et9Var.b;
-        ArrayList arrayList = et9Var.x;
-        pxa.g(view, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
-        zxa.a(canvas, et9Var.b);
-        nn.drawAnimatedEmojis(canvas, et9Var.b, et9Var.I, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
+        AtomicReference atomicReference = wu9Var.H;
+        StaticLayout staticLayout = wu9Var.b;
+        ArrayList arrayList = wu9Var.x;
+        kza.g(view, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
+        uza.a(canvas, wu9Var.b);
+        nn.drawAnimatedEmojis(canvas, wu9Var.b, wu9Var.I, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
     }
 
-    @Override // py6
+    @Override // wz6
     public final void c(String str, ArrayList arrayList) {
-        ycb ycbVar = (ycb) this.c;
+        reb rebVar = (reb) this.c;
         HashMap hashMap = (HashMap) this.d;
-        zcb zcbVar = ycbVar.a;
-        int i = zcbVar.T;
-        HashMap hashMap2 = zcbVar.M;
+        seb sebVar = rebVar.a;
+        int i = sebVar.T;
+        HashMap hashMap2 = sebVar.M;
         if (this.b == i) {
             int size = arrayList.size();
             boolean z = false;
             for (int i2 = 0; i2 < size; i2++) {
-                String str2 = ((oy6) arrayList.get(i2)).a;
+                String str2 = ((vz6) arrayList.get(i2)).a;
                 ArrayList arrayList2 = (ArrayList) hashMap.get(str2);
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    ycbVar.a();
+                    rebVar.a();
                     if (!hashMap2.containsKey(arrayList2)) {
                         hashMap2.put(arrayList2, str2);
-                        zcbVar.N.add(arrayList2);
+                        sebVar.N.add(arrayList2);
                         z = true;
                     }
                 }
             }
             if (z) {
-                zcbVar.f();
+                sebVar.f();
             }
         }
     }
 
-    @Override // xob
+    @Override // frb
     public final Object h() {
         dc0 dc0Var = (dc0) this.c;
-        ((bl2) dc0Var.d).I((vc0) this.d, this.b + 1, false);
+        ((cl2) dc0Var.d).I((vc0) this.d, this.b + 1, false);
         return null;
     }
 
-    @Override // z7f
+    @Override // qbf
     public final void i(Object obj, TLRPC.Document document, Boolean bool) {
         Context context = (Context) this.c;
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.d;
         int i = this.b;
-        String W = xa7.W(document, "😀", Integer.valueOf(i));
+        String W = dc7.W(document, "😀", Integer.valueOf(i));
         String str = TextUtils.isEmpty(W) ? "😀" : W;
         ze zeVar = new ze(3, null, context);
-        q9e q9eVar = new q9e();
-        q9eVar.stickerset = sy6.c0(tL_messages_stickerSet.set);
-        q9eVar.sticker = sy6.d0(document, str);
-        ConnectionsManager.getInstance(b6f.w0).sendRequest(q9eVar, new vv0((Object) zeVar, i, (Object) document, obj, (Object) q9eVar, (byte) 13));
+        nce nceVar = new nce();
+        nceVar.stickerset = zz6.c0(tL_messages_stickerSet.set);
+        nceVar.sticker = zz6.d0(document, str);
+        ConnectionsManager.getInstance(t9f.w0).sendRequest(nceVar, new vv0((Object) zeVar, i, (Object) document, obj, (Object) nceVar, (byte) 13));
         try {
             zeVar.r(350L);
         } catch (Exception unused) {
         }
     }
 
-    @Override // b8f
+    @Override // sbf
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        ((st7) this.c).i1(this.b, (ot7) this.d, (d3f) obj, (View) obj2, (Float) serializable, (Float) serializable2);
+        ((xu7) this.c).i1(this.b, (tu7) this.d, (v6f) obj, (View) obj2, (Float) serializable, (Float) serializable2);
     }
 
     @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
@@ -149,10 +149,10 @@ public final /* synthetic */ class tg implements re, nv2, b8f, gp7, z7f, py6, xo
         switch (b) {
             case 0:
                 pk pkVar = (pk) obj2;
-                vl7 vl7Var = (vl7) obj;
+                an7 an7Var = (an7) obj;
                 String trim = pkVar.getText().toString().trim();
                 if (trim.length() <= i2 && !trim.isEmpty()) {
-                    vl7Var.a(trim);
+                    an7Var.a(trim);
                     zeVar.dismiss();
                     break;
                 } else {
@@ -161,35 +161,35 @@ public final /* synthetic */ class tg implements re, nv2, b8f, gp7, z7f, py6, xo
                 }
                 break;
             case 1:
-                b61 b61Var = (b61) obj2;
-                wrb wrbVar = (wrb) obj;
-                String obj3 = b61Var.getText().toString();
+                c61 c61Var = (c61) obj2;
+                eub eubVar = (eub) obj;
+                String obj3 = c61Var.getText().toString();
                 if (obj3.length() <= 32) {
-                    i61 d = i61.d(i2);
-                    wrb c = d.c(wrbVar.link);
+                    j61 d = j61.d(i2);
+                    eub c = d.c(eubVar.link);
                     if (c != null) {
-                        d2c d2cVar = new d2c();
-                        d2cVar.message = c.message;
-                        d2cVar.entities = c.entities;
-                        d2cVar.title = obj3;
-                        d.b(c, d2cVar, null);
+                        u4c u4cVar = new u4c();
+                        u4cVar.message = c.message;
+                        u4cVar.entities = c.entities;
+                        u4cVar.title = obj3;
+                        d.b(c, u4cVar, null);
                     }
                     zeVar.dismiss();
                     break;
                 } else {
-                    nm.E3(b61Var);
+                    nm.E3(c61Var);
                     break;
                 }
             case 2:
                 yv1 yv1Var = (yv1) obj2;
-                yv1Var.getMessagesController().S3(yv1Var.e, yv1Var.f, this.b, false, !r4[1], ((boolean[]) obj)[0]);
-                n41 B = u41.B(yv1Var, true, null, null, yv1Var.Na);
+                yv1Var.getMessagesController().Q3(yv1Var.e, yv1Var.f, this.b, false, !r4[1], ((boolean[]) obj)[0]);
+                o41 B = v41.B(yv1Var, true, null, null, yv1Var.Na);
                 B.j();
-                s31 s31Var = B.e;
-                s31Var.postDelayed(new c31(s31Var, (byte) 2), 550L);
+                t31 t31Var = B.e;
+                t31Var.postDelayed(new d31(t31Var, (byte) 2), 550L);
                 break;
             case 3:
-                ((yv1) obj2).N9(i2, (xa7) obj);
+                ((yv1) obj2).N9(i2, (dc7) obj);
                 break;
             case 4:
             case 5:
@@ -202,10 +202,10 @@ public final /* synthetic */ class tg implements re, nv2, b8f, gp7, z7f, py6, xo
                 break;
             case 6:
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                mg5 mg5Var = ((nf5) obj2).q1.b;
-                mg5Var.S2.C(i2, editTextBoldCursor.getText().toString());
+                og5 og5Var = ((pf5) obj2).q1.b;
+                og5Var.S2.C(i2, editTextBoldCursor.getText().toString());
                 nm.x1(editTextBoldCursor);
-                mg5Var.Y0().j(i2 == 0 ? 39 : 100, 0L, null);
+                og5Var.Y0().j(i2 == 0 ? 39 : 100, 0L, null);
                 if (VoIPService.getSharedInstance() != null) {
                     VoIPService.getSharedInstance().playStartRecordSound();
                     break;
@@ -217,31 +217,31 @@ public final /* synthetic */ class tg implements re, nv2, b8f, gp7, z7f, py6, xo
                 String str = LaunchActivity.I1;
                 ArrayList arrayList = launchActivity.h0;
                 if (!arrayList.isEmpty() && nm.L1((e) h50.g(1, arrayList))) {
-                    qj6 qj6Var = new qj6(0);
-                    qj6Var.P0 = new oi((Object) hashMap, i2, (byte) 10);
-                    launchActivity.u0(qj6Var);
+                    lk6 lk6Var = new lk6(0);
+                    lk6Var.P0 = new oi((Object) hashMap, i2, (byte) 10);
+                    launchActivity.u0(lk6Var);
                     break;
                 }
                 break;
             case 8:
-                ((qj6) obj2).Q0(900, i2, (qzc) obj);
+                ((lk6) obj2).Q0(900, i2, (k2d) obj);
                 break;
             case 11:
-                cof.Y0(i2, (wie) obj, (Context) obj2);
+                wrf.Y0(i2, (ule) obj, (Context) obj2);
                 break;
             case 12:
-                ((PasscodeActivity) obj2).z0((wy7) obj, i2);
+                ((PasscodeActivity) obj2).z0((c08) obj, i2);
                 break;
             case 15:
-                m4a m4aVar = (m4a) obj2;
+                h6a h6aVar = (h6a) obj2;
                 TLRPC.Reaction reaction = (TLRPC.Reaction) obj;
-                String obj4 = m4aVar.getText().toString();
+                String obj4 = h6aVar.getText().toString();
                 if (obj4.length() <= 12) {
-                    gj7.w1(i2).D4(id9.e(reaction), obj4);
+                    mk7.w1(i2).B4(af9.e(reaction), obj4);
                     zeVar.dismiss();
                     break;
                 } else {
-                    nm.E3(m4aVar);
+                    nm.E3(h6aVar);
                     break;
                 }
             case 16:

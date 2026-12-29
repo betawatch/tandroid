@@ -3,7 +3,7 @@
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class v2 implements Iterator {
     public final /* synthetic */ byte a;
@@ -47,7 +47,7 @@ public class v2 implements Iterator {
         switch (b) {
             case 0:
                 if (!hasNext()) {
-                    ua5.n();
+                    wa5.o();
                     return null;
                 }
                 int i = this.b;
@@ -73,12 +73,12 @@ public class v2 implements Iterator {
                 }
                 e00 e00Var = new e00();
                 if (str2 == null) {
-                    ji6.l("Object must not be null");
+                    ej6.j("Object must not be null");
                     return null;
                 }
                 e00Var.a = str2.trim();
                 if (str2.length() == 0) {
-                    ji6.l("String must not be empty");
+                    ej6.j("String must not be empty");
                     return null;
                 }
                 e00Var.b = str;
@@ -102,7 +102,7 @@ public class v2 implements Iterator {
                 this.b = i2;
                 int i3 = f00Var.a;
                 if (i2 >= i3) {
-                    ji6.l("Must be false");
+                    ej6.j("Must be false");
                     return;
                 }
                 int i4 = (i3 - i2) - 1;

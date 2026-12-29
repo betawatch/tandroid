@@ -1,83 +1,265 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class vxe implements wp3 {
-    public final /* synthetic */ Integer a;
-    public final /* synthetic */ xa7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
+public abstract class vxe extends sn0 {
+    public static final /* synthetic */ int r3 = 0;
+    public boolean n3;
+    public boolean o3;
+    public float p3;
+    public final /* synthetic */ xxe q3;
 
-    public vxe(Integer num, xa7 xa7Var, int i, long j, long j2) {
-        this.a = num;
-        this.b = xa7Var;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vxe(xxe xxeVar, Context context) {
+        super(context, null);
+        this.q3 = xxeVar;
+        this.n3 = true;
+        this.j1 = true;
+        this.l3 = nm.M(200.0f);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // wp3
-    public final void a(String str, int[] iArr, boolean z) {
+    public final void K1(boolean z, yi3 yi3Var) {
+        byte b;
+        xxe xxeVar = this.q3;
+        xxeVar.I = z;
         if (z) {
-            HashMap hashMap = xxe.V;
-            Integer num = this.a;
-            hashMap.remove(num);
-            xxe.U.remove(num);
-        }
-        xa7 xa7Var = this.b;
-        if (str == null) {
-            xxe.r(xa7Var);
-            return;
-        }
-        TLRPC.Message message = xa7Var.k;
-        if (z) {
-            nm.i3(new tf(xa7Var, message, str, iArr, this.c, this.d, (byte) 7), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
-            return;
-        }
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        message.voiceTranscription = str;
-        message.voiceTranscriptionWords = iArr;
-        message.voiceTranscriptionLocal = true;
-        message.voiceTranscriptionFinal = false;
-        message.voiceTranscriptionOpen = true;
-        xxe.u(xa7Var);
-        yv7.f(this.c).k(yv7.C1, xa7Var, null, null, Boolean.TRUE, Boolean.FALSE);
-    }
-
-    public final void b(boolean z, String str, long j, long j2) {
-        wd1 wd1Var;
-        xa7 xa7Var = this.b;
-        Integer valueOf = Integer.valueOf(xxe.v(xa7Var));
-        if (!z) {
-            xxe.q(valueOf);
-            return;
-        }
-        if (xxe.U.containsKey(valueOf)) {
-            xxe.W.put(valueOf, xa7Var);
-            wd1 wd1Var2 = xxe.X;
-            if (wd1Var2 == null) {
-                e T = LaunchActivity.T();
-                if (T == null || T.getContext() == null) {
-                    return;
-                }
-                wd1 wd1Var3 = new wd1(T, str, new u0b((byte) 9));
-                xxe.X = wd1Var3;
-                wd1Var = wd1Var3;
-            } else {
-                wd1Var = wd1Var2;
+            xxeVar.J.g1(0, 0);
+            b = xxeVar.I ? (byte) 0 : (byte) 2;
+            xxeVar.H = b;
+            gl3 gl3Var = xxeVar.x;
+            if (gl3Var != null) {
+                gl3Var.X = b != 0;
             }
-            wd1Var.h(j, j2, true);
+            if (yi3Var != null) {
+                yi3Var.b0();
+                yi3Var.invalidate();
+            }
+        } else if (yi3Var != null) {
+            xxeVar.J.g1(1, 0);
+            b = xxeVar.I ? (byte) 0 : (byte) 2;
+            xxeVar.H = b;
+            gl3 gl3Var2 = xxeVar.x;
+            if (gl3Var2 != null) {
+                gl3Var2.X = b != 0;
+            }
         }
+        oxe oxeVar = xxeVar.I0;
+        if (oxeVar != null) {
+            oxeVar.forceLayout();
+        }
+    }
+
+    @Override // ch9
+    public final boolean M0(View view) {
+        return !(view instanceof bm5) || view.isClickable();
+    }
+
+    @Override // android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        view.setTranslationY(this.p3);
+        view.setTranslationX(0.0f);
+        view.setAlpha(1.0f);
+    }
+
+    @Override // sn0, ch9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        xxe xxeVar = this.q3;
+        if (xxeVar.g1 != null) {
+            canvas.save();
+            canvas.translate(xxeVar.g1.getLeft(), xxeVar.g1.getY());
+            xxeVar.g1.draw(canvas);
+            canvas.restore();
+        }
+        super.dispatchDraw(canvas);
+        if (getItemAnimator() != null) {
+            getItemAnimator().k();
+        }
+    }
+
+    @Override // sn0, ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (getItemAnimator() != null) {
+            getItemAnimator().k();
+        }
+        if (this.q3.g1 == view) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        xxe xxeVar = this.q3;
+        if (xxeVar.x != null && this.p3 != 0.0f) {
+            int paddingTop = getPaddingTop();
+            if (paddingTop != 0) {
+                canvas.save();
+                canvas.translate(0.0f, paddingTop);
+            }
+            xxeVar.x.c(canvas, true);
+            if (paddingTop != 0) {
+                canvas.restore();
+            }
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (!this.Z1) {
+            HashSet hashSet = xxe.v1;
+            xxe xxeVar = this.q3;
+            if (xxeVar.getParentLayout() == null || !((ActionBarLayout) xxeVar.getParentLayout()).w()) {
+                if (motionEvent.getAction() == 0) {
+                    aVar = ((e) xxeVar).actionBar;
+                    aVar.getClass();
+                    gh9 adapter = getAdapter();
+                    if (xxeVar.c != adapter.b()) {
+                        this.o3 = true;
+                        adapter.f();
+                        this.o3 = false;
+                    }
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            }
+        }
+        return false;
+    }
+
+    @Override // sn0, ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        if (this.n3) {
+            xxe xxeVar = this.q3;
+            if (xxeVar.getMessagesController().W1) {
+                if (xxeVar.y > 0) {
+                    this.o3 = true;
+                    xb6 xb6Var = (xb6) getLayoutManager();
+                    aVar = ((e) xxeVar).actionBar;
+                    xb6Var.g1(1, (int) aVar.getTranslationY());
+                    this.o3 = false;
+                }
+                this.n3 = false;
+            }
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        xb6 xb6Var;
+        int K0;
+        if (!this.Z1) {
+            HashSet hashSet = xxe.v1;
+            xxe xxeVar = this.q3;
+            if (xxeVar.getParentLayout() == null || !((ActionBarLayout) xxeVar.getParentLayout()).w()) {
+                int action = motionEvent.getAction();
+                if (action == 0) {
+                    setOverScrollMode(0);
+                }
+                if (action == 1 || action == 3) {
+                    dxe dxeVar = xxeVar.S;
+                    if (dxeVar.H != 0 && xxeVar.T.e && dxeVar.i(null, 4) != 0) {
+                        xxeVar.T.getClass();
+                    }
+                }
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if ((action == 1 || action == 3) && xxeVar.H == 2 && xxeVar.y > 0 && (K0 = (xb6Var = (xb6) getLayoutManager()).K0()) == 0) {
+                    int paddingTop = getPaddingTop();
+                    View m = xb6Var.m(K0);
+                    int M = (int) (nm.M(apa.l1 ? 78.0f : 72.0f) * 0.85f);
+                    int measuredHeight = m.getMeasuredHeight() + (m.getTop() - paddingTop);
+                    long currentTimeMillis = System.currentTimeMillis() - xxeVar.c0;
+                    if (measuredHeight < M || currentTimeMillis < 200) {
+                        C0(0, measuredHeight, i63.h);
+                        xxeVar.H = (byte) 2;
+                    } else if (xxeVar.H != 1) {
+                        if (this.p3 == 0.0f) {
+                            C0(0, m.getTop() - paddingTop, i63.h);
+                        }
+                        if (!xxeVar.d0) {
+                            xxeVar.d0 = true;
+                            try {
+                                performHapticFeedback(3, 2);
+                            } catch (Exception unused) {
+                            }
+                            gl3 gl3Var = xxeVar.x;
+                            if (gl3Var != null) {
+                                gl3Var.a(true);
+                            }
+                        }
+                        ((yi3) m).i0();
+                        xxeVar.H = (byte) 1;
+                    }
+                    float f = this.p3;
+                    if (f != 0.0f) {
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                        ofFloat.addUpdateListener(new jib(this, (byte) 15));
+                        ofFloat.setDuration(Math.max(100L, (long) mob.x(this.p3, nm.M(72.0f), 120.0f, 350.0f)));
+                        ofFloat.setInterpolator(i63.h);
+                        setScrollEnabled(false);
+                        ofFloat.addListener(new eza(this, (byte) 19));
+                        ofFloat.start();
+                    }
+                }
+                return onTouchEvent;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        super.removeView(view);
+        view.setTranslationY(0.0f);
+        view.setTranslationX(0.0f);
+        view.setAlpha(1.0f);
+    }
+
+    @Override // sn0, ch9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.o3) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView
+    public final void setAdapter(gh9 gh9Var) {
+        super.setAdapter(gh9Var);
+        this.n3 = true;
+    }
+
+    public final void setViewsOffset(float f) {
+        View m;
+        this.p3 = f;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            getChildAt(i).setTranslationY(f);
+        }
+        if (this.G1 != -1 && (m = getLayoutManager().m(this.G1)) != null) {
+            int left = m.getLeft();
+            int top = (int) (m.getTop() + f);
+            int right = m.getRight();
+            int bottom = (int) (m.getBottom() + f);
+            Rect rect = this.I1;
+            rect.set(left, top, right, bottom);
+            this.F1.setBounds(rect);
+        }
+        invalidate();
     }
 }

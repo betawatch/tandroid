@@ -1,19 +1,22 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class u73 implements Closeable {
-    public m59 a;
-    public t9 b;
-    public m59 c;
-    public w33 d;
-    public m59 e;
-    public m59 f;
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        ((h0a) this.e.get()).close();
-    }
+public final class u73 implements eo4 {
+    public zd3 a;
+    public zd3 b;
+    public d79 c;
+    public d79 d;
+    public zd3 e;
+    public d79 f;
+    public zd3 g;
+    public d79 h;
+    public zd3 i;
+    public d79 j;
+    public d79 k;
+    public d79 l;
+    public d79 m;
+    public d79 n;
+    public d79 o;
+    public d79 p;
 }

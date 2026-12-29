@@ -1,27 +1,32 @@
 // default package
 
-/* loaded from: classes.dex */
-public final class arg implements ssg {
-    public ssg[] a;
+import java.util.concurrent.Executor;
 
-    @Override // ssg
-    public final boolean zza(Class cls) {
-        for (ssg ssgVar : this.a) {
-            if (ssgVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class arg implements Executor {
+    public static final arg a;
+    public static final /* synthetic */ arg[] b;
+
+    static {
+        arg argVar = new arg("INSTANCE", 0);
+        a = argVar;
+        b = new arg[]{argVar};
     }
 
-    @Override // ssg
-    public final jwg zzb(Class cls) {
-        for (ssg ssgVar : this.a) {
-            if (ssgVar.zza(cls)) {
-                return ssgVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+    public static arg[] values() {
+        return (arg[]) b.clone();
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

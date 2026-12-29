@@ -1,102 +1,173 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import android.view.View;
-import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class u5f extends ReplacementSpan {
-    public View a;
-    public float d;
-    public boolean e;
-    public long f;
-    public boolean n;
-    public boolean r;
-    public int b = 1;
-    public int c = 2;
-    public final h63 h = new h63(0.0f, 0.5f, 0.5f, 1.0f);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u5f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public static CharSequence a(TextView textView, String str) {
+    public /* synthetic */ u5f(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = z;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        lef lefVar;
+        cl2 cl2Var;
         int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = null;
-        int i3 = 0;
-        while (i3 < str.length()) {
-            if (str.charAt(i3) == 8230) {
-                i2 = 1;
-            } else {
-                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
-                    i2 = 3;
+        n4d n4dVar;
+        boolean z;
+        n4d n4dVar2;
+        n4d n4dVar3;
+        TLRPC.Document document;
+        switch (this.a) {
+            case 0:
+                ((TwoStepVerificationActivity) this.c).v0((byte[]) this.d, this.b);
+                return;
+            case 1:
+                ((VideoCapturerDevice) this.c).lambda$init$4(this.b, (String) this.d);
+                return;
+            case 2:
+                mef mefVar = (mef) this.c;
+                boolean z2 = this.b;
+                lef lefVar2 = (lef) this.d;
+                try {
+                    synchronized (mefVar.e) {
+                        if (!mefVar.g || !z2) {
+                            while (true) {
+                                synchronized (mefVar.e) {
+                                    lefVar = (lef) mefVar.f.poll();
+                                }
+                                if (lefVar == null) {
+                                    lefVar2.run();
+                                } else {
+                                    lefVar.run();
+                                }
+                            }
+                        }
+                    }
+                    return;
+                } catch (Exception e) {
+                    mefVar.b(e);
+                    return;
                 }
-                i3++;
-            }
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = new SpannableStringBuilder(str);
-            }
-            u5f u5fVar = new u5f();
-            u5fVar.a = textView;
-            u5fVar.n = false;
-            spannableStringBuilder.setSpan(u5fVar, i3, i3 + i2, 33);
-            i3 += i2 - 1;
-            i3++;
+            case 3:
+                bgf bgfVar = (bgf) this.c;
+                uhb[] uhbVarArr = (uhb[]) this.d;
+                boolean z3 = this.b;
+                uhb uhbVar = bgfVar.b;
+                if (uhbVar == uhbVarArr[0]) {
+                    if (z3 && (cl2Var = uhbVar.f) != null && (DictationAsr.S((yp3) cl2Var.b) || DictationAsr.N((yp3) uhbVar.f.b))) {
+                        bgfVar.l();
+                    }
+                    bgfVar.a.a();
+                    return;
+                }
+                return;
+            case 4:
+                okf okfVar = (okf) this.c;
+                boolean z4 = this.b;
+                ar3 ar3Var = (ar3) this.d;
+                jkf jkfVar = okfVar.r;
+                if (jkfVar != null) {
+                    jkfVar.detachCurrent();
+                    okfVar.r.d(z4);
+                }
+                if (ar3Var != null) {
+                    ar3Var.run();
+                    return;
+                }
+                return;
+            case 5:
+                ((VoIPService) this.c).lambda$startConferenceGroupCall$55((ArrayList) this.d, this.b);
+                return;
+            default:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) this.c;
+                TLObject tLObject = (TLObject) this.d;
+                boolean z5 = this.b;
+                ArrayList arrayList = wallpapersListActivity.b0;
+                HashMap hashMap = wallpapersListActivity.c0;
+                boolean z6 = wallpapersListActivity.r;
+                HashMap hashMap2 = wallpapersListActivity.h0;
+                ArrayList arrayList2 = wallpapersListActivity.e0;
+                if (tLObject instanceof l7d) {
+                    l7d l7dVar = (l7d) tLObject;
+                    wallpapersListActivity.g0.clear();
+                    hashMap2.clear();
+                    char c = 2;
+                    boolean z7 = true;
+                    if (z6 != 1 && z6 != 2) {
+                        arrayList2.clear();
+                        hashMap.clear();
+                        arrayList.clear();
+                        arrayList.addAll(l7dVar.wallpapers);
+                        arrayList2.addAll(wallpapersListActivity.f0);
+                    }
+                    int size = l7dVar.wallpapers.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        m4d m4dVar = l7dVar.wallpapers.get(i2);
+                        if (!"fqv01SQemVIBAAAApND8LDRUhRU".equals(m4dVar.slug)) {
+                            if ((m4dVar instanceof q4d) && !(m4dVar.document instanceof TLRPC.TL_documentEmpty)) {
+                                hashMap.put(m4dVar.slug, m4dVar);
+                                if (m4dVar.pattern && (document = m4dVar.document) != null && !hashMap2.containsKey(Long.valueOf(document.id))) {
+                                    wallpapersListActivity.g0.add(m4dVar);
+                                    hashMap2.put(Long.valueOf(m4dVar.document.id), m4dVar);
+                                }
+                                if (z6 != z7 && ((!(z = m4dVar.pattern) || ((n4dVar3 = m4dVar.settings) != null && n4dVar3.background_color != 0)) && ((z6 != c || z) && (yle.I.o() || (n4dVar2 = m4dVar.settings) == null || n4dVar2.intensity >= 0)))) {
+                                    arrayList2.add(m4dVar);
+                                }
+                            } else if (m4dVar.settings.background_color != 0 && (yle.I.o() || (n4dVar = m4dVar.settings) == null || n4dVar.intensity >= 0)) {
+                                n4d n4dVar4 = m4dVar.settings;
+                                int i3 = n4dVar4.second_background_color;
+                                mxf mxfVar = (i3 == 0 || (i = n4dVar4.third_background_color) == 0) ? new mxf(n4dVar4.background_color, i3, n4dVar4.rotation, null) : new mxf(n4dVar4.background_color, i3, i, n4dVar4.fourth_background_color, null);
+                                mxfVar.a = m4dVar.slug;
+                                mxfVar.h = n4dVar4.intensity / 100.0f;
+                                mxfVar.f = nm.u1(n4dVar4.rotation, false);
+                                mxfVar.k = m4dVar;
+                                arrayList2.add(mxfVar);
+                            }
+                        }
+                        i2++;
+                        c = 2;
+                        z7 = true;
+                    }
+                    wallpapersListActivity.J0();
+                    wallpapersListActivity.getMessagesStorage().v1(1, l7dVar.wallpapers);
+                }
+                ze zeVar = wallpapersListActivity.P;
+                if (zeVar != null) {
+                    zeVar.dismiss();
+                    if (z5) {
+                        return;
+                    }
+                    wallpapersListActivity.J.E0(0);
+                    return;
+                }
+                return;
         }
-        return spannableStringBuilder == null ? str : spannableStringBuilder;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        TextPaint textPaint = (TextPaint) paint;
-        float measureText = paint.measureText("…") / 3.0f;
-        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
-        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
-        float f5 = f3 - f4;
-        if (!this.e) {
-            float f6 = this.d + 0.053333335f;
-            this.d = f6;
-            if (f6 > 1.0f) {
-                this.d = 0.0f;
-                int i6 = this.b - 1;
-                this.b = i6;
-                this.c--;
-                if (i6 < 0) {
-                    this.b = 1;
-                    this.c = 2;
-                    this.e = true;
-                    this.f = System.currentTimeMillis();
-                }
-            }
-        } else if (System.currentTimeMillis() - this.f > 1000) {
-            this.e = false;
-        }
-        for (int i7 = 0; i7 < 3; i7++) {
-            float f7 = measureText / 2.0f;
-            float f8 = (i7 * measureText) + f + f7;
-            if (i7 == this.b) {
-                f8 = nm.V1(f8, du2.i(measureText, i7 + 1, f, f7), this.d);
-                float f9 = this.d;
-                f2 = nm.V1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : rh4.y(f9, 0.5f, 0.5f, 1.0f)));
-            } else {
-                if (i7 == this.c) {
-                    f8 = nm.V1(f8, du2.i(measureText, i7 - 1, f, f7), this.d);
-                }
-                f2 = f5;
-            }
-            canvas.drawCircle(f8, f2, f4, paint);
-        }
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) paint.measureText("…");
+    public /* synthetic */ u5f(Object obj, boolean z, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
+        this.d = obj2;
     }
 }

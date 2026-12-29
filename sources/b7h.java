@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class b7h implements mz7 {
-    public static final b7h a = new b7h();
+public enum b7h implements wth {
+    b(0),
+    c(1),
+    d(2),
+    e(3);
 
-    static {
-        fhg.l(emb.p(p9g.class, new o8g(1)));
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    b7h(int i) {
+        this.a = i;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + b7h.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

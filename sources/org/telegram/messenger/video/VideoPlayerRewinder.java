@@ -5,7 +5,7 @@ import java.io.File;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class VideoPlayerRewinder {
     private boolean fastSeeking;
@@ -17,14 +17,14 @@ public class VideoPlayerRewinder {
     private long rewindLastTime;
     private long rewindLastUpdatePlayerTime;
     public boolean rewinding;
-    private j7a seekSpeedDrawable;
+    private e9a seekSpeedDrawable;
     private long startRewindFrom;
     private Runnable updateRewindRunnable;
     private float value;
-    private ccf videoPlayer;
+    private yff videoPlayer;
     private boolean wasMuted;
     private boolean wasPaused;
-    private zl8 webView;
+    private rn8 webView;
     private float x;
     private long rewindBackSeekPlayerPosition = -1;
     private float playSpeed = 1.0f;
@@ -86,11 +86,11 @@ public class VideoPlayerRewinder {
         if (this.webView != null) {
             return r0.getCurrentPosition();
         }
-        ccf ccfVar = this.videoPlayer;
-        if (ccfVar == null) {
+        yff yffVar = this.videoPlayer;
+        if (yffVar == null) {
             return 0L;
         }
-        return ccfVar.S();
+        return yffVar.S();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -98,23 +98,23 @@ public class VideoPlayerRewinder {
         if (this.webView != null) {
             return r0.getVideoDuration();
         }
-        ccf ccfVar = this.videoPlayer;
-        if (ccfVar == null) {
+        yff yffVar = this.videoPlayer;
+        if (yffVar == null) {
             return 0L;
         }
-        return ccfVar.U();
+        return yffVar.U();
     }
 
     private boolean isPlaying() {
-        zl8 zl8Var = this.webView;
-        if (zl8Var != null) {
-            return zl8Var.K;
+        rn8 rn8Var = this.webView;
+        if (rn8Var != null) {
+            return rn8Var.K;
         }
-        ccf ccfVar = this.videoPlayer;
-        if (ccfVar == null) {
+        yff yffVar = this.videoPlayer;
+        if (yffVar == null) {
             return false;
         }
-        return ccfVar.c0();
+        return yffVar.c0();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -135,57 +135,57 @@ public class VideoPlayerRewinder {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void seekTo(long j, boolean z) {
-        zl8 zl8Var = this.webView;
-        if (zl8Var != null) {
-            zl8Var.h(j);
+        rn8 rn8Var = this.webView;
+        if (rn8Var != null) {
+            rn8Var.h(j);
         } else {
-            ccf ccfVar = this.videoPlayer;
-            if (ccfVar != null) {
-                ccfVar.p0(j, z);
+            yff yffVar = this.videoPlayer;
+            if (yffVar != null) {
+                yffVar.p0(j, z);
             }
         }
         this.rewindBackSeekLastPlayerPosition = j;
     }
 
     private void setMuted(boolean z) {
-        ccf ccfVar = this.videoPlayer;
-        if (ccfVar != null) {
-            ccfVar.s0(z);
+        yff yffVar = this.videoPlayer;
+        if (yffVar != null) {
+            yffVar.s0(z);
         }
     }
 
     private void setPaused(boolean z) {
-        zl8 zl8Var = this.webView;
-        if (zl8Var != null) {
+        rn8 rn8Var = this.webView;
+        if (rn8Var != null) {
             if (z) {
-                zl8Var.d();
+                rn8Var.d();
                 return;
             } else {
-                zl8Var.e();
+                rn8Var.e();
                 return;
             }
         }
-        ccf ccfVar = this.videoPlayer;
-        if (ccfVar != null) {
+        yff yffVar = this.videoPlayer;
+        if (yffVar != null) {
             if (z) {
-                ccfVar.f0();
+                yffVar.f0();
             } else {
-                ccfVar.g0();
+                yffVar.g0();
             }
         }
     }
 
     private void setPlaybackSpeed(float f) {
-        zl8 zl8Var = this.webView;
-        if (zl8Var != null) {
-            zl8Var.setPlaybackSpeed(f);
+        rn8 rn8Var = this.webView;
+        if (rn8Var != null) {
+            rn8Var.setPlaybackSpeed(f);
             return;
         }
-        ccf ccfVar = this.videoPlayer;
-        if (ccfVar == null) {
+        yff yffVar = this.videoPlayer;
+        if (yffVar == null) {
             return;
         }
-        ccfVar.u0(f);
+        yffVar.u0(f);
     }
 
     public void cancelRewind() {
@@ -193,17 +193,17 @@ public class VideoPlayerRewinder {
         if (this.rewinding) {
             this.rewinding = false;
             this.fastSeeking = false;
-            ccf ccfVar = this.videoPlayer;
-            if (ccfVar == null && this.webView == null) {
+            yff yffVar = this.videoPlayer;
+            if (yffVar == null && this.webView == null) {
                 b = 0;
             } else {
                 if (!this.rewindByBackSeek) {
                     seekTo(getCurrentPosition(), false);
-                } else if (ccfVar == null || this.framesRewinder == null) {
+                } else if (yffVar == null || this.framesRewinder == null) {
                     seekTo(this.rewindBackSeekPlayerPosition, false);
                 } else {
                     b = 1;
-                    ccfVar.q0(this.rewindBackSeekPlayerPosition, false, new jcf(this, b));
+                    yffVar.q0(this.rewindBackSeekPlayerPosition, false, new ggf(this, b));
                     setPlaybackSpeed(this.playSpeed);
                 }
                 b = 0;
@@ -222,9 +222,9 @@ public class VideoPlayerRewinder {
                 this.updateRewindRunnable = null;
             }
             onRewindCanceled();
-            j7a j7aVar = this.seekSpeedDrawable;
-            if (j7aVar != null) {
-                j7aVar.b(false);
+            e9a e9aVar = this.seekSpeedDrawable;
+            if (e9aVar != null) {
+                e9aVar.b(false);
             }
         }
     }
@@ -248,9 +248,9 @@ public class VideoPlayerRewinder {
     public void setX(float f) {
         this.value -= (this.x - f) / nm.M(40.0f);
         this.x = f;
-        j7a j7aVar = this.seekSpeedDrawable;
-        if (j7aVar != null) {
-            j7aVar.c(true, getRewindSpeed());
+        e9a e9aVar = this.seekSpeedDrawable;
+        if (e9aVar != null) {
+            e9aVar.c(true, getRewindSpeed());
         }
         updateRewindSpeed();
     }
@@ -261,9 +261,9 @@ public class VideoPlayerRewinder {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void startRewind(ccf ccfVar, boolean z, float f, float f2, j7a j7aVar) {
+    public void startRewind(yff yffVar, boolean z, float f, float f2, e9a e9aVar) {
         boolean z2;
-        ea4 ea4Var;
+        fa4 fa4Var;
         cancelRewind();
         this.videoPlayer = null;
         this.webView = null;
@@ -274,42 +274,42 @@ public class VideoPlayerRewinder {
         this.rewindByBackSeek = z;
         this.rewinding = true;
         this.rewindBackSeekPlayerPosition = -1L;
-        this.videoPlayer = ccfVar;
-        this.seekSpeedDrawable = j7aVar;
+        this.videoPlayer = yffVar;
+        this.seekSpeedDrawable = e9aVar;
         this.playSpeed = f2;
-        if (ccfVar != null && (ea4Var = ccfVar.d) != null) {
-            ea4Var.B1();
-            if (ea4Var.b0 == 0.0f) {
+        if (yffVar != null && (fa4Var = yffVar.d) != null) {
+            fa4Var.B1();
+            if (fa4Var.b0 == 0.0f) {
                 z2 = true;
                 this.wasMuted = z2;
-                this.wasPaused = ccfVar == null && !ccfVar.c0();
+                this.wasPaused = yffVar == null && !yffVar.c0();
                 this.fastSeeking = false;
                 this.rewindLastUpdatePlayerTime = 0L;
                 this.x = f;
                 this.value = getValueBySpeed(!z ? 2.0f : -2.0f);
                 this.rewindBackSeekLastPlayerPosition = -100L;
-                if (j7aVar != null) {
-                    j7aVar.c(false, getRewindSpeed());
-                    j7aVar.b(true);
+                if (e9aVar != null) {
+                    e9aVar.c(false, getRewindSpeed());
+                    e9aVar.b(true);
                 }
                 updateRewindSpeed();
             }
         }
         z2 = false;
         this.wasMuted = z2;
-        this.wasPaused = ccfVar == null && !ccfVar.c0();
+        this.wasPaused = yffVar == null && !yffVar.c0();
         this.fastSeeking = false;
         this.rewindLastUpdatePlayerTime = 0L;
         this.x = f;
         this.value = getValueBySpeed(!z ? 2.0f : -2.0f);
         this.rewindBackSeekLastPlayerPosition = -100L;
-        if (j7aVar != null) {
+        if (e9aVar != null) {
         }
         updateRewindSpeed();
     }
 
     public void updateRewindSpeed() {
-        ccf ccfVar;
+        yff yffVar;
         File file;
         float rewindSpeed = getRewindSpeed();
         boolean z = this.rewindByBackSeek;
@@ -324,11 +324,11 @@ public class VideoPlayerRewinder {
                 }
                 setMuted(z2);
                 setPaused(false);
-                ccf ccfVar2 = this.videoPlayer;
-                if (ccfVar2 != null && this.framesRewinder != null) {
+                yff yffVar2 = this.videoPlayer;
+                if (yffVar2 != null && this.framesRewinder != null) {
                     long j = this.rewindBackSeekPlayerPosition;
                     if (j >= 0) {
-                        ccfVar2.q0(j, false, new jcf(this, b));
+                        yffVar2.q0(j, false, new ggf(this, b));
                     }
                 }
             }
@@ -346,32 +346,32 @@ public class VideoPlayerRewinder {
         setPaused(true);
         setPlaybackSpeed(this.playSpeed);
         VideoFramesRewinder videoFramesRewinder = this.framesRewinder;
-        if (videoFramesRewinder == null || videoFramesRewinder.isReady() || (ccfVar = this.videoPlayer) == null) {
+        if (videoFramesRewinder == null || videoFramesRewinder.isReady() || (yffVar = this.videoPlayer) == null) {
             return;
         }
         VideoFramesRewinder videoFramesRewinder2 = this.framesRewinder;
-        ArrayList arrayList = ccfVar.S;
+        ArrayList arrayList = yffVar.S;
         if (arrayList != null) {
             loop0: for (int size = arrayList.size() - 1; size >= 0; size--) {
-                ArrayList arrayList2 = ((zbf) ccfVar.S.get(size)).d;
+                ArrayList arrayList2 = ((vff) yffVar.S.get(size)).d;
                 int size2 = arrayList2.size();
                 int i = 0;
                 while (i < size2) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    bcf bcfVar = (bcf) obj;
-                    if (!bcfVar.b()) {
-                        bcfVar.e(true);
+                    xff xffVar = (xff) obj;
+                    if (!xffVar.b()) {
+                        xffVar.e(true);
                     }
-                    if (bcfVar.b()) {
-                        file = new File(bcfVar.d.getPath());
+                    if (xffVar.b()) {
+                        file = new File(xffVar.d.getPath());
                         break loop0;
                     }
                 }
             }
         }
-        Uri uri = ccfVar.W;
-        file = (uri == null || !"file".equalsIgnoreCase(uri.getScheme())) ? null : new File(ccfVar.W.getPath());
+        Uri uri = yffVar.W;
+        file = (uri == null || !"file".equalsIgnoreCase(uri.getScheme())) ? null : new File(yffVar.W.getPath());
         videoFramesRewinder2.setup(file);
     }
 
@@ -384,7 +384,7 @@ public class VideoPlayerRewinder {
     public void updateRewindProgressUi(long j, float f, boolean z) {
     }
 
-    public void startRewind(zl8 zl8Var, boolean z, float f, float f2, j7a j7aVar) {
+    public void startRewind(rn8 rn8Var, boolean z, float f, float f2, e9a e9aVar) {
         cancelRewind();
         this.videoPlayer = null;
         this.webView = null;
@@ -395,19 +395,19 @@ public class VideoPlayerRewinder {
         this.rewindByBackSeek = z;
         this.rewinding = true;
         this.rewindBackSeekPlayerPosition = -1L;
-        this.webView = zl8Var;
-        this.seekSpeedDrawable = j7aVar;
+        this.webView = rn8Var;
+        this.seekSpeedDrawable = e9aVar;
         this.playSpeed = f2;
         this.wasMuted = false;
-        this.wasPaused = (zl8Var == null || zl8Var.K) ? false : true;
+        this.wasPaused = (rn8Var == null || rn8Var.K) ? false : true;
         this.fastSeeking = false;
         this.rewindLastUpdatePlayerTime = 0L;
         this.x = f;
         this.value = getValueBySpeed(z ? 2.0f : -2.0f);
         this.rewindBackSeekLastPlayerPosition = -100L;
-        if (j7aVar != null) {
-            j7aVar.c(false, getRewindSpeed());
-            j7aVar.b(true);
+        if (e9aVar != null) {
+            e9aVar.c(false, getRewindSpeed());
+            e9aVar.b(true);
         }
     }
 }

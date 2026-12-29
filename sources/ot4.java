@@ -1,171 +1,160 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ot4 implements no8 {
-    public final no8 a;
+public abstract class ot4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
+    public final float a;
+    public final int b;
+    public final int c;
+    public final View d;
+    public nt4 e;
+    public nt4 f;
+    public boolean h;
+    public int n;
+    public final int[] r = new int[2];
 
-    public ot4(ap8 ap8Var, no8 no8Var) {
-        this.a = no8Var;
+    public ot4(View view) {
+        this.d = view;
+        view.setLongClickable(true);
+        view.addOnAttachStateChangeListener(this);
+        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        int tapTimeout = ViewConfiguration.getTapTimeout();
+        this.b = tapTimeout;
+        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
     }
 
-    @Override // no8
-    public final void A(ixe ixeVar) {
-        this.a.A(ixeVar);
+    public final void a() {
+        nt4 nt4Var = this.f;
+        View view = this.d;
+        if (nt4Var != null) {
+            view.removeCallbacks(nt4Var);
+        }
+        nt4 nt4Var2 = this.e;
+        if (nt4Var2 != null) {
+            view.removeCallbacks(nt4Var2);
+        }
     }
 
-    @Override // no8
-    public final void B(int i, oo8 oo8Var, oo8 oo8Var2) {
-        this.a.B(i, oo8Var, oo8Var2);
+    public abstract vta b();
+
+    public abstract boolean c();
+
+    public boolean d() {
+        vta b = b();
+        if (b == null || !b.a()) {
+            return true;
+        }
+        b.dismiss();
+        return true;
     }
 
-    @Override // no8
-    public final void C(vz6 vz6Var) {
-        this.a.C(vz6Var);
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
+    
+        if (r14 != false) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
+    
+        if (r4 != 3) goto L53;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
+    @Override // android.view.View.OnTouchListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        boolean z;
+        lv3 f;
+        boolean z2 = this.h;
+        View view2 = this.d;
+        if (z2) {
+            vta b = b();
+            if (b != null && b.a() && (f = b.f()) != null && f.isShown()) {
+                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
+                int[] iArr = this.r;
+                view2.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
+                f.getLocationOnScreen(iArr);
+                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
+                boolean b2 = f.b(this.n, obtainNoHistory);
+                obtainNoHistory.recycle();
+                int actionMasked = motionEvent.getActionMasked();
+                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
+                if (b2) {
+                }
+            }
+            if (d()) {
+                z = false;
+            }
+            z = true;
+        } else {
+            if (view2.isEnabled()) {
+                int actionMasked2 = motionEvent.getActionMasked();
+                if (actionMasked2 != 0) {
+                    if (actionMasked2 != 1) {
+                        if (actionMasked2 == 2) {
+                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
+                            if (findPointerIndex >= 0) {
+                                float x = motionEvent.getX(findPointerIndex);
+                                float y = motionEvent.getY(findPointerIndex);
+                                float f2 = this.a;
+                                float f3 = -f2;
+                                if (x < f3 || y < f3 || x >= (view2.getRight() - view2.getLeft()) + f2 || y >= (view2.getBottom() - view2.getTop()) + f2) {
+                                    a();
+                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
+                                    if (c()) {
+                                        z = true;
+                                        if (z) {
+                                            long uptimeMillis = SystemClock.uptimeMillis();
+                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
+                                            view2.onTouchEvent(obtain);
+                                            obtain.recycle();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    a();
+                } else {
+                    this.n = motionEvent.getPointerId(0);
+                    nt4 nt4Var = this.e;
+                    if (nt4Var == null) {
+                        nt4Var = new nt4(this, (byte) 0);
+                        this.e = nt4Var;
+                    }
+                    view2.postDelayed(nt4Var, this.b);
+                    nt4 nt4Var2 = this.f;
+                    if (nt4Var2 == null) {
+                        nt4Var2 = new nt4(this, (byte) 1);
+                        this.f = nt4Var2;
+                    }
+                    view2.postDelayed(nt4Var2, this.c);
+                }
+            }
+            z = false;
+            if (z) {
+            }
+        }
+        this.h = z;
+        return z || z2;
     }
 
-    @Override // no8
-    public final void D(vz6 vz6Var) {
-        this.a.D(vz6Var);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.h = false;
+        this.n = -1;
+        nt4 nt4Var = this.e;
+        if (nt4Var != null) {
+            this.d.removeCallbacks(nt4Var);
+        }
     }
 
-    @Override // no8
-    public final void E(cne cneVar, int i) {
-        this.a.E(cneVar, i);
-    }
-
-    @Override // no8
-    public final void F(n94 n94Var) {
-        this.a.F(n94Var);
-    }
-
-    @Override // no8
-    public final void G(n94 n94Var) {
-        this.a.G(n94Var);
-    }
-
-    @Override // no8
-    public final void H(oh9 oh9Var) {
-        this.a.H(oh9Var);
-    }
-
-    @Override // no8
-    public final void I(int i, boolean z) {
-        this.a.I(i, z);
-    }
-
-    @Override // no8
-    public final void K(zn8 zn8Var) {
-        this.a.K(zn8Var);
-    }
-
-    @Override // no8
-    public final void L(lo8 lo8Var) {
-        this.a.L(lo8Var);
-    }
-
-    @Override // no8
-    public final void M(jm7 jm7Var) {
-        this.a.M(jm7Var);
-    }
-
-    @Override // no8
-    public final void N(int i, int i2) {
-        this.a.N(i, i2);
-    }
-
-    @Override // no8
-    public final void P(boolean z) {
-        this.a.P(z);
-    }
-
-    @Override // no8
-    public final void c(int i) {
-        this.a.c(i);
-    }
-
-    @Override // no8
-    public final void e(edf edfVar) {
-        this.a.e(edfVar);
-    }
-
-    @Override // no8
-    public final void f(int i) {
-        this.a.f(i);
-    }
-
-    @Override // no8
-    public final void g(int i) {
-        this.a.g(i);
-    }
-
-    @Override // no8
-    public final void h(boolean z) {
-        this.a.h(z);
-    }
-
-    @Override // no8
-    public final void i(mo8 mo8Var) {
-        this.a.i(mo8Var);
-    }
-
-    @Override // no8
-    public final void j(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override // no8
-    public final void k(int i) {
-        this.a.k(i);
-    }
-
-    @Override // no8
-    public final void l(n10 n10Var) {
-        this.a.l(n10Var);
-    }
-
-    @Override // no8
-    public final void m(fxe fxeVar) {
-        this.a.m(fxeVar);
-    }
-
-    @Override // no8
-    public final void o(boolean z) {
-        this.a.o(z);
-    }
-
-    @Override // no8
-    public final void onRenderedFirstFrame() {
-        this.a.onRenderedFirstFrame();
-    }
-
-    @Override // no8
-    public final void p(int i, boolean z) {
-        this.a.p(i, z);
-    }
-
-    @Override // no8
-    public final void q(float f) {
-        this.a.q(f);
-    }
-
-    @Override // no8
-    public final void r(int i, nz6 nz6Var) {
-        this.a.r(i, nz6Var);
-    }
-
-    @Override // no8
-    public final void t(int i) {
-        this.a.t(i);
-    }
-
-    @Override // no8
-    public final void v(boolean z) {
-        this.a.v(z);
-    }
-
-    @Override // no8
-    public final void y(k63 k63Var) {
-        this.a.y(k63Var);
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
     }
 }

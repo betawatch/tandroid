@@ -14,7 +14,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class Tasks {
     private Tasks() {
@@ -22,16 +22,16 @@ public final class Tasks {
 
     public static <TResult> TResult await(Task<TResult> task, long j, TimeUnit timeUnit) {
         if (Looper.getMainLooper() == Looper.myLooper()) {
-            vce.b("Must not be called on the main application thread");
+            rfe.b("Must not be called on the main application thread");
             return null;
         }
         Looper myLooper = Looper.myLooper();
         if (myLooper != null && Objects.equals(myLooper.getThread().getName(), "GoogleApiHandler")) {
-            vce.b("Must not be called on GoogleApiHandler thread.");
+            rfe.b("Must not be called on GoogleApiHandler thread.");
             return null;
         }
-        dvh.i(task, "Task must not be null");
-        dvh.i(timeUnit, "TimeUnit must not be null");
+        ryh.i(task, "Task must not be null");
+        ryh.i(timeUnit, "TimeUnit must not be null");
         if (task.isComplete()) {
             return (TResult) zza(task);
         }
@@ -45,8 +45,8 @@ public final class Tasks {
 
     @Deprecated
     public static <TResult> Task<TResult> call(Executor executor, Callable<TResult> callable) {
-        dvh.i(executor, "Executor must not be null");
-        dvh.i(callable, "Callback must not be null");
+        ryh.i(executor, "Executor must not be null");
+        ryh.i(callable, "Callback must not be null");
         zzw zzwVar = new zzw();
         executor.execute(new zzx(zzwVar, callable));
         return zzwVar;
@@ -77,7 +77,7 @@ public final class Tasks {
         Iterator<? extends Task<?>> it = collection.iterator();
         while (it.hasNext()) {
             if (it.next() == null) {
-                i1g.h("null tasks are not accepted");
+                i3g.j("null tasks are not accepted");
                 return null;
             }
         }
@@ -99,13 +99,13 @@ public final class Tasks {
     }
 
     public static <T> Task<T> withTimeout(Task<T> task, long j, TimeUnit timeUnit) {
-        dvh.i(task, "Task must not be null");
-        dvh.a("Timeout must be positive", j > 0);
-        dvh.i(timeUnit, "TimeUnit must not be null");
+        ryh.i(task, "Task must not be null");
+        ryh.a("Timeout must be positive", j > 0);
+        ryh.i(timeUnit, "TimeUnit must not be null");
         final zzb zzbVar = new zzb();
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(zzbVar);
-        final c7g c7gVar = new c7g(Looper.getMainLooper());
-        c7gVar.postDelayed(new Runnable() { // from class: com.google.android.gms.tasks.zzad
+        final wag wagVar = new wag(Looper.getMainLooper());
+        wagVar.postDelayed(new Runnable() { // from class: com.google.android.gms.tasks.zzad
             @Override // java.lang.Runnable
             public final /* synthetic */ void run() {
                 TaskCompletionSource.this.trySetException(new TimeoutException());
@@ -114,7 +114,7 @@ public final class Tasks {
         task.addOnCompleteListener(new OnCompleteListener() { // from class: com.google.android.gms.tasks.zzac
             @Override // com.google.android.gms.tasks.OnCompleteListener
             public final /* synthetic */ void onComplete(Task task2) {
-                c7g.this.removeCallbacksAndMessages(null);
+                wag.this.removeCallbacksAndMessages(null);
                 TaskCompletionSource taskCompletionSource2 = taskCompletionSource;
                 if (task2.isSuccessful()) {
                     taskCompletionSource2.trySetResult(task2.getResult());
@@ -201,10 +201,10 @@ public final class Tasks {
         if (Looper.getMainLooper() != Looper.myLooper()) {
             Looper myLooper = Looper.myLooper();
             if (myLooper != null && Objects.equals(myLooper.getThread().getName(), "GoogleApiHandler")) {
-                vce.b("Must not be called on GoogleApiHandler thread.");
+                rfe.b("Must not be called on GoogleApiHandler thread.");
                 return null;
             }
-            dvh.i(task, "Task must not be null");
+            ryh.i(task, "Task must not be null");
             if (task.isComplete()) {
                 return (TResult) zza(task);
             }
@@ -213,7 +213,7 @@ public final class Tasks {
             zzaaVar.zza();
             return (TResult) zza(task);
         }
-        vce.b("Must not be called on the main application thread");
+        rfe.b("Must not be called on the main application thread");
         return null;
     }
 }

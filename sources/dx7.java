@@ -1,81 +1,39 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.HashSet;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class dx7 {
-    public static String d;
-    public static cx7 g;
-    public final Context a;
-    public final NotificationManager b;
-    public static final Object c = new Object();
-    public static HashSet e = new HashSet();
-    public static final Object f = new Object();
+public final class dx7 implements ax7 {
+    public final ex7 a;
+    public final WeakReference b;
+    public final int c;
 
-    public dx7(Context context) {
-        this.a = context;
-        this.b = (NotificationManager) context.getSystemService("notification");
+    public dx7(ex7 ex7Var, ax7 ax7Var) {
+        this.a = ex7Var;
+        this.b = new WeakReference(ax7Var);
+        this.c = System.identityHashCode(ax7Var);
     }
 
-    public static dx7 c(Context context) {
-        return new dx7(context);
-    }
-
-    public final boolean a() {
-        Method method;
-        Integer num;
-        if (Build.VERSION.SDK_INT >= 24) {
-            return kj0.a(this.b);
+    @Override // ax7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ax7 ax7Var = (ax7) this.b.get();
+        if (ax7Var != null) {
+            ax7Var.didReceivedNotification(i, i2, objArr);
+        } else {
+            this.a.n(this, i);
         }
-        Context context = this.a;
-        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
-        ApplicationInfo applicationInfo = context.getApplicationInfo();
-        String packageName = context.getApplicationContext().getPackageName();
-        int i = applicationInfo.uid;
-        try {
-            Class<?> cls = Class.forName(AppOpsManager.class.getName());
-            Class<?> cls2 = Integer.TYPE;
-            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
-            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
-            num.getClass();
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
-        }
-        return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
     }
 
-    public final void b(int i, String str) {
-        this.b.cancel(str, i);
+    public final boolean equals(Object obj) {
+        ax7 ax7Var;
+        if (this != obj) {
+            return (obj instanceof dx7) && (ax7Var = (ax7) this.b.get()) != null && ax7Var == ((dx7) obj).b.get();
+        }
+        return true;
     }
 
-    public final void d(int i, Notification notification) {
-        e(null, i, notification);
-    }
-
-    public final void e(String str, int i, Notification notification) {
-        Bundle bundle = notification.extras;
-        if (bundle == null || !bundle.getBoolean("android.support.useSideChannel")) {
-            this.b.notify(str, i, notification);
-            return;
-        }
-        zw7 zw7Var = new zw7(this.a.getPackageName(), i, str, notification);
-        synchronized (f) {
-            cx7 cx7Var = g;
-            if (cx7Var == null) {
-                cx7Var = new cx7(this.a.getApplicationContext());
-                g = cx7Var;
-            }
-            cx7Var.b.obtainMessage(0, zw7Var).sendToTarget();
-        }
-        this.b.cancel(str, i);
+    public final int hashCode() {
+        return this.c;
     }
 }

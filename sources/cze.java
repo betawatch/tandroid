@@ -1,63 +1,126 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.drawable.ShapeDrawable;
 import android.view.View;
+import com.google.firebase.datatransport.TransportRegistrar;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.TurnCustomizer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class cze extends c3f {
-    static {
-        c3f.h(new cze());
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class cze implements re, xme, yme, c66, Vector.TLDeserializer, i4f, qs2, NativeLifecycleLock.NativeDisposer, g05 {
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ cze(byte b) {
+        this.a = b;
     }
 
-    public static d3f i(int i, String str, String str2, String str3, aze azeVar) {
-        return j(i, str, str2, str3, azeVar, false, null, null);
+    public static /* synthetic */ void e() {
+        throw new ClassCastException();
     }
 
-    public static d3f j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, a0 a0Var) {
-        d3f M = d3f.M(cze.class);
-        M.d = i;
-        M.m = str;
-        M.n = str2;
-        M.o = str3;
-        M.E = onClickListener;
-        M.e = z;
-        M.F = onClickListener2;
-        M.H = a0Var;
-        return M;
+    public static /* synthetic */ void f(Object obj, String str) {
+        throw new RuntimeException(str + obj);
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        dze dzeVar = (dze) view;
-        CharSequence charSequence = d3fVar.m;
-        CharSequence charSequence2 = d3fVar.n;
-        CharSequence charSequence3 = d3fVar.o;
-        View.OnClickListener onClickListener = d3fVar.E;
-        boolean z2 = d3fVar.e;
-        View.OnClickListener onClickListener2 = d3fVar.F;
-        Object obj = d3fVar.H;
-        dzeVar.a(charSequence, charSequence2, charSequence3, onClickListener, z2, onClickListener2, obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null);
+    public static /* synthetic */ void g(String str, Throwable th) {
+        throw new RuntimeException(str, th);
     }
 
-    @Override // c3f
-    public final boolean c(d3f d3fVar, d3f d3fVar2) {
-        return TextUtils.equals(d3fVar.m, d3fVar2.m) && TextUtils.equals(d3fVar.n, d3fVar2.n) && TextUtils.equals(d3fVar.o, d3fVar2.o) && d3fVar.F == d3fVar2.F;
+    public static /* synthetic */ void h(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
     }
 
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new dze(context, wieVar);
+    public static /* synthetic */ void i(Throwable th) {
+        throw new RuntimeException(th);
     }
 
-    @Override // c3f
-    public final boolean e(d3f d3fVar, d3f d3fVar2) {
-        return d3fVar.d == d3fVar2.d;
+    public static /* synthetic */ void m(Object obj, String str) {
+        throw new RuntimeException(str + obj);
     }
 
-    @Override // c3f
-    public final boolean f() {
-        return false;
+    @Override // yme
+    public final void a(int i, View view) {
+        r0f r0fVar = (r0f) view;
+        ShapeDrawable shapeDrawable = r0fVar.m0;
+        if (shapeDrawable != null) {
+            shapeDrawable.getPaint().setColor(i);
+            r0fVar.m0.invalidateSelf();
+        }
+    }
+
+    @Override // xme
+    public final int b(View view) {
+        ShapeDrawable shapeDrawable = ((r0f) view).m0;
+        if (shapeDrawable != null) {
+            return shapeDrawable.getPaint().getColor();
+        }
+        return 0;
+    }
+
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final Object deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 9:
+                return TLRPC.PollAnswer.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return Vector.Int.TLDeserialize(inputSerializedData, i, z);
+            default:
+                return Vector.Long.TLDeserialize(inputSerializedData, i, z);
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        TurnCustomizer.lambda$dispose$0(j);
+    }
+
+    @Override // g05
+    public final Object k(Object obj) {
+        int i = r8f.W1;
+        return 0;
+    }
+
+    @Override // c66
+    public final void l(Exception exc) {
+        ug4.g(exc, true);
+    }
+
+    @Override // qs2
+    public final Object q0(vn2 vn2Var) {
+        e4f lambda$getComponents$0;
+        e4f lambda$getComponents$1;
+        e4f lambda$getComponents$2;
+        switch (this.a) {
+            case 11:
+                lambda$getComponents$0 = TransportRegistrar.lambda$getComponents$0(vn2Var);
+                return lambda$getComponents$0;
+            case 12:
+                lambda$getComponents$1 = TransportRegistrar.lambda$getComponents$1(vn2Var);
+                return lambda$getComponents$1;
+            default:
+                lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(vn2Var);
+                return lambda$getComponents$2;
+        }
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
+        switch (this.a) {
+            case 0:
+                zeVar.dismiss();
+                break;
+            default:
+                zeVar.dismiss();
+                break;
+        }
+    }
+
+    @Override // i4f
+    public final void c(Exception exc) {
     }
 }

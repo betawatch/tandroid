@@ -2,14 +2,14 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class wa0 {
     public ya0 a;
     public List b;
     public List c;
     public Boolean d;
-    public m13 e;
+    public n13 e;
     public List f;
     public int g;
     public byte h;
@@ -26,7 +26,7 @@ public final class wa0 {
         if ((this.h & 1) == 0) {
             sb.append(" uiOrientation");
         }
-        vce.b(du2.o("Missing required properties:", sb));
+        rfe.b(eu2.o("Missing required properties:", sb));
         return null;
     }
 }

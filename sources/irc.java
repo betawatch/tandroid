@@ -2,25 +2,42 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class irc extends grc {
-    public String token;
+public final class irc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public int backdrop_id;
+    public int center_color;
+    public int edge_color;
+    public String name;
+    public int pattern_color;
+    public int text_color;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "statsGraphAsync";
+        return "shareThemeBackdropOption";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.token = inputSerializedData.readString(z);
+        this.backdrop_id = inputSerializedData.readInt32(z);
+        this.name = inputSerializedData.readString(z);
+        this.center_color = inputSerializedData.readInt32(z);
+        this.edge_color = inputSerializedData.readInt32(z);
+        this.pattern_color = inputSerializedData.readInt32(z);
+        this.text_color = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1244130093);
-        outputSerializedData.writeString(this.token);
+        outputSerializedData.writeInt32(1170331218);
+        outputSerializedData.writeInt32(this.backdrop_id);
+        outputSerializedData.writeString(this.name);
+        outputSerializedData.writeInt32(this.center_color);
+        outputSerializedData.writeInt32(this.edge_color);
+        outputSerializedData.writeInt32(this.pattern_color);
+        outputSerializedData.writeInt32(this.text_color);
     }
 }

@@ -1,90 +1,149 @@
 // default package
 
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
+import java.util.Collection;
 import java.util.Iterator;
-import java.util.Set;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class dgg {
-    public static final el6 i = new el6("SessionTransController", null);
-    public final bf1 a;
-    public hia f;
-    public jb1 g;
-    public nia h;
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
-    public byte e = 0;
-    public final gh9 c = new gh9(Looper.getMainLooper(), (byte) 3);
-    public final ofg d = new ofg(this, 0);
+public abstract class dgg extends afg implements List, RandomAccess {
+    public static final nfg f = new nfg(sjg.r, 0);
 
-    public dgg(bf1 bf1Var) {
-        this.a = bf1Var;
+    public static sjg m(int i, Object[] objArr) {
+        return i == 0 ? sjg.r : new sjg(i, objArr);
     }
 
-    public final ai9 a() {
-        hia hiaVar = this.f;
-        el6 el6Var = i;
-        if (hiaVar == null) {
-            el6Var.b("skip transferring as SessionManager is null", new Object[0]);
-            return null;
-        }
-        cf1 c = hiaVar.c();
-        if (c == null) {
-            el6Var.b("skip transferring as CastSession is null", new Object[0]);
-            return null;
-        }
-        dvh.e("Must be called from the main thread.");
-        return c.j;
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public final void b(int i2) {
-        jb1 jb1Var = this.g;
-        if (jb1Var != null) {
-            jb1Var.d = true;
-            lb1 lb1Var = jb1Var.b;
-            if (lb1Var != null && lb1Var.b.cancel(true)) {
-                jb1Var.a = null;
-                jb1Var.b = null;
-                jb1Var.c = null;
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // afg
+    public int c(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (int i = 0; i < size; i++) {
+                        if (x8i.a(get(i), list.get(i))) {
+                        }
+                    }
+                    return true;
+                }
+                nfg listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || !x8i.a(listIterator.next(), it.next())) {
+                            break;
+                        }
+                    } else if (!it.hasNext()) {
+                        return true;
+                    }
+                }
             }
         }
-        i.b("notify failed transfer with type = %d, reason = %d", Integer.valueOf(this.e), Integer.valueOf(i2));
-        Iterator it = new HashSet(this.b).iterator();
-        while (it.hasNext()) {
-            zoh zohVar = (zoh) it.next();
-            byte b = this.e;
-            switch (zohVar.a) {
-                case 0:
-                    fuh.j.b("onTransferFailed with type = %d and reason = %d", Integer.valueOf(b), Integer.valueOf(i2));
-                    fuh fuhVar = (fuh) zohVar.b;
-                    fuhVar.c();
-                    z5i b2 = fuhVar.c.b(fuhVar.g);
-                    n5i m = o5i.m(b2.d());
-                    m.c();
-                    o5i.v((o5i) m.b, b);
-                    m.c();
-                    o5i.w((o5i) m.b, i2);
-                    b2.e((o5i) m.a());
-                    fuhVar.a.a((b6i) b2.a(), yv7.I3);
-                    fuhVar.i = false;
-                    break;
-                default:
-                    an8 an8Var = new an8(11);
-                    an8Var.b = Integer.valueOf(i2);
-                    un2 un2Var = (un2) zohVar.b;
-                    an8Var.c = Boolean.valueOf(((y8g) un2Var.c).c == 2);
-                    un2.O(un2Var, new xji(an8Var));
-                    break;
-            }
-        }
-        c();
+        return false;
     }
 
-    public final void c() {
-        this.c.removeCallbacks(this.d);
-        this.e = (byte) 0;
-        this.h = null;
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: l */
+    public dgg subList(int i, int i2) {
+        bci.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? sjg.r : new bgg(this, i, i3);
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final nfg listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? f : new nfg(this, i);
+        }
+        bs3.d(bci.c(i, size, "index"));
+        return null;
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

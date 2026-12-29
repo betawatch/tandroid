@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzio extends dob implements kx4 {
+final class zzio extends lqb implements lx4 {
     Object zza;
     Object zzb;
     int zzc;
@@ -14,21 +14,21 @@ final class zzio extends dob implements kx4 {
     final /* synthetic */ String zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzio(zziz zzizVar, zzip zzipVar, String str, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzio(zziz zzizVar, zzip zzipVar, String str, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzd = zzizVar;
         this.zze = zzipVar;
         this.zzf = str;
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        return new zzio(this.zzd, this.zze, this.zzf, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzio(this.zzd, this.zze, this.zzf, wy2Var);
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzio) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzio) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x0079, code lost:
@@ -46,7 +46,7 @@ final class zzio extends dob implements kx4 {
         zzzq zzzqVar;
         zzmf zzmfVar;
         int i = this.zzc;
-        qz2 qz2Var = qz2.a;
+        sz2 sz2Var = sz2.a;
         try {
         } catch (Exception e) {
             zzip zzipVar = this.zze;
@@ -57,7 +57,7 @@ final class zzio extends dob implements kx4 {
             zzh = zzipVar.zzh(e, zzizVar, this);
         }
         if (i == 0) {
-            gwh.b(obj);
+            wzh.b(obj);
             zziz zzizVar2 = this.zzd;
             zzizVar2.zza = new zzcs();
             zzzq zzi = zzzq.zzi(zzpp.zzh().zzj(this.zzf));
@@ -71,22 +71,22 @@ final class zzio extends dob implements kx4 {
             this.zzb = zzb;
             this.zzc = 1;
             zzg = zzipVar2.zzg(zzi2, zzizVar2, this);
-            if (zzg != qz2Var) {
+            if (zzg != sz2Var) {
                 zzzqVar = zzi;
                 zzmfVar = zzb;
             }
-            return qz2Var;
+            return sz2Var;
         }
         if (i != 1) {
-            gwh.b(obj);
-            return j4f.a;
+            wzh.b(obj);
+            return a8f.a;
         }
         zzmfVar = (zzmf) this.zzb;
         zzzqVar = (zzzq) this.zza;
-        gwh.b(obj);
+        wzh.b(obj);
         zzmfVar.zzf();
         new Long(zzmfVar.zza(TimeUnit.MICROSECONDS));
         zzzqVar.zzf();
-        return j4f.a;
+        return a8f.a;
     }
 }

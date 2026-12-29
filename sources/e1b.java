@@ -1,55 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class e1b extends ClickableSpan {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ wie d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ String h;
+public final /* synthetic */ class e1b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v4b b;
+    public final /* synthetic */ int c;
 
-    public e1b(boolean[] zArr, int i, Context context, wie wieVar, long j, String str, String str2) {
-        this.a = zArr;
-        this.b = i;
-        this.c = context;
-        this.d = wieVar;
-        this.e = j;
-        this.f = str;
-        this.h = str2;
+    public /* synthetic */ e1b(v4b v4bVar, int i, byte b) {
+        this.a = b;
+        this.b = v4bVar;
+        this.c = i;
     }
 
-    @Override // android.text.style.ClickableSpan
+    @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+        byte b = this.a;
+        int i = this.c;
+        v4b v4bVar = this.b;
+        switch (b) {
+            case 0:
+                v4bVar.T2 = i;
+                d3b d3bVar = v4bVar.T1;
+                d3bVar.E(d3bVar.getCurrentPosition() + (i > v4bVar.v1() ? 1 : -1));
+                break;
+            case 1:
+                v4bVar.T2 = i;
+                d3b d3bVar2 = v4bVar.T1;
+                d3bVar2.E(d3bVar2.getCurrentPosition() + (i > v4bVar.v1() ? 1 : -1));
+                break;
+            case 2:
+                v4bVar.T2 = i;
+                d3b d3bVar3 = v4bVar.T1;
+                d3bVar3.E(d3bVar3.getCurrentPosition() + (i > v4bVar.v1() ? 1 : -1));
+                break;
+            default:
+                v4bVar.T2 = i;
+                d3b d3bVar4 = v4bVar.T1;
+                d3bVar4.E(d3bVar4.getCurrentPosition() + (i > v4bVar.v1() ? 1 : -1));
+                break;
         }
-        zArr[0] = true;
-        int i = this.b;
-        e eVar = new e(zArr, i, this.c, this.d, (byte) 9);
-        long j = this.e;
-        String str = this.f;
-        if (j != 0) {
-            eVar.a(Long.valueOf(j), str);
-            return;
-        }
-        p6e p6eVar = new p6e();
-        p6eVar.slug = this.h.concat("-1");
-        ConnectionsManager.getInstance(i).sendRequest(p6eVar, new ata(eVar, str, (byte) 4));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(textPaint.linkColor);
-        textPaint.setUnderlineText(false);
     }
 }

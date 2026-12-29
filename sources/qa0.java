@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qa0 extends e13 {
+public final class qa0 extends f13 {
     public final String a;
     public final String b;
     public final String c;
@@ -23,8 +23,8 @@ public final class qa0 extends e13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof e13) {
-            qa0 qa0Var = (qa0) ((e13) obj);
+        if (obj instanceof f13) {
+            qa0 qa0Var = (qa0) ((f13) obj);
             if (this.a.equals(qa0Var.a) && this.b.equals(qa0Var.b)) {
                 String str = qa0Var.c;
                 String str2 = this.c;

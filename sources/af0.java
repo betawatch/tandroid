@@ -4,9 +4,9 @@ import android.os.Bundle;
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class af0 implements b8f, re {
+public final /* synthetic */ class af0 implements sbf, re {
     public final /* synthetic */ byte a;
     public final /* synthetic */ cf0 b;
 
@@ -15,16 +15,16 @@ public final /* synthetic */ class af0 implements b8f, re {
         this.b = cf0Var;
     }
 
-    @Override // b8f
+    @Override // sbf
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        d3f d3fVar = (d3f) obj;
+        v6f v6fVar = (v6f) obj;
         final View view = (View) obj2;
         final cf0 cf0Var = this.b;
-        if (cf0Var.c.h(d3fVar)) {
+        if (cf0Var.c.h(v6fVar)) {
             return;
         }
-        int i = d3fVar.d;
-        if (i == 2 || d3fVar.a == 17) {
+        int i = v6fVar.d;
+        if (i == 2 || v6fVar.a == 17) {
             Bundle bundle = new Bundle();
             bundle.putLong("user_id", cf0Var.getUserConfig().e());
             bundle.putInt("chatMode", 5);
@@ -40,18 +40,18 @@ public final /* synthetic */ class af0 implements b8f, re {
             return;
         }
         if (i == 6) {
-            k61 k61Var = cf0Var.c;
+            l61 l61Var = cf0Var.c;
             cf0Var.s = true;
-            k61Var.h = true;
+            l61Var.h = true;
             cf0Var.b.j3.O(true);
             cf0Var.h0(true);
             return;
         }
         final byte b2 = 0;
         if (i == 7) {
-            k61 k61Var2 = cf0Var.c;
+            l61 l61Var2 = cf0Var.c;
             cf0Var.s = false;
-            k61Var2.h = false;
+            l61Var2.h = false;
             cf0Var.b.j3.O(true);
             cf0Var.h0(true);
             return;
@@ -74,7 +74,7 @@ public final /* synthetic */ class af0 implements b8f, re {
             cf0Var.h0(true);
         } else {
             if (i == 8) {
-                qk.x(cf0Var.getParentActivity(), ki6.M0(2131752766, null), ki6.M0(2131752768, null), cf0Var.I, new ok() { // from class: bf0
+                qk.x(cf0Var.getParentActivity(), fj6.M0(2131752766, null), fj6.M0(2131752768, null), cf0Var.I, new ok() { // from class: bf0
                     @Override // ok
                     public final void C(int i2, int i3, boolean z) {
                         byte b3 = b2;
@@ -83,12 +83,12 @@ public final /* synthetic */ class af0 implements b8f, re {
                         switch (b3) {
                             case 0:
                                 cf0Var2.I = i2;
-                                ((tfe) view2).w(ki6.Q(i2), true);
+                                ((pie) view2).w(fj6.Q(i2), true);
                                 cf0Var2.h0(true);
                                 break;
                             default:
                                 cf0Var2.J = i2;
-                                ((tfe) view2).w(ki6.Q(i2), true);
+                                ((pie) view2).w(fj6.Q(i2), true);
                                 cf0Var2.h0(true);
                                 break;
                         }
@@ -97,7 +97,7 @@ public final /* synthetic */ class af0 implements b8f, re {
                 return;
             }
             if (i == 9) {
-                qk.x(cf0Var.getParentActivity(), ki6.M0(2131752769, null), ki6.M0(2131752768, null), cf0Var.J, new ok() { // from class: bf0
+                qk.x(cf0Var.getParentActivity(), fj6.M0(2131752769, null), fj6.M0(2131752768, null), cf0Var.J, new ok() { // from class: bf0
                     @Override // ok
                     public final void C(int i2, int i3, boolean z) {
                         byte b3 = b;
@@ -106,12 +106,12 @@ public final /* synthetic */ class af0 implements b8f, re {
                         switch (b3) {
                             case 0:
                                 cf0Var2.I = i2;
-                                ((tfe) view2).w(ki6.Q(i2), true);
+                                ((pie) view2).w(fj6.Q(i2), true);
                                 cf0Var2.h0(true);
                                 break;
                             default:
                                 cf0Var2.J = i2;
-                                ((tfe) view2).w(ki6.Q(i2), true);
+                                ((pie) view2).w(fj6.Q(i2), true);
                                 cf0Var2.h0(true);
                                 break;
                         }
@@ -120,7 +120,7 @@ public final /* synthetic */ class af0 implements b8f, re {
             } else if (i == 10) {
                 boolean z = !cf0Var.w;
                 cf0Var.w = z;
-                ((xfe) view).setChecked(z);
+                ((tie) view).setChecked(z);
                 cf0Var.h0(true);
             }
         }

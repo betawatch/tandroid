@@ -1,40 +1,37 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class sqd extends TLMethod {
-    public boolean by_location;
-    public boolean check_limit;
-    private int flags;
-    public boolean for_community_peer;
-    public boolean for_personal;
+    public long hash;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return uad.a(inputSerializedData, i, z);
+        v7d v7dVar;
+        if (i != -2027776014) {
+            v7dVar = i != 1140283053 ? null : new x7d();
+        } else {
+            w7d w7dVar = new w7d();
+            w7dVar.providers = new ArrayList<>();
+            v7dVar = w7dVar;
+        }
+        return (v7d) TLObject.TLdeserialize("agent.Providers", v7dVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.getAdminedPublicChannels";
+        return "agent.getProviders";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-122669393);
-        int flag = TLObject.setFlag(this.flags, 1, this.by_location);
-        this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 2, this.check_limit);
-        this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 4, this.for_personal);
-        this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 8, this.for_community_peer);
-        this.flags = flag4;
-        outputSerializedData.writeInt32(flag4);
+        outputSerializedData.writeInt32(-837913581);
+        outputSerializedData.writeInt64(this.hash);
     }
 }

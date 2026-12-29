@@ -1,105 +1,12 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.SurfaceHolder;
-import android.view.TextureView;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class y94 implements pcf, q50, SurfaceHolder.Callback, TextureView.SurfaceTextureListener {
-    public final /* synthetic */ ea4 a;
+public final /* synthetic */ class y94 implements hx4 {
+    public final /* synthetic */ int a;
 
-    public y94(ea4 ea4Var) {
-        this.a = ea4Var;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        ea4 ea4Var = this.a;
-        ig2 ig2Var = ea4Var.s0;
-        if (ig2Var != null) {
-            ig2Var.execute(new ir1((Object) this, (Object) surfaceTexture, i, i2, (byte) 5));
-            return;
-        }
-        Surface surface = new Surface(surfaceTexture);
-        ea4Var.t1(surface);
-        ea4Var.U = surface;
-        ea4Var.g1(i, i2);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ea4 ea4Var = this.a;
-        ArrayList arrayList = ea4Var.t0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            if (((ccf) ((gbf) obj)).N.onSurfaceDestroyed(surfaceTexture)) {
-                return false;
-            }
-        }
-        ig2 ig2Var = ea4Var.s0;
-        if (ig2Var != null) {
-            ig2Var.execute(new wy3(this, surfaceTexture));
-            return true;
-        }
-        ea4Var.t1(null);
-        ea4Var.g1(0, 0);
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ea4 ea4Var = this.a;
-        ig2 ig2Var = ea4Var.s0;
-        if (ig2Var != null) {
-            ig2Var.execute(new mu(this, surfaceTexture, i, i2));
-        } else {
-            ea4Var.g1(i, i2);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        ea4 ea4Var = this.a;
-        ig2 ig2Var = ea4Var.s0;
-        if (ig2Var != null) {
-            ig2Var.execute(new b04(this, surfaceTexture, (byte) 11));
-            return;
-        }
-        ArrayList arrayList = ea4Var.t0;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((ccf) ((gbf) obj)).N.onSurfaceTextureUpdated(surfaceTexture);
-        }
-    }
-
-    @Override // android.view.SurfaceHolder.Callback
-    public final void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
-        this.a.g1(i2, i3);
-    }
-
-    @Override // android.view.SurfaceHolder.Callback
-    public final void surfaceCreated(SurfaceHolder surfaceHolder) {
-        ea4 ea4Var = this.a;
-        if (ea4Var.W) {
-            ea4Var.t1(surfaceHolder.getSurface());
-        }
-    }
-
-    @Override // android.view.SurfaceHolder.Callback
-    public final void surfaceDestroyed(SurfaceHolder surfaceHolder) {
-        ea4 ea4Var = this.a;
-        if (ea4Var.W) {
-            ea4Var.t1(null);
-        }
-        ea4Var.g1(0, 0);
+    @Override // hx4
+    public final Object apply(Object obj) {
+        return Integer.valueOf(this.a);
     }
 }

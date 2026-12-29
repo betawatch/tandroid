@@ -1,533 +1,534 @@
 // default package
 
-import java.util.Arrays;
-import java.util.concurrent.locks.ReentrantLock;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class l39 {
-    public static final l39 x = new l39();
-    public volatile int b;
-    public int c;
-    public int d;
-    public int e;
-    public k39 f;
-    public long g;
-    public int h;
-    public int k;
-    public int l;
-    public double m;
-    public double t;
-    public boolean w;
-    public final ReentrantLock a = new ReentrantLock();
-    public double i = Double.NaN;
-    public final float[] j = new float[1024];
-    public final float[] n = new float[1024];
-    public final float[] o = new float[1024];
-    public final float[] p = new float[1024];
-    public final float[] q = new float[512];
-    public final float[] r = new float[512];
-    public final float[] s = new float[512];
-    public final j39 u = new j39();
-    public final j39 v = new j39();
+    public static final q66[] y = {new q66(96.0d, 30.0d, 14.0d, 30.0d), new q66(138.0d, 26.0d, -10.0d, 26.0d), new q66(176.0d, 22.0d, 6.0d, 22.0d)};
+    public double a;
+    public double b;
+    public double e;
+    public double k;
+    public double l;
+    public k39 o;
+    public double p;
+    public double q;
+    public double r;
+    public double s;
+    public double c = 60.0d;
+    public double d = 1.0d;
+    public double f = 400.0d;
+    public double g = 400.0d;
+    public double h = 0.35d;
+    public double i = 1.0d;
+    public double j = 1.0d;
+    public final ArrayList m = new ArrayList();
+    public byte n = 0;
+    public final double[] t = new double[3];
+    public final HashMap u = new HashMap();
+    public final HashMap v = new HashMap();
+    public final ArrayList w = new ArrayList();
+    public final double[] x = new double[2];
 
-    public l39() {
-        for (int i = 0; i < 1024; i++) {
-            this.p[i] = (float) (0.5d - (Math.cos((i * 6.283185307179586d) / 1024.0d) * 0.5d));
-        }
-        for (int i2 = 0; i2 < 512; i2++) {
-            double d = (i2 * (-6.283185307179586d)) / 1024.0d;
-            this.q[i2] = (float) Math.cos(d);
-            this.r[i2] = (float) Math.sin(d);
-        }
+    public static double b(double d) {
+        return Math.sqrt(d) * 2.2d;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:145:0x0264  */
-    /* JADX WARN: Removed duplicated region for block: B:147:0x01bf  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0146  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0238  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0288 A[LOOP:5: B:54:0x0286->B:55:0x0288, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x029b A[LOOP:6: B:58:0x0299->B:59:0x029b, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x02eb A[LOOP:7: B:62:0x02e9->B:63:0x02eb, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0326 A[LOOP:9: B:69:0x0322->B:71:0x0326, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x035c  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x035e A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0367  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(float f) {
-        float[] fArr;
-        int i;
-        float f2;
-        double[] dArr;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        double d;
-        int i9;
-        int i10;
-        int i11;
-        double d2;
-        double d3;
-        int i12;
-        int i13;
-        double d4;
-        int i14;
-        int i15;
-        double exp;
-        int i16 = this.k;
-        int i17 = 0;
-        int i18 = 1024;
-        float[] fArr2 = this.j;
-        if (i16 < 1024) {
-            this.k = i16 + 1;
-            fArr2[i16] = f;
-        } else {
-            System.arraycopy(fArr2, 1, fArr2, 0, 1023);
-            fArr2[1023] = f;
-        }
-        this.g++;
-        this.m += f * f;
-        int i19 = this.l + 1;
-        this.l = i19;
-        if (i19 >= 512) {
-            this.l = 0;
-            if (this.k == 1024) {
-                int i20 = 0;
-                while (true) {
-                    fArr = this.n;
-                    if (i20 >= 1024) {
-                        break;
-                    }
-                    fArr[Integer.reverse(i20) >>> 22] = fArr2[i20] * this.p[i20];
-                    i20++;
-                }
-                float[] fArr3 = this.o;
-                Arrays.fill(fArr3, 0.0f);
-                int i21 = 2;
-                while (i21 <= i18) {
-                    int i22 = i21 >> 1;
-                    int i23 = i18 / i21;
-                    int i24 = 0;
-                    while (i24 < i18) {
-                        for (int i25 = 0; i25 < i22; i25++) {
-                            int i26 = i24 + i25;
-                            int i27 = i26 + i22;
-                            int i28 = i25 * i23;
-                            float f3 = this.q[i28];
-                            float f4 = this.r[i28];
-                            float f5 = fArr[i27];
-                            float f6 = fArr3[i27];
-                            float f7 = (f5 * f3) - (f6 * f4);
-                            float f8 = (f6 * f3) + (f5 * f4);
-                            fArr[i27] = fArr[i26] - f7;
-                            fArr3[i27] = fArr3[i26] - f8;
-                            fArr[i26] = fArr[i26] + f7;
-                            fArr3[i26] = fArr3[i26] + f8;
-                        }
-                        i24 += i21;
-                        i18 = 1024;
-                    }
-                    i21 <<= 1;
-                    i18 = 1024;
-                }
-                int max = Math.max(1, (int) (153600.0d / this.c));
-                int i29 = 1;
-                float f9 = 0.0f;
-                double d5 = 0.0d;
-                for (int i30 = 512; i29 < i30; i30 = 512) {
-                    float f10 = fArr[i29];
-                    float f11 = fArr3[i29];
-                    float f12 = (f11 * f11) + (f10 * f10);
-                    int i31 = i29;
-                    if (i29 <= max) {
-                        d5 += f12;
-                    }
-                    float log1p = (float) Math.log1p(Math.sqrt(f12));
-                    float[] fArr4 = this.s;
-                    f9 += Math.max(0.0f, log1p - fArr4[i31]);
-                    fArr4[i31] = log1p;
-                    i29 = i31 + 1;
-                }
-                float log10 = (float) (Math.log10(d5 + 1.0E-9d) * 10.0d);
-                float log102 = (float) (Math.log10((this.m / 512.0d) + 1.0E-12d) * 10.0d);
-                k39 k39Var = this.f;
-                double d6 = this.g / this.c;
-                double d7 = k39Var.a;
-                int i32 = k39Var.b;
-                if (i32 > 0) {
-                    double d8 = d6 - k39Var.c[i32 - 1];
-                    if (d8 <= 0.5d / d7 || d8 > 0.25d) {
-                        k39Var.b = 0;
-                        k39Var.i = 0;
-                        k39Var.j = false;
-                        k39Var.p = 0.0f;
-                        k39Var.o = 0.0f;
-                        k39Var.q = false;
-                        k39Var.w = 0;
-                        k39Var.x = null;
-                        i = 1;
-                        f2 = log102;
-                        k39Var.z = Double.NEGATIVE_INFINITY;
-                        i32 = 0;
-                        dArr = k39Var.c;
-                        if (i32 != dArr.length) {
-                            i2 = i;
-                            int i33 = (int) (d7 * 24.0d);
-                            if (i32 > i33 + 256) {
-                                int i34 = i32 - i33;
-                                System.arraycopy(dArr, i34, dArr, 0, i32 - i34);
-                                float[] fArr5 = k39Var.d;
-                                System.arraycopy(fArr5, i34, fArr5, 0, k39Var.b - i34);
-                                float[] fArr6 = k39Var.e;
-                                System.arraycopy(fArr6, i34, fArr6, 0, k39Var.b - i34);
-                                float[] fArr7 = k39Var.f;
-                                System.arraycopy(fArr7, i34, fArr7, 0, k39Var.b - i34);
-                                int min = Math.min(i34, k39Var.i);
-                                float[] fArr8 = k39Var.g;
-                                System.arraycopy(fArr8, min, fArr8, 0, k39Var.i - min);
-                                float[] fArr9 = k39Var.h;
-                                System.arraycopy(fArr9, min, fArr9, 0, k39Var.i - min);
-                                k39Var.i -= min;
-                                k39Var.b -= i34;
-                            } else {
-                                int i35 = i32 << i2;
-                                k39Var.c = Arrays.copyOf(dArr, i35);
-                                k39Var.d = Arrays.copyOf(k39Var.d, i35);
-                                k39Var.e = Arrays.copyOf(k39Var.e, i35);
-                                k39Var.f = Arrays.copyOf(k39Var.f, i35);
-                                k39Var.g = Arrays.copyOf(k39Var.g, i35);
-                                k39Var.h = Arrays.copyOf(k39Var.h, i35);
-                            }
-                        } else {
-                            i2 = i;
-                        }
-                        double[] dArr2 = k39Var.c;
-                        int i36 = k39Var.b;
-                        dArr2[i36] = d6;
-                        k39Var.d[i36] = log10;
-                        k39Var.e[i36] = f2;
-                        k39Var.f[i36] = f9;
-                        k39Var.b = i36 + i2;
-                        k39Var.f();
-                        if (d6 - k39Var.z >= 1.0d && (i3 = k39Var.b) >= 210) {
-                            int max2 = Math.max(0, i3 - ((int) (d7 * 10.0d)));
-                            double d9 = k39Var.c[i3 - 1];
-                            k39Var.z = d9;
-                            float[] fArr10 = k39Var.d;
-                            int i37 = k39Var.b;
-                            float[] copyOf = Arrays.copyOf(fArr10, i37);
-                            Arrays.sort(copyOf);
-                            float f13 = copyOf[i37 / 10];
-                            float f14 = copyOf[(i37 * 98) / 100];
-                            boolean z = i2;
-                            float[] fArr11 = new float[2];
-                            fArr11[0] = f13;
-                            fArr11[z ? 1 : 0] = f14;
-                            float[] fArr12 = k39Var.e;
-                            int i38 = k39Var.b;
-                            float[] copyOf2 = Arrays.copyOf(fArr12, i38);
-                            Arrays.sort(copyOf2);
-                            float f15 = copyOf2[i38 / 10];
-                            float f16 = copyOf2[(i38 * 98) / 100];
-                            float[] fArr13 = new float[2];
-                            fArr13[0] = f15;
-                            fArr13[z ? 1 : 0] = f16;
-                            if (k39Var.j) {
-                                k39Var.k = fArr11[0];
-                                k39Var.l = fArr11[z ? 1 : 0];
-                                k39Var.m = fArr13[0];
-                                k39Var.n = fArr13[z ? 1 : 0];
-                                k39Var.j = z;
-                                k39Var.f();
-                            } else {
-                                float f17 = k39Var.k;
-                                k39Var.k = rh4.z(fArr11[0], f17, 0.3f, f17);
-                                float f18 = k39Var.l;
-                                k39Var.l = rh4.z(fArr11[z ? 1 : 0], f18, 0.3f, f18);
-                                float f19 = k39Var.m;
-                                k39Var.m = rh4.z(fArr13[0], f19, 0.3f, f19);
-                                float f20 = k39Var.n;
-                                k39Var.n = rh4.z(fArr13[z ? 1 : 0], f20, 0.3f, f20);
-                            }
-                            float[] fArr14 = k39Var.f;
-                            i4 = i3 - max2;
-                            int i39 = (int) (d7 * 0.5d);
-                            double[] dArr3 = new double[i4 + 1];
-                            i5 = 0;
-                            while (i5 < i4) {
-                                int i40 = i5 + 1;
-                                dArr3[i40] = dArr3[i5] + fArr14[i5 + max2];
-                                i5 = i40;
-                            }
-                            float[] fArr15 = new float[i4];
-                            i6 = 0;
-                            while (i6 < i4) {
-                                int max3 = Math.max(i17, i6 - i39);
-                                int min2 = Math.min(i4, i6 + i39 + 1);
-                                double d10 = dArr3[min2] - dArr3[max3];
-                                int i41 = min2 - max3;
-                                int i42 = max2;
-                                fArr15[i6] = Math.max(0.0f, fArr14[i42 + i6] - ((float) (d10 / i41)));
-                                i6++;
-                                i17 = i17;
-                                max2 = i42;
-                            }
-                            i7 = i17;
-                            int i43 = max2;
-                            float[] fArr16 = (float[]) fArr15.clone();
-                            Arrays.sort(fArr16);
-                            float max4 = Math.max(fArr16[(i4 * 99) / 100], 1.0E-6f);
-                            for (i8 = i7; i8 < i4; i8++) {
-                                fArr15[i8] = Math.min(fArr15[i8] / max4, 1.5f);
-                            }
-                            k39Var.x = fArr15;
-                            k39Var.y = k39Var.c[i43];
-                            d = 60.0d * d7;
-                            i9 = (int) (d / 180.0d);
-                            i10 = (int) (d / 70.0d);
-                            i11 = i7;
-                            d2 = 0.0d;
-                            while (i9 <= i10 && i9 < i4) {
-                                i14 = i4;
-                                i15 = i7;
-                                double d11 = 0.0d;
-                                while (i15 < i14 - i9) {
-                                    d11 += fArr15[i15] * fArr15[i15 + i9];
-                                    i15++;
-                                    d = d;
-                                }
-                                double d12 = d;
-                                double log = Math.log((d12 / i9) / 120.0d) / 0.6931471805599453d;
-                                exp = Math.exp((-0.5d) * log * log) * d11;
-                                if (exp <= d2) {
-                                    d2 = exp;
-                                    i11 = i9;
-                                }
-                                i9++;
-                                i4 = i14;
-                                d = d12;
-                            }
-                            if (i11 > 0) {
-                                float[] fArr17 = k39Var.x;
-                                double d13 = i11;
-                                double d14 = i11 - 1;
-                                double d15 = -1.0d;
-                                double d16 = 0.0d;
-                                while (true) {
-                                    d3 = d7;
-                                    int i44 = 1;
-                                    if (d14 > i11 + 1) {
-                                        break;
-                                    }
-                                    double d17 = d15;
-                                    double d18 = 0.0d;
-                                    while (d18 < d14) {
-                                        double d19 = d18;
-                                        double d20 = 0.0d;
-                                        while (true) {
-                                            d4 = d17;
-                                            double d21 = d19;
-                                            if (d21 >= fArr17.length - i44) {
-                                                break;
-                                            }
-                                            d20 += k39.a(fArr17, d21);
-                                            d19 = d21 + d14;
-                                            d17 = d4;
-                                            i44 = 1;
-                                        }
-                                        if (d20 > d4) {
-                                            d13 = d14;
-                                            d16 = d18;
-                                            d17 = d20;
-                                        } else {
-                                            d17 = d4;
-                                        }
-                                        d18 += 0.5d;
-                                        i44 = 1;
-                                    }
-                                    d14 += 0.01d;
-                                    d7 = d3;
-                                    d15 = d17;
-                                }
-                                double[] dArr4 = new double[2];
-                                dArr4[i7] = d13;
-                                dArr4[1] = d16;
-                                double d22 = dArr4[i7] / d3;
-                                double d23 = k39Var.y;
-                                double d24 = (dArr4[1] / d3) + d23;
-                                boolean z2 = k39Var.q;
-                                double max5 = Math.max(d23, d9 - 0.5d);
-                                if (k39Var.q) {
-                                    int c = k39Var.c(max5);
-                                    double d25 = k39Var.s;
-                                    double d26 = c - k39Var.t;
-                                    double d27 = k39Var.r;
-                                    double d28 = (d26 * d27) + d25;
-                                    if (Math.abs((d22 / d27) - 1.0d) < 0.04d) {
-                                        double rint = (Math.rint((d28 - d24) / d22) * d22) + d24;
-                                        double d29 = k39Var.r;
-                                        k39Var.r = ((d22 - d29) * 0.3d) + d29;
-                                        k39Var.s = ((rint - d28) * 0.3d) + d28;
-                                        k39Var.t = c;
-                                        i13 = 0;
-                                        k39Var.w = 0;
-                                    } else {
-                                        if (k39Var.w <= 0 || Math.abs((d22 / k39Var.v) - 1.0d) >= 0.04d) {
-                                            k39Var.w = 1;
-                                            i12 = 1;
-                                        } else {
-                                            i12 = k39Var.w + 1;
-                                            k39Var.w = i12;
-                                        }
-                                        k39Var.v = d22;
-                                        if (i12 >= 2) {
-                                            k39Var.s = (Math.floor((max5 - d24) / d22) * d22) + d24;
-                                            k39Var.r = d22;
-                                            k39Var.t = c;
-                                            i13 = 0;
-                                            k39Var.w = 0;
-                                        } else {
-                                            i13 = 0;
-                                        }
-                                    }
-                                } else {
-                                    k39Var.q = true;
-                                    k39Var.r = d22;
-                                    k39Var.s = d24;
-                                    i13 = i7;
-                                    k39Var.t = i13;
-                                    k39Var.u = i13;
-                                    k39Var.w = i13;
-                                }
-                                if (k39Var.q) {
-                                    float[] fArr18 = new float[4];
-                                    int c2 = k39Var.c(d9);
-                                    for (int c3 = k39Var.c(k39Var.y) + 1; c3 <= c2; c3++) {
-                                        int b = k39Var.b(((c3 - k39Var.t) * k39Var.r) + k39Var.s);
-                                        if (b >= 0 && b < k39Var.i) {
-                                            int i45 = ((c3 % 4) + 4) % 4;
-                                            fArr18[i45] = fArr18[i45] + k39Var.g[b];
-                                        }
-                                    }
-                                    for (int i46 = 1; i46 < 4; i46++) {
-                                        if (fArr18[i46] > fArr18[i13]) {
-                                            i13 = i46;
-                                        }
-                                    }
-                                    if (!z2 || fArr18[i13] > fArr18[k39Var.u] * 1.15f) {
-                                        k39Var.u = i13;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                i = 1;
-                f2 = log102;
-                dArr = k39Var.c;
-                if (i32 != dArr.length) {
-                }
-                double[] dArr22 = k39Var.c;
-                int i362 = k39Var.b;
-                dArr22[i362] = d6;
-                k39Var.d[i362] = log10;
-                k39Var.e[i362] = f2;
-                k39Var.f[i362] = f9;
-                k39Var.b = i362 + i2;
-                k39Var.f();
-                if (d6 - k39Var.z >= 1.0d) {
-                    int max22 = Math.max(0, i3 - ((int) (d7 * 10.0d)));
-                    double d92 = k39Var.c[i3 - 1];
-                    k39Var.z = d92;
-                    float[] fArr102 = k39Var.d;
-                    int i372 = k39Var.b;
-                    float[] copyOf3 = Arrays.copyOf(fArr102, i372);
-                    Arrays.sort(copyOf3);
-                    float f132 = copyOf3[i372 / 10];
-                    float f142 = copyOf3[(i372 * 98) / 100];
-                    boolean z3 = i2;
-                    float[] fArr112 = new float[2];
-                    fArr112[0] = f132;
-                    fArr112[z3 ? 1 : 0] = f142;
-                    float[] fArr122 = k39Var.e;
-                    int i382 = k39Var.b;
-                    float[] copyOf22 = Arrays.copyOf(fArr122, i382);
-                    Arrays.sort(copyOf22);
-                    float f152 = copyOf22[i382 / 10];
-                    float f162 = copyOf22[(i382 * 98) / 100];
-                    float[] fArr132 = new float[2];
-                    fArr132[0] = f152;
-                    fArr132[z3 ? 1 : 0] = f162;
-                    if (k39Var.j) {
-                    }
-                    float[] fArr142 = k39Var.f;
-                    i4 = i3 - max22;
-                    int i392 = (int) (d7 * 0.5d);
-                    double[] dArr32 = new double[i4 + 1];
-                    i5 = 0;
-                    while (i5 < i4) {
-                    }
-                    float[] fArr152 = new float[i4];
-                    i6 = 0;
-                    while (i6 < i4) {
-                    }
-                    i7 = i17;
-                    int i432 = max22;
-                    float[] fArr162 = (float[]) fArr152.clone();
-                    Arrays.sort(fArr162);
-                    float max42 = Math.max(fArr162[(i4 * 99) / 100], 1.0E-6f);
-                    while (i8 < i4) {
-                    }
-                    k39Var.x = fArr152;
-                    k39Var.y = k39Var.c[i432];
-                    d = 60.0d * d7;
-                    i9 = (int) (d / 180.0d);
-                    i10 = (int) (d / 70.0d);
-                    i11 = i7;
-                    d2 = 0.0d;
-                    while (i9 <= i10) {
-                        i14 = i4;
-                        i15 = i7;
-                        double d112 = 0.0d;
-                        while (i15 < i14 - i9) {
-                        }
-                        double d122 = d;
-                        double log2 = Math.log((d122 / i9) / 120.0d) / 0.6931471805599453d;
-                        exp = Math.exp((-0.5d) * log2 * log2) * d112;
-                        if (exp <= d2) {
-                        }
-                        i9++;
-                        i4 = i14;
-                        d = d122;
-                    }
-                    if (i11 > 0) {
-                    }
-                }
-            }
-            this.m = 0.0d;
-        }
+    public static double g(double d, double d2, double d3) {
+        return d < d2 ? d2 - (Math.tanh((d2 - d) / 16.0d) * 16.0d) : d > d3 ? (Math.tanh((d - d3) / 16.0d) * 16.0d) + d3 : d;
     }
 
-    public final double b(double d) {
+    public static double j(double d) {
+        double d2 = d % 6.283185307179586d;
+        if (d2 > 3.141592653589793d) {
+            d2 -= 6.283185307179586d;
+        }
+        return d2 <= -3.141592653589793d ? d2 + 6.283185307179586d : d2;
+    }
+
+    public final void a(k39 k39Var, double d, double d2) {
+        HashMap hashMap = this.v;
+        double[] dArr = (double[]) hashMap.get(k39Var);
+        if (dArr == null) {
+            dArr = new double[2];
+            hashMap.put(k39Var, dArr);
+        }
+        dArr[0] = dArr[0] + d;
+        dArr[1] = dArr[1] + d2;
+    }
+
+    public final k39 c(long j) {
         int i = 0;
-        double d2 = 0.0d;
         while (true) {
-            j39 j39Var = this.u;
-            if (i >= j39Var.f) {
-                return d2 * this.t;
+            ArrayList arrayList = this.m;
+            if (i >= arrayList.size()) {
+                return null;
             }
-            double d3 = j39Var.d[i] - d;
-            if (d3 > 0.0d && d3 < 3.0d) {
-                d2 += Math.sin(d3 * 13.0d) * Math.exp((-d3) / 0.32d) * j39Var.e[i];
+            if (((k39) arrayList.get(i)).a == j) {
+                return (k39) arrayList.get(i);
             }
             i++;
         }
+    }
+
+    public final double d(q66 q66Var, double d, double d2) {
+        double d3 = 1.5707963267948966d;
+        double d4 = Double.MAX_VALUE;
+        for (int i = 0; i <= 72; i++) {
+            double d5 = (((i * 0.84d) / 72.0d) + 0.08d) * 3.141592653589793d;
+            double[] dArr = this.t;
+            f(q66Var, d5, dArr);
+            double hypot = Math.hypot(dArr[0] - d, dArr[1] - d2);
+            if (hypot < d4) {
+                d4 = hypot;
+                d3 = d5;
+            }
+        }
+        return d3;
+    }
+
+    public final void e(k39 k39Var, double d, double d2, double d3) {
+        q66 q66Var = k39Var.c;
+        double d4 = k39Var.e;
+        double[] dArr = this.x;
+        i(q66Var, d4, dArr);
+        double max = Math.max(Math.hypot(dArr[0], dArr[1]), 1.0d);
+        double d5 = dArr[0] / max;
+        double d6 = dArr[1] / max;
+        double d7 = (d2 * d6) + (d * d5);
+        k39Var.f = ((d7 / max) * 0.5d * d3) + k39Var.f;
+        k39Var.j = ((d - ((d5 * d7) * 0.5d)) * d3) + k39Var.j;
+        k39Var.k = ((d2 - ((d6 * d7) * 0.5d)) * d3) + k39Var.k;
+    }
+
+    public final void f(q66 q66Var, double d, double[] dArr) {
+        double d2 = q66Var.b * this.d;
+        double cos = Math.cos(d) * d2;
+        double sin = Math.sin(d) * d2;
+        double d3 = q66Var.c;
+        double sin2 = Math.sin(d3) * sin;
+        double cos2 = Math.cos(d3) * Math.sin(d) * d2;
+        double d4 = this.a;
+        double d5 = q66Var.d;
+        dArr[0] = nu8.d(d5, cos, d4) - (Math.sin(d5) * sin2);
+        dArr[1] = nu8.d(d5, sin2, (Math.sin(d5) * cos) + this.b);
+        dArr[2] = cos2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void h(double d, double d2, boolean z, d59 d59Var) {
+        int i;
+        double d3;
+        double d4;
+        double d5;
+        double d6;
+        double d7;
+        double d8;
+        double d9;
+        double d10;
+        double d11;
+        HashMap hashMap;
+        int i2;
+        double d12;
+        double d13;
+        k39 k39Var;
+        double d14;
+        double d15;
+        double d16;
+        HashMap hashMap2;
+        int i3;
+        double d17;
+        double d18;
+        double d19;
+        double d20;
+        double d21;
+        l39 l39Var = this;
+        d59 d59Var2 = d59Var;
+        double d22 = 0.0d;
+        double min = Math.min(Math.max(d, 0.0d), 0.03333333333333333d);
+        HashMap hashMap3 = l39Var.u;
+        hashMap3.clear();
+        ArrayList arrayList = l39Var.w;
+        arrayList.clear();
+        ArrayList arrayList2 = l39Var.m;
+        int size = arrayList2.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList2.get(i4);
+            i4++;
+            k39 k39Var2 = (k39) obj;
+            if (!k39Var2.N) {
+                arrayList.add(k39Var2);
+            }
+        }
+        int size2 = arrayList.size();
+        if (size2 <= 1) {
+            d3 = 0.0d;
+            i = 0;
+        } else {
+            double d23 = 6.283185307179586d / size2;
+            Collections.sort(arrayList, new il7((byte) 18));
+            double d24 = 0.0d;
+            double d25 = 0.0d;
+            i = 0;
+            int i5 = 0;
+            while (i5 < size2) {
+                double d26 = d23;
+                double d27 = i5 * d26;
+                double cos = Math.cos(((k39) arrayList.get(i5)).e - d27) + d24;
+                d22 += Math.sin(((k39) arrayList.get(i5)).e - d27);
+                i5++;
+                d23 = d26;
+                d25 = d25;
+                d24 = cos;
+            }
+            d3 = d25;
+            double d28 = d23;
+            double atan2 = Math.atan2(d22, d24);
+            for (int i6 = 0; i6 < size2; i6++) {
+                k39 k39Var3 = (k39) arrayList.get(i6);
+                hashMap3.put(k39Var3, Double.valueOf(j((k39Var3.e - atan2) - (i6 * d28)) * l39Var.i));
+            }
+        }
+        int size3 = arrayList2.size();
+        int i7 = i;
+        int i8 = i7;
+        while (i8 < size3) {
+            Object obj2 = arrayList2.get(i8);
+            i8++;
+            if (!((k39) obj2).N) {
+                i7++;
+            }
+        }
+        double d29 = -min;
+        double d30 = d29 / 0.4d;
+        l39Var.j = ((1.0d - Math.exp(d30)) * ((Math.max(i7, 1) <= 3 ? 1.0d : Math.max(0.5d, 0.92d - ((r4 - 4) * 0.06d))) - l39Var.j)) + l39Var.j;
+        double d31 = d59Var2 != null ? d59Var2.t : d3;
+        if (d31 > d3) {
+            b59 b59Var = d59Var2.u;
+            d6 = b59Var.a;
+            d5 = 1.0d;
+            d7 = b59Var.b;
+            d4 = d31;
+            d8 = b59Var.c;
+        } else {
+            d4 = d31;
+            d5 = 1.0d;
+            d6 = d3;
+            d7 = d6;
+            d8 = d7;
+        }
+        double d32 = l39Var.k;
+        l39Var.k = ((d5 - Math.exp(d30)) * (((((l39Var.i * l39Var.h) * d4) * 0.35d) * d8) - d32)) + d32;
+        double d33 = l39Var.l;
+        double d34 = d29 / 0.08d;
+        l39Var.l = d33 + ((d5 - Math.exp(d34)) * ((d6 * d4) - d33));
+        int i9 = i;
+        while (true) {
+            double d35 = 9.0d;
+            d9 = 0.01d;
+            if (i9 >= arrayList2.size()) {
+                break;
+            }
+            k39 k39Var4 = (k39) arrayList2.get(i9);
+            boolean z2 = k39Var4 == l39Var.o ? 1 : i;
+            k39Var4.F = z2;
+            q66 q66Var = k39Var4.c;
+            if (z2 == 0) {
+                if (l39Var.n != 1) {
+                    Double d36 = (Double) hashMap3.get(k39Var4);
+                    double doubleValue = d36 == null ? d3 : d36.doubleValue();
+                    hashMap2 = hashMap3;
+                    i3 = i9;
+                    double min2 = Math.min(Math.max(doubleValue * (-0.6d), -0.55d), 0.55d);
+                    double d37 = l39Var.h;
+                    double d38 = (((d37 > d3 ? 1 : i) * min2) + d5) * l39Var.i * d37;
+                    double d39 = k39Var4.f;
+                    k39Var4.f = ((d5 - Math.exp(d29 / 0.9d)) * (d38 - d39)) + d39;
+                } else {
+                    hashMap2 = hashMap3;
+                    i3 = i9;
+                }
+                double min3 = Math.min(Math.max(k39Var4.f, -8.0d), 8.0d);
+                k39Var4.f = min3;
+                k39Var4.e = ((min3 + l39Var.k) * min) + k39Var4.e;
+            } else {
+                hashMap2 = hashMap3;
+                i3 = i9;
+            }
+            double b = (((((k39Var4.F ? 1.0d : 0.0d) - k39Var4.m) * 200.0d) - ((z ? b(200.0d) : 15.0d) * k39Var4.n)) * min) + k39Var4.n;
+            k39Var4.n = b;
+            k39Var4.m = (b * min) + k39Var4.m;
+            double d40 = k39Var4.M;
+            boolean z3 = k39Var4.N;
+            double b2 = (((((!z3 ? 1 : 0) - k39Var4.L) * 160.0d) - ((z ? b(160.0d) : z3 ? 14.0d : 9.5d) * k39Var4.M)) * min) + d40;
+            k39Var4.M = b2;
+            double d41 = (b2 * min) + k39Var4.L;
+            k39Var4.L = d41;
+            if (k39Var4.N) {
+                d17 = d3;
+                k39Var4.L = Math.max(d41, d17);
+            } else {
+                d17 = d3;
+            }
+            double d42 = min;
+            HashMap hashMap4 = hashMap2;
+            double min4 = Math.min(Math.max(k39Var4.m, d17), d5);
+            double d43 = k39Var4.e;
+            double[] dArr = l39Var.t;
+            l39Var.f(q66Var, d43, dArr);
+            double d44 = dArr[i];
+            double d45 = dArr[1];
+            double d46 = dArr[2];
+            if (k39Var4.F) {
+                double d47 = k39Var4.E * 0.45d;
+                d18 = d44;
+                double hypot = Math.hypot(l39Var.q, l39Var.r);
+                double tanh = hypot > 0.01d ? (hypot - (Math.tanh(hypot / 110.0d) * 55.0d)) / hypot : 0.0d;
+                double g = g(((l39Var.q * tanh) + d18) - (34.0d * min4), 0.0d + d47, l39Var.f - d47);
+                d20 = g(((l39Var.r * tanh) + d45) - (46.0d * min4), l39Var.e + d47, l39Var.g - d47) - d45;
+                d21 = g - d18;
+                d19 = Math.max(0.0d, 40.0d - d46);
+            } else {
+                d18 = d44;
+                d19 = 0.0d;
+                d20 = 0.0d;
+                d21 = 0.0d;
+            }
+            boolean z4 = k39Var4.F;
+            double d48 = z4 ? 260.0d : 90.0d;
+            if (z4) {
+                d35 = z ? b(260.0d) : 26.0d;
+            } else if (z) {
+                d35 = b(90.0d);
+            }
+            double d49 = k39Var4.j;
+            double d50 = d19;
+            double d51 = k39Var4.g;
+            double d52 = ((((d21 - d51) * d48) - (d49 * d35)) * d42) + d49;
+            k39Var4.j = d52;
+            double d53 = k39Var4.k;
+            double d54 = k39Var4.h;
+            double d55 = ((((d20 - d54) * d48) - (d53 * d35)) * d42) + d53;
+            k39Var4.k = d55;
+            double d56 = k39Var4.l;
+            double d57 = k39Var4.i;
+            double d58 = ((((d50 - d57) * d48) - (d35 * d56)) * d42) + d56;
+            k39Var4.l = d58;
+            double d59 = (d52 * d42) + d51;
+            k39Var4.g = d59;
+            double d60 = (d55 * d42) + d54;
+            k39Var4.h = d60;
+            double d61 = (d58 * d42) + d57;
+            k39Var4.i = d61;
+            k39Var4.A = d18 + d59;
+            k39Var4.B = d45 + d60;
+            k39Var4.C = d46 + d61;
+            double b3 = (k39Var4.F || d4 <= 0.001d) ? 0.0d : d59Var2.b(Math.hypot(d18 - l39Var.a, d45 - l39Var.b) / 650.0d);
+            double d62 = 170 - (k39Var4.d * 35);
+            double d63 = b3;
+            double b4 = ((((l39Var.l - k39Var4.G) * d62) - ((z ? b(d62) : 12.0d) * k39Var4.H)) * d42) + k39Var4.H;
+            k39Var4.H = b4;
+            k39Var4.G = (b4 * d42) + k39Var4.G;
+            k39Var4.I = Math.min((l39Var.l * 0.55d) + (0.25d * d4 * d7), 1.0d);
+            k39Var4.J = Math.min((Math.abs(k39Var4.G) * 0.5d) + (d4 * 0.4d * d7) + 1.0d, 1.5d);
+            if (k39Var4.K) {
+                double d64 = k39Var4.g;
+                double d65 = k39Var4.h;
+                double d66 = (d65 * d65) + (d64 * d64);
+                double d67 = k39Var4.i;
+                if (Math.sqrt((d67 * d67) + d66) < 3.0d) {
+                    double d68 = k39Var4.j;
+                    double d69 = k39Var4.k;
+                    double d70 = (d69 * d69) + (d68 * d68);
+                    double d71 = k39Var4.l;
+                    if (Math.sqrt((d71 * d71) + d70) < 30.0d) {
+                        k39Var4.K = i;
+                    }
+                }
+            }
+            double d72 = q66Var.b;
+            double d73 = l39Var.d;
+            k39Var4.E = ((d4 * 0.02d * d7) + (0.12d * d63) + 1.0d) * Math.max(k39Var4.L, 0.0d) * ((min4 * 1.0d) + 1.0d) * q66Var.e * d73 * l39Var.j * (((1.0d - min4) * (d46 / (d72 * d73)) * 0.32d) + 1.0d);
+            i9 = i3 + 1;
+            d59Var2 = d59Var;
+            hashMap3 = hashMap4;
+            min = d42;
+            i = 0;
+            d3 = 0.0d;
+            d5 = 1.0d;
+        }
+        double d74 = min;
+        for (int size4 = arrayList2.size() - 1; size4 >= 0; size4--) {
+            k39 k39Var5 = (k39) arrayList2.get(size4);
+            if (k39Var5.N && k39Var5.L < 0.02d) {
+                arrayList2.remove(size4);
+            }
+        }
+        if (d74 <= 0.0d) {
+            d10 = d29;
+            d11 = d74;
+        } else {
+            HashMap hashMap5 = l39Var.v;
+            hashMap5.clear();
+            int i10 = 0;
+            while (i10 < arrayList2.size()) {
+                k39 k39Var6 = (k39) arrayList2.get(i10);
+                if (!k39Var6.K || k39Var6.F) {
+                    hashMap = hashMap5;
+                    i2 = i10;
+                    d12 = d29;
+                    d13 = d74;
+                } else {
+                    int i11 = 0;
+                    while (i11 < arrayList2.size()) {
+                        k39 k39Var7 = (k39) arrayList2.get(i11);
+                        if (k39Var7 != k39Var6 && !k39Var7.F) {
+                            double d75 = k39Var6.E + k39Var7.E + 4.0d;
+                            double min5 = 1.0d - Math.min(Math.abs(k39Var6.C - k39Var7.C) / (d75 * 1.5d), 1.0d);
+                            if (min5 > 0.0d) {
+                                double d76 = k39Var7.A - k39Var6.A;
+                                double d77 = k39Var7.B - k39Var6.B;
+                                double hypot2 = Math.hypot(d76, d77);
+                                if (hypot2 < d9) {
+                                    hypot2 = d9;
+                                    d76 = 1.0d;
+                                    d77 = 0.0d;
+                                }
+                                double d78 = d75 - hypot2;
+                                if (d78 > 0.0d) {
+                                    double d79 = d76 / hypot2;
+                                    double d80 = d77 / hypot2;
+                                    k39 k39Var8 = k39Var6;
+                                    double min6 = ((d78 * 260.0d) - (Math.min(((k39Var7.k - k39Var6.k) * d80) + ((k39Var7.j - k39Var6.j) * d79), 0.0d) * 40.0d)) * min5;
+                                    double d81 = -d79;
+                                    d14 = d29;
+                                    double d82 = -d80;
+                                    d15 = d74;
+                                    e(k39Var8, d81 * min6 * 0.5d, d82 * min6 * 0.5d, d15);
+                                    e(k39Var7, d79 * min6 * 0.5d, d80 * min6 * 0.5d, d15);
+                                    double min7 = Math.min(d78 / Math.max(Math.min(k39Var8.E, k39Var7.E), 1.0d), 0.3d);
+                                    a(k39Var8, d79 * min7, d80 * min7);
+                                    k39Var = k39Var8;
+                                    l39Var = this;
+                                    l39Var.a(k39Var7, d81 * min7, d82 * min7);
+                                    i11++;
+                                    d74 = d15;
+                                    k39Var6 = k39Var;
+                                    d29 = d14;
+                                }
+                            }
+                        }
+                        k39Var = k39Var6;
+                        d14 = d29;
+                        d15 = d74;
+                        i11++;
+                        d74 = d15;
+                        k39Var6 = k39Var;
+                        d29 = d14;
+                    }
+                    k39 k39Var9 = k39Var6;
+                    d12 = d29;
+                    d13 = d74;
+                    if (Math.abs(k39Var9.C) >= l39Var.c) {
+                        hashMap = hashMap5;
+                        i2 = i10;
+                    } else {
+                        double d83 = k39Var9.A - l39Var.a;
+                        double d84 = k39Var9.B - l39Var.b;
+                        hashMap = hashMap5;
+                        i2 = i10;
+                        double max = Math.max(Math.hypot(d83, d84), d9);
+                        double d85 = ((k39Var9.E * 0.7d) + l39Var.c) - max;
+                        if (d85 > 0.0d) {
+                            double d86 = d83 / max;
+                            double d87 = d84 / max;
+                            double min8 = (d85 * 260.0d) - (Math.min((k39Var9.k * d87) + (k39Var9.j * d86), 0.0d) * 40.0d);
+                            e(k39Var9, d86 * min8, d87 * min8, d13);
+                        }
+                    }
+                }
+                i10 = i2 + 1;
+                l39Var = this;
+                d74 = d13;
+                hashMap5 = hashMap;
+                d29 = d12;
+                d9 = 0.01d;
+            }
+            HashMap hashMap6 = hashMap5;
+            d10 = d29;
+            d11 = d74;
+            double exp = 1.0d - Math.exp(d34);
+            int size5 = arrayList2.size();
+            int i12 = 0;
+            while (i12 < size5) {
+                Object obj3 = arrayList2.get(i12);
+                i12++;
+                k39 k39Var10 = (k39) obj3;
+                double[] dArr2 = (double[]) hashMap6.get(k39Var10);
+                double d88 = k39Var10.y;
+                k39Var10.y = (((dArr2 == null ? 0.0d : dArr2[0]) - d88) * exp) + d88;
+                double d89 = k39Var10.z;
+                k39Var10.z = (((dArr2 == null ? 0.0d : dArr2[1]) - d89) * exp) + d89;
+            }
+        }
+        for (int i13 = 0; i13 < arrayList2.size(); i13++) {
+            k39 k39Var11 = (k39) arrayList2.get(i13);
+            if (k39Var11.x && d11 > 0.0d) {
+                double exp2 = 1.0d - Math.exp(d10 / 0.05d);
+                double d90 = k39Var11.t;
+                k39Var11.t = ((((k39Var11.A - k39Var11.v) / d11) - d90) * exp2) + d90;
+                double d91 = k39Var11.u;
+                k39Var11.u = ((((k39Var11.B - k39Var11.w) / d11) - d91) * exp2) + d91;
+            }
+            k39Var11.v = k39Var11.A;
+            k39Var11.w = k39Var11.B;
+            k39Var11.x = true;
+            double d92 = (-k39Var11.t) * 0.03d;
+            double d93 = (-k39Var11.u) * 0.03d;
+            if (k39Var11.F) {
+                double hypot3 = Math.hypot(k39Var11.g, k39Var11.h);
+                if (hypot3 > 1.0d) {
+                    double min9 = Math.min(hypot3 / 220.0d, 1.0d) * k39Var11.E * 0.4d;
+                    d92 -= (k39Var11.g / hypot3) * min9;
+                    d93 -= (k39Var11.h / hypot3) * min9;
+                }
+            }
+            double b5 = z ? b(170.0d) : 9.0d;
+            double d94 = k39Var11.r;
+            double d95 = d92;
+            double d96 = k39Var11.p;
+            double d97 = ((((d95 - d96) * 170.0d) - (b5 * d94)) * d11) + d94;
+            k39Var11.r = d97;
+            double d98 = k39Var11.s;
+            double d99 = k39Var11.q;
+            double d100 = ((((d93 - d99) * 170.0d) - (b5 * d98)) * d11) + d98;
+            k39Var11.s = d100;
+            k39Var11.p = (d97 * d11) + d96;
+            k39Var11.q = (d100 * d11) + d99;
+            if (Double.isNaN(k39Var11.o)) {
+                d16 = 0.0d;
+            } else {
+                double d101 = d2 - k39Var11.o;
+                d16 = Math.sin(16.0d * d101) * Math.exp((-6.0d) * d101);
+                if (d101 > 1.5d) {
+                    k39Var11.o = Double.NaN;
+                }
+            }
+            k39Var11.D = k39Var11.E * ((d16 * 0.1d) + 1.0d);
+        }
+    }
+
+    public final void i(q66 q66Var, double d, double[] dArr) {
+        double[] dArr2 = this.t;
+        f(q66Var, d + 0.001d, dArr2);
+        double d2 = dArr2[0];
+        double d3 = dArr2[1];
+        f(q66Var, d - 0.001d, dArr2);
+        dArr[0] = (d2 - dArr2[0]) / 0.002d;
+        dArr[1] = (d3 - dArr2[1]) / 0.002d;
     }
 }

@@ -1,35 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public enum oqe extends vre {
-    public oqe() {
-        super("AfterAttributeValue_quoted", 40);
-    }
+import android.graphics.Bitmap;
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        char d = xl1Var.d();
-        gqe gqeVar = vre.a0;
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            fpeVar.c = gqeVar;
-            return;
-        }
-        if (d == '/') {
-            fpeVar.c = vre.i0;
-            return;
-        }
-        qpe qpeVar = vre.a;
-        if (d == '>') {
-            fpeVar.k();
-            fpeVar.c = qpeVar;
-        } else if (d == 65535) {
-            fpeVar.l(this);
-            fpeVar.c = qpeVar;
-        } else {
-            fpeVar.m(this);
-            xl1Var.q();
-            fpeVar.c = gqeVar;
-        }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class oqe {
+    public final Bitmap a;
+    public final sn b;
+
+    public oqe(pqe pqeVar, Bitmap bitmap) {
+        this.b = new sn(0.0f, pqeVar.q, 0L, 240L, i63.h);
+        this.a = bitmap;
     }
 }

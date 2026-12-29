@@ -1,25 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.List;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface xb4 extends z83 {
-    void e(int i, int i2, byte[] bArr);
+public interface xb4 {
+    xb4 a();
 
-    boolean g(byte[] bArr, int i, int i2, boolean z);
+    int b(yb4 yb4Var, p31 p31Var);
 
-    long getLength();
+    boolean c(yb4 yb4Var);
 
-    long getPosition();
+    void d(long j, long j2);
 
-    boolean i(byte[] bArr, int i, int i2, boolean z);
+    List e();
 
-    long l();
+    void f(zb4 zb4Var);
 
-    void m(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
-
-    void t();
-
-    void v(int i);
+    void release();
 }

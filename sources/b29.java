@@ -1,31 +1,148 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b29 implements kc4, x7f {
-    public final /* synthetic */ loa a;
+public final class b29 extends View {
+    public static final /* synthetic */ int r = 0;
+    public final RectF a;
+    public final TextPaint b;
+    public final Paint c;
+    public final ValueAnimator d;
+    public final float[] e;
+    public final i58 f;
+    public boolean h;
+    public final /* synthetic */ ProfileActivity n;
 
-    public /* synthetic */ b29(loa loaVar) {
-        this.a = loaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b29(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.n = profileActivity;
+        this.a = new RectF();
+        this.e = new float[]{0.0f, 1.0f};
+        i58 adapter = profileActivity.r0.getAdapter();
+        this.f = adapter;
+        setVisibility(8);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTypeface(Typeface.SANS_SERIF);
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTextSize(nm.O(15.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setColor(637534208);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.d = ofFloat;
+        ofFloat.setInterpolator(i63.j);
+        ofFloat.addUpdateListener(new h09(this, (byte) 2));
+        ofFloat.addListener(new wl4(this, profileActivity.q1, (byte) 24));
+        profileActivity.r0.b(new ak2(this, (byte) 1));
+        adapter.a.registerObserver(new s63(this, (byte) 2));
     }
 
-    @Override // kc4
-    public final void G(int i, float f, float f2, lc4 lc4Var) {
-        this.a.o();
-    }
-
-    @Override // x7f
-    public final Object h(Integer num, Object obj) {
-        loa loaVar = this.a;
-        loaVar.j();
-        if (num.intValue() != -1) {
-            return Boolean.FALSE;
+    public final void a(boolean z) {
+        a aVar;
+        int i;
+        a aVar2;
+        ProfileActivity profileActivity = this.n;
+        if (z) {
+            a29 a29Var = profileActivity.Q;
+            a29Var.N = a29Var.P;
+            a29Var.O = a29Var.Q;
+            a29Var.R = 0.0f;
+            a29Var.S = 1;
         }
-        loaVar.i(new a29(loaVar, (byte) 1), null);
-        return Boolean.TRUE;
+        profileActivity.Q.invalidate();
+        float measureText = this.b.measureText(((String) this.f.d(profileActivity.r0.getCurrentItem())).toString());
+        float measuredWidth = getMeasuredWidth() - nm.M(54.0f);
+        RectF rectF = this.a;
+        rectF.right = measuredWidth;
+        rectF.left = measuredWidth - (nm.O(16.0f) + measureText);
+        aVar = ((e) profileActivity).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) profileActivity).actionBar;
+            if (aVar2.getOccupyStatusBar()) {
+                i = nm.m;
+                float M = nm.M(15.0f) + i;
+                rectF.top = M;
+                rectF.bottom = M + nm.M(26.0f);
+                setPivotX(rectF.centerX());
+                setPivotY(rectF.centerY());
+                invalidate();
+            }
+        }
+        i = 0;
+        float M2 = nm.M(15.0f) + i;
+        rectF.top = M2;
+        rectF.bottom = M2 + nm.M(26.0f);
+        setPivotX(rectF.centerX());
+        setPivotY(rectF.centerY());
+        invalidate();
     }
 
-    @Override // kc4
-    public final void a0(float f, int i) {
+    public final void b(float f) {
+        ProfileActivity profileActivity = this.n;
+        boolean z = profileActivity.t2 && profileActivity.r0.getRealCount() > 20;
+        if (z != this.h) {
+            this.h = z;
+            ValueAnimator valueAnimator = this.d;
+            valueAnimator.cancel();
+            float animatedFraction = valueAnimator.getAnimatedFraction();
+            float[] fArr = this.e;
+            float W1 = nm.W1(animatedFraction, fArr);
+            if (f <= 0.0f) {
+                valueAnimator.setDuration(0L);
+            } else if (z) {
+                valueAnimator.setDuration((long) (((1.0f - W1) * 250.0f) / f));
+            } else {
+                valueAnimator.setDuration((long) ((250.0f * W1) / f));
+            }
+            fArr[0] = W1;
+            fArr[1] = z ? 1.0f : 0.0f;
+            valueAnimator.start();
+        }
+    }
+
+    public final void c() {
+        af5 af5Var;
+        ProfileActivity profileActivity = this.n;
+        if (profileActivity.W0 == null || (af5Var = profileActivity.r0) == null || !profileActivity.t2) {
+            return;
+        }
+        int realPosition = af5Var.getRealPosition();
+        nva nvaVar = profileActivity.W0;
+        if (realPosition == 0) {
+            nvaVar.u(33);
+            profileActivity.W0.T(36);
+        } else {
+            nvaVar.T(33);
+            profileActivity.W0.u(36);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float O = nm.O(12.0f);
+        Paint paint = this.c;
+        RectF rectF = this.a;
+        canvas.drawRoundRect(rectF, O, O, paint);
+        canvas.drawText(((String) this.f.d(this.n.r0.getCurrentItem())).toString(), rectF.centerX(), nm.O(18.5f) + rectF.top, this.b);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        a(false);
     }
 }

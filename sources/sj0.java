@@ -2,7 +2,7 @@
 
 import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class sj0 {
     public static final String b;
@@ -12,7 +12,7 @@ public final class sj0 {
     public final boolean a;
 
     static {
-        e51 e51Var = fge.c;
+        f51 f51Var = bje.c;
         b = "\u200e";
         c = "\u200f";
         d = new sj0(false);
@@ -20,7 +20,7 @@ public final class sj0 {
     }
 
     public sj0(boolean z) {
-        e51 e51Var = fge.a;
+        f51 f51Var = bje.a;
         this.a = z;
     }
 
@@ -208,13 +208,13 @@ public final class sj0 {
     */
     public final SpannableStringBuilder c(CharSequence charSequence) {
         String str;
-        e51 e51Var = fge.c;
+        f51 f51Var = bje.c;
         if (charSequence == null) {
             return null;
         }
-        boolean k = e51Var.k(charSequence.length(), charSequence);
+        boolean k = f51Var.k(charSequence.length(), charSequence);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        boolean k2 = (k ? fge.b : fge.a).k(charSequence.length(), charSequence);
+        boolean k2 = (k ? bje.b : bje.a).k(charSequence.length(), charSequence);
         String str2 = "";
         String str3 = c;
         String str4 = b;
@@ -225,7 +225,7 @@ public final class sj0 {
                 spannableStringBuilder.append((CharSequence) str);
                 if (k == z) {
                 }
-                boolean k3 = (!k ? fge.b : fge.a).k(charSequence.length(), charSequence);
+                boolean k3 = (!k ? bje.b : bje.a).k(charSequence.length(), charSequence);
                 if (z) {
                 }
                 spannableStringBuilder.append((CharSequence) str2);
@@ -235,7 +235,7 @@ public final class sj0 {
             spannableStringBuilder.append((CharSequence) str);
             if (k == z) {
             }
-            boolean k32 = (!k ? fge.b : fge.a).k(charSequence.length(), charSequence);
+            boolean k32 = (!k ? bje.b : bje.a).k(charSequence.length(), charSequence);
             if (z) {
             }
             spannableStringBuilder.append((CharSequence) str2);
@@ -251,7 +251,7 @@ public final class sj0 {
             } else {
                 spannableStringBuilder.append(charSequence);
             }
-            boolean k322 = (!k ? fge.b : fge.a).k(charSequence.length(), charSequence);
+            boolean k322 = (!k ? bje.b : bje.a).k(charSequence.length(), charSequence);
             if (z) {
                 if (k322 || b(charSequence) == 1) {
                     str2 = str4;
@@ -266,7 +266,7 @@ public final class sj0 {
         spannableStringBuilder.append((CharSequence) str);
         if (k == z) {
         }
-        boolean k3222 = (!k ? fge.b : fge.a).k(charSequence.length(), charSequence);
+        boolean k3222 = (!k ? bje.b : bje.a).k(charSequence.length(), charSequence);
         if (z) {
         }
         spannableStringBuilder.append((CharSequence) str2);

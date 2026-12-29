@@ -1,31 +1,42 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class r4d extends q4d {
-    public long hash;
-    public ArrayList<s1d> wallpapers;
+public class r4d extends m4d {
+    public static final int constructor = -528465642;
 
     @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.wallPapers";
+    public String getName() {
+        return "wallPaperNoFile";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.wallpapers = Vector.deserialize(inputSerializedData, new vsc((byte) 18), z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.id = inputSerializedData.readInt64(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.isDefault = TLObject.hasFlag(readInt32, 2);
+        this.dark = TLObject.hasFlag(this.flags, 16);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.settings = n4d.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-842824308);
-        outputSerializedData.writeInt64(this.hash);
-        Vector.serialize(outputSerializedData, this.wallpapers);
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(constructor);
+        outputSerializedData.writeInt64(this.id);
+        int flag = TLObject.setFlag(this.flags, 2, this.isDefault);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 16, this.dark);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.settings.serializeToStream(outputSerializedData);
+        }
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class fk0 {
     public int a;
@@ -16,9 +16,9 @@ public final class fk0 {
 
     public final String toString() {
         int i = this.a;
-        int i2 = djg.a;
-        wkg wkgVar = odg.c;
+        int i2 = xmg.a;
+        qog qogVar = ihg.c;
         Integer valueOf = Integer.valueOf(i);
-        return ss6.p("Response Code: ", (!wkgVar.containsKey(valueOf) ? odg.b : (odg) wkgVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
+        return zt6.p("Response Code: ", (!qogVar.containsKey(valueOf) ? ihg.b : (ihg) qogVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

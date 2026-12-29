@@ -1,27 +1,65 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class uu7 {
-    public final ArrayList a;
-    public final String[] b;
-    public final HashSet c = new HashSet();
-    public int d;
+    public float a;
+    public float b;
+    public sza c;
+    public boolean d;
     public boolean e;
+    public boolean f;
+    public final /* synthetic */ xu7 g;
 
-    public uu7(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = new String[arrayList.size()];
-        for (int i = 0; i < arrayList.size(); i++) {
-            HashSet hashSet = this.c;
-            String[] strArr = this.b;
-            String a = zu7.a((TLRPC.Message) arrayList.get(i), str);
-            strArr[i] = a;
-            hashSet.add(a);
+    public uu7(xu7 xu7Var, float f, float f2) {
+        this.g = xu7Var;
+        this.a = f;
+        this.b = f2;
+    }
+
+    public final void a(float f) {
+        this.f = false;
+        this.b = f;
+        if (this.c == null) {
+            sza szaVar = new sza(new pp4(this.a));
+            this.c = szaVar;
+            szaVar.m = oq1.k(f, 460.0f, 1.0f);
+            this.c.f(0.001f);
+            this.c.b(new j30(this, (byte) 7));
+            this.c.a(new yx0(this, (byte) 6));
         }
+        sza szaVar2 = this.c;
+        if (!szaVar2.f) {
+            float f2 = this.a;
+            if (f2 == f) {
+                return;
+            }
+            szaVar2.b = f2;
+            szaVar2.c = true;
+        }
+        boolean z = f > this.a;
+        this.d = z;
+        szaVar2.c(z ? f + 0.004f : f - 0.004f);
+    }
+
+    public final boolean b() {
+        if (this.f) {
+            return true;
+        }
+        sza szaVar = this.c;
+        return szaVar != null && szaVar.f;
+    }
+
+    public final void c(float f) {
+        this.f = true;
+        sza szaVar = this.c;
+        if (szaVar != null && szaVar.f) {
+            szaVar.d();
+        }
+        if (this.a == f) {
+            return;
+        }
+        this.a = f;
+        this.g.D1();
     }
 }

@@ -1,39 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yza implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c3b b;
-    public final /* synthetic */ f35 c;
+import android.graphics.Color;
 
-    public /* synthetic */ yza(c3b c3bVar, f35 f35Var, byte b) {
-        this.a = b;
-        this.b = c3bVar;
-        this.c = f35Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class yza {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
+
+    public yza(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        byte b = this.a;
-        f35 f35Var = this.c;
-        c3b c3bVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                c3bVar.e2.setLoading(bool.booleanValue());
-                if (f35Var != null) {
-                    f35Var.A0(bool.booleanValue());
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
                     break;
-                }
-                break;
-            default:
-                c3bVar.e2.setLoading(bool.booleanValue());
-                if (f35Var != null) {
-                    f35Var.A0(bool.booleanValue());
+                default:
+                    z = false;
                     break;
-                }
-                break;
+            }
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        oq1.s("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            return parseInt == 1 || parseInt == -1;
+        } catch (NumberFormatException e) {
+            tgg.h("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
+        }
+    }
+
+    public static Integer c(String str) {
+        try {
+            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
+            wyh.f(parseLong <= 4294967295L);
+            return Integer.valueOf(Color.argb(xsh.b(((parseLong >> 24) & 255) ^ 255), xsh.b(parseLong & 255), xsh.b((parseLong >> 8) & 255), xsh.b((parseLong >> 16) & 255)));
+        } catch (IllegalArgumentException e) {
+            tgg.h("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
         }
     }
 }

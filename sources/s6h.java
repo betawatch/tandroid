@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class s6h implements mz7 {
+public final class s6h implements s08 {
     public static final s6h a = new s6h();
-    public static final kf4 b = new kf4("maxMs", h50.o(fhg.i(qmg.class, new ilg(1))));
-    public static final kf4 c = new kf4("minMs", h50.o(fhg.i(qmg.class, new ilg(2))));
-    public static final kf4 d = new kf4("avgMs", h50.o(fhg.i(qmg.class, new ilg(3))));
-    public static final kf4 e = new kf4("firstQuartileMs", h50.o(fhg.i(qmg.class, new ilg(4))));
-    public static final kf4 f = new kf4("medianMs", h50.o(fhg.i(qmg.class, new ilg(5))));
-    public static final kf4 g = new kf4("thirdQuartileMs", h50.o(fhg.i(qmg.class, new ilg(6))));
 
-    @Override // r64
-    public final void a(Object obj, Object obj2) {
-        urh urhVar = (urh) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, urhVar.a);
-        nz7Var.a(c, urhVar.b);
-        nz7Var.a(d, urhVar.c);
-        nz7Var.a(e, urhVar.d);
-        nz7Var.a(f, urhVar.e);
-        nz7Var.a(g, urhVar.f);
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

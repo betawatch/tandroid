@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ma0 extends c13 {
+public final class ma0 extends d13 {
     public final na0 a;
 
     public ma0(na0 na0Var) {
@@ -13,10 +13,10 @@ public final class ma0 extends c13 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof c13)) {
+        if (!(obj instanceof d13)) {
             return false;
         }
-        return this.a.equals(((ma0) ((c13) obj)).a);
+        return this.a.equals(((ma0) ((d13) obj)).a);
     }
 
     public final int hashCode() {

@@ -3,12 +3,12 @@
 import j$.util.Objects;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class gq0 extends la {
     public final String c;
     public final TL_stories.Boost d;
-    public gkc e;
+    public ymc e;
     public boolean f;
     public final int g;
 
@@ -20,7 +20,7 @@ public final class gq0 extends la {
     }
 
     public final boolean equals(Object obj) {
-        gkc gkcVar;
+        ymc ymcVar;
         boolean z = this.f;
         if (this == obj) {
             return true;
@@ -31,9 +31,9 @@ public final class gq0 extends la {
         gq0 gq0Var = (gq0) obj;
         TL_stories.Boost boost = gq0Var.d;
         boolean z2 = gq0Var.f;
-        gkc gkcVar2 = this.e;
-        if (gkcVar2 != null && (gkcVar = gq0Var.e) != null) {
-            return gkcVar2.id == gkcVar.id && z == z2;
+        ymc ymcVar2 = this.e;
+        if (ymcVar2 != null && (ymcVar = gq0Var.e) != null) {
+            return ymcVar2.id == ymcVar.id && z == z2;
         }
         TL_stories.Boost boost2 = this.d;
         if (boost2 == null || boost == null) {

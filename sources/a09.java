@@ -1,52 +1,34 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import android.graphics.RectF;
+import java.util.function.IntSupplier;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class a09 extends ClickableSpan {
-    public final /* synthetic */ g1d a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ i09 c;
+public final /* synthetic */ class a09 implements IntSupplier {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ax7 b;
 
-    public a09(i09 i09Var, g1d g1dVar, String str) {
-        this.c = i09Var;
-        this.a = g1dVar;
-        this.b = str;
+    public /* synthetic */ a09(ax7 ax7Var, byte b) {
+        this.a = b;
+        this.b = ax7Var;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        g1d g1dVar = this.a;
-        boolean z = g1dVar.editable;
-        ProfileActivity profileActivity = this.c.e;
-        if (!z) {
-            if (profileActivity.x5 != this) {
-                profileActivity.T3(this);
-                rud rudVar = new rud();
-                b3c b3cVar = new b3c();
-                b3cVar.username = g1dVar.username;
-                rudVar.collectible = b3cVar;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(rudVar, new eh7(this, g1dVar, (byte) 17)), profileActivity.getClassGuid());
-                return;
-            }
-            return;
+    @Override // java.util.function.IntSupplier
+    public final int getAsInt() {
+        byte b = this.a;
+        ax7 ax7Var = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.o7;
+                m29 m29Var = ((ProfileActivity) ax7Var).g1;
+                if (m29Var == null || !m29Var.c) {
+                    return 0;
+                }
+                return m29Var.f;
+            default:
+                return so2.f(((d1a) ax7Var).X, -1290001879, 1375731712);
         }
-        profileActivity.T3(null);
-        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
-        tub tubVar = profileActivity.I2;
-        if (tubVar == null || !tubVar.noforwards) {
-            nm.g(str);
-            profileActivity.P.j(56, 0L, null);
-        }
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
     }
 }

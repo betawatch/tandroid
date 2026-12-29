@@ -1,37 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ox6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ py6 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ zz6 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ ox6(py6 py6Var, ArrayList arrayList, String str, byte b) {
+    public /* synthetic */ ox6(zz6 zz6Var, boolean z, int i, byte b) {
         this.a = b;
-        this.b = py6Var;
-        this.c = arrayList;
-        this.d = str;
+        this.b = zz6Var;
+        this.c = z;
+        this.d = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.d;
-        ArrayList arrayList = this.c;
-        py6 py6Var = this.b;
+        int i = this.d;
+        boolean z = this.c;
+        zz6 zz6Var = this.b;
         switch (b) {
             case 0:
-                nm.h3(new ox6(py6Var, arrayList, str, (byte) 2));
-                break;
-            case 1:
-                py6Var.c(str, arrayList);
+                zz6Var.u0[z ? 1 : 0] = i;
                 break;
             default:
-                py6Var.c(str, arrayList);
+                zz6Var.A0[z ? 1 : 0] = false;
+                zz6Var.B0[z ? 1 : 0] = true;
+                zz6Var.u0[z ? 1 : 0] = i;
                 break;
         }
     }

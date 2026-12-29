@@ -1,31 +1,110 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class elc extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public int date;
-    public long user_id;
+public final class elc extends dlc {
+    public final /* synthetic */ byte a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "readParticipantDate";
+    public /* synthetic */ elc(byte b) {
+        this.a = b;
     }
 
-    @Override // org.telegram.tgnet.TLObject
+    @Override // dlc, org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.date = inputSerializedData.readInt32(z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1246753138);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt32(this.date);
+        switch (this.a) {
+            case 0:
+                int readInt32 = inputSerializedData.readInt32(z) & (-4192257);
+                this.flags = readInt32;
+                this.report_spam = TLObject.hasFlag(readInt32, 1);
+                this.add_contact = TLObject.hasFlag(this.flags, 2);
+                this.block_contact = TLObject.hasFlag(this.flags, 4);
+                this.share_contact = TLObject.hasFlag(this.flags, 8);
+                this.need_contacts_exception = TLObject.hasFlag(this.flags, 16);
+                this.report_geo = TLObject.hasFlag(this.flags, 32);
+                this.autoarchived = TLObject.hasFlag(this.flags, 128);
+                this.invite_members = TLObject.hasFlag(this.flags, 256);
+                this.request_chat_broadcast = TLObject.hasFlag(this.flags, 1024);
+                if (TLObject.hasFlag(this.flags, 64)) {
+                    this.geo_distance = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 512)) {
+                    this.request_chat_title = inputSerializedData.readString(z);
+                    this.request_chat_date = inputSerializedData.readInt32(z);
+                    break;
+                }
+                break;
+            case 1:
+                int readInt322 = inputSerializedData.readInt32(z) & (-4177921);
+                this.flags = readInt322;
+                this.report_spam = TLObject.hasFlag(readInt322, 1);
+                this.add_contact = TLObject.hasFlag(this.flags, 2);
+                this.block_contact = TLObject.hasFlag(this.flags, 4);
+                this.share_contact = TLObject.hasFlag(this.flags, 8);
+                this.need_contacts_exception = TLObject.hasFlag(this.flags, 16);
+                this.report_geo = TLObject.hasFlag(this.flags, 32);
+                this.autoarchived = TLObject.hasFlag(this.flags, 128);
+                this.invite_members = TLObject.hasFlag(this.flags, 256);
+                this.request_chat_broadcast = TLObject.hasFlag(this.flags, 1024);
+                this.business_bot_paused = TLObject.hasFlag(this.flags, 2048);
+                this.business_bot_can_reply = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
+                if (TLObject.hasFlag(this.flags, 64)) {
+                    this.geo_distance = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 512)) {
+                    this.request_chat_title = inputSerializedData.readString(z);
+                    this.request_chat_date = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+                    this.business_bot_id = inputSerializedData.readInt64(z);
+                    this.business_bot_manage_url = inputSerializedData.readString(z);
+                    break;
+                }
+                break;
+            default:
+                int readInt323 = inputSerializedData.readInt32(z) & (-3670017);
+                this.flags = readInt323;
+                this.report_spam = TLObject.hasFlag(readInt323, 1);
+                this.add_contact = TLObject.hasFlag(this.flags, 2);
+                this.block_contact = TLObject.hasFlag(this.flags, 4);
+                this.share_contact = TLObject.hasFlag(this.flags, 8);
+                this.need_contacts_exception = TLObject.hasFlag(this.flags, 16);
+                this.report_geo = TLObject.hasFlag(this.flags, 32);
+                this.autoarchived = TLObject.hasFlag(this.flags, 128);
+                this.invite_members = TLObject.hasFlag(this.flags, 256);
+                this.request_chat_broadcast = TLObject.hasFlag(this.flags, 1024);
+                this.business_bot_paused = TLObject.hasFlag(this.flags, 2048);
+                this.business_bot_can_reply = TLObject.hasFlag(this.flags, TLObject.FLAG_12);
+                if (TLObject.hasFlag(this.flags, 64)) {
+                    this.geo_distance = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 512)) {
+                    this.request_chat_title = inputSerializedData.readString(z);
+                    this.request_chat_date = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+                    this.business_bot_id = inputSerializedData.readInt64(z);
+                    this.business_bot_manage_url = inputSerializedData.readString(z);
+                }
+                if (TLObject.hasFlag(this.flags, TLObject.FLAG_14)) {
+                    this.charge_paid_message_stars = inputSerializedData.readInt64(z);
+                }
+                if (TLObject.hasFlag(this.flags, 32768)) {
+                    this.registration_month = inputSerializedData.readString(z);
+                }
+                if (TLObject.hasFlag(this.flags, 65536)) {
+                    this.phone_country = inputSerializedData.readString(z);
+                }
+                if (TLObject.hasFlag(this.flags, 131072)) {
+                    this.name_change_date = inputSerializedData.readInt32(z);
+                }
+                if (TLObject.hasFlag(this.flags, 262144)) {
+                    this.photo_change_date = inputSerializedData.readInt32(z);
+                    break;
+                }
+                break;
+        }
     }
 }

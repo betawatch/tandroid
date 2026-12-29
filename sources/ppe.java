@@ -1,14 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum ppe extends vre {
-    public ppe() {
-        super("ScriptDataEndTagName", 18);
-    }
-
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        vre.b(fpeVar, xl1Var, vre.f);
+public final class ppe {
+    public final e46 serializer() {
+        return ope.a;
     }
 }

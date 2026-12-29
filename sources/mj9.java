@@ -1,48 +1,54 @@
 // default package
 
-import android.app.Activity;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class mj9 extends pv5 {
+    public static final mj9 n;
+    public final transient p08 e;
+    public final transient int f;
+    public transient ov5 h;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mj9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yv1 b;
-    public final /* synthetic */ Activity c;
-    public final /* synthetic */ wie d;
-    public final /* synthetic */ xa7 e;
-
-    public /* synthetic */ mj9(yv1 yv1Var, Activity activity, wie wieVar, xa7 xa7Var, byte b) {
-        this.a = b;
-        this.b = yv1Var;
-        this.c = activity;
-        this.d = wieVar;
-        this.e = xa7Var;
+    static {
+        p08 p08Var = new p08();
+        p08Var.d(3);
+        n = new mj9(p08Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xa7 xa7Var = this.e;
-        wie wieVar = this.d;
-        Activity activity = this.c;
-        yv1 yv1Var = this.b;
-        byte b2 = 2;
-        switch (b) {
-            case 0:
-                u41.b0(yv1Var).c(nm.S2(ki6.M0(2131754480, null), -1, 2, new n9(activity, (byte) 3), wieVar)).j();
-                yv1Var.lb(xa7Var);
-                yv1Var.nb(xa7Var);
-                break;
-            case 1:
-                u41.b0(yv1Var).c(nm.S2(ki6.M0(2131754480, null), -1, 2, new n9(activity, b2), wieVar)).j();
-                yv1Var.lb(xa7Var);
-                yv1Var.nb(xa7Var);
-                break;
-            default:
-                u41.b0(yv1Var).c(nm.S2(ki6.M0(2131754480, null), -1, 2, new n9(activity, (byte) 4), wieVar)).j();
-                yv1Var.lb(xa7Var);
-                yv1Var.nb(xa7Var);
-                break;
+    public mj9(p08 p08Var) {
+        this.e = p08Var;
+        long j = 0;
+        int i = 0;
+        while (true) {
+            int i2 = p08Var.c;
+            if (i >= i2) {
+                this.f = xsh.e(j);
+                return;
+            } else {
+                wyh.j(i, i2);
+                j += p08Var.b[i];
+                i++;
+            }
         }
+    }
+
+    @Override // av5
+    public final boolean m() {
+        throw null;
+    }
+
+    @Override // pv5
+    public final rv5 o() {
+        ov5 ov5Var = this.h;
+        if (ov5Var != null) {
+            return ov5Var;
+        }
+        ov5 ov5Var2 = new ov5(this, (byte) 1);
+        this.h = ov5Var2;
+        return ov5Var2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.f;
     }
 }

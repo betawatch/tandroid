@@ -1,14 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public enum ype extends vre {
-    public ype() {
-        super("ScriptDataEscapedEndTagName", 26);
-    }
+public final class ype {
+    public final n55 a;
+    public final long b;
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        vre.b(fpeVar, xl1Var, vre.O);
+    public ype(n55 n55Var, long j) {
+        this.a = n55Var;
+        this.b = j;
     }
 }

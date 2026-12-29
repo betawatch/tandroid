@@ -1,20 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class la4 {
-    public boolean a;
-    public yn8 b;
-    public int c;
-    public boolean d;
-    public byte e;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final xta d;
 
-    public la4(yn8 yn8Var) {
-        this.b = yn8Var;
-    }
-
-    public final void a(int i) {
-        this.a |= i > 0;
-        this.c += i;
+    public la4(int i, int i2, int i3, xta xtaVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = xtaVar;
     }
 }

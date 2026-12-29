@@ -1,61 +1,69 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s53 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y53 b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float[] d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ float f;
+public final class s53 {
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public boolean h;
+    public int i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
 
-    public /* synthetic */ s53(y53 y53Var, float f, float[] fArr, float f2, float f3, byte b) {
-        this.a = b;
-        this.b = y53Var;
-        this.c = f;
-        this.d = fArr;
-        this.e = f2;
-        this.f = f3;
+    /* renamed from: a, reason: merged with bridge method [inline-methods] */
+    public final s53 clone() {
+        s53 s53Var = new s53();
+        s53Var.a = this.a;
+        s53Var.b = this.b;
+        s53Var.c = this.c;
+        s53Var.d = this.d;
+        s53Var.e = this.e;
+        s53Var.f = this.f;
+        s53Var.g = this.g;
+        s53Var.h = this.h;
+        s53Var.i = this.i;
+        s53Var.j = this.j;
+        s53Var.k = this.k;
+        s53Var.l = this.l;
+        s53Var.m = this.m;
+        return s53Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.f;
-        float f2 = this.e;
-        float[] fArr = this.d;
-        float f3 = this.c;
-        y53 y53Var = this.b;
-        switch (b) {
-            case 0:
-                float z = rh4.z(f3, 1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                float f4 = fArr[0];
-                float f5 = z / f4;
-                fArr[0] = f4 * f5;
-                y53Var.P.f(f5, f2, f);
-                y53Var.r(false);
+    public final void b(boolean z, float f, float f2, float f3, int i, float f4, float f5, float f6, float f7, float f8, float f9, float f10, boolean z2) {
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.f = f4;
+        this.g = f3;
+        this.i = i;
+        while (true) {
+            int i2 = this.i;
+            if (i2 >= 0) {
                 break;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f6 = fArr[1];
-                float f7 = (f3 * floatValue) - f6;
-                fArr[1] = f6 + f7;
-                float f8 = fArr[2];
-                float f9 = (f2 * floatValue) - f8;
-                fArr[2] = f8 + f9;
-                w53 w53Var = y53Var.P;
-                float f10 = fArr[0];
-                w53Var.g(f7 * f10, f9 * f10);
-                float f11 = ((f - 1.0f) * floatValue) + 1.0f;
-                float f12 = fArr[0];
-                float f13 = f11 / f12;
-                fArr[0] = f12 * f13;
-                y53Var.P.f(f13, 0.0f, 0.0f);
-                y53Var.r(false);
-                break;
+            } else {
+                this.i = i2 + 360;
+            }
+        }
+        while (true) {
+            int i3 = this.i;
+            if (i3 < 360) {
+                this.j = f7;
+                this.k = f8;
+                this.d = f9;
+                this.e = f10;
+                this.l = f5;
+                this.m = f6;
+                this.h = z2;
+                return;
+            }
+            this.i = i3 - 360;
         }
     }
 }

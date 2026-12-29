@@ -1,30 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t03 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pe1 b;
-    public final /* synthetic */ wd1 c;
+import android.util.Log;
+import java.util.concurrent.Callable;
 
-    public /* synthetic */ t03(pe1 pe1Var, wd1 wd1Var, byte b) {
-        this.a = b;
-        this.b = pe1Var;
-        this.c = wd1Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class t03 implements Callable {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ u03 b;
+
+    public t03(u03 u03Var, long j) {
+        this.b = u03Var;
+        this.a = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wd1 wd1Var = this.c;
-        pe1 pe1Var = this.b;
-        switch (b) {
-            case 0:
-                pe1Var.a(wd1Var);
-                break;
-            default:
-                pe1Var.a(wd1Var);
-                break;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        y69.i(1, "fatal").putLong("timestamp", this.a);
+        ((ach) this.b.k.a.a).getClass();
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
         }
+        return null;
     }
 }

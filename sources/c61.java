@@ -1,98 +1,122 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class c61 extends FrameLayout {
-    public final hua a;
-    public final vxa b;
-    public final hua c;
-    public final wie d;
-    public boolean e;
-    public wrb f;
+public final class c61 extends EditTextBoldCursor {
+    public final /* synthetic */ byte Q1;
+    public final rm R1;
+    public int S1;
+    public final uo T1;
+    public final /* synthetic */ ule U1;
 
-    public c61(Context context, wie wieVar) {
-        super(context);
-        this.d = wieVar;
-        setWillNotDraw(false);
-        ImageView imageView = new ImageView(context);
-        imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView.setImageResource(R.drawable.msg_limit_links);
-        imageView.setPadding(nm.M(9.0f), nm.M(9.0f), nm.M(9.0f), nm.M(9.0f));
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        int M = nm.M(36.0f);
-        int i = aje.xi;
-        ShapeDrawable I = aje.I(M, aje.v0(null, i, false));
-        yje M2 = cke.M(i);
-        imageView.setBackground(I);
-        cke.j(imageView, I, M2, null, null);
-        imageView.setOnClickListener(new j1(this, (byte) 28));
-        addView(imageView, nqh.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
-        hua huaVar = new hua(context);
-        this.a = huaVar;
-        huaVar.setTextSize(15);
-        cke.W(huaVar, aje.A6, null);
-        huaVar.setGravity(ki6.a0 ? 5 : 3);
-        addView(huaVar, nqh.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
-        hua huaVar2 = new hua(context);
-        this.c = huaVar2;
-        huaVar2.setTextSize(14);
-        int i2 = aje.t6;
-        cke.W(huaVar2, i2, null);
-        huaVar2.setGravity(ki6.a0 ? 3 : 5);
-        addView(huaVar2, nqh.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
-        vxa vxaVar = new vxa(context);
-        this.b = vxaVar;
-        vxaVar.setTextSize(1, 13.0f);
-        vxaVar.setMaxLines(1);
-        vxaVar.setEllipsize(TextUtils.TruncateAt.END);
-        cke.X(vxaVar, i2, wieVar);
-        vxaVar.setGravity(ki6.a0 ? 5 : 3);
-        vxaVar.r = false;
-        vxaVar.setUseAlphaForEmoji(false);
-        yv7.i(vxaVar);
-        addView(vxaVar, nqh.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c61(Activity activity, ule uleVar, byte b) {
+        super(activity);
+        this.Q1 = b;
+        switch (b) {
+            case 1:
+                this.U1 = uleVar;
+                super(activity);
+                this.R1 = new rm(this);
+                uo uoVar = new uo(false, true, true);
+                this.T1 = uoVar;
+                uoVar.n(0.2f, 160L, i63.h);
+                uoVar.w(nm.M(15.33f));
+                uoVar.setCallback(this);
+                uoVar.b = 5;
+                break;
+            default:
+                this.U1 = uleVar;
+                this.R1 = new rm(this);
+                uo uoVar2 = new uo(false, true, true);
+                this.T1 = uoVar2;
+                uoVar2.n(0.2f, 160L, i63.h);
+                uoVar2.w(nm.M(15.33f));
+                uoVar2.setCallback(this);
+                uoVar2.b = 5;
+                break;
+        }
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e) {
-            Paint V0 = aje.V0(this.d);
-            if (V0 == null) {
-                V0 = aje.h0;
-            }
-            canvas.drawRect(nm.M(ki6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - nm.M(ki6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), V0);
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.Q1;
+        ule uleVar = this.U1;
+        rm rmVar = this.R1;
+        uo uoVar = this.T1;
+        switch (b) {
+            case 0:
+                super.dispatchDraw(canvas);
+                uoVar.u(rmVar.a(yle.u0(this.S1 < 0 ? yle.j7 : yle.J5, uleVar), false));
+                uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                uoVar.draw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                uoVar.u(rmVar.a(yle.u0(this.S1 < 0 ? yle.j7 : yle.J5, uleVar), false));
+                uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                uoVar.draw(canvas);
+                break;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = ki6.a0;
-        hua huaVar = this.c;
-        hua huaVar2 = this.a;
-        if (z2) {
-            huaVar2.setPadding(huaVar.getTextWidth(), 0, 0, 0);
-        } else {
-            huaVar2.setPadding(0, 0, huaVar.getTextWidth(), 0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(56.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
+        switch (this.Q1) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), TLObject.FLAG_30));
+                break;
+        }
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, sx3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.Q1;
+        uo uoVar = this.T1;
+        switch (b) {
+            case 0:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (uoVar != null) {
+                    this.S1 = 32 - charSequence.length();
+                    uoVar.a();
+                    uoVar.t(this.S1 <= 4 ? String.valueOf(this.S1) : "", true, true);
+                    break;
+                }
+                break;
+            default:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (uoVar != null) {
+                    this.S1 = 32 - charSequence.length();
+                    uoVar.a();
+                    uoVar.t(this.S1 <= 4 ? String.valueOf(this.S1) : "", true, true);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.Q1) {
+            case 0:
+                if (drawable == this.T1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+            default:
+                if (drawable == this.T1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+        }
+        return true;
     }
 }

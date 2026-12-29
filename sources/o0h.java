@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class o0h implements mz7 {
+public final class o0h implements s08 {
     public static final o0h a = new o0h();
-    public static final kf4 b = new kf4("inferenceCommonLogEvent", h50.o(emb.q(rag.class, new k9g(1))));
-    public static final kf4 c = new kf4("options", h50.o(emb.q(rag.class, new k9g(2))));
-    public static final kf4 d = new kf4("identifyLanguageResult", h50.o(emb.q(rag.class, new k9g(3))));
-    public static final kf4 e = new kf4("identifyPossibleLanguagesResult", h50.o(emb.q(rag.class, new k9g(4))));
 
-    @Override // r64
-    public final void a(Object obj, Object obj2) {
-        iqh iqhVar = (iqh) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, iqhVar.a);
-        nz7Var.a(c, iqhVar.b);
-        nz7Var.a(d, iqhVar.c);
-        nz7Var.a(e, null);
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

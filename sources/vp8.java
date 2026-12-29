@@ -1,29 +1,103 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.media.session.PlaybackState;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class vp8 extends lp8 {
-    public final TLRPC.Document b;
-    public final Object c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class vp8 implements Parcelable {
+    public static final Parcelable.Creator<vp8> CREATOR = new y47((byte) 9);
+    public final int a;
+    public final long b;
+    public final long c;
+    public final float d;
+    public final long e;
+    public final int f;
+    public final CharSequence h;
+    public final long n;
+    public final List r;
+    public final long s;
+    public final Bundle w;
+    public PlaybackState x;
 
-    public vp8(Object obj, TLRPC.Document document) {
-        this.b = document;
-        this.c = obj;
-        xa7.S2(document);
-        ImageReceiver imageReceiver = this.a;
-        boolean z = xa7.G4(document) || xa7.a5(document);
-        xa7.V2(document, true);
-        imageReceiver.a0(yt5.b(document), "38_38", at3.f(document, aje.Wc, 1.0f, null), document.size, z ? "webp" : null, obj, 0);
+    public vp8(Parcel parcel) {
+        this.a = parcel.readInt();
+        this.b = parcel.readLong();
+        this.d = parcel.readFloat();
+        this.n = parcel.readLong();
+        this.c = parcel.readLong();
+        this.e = parcel.readLong();
+        this.h = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
+        List createTypedArrayList = parcel.createTypedArrayList(up8.CREATOR);
+        if (createTypedArrayList == null) {
+            yr4 yr4Var = fv5.b;
+            createTypedArrayList = gj9.e;
+        }
+        this.r = createTypedArrayList;
+        this.s = parcel.readLong();
+        this.w = parcel.readBundle(c57.class.getClassLoader());
+        this.f = parcel.readInt();
     }
 
-    @Override // lp8
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.g0(0.0f, 0.0f, i, i2);
-        imageReceiver.g(canvas);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PlaybackState {state=");
+        sb.append(this.a);
+        sb.append(", position=");
+        sb.append(this.b);
+        sb.append(", buffered position=");
+        sb.append(this.c);
+        sb.append(", speed=");
+        sb.append(this.d);
+        sb.append(", updated=");
+        sb.append(this.n);
+        sb.append(", actions=");
+        sb.append(this.e);
+        sb.append(", error code=");
+        sb.append(this.f);
+        sb.append(", error message=");
+        sb.append(this.h);
+        sb.append(", custom actions=");
+        sb.append(this.r);
+        sb.append(", active item id=");
+        return zt6.r(sb, this.s, "}");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeLong(this.b);
+        parcel.writeFloat(this.d);
+        parcel.writeLong(this.n);
+        parcel.writeLong(this.c);
+        parcel.writeLong(this.e);
+        TextUtils.writeToParcel(this.h, parcel, i);
+        parcel.writeTypedList(this.r);
+        parcel.writeLong(this.s);
+        parcel.writeBundle(this.w);
+        parcel.writeInt(this.f);
+    }
+
+    public vp8(int i, long j, long j2, float f, long j3, int i2, CharSequence charSequence, long j4, ArrayList arrayList, long j5, Bundle bundle) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+        this.d = f;
+        this.e = j3;
+        this.f = i2;
+        this.h = charSequence;
+        this.n = j4;
+        this.r = new ArrayList(arrayList);
+        this.s = j5;
+        this.w = bundle;
     }
 }

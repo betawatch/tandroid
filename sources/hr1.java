@@ -1,46 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class hr1 implements Runnable {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ vc9 e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
-    public final /* synthetic */ id9 n;
-    public final /* synthetic */ xa7 r;
-    public final /* synthetic */ yv1 s;
+public final class hr1 extends m8 {
+    public final /* synthetic */ ne9 p;
+    public final /* synthetic */ yv1 q;
 
-    public hr1(yv1 yv1Var, boolean z, boolean z2, int i, boolean z3, vc9 vc9Var, float f, float f2, id9 id9Var, xa7 xa7Var) {
-        this.s = yv1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = i;
-        this.d = z3;
-        this.e = vc9Var;
-        this.f = f;
-        this.h = f2;
-        this.n = id9Var;
-        this.r = xa7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hr1(yv1 yv1Var, yg1 yg1Var, ne9 ne9Var) {
+        super(yg1Var, -2, -2);
+        this.q = yv1Var;
+        this.p = ne9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a) {
-            return;
+    @Override // m8
+    public final void d(boolean z) {
+        super.d(z);
+        ne9 ne9Var = this.p;
+        if (ne9Var != null) {
+            ne9Var.a(z);
         }
-        yv1 yv1Var = this.s;
-        if (yv1Var.sd != null) {
-            yv1Var.sd = null;
-            if (this.b) {
-                yv1Var.G6(new gr1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
-            } else {
-                yv1Var.G6(new nj1(this, this.r, (byte) 21));
+    }
+
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        yv1 yv1Var = this.q;
+        if (yv1Var.p9 == this) {
+            o41 o41Var = o41.x;
+            o41 o41Var2 = yv1Var.G1;
+            if (o41Var == o41Var2 && o41Var2 != null) {
+                o41Var2.b();
+                yv1Var.G1 = null;
             }
-            yv1Var.T5(true);
+            yv1Var.p9 = null;
+            yv1Var.u9 = null;
+            yv1Var.t9 = null;
+            yv1Var.G0.R = true;
+            if (yv1Var.q9) {
+                yv1Var.F6(false, true, 0.0f);
+            } else {
+                yv1Var.q9 = true;
+            }
+            ts1 ts1Var = yv1Var.e0;
+            if (ts1Var == null || ts1Var.getEditField() == null) {
+                return;
+            }
+            yv1Var.e0.getEditField().setAllowDrawCursor(true);
         }
     }
 }

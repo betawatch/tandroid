@@ -1,234 +1,149 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.Choreographer;
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
-import java.util.TreeSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class bnf extends tff {
-    public boolean c0;
-    public final anf d0;
-    public final /* synthetic */ ArrayList e0;
-    public final /* synthetic */ b f0;
-    public final /* synthetic */ int g0;
-    public final /* synthetic */ Rect h0;
-    public final /* synthetic */ View[] i0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class bnf extends FrameLayout {
+    public TextView[] a;
+    public TextView b;
+    public FrameLayout c;
+    public fnf d;
+    public CharSequence e;
+    public boolean f;
+    public ValueAnimator h;
+    public boolean n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Type inference failed for: r1v1, types: [anf] */
-    public bnf(Context context, wie wieVar, final ArrayList arrayList, final b bVar, int i, Rect rect, View[] viewArr) {
-        super(context, wieVar);
-        this.e0 = arrayList;
-        this.f0 = bVar;
-        this.g0 = i;
-        this.h0 = rect;
-        this.i0 = viewArr;
-        this.d0 = new uv7() { // from class: anf
-            @Override // uv7
-            public final void didReceivedNotification(int i2, int i3, Object[] objArr) {
-                ArrayList arrayList2 = arrayList;
-                ArrayList arrayList3 = bVar.c;
-                c[] cVarArr = c.U;
-                IdentityHashMap identityHashMap = new IdentityHashMap();
-                HashMap hashMap = new HashMap();
-                for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                    c.N(identityHashMap, hashMap, i4, (TL_wallet.walletTransaction) arrayList2.get(i4), true);
-                }
-                int size = arrayList3.size();
-                int i5 = 0;
-                while (i5 < size) {
-                    Object obj = arrayList3.get(i5);
-                    i5++;
-                    TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                    TreeSet treeSet = (TreeSet) identityHashMap.get(wallettransaction);
-                    int intValue = (treeSet == null || treeSet.isEmpty()) ? -1 : ((Integer) treeSet.first()).intValue();
-                    ArrayList C0 = c.C0(wallettransaction);
-                    int size2 = C0.size();
-                    int i6 = 0;
-                    while (i6 < size2) {
-                        Object obj2 = C0.get(i6);
-                        i6++;
-                        TreeSet treeSet2 = (TreeSet) hashMap.get((String) obj2);
-                        if (treeSet2 != null && !treeSet2.isEmpty()) {
-                            int intValue2 = ((Integer) treeSet2.first()).intValue();
-                            intValue = intValue < 0 ? intValue2 : Math.min(intValue, intValue2);
-                        }
-                    }
-                    if (intValue >= 0) {
-                        TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) arrayList2.get(intValue);
-                        if (wallettransaction2 != wallettransaction) {
-                            c.N(identityHashMap, hashMap, intValue, wallettransaction2, false);
-                            arrayList2.set(intValue, wallettransaction);
-                            c.N(identityHashMap, hashMap, intValue, wallettransaction, true);
-                        }
-                    } else {
-                        arrayList2.add(wallettransaction);
-                        c.N(identityHashMap, hashMap, arrayList2.size() - 1, wallettransaction, true);
-                    }
-                }
-            }
-        };
+    public final void a(View view, View view2, Runnable runnable) {
+        view.setVisibility(0);
+        view2.setVisibility(0);
+        view2.setTranslationY(nm.M(15.0f));
+        view2.setAlpha(0.0f);
+        this.f = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new ueb(view2, view, (byte) 3));
+        this.h.addListener(new d22(this, view, view2, runnable, (byte) 6));
+        this.h.setDuration(250L).setInterpolator(i63.f);
+        this.h.start();
     }
 
-    @Override // tff
-    public final void F(View view, float f) {
-        view.setTranslationX(f);
-        if (getMeasuredWidth() > 0) {
-            float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-            view.setTranslationX(f - ((2.0f * i) * this.h0.left));
-            view.setPivotX(i > 0.0f ? 0.0f : view.getMeasuredWidth());
-            view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-            view.setScaleX(1.0f - Math.abs(0.25f * i));
-            view.setRotationY(10.0f * i);
-            hpf hpfVar = (hpf) view.findViewWithTag(hpf.class);
-            if (hpfVar != null) {
-                boolean z = this.c0;
-                long nanoTime = System.nanoTime();
-                if (!hpfVar.W) {
-                    hpfVar.W = true;
-                    hpfVar.R = i;
-                    hpfVar.V = nanoTime;
-                    return;
-                }
-                float f2 = i - hpfVar.R;
-                hpfVar.R = i;
-                if (!z) {
-                    hpfVar.U = 0.0f;
-                    hpfVar.V = nanoTime;
-                } else if (f2 != 0.0f) {
-                    float z2 = ss6.z(nanoTime - hpfVar.V, 1.0E9f, 0.033333335f, 0.008333334f);
-                    hpfVar.V = nanoTime;
-                    float f3 = f2 / z2;
-                    float M = (-(f3 - hpfVar.U)) * nm.M(140.0f);
-                    hpfVar.U = f3;
-                    if (hpfVar.S == null) {
-                        xxa xxaVar = new xxa(hpfVar, xxa.o);
-                        hpfVar.S = xxaVar;
-                        yxa yxaVar = new yxa(0.0f);
-                        yxaVar.a(0.32f);
-                        yxaVar.b(300.0f);
-                        xxaVar.m = yxaVar;
-                        hpfVar.S.b(new cpf(hpfVar, (byte) 1));
-                    }
-                    float y = emb.y(hpfVar.T, M, nm.M(1600.0f), -nm.M(1600.0f));
-                    hpfVar.T = y;
-                    xxa xxaVar2 = hpfVar.S;
-                    xxaVar2.a = y;
-                    xxaVar2.c(0.0f);
-                }
-                if (f2 != 0.0f) {
-                    hpfVar.b0 = Math.max(-720.0f, Math.min(720.0f, hpfVar.b0 - (f2 * 300.0f)));
-                    if (hpfVar.d0 || !hpfVar.n) {
-                        return;
-                    }
-                    hpfVar.d0 = true;
-                    hpfVar.c0 = 0L;
-                    Choreographer.getInstance().postFrameCallback(hpfVar.e0);
-                }
-            }
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(String str, boolean z, boolean z2) {
+        View view = this.d;
+        TextView[] textViewArr = this.a;
+        if (z) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            SpannableString spannableString = new SpannableString(".");
+            spannableString.setSpan(new pkf(textViewArr), 0, 1, 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+            str = spannableStringBuilder;
         }
-    }
-
-    public final void L() {
-        if (this.b >= this.e0.size() - 2) {
-            b bVar = this.f0;
-            if (bVar.l || bVar.i) {
+        if (TextUtils.isEmpty(textViewArr[0].getText())) {
+            z2 = false;
+        }
+        if (!z2) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.f = false;
+            textViewArr[0].setText(str);
+            textViewArr[0].setVisibility(0);
+            textViewArr[1].setVisibility(8);
+            view.setVisibility(8);
+            return;
+        }
+        if (this.f) {
+            this.e = str;
+            return;
+        }
+        if (this.n) {
+            textViewArr[0].setText(str);
+            a(view, textViewArr[0], null);
+        } else {
+            if (textViewArr[0].getText().equals(str)) {
                 return;
             }
-            bVar.i();
+            textViewArr[1].setText(str);
+            a(textViewArr[0], textViewArr[1], new zff(this, (byte) 16));
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        Rect rect = this.h0;
-        canvas.clipRect(rect.left, -getHeight(), getWidth() - rect.right, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.c0 = true;
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.c0 = false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // tff
-    public final float getAvailableTranslationX() {
-        int measuredWidth = getMeasuredWidth();
-        Rect rect = this.h0;
-        return Math.max(1, (measuredWidth - rect.left) - rect.right);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        yv7.f(this.g0).b(this.d0, yv7.j4);
-        L();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        yv7.f(this.g0).n(this.d0, yv7.j4);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view = getViewPages()[0];
-        if (view != null) {
-            view.measure(i, 0);
-            int measuredHeight = view.getMeasuredHeight();
-            View view2 = getViewPages()[1];
-            if (view2 != null && view2.getVisibility() == 0 && getMeasuredWidth() > 0) {
-                view2.measure(i, 0);
-                measuredHeight = nm.Y1(Utilities.i(Math.abs(view.getTranslationX()) / getAvailableTranslationX(), 1.0f, 0.0f), measuredHeight, view2.getMeasuredHeight());
+    public final void c(boolean z) {
+        FrameLayout frameLayout = this.c;
+        if (!z) {
+            if (frameLayout.getVisibility() == 8) {
+                return;
             }
-            i2 = View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30);
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // tff
-    public final void t(View view, View view2, int i, int i2) {
-        requestLayout();
-        View childAt = ((FrameLayout) view).getChildAt(0);
-        if (childAt != null && (childAt.getTag() instanceof Runnable)) {
-            ((Runnable) childAt.getTag()).run();
-        }
-        L();
-        n41 n41Var = n41.x;
-        if (n41Var != null) {
-            n41Var.c(0L, false);
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setInterpolator(i63.f).setListener(new anf(this, (byte) 1)).setDuration(300L).start();
+        } else if (frameLayout.getVisibility() != 0) {
+            frameLayout.setVisibility(0);
+            frameLayout.setAlpha(0.0f);
+            frameLayout.setScaleY(0.6f);
+            frameLayout.setScaleX(0.6f);
+            frameLayout.animate().setListener(null).cancel();
+            nu8.u(frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f), i63.k, 300L);
         }
     }
 
-    @Override // tff
-    public final void w(boolean z) {
-        requestLayout();
-        View view = this.i0[0];
-        if (view != null) {
-            view.invalidate();
+    public final void d(boolean z, boolean z2) {
+        TextView textView = this.b;
+        if (!z2) {
+            textView.animate().setListener(null).cancel();
+            textView.setVisibility(z ? 0 : 8);
+        } else {
+            if (!z) {
+                textView.animate().alpha(0.0f).setListener(new anf(this, (byte) 0)).setDuration(150L).start();
+                return;
+            }
+            if (textView.getVisibility() != 0) {
+                textView.setVisibility(0);
+                textView.setAlpha(0.0f);
+            }
+            textView.animate().setListener(null).cancel();
+            textView.animate().alpha(1.0f).setDuration(150L).start();
         }
+    }
+
+    public final void e(boolean z) {
+        fnf fnfVar = this.d;
+        TextView[] textViewArr = this.a;
+        if (TextUtils.isEmpty(textViewArr[0].getText())) {
+            z = false;
+        }
+        if (this.n) {
+            return;
+        }
+        fnfVar.a();
+        if (z) {
+            if (this.f) {
+                this.e = "timer";
+                return;
+            } else {
+                this.n = true;
+                a(textViewArr[0], fnfVar, null);
+                return;
+            }
+        }
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.n = true;
+        this.f = false;
+        textViewArr[0].setVisibility(8);
+        textViewArr[1].setVisibility(8);
+        fnfVar.setVisibility(0);
+    }
+
+    public void setSignalBarCount(int i) {
+        this.d.setSignalBarCount(i);
     }
 }

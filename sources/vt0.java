@@ -9,7 +9,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vt0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -26,7 +26,7 @@ public final /* synthetic */ class vt0 implements DialogInterface.OnCancelListen
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ll7) obj).run();
+                ((qm7) obj).run();
                 break;
             case 1:
                 ((HttpGetFileTask) obj).cancel(true);
@@ -38,40 +38,40 @@ public final /* synthetic */ class vt0 implements DialogInterface.OnCancelListen
                 yv1Var.Ac = 0;
                 yv1Var.g5 = 0;
                 yv1Var.Y7();
-                yv1Var.Ec(false);
+                yv1Var.Gc(false);
                 break;
             case 3:
-                ((v22) obj).D0();
+                ((w22) obj).D0();
                 break;
             case 4:
                 ((View) obj).setTag(null);
                 break;
             case 5:
-                ((o82) obj).d.D0();
+                ((p82) obj).d.D0();
                 break;
             case 6:
-                ab2 ab2Var = (ab2) obj;
-                ab2Var.R0 = false;
-                ab2Var.b = null;
-                ab2Var.S0 = false;
+                bb2 bb2Var = (bb2) obj;
+                bb2Var.R0 = false;
+                bb2Var.b = null;
+                bb2Var.S0 = false;
                 break;
             case 7:
-                ((dc2) obj).n = null;
+                ((ec2) obj).n = null;
                 break;
             case 8:
-                br2 br2Var = (br2) obj;
-                ConnectionsManager.getInstance(br2Var.d).cancelRequest(br2Var.r, true);
-                br2Var.q = null;
-                br2Var.r = 0;
+                cr2 cr2Var = (cr2) obj;
+                ConnectionsManager.getInstance(cr2Var.d).cancelRequest(cr2Var.r, true);
+                cr2Var.q = null;
+                cr2Var.r = 0;
                 break;
             case 9:
-                ((y53) obj).M = false;
+                ((z53) obj).M = false;
                 break;
             case 10:
-                ((ib5) obj).c("AUTH_CANCELED");
+                ((kb5) obj).c("AUTH_CANCELED");
                 break;
             case 11:
-                ((zc6) obj).b();
+                ((dd6) obj).b();
                 break;
             case 12:
                 ((CancellationTokenSource) obj).cancel();
@@ -81,12 +81,12 @@ public final /* synthetic */ class vt0 implements DialogInterface.OnCancelListen
                 ((AtomicBoolean) obj).set(true);
                 break;
             case 14:
-                ru6 ru6Var = (ru6) obj;
-                ru6Var.f = true;
-                ru6Var.x.set(true);
+                xv6 xv6Var = (xv6) obj;
+                xv6Var.f = true;
+                xv6Var.x.set(true);
                 break;
             default:
-                ((qkf) obj).run();
+                ((jxf) obj).run();
                 break;
         }
     }

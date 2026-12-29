@@ -1,15 +1,38 @@
 // default package
 
-import java.util.Locale;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oi6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public interface oi6 {
-    String a();
+    public /* synthetic */ oi6(byte b, long j, String str) {
+        this.a = b;
+        this.b = str;
+        this.c = j;
+    }
 
-    Object b();
-
-    Locale get(int i);
-
-    int size();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                long[] jArr = (long[]) qi6.j.get(str);
+                if (jArr != null) {
+                    jArr[1] = j;
+                    break;
+                }
+                break;
+            default:
+                long[] jArr2 = (long[]) qi6.j.get(str);
+                if (jArr2 != null) {
+                    jArr2[0] = j;
+                }
+                qi6.n();
+                break;
+        }
+    }
 }

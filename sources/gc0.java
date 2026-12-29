@@ -5,7 +5,7 @@ import android.util.JsonToken;
 import java.io.BufferedReader;
 import java.io.IOException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class gc0 {
     public final long a;
@@ -43,6 +43,6 @@ public final class gc0 {
     }
 
     public final String toString() {
-        return ss6.r(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
+        return zt6.r(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

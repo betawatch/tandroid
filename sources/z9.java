@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class z9 extends Drawable {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final class z9 extends Drawable {
             case 3:
                 break;
             default:
-                this.b = yv7.d4;
+                this.b = ex7.d4;
                 break;
         }
     }
@@ -31,13 +31,13 @@ public final class z9 extends Drawable {
             case 1:
                 break;
             case 2:
-                lg8 lg8Var = (lg8) this.c;
-                Drawable drawable = aje.L4;
+                ei8 ei8Var = (ei8) this.c;
+                Drawable drawable = yle.L4;
                 Rect bounds = getBounds();
                 int intrinsicWidth = drawable.getIntrinsicWidth();
                 if (intrinsicWidth > 0 && !bounds.isEmpty()) {
                     float f = intrinsicWidth;
-                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * lg8Var.e0) / f) / lg8Var.e0;
+                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * ei8Var.e0) / f) / ei8Var.e0;
                     int i = intrinsicWidth / 2;
                     int centerX = bounds.centerX() - i;
                     int centerY = bounds.centerY() - i;
@@ -143,15 +143,15 @@ public final class z9 extends Drawable {
         }
     }
 
-    public z9(lg8 lg8Var) {
+    public z9(ei8 ei8Var) {
         this.a = (byte) 2;
-        this.c = lg8Var;
-        this.b = yv7.d4;
+        this.c = ei8Var;
+        this.b = ex7.d4;
     }
 
     public z9(nz nzVar) {
         this.a = (byte) 1;
-        this.b = yv7.d4;
+        this.b = ex7.d4;
         this.c = nzVar;
     }
 

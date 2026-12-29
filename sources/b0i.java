@@ -1,24 +1,19 @@
 // default package
 
-import android.content.Context;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class b0i {
-    public final hf4 a;
-    public final AtomicLong b;
+public final class b0i implements s08 {
+    public static final b0i a = new b0i();
 
-    public b0i(Context context, byte b) {
-        switch (b) {
-            case 1:
-                this.b = new AtomicLong(-1L);
-                this.a = new hf4(context, hf4.o, new ife("mlkit:vision"), s75.c);
-                break;
-            default:
-                this.b = new AtomicLong(-1L);
-                this.a = new hf4(context, hf4.o, new ife("mlkit:natural_language"), s75.c);
-                break;
+    static {
+        zkg.l(zkg.h(gog.class, new bmg(1)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

@@ -1,85 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.Button;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class l77 extends TextView {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public interface l77 {
+    void O(int i, h77 h77Var, ih6 ih6Var, y07 y07Var, int i2);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ l77(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
+    void b(int i, h77 h77Var, y07 y07Var);
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 5:
-                if (getPaddingLeft() > 0) {
-                    canvas.drawCircle((getPaddingLeft() - nm.M(2.5f)) / 2.0f, nm.M(10.0f), nm.M(2.5f), getPaint());
-                }
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
+    void d(int i, h77 h77Var, y07 y07Var);
 
-    @Override // android.widget.TextView, android.view.View
-    public final CharSequence getAccessibilityClassName() {
-        switch (this.a) {
-            case 4:
-                return Button.class.getName();
-            default:
-                return super.getAccessibilityClassName();
-        }
-    }
+    void s(int i, h77 h77Var, ih6 ih6Var, y07 y07Var);
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(100.0f), TLObject.FLAG_31));
-                break;
-            case 2:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(100.0f), TLObject.FLAG_31));
-                break;
-            case 6:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(nm.M(26.0f)), TLObject.FLAG_30));
-                break;
-            case 8:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
+    void u(int i, h77 h77Var, ih6 ih6Var, y07 y07Var);
 
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        switch (this.a) {
-            case 0:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            case 7:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            case 9:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            default:
-                super.setText(charSequence, bufferType);
-                break;
-        }
-    }
+    void w(int i, h77 h77Var, ih6 ih6Var, y07 y07Var, IOException iOException, boolean z);
 }

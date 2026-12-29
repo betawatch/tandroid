@@ -1,41 +1,56 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.Picture;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class p1g extends c3g {
-    public final /* synthetic */ IBinder h;
-    public final /* synthetic */ cha n;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class p1g extends q1g {
+    public final Picture e;
+    public boolean f;
 
-    public p1g(cha chaVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = chaVar;
+    public p1g(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
     }
 
-    @Override // c3g
+    @Override // q1g
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
+    }
+
+    @Override // q1g
     public final void b() {
-        r1g r1gVar = (r1g) this.n.b;
-        r1gVar.n = (IInterface) r1gVar.i.a(this.h);
-        a3g a3gVar = r1gVar.b;
-        int i = 0;
-        a3gVar.b("linkToDeath", new Object[0]);
-        try {
-            r1gVar.n.asBinder().linkToDeath(r1gVar.k, 0);
-        } catch (RemoteException e) {
-            a3gVar.a(e, "linkToDeath failed", new Object[0]);
+        if (this.f) {
+            d();
         }
-        r1gVar.g = false;
-        ArrayList arrayList = r1gVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
+    }
+
+    @Override // q1g
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (this.f || f <= 0.0f) {
+            return;
         }
-        r1gVar.d.clear();
+        int i = this.b;
+        int i2 = this.a;
+        if (f < 1.0f) {
+            canvas2 = canvas;
+            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
+        } else {
+            canvas2 = canvas;
+            save = canvas2.save();
+        }
+        canvas2.translate(i2, i);
+        canvas2.drawPicture(this.e);
+        canvas2.restoreToCount(save);
+    }
+
+    @Override // q1g
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

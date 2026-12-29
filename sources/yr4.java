@@ -1,22 +1,31 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class yr4 extends zr4 {
-    public final /* synthetic */ Iterable[] a;
+public final class yr4 extends u2 {
+    public final /* synthetic */ byte d = 1;
+    public final Iterable e;
 
-    public yr4(Iterable[] iterableArr) {
-        this.a = iterableArr;
+    public yr4(fv5 fv5Var, int i) {
+        super(fv5Var.size(), i);
+        this.e = fv5Var;
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        xr4 xr4Var = new xr4(this, this.a.length);
-        r16 r16Var = new r16();
-        r16Var.b = q16.e;
-        r16Var.c = xr4Var;
-        return r16Var;
+    @Override // u2
+    public final Object a(int i) {
+        byte b = this.d;
+        Iterable iterable = this.e;
+        switch (b) {
+            case 0:
+                return ((zr4) iterable).a[i].iterator();
+            default:
+                return ((fv5) iterable).get(i);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yr4(zr4 zr4Var, int i) {
+        super(i, 0);
+        this.e = zr4Var;
     }
 }

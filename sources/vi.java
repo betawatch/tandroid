@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vi implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -18,30 +18,24 @@ public final /* synthetic */ class vi implements RequestDelegate {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ vi(int i, xh0 xh0Var, e eVar, p4e p4eVar) {
+    public /* synthetic */ vi(int i, xh0 xh0Var, e eVar, m7e m7eVar) {
         this.a = (byte) 7;
         this.b = i;
         this.c = xh0Var;
         this.e = eVar;
-        this.d = p4eVar;
+        this.d = m7eVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:81:0x0129, code lost:
-    
-        r0 = false;
-     */
     @Override // org.telegram.tgnet.RequestDelegate
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         String str;
+        String str2;
         long j;
         boolean z;
         long j2;
         long j3;
-        String str2;
         String str3;
+        String str4;
         boolean z2;
         byte b = this.a;
         int i = this.b;
@@ -58,7 +52,7 @@ public final /* synthetic */ class vi implements RequestDelegate {
                     nm.h3(new ce(zeVar, (byte) 3));
                     break;
                 } else {
-                    nm.h3(new qd7((Object) sharedPreferences, tLObject, (Object) zeVar, this.b, (Object) eVar, (byte) 3));
+                    nm.h3(new xe7((Object) sharedPreferences, tLObject, (Object) zeVar, this.b, (Object) eVar, (byte) 3));
                     break;
                 }
             case 1:
@@ -68,153 +62,157 @@ public final /* synthetic */ class vi implements RequestDelegate {
                 nm.h3(new pg(obj3, (Object) tLObject, this.b, obj2, obj, (Object) tL_error, (byte) 3));
                 break;
             case 3:
-                nm.h3(new qd7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 11));
+                nm.h3(new xe7(obj3, (Object) tLObject, obj2, this.b, obj, (byte) 11));
                 break;
             case 4:
-                String str4 = LaunchActivity.I1;
-                nm.i3(new qd7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 17), 2L);
+                String str5 = LaunchActivity.I1;
+                nm.i3(new xe7(obj3, (Object) tLObject, obj, this.b, obj2, (byte) 17), 2L);
                 break;
             case 5:
-                sy6 sy6Var = (sy6) obj3;
-                String str5 = (String) obj2;
-                String str6 = (String) obj;
+                zz6 zz6Var = (zz6) obj3;
+                String str6 = (String) obj2;
+                String str7 = (String) obj;
                 if (tLObject == null) {
-                    nm.h3(new jw6(sy6Var, str6, (byte) 2));
+                    nm.h3(new px6(zz6Var, str7, (byte) 2));
                     break;
                 } else {
-                    hzb hzbVar = (hzb) tLObject;
-                    if (i != -1 && !hzbVar.lang_code.equals(str5)) {
-                        sy6Var.getMessagesStorage().a.b(new jw6(sy6Var, str6, (byte) 1));
+                    y1c y1cVar = (y1c) tLObject;
+                    if (i != -1 && !y1cVar.lang_code.equals(str6)) {
+                        zz6Var.getMessagesStorage().a.b(new px6(zz6Var, str7, (byte) 1));
                         break;
                     } else {
-                        sy6Var.getMessagesStorage().a.b(new in6((Object) sy6Var, (Object) hzbVar, (Object) str6, (byte) 13));
-                        nm.h3(new fy6(sy6Var, (byte) 10));
+                        zz6Var.getMessagesStorage().a.b(new un6(zz6Var, y1cVar, str7, (byte) 14));
+                        nm.h3(new mz6(zz6Var, (byte) 10));
                         break;
                     }
                 }
                 break;
             case 6:
-                gj7 gj7Var = (gj7) obj3;
-                String str7 = (String) obj2;
-                String str8 = (String) obj;
-                int i2 = gj7Var.u2;
+                mk7 mk7Var = (mk7) obj3;
+                String str8 = (String) obj2;
+                String str9 = (String) obj;
+                int i2 = mk7Var.u2;
                 int i3 = this.b;
                 if (i3 == i2) {
-                    String str9 = "proxy_dialog";
-                    if (tLObject instanceof l9d) {
-                        gj7Var.r2 = ((l9d) tLObject).expires;
-                        nm.h3(new sd7(gj7Var, (byte) 15));
+                    byte b2 = 15;
+                    String str10 = "proxyDialogAddress";
+                    if (tLObject instanceof fcd) {
+                        mk7Var.r2 = ((fcd) tLObject).expires;
+                        nm.h3(new ze7(mk7Var, b2));
                         z = true;
-                        str = "proxy_dialog";
+                        str = "proxyDialogAddress";
+                        str2 = "proxy_dialog";
                         j = 0;
-                    } else if (tLObject instanceof k9d) {
-                        k9d k9dVar = (k9d) tLObject;
-                        cic cicVar = k9dVar.peer;
-                        if (cicVar == null) {
-                            str2 = "proxy_dialog";
-                            str3 = str8;
+                    } else if (tLObject instanceof ecd) {
+                        ecd ecdVar = (ecd) tLObject;
+                        ukc ukcVar = ecdVar.peer;
+                        if (ukcVar == null) {
+                            str3 = "proxyDialogAddress";
+                            str4 = str9;
                             j3 = 0;
                             j2 = 0;
                         } else {
                             j2 = 0;
-                            j3 = cicVar.user_id;
+                            j3 = ukcVar.user_id;
                             if (j3 != 0) {
-                                str2 = "proxy_dialog";
+                                str3 = "proxyDialogAddress";
                             } else {
-                                long j4 = cicVar.chat_id;
+                                long j4 = ukcVar.chat_id;
                                 if (j4 != 0) {
                                     j3 = -j4;
                                     int i4 = 0;
                                     while (true) {
-                                        if (i4 >= k9dVar.chats.size()) {
-                                            str2 = str9;
-                                            break;
-                                        } else {
-                                            tub tubVar = k9dVar.chats.get(i4);
-                                            str2 = str9;
-                                            if (tubVar.id != k9dVar.peer.chat_id) {
+                                        if (i4 < ecdVar.chats.size()) {
+                                            bxb bxbVar = ecdVar.chats.get(i4);
+                                            str3 = str10;
+                                            if (bxbVar.id != ecdVar.peer.chat_id) {
                                                 i4++;
-                                                str9 = str2;
-                                            } else if (tubVar.kicked || tubVar.restricted) {
+                                                str10 = str3;
+                                            } else if (bxbVar.kicked || bxbVar.restricted) {
                                                 z2 = true;
                                             }
+                                        } else {
+                                            str3 = str10;
                                         }
                                     }
+                                    z2 = false;
                                     z3 = z2;
                                 } else {
-                                    str2 = "proxy_dialog";
-                                    j3 = -cicVar.channel_id;
+                                    str3 = "proxyDialogAddress";
+                                    j3 = -ukcVar.channel_id;
                                     int i5 = 0;
                                     while (true) {
-                                        if (i5 < k9dVar.chats.size()) {
-                                            tub tubVar2 = k9dVar.chats.get(i5);
-                                            str3 = str8;
-                                            if (tubVar2.id != k9dVar.peer.channel_id) {
+                                        if (i5 < ecdVar.chats.size()) {
+                                            bxb bxbVar2 = ecdVar.chats.get(i5);
+                                            str4 = str9;
+                                            if (bxbVar2.id != ecdVar.peer.channel_id) {
                                                 i5++;
-                                                str8 = str3;
-                                            } else if (tubVar2.kicked || tubVar2.restricted) {
+                                                str9 = str4;
+                                            } else if (bxbVar2.kicked || bxbVar2.restricted) {
                                                 z3 = true;
                                             }
                                         } else {
-                                            str3 = str8;
+                                            str4 = str9;
                                         }
                                     }
                                     z3 = false;
                                 }
                             }
-                            str3 = str8;
+                            str4 = str9;
                         }
-                        gj7Var.x2 = j3;
-                        if (k9dVar.proxy) {
-                            gj7Var.y2 = 0;
-                        } else if (TextUtils.isEmpty(k9dVar.psa_type)) {
-                            gj7Var.y2 = 2;
+                        mk7Var.x2 = j3;
+                        if (ecdVar.proxy) {
+                            mk7Var.y2 = 0;
+                        } else if (TextUtils.isEmpty(ecdVar.psa_type)) {
+                            mk7Var.y2 = 2;
                         } else {
-                            gj7Var.y2 = 1;
-                            gj7Var.A2 = k9dVar.psa_type;
+                            mk7Var.y2 = 1;
+                            mk7Var.A2 = ecdVar.psa_type;
                         }
-                        gj7Var.B2 = rh4.q(str7, str3);
-                        gj7Var.z2 = k9dVar.psa_message;
-                        gj7Var.r2 = k9dVar.expires;
-                        SharedPreferences.Editor edit = gj7.g1().edit();
-                        str = str2;
-                        edit.putLong(str, gj7Var.x2);
-                        edit.putString("proxyDialogAddress", gj7Var.B2);
-                        edit.putInt("promo_dialog_type", gj7Var.y2);
-                        String str10 = gj7Var.z2;
-                        if (str10 != null) {
-                            edit.putString("promo_psa_message", str10);
+                        mk7Var.B2 = sh4.q(str8, str4);
+                        mk7Var.z2 = ecdVar.psa_message;
+                        mk7Var.r2 = ecdVar.expires;
+                        SharedPreferences.Editor edit = mk7.g1().edit();
+                        edit.putLong("proxy_dialog", mk7Var.x2);
+                        str = str3;
+                        edit.putString(str, mk7Var.B2);
+                        edit.putInt("promo_dialog_type", mk7Var.y2);
+                        String str11 = mk7Var.z2;
+                        if (str11 != null) {
+                            edit.putString("promo_psa_message", str11);
                         } else {
                             edit.remove("promo_psa_message");
                         }
-                        String str11 = gj7Var.A2;
-                        if (str11 != null) {
-                            edit.putString("promo_psa_type", str11);
+                        String str12 = mk7Var.A2;
+                        if (str12 != null) {
+                            edit.putString("promo_psa_type", str12);
                         } else {
                             edit.remove("promo_psa_type");
                         }
-                        edit.putInt("nextPromoInfoCheckTime", gj7Var.r2);
+                        edit.putInt("nextPromoInfoCheckTime", mk7Var.r2);
                         edit.commit();
-                        nm.h3(new d77(gj7Var, k9dVar, (byte) 12));
+                        nm.h3(new y57(mk7Var, ecdVar, (byte) 15));
+                        str2 = "proxy_dialog";
                         if (z3) {
                             j = j2;
                         } else {
                             j = j2;
-                            nm.h3(new xd7((Object) gj7Var, j3, (Object) k9dVar, i3, (byte) 9));
+                            nm.h3(new ef7((Object) mk7Var, j3, (Object) ecdVar, i3, (byte) 9));
                         }
                         z = z3;
                     } else {
-                        str = "proxy_dialog";
+                        str = "proxyDialogAddress";
+                        str2 = "proxy_dialog";
                         j = 0;
-                        gj7Var.r2 = gj7Var.getConnectionsManager().getCurrentTime() + 3600;
+                        mk7Var.r2 = mk7Var.getConnectionsManager().getCurrentTime() + 3600;
                         z = true;
                     }
                     if (z) {
-                        gj7Var.x2 = j;
-                        gj7.g1().edit().putLong(str, gj7Var.x2).remove("proxyDialogAddress").putInt("nextPromoInfoCheckTime", gj7Var.r2).commit();
-                        gj7Var.t2 = 0;
-                        gj7Var.s2 = false;
-                        nm.h3(new yg7(gj7Var, (byte) 19));
+                        mk7Var.x2 = j;
+                        mk7.g1().edit().putLong(str2, mk7Var.x2).remove(str).putInt("nextPromoInfoCheckTime", mk7Var.r2).commit();
+                        mk7Var.t2 = 0;
+                        mk7Var.s2 = false;
+                        nm.h3(new ei7(mk7Var, (byte) 19));
                         break;
                     }
                 }
@@ -222,38 +220,38 @@ public final /* synthetic */ class vi implements RequestDelegate {
             case 7:
                 xh0 xh0Var = (xh0) obj3;
                 e eVar2 = (e) obj;
-                p4e p4eVar = (p4e) obj2;
-                if (!(tLObject instanceof ezc)) {
+                m7e m7eVar = (m7e) obj2;
+                if (!(tLObject instanceof y1d)) {
                     if (tL_error != null) {
-                        nm.h3(new ua6(i, tL_error, eVar2, p4eVar));
+                        nm.h3(new ya6(i, tL_error, eVar2, m7eVar));
                         break;
                     }
                 } else {
-                    gj7.w1(i).f4((ezc) tLObject, false);
+                    mk7.w1(i).d4((y1d) tLObject, false);
                     nm.h3(xh0Var);
                     break;
                 }
                 break;
             case 8:
-                nm.h3(new qd7((Object) tLObject, obj3, obj2, this.b, obj, (byte) 26));
+                nm.h3(new xe7((Object) tLObject, obj3, obj2, this.b, obj, (byte) 26));
                 break;
             case 9:
-                uqa uqaVar = (uqa) obj3;
-                cxd cxdVar = (cxd) obj;
+                nsa nsaVar = (nsa) obj3;
+                xzd xzdVar = (xzd) obj;
                 nm.h3(new wj0((ze[]) obj2, (byte) 9));
                 int i6 = this.b;
                 if (tL_error != null) {
-                    nm.h3(new yma((Object) uqaVar, i6, (Object) tL_error, (Object) cxdVar, (byte) 1));
+                    nm.h3(new xma((Object) nsaVar, i6, (Object) tL_error, (Object) xzdVar, (byte) 2));
                     break;
                 } else {
-                    gj7.w1(i6).f4((ezc) tLObject, false);
+                    mk7.w1(i6).d4((y1d) tLObject, false);
                     break;
                 }
             default:
-                mxd mxdVar = (mxd) obj2;
+                h0e h0eVar = (h0e) obj2;
                 vv0 vv0Var = (vv0) obj;
-                if (tL_error != null && qh4.r(tL_error.text) && obj3 != null) {
-                    qh4.n(i).u(new Object[]{mxdVar, vv0Var}, obj3);
+                if (tL_error != null && rh4.r(tL_error.text) && obj3 != null) {
+                    rh4.n(i).u(new Object[]{h0eVar, vv0Var}, obj3);
                     break;
                 } else {
                     vv0Var.run(tLObject, tL_error);

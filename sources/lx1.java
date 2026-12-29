@@ -3,9 +3,9 @@
 import android.graphics.Canvas;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lx1 implements d8f {
+public final /* synthetic */ class lx1 implements ubf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class lx1 implements d8f {
         this.b = chatActivityEnterView;
     }
 
-    @Override // d8f
+    @Override // ubf
     public final void a(Object obj) {
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
@@ -24,7 +24,7 @@ public final /* synthetic */ class lx1 implements d8f {
                 chatActivityEnterView.y0((Canvas) obj, false);
                 break;
             case 1:
-                chatActivityEnterView.I1((ylc) obj);
+                chatActivityEnterView.I1((qoc) obj);
                 break;
             default:
                 CharSequence charSequence = (CharSequence) obj;

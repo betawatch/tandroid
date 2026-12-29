@@ -1,43 +1,42 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class g2b extends FrameLayout {
-    public final /* synthetic */ h2b a;
+public final /* synthetic */ class g2b implements View.OnLayoutChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TextView b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g2b(h2b h2bVar, Context context) {
-        super(context);
-        this.a = h2bVar;
+    public /* synthetic */ g2b(TextView textView, Object obj, byte b) {
+        this.a = b;
+        this.b = textView;
+        this.c = obj;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        h2b h2bVar = this.a;
-        mo5 mo5Var = h2bVar.i;
-        if (mo5Var == null || mo5Var.d.getChildCount() < 2 || h2bVar.u == null || h2bVar.n == null) {
-            return;
-        }
-        View childAt = mo5Var.d.getChildAt(1);
-        float f = 0.0f;
-        float f2 = 0.0f;
-        while (childAt != null) {
-            if (childAt == h2bVar.n) {
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) h2bVar.u.getLayoutParams();
-                h2bVar.u.setTranslationY(((f2 - h2bVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - h2bVar.u.getMeasuredHeight());
-                h2bVar.u.q(0.0f, ((r3.getMeasuredWidth() / 2.0f) + ((f - h2bVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - nm.M(12.0f));
-                return;
-            } else {
-                f += childAt.getLeft() - childAt.getScrollX();
-                f2 += childAt.getTop() - childAt.getScrollY();
-                childAt = childAt.getParent() instanceof View ? (View) childAt.getParent() : null;
-            }
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        Object obj = this.c;
+        TextView textView = this.b;
+        switch (b) {
+            case 0:
+                CharSequence charSequence = (CharSequence) obj;
+                if (i3 - i != i7 - i5) {
+                    nm.h3(new o1b((Object) textView, (Object) charSequence, (byte) 4));
+                    break;
+                }
+                break;
+            default:
+                od6 od6Var = (od6) textView;
+                s61 s61Var = (s61) obj;
+                if (od6Var.getLayout() != null && od6Var.getLayout().getLineCount() > 0) {
+                    s61Var.setTranslationX(Math.min(0.0f, ((od6Var.getLayout().getLineRight(0) + (od6Var.getPaddingLeft() + od6Var.getLeft())) + nm.M(6.0f)) - s61Var.getLeft()));
+                    break;
+                }
+                break;
         }
     }
 }

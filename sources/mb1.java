@@ -1,71 +1,57 @@
 // default package
 
-import java.util.ArrayList;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class mb1 {
-    public ArrayList a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public ArrayList e;
+public final class mb1 implements we6 {
+    public final WeakReference a;
+    public final lb1 b = new lb1(this);
 
-    public final String a(String str) {
-        String str2;
-        String str3;
-        String str4;
-        String str5 = null;
-        if (str.startsWith(this.b)) {
-            str4 = this.b;
-            str3 = str.substring(str4.length());
-        } else {
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                if (i >= size) {
-                    str2 = null;
-                    break;
-                }
-                Object obj = arrayList.get(i);
-                i++;
-                str2 = (String) obj;
-                if (str.startsWith(str2)) {
-                    break;
-                }
-            }
-            if (str2 != null) {
-                str3 = str.substring(str2.length());
-                str4 = null;
-                str5 = str2;
-            } else {
-                str3 = str;
-                str4 = null;
-            }
+    public mb1(kb1 kb1Var) {
+        this.a = new WeakReference(kb1Var);
+    }
+
+    @Override // we6
+    public final void b(Runnable runnable, Executor executor) {
+        this.b.b(runnable, executor);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        kb1 kb1Var = (kb1) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (cancel && kb1Var != null) {
+            kb1Var.a = null;
+            kb1Var.b = null;
+            kb1Var.c.k(null);
         }
-        ArrayList arrayList2 = this.e;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList2.get(i2);
-            i2++;
-            String a = ((b0a) obj2).a(str3, str4, str5, true);
-            if (a != null) {
-                return a;
-            }
-        }
-        ArrayList arrayList3 = this.e;
-        int size3 = arrayList3.size();
-        int i3 = 0;
-        while (i3 < size3) {
-            Object obj3 = arrayList3.get(i3);
-            i3++;
-            String a2 = ((b0a) obj3).a(str3, str4, str5, false);
-            if (a2 != null) {
-                return a2;
-            }
-        }
-        return (str4 == null || str3.length() == 0) ? str : ss6.o(str4, " ", str3);
+        return cancel;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof u3;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
+    }
+
+    public final String toString() {
+        return this.b.toString();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

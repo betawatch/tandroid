@@ -1,33 +1,40 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class f1c extends TLObject {
-    public static final /* synthetic */ int a = 0;
-    public String semantics;
-    public ArrayList<Integer> sources = new ArrayList<>();
-
+public class f1c extends d1c {
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "groupCallParticipantVideoSourceGroup";
+        return "draftMessageEmpty";
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.semantics = inputSerializedData.readString(z);
-        this.sources = Vector.deserializeInt(inputSerializedData, z);
+    public void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.date = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.ai_style = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-592373577);
-        outputSerializedData.writeString(this.semantics);
-        Vector.serializeInt(outputSerializedData, this.sources);
+        outputSerializedData.writeInt32(583289800);
+        int flag = TLObject.setFlag(this.flags, 2, this.ai_style != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt32(this.date);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.ai_style.serializeToStream(outputSerializedData);
+        }
     }
 }

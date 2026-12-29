@@ -1,38 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zh6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ki6 b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.os.Bundle;
 
-    public /* synthetic */ zh6(ki6 ki6Var, int i, byte b) {
-        this.a = b;
-        this.b = ki6Var;
-        this.c = i;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class zh6 implements bma {
+    public final Bundle a;
+
+    public zh6(Context context) {
+        context.getClass();
+        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+        this.a = bundle == null ? Bundle.EMPTY : bundle;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ki6 ki6Var = this.b;
-        switch (b) {
-            case 0:
-                ki6Var.P = false;
-                ki6Var.j(i);
-                break;
-            case 1:
-                ki6Var.P = false;
-                ki6Var.j(i);
-                break;
-            case 2:
-                ki6Var.Z0(i, null, true, null);
-                break;
-            default:
-                ki6Var.Z0(i, null, true, null);
-                break;
+    @Override // bma
+    public final Object a(wy2 wy2Var) {
+        return a8f.a;
+    }
+
+    @Override // bma
+    public final Boolean b() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_enabled")) {
+            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
         }
+        return null;
+    }
+
+    @Override // bma
+    public final rv3 c() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
+            return new rv3(imh.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), vv3.d));
+        }
+        return null;
+    }
+
+    @Override // bma
+    public final Double d() {
+        Bundle bundle = this.a;
+        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
+            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+        }
+        return null;
     }
 }

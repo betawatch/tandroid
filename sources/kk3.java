@@ -1,69 +1,43 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kk3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ an3 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ HashSet f;
 
-    public /* synthetic */ kk3(zm3 zm3Var, int i, long j, tub tubVar, boolean z, boolean z2) {
-        this.f = zm3Var;
-        this.e = i;
-        this.b = j;
-        this.h = tubVar;
-        this.c = z;
-        this.d = z2;
+    public /* synthetic */ kk3(an3 an3Var, int i, ArrayList arrayList, boolean z, HashSet hashSet) {
+        this.b = an3Var;
+        this.d = i;
+        this.c = arrayList;
+        this.e = z;
+        this.f = hashSet;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         switch (this.a) {
             case 0:
-                ((zm3) this.f).R4(this.e, this.b, (tub) this.h, this.c, this.d);
-                return;
+                this.b.g4(this.d, this.c, this.e, this.f);
+                break;
             default:
-                eta etaVar = (eta) this.f;
-                long j = this.b;
-                boolean z = this.c;
-                boolean z2 = this.d;
-                String str = (String) this.h;
-                int i = this.e;
-                synchronized (etaVar) {
-                    if (j > etaVar.e) {
-                        etaVar.e = j;
-                        etaVar.z().edit().putLong("simb_seq", etaVar.e).commit();
-                    }
-                }
-                etaVar.R.i = etaVar.j("login");
-                if (z) {
-                    if (z2 || etaVar.q(etaVar.a())) {
-                        if (!TextUtils.equals(str, etaVar.a())) {
-                            i = -1;
-                        }
-                        etaVar.Q = i;
-                        etaVar.M = z2;
-                        etaVar.u(null);
-                        return;
-                    }
-                    return;
-                }
-                return;
+                this.b.S4(this.c, this.d, false, this.e, this.f);
+                break;
         }
     }
 
-    public /* synthetic */ kk3(eta etaVar, long j, boolean z, boolean z2, String str, int i) {
-        this.f = etaVar;
-        this.b = j;
-        this.c = z;
-        this.d = z2;
-        this.h = str;
-        this.e = i;
+    public /* synthetic */ kk3(an3 an3Var, ArrayList arrayList, int i, boolean z, HashSet hashSet) {
+        this.b = an3Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = z;
+        this.f = hashSet;
     }
 }

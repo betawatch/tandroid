@@ -1,51 +1,38 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qxa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rxa b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class qxa extends yb6 {
+    public final /* synthetic */ rrf r;
 
-    public /* synthetic */ qxa(rxa rxaVar, int i, byte b) {
-        this.a = b;
-        this.b = rxaVar;
-        this.c = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qxa(rrf rrfVar, Context context) {
+        super(context);
+        this.r = rrfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        rxa rxaVar = this.b;
-        switch (b) {
-            case 0:
-                int i2 = rxaVar.k;
-                cj9[] cj9VarArr = rxaVar.c;
-                if (cj9VarArr[i] == null) {
-                    cj9VarArr[i] = new cj9(i2);
-                }
-                Bitmap bitmap = rxaVar.e;
-                if (bitmap == null) {
-                    rxaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
-                    rxaVar.f = new Canvas(rxaVar.e);
-                } else {
-                    bitmap.eraseColor(0);
-                }
-                rxaVar.a(rxaVar.f);
-                Utilities.copyBitmaps(rxaVar.e, (Bitmap) cj9VarArr[i].b);
-                nm.h3(new qxa(rxaVar, i, (byte) 1));
-                break;
-            default:
-                rxaVar.d = i;
-                rxaVar.g.setShader((BitmapShader) rxaVar.c[i].c);
-                rxaVar.j = false;
-                break;
+    @Override // yb6, yh9
+    public final void g(View view, xh9 xh9Var) {
+        xa xaVar = this.r.a;
+        if (xaVar != null) {
+            nh9 layoutManager = xaVar.getLayoutManager();
+            layoutManager.getClass();
+            int[] iArr = {0, nh9.y(view) - layoutManager.E()};
+            int i = iArr[0];
+            int i2 = iArr[1];
+            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
+            if (m > 0) {
+                xh9Var.b(i, i2, m, this.j);
+            }
         }
+    }
+
+    @Override // yb6
+    public final float l(DisplayMetrics displayMetrics) {
+        return 100.0f / displayMetrics.densityDpi;
     }
 }

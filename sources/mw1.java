@@ -7,20 +7,20 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mw1 implements ok, b66, g2f {
+public final /* synthetic */ class mw1 implements ok, d66, y5f {
     public final /* synthetic */ Object a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ uv7 c;
+    public final /* synthetic */ ax7 c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ mw1(yv1 yv1Var, xa7 xa7Var, vfa vfaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.c = vfaVar;
+    public /* synthetic */ mw1(yv1 yv1Var, dc7 dc7Var, oha ohaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.c = ohaVar;
         this.b = z;
-        this.d = xa7Var;
+        this.d = dc7Var;
         this.a = keyboardButtonProto;
         this.e = twoStepVerificationActivity;
         this.f = yv1Var;
@@ -31,14 +31,14 @@ public final /* synthetic */ class mw1 implements ok, b66, g2f {
         ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
         TLRPC.Document document = (TLRPC.Document) this.d;
         String str = (String) this.a;
-        sa7 sa7Var = (sa7) this.f;
+        yb7 yb7Var = (yb7) this.f;
         float f = ChatActivityEnterView.s9;
-        chatActivityEnterView.d(document, str, this.e, sa7Var, this.b, z, i, i2);
+        chatActivityEnterView.d(document, str, this.e, yb7Var, this.b, z, i, i2);
     }
 
-    @Override // b66
+    @Override // d66
     public final void a(String str) {
-        tub tubVar;
+        bxb bxbVar;
         ProfileActivity profileActivity = (ProfileActivity) this.c;
         String[] strArr = (String[]) this.d;
         boolean[] zArr = (boolean[]) this.e;
@@ -46,21 +46,21 @@ public final /* synthetic */ class mw1 implements ok, b66, g2f {
         bv bvVar = (bv) this.f;
         RectF rectF = ProfileActivity.o7;
         strArr[0] = str;
-        zArr[0] = str != null && (!str.equals(str2) || str.equals("und")) && ((this.b && !gm9.k0().contains(str)) || ((tubVar = profileActivity.I2) != null && ((tubVar.has_link || pe2.t0(tubVar)) && ("uk".equals(str) || "ru".equals(str)))));
+        zArr[0] = str != null && (!str.equals(str2) || str.equals("und")) && ((this.b && !zn9.k0().contains(str)) || ((bxbVar = profileActivity.I2) != null && ((bxbVar.has_link || qe2.t0(bxbVar)) && ("uk".equals(str) || "ru".equals(str)))));
         bvVar.run();
     }
 
-    @Override // g2f
-    public final void f(y2c y2cVar) {
-        ((vfa) this.c).m0(this.b, (xa7) this.d, (TL_keyboard.KeyboardButtonProto) this.a, y2cVar, (TwoStepVerificationActivity) this.e, (yv1) this.f);
+    @Override // y5f
+    public final void f(p5c p5cVar) {
+        ((oha) this.c).m0(this.b, (dc7) this.d, (TL_keyboard.KeyboardButtonProto) this.a, p5cVar, (TwoStepVerificationActivity) this.e, (yv1) this.f);
     }
 
-    public /* synthetic */ mw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, sa7 sa7Var, boolean z) {
+    public /* synthetic */ mw1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, yb7 yb7Var, boolean z) {
         this.c = chatActivityEnterView;
         this.d = document;
         this.a = str;
         this.e = obj;
-        this.f = sa7Var;
+        this.f = yb7Var;
         this.b = z;
     }
 

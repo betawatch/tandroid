@@ -1,162 +1,102 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class pc9 extends ag9 {
-    public boolean a;
-    public boolean b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final /* synthetic */ vc9 e;
+public class pc9 extends FrameLayout {
+    public final TextView a;
+    public final RadioButton b;
+    public boolean c;
 
-    public pc9(vc9 vc9Var) {
-        this.e = vc9Var;
+    public pc9(Context context, ule uleVar) {
+        super(context);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        ane.X(textView, yle.A6, uleVar);
+        nu8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((fj6.a0 ? 5 : 3) | 16);
+        addView(textView, euh.d(-1, -1.0f, (fj6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        RadioButton radioButton = new RadioButton(context);
+        this.b = radioButton;
+        radioButton.setSize(nm.M(20.0f));
+        ane.O(radioButton, yle.a7, yle.b7, uleVar);
+        boolean z = fj6.a0;
+        addView(radioButton, euh.d(22, 22.0f, (z ? 3 : 5) | 48, z ? 22 : 0, 14.0f, z ? 0 : 22, 0.0f));
     }
 
-    public static ValueAnimator c(float f, float f2, ov2 ov2Var, Runnable runnable) {
-        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration((long) (Math.abs(f2 - f) * 150.0f));
-        duration.addUpdateListener(new py8(ov2Var, (byte) 13));
-        duration.addListener(new kw8((Object) runnable, (byte) 8));
-        duration.start();
-        return duration;
+    public final void a(boolean z, boolean z2) {
+        this.b.a(z, z2);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ag9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        vc9 vc9Var = this.e;
-        ih2 ih2Var = vc9Var.d0;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        final byte b = 1;
-        boolean z = ih2Var.K0() != 0;
-        if (z != this.a) {
-            ValueAnimator valueAnimator = this.c;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            float f = vc9Var.r;
-            float f2 = z ? 1.0f : 0.0f;
-            final Object[] objArr3 = objArr2 == true ? 1 : 0;
-            ov2 ov2Var = new ov2(this) { // from class: nc9
-                public final /* synthetic */ pc9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // ov2
-                public final void accept(Object obj) {
-                    byte b2 = objArr3;
-                    pc9 pc9Var = this.b;
-                    Float f3 = (Float) obj;
-                    switch (b2) {
-                        case 0:
-                            vc9 vc9Var2 = pc9Var.e;
-                            Paint paint = vc9Var2.h;
-                            float floatValue = f3.floatValue();
-                            vc9Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            vc9Var2.invalidate();
-                            break;
-                        default:
-                            vc9 vc9Var3 = pc9Var.e;
-                            Paint paint2 = vc9Var3.n;
-                            float floatValue2 = f3.floatValue();
-                            vc9Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            vc9Var3.invalidate();
-                            break;
-                    }
-                }
-            };
-            final Object[] objArr4 = objArr == true ? 1 : 0;
-            this.c = c(f, f2, ov2Var, new Runnable(this) { // from class: oc9
-                public final /* synthetic */ pc9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = objArr4;
-                    pc9 pc9Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            pc9Var.c = null;
-                            break;
-                        default:
-                            pc9Var.d = null;
-                            break;
-                    }
-                }
-            });
-            this.a = z;
+    public final void b(ArrayList arrayList, boolean z) {
+        super.setEnabled(z);
+        RadioButton radioButton = this.b;
+        TextView textView = this.a;
+        if (arrayList == null) {
+            textView.setAlpha(z ? 1.0f : 0.5f);
+            radioButton.setAlpha(z ? 1.0f : 0.5f);
+        } else {
+            float[] fArr = {z ? 1.0f : 0.5f};
+            Property property = View.ALPHA;
+            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
+            arrayList.add(ObjectAnimator.ofFloat(radioButton, (Property<RadioButton, Float>) property, z ? 1.0f : 0.5f));
         }
-        boolean z2 = ih2Var.M0() != vc9Var.e0.b() - 1;
-        if (z2 != this.b) {
-            ValueAnimator valueAnimator2 = this.d;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-            }
-            this.d = c(vc9Var.s, z2 ? 1.0f : 0.0f, new ov2(this) { // from class: nc9
-                public final /* synthetic */ pc9 b;
+    }
 
-                {
-                    this.b = this;
-                }
+    public final void c(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.a(z, false);
+        this.c = z2;
+        setWillNotDraw(!z2);
+    }
 
-                @Override // ov2
-                public final void accept(Object obj) {
-                    byte b2 = b;
-                    pc9 pc9Var = this.b;
-                    Float f3 = (Float) obj;
-                    switch (b2) {
-                        case 0:
-                            vc9 vc9Var2 = pc9Var.e;
-                            Paint paint = vc9Var2.h;
-                            float floatValue = f3.floatValue();
-                            vc9Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            vc9Var2.invalidate();
-                            break;
-                        default:
-                            vc9 vc9Var3 = pc9Var.e;
-                            Paint paint2 = vc9Var3.n;
-                            float floatValue2 = f3.floatValue();
-                            vc9Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            vc9Var3.invalidate();
-                            break;
-                    }
-                }
-            }, new Runnable(this) { // from class: oc9
-                public final /* synthetic */ pc9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = b;
-                    pc9 pc9Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            pc9Var.c = null;
-                            break;
-                        default:
-                            pc9Var.d = null;
-                            break;
-                    }
-                }
-            });
-            this.b = z2;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(fj6.a0 ? 0.0f : nm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fj6.a0 ? nm.M(20.0f) : 0), getMeasuredHeight() - 1, yle.h0);
         }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(50.0f) + (this.c ? 1 : 0));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - nm.M(34.0f);
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(nm.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(22.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setRadioIcon(Drawable drawable) {
+        this.b.setIcon(drawable);
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public pc9(Context context) {
+        this(context, null);
     }
 }

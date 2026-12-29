@@ -1,89 +1,69 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class hja {
-    public final gka a;
-    public final gka b;
+    public static final gj9 d;
+    public static final gj9 e;
+    public static final gj9 f;
+    public static final gj9 g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    public hja(gka gkaVar, gka gkaVar2) {
-        gkaVar.getClass();
-        gkaVar2.getClass();
-        this.a = gkaVar;
-        this.b = gkaVar2;
+    static {
+        yr4 yr4Var = fv5.b;
+        gj9 gj9Var = gj9.e;
+        d = gj9Var;
+        e = fv5.u(40010);
+        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
+        fxh.a(7, objArr);
+        f = fv5.o(7, objArr);
+        g = gj9Var;
+        String str = lbf.a;
+        h = "0";
+        i = "1";
+        j = "2";
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
-        }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
+    public hja(int i2) {
+        wyh.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
+        this.a = i2;
+        this.b = "";
+        this.c = Bundle.EMPTY;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x004a, code lost:
-    
-        if (r5.b.a(r0) != r4) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004c, code lost:
-    
-        return r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0040, code lost:
-    
-        if (r5.a.a(r0) != r4) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0035  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(vy2 vy2Var) {
-        gja gjaVar;
-        int i;
-        if (vy2Var instanceof gja) {
-            gjaVar = (gja) vy2Var;
-            int i2 = gjaVar.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                gjaVar.c = i2 - TLObject.FLAG_31;
-                Object obj = gjaVar.a;
-                i = gjaVar.c;
-                qz2 qz2Var = qz2.a;
-                if (i != 0) {
-                    gwh.b(obj);
-                    gjaVar.c = 1;
-                } else {
-                    if (i != 1) {
-                        if (i == 2) {
-                            gwh.b(obj);
-                            return j4f.a;
-                        }
-                        vce.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    gwh.b(obj);
-                }
-                gjaVar.c = 2;
-            }
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h, this.a);
+        bundle.putString(i, this.b);
+        bundle.putBundle(j, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hja)) {
+            return false;
         }
-        gjaVar = new gja(this, vy2Var);
-        Object obj2 = gjaVar.a;
-        i = gjaVar.c;
-        qz2 qz2Var2 = qz2.a;
-        if (i != 0) {
-        }
-        gjaVar.c = 2;
+        hja hjaVar = (hja) obj;
+        return this.a == hjaVar.a && TextUtils.equals(this.b, hjaVar.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.b, Integer.valueOf(this.a));
+    }
+
+    public hja(String str, Bundle bundle) {
+        this.a = 0;
+        this.b = str;
+        bundle.getClass();
+        this.c = new Bundle(bundle);
     }
 }

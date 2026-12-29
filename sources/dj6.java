@@ -1,114 +1,148 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dj6 implements RequestDelegate {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class dj6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pj6 b;
 
-    public /* synthetic */ dj6(pj6 pj6Var, byte b) {
-        this.a = b;
-        this.b = pj6Var;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final pj6 pj6Var = this.b;
-        switch (b) {
+    public final int a(int i) {
+        switch (this.a) {
             case 0:
-                pj6Var.getClass();
-                final byte b2 = 1;
-                nm.h3(new Runnable() { // from class: xi6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        hqb hqbVar = hqb.a;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pj6 pj6Var2 = pj6Var;
-                        switch (b3) {
-                            case 0:
-                                pj6Var2.b.b(false);
-                                if (tL_error2 == null) {
-                                    if (!emb.d(hqbVar, tLObject2)) {
-                                        pj6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        emb.w(null, 2131743328, u41.b0(pj6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    u41.e0(tL_error2);
-                                    break;
-                                }
-                            default:
-                                if (tL_error2 == null) {
-                                    if (!emb.d(hqbVar, tLObject2)) {
-                                        pj6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        pj6Var2.b.b(false);
-                                        emb.w(null, 2131743328, u41.b0(pj6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    pj6Var2.b.b(false);
-                                    u41.e0(tL_error2);
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
+                int i2 = i % 100;
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i2 < 3 || i2 > 10) {
+                    return (i2 < 11 || i2 > 99) ? 0 : 16;
+                }
+                return 8;
+            case 1:
+                int i3 = i % 100;
+                int i4 = i % 10;
+                if (i4 == 1 && i3 != 11) {
+                    return 2;
+                }
+                if (i4 < 2 || i4 > 4 || (i3 >= 12 && i3 <= 14)) {
+                    return (i4 == 0 || (i4 >= 5 && i4 <= 9) || (i3 >= 11 && i3 <= 14)) ? 16 : 0;
+                }
+                return 8;
+            case 2:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                return i == 6 ? 16 : 0;
+            case 3:
+                if (i != 1) {
+                    return (i < 2 || i > 4) ? 0 : 8;
+                }
+                return 2;
+            case 4:
+                return (i < 0 || i >= 2) ? 0 : 2;
+            case 5:
+                if (i != 0) {
+                    return i == 1 ? 2 : 0;
+                }
+                return 1;
+            case 6:
+                if (i != 0) {
+                    return (i % 10 != 1 || i % 100 == 11) ? 0 : 2;
+                }
+                return 1;
+            case 7:
+                int i5 = i % 100;
+                int i6 = i % 10;
+                if (i6 != 1 || (i5 >= 11 && i5 <= 19)) {
+                    return (i6 < 2 || i6 > 9 || (i5 >= 11 && i5 <= 19)) ? 0 : 8;
+                }
+                return 2;
+            case 8:
+                return (i % 10 != 1 || i == 11) ? 0 : 2;
+            case 9:
+                int i7 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 0 || (i7 >= 2 && i7 <= 10)) {
+                    return 8;
+                }
+                return (i7 < 11 || i7 > 19) ? 0 : 16;
+            case 10:
+                return 0;
+            case 11:
+                return i == 1 ? 2 : 0;
+            case 12:
+                int i8 = i % 100;
+                int i9 = i % 10;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i9 < 2 || i9 > 4 || (i8 >= 12 && i8 <= 14)) {
+                    return ((i9 < 0 || i9 > 1) && (i9 < 5 || i9 > 9) && (i8 < 12 || i8 > 14)) ? 0 : 16;
+                }
+                return 8;
+            case 13:
+                int i10 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                return (i == 0 || (i10 >= 1 && i10 <= 19)) ? 8 : 0;
+            case 14:
+                int i11 = i % 100;
+                int i12 = i % 10;
+                if (i12 != 1 || i11 == 11) {
+                    return (i12 < 2 || i12 > 4 || (i11 >= 12 && i11 <= 14)) ? 0 : 8;
+                }
+                return 2;
+            case 15:
+                int i13 = i % 100;
+                if (i13 == 1) {
+                    return 2;
+                }
+                if (i13 == 2) {
+                    return 4;
+                }
+                return (i13 < 3 || i13 > 4) ? 0 : 8;
+            case 16:
+                if (i < 0 || i > 1) {
+                    return (i < 2 || i > 10) ? 0 : 8;
+                }
+                return 2;
+            case 17:
+                if (i != 1) {
+                    return i == 2 ? 4 : 0;
+                }
+                return 2;
+            case 18:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                return i == 6 ? 16 : 0;
             default:
-                final byte b3 = 0;
-                nm.h3(new Runnable() { // from class: xi6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        hqb hqbVar = hqb.a;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        pj6 pj6Var2 = pj6Var;
-                        switch (b32) {
-                            case 0:
-                                pj6Var2.b.b(false);
-                                if (tL_error2 == null) {
-                                    if (!emb.d(hqbVar, tLObject2)) {
-                                        pj6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        emb.w(null, 2131743328, u41.b0(pj6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    u41.e0(tL_error2);
-                                    break;
-                                }
-                            default:
-                                if (tL_error2 == null) {
-                                    if (!emb.d(hqbVar, tLObject2)) {
-                                        pj6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        pj6Var2.b.b(false);
-                                        emb.w(null, 2131743328, u41.b0(pj6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    pj6Var2.b.b(false);
-                                    u41.e0(tL_error2);
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
+                return (i == 0 || i == 1) ? 2 : 0;
         }
     }
 }

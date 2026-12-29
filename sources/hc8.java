@@ -1,52 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class hc8 extends ule {
-    public final /* synthetic */ byte N = 1;
+public final /* synthetic */ class hc8 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m b;
 
-    public /* synthetic */ hc8(Context context, jr5 jr5Var, int i) {
-        super(context, jr5Var, i);
+    public /* synthetic */ hc8(m mVar, byte b) {
+        this.a = b;
+        this.b = mVar;
     }
 
-    public final /* synthetic */ void c(Canvas canvas) {
-        super.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.N) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final m mVar = this.b;
+        switch (b) {
             case 0:
-                if (!canvas.isHardwareAccelerated()) {
-                    xef.a(canvas, this, new gb7(this, (byte) 12));
-                    break;
-                } else {
-                    super.draw(canvas);
-                    break;
-                }
-            default:
-                super.draw(canvas);
+                nm.h3(new Runnable() { // from class: qc8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        m mVar2 = mVar;
+                        switch (b3) {
+                            case 0:
+                                mVar2.y0(tLObject2);
+                                break;
+                            default:
+                                mVar2.A0(tLObject2);
+                                break;
+                        }
+                    }
+                });
                 break;
-        }
-    }
-
-    @Override // ule, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.N) {
             case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
+                nm.h3(new nc8(mVar, tL_error, tLObject, b2));
+                break;
+            case 2:
+                nm.h3(new oc8(mVar, tL_error, (byte) 0));
+                break;
+            default:
+                final byte b3 = 1;
+                nm.h3(new Runnable() { // from class: qc8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        m mVar2 = mVar;
+                        switch (b32) {
+                            case 0:
+                                mVar2.y0(tLObject2);
+                                break;
+                            default:
+                                mVar2.A0(tLObject2);
+                                break;
+                        }
+                    }
+                });
                 break;
         }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    public /* synthetic */ hc8(Context context, jr5 jr5Var, int i, long j, wie wieVar) {
-        super(context, jr5Var, i, j, wieVar);
     }
 }

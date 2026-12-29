@@ -1,19 +1,11 @@
 // default package
 
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface f55 {
-    EGLContext d(EGLDisplay eGLDisplay, int i, int[] iArr);
+public interface f55 extends qy3 {
+    boolean d(int i, int i2);
 
-    EGLSurface h(EGLDisplay eGLDisplay, Object obj, int i, boolean z);
-
-    m55 j(int i, int i2, int i3);
-
-    EGLSurface o(EGLContext eGLContext, EGLDisplay eGLDisplay);
-
-    void s(EGLDisplay eGLDisplay);
+    m55 f(Context context, boolean z);
 }

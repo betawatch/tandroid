@@ -1,18 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.content.ContextWrapper;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class doe extends ContextWrapper {
-    public static final Object a = null;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class doe extends noa {
+    public final /* synthetic */ sv8 T2;
 
-    public static void a(Context context) {
-        if (context.getResources() instanceof eoe) {
-            return;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public doe(sv8 sv8Var, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.T2 = sv8Var;
+    }
+
+    @Override // noa
+    public final void H0(sp6 sp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = sp6Var.m();
+            ooe ooeVar = (ooe) this.T2.b;
+            if (m == 1) {
+                ooeVar.q0.m(((g0c) sp6Var.n(0)).id, Integer.valueOf(i), 61);
+            } else {
+                ooeVar.q0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(sp6Var.m()), null, null);
+            }
         }
-        context.getResources();
-        int i = g9f.a;
     }
 }

@@ -1,284 +1,256 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorSpace;
+import android.graphics.HardwareRenderer;
+import android.graphics.Paint;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RenderNode;
+import android.hardware.HardwareBuffer;
+import android.media.Image;
+import android.media.ImageReader;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class o1g implements IInterface {
-    public final /* synthetic */ byte a;
-    public final IBinder b;
-    public final String c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class o1g extends q1g {
+    public final RenderNode e;
+    public Bitmap f;
+    public Paint g;
+    public Rect h;
 
-    public /* synthetic */ o1g(IBinder iBinder, String str, byte b) {
-        this.a = b;
-        this.b = iBinder;
-        this.c = str;
+    public o1g(int i, int i2, int i3, int i4, String str) {
+        super(i, i2, i3, i4);
+        RenderNode renderNode = new RenderNode(str);
+        this.e = renderNode;
+        renderNode.setPosition(i, i2, i3, i4);
     }
 
-    public final Parcel P(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
+    @Override // q1g
+    public final Canvas a() {
+        return this.e.beginRecording(this.c - this.a, this.d - this.b);
+    }
+
+    @Override // q1g
+    public final void b() {
+        this.e.discardDisplayList();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:41:0x0173  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0196  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x01af  */
+    /* JADX WARN: Removed duplicated region for block: B:54:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x014c  */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x0151  */
+    @Override // q1g
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(Canvas canvas, float f) {
+        long j;
+        long j2;
+        Paint paint;
+        Rect rect;
+        Bitmap bitmap;
+        HardwareRenderer hardwareRenderer;
+        ImageReader imageReader;
+        Image acquireNextImage;
+        if (this.e.hasDisplayList()) {
+            if (canvas.isHardwareAccelerated()) {
+                this.e.setAlpha(f);
+                canvas.drawRenderNode(this.e);
+                return;
             }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel Q(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel R() {
-        byte b = this.a;
-        String str = this.c;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken(str);
-                return obtain;
-            case 4:
-                Parcel obtain2 = Parcel.obtain();
-                obtain2.writeInterfaceToken(str);
-                return obtain2;
-            case 5:
-                Parcel obtain3 = Parcel.obtain();
-                obtain3.writeInterfaceToken(str);
-                return obtain3;
-            case 6:
-                Parcel obtain4 = Parcel.obtain();
-                obtain4.writeInterfaceToken(str);
-                return obtain4;
-            default:
-                Parcel obtain5 = Parcel.obtain();
-                obtain5.writeInterfaceToken(str);
-                return obtain5;
-        }
-    }
-
-    public final Parcel S(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
-            }
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel T(Parcel parcel, int i) {
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain, 0);
-                        obtain.readException();
-                        return obtain;
-                    } catch (RuntimeException e) {
-                        obtain.recycle();
-                        throw e;
+            if (f > 0.0f) {
+                int i = this.c;
+                int i2 = this.a;
+                long j3 = i - i2;
+                int i3 = this.d;
+                int i4 = this.b;
+                long j4 = i3 - i4;
+                if (j3 <= 0 || j4 <= 0 || j3 > 2147483647L || j4 > 2147483647L) {
+                    return;
+                }
+                if (this.f == null) {
+                    double d = j3;
+                    double d2 = j4;
+                    double min = Math.min(Math.min(1.0d, Math.sqrt(1.6777216E7d / (d * d2))), 8192.0d / Math.max(j3, j4));
+                    int max = (int) Math.max(1.0d, Math.floor(d * min));
+                    int max2 = (int) Math.max(1.0d, Math.floor(d2 * min));
+                    RenderNode renderNode = this.e;
+                    float f2 = max / j3;
+                    float f3 = max2 / j4;
+                    if (max <= 0 || max2 <= 0) {
+                        j = j3;
+                        j2 = j4;
+                    } else {
+                        j = j3;
+                        try {
+                            imageReader = ImageReader.newInstance(max, max2, 1, 1, 768L);
+                            try {
+                                try {
+                                    hardwareRenderer = new HardwareRenderer();
+                                    try {
+                                        hardwareRenderer.setOpaque(false);
+                                        hardwareRenderer.setSurface(imageReader.getSurface());
+                                        aw1.l();
+                                        j2 = j4;
+                                    } catch (Throwable th) {
+                                        th = th;
+                                        j2 = j4;
+                                    }
+                                } catch (Throwable th2) {
+                                    th = th2;
+                                    j2 = j4;
+                                    imageReader = imageReader;
+                                    hardwareRenderer = null;
+                                    try {
+                                        ug4.g(th, true);
+                                        if (hardwareRenderer != null) {
+                                            hardwareRenderer.destroy();
+                                        }
+                                        if (imageReader != null) {
+                                            imageReader.close();
+                                        }
+                                        bitmap = null;
+                                        this.f = bitmap;
+                                        if (bitmap == null) {
+                                        }
+                                        paint = this.g;
+                                        if (paint == null) {
+                                        }
+                                        paint.setAlpha(Math.round(Math.min(1.0f, f) * 255.0f));
+                                        if (this.f.getWidth() != j) {
+                                        }
+                                        rect = this.h;
+                                        if (rect == null) {
+                                        }
+                                        rect.set(i2, i4, i, i3);
+                                        canvas.drawBitmap(this.f, (Rect) null, this.h, this.g);
+                                    } catch (Throwable th3) {
+                                        if (hardwareRenderer != null) {
+                                            hardwareRenderer.destroy();
+                                        }
+                                        if (imageReader != null) {
+                                            imageReader.close();
+                                        }
+                                        throw th3;
+                                    }
+                                }
+                                try {
+                                    RenderNode renderNode2 = new RenderNode("widget-sandbox-software");
+                                    renderNode2.setPosition(0, 0, max, max2);
+                                    RecordingCanvas beginRecording = renderNode2.beginRecording(max, max2);
+                                    beginRecording.scale(f2, f3);
+                                    beginRecording.translate(-i2, -i4);
+                                    renderNode.setAlpha(1.0f);
+                                    beginRecording.drawRenderNode(renderNode);
+                                    renderNode2.endRecording();
+                                    hardwareRenderer.setContentRoot(renderNode2);
+                                    hardwareRenderer.createRenderRequest().setWaitForPresent(true).syncAndDraw();
+                                    acquireNextImage = imageReader.acquireNextImage();
+                                } catch (Throwable th4) {
+                                    th = th4;
+                                    imageReader = imageReader;
+                                    ug4.g(th, true);
+                                    if (hardwareRenderer != null) {
+                                    }
+                                    if (imageReader != null) {
+                                    }
+                                    bitmap = null;
+                                    this.f = bitmap;
+                                    if (bitmap == null) {
+                                    }
+                                    paint = this.g;
+                                    if (paint == null) {
+                                    }
+                                    paint.setAlpha(Math.round(Math.min(1.0f, f) * 255.0f));
+                                    if (this.f.getWidth() != j) {
+                                    }
+                                    rect = this.h;
+                                    if (rect == null) {
+                                    }
+                                    rect.set(i2, i4, i, i3);
+                                    canvas.drawBitmap(this.f, (Rect) null, this.h, this.g);
+                                }
+                            } catch (Throwable th5) {
+                                th = th5;
+                                j2 = j4;
+                            }
+                        } catch (Throwable th6) {
+                            th = th6;
+                            j2 = j4;
+                            hardwareRenderer = null;
+                            imageReader = null;
+                        }
+                        if (acquireNextImage != null) {
+                            try {
+                                HardwareBuffer hardwareBuffer = acquireNextImage.getHardwareBuffer();
+                                if (hardwareBuffer != null) {
+                                    try {
+                                        Bitmap wrapHardwareBuffer = Bitmap.wrapHardwareBuffer(hardwareBuffer, ColorSpace.get(ColorSpace.Named.SRGB));
+                                        bitmap = wrapHardwareBuffer == null ? null : wrapHardwareBuffer.copy(Bitmap.Config.ARGB_8888, false);
+                                        hardwareRenderer.destroy();
+                                        imageReader.close();
+                                        this.f = bitmap;
+                                        if (bitmap == null) {
+                                            return;
+                                        }
+                                    } finally {
+                                        hardwareBuffer.close();
+                                    }
+                                }
+                            } finally {
+                                acquireNextImage.close();
+                            }
+                        }
+                        hardwareRenderer.destroy();
+                        imageReader.close();
                     }
-                } finally {
-                }
-            case 7:
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain2, 0);
-                        obtain2.readException();
-                        return obtain2;
-                    } catch (RuntimeException e2) {
-                        obtain2.recycle();
-                        throw e2;
+                    bitmap = null;
+                    this.f = bitmap;
+                    if (bitmap == null) {
                     }
-                } finally {
+                } else {
+                    j = j3;
+                    j2 = j4;
                 }
-            default:
-                Parcel obtain3 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain3, 0);
-                        obtain3.readException();
-                        return obtain3;
-                    } catch (RuntimeException e3) {
-                        obtain3.recycle();
-                        throw e3;
-                    }
-                } finally {
+                paint = this.g;
+                if (paint == null) {
+                    paint = new Paint(2);
+                    this.g = paint;
                 }
-        }
-    }
-
-    public final void U(Parcel parcel) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(3, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    public final void V(Parcel parcel, int i) {
-        Parcel obtain;
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
+                paint.setAlpha(Math.round(Math.min(1.0f, f) * 255.0f));
+                if (this.f.getWidth() != j && this.f.getHeight() == j2) {
+                    canvas.drawBitmap(this.f, i2, i4, this.g);
                     return;
-                } finally {
                 }
-            case 4:
-            default:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
+                rect = this.h;
+                if (rect == null) {
+                    rect = new Rect();
+                    this.h = rect;
                 }
-            case 5:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 6:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 7:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-        }
-    }
-
-    public final void W(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel X() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final Parcel Y(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            try {
-                this.b.transact(i, parcel, obtain, 0);
-                obtain.readException();
-                return obtain;
-            } catch (RuntimeException e) {
-                obtain.recycle();
-                throw e;
+                rect.set(i2, i4, i, i3);
+                canvas.drawBitmap(this.f, (Rect) null, this.h, this.g);
             }
-        } finally {
-            parcel.recycle();
         }
     }
 
-    public final Parcel a() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
+    @Override // q1g
+    public final void d() {
+        this.e.endRecording();
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        byte b = this.a;
-        return this.b;
+    @Override // q1g
+    public final boolean e() {
+        return this.e.hasDisplayList();
     }
 
-    public final void b(Parcel parcel, int i) {
-        try {
-            this.b.transact(i, parcel, null, 1);
-        } finally {
-            parcel.recycle();
-        }
-    }
-
-    public final Parcel c() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final void d(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
-    }
-
-    public final Parcel e() {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        return obtain;
-    }
-
-    public final void f(Parcel parcel, int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            this.b.transact(i, parcel, obtain, 0);
-            obtain.readException();
-        } finally {
-            parcel.recycle();
-            obtain.recycle();
-        }
+    @Override // q1g
+    public final void f() {
+        long j = this.c - this.a;
+        long j2 = this.d - this.b;
+        this.e.setUseCompositingLayer(j > 0 && j2 > 0 && j <= 4096 && j2 <= 4096 && j * j2 <= 8388608, null);
     }
 }

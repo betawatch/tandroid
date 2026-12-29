@@ -2,10 +2,10 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class zzij {
     public static final Map zza() {
-        return pr6.c(new m68(39, zzjl.zza), new m68(34, zzkd.zza), new m68(35, zzkp.zza), new m68(25, zzju.zza), new m68(37, zzkn.zza), new m68(21, zzjc.zza), new m68(22, zzkm.zza), new m68(23, zzke.zza), new m68(24, zzjr.zza), new m68(1, zzkh.zza), new m68(2, zzjk.zza), new m68(38, zzkl.zza), new m68(3, zzjv.zza), new m68(41, zzji.zza), new m68(4, zzjw.zza), new m68(17, zzjq.zza), new m68(32, zzjd.zza), new m68(5, zzjy.zza), new m68(31, zzje.zza), new m68(36, zzjf.zza), new m68(16, zzjm.zza), new m68(26, zzki.zza), new m68(6, zzjx.zza), new m68(27, zzkg.zza), new m68(8, zzkb.zza), new m68(9, zzkc.zza), new m68(10, zzjz.zza), new m68(11, zzka.zza), new m68(12, zzkj.zza), new m68(13, zzkk.zza), new m68(30, zzjg.zza), new m68(15, zzjh.zza), new m68(20, zzjj.zza), new m68(7, zzkf.zza), new m68(18, zzjo.zza), new m68(19, zzjp.zza), new m68(40, zzko.zza));
+        return ws6.c(new e88(39, zzjl.zza), new e88(34, zzkd.zza), new e88(35, zzkp.zza), new e88(25, zzju.zza), new e88(37, zzkn.zza), new e88(21, zzjc.zza), new e88(22, zzkm.zza), new e88(23, zzke.zza), new e88(24, zzjr.zza), new e88(1, zzkh.zza), new e88(2, zzjk.zza), new e88(38, zzkl.zza), new e88(3, zzjv.zza), new e88(41, zzji.zza), new e88(4, zzjw.zza), new e88(17, zzjq.zza), new e88(32, zzjd.zza), new e88(5, zzjy.zza), new e88(31, zzje.zza), new e88(36, zzjf.zza), new e88(16, zzjm.zza), new e88(26, zzki.zza), new e88(6, zzjx.zza), new e88(27, zzkg.zza), new e88(8, zzkb.zza), new e88(9, zzkc.zza), new e88(10, zzjz.zza), new e88(11, zzka.zza), new e88(12, zzkj.zza), new e88(13, zzkk.zza), new e88(30, zzjg.zza), new e88(15, zzjh.zza), new e88(20, zzjj.zza), new e88(7, zzkf.zza), new e88(18, zzjo.zza), new e88(19, zzjp.zza), new e88(40, zzko.zza));
     }
 }

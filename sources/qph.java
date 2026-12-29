@@ -1,18 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qph implements mz7 {
-    public static final qph a = new qph();
+public final class qph extends a8h {
+    private static final qph zzb;
 
     static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)), 3)), 4)));
+        qph qphVar = new qph();
+        zzb = qphVar;
+        a8h.k(qph.class, qphVar);
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static qph n() {
+        return zzb;
+    }
+
+    @Override // a8h
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new qgh(zzb, "\u0004\u0000", null);
+        }
+        if (i2 == 3) {
+            return new qph();
+        }
+        if (i2 == 4) {
+            return new cvg(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

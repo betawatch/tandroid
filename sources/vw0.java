@@ -1,46 +1,27 @@
 // default package
 
-import android.webkit.JsResult;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vw0 implements re {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vw0 implements ubf {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ JsResult c;
+    public final /* synthetic */ ox3 b;
 
-    public /* synthetic */ vw0(boolean[] zArr, JsResult jsResult, byte b) {
+    public /* synthetic */ vw0(ox3 ox3Var, byte b) {
         this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+        this.b = ox3Var;
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
+    @Override // ubf
+    public final void a(Object obj) {
         byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
+        ox3 ox3Var = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    break;
-                }
-                break;
-            case 1:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    break;
-                }
+                nm.x1(ox3Var);
+                nm.i3((Runnable) obj, 80L);
                 break;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    break;
-                }
+                ox3Var.I(((Integer) obj).intValue());
                 break;
         }
     }

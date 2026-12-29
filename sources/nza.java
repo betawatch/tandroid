@@ -1,71 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nza implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c3b b;
-    public final /* synthetic */ long c;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.ArrayList;
 
-    public /* synthetic */ nza(c3b c3bVar, long j, byte b) {
-        this.a = b;
-        this.b = c3bVar;
-        this.c = j;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class nza extends GestureDetector.SimpleOnGestureListener {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ oza c;
+    public final /* synthetic */ om0 d;
+
+    public nza(om0 om0Var, View view, ArrayList arrayList, oza ozaVar) {
+        this.d = om0Var;
+        this.a = view;
+        this.b = arrayList;
+        this.c = ozaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        c3b c3bVar = this.b;
-        switch (b) {
-            case 0:
-                c3bVar.Y1(j);
-                break;
-            case 1:
-                c3bVar.Y1(j);
-                break;
-            case 2:
-                lza lzaVar = c3bVar.y3;
-                c3bVar.D2(1, true, null);
-                if (j > 0) {
-                    nm.r(lzaVar);
-                    nm.h3(lzaVar);
-                    break;
-                }
-                break;
-            case 3:
-                c3bVar.Y1(j);
-                break;
-            case 4:
-                h7b h7bVar = new h7b(c3bVar.getContext(), c3bVar.K0, this.c, 10, null, new r0b((Object) c3bVar, (Object) new boolean[]{false}, (byte) 4), 0L);
-                h7bVar.setOnDismissListener(new t0b(c3bVar, (byte) 0));
-                h7bVar.show();
-                break;
-            case 5:
-                c3bVar.Y1(j);
-                break;
-            case 6:
-                c3bVar.U1(j);
-                break;
-            case 7:
-                c3bVar.Y1(j);
-                break;
-            case 8:
-                c3bVar.U1(j);
-                break;
-            case 9:
-                c3bVar.Y1(j);
-                break;
-            case 10:
-                c3bVar.U1(j);
-                break;
-            case 11:
-                c3bVar.Y1(j);
-                break;
-            default:
-                c3bVar.U1(j);
-                break;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        int x = (int) motionEvent.getX();
+        int y = (int) motionEvent.getY();
+        View view = this.a;
+        int scrollY = view.getScrollY() + y;
+        int paddingLeft = x - view.getPaddingLeft();
+        int paddingTop = scrollY - view.getPaddingTop();
+        om0 om0Var = this.d;
+        int i = paddingLeft - om0Var.b;
+        int i2 = paddingTop - om0Var.c;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            if (((kza) obj).getBounds().contains(i, i2)) {
+                om0Var.a = true;
+                return true;
+            }
         }
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        om0 om0Var = this.d;
+        if (om0Var.a) {
+            View view = this.a;
+            view.playSoundEffect(0);
+            om0Var.a = false;
+            int x = (int) motionEvent.getX();
+            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
+            int paddingLeft = x - view.getPaddingLeft();
+            int paddingTop = scrollY - view.getPaddingTop();
+            int i = paddingLeft - om0Var.b;
+            int i2 = paddingTop - om0Var.c;
+            ArrayList arrayList = this.b;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj = arrayList.get(i3);
+                i3++;
+                kza kzaVar = (kza) obj;
+                if (kzaVar.getBounds().contains(i, i2)) {
+                    this.c.i(kzaVar, i, i2);
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

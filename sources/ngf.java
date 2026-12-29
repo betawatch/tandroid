@@ -1,142 +1,167 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import org.telegram.tgnet.TLObject;
-import org.webrtc.GlUtil;
-import org.webrtc.Logging;
-import org.webrtc.VideoFrame;
+import android.content.Context;
+import android.media.MediaCodec;
+import android.media.metrics.LogSessionId;
+import j$.util.Objects;
+import java.util.List;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ngf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qgf b;
+public final class ngf extends t2a {
+    public final mgf e;
+    public final bef f;
+    public final xb3 g;
+    public volatile long h;
+    public long i;
+    public boolean j;
 
-    public /* synthetic */ ngf(qgf qgfVar, byte b) {
-        this.a = b;
-        this.b = qgfVar;
+    public ngf(Context context, et4 et4Var, d1f d1fVar, d8i d8iVar, List list, final vg3 vg3Var, jm2 jm2Var, yr7 yr7Var, tlb tlbVar, vn2 vn2Var, long j, boolean z, gj9 gj9Var, LogSessionId logSessionId) {
+        super(et4Var, yr7Var);
+        xn2 xn2Var;
+        this.h = -9223372036854775807L;
+        this.i = -9223372036854775807L;
+        xn2 xn2Var2 = et4Var.L;
+        xn2Var2.getClass();
+        if (Objects.equals(et4Var.t, "image/jpeg_r") && xn2Var2.c == 2) {
+            xn2Var = new xn2(6, 1, 7, null, -1, -1);
+        } else {
+            int i = xn2Var2.c;
+            xn2Var = (i == 2 || i == 10) ? xn2.h : xn2Var2;
+        }
+        dt4 a = et4Var.a();
+        a.K = xn2Var;
+        bef befVar = new bef(jm2Var, new et4(a), gj9Var, ((wv5) yr7Var.b.b).a(2), d1fVar, vn2Var, logSessionId);
+        this.f = befVar;
+        this.g = new xb3(0, 0);
+        if (befVar.h == 2 && xn2.h(xn2Var2)) {
+            xn2Var = xn2.h;
+        }
+        try {
+            mgf mgfVar = new mgf(this, context, z ? new br7(vg3Var) : new yef(vg3Var) { // from class: androidx.media3.effect.SingleInputVideoGraph$Factory
+                public final oef a;
+
+                {
+                    this.a = vg3Var;
+                }
+
+                @Override // yef
+                public final aff a(Context context2, xn2 xn2Var3, zef zefVar, Executor executor, long j2, boolean z2) {
+                    return new dwa(context2, this.a, xn2Var3, zefVar, executor, z2);
+                }
+            }, xn2Var, d8iVar, list, tlbVar, j, true);
+            this.e = mgfVar;
+            mgfVar.a.e();
+        } catch (hef e) {
+            throw cb4.e(e);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        float f;
-        float f2;
-        float f3;
-        EGLSurface eGLSurface;
-        byte b = this.a;
-        qgf qgfVar = this.b;
-        switch (b) {
-            case 0:
-                synchronized (qgfVar.y) {
-                    VideoFrame videoFrame = qgfVar.H;
-                    if (videoFrame == null) {
-                        return;
-                    }
-                    qgfVar.H = null;
-                    mgf mgfVar = qgfVar.r;
-                    if (mgfVar == null || !mgfVar.hasSurface()) {
-                        qgfVar.c("Dropping frame - No surface");
-                        return;
-                    }
-                    synchronized (qgfVar.f) {
-                        long j = qgfVar.n;
-                        if (j != Long.MAX_VALUE) {
-                            if (j > 0) {
-                                long nanoTime = System.nanoTime();
-                                long j2 = qgfVar.h;
-                                if (nanoTime >= j2) {
-                                    long j3 = j2 + qgfVar.n;
-                                    qgfVar.h = j3;
-                                    qgfVar.h = Math.max(j3, nanoTime);
-                                }
-                            }
-                            z = true;
-                        }
-                        z = false;
-                    }
-                    System.nanoTime();
-                    boolean z2 = Math.abs(qgfVar.L) == 90 || Math.abs(qgfVar.L) == 270;
-                    float rotatedHeight = (z2 ? videoFrame.getRotatedHeight() : videoFrame.getRotatedWidth()) / (z2 ? videoFrame.getRotatedWidth() : videoFrame.getRotatedHeight());
-                    synchronized (qgfVar.I) {
-                        f = qgfVar.J;
-                        if (f == 0.0f) {
-                            f = rotatedHeight;
-                        }
-                    }
-                    if (rotatedHeight > f) {
-                        f3 = f / rotatedHeight;
-                        f2 = 1.0f;
-                    } else {
-                        f2 = rotatedHeight / f;
-                        f3 = 1.0f;
-                    }
-                    qgfVar.x.reset();
-                    qgfVar.x.preTranslate(0.5f, 0.5f);
-                    qgfVar.x.preRotate(qgfVar.L);
-                    qgfVar.x.preScale(qgfVar.K ? -1.0f : 1.0f, 1.0f);
-                    qgfVar.x.preScale(f3, f2);
-                    qgfVar.x.preTranslate(-0.5f, -0.5f);
-                    if (z) {
-                        try {
-                            try {
-                                qgfVar.s.a(videoFrame, qgfVar.w, qgfVar.x, qgfVar.r.surfaceWidth(), qgfVar.r.surfaceHeight(), z2, false);
-                                mgf mgfVar2 = qgfVar.r;
-                                EGLSurface eGLSurface2 = mgfVar2.e;
-                                if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-                                    mgfVar2.c(eGLSurface2);
-                                    qgfVar.s.a(videoFrame, qgfVar.w, qgfVar.x, qgfVar.r.surfaceWidth(), qgfVar.r.surfaceHeight(), z2, true);
-                                    qgfVar.r.e(true);
-                                    qgfVar.r.makeCurrent();
-                                }
-                                System.nanoTime();
-                                qgfVar.r.e(false);
-                                if (!qgfVar.a) {
-                                    qgfVar.a = true;
-                                    nm.h3(new ghb((cie) qgfVar, (byte) 18));
-                                }
-                            } catch (GlUtil.GlOutOfMemoryException e) {
-                                Logging.e("VoIPEglRenderer", qgfVar.b + "Error while drawing frame", e);
-                                qgfVar.w.d();
-                                pjf pjfVar = qgfVar.s;
-                                ojf ojfVar = pjfVar.d;
-                                ojfVar.a = null;
-                                int[] iArr = ojfVar.b;
-                                if (iArr != null) {
-                                    GLES20.glDeleteTextures(3, iArr, 0);
-                                    ojfVar.b = null;
-                                }
-                                pjfVar.e = null;
-                                qgfVar.M.release();
-                            }
-                        } finally {
-                            videoFrame.release();
-                        }
-                    }
-                    qgfVar.d(z);
-                    return;
-                }
-            default:
-                mgf mgfVar3 = qgfVar.r;
-                if (mgfVar3 != null && mgfVar3.hasSurface()) {
-                    qgfVar.c("clearSurface");
-                    GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                    GLES20.glClear(TLObject.FLAG_14);
-                    qgfVar.r.e(false);
-                }
-                mgf mgfVar4 = qgfVar.r;
-                if (mgfVar4 == null || (eGLSurface = mgfVar4.e) == EGL14.EGL_NO_SURFACE) {
-                    return;
-                }
-                mgfVar4.c(eGLSurface);
-                qgfVar.c("clearSurface in background");
-                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                GLES20.glClear(TLObject.FLAG_14);
-                qgfVar.r.e(true);
-                qgfVar.r.makeCurrent();
-                return;
+    @Override // t2a
+    public final jd5 j(ky3 ky3Var, et4 et4Var, int i) {
+        try {
+            mgf mgfVar = this.e;
+            aff affVar = mgfVar.a;
+            affVar.i(i);
+            return new zdf(affVar, i, mgfVar.e);
+        } catch (hef e) {
+            throw cb4.e(e);
         }
+    }
+
+    @Override // t2a
+    public final xb3 k() {
+        xb3 xb3Var = this.g;
+        bef befVar = this.f;
+        MediaCodec.BufferInfo bufferInfo = null;
+        xb3Var.c = befVar.k != null ? befVar.k.d() : null;
+        if (this.g.c == null) {
+            return null;
+        }
+        bef befVar2 = this.f;
+        if (befVar2.k != null) {
+            vc3 vc3Var = befVar2.k;
+            if (vc3Var.g(false)) {
+                bufferInfo = vc3Var.a;
+            }
+        }
+        bufferInfo.getClass();
+        if (bufferInfo.presentationTimeUs == 0 && this.e.a.o() == this.j && this.h != -9223372036854775807L && bufferInfo.size > 0) {
+            bufferInfo.presentationTimeUs = this.h;
+        }
+        xb3 xb3Var2 = this.g;
+        xb3Var2.e = bufferInfo.presentationTimeUs;
+        xb3Var2.setFlags(bufferInfo.flags);
+        this.i = bufferInfo.presentationTimeUs;
+        return this.g;
+    }
+
+    @Override // t2a
+    public final et4 l() {
+        bef befVar = this.f;
+        if (befVar.k == null) {
+            return null;
+        }
+        vc3 vc3Var = befVar.k;
+        vc3Var.g(false);
+        et4 et4Var = vc3Var.j;
+        if (et4Var == null || befVar.l == 0) {
+            return et4Var;
+        }
+        dt4 a = et4Var.a();
+        a.F = befVar.l;
+        return new et4(a);
+    }
+
+    @Override // t2a
+    public final boolean m() {
+        boolean z;
+        bef befVar = this.f;
+        if (befVar.k == null || !befVar.k.e()) {
+            mgf mgfVar = this.e;
+            if (mgfVar.d) {
+                z = false;
+            } else {
+                boolean z2 = mgfVar.h.h != -9223372036854775807L;
+                synchronized (mgfVar.b) {
+                    z = mgfVar.f == 0 && z2;
+                }
+            }
+            if (!z) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // t2a
+    public final void o() {
+        this.e.a.release();
+        bef befVar = this.f;
+        if (befVar.k != null) {
+            befVar.k.i();
+        }
+        befVar.m = true;
+    }
+
+    @Override // t2a
+    public final void p() {
+        if (this.i == 0) {
+            this.j = true;
+        }
+        bef befVar = this.f;
+        if (befVar.k != null) {
+            befVar.k.j();
+        }
+        mgf mgfVar = this.e;
+        if (mgfVar.d) {
+            return;
+        }
+        synchronized (mgfVar.b) {
+            wyh.q(mgfVar.f > 0);
+            mgfVar.f--;
+        }
+        mgfVar.b();
     }
 }

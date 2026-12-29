@@ -1,29 +1,45 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class j3a {
-    public static final j3a b;
-    public final pv5 a;
+public final /* synthetic */ class j3a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n3a b;
 
-    static {
-        f98 f98Var = new f98((byte) 20, false);
-        f98Var.b = pv5.p(2, 1, 5);
-        b = new j3a(f98Var);
+    public /* synthetic */ j3a(n3a n3aVar, byte b) {
+        this.a = b;
+        this.b = n3aVar;
     }
 
-    public j3a(f98 f98Var) {
-        this.a = (pv5) f98Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof j3a) && this.a.equals(((j3a) obj).a);
-    }
-
-    public final int hashCode() {
-        Boolean bool = Boolean.TRUE;
-        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n3a n3aVar = this.b;
+        switch (b) {
+            case 0:
+                n3aVar.o = false;
+                n3aVar.l = false;
+                break;
+            case 1:
+                n3aVar.o = false;
+                break;
+            case 2:
+                n3aVar.k();
+                break;
+            case 3:
+                n3aVar.g(false);
+                break;
+            default:
+                if (!n3aVar.o) {
+                    n3aVar.o = true;
+                    ArrayList arrayList = new ArrayList(n3aVar.j);
+                    cn7 c0 = cn7.c0(n3aVar.a);
+                    c0.a.b(new e49(n3aVar, c0, arrayList, (byte) 20));
+                    break;
+                }
+                break;
+        }
     }
 }

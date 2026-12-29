@@ -1,11 +1,11 @@
 // default package
 
-import android.widget.EdgeEffect;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public abstract class tw3 {
-    public static void a(EdgeEffect edgeEffect, float f, float f2) {
-        edgeEffect.onPull(f, f2);
-    }
+    public static final i63 a = new i63(0.39d, 0.575d, 0.565d, 1.0d);
+    public static final i63 b = new i63(0.445d, 0.05d, 0.55d, 0.95d);
+    public static final i63 c = new i63(0.55d, 0.085d, 0.68d, 0.53d);
+    public static final i63 d = new i63(0.25d, 0.46d, 0.45d, 0.94d);
+    public static final i63 e = new i63(0.455d, 0.03d, 0.515d, 0.955d);
 }

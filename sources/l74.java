@@ -1,33 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public interface l74 {
-    void A(n74 n74Var);
+public final class l74 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o74 b;
 
-    void B(boolean z);
+    public /* synthetic */ l74(o74 o74Var, byte b) {
+        this.a = b;
+        this.b = o74Var;
+    }
 
-    void C();
-
-    void d(boolean z);
-
-    void e(boolean z);
-
-    void f();
-
-    void g();
-
-    boolean i(n74 n74Var);
-
-    void j(boolean z);
-
-    boolean o();
-
-    boolean p();
-
-    void u(float f, float f2, float[] fArr);
-
-    int[] v(n74 n74Var);
-
-    void x();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        o74 o74Var = this.b;
+        switch (b) {
+            case 0:
+                if (animator == o74Var.f0) {
+                    o74Var.f0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (animator == o74Var.g0) {
+                    o74Var.g0 = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (animator == o74Var.U) {
+                    o74Var.U = null;
+                    o74Var.T = 0.0f;
+                    break;
+                }
+                break;
+            case 3:
+                if (animator == o74Var.V) {
+                    o74Var.V = null;
+                    break;
+                }
+                break;
+            default:
+                if (!o74Var.q0) {
+                    nm.F2(o74Var.M);
+                    o74Var.M = null;
+                    break;
+                }
+                break;
+        }
+    }
 }

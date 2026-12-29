@@ -6,34 +6,33 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class b2e extends TLMethod {
-    public byte[] option;
-    public byte[] random_id;
+    public int limit;
+    public long offset_id;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -2073059774) {
-            tLObject = i != -1384544183 ? i != 1044107055 ? null : new q6d() : new s6d();
+        nfd nfdVar;
+        if (-83926371 != i) {
+            nfdVar = null;
         } else {
-            r6d r6dVar = new r6d();
-            r6dVar.options = new ArrayList<>();
-            tLObject = r6dVar;
+            nfdVar = new nfd();
+            nfdVar.sets = new ArrayList<>();
         }
-        return (p6d) TLObject.TLdeserialize("channels.SponsoredMessageReportResult", tLObject, inputSerializedData, i, z);
+        return (nfd) TLObject.TLdeserialize("messages.myStickers", nfdVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.reportSponsoredMessage";
+        return "messages.getMyStickers";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(315355332);
-        outputSerializedData.writeByteArray(this.random_id);
-        outputSerializedData.writeByteArray(this.option);
+        outputSerializedData.writeInt32(-793386500);
+        outputSerializedData.writeInt64(this.offset_id);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

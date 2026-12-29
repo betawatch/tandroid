@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class nk0 extends bpe {
+public final class nk0 extends cse {
     public final int c;
     public final int d;
 
-    public nk0(bpe bpeVar, int i, int i2) {
-        super(bpeVar);
+    public nk0(cse cseVar, int i, int i2) {
+        super(cseVar);
         this.c = i;
         this.d = i2;
     }
 
-    @Override // bpe
+    @Override // cse
     public final void a(nl0 nl0Var, byte[] bArr) {
         int i = 0;
         while (true) {

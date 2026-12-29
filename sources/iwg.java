@@ -1,35 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class iwg extends dxg {
-    public final int d;
+public final class iwg implements s08 {
+    public static final iwg a = new iwg();
 
-    public iwg(int i, byte[] bArr) {
-        super(bArr);
-        dxg.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)));
     }
 
-    @Override // dxg
-    public final byte c(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[i];
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(emb.j(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(h50.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // dxg
-    public final byte g(int i) {
-        return this.b[i];
-    }
-
-    @Override // dxg
-    public final int h() {
-        return this.d;
+        throw null;
     }
 }

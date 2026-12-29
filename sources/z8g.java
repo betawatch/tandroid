@@ -1,60 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Map;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class z8g extends j9g {
-    public final transient j9g r;
+public final class z8g extends g8g {
+    public final uhe b;
+    public final TaskCompletionSource c;
+    public final ll2 d;
 
-    public z8g(j9g j9gVar) {
-        super((byte) 3);
-        this.r = j9gVar;
-    }
-
-    @Override // j9g, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        j9g j9gVar = this.r;
-        d9i.a(i, j9gVar.size());
-        return j9gVar.get((j9gVar.size() - 1) - i);
-    }
-
-    @Override // j9g, java.util.List
-    public final int indexOf(Object obj) {
-        int lastIndexOf = this.r.lastIndexOf(obj);
-        if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
+    public z8g(int i, uhe uheVar, TaskCompletionSource taskCompletionSource, ll2 ll2Var) {
+        super(i);
+        this.c = taskCompletionSource;
+        this.b = uheVar;
+        this.d = ll2Var;
+        if (i == 2 && uheVar.b) {
+            ej6.j("Best-effort write calls cannot pass methods that should auto-resolve missing features.");
+            throw null;
         }
-        return -1;
     }
 
-    @Override // j9g, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int indexOf = this.r.indexOf(obj);
-        if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
+    @Override // b9g
+    public final void a(Status status) {
+        Exception a;
+        switch (this.d.a) {
+            case 14:
+                a = rsg.a(status);
+                break;
+            default:
+                int i = status.a;
+                int i2 = status.a;
+                String str = status.b;
+                if (i != 8) {
+                    if (str == null) {
+                        str = nfh.a(i2);
+                    }
+                    a = new an4(str);
+                    break;
+                } else {
+                    if (str == null) {
+                        str = nfh.a(i2);
+                    }
+                    a = new y50(str);
+                    break;
+                }
         }
-        return -1;
+        this.c.trySetException(a);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.size();
+    @Override // b9g
+    public final void b(RuntimeException runtimeException) {
+        this.c.trySetException(runtimeException);
     }
 
-    @Override // j9g
-    public final j9g y() {
-        return this.r;
+    @Override // b9g
+    public final void c(uk9 uk9Var, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) uk9Var.c;
+        TaskCompletionSource taskCompletionSource = this.c;
+        map.put(taskCompletionSource, valueOf);
+        taskCompletionSource.getTask().addOnCompleteListener(new ul9(uk9Var, taskCompletionSource));
     }
 
-    @Override // j9g, java.util.List
-    /* renamed from: z */
-    public final j9g subList(int i, int i2) {
-        j9g j9gVar = this.r;
-        d9i.b(i, i2, j9gVar.size());
-        return j9gVar.subList(j9gVar.size() - i2, j9gVar.size() - i).y();
+    @Override // b9g
+    public final void d(y7g y7gVar) {
+        TaskCompletionSource taskCompletionSource = this.c;
+        try {
+            this.b.c(y7gVar.b, taskCompletionSource);
+        } catch (DeadObjectException e) {
+            throw e;
+        } catch (RemoteException e2) {
+            a(b9g.e(e2));
+        } catch (RuntimeException e3) {
+            taskCompletionSource.trySetException(e3);
+        }
+    }
+
+    @Override // g8g
+    public final tc4[] f(y7g y7gVar) {
+        return this.b.a;
+    }
+
+    @Override // g8g
+    public final boolean g(y7g y7gVar) {
+        return this.b.b;
+    }
+
+    @Override // g8g
+    public final int h(y7g y7gVar) {
+        return this.b.c;
     }
 }

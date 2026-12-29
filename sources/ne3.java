@@ -5,73 +5,107 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class ne3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oe3 b;
-    public final /* synthetic */ ViewPropertyAnimator c;
+    public final /* synthetic */ ci9 b;
+    public final /* synthetic */ int c;
     public final /* synthetic */ View d;
-    public final /* synthetic */ qe3 e;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ ViewPropertyAnimator f;
+    public final /* synthetic */ zva h;
 
-    public /* synthetic */ ne3(qe3 qe3Var, oe3 oe3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
+    public /* synthetic */ ne3(zva zvaVar, ci9 ci9Var, int i, View view, int i2, ViewPropertyAnimator viewPropertyAnimator, byte b) {
         this.a = b;
-        this.e = qe3Var;
-        this.b = oe3Var;
-        this.c = viewPropertyAnimator;
+        this.h = zvaVar;
+        this.b = ci9Var;
+        this.c = i;
         this.d = view;
+        this.e = i2;
+        this.f = viewPropertyAnimator;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.c;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                    break;
+                }
+                break;
+            default:
+                if (i2 != 0) {
+                    view.setTranslationX(0.0f);
+                }
+                if (i != 0) {
+                    view.setTranslationY(0.0f);
+                }
+                View view2 = this.b.a;
+                if (!(view2 instanceof yi3)) {
+                    if (view2 instanceof kn3) {
+                        ((kn3) view2).a = false;
+                        break;
+                    }
+                } else {
+                    ((yi3) view2).setMoving(false);
+                    break;
+                }
+                break;
+        }
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        qe3 qe3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        oe3 oe3Var = this.b;
+        ci9 ci9Var = this.b;
+        zva zvaVar = this.h;
+        ViewPropertyAnimator viewPropertyAnimator = this.f;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (qe3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                kg9 kg9Var = oe3Var.a;
-                qe3Var.O();
-                qe3Var.d(oe3Var.a);
-                qe3Var.B.remove(oe3Var.a);
-                qe3Var.G();
+                re3 re3Var = (re3) zvaVar;
+                re3Var.P(ci9Var);
+                re3Var.v(ci9Var);
+                re3Var.z.remove(ci9Var);
+                re3Var.G();
+                re3Var.z(ci9Var);
                 break;
             default:
                 viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (qe3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
+                bl3 bl3Var = (bl3) zvaVar;
+                bl3Var.v(ci9Var);
+                bl3Var.w.remove(ci9Var);
+                bl3Var.A();
+                View view = ci9Var.a;
+                if (view instanceof yi3) {
+                    ((yi3) view).setMoving(false);
+                } else if (view instanceof kn3) {
+                    ((kn3) view).a = false;
                 }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                kg9 kg9Var2 = oe3Var.b;
-                qe3Var.O();
-                qe3Var.d(oe3Var.b);
-                qe3Var.B.remove(oe3Var.b);
-                qe3Var.G();
+                View view2 = this.d;
+                view2.setTranslationX(0.0f);
+                view2.setTranslationY(0.0f);
                 break;
         }
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                kg9 kg9Var = this.b.a;
-                break;
-            default:
-                kg9 kg9Var2 = this.b.b;
-                break;
-        }
+        byte b = this.a;
+    }
+
+    private final void a(Animator animator) {
+    }
+
+    private final void b(Animator animator) {
     }
 }

@@ -1,41 +1,24 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kpf implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ byte[] c;
-    public final /* synthetic */ rc5 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ w7f f;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class kpf implements pj9 {
+    public final String[] a;
 
-    public /* synthetic */ kpf(WalletEngine2 walletEngine2, byte[] bArr, rc5 rc5Var, String str, w7f w7fVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = bArr;
-        this.d = rc5Var;
-        this.e = str;
-        this.f = w7fVar;
+    @Override // pj9
+    public final void accept(Object obj, Object obj2) {
+        xxh xxhVar = new xxh((TaskCompletionSource) obj2, (byte) 1);
+        qdg qdgVar = (qdg) ((zai) obj).k();
+        Parcel R = qdgVar.R();
+        jmg.d(R, xxhVar);
+        R.writeStringArray(this.a);
+        qdgVar.W(R, 6);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        w7f w7fVar = this.f;
-        String str = this.e;
-        rc5 rc5Var = this.d;
-        byte[] bArr = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$signMessage$14(bArr, rc5Var, str, w7fVar);
-                break;
-            default:
-                walletEngine2.lambda$prepareTonConnectTransfer$5(bArr, rc5Var, str, w7fVar);
-                break;
-        }
+    public kpf(String[] strArr) {
+        this.a = strArr;
     }
 }

@@ -1,47 +1,43 @@
 // default package
 
-import android.graphics.Insets;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class sgb implements View.OnApplyWindowInsetsListener {
-    public final /* synthetic */ tgb a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class sgb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zgb b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
 
-    public sgb(tgb tgbVar) {
-        this.a = tgbVar;
+    public /* synthetic */ sgb(zgb zgbVar, float f, float f2, byte b) {
+        this.a = b;
+        this.b = zgbVar;
+        this.c = f;
+        this.d = f2;
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        int i;
-        int i2;
-        int i3;
-        int i4;
-        tgb tgbVar = this.a;
-        j1b j1bVar = tgbVar.b;
-        Rect rect = tgbVar.h;
-        int i5 = Build.VERSION.SDK_INT;
-        if (i5 >= 30) {
-            Insets insets = windowInsets.getInsets(647);
-            i = insets.left;
-            i2 = insets.top;
-            i3 = insets.right;
-            i4 = insets.bottom;
-            rect.set(i, i2, i3, i4);
-        } else {
-            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.d;
+        float f2 = this.c;
+        zgb zgbVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zgbVar.setScrollY((int) nm.V1(f2, 0.0f, floatValue));
+                ygb ygbVar = zgbVar.e0;
+                ygbVar.x = nm.V1(f, 0.0f, floatValue);
+                ygbVar.invalidate();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zgbVar.setScrollY((int) nm.V1(f2, Math.min((zgbVar.getMeasuredHeight() - zgbVar.x0) - nm.M(64.0f), zgbVar.u0.getBottom() - zgbVar.getMeasuredHeight()), floatValue2));
+                ygb ygbVar2 = zgbVar.e0;
+                ygbVar2.x = nm.V1(f, 1.0f, floatValue2);
+                ygbVar2.invalidate();
+                break;
         }
-        j1bVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        j1bVar.requestLayout();
-        if (i5 < 30) {
-            return windowInsets.consumeSystemWindowInsets();
-        }
-        windowInsets2 = WindowInsets.CONSUMED;
-        return windowInsets2;
     }
 }

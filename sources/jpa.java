@@ -1,137 +1,157 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import java.util.regex.Pattern;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class jpa extends jf9 {
-    public final Context c;
-    public vub d;
-    public ArrayList e;
-    public final /* synthetic */ uqa f;
+public final /* synthetic */ class jpa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nsa b;
 
-    public jpa(uqa uqaVar, Context context) {
-        this.f = uqaVar;
-        this.c = context;
+    public /* synthetic */ jpa(nsa nsaVar, byte b) {
+        this.a = b;
+        this.b = nsaVar;
     }
 
-    @Override // jf9
-    public final boolean D(kg9 kg9Var) {
-        return true;
-    }
-
-    @Override // of9
-    public final int b() {
-        vub vubVar = this.d;
-        if (vubVar != null && vubVar.participants.participants.isEmpty()) {
-            return 1;
-        }
-        vub vubVar2 = this.d;
-        if (vubVar2 != null) {
-            return vubVar2.participants.participants.size();
-        }
-        return 0;
-    }
-
-    @Override // of9
-    public final int d(int i) {
-        vub vubVar = this.d;
-        return (vubVar == null || !vubVar.participants.participants.isEmpty()) ? 21 : 20;
-    }
-
-    @Override // of9
-    public final void t(kg9 kg9Var, int i) {
-        String str;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        uqa uqaVar = this.f;
-        e eVar = uqaVar.k1;
-        View view = kg9Var.a;
-        if (view instanceof y5f) {
-            y5f y5fVar = (y5f) view;
-            boolean isEmpty = this.e.isEmpty();
-            vub vubVar = this.d;
-            TLRPC.ChatParticipant chatParticipant = !isEmpty ? vubVar.participants.participants.get(((Integer) this.e.get(i)).intValue()) : vubVar.participants.participants.get(i);
-            if (chatParticipant != null) {
-                if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                    TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
-                    String str2 = channelParticipant.rank;
-                    if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = ki6.M0(2131752356, "ChannelCreator");
-                        }
-                        z5 = true;
-                        z6 = true;
-                        z4 = false;
-                    } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = ki6.M0(2131752457, "ChannelAdmin");
-                        }
-                        z4 = channelParticipant.promoted_by == eVar.getUserConfig().e();
-                        z5 = true;
-                        z6 = false;
-                    } else {
-                        z4 = false;
-                        z5 = false;
-                        z6 = false;
-                    }
-                    boolean z7 = z6;
-                    z3 = z4;
-                    z = z5;
-                    z2 = z7;
-                    str = str2;
-                } else {
-                    String str3 = chatParticipant.rank;
-                    if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
-                        if (TextUtils.isEmpty(str3)) {
-                            str3 = ki6.M0(2131752356, "ChannelCreator");
-                        }
-                        str = str3;
-                        z = true;
-                        z2 = true;
-                        z3 = false;
-                    } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
-                        if (TextUtils.isEmpty(str3)) {
-                            str3 = ki6.M0(2131752457, "ChannelAdmin");
-                        }
-                        z3 = chatParticipant.inviter_id == eVar.getUserConfig().e();
-                        str = str3;
-                        z = true;
-                        z2 = false;
-                    } else {
-                        str = str3;
-                        z = false;
-                        z2 = false;
-                        z3 = false;
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        kqa kqaVar;
+        byte b = this.a;
+        int i = 0;
+        byte b2 = 1;
+        nsa nsaVar = this.b;
+        switch (b) {
+            case 0:
+                nsaVar.e2 = (int) nsaVar.G0.c(nsa.l2);
+                nsaVar.n();
+                if (nsaVar.O != null) {
+                    nsaVar.K1();
                 }
-                qzc b2 = eVar.getMessagesController().b2(Long.valueOf(chatParticipant.user_id));
-                y5fVar.a(str, z, z2, n6f.D(b2) && pe2.h(eVar.getMessagesController().O0(Long.valueOf(-uqaVar.c1))), new sz5(this, b2, str, z, z2, z3, (byte) 2));
-                y5fVar.e(b2, null, null, i != this.d.participants.participants.size() - 1);
+                lra[] lraVarArr = nsaVar.b0;
+                if (lraVarArr != null) {
+                    int length = lraVarArr.length;
+                    while (i < length) {
+                        lra lraVar = lraVarArr[i];
+                        if (lraVar != null) {
+                            int paddingTop = lraVar.h.getPaddingTop();
+                            kqa kqaVar2 = lraVar.h;
+                            int paddingLeft = kqaVar2.getPaddingLeft();
+                            int V = nsaVar.V(lraVar.y);
+                            int paddingRight = lraVar.h.getPaddingRight();
+                            kqa kqaVar3 = lraVar.h;
+                            int U = nsaVar.U(nsaVar.z0());
+                            kqaVar3.l3 = U;
+                            kqaVar2.setPadding(paddingLeft, V, paddingRight, U);
+                            nm.K(lraVar.h, new lpa(lraVar, paddingTop - lraVar.h.getPaddingTop(), b2));
+                        }
+                        i++;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                nsaVar.setVisibleHeight(nsaVar.D1);
+                return;
+            case 2:
+                qk.P(nsaVar.getContext(), nsaVar.k1, nsaVar.u1, new kpa(nsaVar));
+                return;
+            case 3:
+                Bundle i2 = y69.i(2, TeXSymbolParser.TYPE_ATTR);
+                i2.putLong("dialog_id", -nsaVar.W0.id);
+                gu6 gu6Var = new gu6(i2, null);
+                gu6Var.c = nsaVar.W0;
+                nsaVar.k1.presentFragment(gu6Var);
+                return;
+            case 4:
+                e eVar = nsaVar.k1;
+                rlb D = rlb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
+                long j = nsaVar.c1;
+                String currentLang = nsaVar.N.getCurrentLang();
+                D.z0 = j;
+                D.A0 = currentLang;
+                D.R(null);
+                D.z0 = j;
+                D.A0 = currentLang;
+                return;
+            case 5:
+                nsaVar.N.f();
+                return;
+            case 6:
+                dqa dqaVar = nsaVar.N;
+                if (dqaVar.d()) {
+                    dqaVar.h();
+                    return;
+                } else {
+                    dqaVar.f();
+                    return;
+                }
+            case 7:
+                dqa dqaVar2 = nsaVar.N;
+                dqaVar2.b(dqaVar2.getCurrentLang());
+                return;
+            case 8:
+                e eVar2 = nsaVar.k1;
+                eVar2.getMessagesController().g5(false);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", eVar2.getUserConfig().e());
+                eVar2.presentFragment(new yv1(bundle), true);
+                return;
+            case 9:
+                e eVar3 = nsaVar.k1;
+                try {
+                    zz6 mediaDataController = eVar3.getMediaDataController();
+                    long e = eVar3.getUserConfig().e();
+                    Pattern pattern = zz6.X1;
+                    mediaDataController.A0(e, 0, null);
+                    return;
+                } catch (Exception e2) {
+                    ug4.g(e2, true);
+                    return;
+                }
+            case 10:
+                e eVar4 = nsaVar.k1;
+                k2d f = eVar4.getUserConfig().f();
+                qk.r(eVar4, false, null, f, false, true, false, true, new hv9((Object) nsaVar, (Object) f, (byte) 10));
+                return;
+            case 11:
+                eqa eqaVar = nsaVar.O;
+                eqaVar.getClass();
+                eqaVar.i(new r39(eqaVar, (byte) 1), null);
+                return;
+            case 12:
+                nsaVar.O.setReordering(true);
+                return;
+            case 13:
+                break;
+            case 14:
+                nsaVar.s1(false);
+                gva gvaVar = nsaVar.f;
+                if (gvaVar != null) {
+                    gvaVar.y(true);
+                } else {
+                    nsaVar.e.t(true);
+                }
+                nsaVar.T0 = 0;
+                return;
+            default:
+                nsaVar.k0();
+                return;
+        }
+        while (true) {
+            lra[] lraVarArr2 = nsaVar.b0;
+            if (i >= lraVarArr2.length) {
+                nsaVar.H1();
+                return;
+            }
+            lra lraVar2 = lraVarArr2[i];
+            if (lraVar2 != null && (kqaVar = lraVar2.h) != null && kqaVar.g0()) {
+                return;
+            } else {
+                i++;
             }
         }
-    }
-
-    @Override // of9
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        uqa uqaVar = this.f;
-        if (i == 20) {
-            nj G = uqa.G(7, uqaVar.c1, uqaVar.u1, this.c);
-            G.setLayoutParams(new wf9(-1, -1));
-            return new ue9(G);
-        }
-        y5f y5fVar = new y5f(9, 0, uqaVar.u1, this.c, true, false);
-        y5fVar.setLayoutParams(new wf9(-1, -2));
-        return new ue9(y5fVar);
     }
 }

@@ -1,17 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class fn5 {
-    public final qn5 a;
-    public final long b;
-    public final int c;
-    public final boolean d;
+import java.util.List;
 
-    public fn5(qn5 qn5Var, long j, int i) {
-        this.a = qn5Var;
-        this.b = j;
-        this.c = i;
-        this.d = (qn5Var instanceof nn5) && ((nn5) qn5Var).y;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class fn5 extends qi0 {
+    public final List d;
+    public final long e;
+
+    public fn5(long j, List list) {
+        super(0L, list.size() - 1);
+        this.e = j;
+        this.d = list;
+    }
+
+    @Override // iu6
+    public final long i() {
+        a();
+        return this.e + ((sn5) this.d.get((int) this.c)).e;
+    }
+
+    @Override // iu6
+    public final long k() {
+        a();
+        sn5 sn5Var = (sn5) this.d.get((int) this.c);
+        return this.e + sn5Var.e + sn5Var.c;
     }
 }

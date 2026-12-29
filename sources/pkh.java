@@ -1,53 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class pkh {
-    public static void a(String str, boolean z) {
-        if (!z) {
-            throw c78.a(str, null);
-        }
+public final class pkh extends nlh {
+    public final long a;
+
+    public pkh(long j) {
+        this.a = j;
     }
 
-    public static int b(int i) {
-        if (i == 20) {
-            return 63750;
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        nlh nlhVar = (nlh) obj;
+        if (zza() != nlhVar.zza()) {
+            return zza() - nlhVar.zza();
         }
-        if (i == 30) {
-            return 2250000;
+        long abs = Math.abs(this.a);
+        long abs2 = Math.abs(((pkh) nlhVar).a);
+        if (abs < abs2) {
+            return -1;
         }
-        switch (i) {
-            case 5:
-                return 80000;
-            case 6:
-                return 768000;
-            case 7:
-                return 192000;
-            case 8:
-                return 2250000;
-            case 9:
-                return 40000;
-            case 10:
-                return 100000;
-            case 11:
-                return ee1.AUDIO_CONTENT_SAMPLING_RATE;
-            case 12:
-                return 7000;
-            default:
-                switch (i) {
-                    case 14:
-                        return 3062500;
-                    case 15:
-                        return 8000;
-                    case 16:
-                        return 256000;
-                    case 17:
-                        return 336000;
-                    case 18:
-                        return 768000;
-                    default:
-                        return -2147483647;
-                }
+        return abs > abs2 ? 1 : 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return obj != null && pkh.class == obj.getClass() && this.a == ((pkh) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override // nlh
+    public final int zza() {
+        return nlh.c(this.a >= 0 ? (byte) 0 : (byte) 32);
     }
 }

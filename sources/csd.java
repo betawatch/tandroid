@@ -4,28 +4,34 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class csd extends TLMethod {
-    public h2c channel;
-    public TLRPC.EmojiStatus emoji_status;
+    private int flags;
+    public sbc manager_id;
+    public String name;
+    public String username;
+    public boolean via_deeplink;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        return k2d.TLdeserialize(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "channels.updateEmojiStatus";
+        return "bots.createBot";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-254548312);
-        this.channel.serializeToStream(outputSerializedData);
-        this.emoji_status.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-441352405);
+        int flag = TLObject.setFlag(this.flags, 1, this.via_deeplink);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeString(this.name);
+        outputSerializedData.writeString(this.username);
+        this.manager_id.serializeToStream(outputSerializedData);
     }
 }

@@ -1,244 +1,52 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.ResultReceiver;
-import com.android.billingclient.api.ProxyBillingActivityV2;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.io.IOException;
-import java.nio.charset.Charset;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedList;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class vrf implements u3a, ff8, xh9, OnSuccessListener, s9, nah, j7g {
-    public final /* synthetic */ byte a;
-    public Object b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class vrf extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final RectF c = new RectF();
+    public final float[] d = {nm.M(24.0f), nm.M(24.0f), nm.M(24.0f), nm.M(24.0f), 0.0f, 0.0f, 0.0f, 0.0f};
 
-    public vrf() {
-        this.a = (byte) 12;
-        this.b = new ArrayDeque(16);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawPath(this.b, this.a);
     }
 
-    @Override // u3a
-    public final xo6 L0() {
-        return null;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    public final void a(y7g y7gVar) {
-        ts2 ts2Var = (ts2) this.b;
-        ts2Var.a = y7gVar;
-        Iterator it = ((LinkedList) ts2Var.b).iterator();
-        while (it.hasNext()) {
-            ((n4g) it.next()).b();
-        }
-        ((LinkedList) ts2Var.b).clear();
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        RectF rectF = this.c;
+        rectF.set(rect);
+        this.b.reset();
+        this.b.addRoundRect(rectF, this.d, Path.Direction.CW);
+        this.a.setShader(new LinearGradient(0.0f, rect.top, 0.0f, rect.bottom, new int[]{-16216082, -12207881}, new float[]{0.15f, 0.53f}, Shader.TileMode.CLAMP));
     }
 
-    @Override // xh9
-    public final void accept(Object obj, Object obj2) {
-        switch (this.a) {
-            case 5:
-                a6g a6gVar = new a6g((TaskCompletionSource) obj2);
-                x6g x6gVar = (x6g) ((d6g) obj).k();
-                hj0 hj0Var = (hj0) this.b;
-                Parcel e = x6gVar.e();
-                int i = i6g.a;
-                e.writeStrongBinder(a6gVar);
-                i6g.c(e, hj0Var);
-                x6gVar.f(e, 1);
-                break;
-            default:
-                s84 s84Var = (s84) this.b;
-                toh tohVar = new toh((TaskCompletionSource) obj2, (byte) 0);
-                t0h t0hVar = (t0h) ((a2i) obj).k();
-                Parcel obtain = Parcel.obtain();
-                obtain.writeInterfaceToken("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-                int i2 = ejg.a;
-                obtain.writeStrongBinder(tohVar);
-                obtain.writeInt(1);
-                s84Var.writeToParcel(obtain, 0);
-                t0hVar.a(obtain, 2);
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+        invalidateSelf();
     }
 
-    public final void b() {
-        ArrayDeque arrayDeque = (ArrayDeque) this.b;
-        if (arrayDeque.isEmpty()) {
-            return;
-        }
-        throw new IOException("data item not completed, stackSize: " + arrayDeque.size() + " scope: " + d());
-    }
-
-    public final void c(long j) {
-        long d = d();
-        if (d != j) {
-            if (d != -1) {
-                if (d != -2) {
-                    return;
-                } else {
-                    d = -2;
-                }
-            }
-            StringBuilder o = vs8.o(j, "expected non-string scope or scope ", " but found ");
-            o.append(d);
-            throw new IOException(o.toString());
-        }
-    }
-
-    public final long d() {
-        ArrayDeque arrayDeque = (ArrayDeque) this.b;
-        if (arrayDeque.isEmpty()) {
-            return 0L;
-        }
-        return ((Long) arrayDeque.peek()).longValue();
-    }
-
-    public final void e(int i, Object obj, tii tiiVar) {
-        hgi hgiVar = (hgi) this.b;
-        hgiVar.i(i, 3);
-        tiiVar.d((jfi) obj, hgiVar.a);
-        hgiVar.i(i, 4);
-    }
-
-    @Override // ff8
-    public final Object f(km9 km9Var) {
-        w0a w0aVar = (w0a) this.b;
-        w0aVar.a = km9Var;
-        return w0aVar;
-    }
-
-    public final void g(int i, Object obj, cdh cdhVar) {
-        gyg gygVar = (gyg) this.b;
-        gygVar.m(i, 3);
-        cdhVar.a((vtg) obj, gygVar.a);
-        gygVar.m(i, 4);
-    }
-
-    public final void h(int i, Object obj, tii tiiVar) {
-        jfi jfiVar = (jfi) obj;
-        hgi hgiVar = (hgi) this.b;
-        hgiVar.j((i << 3) | 2);
-        hgiVar.j(jfiVar.a(tiiVar));
-        tiiVar.d(jfiVar, hgiVar.a);
-    }
-
-    public final void i(int i, Object obj, cdh cdhVar) {
-        vtg vtgVar = (vtg) obj;
-        gyg gygVar = (gyg) this.b;
-        gygVar.o((i << 3) | 2);
-        gygVar.o(vtgVar.b(cdhVar));
-        cdhVar.a(vtgVar, gygVar.a);
-    }
-
-    @Override // j7g
-    public final void l(Bitmap bitmap) {
-        ((kii) this.b).e(3, bitmap);
-    }
-
-    @Override // u3a
-    public final boolean l1(int i) {
-        return true;
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        dgg dggVar = (dgg) this.b;
-        dggVar.h = (nia) obj;
-        jb1 jb1Var = dggVar.g;
-        if (jb1Var != null) {
-            jb1Var.a();
-        }
-    }
-
-    @Override // u3a
-    public final void q(int i) {
-        wrf wrfVar = (wrf) this.b;
-        if (wrfVar.r || i != wrfVar.N) {
-            return;
-        }
-        wrfVar.r0(wrfVar.R.getText().toString().trim());
-    }
-
-    @Override // u3a
-    public final xo6 r0() {
-        return null;
-    }
-
-    @Override // s9
-    public final void v(Object obj) {
-        ProxyBillingActivityV2 proxyBillingActivityV2 = (ProxyBillingActivityV2) this.b;
-        r9 r9Var = (r9) obj;
-        Intent intent = r9Var.b;
-        int i = djg.e("ProxyBillingActivityV2", intent).a;
-        ResultReceiver resultReceiver = proxyBillingActivityV2.R;
-        if (resultReceiver != null) {
-            resultReceiver.send(i, intent == null ? null : intent.getExtras());
-        }
-        int i2 = r9Var.a;
-        if (i2 != -1 || i != 0) {
-            djg.h("ProxyBillingActivityV2", "External offer dialog finished with resultCode: " + i2 + " and billing's responseCode: " + i);
-        }
-        proxyBillingActivityV2.finish();
-    }
-
-    @Override // nah
-    public final wch zzb(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            nah nahVar = ((nah[]) this.b)[i];
-            if (nahVar.zzc(cls)) {
-                return nahVar.zzb(cls);
-            }
-        }
-        qwf.c("No factory is available for message type: ".concat(cls.getName()));
-        return null;
-    }
-
-    @Override // nah
-    public final boolean zzc(Class cls) {
-        for (int i = 0; i < 2; i++) {
-            if (((nah[]) this.b)[i].zzc(cls)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public /* synthetic */ vrf(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public /* synthetic */ vrf(c6g c6gVar, hj0 hj0Var) {
-        this.a = (byte) 5;
-        this.b = hj0Var;
-    }
-
-    public /* synthetic */ vrf(byte b) {
-        this.a = b;
-    }
-
-    public vrf(gyg gygVar) {
-        this.a = (byte) 9;
-        Charset charset = l5h.a;
-        this.b = gygVar;
-        gygVar.a = this;
-    }
-
-    public vrf(hgi hgiVar) {
-        this.a = (byte) 15;
-        Charset charset = ehi.a;
-        this.b = hgiVar;
-        hgiVar.a = this;
-    }
-
-    @Override // u3a
-    public final void F1(ArrayList arrayList) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 }

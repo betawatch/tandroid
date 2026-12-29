@@ -1,179 +1,401 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
 import java.util.ArrayList;
-import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class j5b {
-    public final e a;
-    public final long b;
-    public final n41 c;
-    public final h41 d;
-    public final l41 e;
-    public final n5b f;
-    public int g;
-    public long h;
-    public ta i;
-    public final ArrayList j = new ArrayList();
-    public final HashSet k = new HashSet();
-    public final long l = System.currentTimeMillis();
-    public boolean m = true;
-    public boolean n;
-    public boolean o;
-    public final i5b p;
+public final class j5b extends View {
+    public float H;
+    public ValueAnimator I;
+    public long J;
+    public float K;
+    public final i5b L;
+    public boolean M;
+    public final ArrayList N;
+    public final int[] O;
+    public final yv1 a;
+    public hh0 b;
+    public int c;
+    public final int[] d;
+    public final int[] e;
+    public final RectF f;
+    public final RectF h;
+    public final Paint n;
+    public boolean r;
+    public final sn s;
+    public final uo w;
+    public boolean x;
+    public final o1b y;
 
-    /* JADX WARN: Type inference failed for: r2v0, types: [i5b, java.lang.Runnable] */
-    public j5b(e eVar, long j) {
-        final byte b = 1;
-        final byte b2 = 0;
-        ?? r2 = new Runnable(this) { // from class: i5b
-            public final /* synthetic */ j5b b;
+    public j5b(yv1 yv1Var) {
+        super(yv1Var.getParentActivity());
+        this.d = new int[2];
+        this.e = new int[2];
+        this.f = new RectF();
+        this.h = new RectF();
+        this.n = new Paint();
+        this.s = new sn(this, 0L, 420L, i63.h);
+        uo uoVar = new uo(false, false, false);
+        this.w = uoVar;
+        this.N = new ArrayList();
+        this.O = new int[]{R.raw.star_reaction_effect1, R.raw.star_reaction_effect2, R.raw.star_reaction_effect3, R.raw.star_reaction_effect4, R.raw.star_reaction_effect5};
+        this.a = yv1Var;
+        uoVar.setCallback(this);
+        uoVar.r(false, true);
+        uoVar.w(nm.M(40.0f));
+        uoVar.x(nm.r1("fonts/num.otf"));
+        uoVar.s(nm.M(12.0f), nm.M(3.5f), 0);
+        uoVar.N = nm.q.x;
+        uoVar.u(-1);
+        uoVar.b = 17;
+        this.L = new i5b(this, (byte) 0);
+        this.y = new o1b((Object) this, (Object) yv1Var, (byte) 14);
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b2;
-                j5b j5bVar = this.b;
-                switch (b3) {
-                    case 0:
-                        j5bVar.a();
-                        break;
-                    default:
-                        if (!j5bVar.n && !j5bVar.o && j5bVar.m) {
-                            j5bVar.n = true;
-                            ta taVar = j5bVar.i;
-                            if (taVar != null) {
-                                taVar.a(j5bVar.k);
-                            }
-                            if (j5bVar.e != null) {
-                                j5bVar.c.b();
-                                break;
-                            }
-                        }
-                        break;
-                }
-            }
-        };
-        this.p = r2;
-        this.a = eVar;
-        this.b = j;
-        Context q = o5b.q(eVar);
-        h41 h41Var = new h41(q, eVar.getResourceProvider());
-        this.d = h41Var;
-        h41Var.a.f(R.raw.stars_topup, 32, 32, null);
-        n5b n5bVar = new n5b(q, eVar.getResourceProvider());
-        this.f = n5bVar;
-        n5bVar.b = 3000L;
-        int i = aje.pj;
-        wie resourceProvider = eVar.getResourceProvider();
-        t6a t6aVar = new t6a((byte) 20);
-        t6a t6aVar2 = new t6a((byte) 21);
-        int P = cke.P(i, -1, 0, 0.0f, resourceProvider);
-        t6aVar2.b(P, n5bVar);
-        wje w = cke.w(101, n5bVar);
-        w.c(i, -1, 0, 0.0f, resourceProvider);
-        w.n = t6aVar;
-        w.o = t6aVar2;
-        w.m = false;
-        w.g = P;
-        l41 l41Var = new l41(eVar.getResourceProvider(), q, true, false);
-        this.e = l41Var;
-        l41Var.e(ki6.M0(2131744476, null));
-        l41Var.b = new Runnable(this) { // from class: i5b
-            public final /* synthetic */ j5b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b;
-                j5b j5bVar = this.b;
-                switch (b3) {
-                    case 0:
-                        j5bVar.a();
-                        break;
-                    default:
-                        if (!j5bVar.n && !j5bVar.o && j5bVar.m) {
-                            j5bVar.n = true;
-                            ta taVar = j5bVar.i;
-                            if (taVar != null) {
-                                taVar.a(j5bVar.k);
-                            }
-                            if (j5bVar.e != null) {
-                                j5bVar.c.b();
-                                break;
-                            }
-                        }
-                        break;
-                }
-            }
-        };
-        l41Var.addView(n5bVar, nqh.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
-        l41Var.e.setPadding(nm.M(12.0f), nm.M(8.0f), nm.M(30.0f), nm.M(8.0f));
-        h41Var.setButton(l41Var);
-        n41 b3 = u41.b0(eVar).b(h41Var, -1);
-        this.c = b3;
-        b3.s = false;
-        b3.k(true);
-        b3.w = new Runnable(this) { // from class: i5b
-            public final /* synthetic */ j5b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b32 = b2;
-                j5b j5bVar = this.b;
-                switch (b32) {
-                    case 0:
-                        j5bVar.a();
-                        break;
-                    default:
-                        if (!j5bVar.n && !j5bVar.o && j5bVar.m) {
-                            j5bVar.n = true;
-                            ta taVar = j5bVar.i;
-                            if (taVar != null) {
-                                taVar.a(j5bVar.k);
-                            }
-                            if (j5bVar.e != null) {
-                                j5bVar.c.b();
-                                break;
-                            }
-                        }
-                        break;
-                }
-            }
-        };
-        nm.r(r2);
-        nm.i3(r2, 3000L);
+    private dc7 getMessageObject() {
+        hh0 hh0Var = this.b;
+        if (hh0Var instanceof pd2) {
+            return ((pd2) hh0Var).getPrimaryMessageObject();
+        }
+        if (hh0Var instanceof pm1) {
+            return ((pm1) hh0Var).getMessageObject();
+        }
+        return null;
     }
 
     public final void a() {
-        if (this.n || this.o) {
+        String str;
+        if (getMessageObject() != null) {
+            dc7 messageObject = getMessageObject();
+            yv1 yv1Var = this.a;
+            h7b v = h7b.v(yv1Var.getCurrentAccount(), false);
+            long B = v.B(messageObject);
+            if (!v.e || v.n(null, false, false).amount >= B) {
+                return;
+            }
+            f7b f7bVar = h7b.v(yv1Var.getCurrentAccount(), false).B;
+            if (f7bVar != null) {
+                f7bVar.a();
+            }
+            long a = yv1Var.a();
+            if (a >= 0) {
+                str = faf.l(yv1Var.getMessagesController().b2(Long.valueOf(a)));
+            } else {
+                bxb O0 = yv1Var.getMessagesController().O0(Long.valueOf(-a));
+                str = O0 == null ? "" : O0.title;
+            }
+            new a9b(yv1Var.getParentActivity(), yv1Var.getResourceProvider(), B, 5, str, new hb9((Object) this, (Object) v, (Object) messageObject, B, (byte) 6), 0L).show();
+        }
+    }
+
+    public final void b(float f, i5b i5bVar) {
+        ValueAnimator valueAnimator = this.I;
+        if (valueAnimator != null) {
+            this.I = null;
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, f);
+        this.I = ofFloat;
+        ofFloat.addUpdateListener(new f8a(this, (byte) 20));
+        this.I.addListener(new gp4(this, f, i5bVar, (byte) 4));
+        this.I.setInterpolator(i63.h);
+        this.I.setDuration(320L);
+        this.I.start();
+    }
+
+    public final void c() {
+        this.M = true;
+        nm.r(this.L);
+        this.w.t("", true, true);
+        this.r = false;
+        invalidate();
+        b(0.0f, new i5b(this, (byte) 2));
+    }
+
+    public final void d(float f, float f2, boolean z) {
+        ArrayList arrayList;
+        if (this.b == null || this.M) {
             return;
         }
-        this.o = true;
-        ArrayList arrayList = this.j;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
+        dc7 messageObject = getMessageObject();
+        bf9 reactionsLayoutInBubble = getReactionsLayoutInBubble();
+        if (messageObject == null || reactionsLayoutInBubble == null) {
+            return;
         }
-        if (this.e != null) {
-            this.c.b();
+        yv1 yv1Var = this.a;
+        h7b v = h7b.v(yv1Var.getCurrentAccount(), false);
+        while (true) {
+            arrayList = this.N;
+            if (arrayList.size() <= 4) {
+                break;
+            } else {
+                ((ic9) arrayList.remove(0)).y(true);
+            }
         }
+        c5g c5gVar = Utilities.c;
+        int[] iArr = this.O;
+        ic9 ic9Var = new ic9(iArr[c5gVar.nextInt(iArr.length)], nm.M(70.0f), nm.M(70.0f));
+        ic9Var.N(this);
+        ic9Var.F(true);
+        ic9Var.G(0);
+        ic9Var.start();
+        arrayList.add(ic9Var);
+        invalidate();
+        ye9 l = reactionsLayoutInBubble.l("stars");
+        if (l != null) {
+            l.q();
+        }
+        if (z) {
+            try {
+                performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
+            h7b.v(yv1Var.getCurrentAccount(), false).c0(messageObject, this.a, 1L, true, false, null);
+        }
+        uo uoVar = this.w;
+        uoVar.a();
+        uoVar.t("+" + v.B(messageObject), true, true);
+        this.r = true;
+        i5b i5bVar = this.L;
+        nm.r(i5bVar);
+        nm.i3(i5bVar, 1500L);
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.J;
+        float f3 = this.K;
+        if (j < 100) {
+            this.K = f3 + 0.5f;
+            return;
+        }
+        this.K = Utilities.i(1.0f - ((j - 100) / 200.0f), 1.0f, 0.0f) * f3;
+        int measuredWidth = getMeasuredWidth();
+        int[] iArr2 = this.e;
+        if (measuredWidth != 0 || yv1Var.getLayoutContainer() == null) {
+            getLocationInWindow(iArr2);
+        } else {
+            yv1Var.getLayoutContainer().getLocationInWindow(iArr2);
+        }
+        LaunchActivity.b0(iArr2[0] + f, iArr2[1] + f2, Utilities.i(this.K, 0.9f, 0.3f));
+        this.K = 0.0f;
+        this.J = currentTimeMillis;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r19v0 */
+    /* JADX WARN: Type inference failed for: r19v1 */
+    /* JADX WARN: Type inference failed for: r19v3 */
+    /* JADX WARN: Type inference failed for: r20v0 */
+    /* JADX WARN: Type inference failed for: r20v1 */
+    /* JADX WARN: Type inference failed for: r20v4 */
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        ?? r19;
+        float f;
+        float f2;
+        Integer num;
+        float f3;
+        float f4;
+        hh0 hh0Var = this.b;
+        if (hh0Var instanceof pd2) {
+            if (!((pd2) hh0Var).R0) {
+                return;
+            }
+        } else if ((hh0Var instanceof pm1) && !((pm1) hh0Var).s0) {
+            return;
+        }
+        dc7 messageObject = getMessageObject();
+        if ((messageObject != null ? messageObject.j1() : 0) != this.c) {
+            setMessageCell(null);
+            return;
+        }
+        bf9 reactionsLayoutInBubble = getReactionsLayoutInBubble();
+        if (reactionsLayoutInBubble == null) {
+            setMessageCell(null);
+            return;
+        }
+        float V1 = nm.V1(1.0f, 1.8f, this.H);
+        yv1 yv1Var = this.a;
+        float y = yv1Var.E0.getY() + (((yv1Var.Ea == null || (yv1Var.Aa && !yv1Var.Ba)) && !yv1Var.yb) ? (yv1Var.Y9 - yv1Var.aa) - nm.M(4.0f) : 0.0f);
+        float bottom = (yv1Var.fragmentView.getBottom() - yv1Var.E0.getBottom()) + (((yv1Var.Ea == null || (yv1Var.Aa && !yv1Var.Ba)) && !yv1Var.yb) ? yv1Var.kb : 0);
+        canvas.save();
+        canvas.clipRect(0.0f, (1.0f - this.H) * y, getWidth(), y69.d(1.0f, this.H, bottom, getHeight()));
+        int[] iArr = this.e;
+        getLocationInWindow(iArr);
+        hh0 hh0Var2 = this.b;
+        int[] iArr2 = this.d;
+        hh0Var2.getLocationInWindow(iArr2);
+        iArr2[1] = iArr2[1] + ((int) yv1Var.ib);
+        canvas.save();
+        ye9 l = reactionsLayoutInBubble.l("stars");
+        RectF rectF = this.f;
+        if (l != null) {
+            int i = (iArr2[0] - iArr[0]) + reactionsLayoutInBubble.b + l.w;
+            f = 12.0f;
+            float f5 = i;
+            f2 = 2.0f;
+            float f6 = (iArr2[1] - iArr[1]) + reactionsLayoutInBubble.c + l.x;
+            r19 = 1;
+            rectF.set(f5, f6, i + l.z, r2 + l.A);
+            nm.j3(rectF, V1, (l.z * 0.1f) + f5, (l.A / 2.0f) + f6);
+            Paint paint = this.n;
+            paint.setColor(0);
+            z = 0;
+            paint.setShadowLayer(nm.M(12.0f), 0.0f, nm.M(3.0f), yle.q1(this.H, 1426063360));
+            canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint);
+            canvas.scale(V1, V1, (l.z * 0.1f) + f5, (l.A / 2.0f) + f6);
+            num = Integer.valueOf(l.q.hashCode());
+        } else {
+            z = 0;
+            r19 = 1;
+            f = 12.0f;
+            f2 = 2.0f;
+            num = null;
+        }
+        canvas.translate(iArr2[z] - iArr[z], this.b.getPaddingTop() + (iArr2[r19] - iArr[r19]));
+        hh0 hh0Var3 = this.b;
+        if (hh0Var3 instanceof pd2) {
+            pd2 pd2Var = (pd2) hh0Var3;
+            pd2Var.setScrimReaction(null);
+            pd2Var.s1(canvas, 1.0f, num);
+            pd2Var.t1(canvas);
+            pd2Var.setScrimReaction(num);
+        } else if (hh0Var3 instanceof pm1) {
+            pm1 pm1Var = (pm1) hh0Var3;
+            pm1Var.setScrimReaction(null);
+            boolean z2 = r19;
+            pm1Var.M(canvas, z2, z, num);
+            pm1Var.M(canvas, z2, z2, null);
+            pm1Var.setScrimReaction(num);
+        }
+        canvas.restore();
+        canvas.restore();
+        if (l != null) {
+            RectF rectF2 = this.h;
+            rectF2.set(rectF);
+            rectF2.inset(-nm.M(42.0f), -nm.M(42.0f));
+            int M = (int) (nm.M(90.0f) * V1);
+            int i2 = 0;
+            while (true) {
+                ArrayList arrayList = this.N;
+                if (i2 >= arrayList.size()) {
+                    break;
+                }
+                ic9 ic9Var = (ic9) arrayList.get(i2);
+                if (ic9Var.e0 >= ic9Var.e[0]) {
+                    arrayList.remove(i2);
+                    i2--;
+                } else {
+                    float f7 = M / f2;
+                    ic9Var.setBounds((int) (((nm.M(15.0f) * V1) + rectF.left) - f7), (int) (rectF.centerY() - f7), (int) eu2.i(nm.M(15.0f), V1, rectF.left, f7), (int) (rectF.centerY() + f7));
+                    ic9Var.setAlpha((int) (this.H * 255.0f));
+                    ic9Var.draw(canvas);
+                }
+                i2++;
+            }
+            float centerX = rectF.centerX();
+            float M2 = rectF.top - nm.M(36.0f);
+            canvas.save();
+            float e = this.s.e(this.r);
+            if (this.r) {
+                f4 = nm.M(60.0f);
+                f3 = 1.0f;
+            } else {
+                f3 = 1.0f;
+                f4 = -nm.M(30.0f);
+            }
+            canvas.translate(0.0f, (f3 - e) * f4);
+            float V12 = nm.V1(this.r ? 1.8f : 1.3f, f3, e);
+            canvas.scale(V12, V12, centerX, M2);
+            uo uoVar = this.w;
+            uoVar.C = (int) (255.0f * e);
+            uoVar.s(nm.M(f), nm.M(3.5f), yle.q1(e, -1442840576));
+            uoVar.o(centerX - nm.M(100.0f), rectF.top - nm.M(48.0f), centerX + nm.M(100.0f), rectF.top - nm.M(24.0f));
+            uoVar.draw(canvas);
+            canvas.restore();
+        }
+        if (!this.r) {
+            a();
+        }
+        invalidate();
+    }
+
+    public bf9 getReactionsLayoutInBubble() {
+        hh0 hh0Var = this.b;
+        if (hh0Var instanceof pd2) {
+            return ((pd2) hh0Var).R;
+        }
+        if (hh0Var instanceof pm1) {
+            return ((pm1) hh0Var).d0;
+        }
+        return null;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        bf9 reactionsLayoutInBubble;
+        if (this.b == null || this.M || (reactionsLayoutInBubble = getReactionsLayoutInBubble()) == null) {
+            return false;
+        }
+        int action = motionEvent.getAction();
+        o1b o1bVar = this.y;
+        if (action == 0) {
+            if (this.h.contains(motionEvent.getX(), motionEvent.getY())) {
+                this.x = true;
+                ye9 l = reactionsLayoutInBubble.l("stars");
+                if (l != null) {
+                    l.X.c(true);
+                }
+                nm.r(o1bVar);
+                nm.i3(o1bVar, ViewConfiguration.getLongPressTimeout());
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            ye9 l2 = reactionsLayoutInBubble.l("stars");
+            if (motionEvent.getAction() == 1) {
+                d(motionEvent.getX(), motionEvent.getY(), true);
+            }
+            if (l2 != null) {
+                l2.X.c(false);
+            }
+            this.x = false;
+            nm.r(o1bVar);
+        }
+        return this.x;
+    }
+
+    public void setMessageCell(hh0 hh0Var) {
+        hh0 hh0Var2 = this.b;
+        if (hh0Var2 == hh0Var) {
+            return;
+        }
+        if (hh0Var2 instanceof pd2) {
+            ((pd2) hh0Var2).setScrimReaction(null);
+            ((pd2) this.b).setInvalidateListener(null);
+            this.b.invalidate();
+        } else if (hh0Var2 instanceof pm1) {
+            ((pm1) hh0Var2).setScrimReaction(null);
+            ((pm1) this.b).setInvalidateListener(null);
+            this.b.invalidate();
+        }
+        this.b = hh0Var;
+        this.c = getMessageObject() == null ? 0 : getMessageObject().j1();
+        hh0 hh0Var3 = this.b;
+        if (hh0Var3 instanceof pd2) {
+            hh0Var3.invalidate();
+            ((pd2) this.b).setInvalidateListener(new i5b(this, (byte) 1));
+        } else if (hh0Var3 instanceof pm1) {
+            hh0Var3.invalidate();
+            ((pm1) this.b).setInvalidateListener(new i5b(this, (byte) 1));
+        }
+        invalidate();
     }
 }

@@ -6,18 +6,18 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ik extends kd6 {
+public final class ik extends od6 {
     public final /* synthetic */ byte P;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ik(Context context, wie wieVar, byte b) {
-        super(context, wieVar);
+    public /* synthetic */ ik(Context context, ule uleVar, byte b) {
+        super(context, uleVar);
         this.P = b;
     }
 
-    @Override // kd6
+    @Override // od6
     public final int a() {
         switch (this.P) {
             case 7:
@@ -51,7 +51,7 @@ public final class ik extends kd6 {
         }
     }
 
-    @Override // kd6, android.widget.TextView, android.view.View
+    @Override // od6, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.P) {
             case 9:
@@ -63,23 +63,23 @@ public final class ik extends kd6 {
         }
     }
 
-    @Override // kd6, android.widget.TextView
+    @Override // od6, android.widget.TextView
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         switch (this.P) {
             case 0:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 1:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 2:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 3:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             case 4:
-                super.setText(nz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                super.setText(oz3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
                 break;
             default:
                 super.setText(charSequence, bufferType);

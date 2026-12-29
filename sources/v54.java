@@ -1,28 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class v54 implements xv5 {
-    public final boolean a;
+public final class v54 extends rq6 {
+    public final /* synthetic */ byte g;
 
-    public v54(boolean z) {
-        this.a = z;
-    }
-
-    @Override // xv5
-    public final ev7 b() {
-        return null;
-    }
-
-    @Override // xv5
-    public final boolean isActive() {
-        return this.a;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Empty{");
-        sb.append(this.a ? "Active" : "New");
-        sb.append('}');
-        return sb.toString();
+    @Override // rq6
+    public final void a(xrg xrgVar) {
+        switch (this.g) {
+            case 0:
+                xrgVar.e(this);
+                break;
+            case 1:
+                xrgVar.r(this);
+                break;
+            case 2:
+                xrgVar.t(this);
+                break;
+            default:
+                xrgVar.u(this);
+                break;
+        }
     }
 }

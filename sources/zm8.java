@@ -1,184 +1,270 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class zm8 extends View {
-    public Bitmap a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public float e;
-    public float f;
-    private Path h;
-    public final Rect n;
-    public final RectF r;
-    public int s;
-    public boolean w;
-    public ov2 x;
-    public float y;
-
-    public zm8(Context context, Bitmap bitmap) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        Paint paint3 = new Paint(1);
-        this.d = paint3;
-        this.e = 0.5f;
-        this.f = 0.5f;
-        this.h = new Path();
-        this.n = new Rect();
-        this.r = new RectF();
-        this.a = bitmap;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(nm.M(4.0f));
-        paint.setColor(-1);
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(nm.M(1.0f));
-        paint2.setColor(-1711276033);
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(nm.M(12.0f));
+public class zm8 implements fn8 {
+    @Override // fn8
+    public CharSequence B(int i) {
+        return null;
     }
 
-    public final void a(boolean z) {
-        if (this.w) {
-            return;
-        }
-        this.w = true;
-        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
-        duration.setInterpolator(h63.f);
-        duration.addUpdateListener(new ja6(this, (byte) 23));
-        duration.addListener(new vl4(this, z, (byte) 21));
-        duration.start();
+    @Override // fn8
+    public int D(int i, ydf ydfVar) {
+        return -1;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ((eo2) this).H.q1.e();
-        this.a.recycle();
-        this.a = null;
+    @Override // fn8
+    public int G() {
+        return 0;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float min = Math.min(getWidth(), getHeight()) * 0.2f;
-        float width = this.e * getWidth();
-        float height = this.f * getHeight();
-        int round = Math.round(this.e * this.a.getWidth());
-        int round2 = Math.round(this.f * this.a.getHeight());
-        int pixel = this.a.getPixel(Utilities.j(round, r5.getWidth() - 1, 0), Utilities.j(round2, this.a.getHeight() - 1, 0));
-        this.s = pixel;
-        Paint paint = this.d;
-        paint.setColor(pixel);
-        float f = this.y;
-        if (f == 0.0f || f == 1.0f) {
-            canvas.save();
-        } else {
-            RectF rectF = nm.P;
-            rectF.set(width - min, height - min, width + min, height + min);
-            canvas.saveLayerAlpha(rectF, (int) (this.y * 255.0f), 31);
-        }
-        float f2 = (this.y * 0.5f) + 0.5f;
-        canvas.scale(f2, f2, width, height);
-        this.h.rewind();
-        Path path = this.h;
-        Path.Direction direction = Path.Direction.CW;
-        path.addCircle(width, height, min, direction);
-        canvas.clipPath(this.h);
-        Rect rect = this.n;
-        rect.set(round - 4, round2 - 4, round + 4, round2 + 4);
-        RectF rectF2 = this.r;
-        rectF2.set(width - min, height - min, width + min, height + min);
-        canvas.drawBitmap(this.a, rect, rectF2, (Paint) null);
-        float strokeWidth = min - (paint.getStrokeWidth() / 2.0f);
-        canvas.drawCircle(width, height, strokeWidth, paint);
-        float strokeWidth2 = strokeWidth - (paint.getStrokeWidth() / 2.0f);
-        Paint paint2 = this.b;
-        float strokeWidth3 = strokeWidth2 - (paint2.getStrokeWidth() / 2.0f);
-        canvas.drawCircle(width, height, strokeWidth3, paint2);
-        float strokeWidth4 = strokeWidth3 - (paint2.getStrokeWidth() / 2.0f);
-        this.h.rewind();
-        this.h.addCircle(width, height, strokeWidth4, direction);
-        canvas.clipPath(this.h);
-        float f3 = (strokeWidth4 * 2.0f) / 8.0f;
-        this.h.rewind();
-        float f4 = -3.5f;
-        for (float f5 = -3.5f; f5 < 4.5f; f5 += 1.0f) {
-            float f6 = (f5 * f3) + width;
-            this.h.moveTo(f6, height - strokeWidth4);
-            this.h.lineTo(f6, height + strokeWidth4);
-        }
-        while (true) {
-            Path path2 = this.h;
-            if (f4 >= 4.5f) {
-                canvas.drawPath(path2, this.c);
-                float f7 = f3 / 2.0f;
-                rectF2.set(width - f7, height - f7, width + f7, height + f7);
-                canvas.drawRoundRect(rectF2, nm.M(1.0f), nm.M(1.0f), paint2);
-                canvas.restore();
-                return;
-            }
-            float f8 = (f4 * f3) + height;
-            path2.moveTo(width - strokeWidth4, f8);
-            this.h.lineTo(width + strokeWidth4, f8);
-            f4 += 1.0f;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        if (i == 0 || i2 == 0 || i3 == 0 || i4 == 0 || !isLaidOut()) {
-            return;
-        }
-        this.e = (i3 * this.e) / i;
-        this.f = (i4 * this.f) / i2;
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.e = motionEvent.getX() / getWidth();
-            this.f = motionEvent.getY() / getHeight();
-            invalidate();
-            getParent().requestDisallowInterceptTouchEvent(true);
-            return true;
-        }
-        if (actionMasked == 1) {
-            a(true);
-            return true;
-        }
-        if (actionMasked != 2) {
-            if (actionMasked != 3) {
-                return true;
-            }
-            a(false);
-            return true;
-        }
-        this.e = motionEvent.getX() / getWidth();
-        this.f = motionEvent.getY() / getHeight();
-        invalidate();
+    @Override // fn8
+    public boolean H() {
         return true;
     }
 
-    public void setColorListener(ov2 ov2Var) {
-        this.x = ov2Var;
+    @Override // fn8
+    public boolean J() {
+        return false;
+    }
+
+    @Override // fn8
+    public boolean K() {
+        return this instanceof cu1;
+    }
+
+    @Override // fn8
+    public gn8 M(dc7 dc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return null;
+    }
+
+    @Override // fn8
+    public boolean N() {
+        return true;
+    }
+
+    @Override // fn8
+    public boolean O() {
+        return false;
+    }
+
+    @Override // fn8
+    public boolean P() {
+        return false;
+    }
+
+    @Override // fn8
+    public boolean Q() {
+        return this instanceof ceb;
+    }
+
+    @Override // fn8
+    public int R(Object obj) {
+        return -1;
+    }
+
+    @Override // fn8
+    public int S(int i) {
+        return -1;
+    }
+
+    @Override // fn8
+    public boolean T() {
+        return !(this instanceof xt1);
+    }
+
+    @Override // fn8
+    public final boolean U() {
+        return !(this instanceof zt1);
+    }
+
+    @Override // fn8
+    public dc7 V() {
+        return null;
+    }
+
+    @Override // fn8
+    public long a() {
+        return 0L;
+    }
+
+    @Override // fn8
+    public boolean a0() {
+        return false;
+    }
+
+    @Override // fn8
+    public boolean b() {
+        return false;
+    }
+
+    @Override // fn8
+    public String c0() {
+        return null;
+    }
+
+    @Override // fn8
+    public ArrayList d() {
+        return null;
+    }
+
+    @Override // fn8
+    public CharSequence d0(int i) {
+        return null;
+    }
+
+    @Override // fn8
+    public boolean h() {
+        return !(this instanceof xt1);
+    }
+
+    @Override // fn8
+    public boolean i() {
+        return false;
+    }
+
+    @Override // fn8
+    public cu5 k(int i) {
+        return null;
+    }
+
+    @Override // fn8
+    public boolean l() {
+        return false;
+    }
+
+    @Override // fn8
+    public boolean o() {
+        return false;
+    }
+
+    @Override // fn8
+    public boolean p() {
+        return false;
+    }
+
+    @Override // fn8
+    public boolean q() {
+        return false;
+    }
+
+    @Override // fn8
+    public boolean s() {
+        return !(this instanceof xa2);
+    }
+
+    @Override // fn8
+    public boolean t() {
+        return !(this instanceof u62);
+    }
+
+    @Override // fn8
+    public HashMap u() {
+        return null;
+    }
+
+    @Override // fn8
+    public boolean v() {
+        return false;
+    }
+
+    @Override // fn8
+    public boolean w(int i) {
+        return false;
+    }
+
+    @Override // fn8
+    public int x() {
+        return -1;
+    }
+
+    @Override // fn8
+    public boolean y() {
+        return !(this instanceof q12);
+    }
+
+    @Override // fn8
+    public boolean z() {
+        return false;
+    }
+
+    @Override // fn8
+    public void C() {
+    }
+
+    @Override // fn8
+    public void F() {
+    }
+
+    @Override // fn8
+    public void I() {
+    }
+
+    @Override // fn8
+    public void W() {
+    }
+
+    @Override // fn8
+    public void e() {
+    }
+
+    @Override // fn8
+    public void j() {
+    }
+
+    @Override // fn8
+    public void m() {
+    }
+
+    @Override // fn8
+    public void n() {
+    }
+
+    @Override // fn8
+    public void r() {
+    }
+
+    @Override // fn8
+    public void A(int i) {
+    }
+
+    @Override // fn8
+    public void E(boolean z) {
+    }
+
+    @Override // fn8
+    public void X(int i) {
+    }
+
+    @Override // fn8
+    public void Y(yv1 yv1Var) {
+    }
+
+    @Override // fn8
+    public void Z(int i) {
+    }
+
+    @Override // fn8
+    public void b0(int i) {
+    }
+
+    @Override // fn8
+    public void c(ydf ydfVar) {
+    }
+
+    @Override // fn8
+    public void f(CharSequence charSequence) {
+    }
+
+    @Override // fn8
+    public void g(String str, String str2, boolean z) {
+    }
+
+    @Override // fn8
+    public void L(int i, ydf ydfVar, boolean z, int i2, int i3, boolean z2) {
     }
 }

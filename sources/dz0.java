@@ -39,7 +39,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public class dz0 extends Dialog implements zh0 {
     public static final /* synthetic */ int j1 = 0;
@@ -57,7 +57,7 @@ public class dz0 extends Dialog implements zh0 {
     public o1 J;
     public DialogInterface.OnDismissListener J0;
     public int K;
-    public wie K0;
+    public ule K0;
     public boolean L;
     public boolean L0;
     public final boolean M;
@@ -85,15 +85,15 @@ public class dz0 extends Dialog implements zh0 {
     public boolean X;
     public boolean X0;
     public boolean Y;
-    public final c65 Y0;
+    public final d65 Y0;
     public byte Z;
-    public vta Z0;
+    public pva Z0;
     public int a;
     public Integer a0;
     public di0 a1;
     public ViewGroup b;
     public final qd b0;
-    public yta b1;
+    public sva b1;
     public final uy0 c;
     public boolean c0;
     public int c1;
@@ -116,7 +116,7 @@ public class dz0 extends Dialog implements zh0 {
     public boolean j0;
     public final int k0;
     public final short l0;
-    public final h63 m0;
+    public final i63 m0;
     public boolean n;
     public vy0 n0;
     public boolean o0;
@@ -137,21 +137,21 @@ public class dz0 extends Dialog implements zh0 {
     public final ArrayList y0;
     public final qy0 z0;
 
-    public dz0(int i, wie wieVar, Context context, boolean z) {
+    public dz0(int i, ule uleVar, Context context, boolean z) {
         super(context, R.style.TransparentDialog);
-        this.a = b6f.w0;
+        this.a = t9f.w0;
         byte b = 1;
         this.M = true;
         qd qdVar = new qd();
         this.b0 = qdVar;
         this.c0 = true;
-        int i2 = aje.b5;
+        int i2 = yle.b5;
         this.d0 = i2;
         this.e0 = true;
         this.f0 = true;
         this.i0 = nm.m;
         this.l0 = (short) 400;
-        this.m0 = h63.h;
+        this.m0 = i63.h;
         this.p0 = (byte) 16;
         this.q0 = true;
         this.r0 = (byte) 51;
@@ -161,16 +161,16 @@ public class dz0 extends Dialog implements zh0 {
         this.y0 = new ArrayList();
         this.z0 = new qy0(this, b);
         this.E0 = 0.0f;
-        this.H0 = aje.U6;
+        this.H0 = yle.U6;
         this.M0 = true;
         this.N0 = new cp((int[]) null);
         this.U0 = true;
         this.V0 = (byte) 51;
-        this.Y0 = new c65();
+        this.Y0 = new d65();
         this.c1 = -1;
         this.e1 = i2;
         this.h1 = -1L;
-        this.K0 = wieVar;
+        this.K0 = uleVar;
         if (i == 3) {
             nm.T(getWindow());
             this.h = false;
@@ -190,7 +190,7 @@ public class dz0 extends Dialog implements zh0 {
         Rect rect = new Rect();
         cz0 cz0Var = new cz0(h50.e(context, R.drawable.sheet_shadow_round));
         this.t0 = cz0Var;
-        int u0 = aje.u0(i2, this.K0);
+        int u0 = yle.u0(i2, this.K0);
         this.d1 = u0;
         PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY);
         this.f1 = porterDuffColorFilter;
@@ -216,8 +216,8 @@ public class dz0 extends Dialog implements zh0 {
         qdVar.setAlpha(0);
         if (i == 3) {
             so0 so0Var = new so0(this);
-            WeakHashMap weakHashMap = fef.a;
-            xdf.i(uy0Var, so0Var);
+            WeakHashMap weakHashMap = cif.a;
+            uhf.i(uy0Var, so0Var);
         }
     }
 
@@ -238,13 +238,13 @@ public class dz0 extends Dialog implements zh0 {
             try {
                 super.dismiss();
             } catch (Exception e) {
-                tg4.g(e, false);
+                ug4.g(e, false);
             }
         }
     }
 
     public final void D() {
-        F(aje.U6);
+        F(yle.U6);
     }
 
     public final void E(int i) {
@@ -258,7 +258,7 @@ public class dz0 extends Dialog implements zh0 {
     }
 
     public final void F(int i) {
-        E(aje.u0(i, this.K0));
+        E(yle.u0(i, this.K0));
         this.c1 = i;
     }
 
@@ -308,18 +308,18 @@ public class dz0 extends Dialog implements zh0 {
         return 0;
     }
 
-    public final vta N() {
+    public final pva N() {
         if (this.Z0 == null) {
-            c65 c65Var = new c65();
+            d65 d65Var = new d65();
             uy0 uy0Var = this.c;
-            c65Var.i(uy0Var);
-            di0 di0Var = new di0(c65Var, new so0(this));
+            d65Var.i(uy0Var);
+            di0 di0Var = new di0(d65Var, new so0(this));
             this.a1 = di0Var;
             di0Var.k(uy0Var, null, this.K0);
             this.a1.p = new cd0(this, (byte) 2);
-            vta vtaVar = new vta(getContext());
-            this.Z0 = vtaVar;
-            uy0Var.addView(vtaVar, nqh.c(-1.0f, -1));
+            pva pvaVar = new pva(getContext());
+            this.Z0 = pvaVar;
+            uy0Var.addView(pvaVar, euh.c(-1.0f, -1));
         }
         return this.Z0;
     }
@@ -329,7 +329,7 @@ public class dz0 extends Dialog implements zh0 {
     }
 
     public final int P(int i) {
-        return aje.u0(i, this.K0);
+        return yle.u0(i, this.K0);
     }
 
     public boolean Q(float f, float f2) {
@@ -367,13 +367,13 @@ public class dz0 extends Dialog implements zh0 {
         }
     }
 
-    public boolean Z(MotionEvent motionEvent) {
-        return false;
-    }
-
     @Override // zh0, uz0
     public final void a(boolean z) {
         dismiss();
+    }
+
+    public boolean a0(MotionEvent motionEvent) {
+        return false;
     }
 
     public void b0(float f) {
@@ -412,7 +412,7 @@ public class dz0 extends Dialog implements zh0 {
             setContentView(uy0Var, new ViewGroup.LayoutParams(-1, -1));
         }
         byte b2 = 1;
-        if (this.c0 && aje.v0(null, aje.m8, true) == -1) {
+        if (this.c0 && yle.v0(null, yle.m8, true) == -1) {
             uy0Var.setSystemUiVisibility(uy0Var.getSystemUiVisibility() | TLObject.FLAG_13);
         }
         if (this.b == null) {
@@ -422,11 +422,11 @@ public class dz0 extends Dialog implements zh0 {
             this.b.setPadding(this.v0, ((this.w0 ? nm.M(8.0f) : 0) + this.u0) - 1, this.v0, this.x0 ? nm.M(8.0f) : 0);
         }
         this.b.setVisibility(4);
-        uy0Var.addView(this.b, 0, nqh.e(-1, -2, 80));
+        uy0Var.addView(this.b, 0, euh.e(-1, -2, 80));
         if (this.H == null) {
             FrameLayout frameLayout = new FrameLayout(getContext());
             this.H = frameLayout;
-            uy0Var.addView(frameLayout, uy0Var.indexOfChild(this.b) + 1, nqh.e(-1, -2, 80));
+            uy0Var.addView(frameLayout, uy0Var.indexOfChild(this.b) + 1, euh.e(-1, -2, 80));
         }
         if (this.R != null) {
             vy0 vy0Var = new vy0(b, getContext(), this);
@@ -435,12 +435,12 @@ public class dz0 extends Dialog implements zh0 {
             boolean z = this.S;
             vy0 vy0Var2 = this.n0;
             if (z) {
-                cke.X(vy0Var2, aje.d5, this.K0);
+                ane.X(vy0Var2, yle.d5, this.K0);
                 this.n0.setTextSize(1, 20.0f);
                 this.n0.setTypeface(nm.o());
                 this.n0.setPadding(nm.M(21.0f), nm.M(this.T ? 14.0f : 6.0f), nm.M(21.0f), nm.M(8.0f));
             } else {
-                cke.X(vy0Var2, aje.k5, this.K0);
+                ane.X(vy0Var2, yle.k5, this.K0);
                 this.n0.setTextSize(1, 16.0f);
                 this.n0.setPadding(nm.M(16.0f), nm.M(this.T ? 8.0f : 0.0f), nm.M(16.0f), nm.M(8.0f));
             }
@@ -456,7 +456,7 @@ public class dz0 extends Dialog implements zh0 {
                 this.n0.setEllipsize(TextUtils.TruncateAt.MIDDLE);
             }
             this.n0.setGravity(16);
-            this.b.addView(this.n0, nqh.c(this.T ? -2.0f : 48.0f, -1));
+            this.b.addView(this.n0, euh.c(this.T ? -2.0f : 48.0f, -1));
             this.n0.setOnTouchListener(new q8((byte) 18));
             i = 48;
         } else {
@@ -470,14 +470,14 @@ public class dz0 extends Dialog implements zh0 {
             boolean z3 = this.U0;
             ViewGroup viewGroup2 = this.b;
             if (z3) {
-                viewGroup2.addView(this.Q, nqh.d(-1, -2.0f, this.V0, 0.0f, i, 0.0f, 0.0f));
+                viewGroup2.addView(this.Q, euh.d(-1, -2.0f, this.V0, 0.0f, i, 0.0f, 0.0f));
             } else {
                 viewGroup2.setClipToPadding(false);
                 this.b.setClipChildren(false);
                 uy0Var.setClipToPadding(false);
                 uy0Var.setClipChildren(false);
                 float f = i;
-                this.b.addView(this.Q, nqh.d(-1, -2.0f, this.V0, 0.0f, f, 0.0f, 0.0f));
+                this.b.addView(this.Q, euh.d(-1, -2.0f, this.V0, 0.0f, f, 0.0f, 0.0f));
                 ((ViewGroup.MarginLayoutParams) this.Q.getLayoutParams()).topMargin = nm.M(f) + (-this.u0);
             }
         } else if (this.O != null) {
@@ -492,7 +492,7 @@ public class dz0 extends Dialog implements zh0 {
                     CharSequence charSequence = this.O[i2];
                     int[] iArr = this.P;
                     xy0Var.a(charSequence, iArr != null ? iArr[i2] : 0, null, this.S);
-                    this.b.addView(xy0Var, nqh.d(-1, 48.0f, 51, 0.0f, i, 0.0f, 0.0f));
+                    this.b.addView(xy0Var, euh.d(-1, 48.0f, 51, 0.0f, i, 0.0f, 0.0f));
                     i += 48;
                     xy0Var.setTag(Integer.valueOf(i2));
                     xy0Var.setOnClickListener(new ki(this, b2));
@@ -532,9 +532,9 @@ public class dz0 extends Dialog implements zh0 {
         if ((yy0Var == null || yy0Var.b()) && !this.L) {
             byte b = 1;
             this.L = true;
-            vta vtaVar = this.Z0;
-            if (vtaVar != null) {
-                vtaVar.a(false);
+            pva pvaVar = this.Z0;
+            if (pvaVar != null) {
+                pvaVar.a(false);
             }
             DialogInterface.OnDismissListener onDismissListener = this.J0;
             if (onDismissListener != null) {
@@ -584,23 +584,23 @@ public class dz0 extends Dialog implements zh0 {
                 AnimatorSet animatorSet2 = this.B0;
                 if (z) {
                     animatorSet2.setDuration(200L);
-                    this.B0.setInterpolator(h63.f);
+                    this.B0.setInterpolator(i63.f);
                     j = 0;
                 } else {
                     j = 250;
                     animatorSet2.setDuration(250L);
-                    this.B0.setInterpolator(h63.g);
+                    this.B0.setInterpolator(i63.g);
                 }
                 this.B0.addListener(new wy0(this, b));
-                yv7.e().k(yv7.l1, 512);
+                ex7.e().k(ex7.l1, 512);
                 this.B0.start();
             }
-            n41 n41Var = n41.x;
-            if (n41Var != null && n41Var.m && n41Var.s) {
+            o41 o41Var = o41.x;
+            if (o41Var != null && o41Var.m && o41Var.s) {
                 if (j > 0) {
-                    n41Var.c((long) (j * 0.6f), gj7.g1().getBoolean("view_animations", true));
+                    o41Var.c((long) (j * 0.6f), mk7.g1().getBoolean("view_animations", true));
                 } else {
-                    n41Var.b();
+                    o41Var.b();
                 }
             }
             v0(false);
@@ -626,7 +626,7 @@ public class dz0 extends Dialog implements zh0 {
         } else {
             f = Utilities.l(1.0f - (this.b.getTranslationY() / ((nm.M(10.0f) + (L() + this.e)) + (this.s ? Math.max(0, Math.min(nm.n, J())) : 0))));
         }
-        return ro2.f(f, i, this.I0);
+        return so2.f(f, i, this.I0);
     }
 
     public boolean e0(View view) {
@@ -650,8 +650,9 @@ public class dz0 extends Dialog implements zh0 {
         return false;
     }
 
-    public u41 i() {
-        return new u41(this.H, this.K0);
+    @Override // zh0
+    public v41 i() {
+        return new v41(this.H, this.K0);
     }
 
     public void k0(float f) {
@@ -668,15 +669,15 @@ public class dz0 extends Dialog implements zh0 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public void m0() {
-        if (!(this instanceof tie) || this.X0) {
+        if (!(this instanceof rle) || this.X0) {
             return;
         }
         this.X0 = true;
         try {
             try {
-                ((tie) this).updateColors();
+                ((rle) this).updateColors();
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
         } finally {
             this.X0 = false;
@@ -707,9 +708,9 @@ public class dz0 extends Dialog implements zh0 {
 
     @Override // android.app.Dialog
     public void onBackPressed() {
-        vta vtaVar = this.Z0;
-        if (vtaVar != null && vtaVar.L) {
-            vtaVar.a(true);
+        pva pvaVar = this.Z0;
+        if (pvaVar != null && pvaVar.L) {
+            pvaVar.a(true);
         } else if (this.i1 == null) {
             super.onBackPressed();
         } else {
@@ -745,7 +746,7 @@ public class dz0 extends Dialog implements zh0 {
     }
 
     public final void q0(int i) {
-        p0(aje.u0(i, this.K0));
+        p0(yle.u0(i, this.K0));
         Drawable drawable = this.t0;
         PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(this.d1, PorterDuff.Mode.MULTIPLY);
         this.f1 = porterDuffColorFilter;
@@ -854,7 +855,7 @@ public class dz0 extends Dialog implements zh0 {
         }
         if (this.i1 != null) {
             LaunchActivity.N1.H(true, true, true);
-            nm.o3(uy0Var, nm.B(e(aje.u0(aje.U6, this.K0))) >= 0.721f);
+            nm.o3(uy0Var, nm.B(e(yle.u0(yle.U6, this.K0))) >= 0.721f);
         } else {
             nm.t3(this, this.g1, true, null);
             nm.n3(this, ((double) nm.B(this.g1)) > 0.721d);
@@ -866,9 +867,9 @@ public class dz0 extends Dialog implements zh0 {
             this.h0 = z;
             if (this.O0 > 0) {
                 if (z) {
-                    yv7.e().k(yv7.l1, Integer.valueOf(this.O0));
+                    ex7.e().k(ex7.l1, Integer.valueOf(this.O0));
                 } else {
-                    yv7.e().k(yv7.m1, Integer.valueOf(this.O0));
+                    ex7.e().k(ex7.m1, Integer.valueOf(this.O0));
                 }
             }
         }
@@ -882,7 +883,7 @@ public class dz0 extends Dialog implements zh0 {
 
     public final void w0(boolean z) {
         this.c0 = z;
-        int v0 = aje.v0(null, aje.m8, true);
+        int v0 = yle.v0(null, yle.m8, true);
         uy0 uy0Var = this.c;
         int systemUiVisibility = uy0Var.getSystemUiVisibility();
         uy0Var.setSystemUiVisibility((this.c0 && v0 == -1) ? systemUiVisibility | TLObject.FLAG_13 : systemUiVisibility & (-8193));
@@ -891,29 +892,29 @@ public class dz0 extends Dialog implements zh0 {
         }
     }
 
-    public final void x0(View view, g16 g16Var, boolean z) {
-        if (!(g16Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) || !view.isAttachedToWindow() || view.getWidth() <= 0 || !this.c.isAttachedToWindow()) {
-            g16Var.c0();
+    public final void x0(View view, h16 h16Var, boolean z) {
+        if (!(h16Var.H instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) || !view.isAttachedToWindow() || view.getWidth() <= 0 || !this.c.isAttachedToWindow()) {
+            h16Var.c0();
             return;
         }
-        vta N = N();
+        pva N = N();
         if (N.L) {
             return;
         }
-        yta ytaVar = this.b1;
-        if (ytaVar == null) {
-            ytaVar = new yta(N, this.a1, this.K0);
-            this.b1 = ytaVar;
+        sva svaVar = this.b1;
+        if (svaVar == null) {
+            svaVar = new sva(N, this.a1, this.K0);
+            this.b1 = svaVar;
         }
-        yta ytaVar2 = ytaVar;
-        if (!ytaVar.f) {
-            ytaVar.e = view;
+        sva svaVar2 = svaVar;
+        if (!svaVar.f) {
+            svaVar.e = view;
         }
-        if (!ytaVar2.f) {
-            ytaVar2.n = z;
+        if (!svaVar2.f) {
+            svaVar2.n = z;
         }
-        g16Var.p = new sy0(N, (byte) 0);
-        N.h(ytaVar2, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) g16Var.H);
+        h16Var.p = new sy0(N, (byte) 0);
+        N.h(svaVar2, null, (ActionBarPopupWindow$ActionBarPopupWindowLayout) h16Var.H);
     }
 
     public final void y0() {
@@ -922,7 +923,7 @@ public class dz0 extends Dialog implements zh0 {
         int u02;
         int i = this.e1;
         uy0 uy0Var = this.c;
-        if (i >= 0 && (drawable = this.t0) != null && this.f1 != null && drawable.getColorFilter() == this.f1 && (u02 = aje.u0(this.e1, this.K0)) != this.d1) {
+        if (i >= 0 && (drawable = this.t0) != null && this.f1 != null && drawable.getColorFilter() == this.f1 && (u02 = yle.u0(this.e1, this.K0)) != this.d1) {
             Drawable drawable2 = this.t0;
             PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(u02, PorterDuff.Mode.MULTIPLY);
             this.f1 = porterDuffColorFilter;
@@ -937,7 +938,7 @@ public class dz0 extends Dialog implements zh0 {
             }
         }
         int i2 = this.c1;
-        if (i2 < 0 || this.H0 >= 0 || this.g1 != this.I0 || (u0 = aje.u0(i2, this.K0)) == this.I0) {
+        if (i2 < 0 || this.H0 >= 0 || this.g1 != this.I0 || (u0 = yle.u0(i2, this.K0)) == this.I0) {
             return;
         }
         this.I0 = u0;
@@ -958,10 +959,10 @@ public class dz0 extends Dialog implements zh0 {
         return this.e0;
     }
 
-    public void X() {
+    public void Y() {
     }
 
-    public void Y() {
+    public void Z() {
     }
 
     public void c0() {
@@ -982,11 +983,11 @@ public class dz0 extends Dialog implements zh0 {
     public void S(Canvas canvas) {
     }
 
-    public g0g V(g0g g0gVar) {
-        return g0gVar;
+    public b4g W(b4g b4gVar) {
+        return b4gVar;
     }
 
-    public void W(Configuration configuration) {
+    public void X(Configuration configuration) {
     }
 
     @Override // zh0, uz0
@@ -1004,10 +1005,10 @@ public class dz0 extends Dialog implements zh0 {
     }
 
     public dz0(Context context, boolean z) {
-        this(1, (wie) null, context, z);
+        this(1, (ule) null, context, z);
     }
 
-    public dz0(wie wieVar, Context context, boolean z, boolean z2) {
-        this(z2 ? 2 : 1, wieVar, context, z);
+    public dz0(ule uleVar, Context context, boolean z, boolean z2) {
+        this(z2 ? 2 : 1, uleVar, context, z);
     }
 }

@@ -1,13 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class yci {
-    public final o7i a;
-    public final oei b;
+public final class yci extends pki {
+    private static final yci zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
 
-    public /* synthetic */ yci(ck9 ck9Var) {
-        this.a = (o7i) ck9Var.b;
-        this.b = (oei) ck9Var.c;
+    static {
+        yci yciVar = new yci();
+        zzb = yciVar;
+        pki.e(yci.class, yciVar);
+    }
+
+    @Override // pki
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new mmi(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002", new Object[]{"zzd", "zze", yji.s, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new yci();
+        }
+        if (i2 == 4) {
+            return new reh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -1,29 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class to4 extends ur {
-    public static final to4 e;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        int[] iArr = new int[yv7.K4];
-        int i = 0;
-        while (i < 144) {
-            iArr[i] = 8;
-            i++;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class to4 extends View {
+    public final /* synthetic */ byte a;
+    public final byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public to4(Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = i;
+                super(context);
+                break;
+            default:
+                this.b = i;
+                break;
         }
-        while (i < 256) {
-            iArr[i] = 9;
-            i++;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(this.b), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(this.b), TLObject.FLAG_30));
+                break;
         }
-        while (i < 280) {
-            iArr[i] = 7;
-            i++;
-        }
-        while (i < 288) {
-            iArr[i] = 8;
-            i++;
-        }
-        e = new to4(iArr);
     }
 }

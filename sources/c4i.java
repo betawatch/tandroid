@@ -1,14 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.Date;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class c4i {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                i1g.h(emb.j(i2, "at index "));
-                return;
-            }
-        }
+    public static cc7 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String a = t1i.a(jSONObject.getString("id"));
+        long j = jSONObject.getLong("created");
+        jSONObject.getBoolean("livemode");
+        String str2 = "card".equals(t1i.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
+        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
+        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
+        qe1 qe1Var = new qe1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, t1i.a(jSONObject2.optString("name")), t1i.a(jSONObject2.optString("address_line1")), t1i.a(jSONObject2.optString("address_line2")), t1i.a(jSONObject2.optString("address_city")), t1i.a(jSONObject2.optString("address_state")), t1i.a(jSONObject2.optString("address_zip")), t1i.a(jSONObject2.optString("address_country")), v1i.a(t1i.a(jSONObject2.optString("brand"))), t1i.a(jSONObject2.optString("last4")), t1i.a(jSONObject2.optString("fingerprint")), v1i.b(t1i.a(jSONObject2.optString("funding"))), t1i.a(jSONObject2.optString("country")), t1i.a(jSONObject2.optString("currency")));
+        new Date(j * 1000);
+        return new cc7(a, valueOf, qe1Var, str2);
     }
 }

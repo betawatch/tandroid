@@ -1,89 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class qa3 {
+    public static final a23 b = new a23();
+    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
+    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
+    public static final kp2 e = new kp2((byte) 19);
+    public final ql9 a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class qa3 extends FrameLayout {
-    public final ImageView a;
-    public final TextView b;
-    public final ImageView c;
-    public final TextView d;
-    public boolean e;
-
-    public qa3(ab3 ab3Var, Context context) {
-        super(context);
-        cke.h(aje.X5, null, this);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, nqh.d(28, 28.0f, (ki6.a0 ? 5 : 3) | 16, 18.0f, 0.0f, 18.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        linearLayout.setWeightSum(2.0f);
-        addView(linearLayout, nqh.i(-1.0f, -2.0f, (ki6.a0 ? 5 : 3) | 16, 64.0f, 0.0f, 20.0f, 0.0f));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(0);
-        if (ki6.a0) {
-            linearLayout2.setGravity(5);
-        }
-        linearLayout2.setWeightSum(2.0f);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTextSize(1, 16.0f);
-        int i = aje.A6;
-        cke.X(textView, i, null);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setSingleLine();
-        textView.setLines(1);
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        imageView2.setImageResource(R.drawable.arrow_more);
-        cke.s(imageView2, i, null, PorterDuff.Mode.MULTIPLY);
-        imageView2.setTranslationY(nm.M(1.0f));
-        imageView2.setVisibility(8);
-        if (ki6.a0) {
-            linearLayout2.addView(imageView2, nqh.t(16, 16, 21, 3, 0, 0, 0));
-            linearLayout2.addView(textView, nqh.r(-2, -2, 21));
-        } else {
-            linearLayout2.addView(textView, nqh.r(-2, -2, 16));
-            linearLayout2.addView(imageView2, nqh.t(16, 16, 16, 3, 0, 0, 0));
-        }
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 16.0f);
-        cke.X(textView2, aje.i6, null);
-        textView2.setGravity(ki6.a0 ? 3 : 5);
-        if (ki6.a0) {
-            linearLayout.addView(textView2, nqh.r(-2, -2, 19));
-            linearLayout.addView(linearLayout2, nqh.p(0, -2, 2.0f, 21));
-        } else {
-            linearLayout.addView(linearLayout2, nqh.p(0, -2, 2.0f, 16));
-            linearLayout.addView(textView2, nqh.r(-2, -2, 21));
-        }
+    public qa3(ql9 ql9Var) {
+        this.a = ql9Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.e) {
-            canvas.drawLine(ki6.a0 ? 0.0f : nm.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (ki6.a0 ? nm.M(64.0f) : 0), getMeasuredHeight() - 1, aje.h0);
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length < 0 || length > 1) {
+            ej6.j("Invalid input received");
+            return null;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(48.0f), TLObject.FLAG_30));
+        StringBuilder sb = new StringBuilder(str2.length() + str.length());
+        for (int i = 0; i < str.length(); i++) {
+            sb.append(str.charAt(i));
+            if (str2.length() > i) {
+                sb.append(str2.charAt(i));
+            }
+        }
+        return sb.toString();
     }
 }

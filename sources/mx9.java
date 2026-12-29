@@ -1,15 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public enum mx9 {
-    b(480),
-    c(360);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class mx9 {
+    public final long a;
+    public long b = 0;
+    public final boolean c;
+    public final f4d d;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    mx9(int i) {
-        this.a = i;
+    public mx9(long j, boolean z, f4d f4dVar) {
+        this.a = j;
+        this.c = z;
+        this.d = f4dVar;
     }
 }

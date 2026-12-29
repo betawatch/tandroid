@@ -1,34 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ase extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dse b;
-
-    public /* synthetic */ ase(dse dseVar, byte b) {
-        this.a = b;
-        this.b = dseVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ase extends bse {
+    @Override // bse
+    /* renamed from: B */
+    public final bse s() {
+        super.s();
+        this.m = new f00();
+        return this;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        dse dseVar = this.b;
-        switch (b) {
-            case 0:
-                dseVar.w = 0;
-                dseVar.n.setVisibility(8);
-                break;
-            case 1:
-                dseVar.w = 0;
-                break;
-            default:
-                dseVar.J.setVisibility(8);
-                break;
+    @Override // bse, k16
+    public final /* bridge */ /* synthetic */ k16 s() {
+        s();
+        return this;
+    }
+
+    @Override // k16
+    public final String toString() {
+        f00 f00Var = this.m;
+        if (f00Var == null || f00Var.a <= 0) {
+            return "<" + z() + ">";
         }
+        return "<" + z() + " " + this.m.toString() + ">";
     }
 }

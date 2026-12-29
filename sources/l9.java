@@ -12,12 +12,12 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class l9 extends FrameLayout {
     public final uo a;
     public final Paint b;
-    public final wz2 c;
+    public final yz2 c;
     public final Drawable d;
     public final int e;
     public int f;
@@ -26,7 +26,7 @@ public final class l9 extends FrameLayout {
         super(activity);
         Paint paint = new Paint(1);
         this.b = paint;
-        this.c = new wz2(new l0(this, (byte) 4));
+        this.c = new yz2(new l0(this, (byte) 4));
         this.e = i;
         this.d = activity.getResources().getDrawable(R.drawable.filled_gift_sell_24).mutate();
         uo uoVar = new uo(false, false, false);
@@ -52,7 +52,7 @@ public final class l9 extends FrameLayout {
     public final void b(long j) {
         uo uoVar = this.a;
         if (j == 0) {
-            uoVar.t(ki6.M0(2131750216, null), true, true);
+            uoVar.t(fj6.M0(2131750216, null), true, true);
         } else {
             int i = (int) j;
             uoVar.t(j > 3600 ? nm.h0(i, false, false) : nm.i0(i, false), isAttachedToWindow(), true);

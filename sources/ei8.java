@@ -1,233 +1,773 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.PointF;
 import android.graphics.Rect;
-import android.os.Build;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ei8 extends n74 {
-    public final uua A0;
-    public final int B0;
-    public boolean C0;
-    public final sn D0;
-    public final sx5 E0;
-    public final Bitmap F0;
-    public boolean G0;
-    public boolean H0;
-    public final Rect I0;
-    public final Rect J0;
-    public final Paint K0;
-    private Path L0;
-    public nu6 M0;
-    public final TLObject v0;
-    public final String w0;
-    public final int x0;
-    public boolean y0;
-    public final sn z0;
+public final class ei8 extends FrameLayout implements sd5 {
+    public static final Rect o0 = new Rect();
+    public boolean H;
+    public int I;
+    public int J;
+    public boolean K;
+    public boolean L;
+    public final boolean M;
+    public bw6 N;
+    public fw6 O;
+    public final Paint P;
+    public AnimatorSet Q;
+    public final ule R;
+    public kza S;
+    public jza T;
+    public boolean U;
+    public boolean V;
+    public long W;
+    public final ai8 a;
+    public boolean a0;
+    public final tx5 b;
+    private Path b0;
+    public final FrameLayout c;
+    public Bitmap c0;
+    public final ki2 d;
+    public Float d0;
+    public final ImageView e;
+    public float e0;
+    public final TextView f;
+    public float f0;
+    public float g0;
+    public final bi8 h;
+    public final z9 h0;
+    public float i0;
+    public ci8 j0;
+    public SpannableString k0;
+    public SpannableString l0;
+    public int m0;
+    public AnimatorSet n;
+    public boolean n0;
+    public boolean r;
+    public boolean s;
+    public final zh8 w;
+    public boolean x;
+    public di8 y;
 
-    public ei8(Context context, PointF pointF, uua uuaVar, String str, int i) {
-        super(context, pointF);
-        this.x0 = -1;
-        this.y0 = false;
-        this.C0 = false;
-        new Paint(3);
-        this.I0 = new Rect();
-        this.J0 = new Rect();
-        this.K0 = new Paint(3);
-        setRotation(0.0f);
-        setScale(1.0f);
-        this.w0 = str;
-        this.A0 = uuaVar;
-        sx5 sx5Var = new sx5(this, context);
-        this.E0 = sx5Var;
-        addView(sx5Var, nqh.c(-1.0f, -1));
-        h63 h63Var = h63.h;
-        this.z0 = new sn(sx5Var, 0L, 500L, h63Var);
-        this.D0 = new sn(sx5Var, 0L, 350L, h63Var);
-        this.B0 = i;
-        Bitmap q = kgb.q(new kd3(str, (byte) 5), 1920, 1920, 0, false);
-        this.F0 = q;
-        if (q != null) {
-            s(q);
+    public ei8(Context context, ule uleVar) {
+        super(context);
+        this.w = new zh8(this, (byte) 0);
+        this.M = true;
+        this.P = new Paint();
+        this.b0 = new Path();
+        this.e0 = 1.0f;
+        this.f0 = 1.0f;
+        this.g0 = 1.0f;
+        this.h0 = new z9(this);
+        this.i0 = 1.0f;
+        this.m0 = -1;
+        this.R = uleVar;
+        setWillNotDraw(false);
+        tx5 tx5Var = new tx5((byte) 11, context, this);
+        this.b = tx5Var;
+        addView(tx5Var, euh.c(80.0f, 80));
+        ai8 ai8Var = new ai8(this, context);
+        this.a = ai8Var;
+        ai8Var.setBlurAllowed(true);
+        tx5Var.addView(ai8Var, euh.c(-1.0f, -1));
+        bi8 bi8Var = new bi8(context, (byte) 0);
+        bi8Var.b = new RectF();
+        this.h = bi8Var;
+        bi8Var.setWillNotDraw(false);
+        bi8Var.setPadding(nm.M(5.0f), 0, nm.M(5.0f), 0);
+        tx5Var.addView(bi8Var, euh.d(-2, 17.0f, 83, 4.0f, 0.0f, 0.0f, 4.0f));
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.play_mini_video);
+        bi8Var.addView(imageView, euh.e(-2, -2, 19));
+        TextView textView = new TextView(context);
+        this.f = textView;
+        textView.setTextColor(-1);
+        textView.setTypeface(nm.o());
+        textView.setTextSize(1, 12.0f);
+        textView.setImportantForAccessibility(2);
+        bi8Var.addView(textView, euh.d(-2, -2.0f, 19, 13.0f, -0.7f, 0.0f, 0.0f));
+        ki2 ki2Var = new ki2(24, uleVar, context);
+        this.d = ki2Var;
+        ki2Var.setDrawBackgroundAsArc(7);
+        ki2Var.b(yle.Q9, yle.R9, yle.P9);
+        addView(ki2Var, euh.d(26, 26.0f, 51, 52.0f, 4.0f, 0.0f, 0.0f));
+        ki2Var.setVisibility(0);
+        setFocusable(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.c = frameLayout;
+        addView(frameLayout, euh.d(42, 42.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
+        this.I = nm.M(80.0f);
+    }
+
+    private void setSquareLayout(int i) {
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
+        layoutParams.height = i;
+        layoutParams.width = i;
+        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.c.getLayoutParams();
+        layoutParams2.gravity = 53;
+        layoutParams2.leftMargin = 0;
+        ki2 ki2Var = this.d;
+        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) ki2Var.getLayoutParams();
+        layoutParams3.gravity = 53;
+        layoutParams3.leftMargin = 0;
+        int M = nm.M(5.0f);
+        layoutParams3.topMargin = M;
+        layoutParams3.rightMargin = M;
+        ki2Var.setDrawBackgroundAsArc(6);
+        this.H = true;
+        requestLayout();
+    }
+
+    @Override // sd5
+    public final void a(float f, float f2) {
+        if (f > 0.0f) {
+            if (this.e0 == f && this.f0 == f2) {
+                return;
+            }
+            this.e0 = f;
+            this.f0 = f2;
+            b();
+            ai8 ai8Var = this.a;
+            if (ai8Var.getImageReceiver().B()) {
+                return;
+            }
+            ai8Var.invalidate();
         }
-        k();
     }
 
-    private String getImageFilter() {
-        Point point = nm.q;
-        int round = Math.round((Math.min(point.x, point.y) * 0.8f) / nm.p);
-        return rh4.o(round, round, "_");
+    public final void b() {
+        float f = 1.0f / this.e0;
+        int width = getWidth();
+        ki2 ki2Var = this.d;
+        float right = width - ki2Var.getRight();
+        float top = ki2Var.getTop();
+        ki2Var.setPivotX(ki2Var.getWidth());
+        ki2Var.setPivotY(0.0f);
+        ki2Var.setScaleX(this.f0 * this.g0 * f);
+        ki2Var.setScaleY(this.f0 * this.g0 * f);
+        ki2Var.setTranslationX(right - (right * f));
+        ki2Var.setTranslationY((top * f) - top);
+        bi8 bi8Var = this.h;
+        float left = bi8Var.getLeft();
+        float height = this.b.getHeight() - bi8Var.getBottom();
+        bi8Var.setPivotX(0.0f);
+        bi8Var.setPivotY(bi8Var.getHeight());
+        bi8Var.setScaleX(f);
+        bi8Var.setScaleY(f);
+        bi8Var.setTranslationX((left * f) - left);
+        bi8Var.setTranslationY(height - (f * height));
     }
 
-    @Override // n74
-    public final m74 a() {
-        return new di8(this, getContext());
-    }
-
-    public int getAnchor() {
-        return this.x0;
-    }
-
-    public uua getBaseSize() {
-        return this.A0;
-    }
-
-    public int getContentHeight() {
-        Bitmap bitmap = this.F0;
-        if (bitmap == null) {
-            return 1;
+    public final void c() {
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
         }
-        return bitmap.getHeight();
     }
 
-    public int getContentWidth() {
-        Bitmap bitmap = this.F0;
-        if (bitmap == null) {
-            return 1;
+    @Override // android.view.View
+    public final void clearAnimation() {
+        super.clearAnimation();
+        AnimatorSet animatorSet = this.Q;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.Q = null;
+            ki2 ki2Var = this.d;
+            float f = ki2Var.a.q ? 0.787f : 1.0f;
+            tx5 tx5Var = this.b;
+            tx5Var.setScaleX(f);
+            tx5Var.setScaleY(ki2Var.a.q ? 0.787f : 1.0f);
+            c();
         }
-        return bitmap.getWidth();
     }
 
-    public int getOrientation() {
-        return this.B0;
+    public final boolean d() {
+        return this.d.a.q;
     }
 
-    public Bitmap getSegmentedOutBitmap() {
-        return null;
-    }
-
-    @Override // n74
-    public ie9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new ie9();
+    public final void e(int i, boolean z, boolean z2) {
+        this.d.a.f(i, z, z2);
+        boolean z3 = false;
+        if (this.H) {
+            AnimatorSet animatorSet = this.Q;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+                this.Q = null;
+            }
+            tx5 tx5Var = this.b;
+            if (z2) {
+                this.Q = new AnimatorSet();
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(tx5Var, (Property<tx5, Float>) View.SCALE_X, z ? 0.787f : 1.0f);
+                ofFloat.addUpdateListener(new na6(this, (byte) 16));
+                this.Q.playTogether(ofFloat, ObjectAnimator.ofFloat(tx5Var, (Property<tx5, Float>) View.SCALE_Y, z ? 0.787f : 1.0f));
+                this.Q.setDuration(200L);
+                this.Q.addListener(new wl4(this, z, (byte) 19));
+                this.Q.start();
+            } else {
+                tx5Var.setScaleX(z ? 0.787f : 1.0f);
+                tx5Var.setScaleY(z ? 0.787f : 1.0f);
+                c();
+            }
         }
-        float scaleX = viewGroup.getScaleX();
-        float M = (nm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (nm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float M3 = (nm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        getMeasuredHeight();
-        getScale();
-        nm.M(64.0f);
-        float u = g59.u(M, 2.0f, getPositionX(), scaleX);
-        return new ie9(u, g59.u(M2, 2.0f, getPositionY(), scaleX), ((M3 * scaleX) + u) - u, M2 * scaleX);
+        bw6 bw6Var = this.N;
+        if (bw6Var != null && bw6Var.c() && d()) {
+            z3 = true;
+        }
+        setHighQuality(z3);
     }
 
-    @Override // n74
-    public final void k() {
-        uua uuaVar = this.A0;
-        float f = uuaVar.a / 2.0f;
-        float f2 = uuaVar.b / 2.0f;
-        nu6 nu6Var = this.M0;
-        if (nu6Var != null) {
-            f *= nu6Var.e;
-            f2 *= nu6Var.f;
+    public final void f() {
+        if (this.K) {
+            return;
         }
-        setX(getPositionX() - f);
-        setY(getPositionY() - f2);
-        m();
+        this.J = 0;
+        this.K = true;
+        setSquareLayout(-1);
+    }
+
+    public final void g(boolean z, Float f) {
+        if (this.U != z) {
+            boolean isLaidOut = isLaidOut();
+            Bitmap bitmap = this.c0;
+            ai8 ai8Var = this.a;
+            if (isLaidOut) {
+                this.c0 = nm.M3(ai8Var);
+                if (bitmap != null) {
+                    bitmap.recycle();
+                }
+                this.i0 = 0.0f;
+            } else {
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    this.c0 = null;
+                }
+                this.i0 = 1.0f;
+            }
+            this.U = z;
+            this.d0 = f;
+            ai8Var.setHasBlur(z);
+            ai8Var.invalidate();
+            if (z) {
+                l(z);
+            }
+        }
+    }
+
+    public ki2 getCheckBox() {
+        return this.d;
+    }
+
+    public FrameLayout getCheckFrame() {
+        return this.c;
+    }
+
+    public int getGridSquareColor() {
+        if (!this.H || getVisibility() != 0 || getAlpha() != 1.0f || getScaleX() != 1.0f || getScaleY() != 1.0f || getClipToOutline()) {
+            return 0;
+        }
+        tx5 tx5Var = this.b;
+        if (tx5Var.getScaleX() == 1.0f && tx5Var.getScaleY() == 1.0f) {
+            return 0;
+        }
+        return so2.l(yle.u0(yle.R9, this.R), this.m0);
+    }
+
+    public cg0 getImageView() {
+        return this.a;
+    }
+
+    public bw6 getPhotoEntry() {
+        return this.N;
+    }
+
+    public Drawable getPlaceholder() {
+        return this.h0;
+    }
+
+    public float getScale() {
+        return this.b.getScaleX();
+    }
+
+    public View getVideoInfoContainer() {
+        return this.h;
+    }
+
+    public final void h(bw6 bw6Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        ci8 ci8Var;
+        ArrayList arrayList;
+        boolean z5 = false;
+        this.x = false;
+        bw6 bw6Var2 = this.N;
+        zh8 zh8Var = this.w;
+        if (bw6Var2 != null && bw6Var2 != bw6Var) {
+            ArrayList arrayList2 = bw6Var2.a0;
+            if (arrayList2 != null) {
+                arrayList2.remove(zh8Var);
+            }
+            if (bw6Var2.Z != null && ((arrayList = bw6Var2.a0) == null || arrayList.isEmpty())) {
+                bw6.b0.cancelRunnable(bw6Var2.Z);
+                bw6Var2.Z = null;
+                bw6Var2.X = false;
+            }
+        }
+        this.N = bw6Var;
+        this.r = z3;
+        this.s = z4;
+        if (z4 && ((ci8Var = this.j0) == null || !((h72) ((md1) ci8Var).b).w)) {
+            bw6Var.j(zh8Var, false);
+        }
+        bw6 bw6Var3 = this.N;
+        boolean z6 = bw6Var3.b;
+        ImageView imageView = this.e;
+        TextView textView = this.f;
+        bi8 bi8Var = this.h;
+        ai8 ai8Var = this.a;
+        if (z6 && !bw6Var3.d()) {
+            ai8Var.r();
+            bi8Var.setVisibility(0);
+            imageView.setVisibility(0);
+            ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = nm.M(13.0f);
+            textView.setText(nm.h0(this.N.E, false, false));
+        } else if (this.N.c() && d()) {
+            bi8Var.setVisibility(0);
+            imageView.setVisibility(8);
+            ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = nm.M(0.0f);
+            textView.setText(fj6.M0(2131744888, null));
+        } else {
+            imageView.setVisibility(8);
+            bi8Var.setVisibility(4);
+        }
+        bw6 bw6Var4 = this.N;
+        String str = bw6Var4.g;
+        z9 z9Var = this.h0;
+        if (str != null) {
+            ai8Var.p(str, null, z9Var);
+        } else {
+            String str2 = bw6Var4.c;
+            if (str2 != null) {
+                ai8Var.p(str2, null, z9Var);
+            } else if (bw6Var4.I == null) {
+                ai8Var.setImageDrawable(z9Var);
+            } else if (!bw6Var4.b || bw6Var4.d()) {
+                bw6 bw6Var5 = this.N;
+                ai8Var.s(bw6Var5.J, bw6Var5.K, true);
+                ai8Var.p("thumb://" + this.N.C + ":" + this.N.I, null, z9Var);
+            } else {
+                ai8Var.p("vthumb://" + this.N.C + ":" + this.N.I, null, z9Var);
+            }
+        }
+        boolean z7 = z2 && PhotoViewer.S0(this.N.I);
+        ai8Var.getImageReceiver().t0(!z7, true);
+        this.d.setAlpha(z7 ? 0.0f : 1.0f);
+        bi8Var.setAlpha(z7 ? 0.0f : 1.0f);
+        requestLayout();
+        setHasSpoiler(bw6Var.M);
+        if (bw6Var.c() && d()) {
+            z5 = true;
+        }
+        setHighQuality(z5);
+        j(bw6Var.N, z);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x00c8  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x00d2  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00ca  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void i(fw6 fw6Var) {
+        ai8 ai8Var;
+        this.x = false;
+        this.O = fw6Var;
+        this.r = false;
+        Drawable drawable = this.M ? this.h0 : getResources().getDrawable(R.drawable.nophotos);
+        TLRPC.PhotoSize photoSize = fw6Var.M;
+        ai8 ai8Var2 = this.a;
+        if (photoSize != null) {
+            ai8Var2.m(au5.i(photoSize, fw6Var.K), null, drawable, fw6Var);
+        } else {
+            TLRPC.PhotoSize photoSize2 = fw6Var.L;
+            if (photoSize2 != null) {
+                ai8Var2.m(au5.i(photoSize2, fw6Var.K), "80_80", drawable, fw6Var);
+            } else {
+                String str = fw6Var.c;
+                if (str != null) {
+                    ai8Var2.p(str, null, drawable);
+                } else {
+                    if (TextUtils.isEmpty(fw6Var.D)) {
+                        TLRPC.Document document = fw6Var.J;
+                        if (document != null) {
+                            dc7.N0(document);
+                            TLRPC.VideoSize N0 = dc7.N0(fw6Var.J);
+                            TLRPC.Document document2 = fw6Var.J;
+                            if (N0 != null) {
+                                ai8Var2.h(1, -1L, au5.d(N0, fw6Var.J), au5.c(pg4.y(document2.thumbs, 90, false, null, false), fw6Var.J), fw6Var, null, "52_52", null);
+                                ai8Var = ai8Var2;
+                            } else {
+                                ai8Var = ai8Var2;
+                                ai8Var.m(au5.c(pg4.y(document2.thumbs, ex7.q5, false, null, false), fw6Var.J), null, drawable, fw6Var);
+                            }
+                        } else {
+                            ai8Var = ai8Var2;
+                            ai8Var.setImageDrawable(drawable);
+                        }
+                        boolean S0 = PhotoViewer.S0(fw6Var.g());
+                        ai8Var.getImageReceiver().t0(!S0, true);
+                        this.d.setAlpha(!S0 ? 0.0f : 1.0f);
+                        this.h.setAlpha(S0 ? 0.0f : 1.0f);
+                        requestLayout();
+                        setHasSpoiler(false);
+                        setHighQuality(false);
+                        j(0L, false);
+                    }
+                    au5 g = au5.g(fw6Var.D);
+                    if (fw6Var.H && fw6Var.D.endsWith("mp4")) {
+                        g.p = (byte) 2;
+                    }
+                    ai8Var2.m(g, null, drawable, fw6Var);
+                }
+            }
+        }
+        ai8Var = ai8Var2;
+        boolean S02 = PhotoViewer.S0(fw6Var.g());
+        ai8Var.getImageReceiver().t0(!S02, true);
+        this.d.setAlpha(!S02 ? 0.0f : 1.0f);
+        this.h.setAlpha(S02 ? 0.0f : 1.0f);
+        requestLayout();
+        setHasSpoiler(false);
+        setHighQuality(false);
+        j(0L, false);
+    }
+
+    public final void j(long j, boolean z) {
+        SpannableStringBuilder spannableStringBuilder;
+        if (z == this.a0 && j == this.W) {
+            return;
+        }
+        this.W = j;
+        this.a0 = z;
+        if (j > 0) {
+            spannableStringBuilder = new SpannableStringBuilder();
+            if (this.k0 == null) {
+                this.k0 = new SpannableString("⭐");
+                to2 to2Var = new to2(R.drawable.star_small_inner, 0);
+                to2Var.L = 0.7f;
+                to2Var.M = 0.7f;
+                SpannableString spannableString = this.k0;
+                spannableString.setSpan(to2Var, 0, spannableString.length(), 33);
+            }
+            spannableStringBuilder.append((CharSequence) this.k0);
+            spannableStringBuilder.append((CharSequence) "\u2009");
+            if (z) {
+                if (this.l0 == null) {
+                    this.l0 = new SpannableString("l");
+                    to2 to2Var2 = new to2(R.drawable.msg_mini_lock2, 0);
+                    SpannableString spannableString2 = this.l0;
+                    spannableString2.setSpan(to2Var2, 0, spannableString2.length(), 33);
+                }
+                spannableStringBuilder.append((CharSequence) this.l0);
+            } else {
+                spannableStringBuilder.append((CharSequence) Long.toString(j));
+            }
+        } else {
+            spannableStringBuilder = null;
+        }
+        ai8 ai8Var = this.a;
+        ai8Var.setBlurredText(spannableStringBuilder);
+        ai8Var.invalidate();
+        this.b.invalidate();
+    }
+
+    public final void k(boolean z) {
+        ki2 ki2Var = this.d;
+        float alpha = ki2Var.getAlpha();
+        if (z) {
+            if (alpha == 1.0f) {
+                return;
+            }
+        } else if (alpha == 0.0f) {
+            return;
+        }
+        AnimatorSet animatorSet = this.n;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.n = null;
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.n = animatorSet2;
+        animatorSet2.setInterpolator(new DecelerateInterpolator());
+        this.n.setDuration(180L);
+        AnimatorSet animatorSet3 = this.n;
+        float[] fArr = {z ? 1.0f : 0.0f};
+        bi8 bi8Var = this.h;
+        Property property = View.ALPHA;
+        animatorSet3.playTogether(ObjectAnimator.ofFloat(bi8Var, (Property<bi8, Float>) property, fArr), ObjectAnimator.ofFloat(ki2Var, (Property<ki2, Float>) property, z ? 1.0f : 0.0f));
+        this.n.addListener(new my7(this, (byte) 11));
+        this.n.start();
+    }
+
+    public final void l(boolean z) {
+        ai8 ai8Var;
+        tx5 tx5Var = this.b;
+        if (tx5Var == null || (ai8Var = this.a) == null || ai8Var.getMeasuredHeight() <= 0 || ai8Var.getMeasuredWidth() <= 0) {
+            return;
+        }
+        jza jzaVar = this.T;
+        if (z) {
+            if (jzaVar == null) {
+                this.T = jza.e(tx5Var);
+            }
+        } else if (jzaVar != null) {
+            jzaVar.b(this);
+            this.T = null;
+        }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
+        jza jzaVar = this.T;
+        if (jzaVar != null) {
+            if (jzaVar.i) {
+                this.T = jza.e(this);
+            } else {
+                jzaVar.a(this);
+            }
+        }
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
+        jza jzaVar = this.T;
+        if (jzaVar != null) {
+            jzaVar.b(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        bw6 bw6Var;
+        fw6 fw6Var;
+        if (this.n0) {
+            return;
+        }
+        if (this.d.a.q || this.b.getScaleX() != 1.0f || (((bw6Var = this.N) != null && PhotoViewer.S0(bw6Var.I)) || ((fw6Var = this.O) != null && PhotoViewer.S0(fw6Var.g())))) {
+            int l = so2.l(yle.u0(yle.R9, this.R), this.m0);
+            Paint paint = this.P;
+            paint.setColor(l);
+            ai8 ai8Var = this.a;
+            canvas.drawRect(0.0f, 0.0f, ai8Var.getMeasuredWidth(), ai8Var.getMeasuredHeight(), paint);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        StringBuilder sb = new StringBuilder();
+        bw6 bw6Var = this.N;
+        if (bw6Var != null && bw6Var.h() && this.N.d()) {
+            sb.append(fj6.M0(2131753915, null));
+        } else {
+            bw6 bw6Var2 = this.N;
+            if (bw6Var2 == null || !bw6Var2.b) {
+                sb.append(fj6.M0(2131753901, null));
+            } else {
+                sb.append(fj6.M0(2131753886, null) + ", " + fj6.z(this.N.E));
+            }
+        }
+        if (this.N != null) {
+            sb.append(". ");
+            sb.append(fj6.D0().y0().format(this.N.D * 1000));
+        }
+        accessibilityNodeInfo.setText(sb);
+        if (this.d.a.q) {
+            accessibilityNodeInfo.setSelected(true);
+        }
+        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_open_photo, fj6.M0(2131747349, null)));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        b();
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        uua uuaVar = this.A0;
-        float f = uuaVar.a;
-        float f2 = uuaVar.b;
-        nu6 nu6Var = this.M0;
-        if (nu6Var != null) {
-            f *= nu6Var.e;
-            f2 *= nu6Var.f;
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) f, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) f2, TLObject.FLAG_30));
-    }
-
-    public final String q(int i) {
-        TLObject tLObject = this.v0;
-        if (tLObject instanceof TLRPC.Photo) {
-            TLRPC.PhotoSize y = og4.y(((TLRPC.Photo) tLObject).sizes, 1000, false, null, false);
-            try {
-                og4.I(i);
-                return og4.M(y, null, true, true).getAbsolutePath();
-            } catch (Exception unused) {
+        if (this.H) {
+            if (this.K) {
+                this.I = View.MeasureSpec.getSize(i);
+            }
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.I, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.I + this.J, TLObject.FLAG_30));
+        } else {
+            if (this.L) {
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M((this.r ? 0 : 6) + 80), TLObject.FLAG_30));
+            } else {
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(nm.M((this.r ? 0 : 6) + 80), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(80.0f), TLObject.FLAG_30));
             }
         }
-        return this.w0;
     }
 
-    public final void r(boolean z) {
-        boolean z2 = !this.y0;
-        this.y0 = z2;
-        if (!z) {
-            this.z0.g(z2, true);
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0078 A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0073  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        FrameLayout frameLayout = this.c;
+        Rect rect = o0;
+        frameLayout.getHitRect(rect);
+        boolean z = true;
+        if (motionEvent.getAction() == 0) {
+            if (rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                this.x = true;
+                invalidate();
+                return z ? super.onTouchEvent(motionEvent) : z;
+            }
+        } else if (this.x) {
+            if (motionEvent.getAction() == 1) {
+                getParent().requestDisallowInterceptTouchEvent(true);
+                this.x = false;
+                playSoundEffect(0);
+                sendAccessibilityEvent(1);
+                this.y.h(this);
+                invalidate();
+            } else if (motionEvent.getAction() == 3) {
+                this.x = false;
+                invalidate();
+            } else if (motionEvent.getAction() == 2 && !rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                this.x = false;
+                invalidate();
+            }
         }
-        sx5 sx5Var = this.E0;
-        if (sx5Var != null) {
-            sx5Var.invalidate();
+        z = false;
+        if (z) {
         }
     }
 
-    public final void s(Bitmap bitmap) {
-        if (this.H0 || this.G0 || bitmap == null || Build.VERSION.SDK_INT < 24) {
-            return;
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        if (i == R.id.acc_action_open_photo) {
+            View view = (View) getParent();
+            view.dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), 0, getLeft(), (getHeight() + getTop()) - 1, 0));
+            view.dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), 1, getLeft(), (getHeight() + getTop()) - 1, 0));
         }
-        l20 l20Var = new l20();
-        l20Var.a = true;
-        ppg a = azh.a(new jmb(l20Var));
-        this.G0 = true;
-        a.d(zw5.a(this.B0, bitmap)).addOnSuccessListener(new e58(this, (byte) 9)).addOnFailureListener(new ed8((Object) this, (Object) bitmap, (byte) 6));
+        return super.performAccessibilityAction(i, bundle);
     }
 
-    public final void t(boolean z) {
-        boolean z2 = !this.C0;
-        this.C0 = z2;
-        if (!z) {
-            this.D0.g(z2, true);
-        }
-        sx5 sx5Var = this.E0;
-        if (sx5Var != null) {
-            sx5Var.invalidate();
+    public void setDelegate(di8 di8Var) {
+        this.y = di8Var;
+    }
+
+    public void setFastScrollDelegate(ci8 ci8Var) {
+        this.j0 = ci8Var;
+    }
+
+    public void setHasSpoiler(boolean z) {
+        g(z, null);
+    }
+
+    public void setHighQuality(boolean z) {
+        boolean z2 = z && d();
+        if (this.V != z2) {
+            this.V = z2;
+            bw6 bw6Var = this.N;
+            if (bw6Var != null) {
+                boolean z3 = bw6Var.b;
+                ImageView imageView = this.e;
+                bi8 bi8Var = this.h;
+                TextView textView = this.f;
+                if (z3 && !bw6Var.d()) {
+                    this.a.r();
+                    bi8Var.setVisibility(0);
+                    imageView.setVisibility(0);
+                    ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = nm.M(13.0f);
+                    textView.setText(nm.h0(this.N.E, false, false));
+                    return;
+                }
+                if (!this.N.c()) {
+                    imageView.setVisibility(8);
+                    bi8Var.setVisibility(4);
+                } else {
+                    bi8Var.setVisibility(0);
+                    imageView.setVisibility(8);
+                    ((FrameLayout.LayoutParams) textView.getLayoutParams()).leftMargin = nm.M(0.0f);
+                    textView.setText(fj6.M0(2131744888, null));
+                }
+            }
         }
     }
 
-    public ei8(Context context, PointF pointF, uua uuaVar, TLObject tLObject) {
-        super(context, pointF);
-        this.x0 = -1;
-        this.y0 = false;
-        this.C0 = false;
-        new Paint(3);
-        this.I0 = new Rect();
-        this.J0 = new Rect();
-        this.K0 = new Paint(3);
-        setRotation(0.0f);
-        setScale(1.0f);
-        this.v0 = tLObject;
-        this.A0 = uuaVar;
-        sx5 sx5Var = new sx5(this, context);
-        this.E0 = sx5Var;
-        addView(sx5Var, nqh.c(-1.0f, -1));
-        h63 h63Var = h63.h;
-        this.z0 = new sn(sx5Var, 0L, 500L, h63Var);
-        this.D0 = new sn(sx5Var, 0L, 350L, h63Var);
-        k();
+    public void setIsVertical(boolean z) {
+        this.L = z;
+    }
+
+    public void setItemSize(int i) {
+        this.I = i;
+        this.J = nm.M(2.0f);
+        this.K = false;
+        setSquareLayout(this.I);
+    }
+
+    public void setMarkPulse(float f) {
+        if (this.g0 != f) {
+            this.g0 = f;
+            b();
+        }
+    }
+
+    public void setNum(int i) {
+        this.d.setNum(i);
+    }
+
+    public void setOnCheckClickListener(View.OnClickListener onClickListener) {
+        this.c.setOnClickListener(onClickListener);
+    }
+
+    public void setSquareFilledByGrid(boolean z) {
+        if (this.n0 != z) {
+            this.n0 = z;
+            invalidate();
+            this.a.invalidate();
+        }
+    }
+
+    public void setUnderColor(int i) {
+        if (this.m0 != i) {
+            this.m0 = i;
+            this.a.invalidate();
+            invalidate();
+        }
     }
 }

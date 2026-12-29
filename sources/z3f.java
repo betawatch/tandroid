@@ -1,127 +1,33 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class z3f extends FrameLayout implements tie {
-    public final LinearLayout a;
-    public final TextView b;
-    public final TextView c;
-    public final y3f d;
-    public final y3f e;
-    public int f;
-    public int h;
+public final /* synthetic */ class z3f implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a4f b;
+    public final /* synthetic */ String c;
 
-    public z3f(Activity activity) {
-        super(activity);
-        setClickable(true);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setGravity(17);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(nm.o());
-        textView.setText(ki6.M0(2131743340, null));
-        linearLayout.addView(textView, nqh.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
-        TextView textView2 = new TextView(activity);
-        this.c = textView2;
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setLineSpacing(nm.O(2.0f), 1.0f);
-        linearLayout.addView(textView2, nqh.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
-        LinearLayout linearLayout2 = new LinearLayout(activity);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(17);
-        linearLayout2.addView(new Space(activity), nqh.p(-2, 1, 17.0f, 1));
-        y3f y3fVar = new y3f(activity);
-        this.d = y3fVar;
-        y3fVar.setPadding(nm.M(10.0f), nm.M(5.0f), nm.M(10.0f), nm.M(7.0f));
-        y3fVar.setTypeface(nm.o());
-        y3fVar.setTextSize(1, 14.22f);
-        y3fVar.setText(ki6.M0(2131743359, null));
-        linearLayout2.addView(y3fVar, nqh.o(-2, 30));
-        linearLayout2.addView(new Space(activity), nqh.p(-2, 1, 17.0f, 1));
-        y3f y3fVar2 = new y3f(activity);
-        this.e = y3fVar2;
-        y3fVar2.setPadding(nm.M(10.0f), nm.M(5.0f), nm.M(10.0f), nm.M(7.0f));
-        y3fVar2.setTypeface(nm.o());
-        y3fVar2.setTextSize(1, 14.22f);
-        y3fVar2.setText(ki6.M0(2131743349, null));
-        linearLayout2.addView(y3fVar2, nqh.o(-2, 30));
-        linearLayout2.addView(new Space(activity), nqh.p(-2, 1, 17.0f, 1));
-        linearLayout.addView(linearLayout2, nqh.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
-        addView(linearLayout, nqh.e(-1, -1, yv7.D1));
-        updateColors();
+    public /* synthetic */ z3f(a4f a4fVar, String str, byte b) {
+        this.a = b;
+        this.b = a4fVar;
+        this.c = str;
     }
 
-    public static String a(v3f v3fVar) {
-        if (v3fVar == null) {
-            return "";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        a4f a4fVar = this.b;
+        switch (b) {
+            case 0:
+                a4fVar.l0(str);
+                break;
+            default:
+                if (str.equals(a4fVar.f) && !a4fVar.isFinishing()) {
+                    a4fVar.finishFragment();
+                    break;
+                }
+                break;
         }
-        String str = v3fVar.f;
-        String valueOf = String.valueOf(v3fVar.e);
-        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
-            valueOf = valueOf.concat(", ");
-        }
-        return h50.i(valueOf, str);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (size <= 0) {
-            size = nm.q.x;
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(nm.q.y, TLObject.FLAG_31);
-        LinearLayout linearLayout = this.a;
-        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, TLObject.FLAG_30));
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        TextView textView;
-        y3f y3fVar;
-        y3f y3fVar2;
-        TextView textView2 = this.b;
-        if (textView2 == null || (textView = this.c) == null || (y3fVar = this.d) == null || (y3fVar2 = this.e) == null) {
-            return;
-        }
-        textView2.setTextColor(aje.v0(null, aje.A6, false));
-        textView.setTextColor(aje.v0(null, aje.s6, false));
-        int i = aje.C6;
-        y3fVar.setTextColor(aje.v0(null, i, false));
-        int q1 = aje.q1(aje.I.o() ? 0.3f : 0.15f, aje.v0(null, i, false));
-        if (y3fVar.getBackground() == null) {
-            y3fVar.setBackground(aje.d0(q1, 7, nm.M(8.0f)));
-        } else if (q1 != this.f) {
-            aje.G1(y3fVar.getBackground(), q1, true);
-        }
-        int i2 = aje.k7;
-        y3fVar2.setTextColor(aje.v0(null, i2, false));
-        int q12 = aje.q1(aje.I.o() ? 0.3f : 0.15f, aje.v0(null, i2, false));
-        if (y3fVar2.getBackground() == null) {
-            y3fVar2.setBackground(aje.d0(q12, 7, nm.M(8.0f)));
-        } else if (q12 != this.h) {
-            aje.G1(y3fVar2.getBackground(), q12, true);
-        }
-        this.f = q1;
-        this.h = q12;
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

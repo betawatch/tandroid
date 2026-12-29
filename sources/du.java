@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class du implements Collection, Set {
     public int[] a;
@@ -15,8 +15,8 @@ public final class du implements Collection, Set {
     public int c;
 
     public du(int i) {
-        this.a = uy5.a;
-        this.b = uy5.c;
+        this.a = vy5.a;
+        this.b = vy5.c;
         if (i > 0) {
             this.a = new int[i];
             this.b = new Object[i];
@@ -29,12 +29,12 @@ public final class du implements Collection, Set {
         int a;
         int i2 = this.c;
         if (obj == null) {
-            a = eqg.a(this, null, 0);
+            a = utg.a(this, null, 0);
             i = 0;
         } else {
             int hashCode = obj.hashCode();
             i = hashCode;
-            a = eqg.a(this, obj, hashCode);
+            a = utg.a(this, obj, hashCode);
         }
         if (a >= 0) {
             return false;
@@ -154,8 +154,8 @@ public final class du implements Collection, Set {
     public final void clear() {
         int i = this.c;
         if (i != 0) {
-            this.a = uy5.a;
-            this.b = uy5.c;
+            this.a = vy5.a;
+            this.b = vy5.c;
             i = 0;
             this.c = 0;
         }
@@ -167,7 +167,7 @@ public final class du implements Collection, Set {
 
     @Override // java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return (obj == null ? eqg.a(this, null, 0) : eqg.a(this, obj, obj.hashCode())) >= 0;
+        return (obj == null ? utg.a(this, null, 0) : utg.a(this, obj, obj.hashCode())) >= 0;
     }
 
     @Override // java.util.Collection, java.util.Set
@@ -226,7 +226,7 @@ public final class du implements Collection, Set {
 
     @Override // java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
-        int a = obj == null ? eqg.a(this, null, 0) : eqg.a(this, obj, obj.hashCode());
+        int a = obj == null ? utg.a(this, null, 0) : utg.a(this, obj, obj.hashCode());
         if (a < 0) {
             return false;
         }
@@ -272,7 +272,7 @@ public final class du implements Collection, Set {
                         if (i3 < 0) {
                             throw new ArithmeticException("Index overflow has happened.");
                         }
-                        if (uy5.a(obj, next)) {
+                        if (vy5.a(obj, next)) {
                             i2 = i3;
                             break;
                         }

@@ -10,7 +10,7 @@ import j$.util.Objects;
 import java.util.concurrent.Executor;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class gl extends BroadcastReceiver {
     public final /* synthetic */ byte a;
@@ -24,7 +24,6 @@ public final class gl extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
     public final void onReceive(Context context, Intent intent) {
         KeyEvent a;
-        byte b = 16;
         switch (this.a) {
             case 0:
                 hl hlVar = (hl) this.b;
@@ -41,52 +40,52 @@ public final class gl extends BroadcastReceiver {
                 }
                 break;
             case 3:
-                ep1 ep1Var = new ep1(this, (byte) 25);
+                jp1 jp1Var = new jp1(this, (byte) 25);
                 if (!"android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
-                    ep1Var.run();
+                    jp1Var.run();
                     break;
                 } else {
-                    ((b52) this.b).N.postDelayed(ep1Var, 1000L);
+                    ((c52) this.b).N.postDelayed(jp1Var, 1000L);
                     break;
                 }
             case 4:
-                ((au3) this.b).g();
+                ((bu3) this.b).g();
                 break;
             case 5:
-                if (y21.a) {
-                    tg4.b("file system changed");
+                if (z21.a) {
+                    ug4.b("file system changed");
                 }
-                r45 r45Var = new r45(this, (byte) 27);
+                s45 s45Var = new s45(this, (byte) 27);
                 if (!"android.intent.action.MEDIA_UNMOUNTED".equals(intent.getAction())) {
-                    r45Var.run();
+                    s45Var.run();
                     break;
                 } else {
-                    nm.i3(r45Var, 1000L);
+                    nm.i3(s45Var, 1000L);
                     break;
                 }
             case 6:
-                nm.h3(new oz5((Object) this, (Object) (intent.getStringExtra("mode") != null ? intent.getStringExtra("mode") : "toggle"), (Object) (intent.getStringExtra("style") != null ? intent.getStringExtra("style") : "reveal"), (byte) 12));
+                nm.h3(new hz5(this, intent.getStringExtra("mode") != null ? intent.getStringExtra("mode") : "toggle", intent.getStringExtra("style") != null ? intent.getStringExtra("style") : "reveal", (byte) 13));
                 break;
             case 7:
-                a.d.post(new xy5(this, b));
+                a.d.post(new yy5(this, (byte) 18));
                 break;
             case 8:
                 if ("android.intent.action.SCREEN_OFF".equals(intent.getAction())) {
-                    ((v07) this.b).dismiss();
+                    ((c27) this.b).dismiss();
                     break;
                 }
                 break;
             case 9:
-                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = sgh.a(intent)) != null) {
-                    ((gv6) ((bf3) ((v47) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
+                if (Objects.equals(intent.getAction(), "android.intent.action.MEDIA_BUTTON") && (a = lkh.a(intent)) != null) {
+                    ((mw6) ((cf3) ((d67) this.b).p.c).b).a.dispatchMediaButtonEvent(a);
                     break;
                 }
                 break;
             case 10:
-                ((Executor) ((ux2) this.b).b).execute(new yj7(this, context, b));
+                ((Executor) ((wx2) this.b).b).execute(new fk7(this, context, (byte) 19));
                 break;
             case 11:
-                ((ii3) this.b).c();
+                ((ji3) this.b).c();
                 break;
             case 12:
                 try {
@@ -97,13 +96,13 @@ public final class gl extends BroadcastReceiver {
                 }
             default:
                 if ("org.telegram.utils.pip.ACTION".equals(intent.getAction())) {
-                    epb epbVar = (epb) this.b;
-                    xm8 xm8Var = epbVar.f;
-                    if (xm8Var == null) {
-                        xm8Var = epbVar.e;
+                    lrb lrbVar = (lrb) this.b;
+                    po8 po8Var = lrbVar.f;
+                    if (po8Var == null) {
+                        po8Var = lrbVar.e;
                     }
-                    if (xm8Var != null) {
-                        xm8Var.a.l0(intent.getIntExtra("action_id", -1));
+                    if (po8Var != null) {
+                        po8Var.a.m0(intent.getIntExtra("action_id", -1));
                         break;
                     }
                 }

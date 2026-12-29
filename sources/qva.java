@@ -1,213 +1,400 @@
 // default package
 
-import java.util.AbstractMap;
-import java.util.AbstractSet;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
+import java.util.Arrays;
 import java.util.Map;
-import java.util.Set;
-import java.util.SortedMap;
-import java.util.TreeMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qva extends AbstractMap {
-    public static final /* synthetic */ int f = 0;
-    public List a;
-    public Map b;
-    public boolean c;
-    public volatile xt d;
-    public Map e;
+public class qva {
+    public int[] a;
+    public Object[] b;
+    public int c;
 
-    public static qva g() {
-        qva qvaVar = new qva();
-        qvaVar.a = Collections.EMPTY_LIST;
-        Map map = Collections.EMPTY_MAP;
-        qvaVar.b = map;
-        qvaVar.e = map;
-        return qvaVar;
+    public qva(int i) {
+        this.a = i == 0 ? vy5.a : new int[i];
+        this.b = i == 0 ? vy5.c : new Object[i << 1];
     }
 
-    public final int b(Comparable comparable) {
-        int i;
-        int size = this.a.size();
-        int i2 = size - 1;
-        if (i2 >= 0) {
-            int compareTo = comparable.compareTo(((rva) this.a.get(i2)).a);
-            if (compareTo > 0) {
-                i = size + 1;
-                return -i;
-            }
-            if (compareTo == 0) {
-                return i2;
-            }
-        }
-        int i3 = 0;
-        while (i3 <= i2) {
-            int i4 = (i3 + i2) / 2;
-            int compareTo2 = comparable.compareTo(((rva) this.a.get(i4)).a);
-            if (compareTo2 < 0) {
-                i2 = i4 - 1;
-            } else {
-                if (compareTo2 <= 0) {
-                    return i4;
+    public final int b(Object obj) {
+        int i = this.c << 1;
+        Object[] objArr = this.b;
+        if (obj == null) {
+            for (int i2 = 1; i2 < i; i2 += 2) {
+                if (objArr[i2] == null) {
+                    return i2 >> 1;
                 }
-                i3 = i4 + 1;
+            }
+            return -1;
+        }
+        for (int i3 = 1; i3 < i; i3 += 2) {
+            if (obj.equals(objArr[i3])) {
+                return i3 >> 1;
             }
         }
-        i = i3 + 1;
-        return -i;
+        return -1;
     }
 
-    public final void c() {
-        if (this.c) {
-            i1g.a();
+    public final int c(int i, Object obj) {
+        int i2 = this.c;
+        if (i2 == 0) {
+            return -1;
         }
+        int b = vy5.b(i2, i, this.a);
+        if (b < 0 || vy5.a(obj, this.b[b << 1])) {
+            return b;
+        }
+        int i3 = b + 1;
+        while (i3 < i2 && this.a[i3] == i) {
+            if (vy5.a(obj, this.b[i3 << 1])) {
+                return i3;
+            }
+            i3++;
+        }
+        for (int i4 = b - 1; i4 >= 0 && this.a[i4] == i; i4--) {
+            if (vy5.a(obj, this.b[i4 << 1])) {
+                return i4;
+            }
+        }
+        return ~i3;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
     public final void clear() {
-        c();
-        if (!this.a.isEmpty()) {
-            this.a.clear();
+        int i = this.c;
+        if (i > 0) {
+            this.a = vy5.a;
+            this.b = vy5.c;
+            i = 0;
+            this.c = 0;
         }
-        if (this.b.isEmpty()) {
+        if (i <= 0) {
             return;
         }
-        this.b.clear();
+        sh.c();
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
     public final boolean containsKey(Object obj) {
-        Comparable comparable = (Comparable) obj;
-        return b(comparable) >= 0 || this.b.containsKey(comparable);
+        return d(obj) >= 0;
     }
 
-    public final Map.Entry d(int i) {
-        return (Map.Entry) this.a.get(i);
+    public final boolean containsValue(Object obj) {
+        return b(obj) >= 0;
     }
 
-    public final Set e() {
-        return this.b.isEmpty() ? Collections.EMPTY_SET : this.b.entrySet();
+    public final int d(Object obj) {
+        return obj == null ? e() : c(obj.hashCode(), obj);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        if (this.d == null) {
-            this.d = new xt(this, (byte) 1);
+    public final int e() {
+        int i = this.c;
+        if (i == 0) {
+            return -1;
         }
-        return this.d;
+        int b = vy5.b(i, 0, this.a);
+        if (b < 0 || this.b[b << 1] == null) {
+            return b;
+        }
+        int i2 = b + 1;
+        while (i2 < i && this.a[i2] == 0) {
+            if (this.b[i2 << 1] == null) {
+                return i2;
+            }
+            i2++;
+        }
+        for (int i3 = b - 1; i3 >= 0 && this.a[i3] == 0; i3--) {
+            if (this.b[i3 << 1] == null) {
+                return i3;
+            }
+        }
+        return ~i2;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof qva)) {
-            return super.equals(obj);
-        }
-        qva qvaVar = (qva) obj;
-        int size = size();
-        if (size == qvaVar.size()) {
-            int size2 = this.a.size();
-            if (size2 != qvaVar.a.size()) {
-                return ((AbstractSet) entrySet()).equals(qvaVar.entrySet());
+        try {
+            if (obj instanceof qva) {
+                int i = this.c;
+                if (i != ((qva) obj).c) {
+                    return false;
+                }
+                qva qvaVar = (qva) obj;
+                for (int i2 = 0; i2 < i; i2++) {
+                    Object f = f(i2);
+                    Object i3 = i(i2);
+                    Object obj2 = qvaVar.get(f);
+                    if (i3 == null) {
+                        if (obj2 != null || !qvaVar.containsKey(f)) {
+                            return false;
+                        }
+                    } else if (!i3.equals(obj2)) {
+                        return false;
+                    }
+                }
+                return true;
             }
-            for (int i = 0; i < size2; i++) {
-                if (d(i).equals(qvaVar.d(i))) {
+            if (!(obj instanceof Map) || this.c != ((Map) obj).size()) {
+                return false;
+            }
+            int i4 = this.c;
+            for (int i5 = 0; i5 < i4; i5++) {
+                Object f2 = f(i5);
+                Object i6 = i(i5);
+                Object obj3 = ((Map) obj).get(f2);
+                if (i6 == null) {
+                    if (obj3 != null || !((Map) obj).containsKey(f2)) {
+                        return false;
+                    }
+                } else if (!i6.equals(obj3)) {
+                    return false;
                 }
             }
-            if (size2 != size) {
-                return this.b.equals(qvaVar.b);
-            }
             return true;
+        } catch (ClassCastException | NullPointerException unused) {
         }
         return false;
     }
 
-    public final SortedMap f() {
-        c();
-        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
-            TreeMap treeMap = new TreeMap();
-            this.b = treeMap;
-            this.e = treeMap.descendingMap();
+    public final Object f(int i) {
+        if (i >= 0 && i < this.c) {
+            return this.b[i << 1];
         }
-        return (SortedMap) this.b;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object get(Object obj) {
-        Comparable comparable = (Comparable) obj;
-        int b = b(comparable);
-        return b >= 0 ? ((rva) this.a.get(b)).b : this.b.get(comparable);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public final Object put(Comparable comparable, Object obj) {
-        c();
-        int b = b(comparable);
-        if (b >= 0) {
-            return ((rva) this.a.get(b)).setValue(obj);
-        }
-        c();
-        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
-            this.a = new ArrayList(16);
-        }
-        int i = -(b + 1);
-        if (i >= 16) {
-            return f().put(comparable, obj);
-        }
-        if (this.a.size() == 16) {
-            rva rvaVar = (rva) this.a.remove(15);
-            f().put(rvaVar.a, rvaVar.b);
-        }
-        this.a.add(i, new rva(this, comparable, obj));
+        xha.n(mob.j(i, "Expected index to be within 0..size()-1, but was "));
         return null;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int size = this.a.size();
-        int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            i += ((rva) this.a.get(i2)).hashCode();
+    public final Object g(int i) {
+        int i2;
+        if (i < 0 || i >= (i2 = this.c)) {
+            xha.n(mob.j(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
         }
-        return this.b.size() > 0 ? this.b.hashCode() + i : i;
+        Object[] objArr = this.b;
+        int i3 = i << 1;
+        Object obj = objArr[i3 + 1];
+        if (i2 <= 1) {
+            clear();
+            return obj;
+        }
+        int i4 = i2 - 1;
+        int[] iArr = this.a;
+        if (iArr.length <= 8 || i2 >= iArr.length / 3) {
+            if (i < i4) {
+                int i5 = i + 1;
+                eu.b(i, i5, i2, iArr, iArr);
+                Object[] objArr2 = this.b;
+                eu.c(i3, i5 << 1, i2 << 1, objArr2, objArr2);
+            }
+            Object[] objArr3 = this.b;
+            int i6 = i4 << 1;
+            objArr3[i6] = null;
+            objArr3[i6 + 1] = null;
+        } else {
+            int i7 = i2 > 8 ? i2 + (i2 >> 1) : 8;
+            this.a = Arrays.copyOf(iArr, i7);
+            this.b = Arrays.copyOf(this.b, i7 << 1);
+            if (i2 != this.c) {
+                sh.c();
+                return null;
+            }
+            if (i > 0) {
+                eu.b(0, 0, i, iArr, this.a);
+                eu.c(0, 0, i3, objArr, this.b);
+            }
+            if (i < i4) {
+                int i8 = i + 1;
+                eu.b(i, i8, i2, iArr, this.a);
+                eu.c(i3, i8 << 1, i2 << 1, objArr, this.b);
+            }
+        }
+        if (i2 == this.c) {
+            this.c = i4;
+            return obj;
+        }
+        sh.c();
+        return null;
+    }
+
+    public final Object get(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return this.b[(d << 1) + 1];
+        }
+        return null;
+    }
+
+    public final Object getOrDefault(Object obj, Object obj2) {
+        int d = d(obj);
+        return d >= 0 ? this.b[(d << 1) + 1] : obj2;
+    }
+
+    public final Object h(int i, Object obj) {
+        if (i < 0 || i >= this.c) {
+            xha.n(mob.j(i, "Expected index to be within 0..size()-1, but was "));
+            return null;
+        }
+        int i2 = (i << 1) + 1;
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i2];
+        objArr[i2] = obj;
+        return obj2;
+    }
+
+    public final int hashCode() {
+        int[] iArr = this.a;
+        Object[] objArr = this.b;
+        int i = this.c;
+        int i2 = 1;
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < i) {
+            Object obj = objArr[i2];
+            i4 += iArr[i3] ^ (obj != null ? obj.hashCode() : 0);
+            i3++;
+            i2 += 2;
+        }
+        return i4;
     }
 
     public final Object i(int i) {
-        c();
-        Object obj = ((rva) this.a.remove(i)).b;
-        if (!this.b.isEmpty()) {
-            Iterator it = f().entrySet().iterator();
-            List list = this.a;
-            Map.Entry entry = (Map.Entry) it.next();
-            list.add(new rva(this, (Comparable) entry.getKey(), entry.getValue()));
-            it.remove();
+        if (i >= 0 && i < this.c) {
+            return this.b[(i << 1) + 1];
         }
-        return obj;
+        xha.n(mob.j(i, "Expected index to be within 0..size()-1, but was "));
+        return null;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        Comparable comparable = (Comparable) obj;
-        int b = b(comparable);
-        if (b >= 0) {
-            return i(b);
-        }
-        if (this.b.isEmpty()) {
-            return null;
-        }
-        return this.b.remove(comparable);
+    public final boolean isEmpty() {
+        return this.c <= 0;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        int e;
+        int i;
+        int i2 = this.c;
+        if (obj != null) {
+            i = obj.hashCode();
+            e = c(i, obj);
+        } else {
+            e = e();
+            i = 0;
+        }
+        if (e >= 0) {
+            int i3 = (e << 1) + 1;
+            Object[] objArr = this.b;
+            Object obj3 = objArr[i3];
+            objArr[i3] = obj2;
+            return obj3;
+        }
+        int i4 = ~e;
+        int[] iArr = this.a;
+        if (i2 >= iArr.length) {
+            int i5 = 8;
+            if (i2 >= 8) {
+                i5 = (i2 >> 1) + i2;
+            } else if (i2 < 4) {
+                i5 = 4;
+            }
+            this.a = Arrays.copyOf(iArr, i5);
+            this.b = Arrays.copyOf(this.b, i5 << 1);
+            if (i2 != this.c) {
+                sh.c();
+                return null;
+            }
+        }
+        if (i4 < i2) {
+            int[] iArr2 = this.a;
+            int i6 = i4 + 1;
+            eu.b(i6, i4, i2, iArr2, iArr2);
+            Object[] objArr2 = this.b;
+            eu.c(i6 << 1, i4 << 1, this.c << 1, objArr2, objArr2);
+        }
+        int i7 = this.c;
+        if (i2 == i7) {
+            int[] iArr3 = this.a;
+            if (i4 < iArr3.length) {
+                iArr3[i4] = i;
+                Object[] objArr3 = this.b;
+                int i8 = i4 << 1;
+                objArr3[i8] = obj;
+                objArr3[i8 + 1] = obj2;
+                this.c = i7 + 1;
+                return null;
+            }
+        }
+        sh.c();
+        return null;
+    }
+
+    public final Object putIfAbsent(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 == null ? put(obj, obj2) : obj3;
+    }
+
+    public final boolean remove(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d < 0 || !vy5.a(obj2, i(d))) {
+            return false;
+        }
+        g(d);
+        return true;
+    }
+
+    public final boolean replace(Object obj, Object obj2, Object obj3) {
+        int d = d(obj);
+        if (d < 0 || !vy5.a(obj2, i(d))) {
+            return false;
+        }
+        h(d, obj3);
+        return true;
+    }
+
     public final int size() {
-        return this.b.size() + this.a.size();
+        return this.c;
+    }
+
+    public final String toString() {
+        if (isEmpty()) {
+            return "{}";
+        }
+        StringBuilder sb = new StringBuilder(this.c * 28);
+        sb.append('{');
+        int i = this.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 > 0) {
+                sb.append(", ");
+            }
+            Object f = f(i2);
+            if (f != sb) {
+                sb.append(f);
+            } else {
+                sb.append("(this Map)");
+            }
+            sb.append('=');
+            Object i3 = i(i2);
+            if (i3 != sb) {
+                sb.append(i3);
+            } else {
+                sb.append("(this Map)");
+            }
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    public final Object remove(Object obj) {
+        int d = d(obj);
+        if (d >= 0) {
+            return g(d);
+        }
+        return null;
+    }
+
+    public final Object replace(Object obj, Object obj2) {
+        int d = d(obj);
+        if (d >= 0) {
+            return h(d, obj2);
+        }
+        return null;
     }
 }

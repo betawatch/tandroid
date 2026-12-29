@@ -1,26 +1,39 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ofa {
-    public String a;
-    public String b;
-    public boolean c;
-    public String d;
-    public boolean e;
-    public TLRPC.TL_inputStickerSetItem f;
-    public daf g;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ofa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oha b;
+    public final /* synthetic */ TLRPC.Message c;
+    public final /* synthetic */ int d;
 
-    public final void a(int i, p3c p3cVar, Runnable runnable) {
-        l4e l4eVar = new l4e();
-        l4eVar.peer = new y5c();
-        TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
-        l4eVar.media = tL_inputMediaUploadedDocument;
-        tL_inputMediaUploadedDocument.file = p3cVar;
-        tL_inputMediaUploadedDocument.mime_type = this.d;
-        ConnectionsManager.getInstance(i).sendRequest(l4eVar, new nfa(this, runnable), 2);
+    public /* synthetic */ ofa(oha ohaVar, TLRPC.Message message, int i, byte b) {
+        this.a = b;
+        this.b = ohaVar;
+        this.c = message;
+        this.d = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        oha ohaVar = this.b;
+        switch (b) {
+            case 0:
+                message.send_state = 2;
+                ohaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                ohaVar.c0(message.id);
+                ohaVar.h0(message.id, i != 0);
+                break;
+            default:
+                message.send_state = 0;
+                ohaVar.getNotificationCenter().k(20, Integer.valueOf(i));
+                break;
+        }
     }
 }

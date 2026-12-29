@@ -1,34 +1,40 @@
 // default package
 
-import android.content.Context;
+import android.util.SparseArray;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xw8 implements l59 {
-    public final /* synthetic */ byte a = 1;
-    public final l59 b;
-    public final yd3 c;
+public abstract class xw8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
 
-    public xw8(yd3 yd3Var, l59 l59Var) {
-        this.c = yd3Var;
-        this.b = l59Var;
-    }
-
-    @Override // m59
-    public final Object get() {
-        byte b = this.a;
-        yd3 yd3Var = this.c;
-        l59 l59Var = this.b;
-        switch (b) {
-            case 0:
-                return new ww8((Context) yd3Var.b, (j8f) l59Var.get());
-            default:
-                return new hi9((dt) l59Var.get(), (hz2) yd3Var.b);
+    static {
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(ww8.a, 0);
+        hashMap.put(ww8.b, 1);
+        hashMap.put(ww8.c, 2);
+        for (ww8 ww8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(ww8Var)).intValue(), ww8Var);
         }
     }
 
-    public xw8(l59 l59Var, yd3 yd3Var) {
-        this.b = l59Var;
-        this.c = yd3Var;
+    public static int a(ww8 ww8Var) {
+        Integer num = (Integer) b.get(ww8Var);
+        if (num != null) {
+            return num.intValue();
+        }
+        gn4.g(ww8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
+    }
+
+    public static ww8 b(int i) {
+        ww8 ww8Var = (ww8) a.get(i);
+        if (ww8Var != null) {
+            return ww8Var;
+        }
+        ej6.j(mob.j(i, "Unknown Priority for value "));
+        return null;
     }
 }

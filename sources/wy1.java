@@ -1,57 +1,82 @@
 // default package
 
+import android.text.TextUtils;
 import android.view.KeyEvent;
-import android.widget.TextView;
-import androidx.appcompat.widget.SearchView;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class wy1 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class wy1 implements View.OnKeyListener {
+    public final /* synthetic */ ChatActivityEnterView a;
 
-    public /* synthetic */ wy1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public wy1(ChatActivityEnterView chatActivityEnterView) {
+        this.a = chatActivityEnterView;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                if (i == 4) {
-                    chatActivityEnterView.K1();
-                } else if (keyEvent != null && i == 0 && !keyEvent.isShiftPressed()) {
-                    if (chatActivityEnterView.t3) {
-                        if (keyEvent.isCtrlPressed()) {
-                        }
-                    } else if (!keyEvent.isCtrlPressed()) {
-                    }
-                    if (keyEvent.getAction() == 0 && chatActivityEnterView.R2 == null) {
-                        chatActivityEnterView.K1();
-                    }
-                }
-                break;
-            case 1:
-                if (i == 6) {
-                    ((ed3) obj).run();
-                    break;
-                }
-                break;
-            case 2:
-                if (i == 6) {
-                    ((Runnable) obj).run();
-                    break;
-                }
-                break;
-            default:
-                ((SearchView) obj).p();
-                break;
-        }
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x00d3, code lost:
+    
+        if (r7.getAction() != 0) goto L70;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x00d7, code lost:
+    
+        if (r4.R2 != null) goto L70;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x00d9, code lost:
+    
+        r4.K1();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x00dc, code lost:
+    
         return true;
+     */
+    @Override // android.view.View.OnKeyListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        ChatActivityEnterView chatActivityEnterView = this.a;
+        if (keyEvent != null) {
+            chatActivityEnterView.H0 = keyEvent.isShiftPressed();
+            chatActivityEnterView.G0 = keyEvent.isCtrlPressed();
+        }
+        if (i == 4 && !chatActivityEnterView.r3 && chatActivityEnterView.Z0() && keyEvent.getAction() == 1) {
+            if (oy2.g0 != null && oy2.e().E) {
+                oy2.e().c();
+                return true;
+            }
+            if (chatActivityEnterView.X2 != 1 || chatActivityEnterView.e3 == null) {
+                if (keyEvent.getAction() == 1) {
+                    if (chatActivityEnterView.X2 == 1 && chatActivityEnterView.e3 != null) {
+                        mk7.w1(chatActivityEnterView.U).d4.edit().putInt("hidekeyboard_" + chatActivityEnterView.I3, chatActivityEnterView.e3.j1()).commit();
+                    }
+                    if (chatActivityEnterView.J2 != 0) {
+                        chatActivityEnterView.f2(0, true);
+                        pz1 pz1Var = chatActivityEnterView.Y0;
+                        if (pz1Var != null) {
+                            pz1Var.r(true);
+                        }
+                        chatActivityEnterView.I0.requestFocus();
+                        return true;
+                    }
+                    if (chatActivityEnterView.r4) {
+                        chatActivityEnterView.g2(false, true, false, true);
+                        return true;
+                    }
+                    if (chatActivityEnterView.t4 == null) {
+                        if (chatActivityEnterView.e3 != null && chatActivityEnterView.X2 != 1 && TextUtils.isEmpty(chatActivityEnterView.I0.getTextToUse())) {
+                            chatActivityEnterView.o2(1, 1, true, true);
+                            return true;
+                        }
+                        chatActivityEnterView.o2(0, 0, true, false);
+                    }
+                }
+                return true;
+            }
+        } else if (i == 66 && !keyEvent.isShiftPressed()) {
+            if (chatActivityEnterView.t3) {
+            }
+        }
+        return false;
     }
 }

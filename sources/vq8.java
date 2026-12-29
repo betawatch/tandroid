@@ -1,429 +1,304 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.app.Dialog;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.TextView;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class vq8 extends Dialog {
-    public float H;
-    public float I;
-    public final y65 J;
-    public final kn0 K;
-    public xa7 L;
-    public boolean M;
-    public tq8 N;
-    public uq8 O;
-    public od2 P;
-    public float Q;
-    public float R;
-    public boolean S;
-    public byte[] T;
-    public vc9 U;
-    public ViewGroup V;
-    public float W;
-    public ViewGroup X;
-    public float Y;
-    public boolean Z;
-    public final Activity a;
-    public float a0;
-    public final wie b;
-    public float b0;
-    public final sq8 c;
-    public boolean c0;
-    public final sq8 d;
-    public float d0;
-    public final sq8 e;
-    public float e0;
-    public final ms1 f;
-    public boolean f0;
-    public boolean g0;
-    public final TextView h;
-    public boolean h0;
-    public uu1 i0;
-    public ValueAnimator j0;
-    public ValueAnimator k0;
-    public final ub7 n;
-    public dx5 r;
-    public Bitmap s;
-    public BitmapShader w;
-    public Paint x;
-    public Matrix y;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class vq8 extends dqe {
+    public static final /* synthetic */ int n = 0;
+    public final int e;
+    public final xta f;
+    public final int g;
+    public final int h;
+    public final int[] i;
+    public final int[] j;
+    public final dqe[] k;
+    public final Object[] l;
+    public final HashMap m;
 
-    public vq8(Activity activity, wie wieVar) {
-        super(activity, R.style.TransparentDialog);
-        this.r = dx5.e;
-        this.Q = 0.0f;
-        this.R = 0.0f;
-        this.W = -1.0f;
-        this.Y = -1.0f;
-        this.g0 = false;
-        this.a = activity;
-        this.b = wieVar;
-        sq8 sq8Var = new sq8(this, activity, (byte) 0);
-        this.c = sq8Var;
-        sq8Var.setOnClickListener(new hq6(this, (byte) 28));
-        y65 y65Var = new y65();
-        this.J = y65Var;
-        kn0 kn0Var = new kn0(y65Var, y65Var, y65Var);
-        this.K = kn0Var;
-        kn0Var.h = new wff(sq8Var);
-        kn0Var.i = sq8Var;
-        sq8 sq8Var2 = new sq8(this, activity, (byte) 1);
-        this.d = sq8Var2;
-        sq8Var2.setClipToPadding(false);
-        sq8Var.addView(sq8Var2, nqh.e(-1, -1, yv7.D1));
-        byte b = 7;
-        ms1 ms1Var = new ms1(b, activity, this);
-        this.f = ms1Var;
-        ms1Var.setAdapter(new ap0((byte) 5, activity, this));
-        sq8Var2.addView(ms1Var, nqh.e(-1, -1, yv7.D1));
-        sq8 sq8Var3 = new sq8(this, activity, (byte) 2);
-        this.e = sq8Var3;
-        sq8Var2.addView(sq8Var3, nqh.e(-1, -1, yv7.D1));
-        ub7 ub7Var = new ub7(activity, wieVar);
-        this.n = ub7Var;
-        ub7Var.a(0, ki6.M0(2131746732, null));
-        ub7Var.a(1, ki6.M0(2131746731, null));
-        sq8Var2.addView(ub7Var, nqh.e(-1, 66, 80));
-        ub7Var.setOnTabClick(new gb7(ms1Var, (byte) 17));
-        in0 c = kn0Var.c(ub7Var, null, false);
-        c.q(ksg.k(wieVar));
-        c.V.e = true;
-        c.r(nm.M(8.0f));
-        c.s(nm.M(16.0f));
-        ub7Var.setBackground(c);
-        TextView textView = new TextView(activity);
-        this.h = textView;
-        textView.setTextSize(1, 13.0f);
-        textView.setTextColor(ub7Var.getColor());
-        textView.setText(ki6.M0(2131746733, null));
-        textView.setGravity(17);
-        sq8Var2.addView(textView, nqh.d(-1, -2.0f, 80, 0.0f, 0.0f, 0.0f, 66.0f));
-        f98 f98Var = new f98(this, b);
-        WeakHashMap weakHashMap = fef.a;
-        xdf.i(sq8Var, f98Var);
+    public vq8(dqe[] dqeVarArr, Object[] objArr, xta xtaVar) {
+        this.f = xtaVar;
+        this.e = xtaVar.c();
+        int length = dqeVarArr.length;
+        this.k = dqeVarArr;
+        this.i = new int[length];
+        this.j = new int[length];
+        this.l = objArr;
+        this.m = new HashMap();
+        int length2 = dqeVarArr.length;
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        while (i < length2) {
+            dqe dqeVar = dqeVarArr[i];
+            this.k[i4] = dqeVar;
+            this.j[i4] = i2;
+            this.i[i4] = i3;
+            i2 += dqeVar.o();
+            i3 += this.k[i4].h();
+            this.m.put(objArr[i4], Integer.valueOf(i4));
+            i++;
+            i4++;
+        }
+        this.g = i2;
+        this.h = i3;
     }
 
-    public final void a(boolean z, nq8 nq8Var) {
-        ValueAnimator valueAnimator = this.j0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator valueAnimator2 = this.k0;
-        if (valueAnimator2 != null) {
-            valueAnimator2.cancel();
-        }
-        d();
-        final byte b = 0;
-        final byte b2 = 1;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 1.0f : 0.0f);
-        this.j0 = ofFloat;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: oq8
-            public final /* synthetic */ vq8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator3) {
-                byte b3 = b;
-                vq8 vq8Var = this.b;
-                switch (b3) {
-                    case 0:
-                        vq8Var.H = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
-                        vq8Var.c.invalidate();
-                        vq8Var.d.invalidate();
-                        tq8 tq8Var = vq8Var.N;
-                        if (tq8Var != null) {
-                            tq8Var.invalidate();
-                        }
-                        vq8Var.e();
-                        break;
-                    default:
-                        vq8Var.I = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
-                        break;
-                }
-            }
-        });
-        this.j0.addListener(new yx((Object) this, z, (Object) nq8Var, (byte) 7));
-        long j = !z ? 330L : 520L;
-        ValueAnimator valueAnimator3 = this.j0;
-        h63 h63Var = h63.h;
-        valueAnimator3.setInterpolator(h63Var);
-        this.j0.setDuration(j);
-        this.j0.start();
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.I, z ? 1.0f : 0.0f);
-        this.k0 = ofFloat2;
-        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: oq8
-            public final /* synthetic */ vq8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator32) {
-                byte b3 = b2;
-                vq8 vq8Var = this.b;
-                switch (b3) {
-                    case 0:
-                        vq8Var.H = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
-                        vq8Var.c.invalidate();
-                        vq8Var.d.invalidate();
-                        tq8 tq8Var = vq8Var.N;
-                        if (tq8Var != null) {
-                            tq8Var.invalidate();
-                        }
-                        vq8Var.e();
-                        break;
-                    default:
-                        vq8Var.I = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
-                        break;
-                }
-            }
-        });
-        this.k0.addListener(new vl4(this, z, (byte) 22));
-        this.k0.setDuration((long) (j * 1.5f));
-        this.k0.setInterpolator(h63Var);
-        this.k0.start();
-    }
-
-    public final void b(boolean z) {
-        od2 od2Var;
-        vc9 vc9Var;
-        if (z && (vc9Var = this.U) != null && vc9Var.getReactionsWindow() != null && !this.U.getReactionsWindow().r) {
-            this.U.b();
-            return;
-        }
-        if (this.g0) {
-            return;
-        }
-        this.g0 = true;
-        this.c0 = false;
-        ms1 ms1Var = this.f;
-        ms1Var.j();
-        boolean z2 = ms1Var.getCurrentPosition() == 1;
-        if (!z) {
-            od2 od2Var2 = this.P;
-            if (od2Var2 != null) {
-                od2Var2.setVisibility(0);
-                od2 od2Var3 = this.P;
-                od2Var3.j6 = null;
-                od2Var3.invalidate();
-            }
-        } else if (z2 && (od2Var = this.P) != null) {
-            od2Var.setVisibility(4);
-            this.P.invalidate();
-        }
-        this.h0 = !z;
-        d();
-        a(false, new nq8(this, z2));
-        this.c.invalidate();
-    }
-
-    public final /* synthetic */ void c() {
-        super.dismiss();
-    }
-
-    public final void d() {
-        if (this.c0) {
-            return;
-        }
-        sq8 sq8Var = this.c;
-        if (sq8Var.getWidth() > 0) {
-            od2 od2Var = this.P;
-            if (od2Var != null) {
-                int[] iArr = new int[2];
-                od2Var.getLocationOnScreen(iArr);
-                int i = iArr[0];
-                dx5 dx5Var = this.r;
-                this.a0 = i - dx5Var.a;
-                float f = iArr[1] - dx5Var.b;
-                this.b0 = f;
-                if (!this.f0) {
-                    this.f0 = true;
-                    this.d0 = f;
-                    if (this.X != null) {
-                        float height = f + this.P.getHeight() + this.X.getHeight();
-                        int height2 = sq8Var.getHeight();
-                        dx5 dx5Var2 = this.r;
-                        if (height > ((height2 - dx5Var2.b) - dx5Var2.d) - nm.M(66.0f)) {
-                            int height3 = sq8Var.getHeight();
-                            dx5 dx5Var3 = this.r;
-                            this.d0 = ((((height3 - dx5Var3.b) - dx5Var3.d) - nm.M(66.0f)) - this.P.getHeight()) - this.X.getHeight();
-                        }
-                    }
-                    int c2 = this.N.c2(this.T);
-                    this.N.b2(c2);
-                    float a2 = this.N.a2(c2);
-                    float f2 = this.b0;
-                    this.e0 = f2;
-                    float f3 = (int) a2;
-                    float f4 = f2 + f3;
-                    int height4 = sq8Var.getHeight();
-                    dx5 dx5Var4 = this.r;
-                    int M = ((height4 - dx5Var4.b) - dx5Var4.d) - nm.M(78.0f);
-                    TextView textView = this.h;
-                    if (f4 > M - textView.getHeight()) {
-                        int height5 = sq8Var.getHeight();
-                        dx5 dx5Var5 = this.r;
-                        this.e0 = ((((height5 - dx5Var5.b) - dx5Var5.d) - nm.M(78.0f)) - textView.getHeight()) - r1;
-                    }
-                    if (this.V != null) {
-                        float height6 = this.e0 + f3 + r3.getHeight();
-                        int height7 = sq8Var.getHeight();
-                        dx5 dx5Var6 = this.r;
-                        if (height6 > (((height7 - dx5Var6.b) - dx5Var6.d) - nm.M(78.0f)) - textView.getHeight()) {
-                            int height8 = sq8Var.getHeight();
-                            dx5 dx5Var7 = this.r;
-                            this.e0 = (((((height8 - dx5Var7.b) - dx5Var7.d) - nm.M(78.0f)) - textView.getHeight()) - r1) - this.V.getHeight();
-                        }
-                    }
-                }
-                e();
-            } else {
-                this.b0 = 0.0f;
-                this.a0 = 0.0f;
-            }
-            this.c0 = true;
-        }
-    }
-
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        b(true);
-    }
-
-    public final void e() {
-        ms1 ms1Var = this.f;
-        float positionAnimated = ms1Var.getPositionAnimated();
-        float Y1 = nm.Y1(positionAnimated, 0, -ms1Var.getWidth());
-        float Y12 = nm.Y1(positionAnimated, ms1Var.getWidth(), 0);
-        if (this.c0) {
-            ViewGroup viewGroup = this.X;
-            if (viewGroup instanceof ActionBarPopupWindow$ActionBarPopupWindowLayout) {
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) viewGroup;
-                float f = this.b0;
-                this.d0 = f;
-                float height = f + this.P.getHeight() + actionBarPopupWindow$ActionBarPopupWindowLayout.getVisibleHeight();
-                sq8 sq8Var = this.c;
-                int height2 = sq8Var.getHeight();
-                dx5 dx5Var = this.r;
-                if (height > ((height2 - dx5Var.b) - dx5Var.d) - nm.M(66.0f)) {
-                    int height3 = sq8Var.getHeight();
-                    dx5 dx5Var2 = this.r;
-                    this.d0 = ((((height3 - dx5Var2.b) - dx5Var2.d) - nm.M(66.0f)) - this.P.getHeight()) - actionBarPopupWindow$ActionBarPopupWindowLayout.getVisibleHeight();
-                }
-            }
-        }
-        this.O.setTranslationX(nm.V1(this.a0, 0.0f, this.h0 ? 1.0f : this.H) + Y12);
-        this.O.setTranslationY(nm.V1(this.b0, this.d0, this.h0 ? 1.0f : this.H));
-        ViewGroup viewGroup2 = this.X;
-        sq8 sq8Var2 = this.e;
-        if (viewGroup2 != null) {
-            boolean z = this.M;
-            uq8 uq8Var = this.O;
+    @Override // dqe
+    public final int a(boolean z) {
+        if (this.e != 0) {
+            int i = 0;
             if (z) {
-                viewGroup2.setTranslationX(((this.O.getPollButtonsLeft() + ((Y12 + 0.0f) + uq8Var.getLeft())) - nm.M(8.0f)) - this.X.getLeft());
-            } else {
-                viewGroup2.setTranslationX((((Y12 + 0.0f) + (uq8Var.o3() ? nm.M(48.0f) : 0)) + this.O.getLeft()) - this.X.getLeft());
+                int[] iArr = this.f.b;
+                i = iArr.length > 0 ? iArr[0] : -1;
             }
-            this.Y = sq8Var2.getMeasuredWidth() - (this.X.getX() - Y12);
-            this.X.setTranslationY(((this.O.getY() + this.O.getHeight()) - this.X.getTop()) - sq8Var2.getTop());
-            this.X.setAlpha(this.H);
-            float V1 = nm.V1(0.75f, 1.0f, this.H);
-            this.X.setScaleX(V1);
-            this.X.setScaleY(V1);
-        }
-        this.N.setTranslationX(nm.V1(this.a0, 0.0f, this.h0 ? 1.0f : this.H) + Y1);
-        this.N.setTranslationY(nm.V1(this.b0, this.e0, this.h0 ? 1.0f : this.H));
-        if (this.V != null) {
-            int c2 = this.N.c2(this.T);
-            this.N.b2(c2);
-            float a2 = this.N.a2(c2);
-            boolean z2 = this.M;
-            ViewGroup viewGroup3 = this.V;
-            tq8 tq8Var = this.N;
-            if (z2) {
-                viewGroup3.setTranslationX(((this.N.getPollButtonsLeft() + ((Y1 + 0.0f) + tq8Var.getLeft())) - nm.M(8.0f)) - this.V.getLeft());
-            } else {
-                viewGroup3.setTranslationX((((Y1 + 0.0f) + (tq8Var.o3() ? nm.M(48.0f) : 0)) + this.N.getLeft()) - this.V.getLeft());
+            while (x(i).p()) {
+                i = w(i, z);
+                if (i == -1) {
+                }
             }
-            this.W = sq8Var2.getMeasuredWidth() - (this.V.getX() - Y12);
-            this.V.setTranslationY(((this.N.getY() + ((int) a2)) - this.V.getTop()) - sq8Var2.getTop());
-            this.V.setAlpha(this.H);
-            float V12 = nm.V1(0.75f, 1.0f, this.H);
-            this.V.setScaleX(V12);
-            this.V.setScaleY(V12);
+            return x(i).a(z) + v(i);
         }
-        if (this.h0) {
-            this.O.setAlpha(this.H);
-            this.N.setAlpha(this.H);
-        }
-        if (this.U != null) {
-            float max = Y12 + Math.max(0.0f, ((this.O.getBoundsLeft() + this.O.getBoundsRight()) / 2.0f) - (this.U.getWidth() * 0.8f));
-            this.U.setTranslationX(max);
-            this.U.setTranslationY(Math.max(0.0f, ((this.O.getY() - this.U.getHeight()) + nm.M(22.0f)) - sq8Var2.getTop()));
-            this.U.setAlpha(this.H);
-            View windowView = this.U.getWindowView();
-            if (windowView != null) {
-                windowView.setTranslationX(max);
-                windowView.setAlpha(this.H);
-            }
-        }
-        TextView textView = this.h;
-        textView.setTranslationX(Y1);
-        textView.setAlpha(this.H);
-        ub7 ub7Var = this.n;
-        ub7Var.setSelectedTab(positionAnimated);
-        ub7Var.setAlpha(this.H);
+        return -1;
     }
 
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
-        sq8 sq8Var = this.c;
-        setContentView(sq8Var, layoutParams);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.gravity = yv7.D1;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.softInputMode = 48;
-        attributes.flags = i | (-1945959040);
-        nm.m(attributes);
-        window.setAttributes(attributes);
-        sq8Var.setSystemUiVisibility(1284);
-        nm.o3(sq8Var, !aje.I.o());
+    @Override // dqe
+    public final int b(Object obj) {
+        int b;
+        if (!(obj instanceof Pair)) {
+            return -1;
+        }
+        Pair pair = (Pair) obj;
+        Object obj2 = pair.first;
+        Object obj3 = pair.second;
+        int q = q(obj2);
+        if (q == -1 || (b = x(q).b(obj3)) == -1) {
+            return -1;
+        }
+        return u(q) + b;
     }
 
-    @Override // android.app.Dialog
-    public final void show() {
-        if (nm.O1(getContext())) {
-            super.show();
-            q2a.d(new iz4((Object) this, (byte) 29));
-            this.S = true;
-            a(true, null);
+    @Override // dqe
+    public final int c(boolean z) {
+        int i;
+        int i2 = this.e;
+        if (i2 != 0) {
+            xta xtaVar = this.f;
+            if (z) {
+                int[] iArr = xtaVar.b;
+                i = iArr.length > 0 ? iArr[iArr.length - 1] : -1;
+            } else {
+                i = i2 - 1;
+            }
+            while (x(i).p()) {
+                i = z ? xtaVar.d(i) : i > 0 ? i - 1 : -1;
+                if (i == -1) {
+                }
+            }
+            return x(i).c(z) + v(i);
+        }
+        return -1;
+    }
+
+    @Override // dqe
+    public final int e(int i, int i2, boolean z) {
+        int s = s(i);
+        int v = v(s);
+        int e = x(s).e(i - v, i2 == 2 ? 0 : i2, z);
+        if (e != -1) {
+            return v + e;
+        }
+        int w = w(s, z);
+        while (w != -1) {
+            if (!x(w).p()) {
+                return x(w).a(z) + v(w);
+            }
+            w = w(w, z);
+        }
+        if (i2 == 2) {
+            return a(z);
+        }
+        return -1;
+    }
+
+    @Override // dqe
+    public final aqe f(int i, aqe aqeVar, boolean z) {
+        int r = r(i);
+        int v = v(r);
+        x(r).f(i - u(r), aqeVar, z);
+        aqeVar.c += v;
+        if (z) {
+            Object t = t(r);
+            Object obj = aqeVar.b;
+            obj.getClass();
+            aqeVar.b = Pair.create(t, obj);
+        }
+        return aqeVar;
+    }
+
+    @Override // dqe
+    public final aqe g(Object obj, aqe aqeVar) {
+        Pair pair = (Pair) obj;
+        Object obj2 = pair.first;
+        Object obj3 = pair.second;
+        int q = q(obj2);
+        int v = v(q);
+        x(q).g(obj3, aqeVar);
+        aqeVar.c += v;
+        aqeVar.b = obj;
+        return aqeVar;
+    }
+
+    @Override // dqe
+    public final int h() {
+        return this.h;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x0025, code lost:
+    
+        if (r0 > 0) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x0028, code lost:
+    
+        r0 = r0 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0028, code lost:
+    
+        r0 = -1;
+     */
+    @Override // dqe
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int k(int i, int i2, boolean z) {
+        int i3;
+        int s = s(i);
+        int v = v(s);
+        int k = x(s).k(i - v, i2 == 2 ? 0 : i2, z);
+        if (k != -1) {
+            return v + k;
+        }
+        xta xtaVar = this.f;
+        if (z) {
+            i3 = xtaVar.d(s);
+        }
+        while (i3 != -1) {
+            if (!x(i3).p()) {
+                return x(i3).c(z) + v(i3);
+            }
+            i3 = z ? xtaVar.d(i3) : i3 > 0 ? i3 - 1 : -1;
+        }
+        if (i2 == 2) {
+            return c(z);
+        }
+        return -1;
+    }
+
+    @Override // dqe
+    public final Object l(int i) {
+        int r = r(i);
+        return Pair.create(t(r), x(r).l(i - u(r)));
+    }
+
+    @Override // dqe
+    public final cqe m(int i, cqe cqeVar, long j) {
+        int s = s(i);
+        int v = v(s);
+        int u = u(s);
+        x(s).m(i - v, cqeVar, j);
+        Object t = t(s);
+        Object obj = cqe.p;
+        Object obj2 = cqeVar.a;
+        if (obj != obj2) {
+            t = Pair.create(t, obj2);
+        }
+        cqeVar.a = t;
+        cqeVar.m += u;
+        cqeVar.n += u;
+        return cqeVar;
+    }
+
+    @Override // dqe
+    public final int o() {
+        return this.g;
+    }
+
+    public final int q(Object obj) {
+        Integer num = (Integer) this.m.get(obj);
+        if (num == null) {
+            return -1;
+        }
+        return num.intValue();
+    }
+
+    public final int r(int i) {
+        return lbf.e(this.i, i + 1, false, false);
+    }
+
+    public final int s(int i) {
+        return lbf.e(this.j, i + 1, false, false);
+    }
+
+    public final Object t(int i) {
+        return this.l[i];
+    }
+
+    public final int u(int i) {
+        return this.i[i];
+    }
+
+    public final int v(int i) {
+        return this.j[i];
+    }
+
+    public final int w(int i, boolean z) {
+        if (!z) {
+            if (i < this.e - 1) {
+                return i + 1;
+            }
+            return -1;
+        }
+        xta xtaVar = this.f;
+        int i2 = xtaVar.c[i] + 1;
+        int[] iArr = xtaVar.b;
+        if (i2 < iArr.length) {
+            return iArr[i2];
+        }
+        return -1;
+    }
+
+    public final dqe x(int i) {
+        return this.k[i];
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public vq8(ArrayList arrayList, xta xtaVar) {
+        this(r0, r1, xtaVar);
+        dqe[] dqeVarArr = new dqe[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            dqeVarArr[i2] = ((m77) obj).b();
+            i2++;
+        }
+        Object[] objArr = new Object[arrayList.size()];
+        int size2 = arrayList.size();
+        int i4 = 0;
+        while (i4 < size2) {
+            Object obj2 = arrayList.get(i4);
+            i4++;
+            objArr[i] = ((m77) obj2).a();
+            i++;
         }
     }
 }

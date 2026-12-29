@@ -1,33 +1,27 @@
 // default package
 
-import androidx.appcompat.widget.SearchView;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class v4a {
+    public static final v4a a;
+    public static final v4a b;
+    public static final /* synthetic */ v4a[] c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class v4a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SearchView b;
-
-    public /* synthetic */ v4a(SearchView searchView, byte b) {
-        this.a = b;
-        this.b = searchView;
+    static {
+        v4a v4aVar = new v4a("LINE", 0);
+        a = v4aVar;
+        v4a v4aVar2 = new v4a("TAB", 1);
+        b = v4aVar2;
+        c = new v4a[]{v4aVar, v4aVar2};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SearchView searchView = this.b;
-        switch (b) {
-            case 0:
-                searchView.r();
-                break;
-            default:
-                s63 s63Var = searchView.l0;
-                if (s63Var instanceof knb) {
-                    s63Var.b(null);
-                    break;
-                }
-                break;
-        }
+    public static v4a valueOf(String str) {
+        return (v4a) Enum.valueOf(v4a.class, str);
+    }
+
+    public static v4a[] values() {
+        return (v4a[]) c.clone();
     }
 }

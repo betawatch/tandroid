@@ -1,36 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class kf7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gj7 b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ Runnable[] c;
 
-    public /* synthetic */ kf7(gj7 gj7Var, TLRPC.TL_error tL_error, long j, byte b) {
+    public /* synthetic */ kf7(boolean[] zArr, Runnable[] runnableArr, byte b) {
         this.a = b;
-        this.b = gj7Var;
-        this.c = tL_error;
-        this.d = j;
+        this.b = zArr;
+        this.c = runnableArr;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        gj7 gj7Var = this.b;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                gj7Var.D(j, tL_error.text);
-                yv7.f(gj7Var.currentAccount).k(yv7.N5, Long.valueOf(j));
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 1:
+                OpusDred.lambda$whenReadyForGroupCall$1(zArr, runnableArr);
                 break;
             default:
-                gj7Var.D(j, tL_error.text);
-                gj7Var.q1.remove(Long.valueOf(j));
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    break;
+                }
                 break;
         }
     }

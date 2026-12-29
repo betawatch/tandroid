@@ -1,69 +1,138 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import java.nio.charset.StandardCharsets;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class fnf extends EditTextBoldCursor {
-    public int Q1;
-    public final rm R1;
-    public final uo S1;
-    public final /* synthetic */ wie T1;
+public final class fnf extends View {
+    public StaticLayout a;
+    public final RectF b;
+    public final Paint c;
+    public final Paint d;
+    public String e;
+    public final TextPaint f;
+    public int h;
+    public boolean n;
+    public final Drawable r;
+    public final zff s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fnf(Context context, wie wieVar) {
-        super(context);
-        this.T1 = wieVar;
-        this.Q1 = 960;
-        this.R1 = new rm(this);
-        uo uoVar = new uo(false, true, true);
-        this.S1 = uoVar;
-        uoVar.n(0.2f, 160L, h63.h);
-        uoVar.w(nm.M(15.33f));
-        uoVar.b = 5;
-        uoVar.setCallback(this);
+    public fnf(Activity activity) {
+        super(activity);
+        this.b = new RectF();
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.h = 4;
+        this.n = false;
+        this.s = new zff(this, (byte) 18);
+        textPaint.setTextSize(nm.M(15.0f));
+        textPaint.setColor(-1);
+        paint.setColor(so2.p(-1, ex7.F3));
+        paint2.setColor(so2.p(-1, ex7.m1));
+        Drawable drawable = activity.getDrawable(R.drawable.calls_decline);
+        this.r = drawable;
+        drawable.setBounds(0, 0, nm.M(24.0f), nm.M(24.0f));
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.R1.a(aje.u0(this.Q1 <= 0 ? aje.j7 : aje.J5, this.T1), false);
-        uo uoVar = this.S1;
-        uoVar.u(a);
-        int M = nm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
-        int height = getHeight() + getScrollY();
-        uoVar.setBounds(M - nm.M(48.0f), height - Math.min(nm.M(44.0f), getHeight()), M, height);
-        uoVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, rx3, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, rx3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        uo uoVar = this.S1;
-        if (uoVar == null) {
+    public final void a() {
+        zff zffVar = this.s;
+        removeCallbacks(zffVar);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
             return;
         }
-        this.Q1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
-        uoVar.a();
-        int i4 = this.Q1;
-        uoVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
+        String h0 = nm.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
+        String str = this.e;
+        if (str == null || !str.equals(h0)) {
+            this.e = h0;
+            if (this.a == null) {
+                requestLayout();
+            }
+            String str2 = this.e;
+            TextPaint textPaint = this.f;
+            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        postDelayed(zffVar, 300L);
         invalidate();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.S1 || super.verifyDrawable(drawable);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        StaticLayout staticLayout = this.a;
+        int i = 0;
+        int M = staticLayout == null ? 0 : nm.M(21.0f) + staticLayout.getWidth();
+        canvas.save();
+        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
+        canvas.save();
+        if (this.n) {
+            canvas.translate(-nm.M(7.0f), -nm.M(3.0f));
+            this.r.draw(canvas);
+        } else {
+            canvas.translate(0.0f, (getMeasuredHeight() - nm.M(11.0f)) / 2.0f);
+            while (i < 4) {
+                int i2 = i + 1;
+                Paint paint = i2 > this.h ? this.d : this.c;
+                float f = i;
+                float O = nm.O(4.16f) * f;
+                float O2 = nm.O(2.75f) * (3 - i);
+                float O3 = nm.O(2.75f) + (nm.O(4.16f) * f);
+                float M2 = nm.M(11.0f);
+                RectF rectF = this.b;
+                rectF.set(O, O2, O3, M2);
+                canvas.drawRoundRect(rectF, nm.O(0.7f), nm.O(0.7f), paint);
+                i = i2;
+            }
+        }
+        canvas.restore();
+        if (staticLayout != null) {
+            canvas.translate(nm.M(21.0f), 0.0f);
+            staticLayout.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        StaticLayout staticLayout = this.a;
+        if (staticLayout != null) {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
+        } else {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(15.0f));
+        }
+    }
+
+    public void setSignalBarCount(int i) {
+        this.h = i;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        if (getVisibility() != i) {
+            if (i == 0) {
+                this.e = "00:00";
+                String str = this.e;
+                TextPaint textPaint = this.f;
+                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                a();
+            } else {
+                this.e = null;
+                this.a = null;
+            }
+        }
+        super.setVisibility(i);
     }
 }

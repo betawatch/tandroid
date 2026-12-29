@@ -1,45 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class dci extends vgi {
-    private static final dci zzb;
-    private int zzd;
-    private String zze = "";
-    private dhi zzf;
-    private dhi zzg;
-    private boolean zzh;
+public final class dci extends c4 {
+    public static final Parcelable.Creator<dci> CREATOR = new w5i(11);
+    public final float a;
+    public final int b;
 
-    static {
-        dci dciVar = new dci();
-        zzb = dciVar;
-        vgi.e(dci.class, dciVar);
+    public dci(float f, int i) {
+        this.a = f;
+        this.b = i;
     }
 
-    public dci() {
-        rii riiVar = rii.d;
-        this.zzf = riiVar;
-        this.zzg = riiVar;
-    }
-
-    @Override // vgi
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new sii(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဈ\u0000\u0002\u001b\u0003\u001b\u0004ဇ\u0001", new Object[]{"zzd", "zze", "zzf", f9i.class, "zzg", j8i.class, "zzh"});
-        }
-        if (i2 == 3) {
-            return new dci();
-        }
-        if (i2 == 4) {
-            return new wai(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeFloat(this.a);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        n0i.s(parcel, r);
     }
 }

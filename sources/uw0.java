@@ -1,27 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uw0 implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nx3 b;
+import android.webkit.GeolocationPermissions;
 
-    public /* synthetic */ uw0(nx3 nx3Var, byte b) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class uw0 implements pv2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ax0 b;
+    public final /* synthetic */ GeolocationPermissions.Callback c;
+    public final /* synthetic */ String d;
+
+    public /* synthetic */ uw0(ax0 ax0Var, GeolocationPermissions.Callback callback, String str, byte b) {
         this.a = b;
-        this.b = nx3Var;
+        this.b = ax0Var;
+        this.c = callback;
+        this.d = str;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
+    @Override // pv2
+    public final void accept(Object obj) {
         byte b = this.a;
-        nx3 nx3Var = this.b;
+        byte b2 = 1;
+        String str = this.d;
+        GeolocationPermissions.Callback callback = this.c;
+        ax0 ax0Var = this.b;
+        Boolean bool = (Boolean) obj;
         switch (b) {
             case 0:
-                nm.x1(nx3Var);
-                nm.i3((Runnable) obj, 80L);
+                if (ax0Var.a != null) {
+                    ax0Var.a = null;
+                    if (!bool.booleanValue()) {
+                        callback.invoke(str, false, false);
+                        break;
+                    } else {
+                        uw0 uw0Var = new uw0(ax0Var, callback, str, b2);
+                        boolean z = hx0.U0;
+                        ax0Var.e.U.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, uw0Var);
+                        break;
+                    }
+                }
                 break;
             default:
-                nx3Var.I(((Integer) obj).intValue());
+                callback.invoke(str, bool.booleanValue(), false);
+                if (bool.booleanValue()) {
+                    ax0Var.e.U.a0 = true;
+                    break;
+                }
                 break;
         }
     }

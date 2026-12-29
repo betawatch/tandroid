@@ -1,83 +1,117 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
-import android.widget.TextView;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class dza extends c3f {
-    static {
-        c3f.h(new dza());
+public final class dza implements Iterator {
+    public String b;
+    public final CharSequence c;
+    public final pl1 d;
+    public final /* synthetic */ h39 h;
+    public int a = 2;
+    public int e = 0;
+    public int f = ConnectionsManager.DEFAULT_DATACENTER_ID;
+
+    public dza(h39 h39Var, ul9 ul9Var, CharSequence charSequence) {
+        this.h = h39Var;
+        this.d = (pl1) ul9Var.b;
+        this.c = charSequence;
     }
 
-    public static d3f i(int i, cza czaVar) {
-        d3f M = d3f.M(dza.class);
-        M.v = 1;
-        M.A = i;
-        M.H = czaVar;
-        return M;
-    }
-
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
         String str;
-        eza ezaVar = (eza) view;
-        cza czaVar = (cza) d3fVar.H;
-        int i = d3fVar.A;
-        Integer[] numArr = new Integer[1];
-        ezaVar.s = i == 0;
-        cg0 cg0Var = ezaVar.d;
-        TextView textView = ezaVar.e;
-        m45 m45Var = ezaVar.c;
-        ezaVar.w = czaVar;
-        if (i == 0) {
-            m45Var.d(null);
-            m45Var.e(null);
-            tpc tpcVar = czaVar.c;
-            textView.setText(tpcVar.name);
-            ezaVar.b(80, d3fVar.H, tpcVar.document, true);
-            cg0Var.setColorFilter(null);
-            m45Var.A = aje.xi;
-            str = c3b.y1(tpcVar.rarity, numArr);
-        } else if (i == 1) {
-            rpc rpcVar = czaVar.a;
-            xpc xpcVar = czaVar.b;
-            m45Var.d(rpcVar);
-            m45Var.e(xpcVar);
-            m45Var.A = aje.X5;
-            textView.setText(rpcVar.name);
-            ezaVar.b(48, d3fVar.H, xpcVar.document, false);
-            cg0Var.setColorFilter(new PorterDuffColorFilter(ro2.p(rpcVar.pattern_color, 64), PorterDuff.Mode.SRC_IN));
-            str = c3b.y1(rpcVar.rarity, numArr);
-        } else if (i == 2) {
-            rpc rpcVar2 = czaVar.a;
-            xpc xpcVar2 = czaVar.b;
-            m45Var.d(rpcVar2);
-            m45Var.e(xpcVar2);
-            m45Var.A = aje.X5;
-            textView.setText(xpcVar2.name);
-            ezaVar.b(64, d3fVar.H, xpcVar2.document, false);
-            cg0Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            str = c3b.y1(xpcVar2.rarity, numArr);
-        } else {
-            str = "";
+        int i;
+        wyh.q(this.a != 4);
+        int F = nu8.F(this.a);
+        if (F == 0) {
+            return true;
         }
-        if (i == 0) {
-            cke.X(textView, aje.d5, ezaVar.a);
-        } else {
-            cke.q(textView);
-            textView.setTextColor(-1);
+        if (F != 2) {
+            this.a = 4;
+            int i2 = this.e;
+            while (true) {
+                int i3 = this.e;
+                if (i3 == -1) {
+                    this.a = 3;
+                    str = null;
+                    break;
+                }
+                sl1 sl1Var = (sl1) this.h.b;
+                CharSequence charSequence = this.c;
+                int length = charSequence.length();
+                wyh.m(i3, length);
+                while (true) {
+                    if (i3 >= length) {
+                        i3 = -1;
+                        break;
+                    }
+                    if (sl1Var.b(charSequence.charAt(i3))) {
+                        break;
+                    }
+                    i3++;
+                }
+                if (i3 == -1) {
+                    i3 = charSequence.length();
+                    this.e = -1;
+                    i = -1;
+                } else {
+                    i = i3 + 1;
+                    this.e = i;
+                }
+                if (i == i2) {
+                    int i4 = i + 1;
+                    this.e = i4;
+                    if (i4 > charSequence.length()) {
+                        this.e = -1;
+                    }
+                } else {
+                    pl1 pl1Var = this.d;
+                    if (i2 < i3) {
+                        charSequence.charAt(i2);
+                        pl1Var.getClass();
+                        charSequence.charAt(i3 - 1);
+                        pl1Var.getClass();
+                    }
+                    int i5 = this.f;
+                    if (i5 == 1) {
+                        i3 = charSequence.length();
+                        this.e = -1;
+                        if (i3 > i2) {
+                            charSequence.charAt(i3 - 1);
+                            pl1Var.getClass();
+                        }
+                    } else {
+                        this.f = i5 - 1;
+                    }
+                    str = charSequence.subSequence(i2, i3).toString();
+                }
+            }
+            this.b = str;
+            if (this.a != 3) {
+                this.a = 1;
+                return true;
+            }
         }
-        ezaVar.f.setText(str);
-        ezaVar.h = numArr[0];
-        ezaVar.a();
+        return false;
     }
 
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new eza(context, wieVar);
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            wa5.o();
+            return null;
+        }
+        this.a = 2;
+        String str = this.b;
+        this.b = null;
+        return str;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException();
     }
 }

@@ -2,27 +2,26 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xh4 extends vy2 {
-    public yh4 a;
-    public Object b;
-    public Object c;
-    public ji4 d;
-    public /* synthetic */ Object e;
-    public final /* synthetic */ yh4 f;
-    public int h;
+public final class xh4 extends xy2 {
+    public zh4 a;
+    public fh4 b;
+    public boolean c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ zh4 e;
+    public int f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xh4(yh4 yh4Var, vy2 vy2Var) {
-        super(vy2Var);
-        this.f = yh4Var;
+    public xh4(zh4 zh4Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.e = zh4Var;
     }
 
     @Override // oh0
     public final Object invokeSuspend(Object obj) {
-        this.e = obj;
-        this.h |= TLObject.FLAG_31;
-        return this.f.b(null, this);
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.a(null, this);
     }
 }

@@ -1,42 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class rme implements f1a {
-    public final f1a a;
-    public final long b;
+import android.animation.ValueAnimator;
 
-    public rme(f1a f1aVar, long j) {
-        this.a = f1aVar;
-        this.b = j;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rme implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tme b;
+
+    public /* synthetic */ rme(tme tmeVar, byte b) {
+        this.a = b;
+        this.b = tmeVar;
     }
 
-    @Override // f1a
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override // f1a
-    public final boolean d() {
-        return this.a.d();
-    }
-
-    @Override // f1a
-    public final void e() {
-        this.a.e();
-    }
-
-    @Override // f1a
-    public final int o(long j) {
-        return this.a.o(j - this.b);
-    }
-
-    @Override // f1a
-    public final int p(dy3 dy3Var, wb3 wb3Var, int i) {
-        int p = this.a.p(dy3Var, wb3Var, i);
-        if (p == -4) {
-            wb3Var.e += this.b;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        tme tmeVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tmeVar.a.setStyleMorphProgress(floatValue);
+                tmeVar.x = floatValue;
+                tmeVar.requestLayout();
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tmeVar.s = floatValue2;
+                tmeVar.x = floatValue2;
+                tmeVar.requestLayout();
+                tmeVar.invalidate();
+                break;
         }
-        return p;
     }
 }

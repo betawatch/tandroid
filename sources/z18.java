@@ -1,41 +1,55 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class z18 implements ea6, jc1 {
+    public final z96 a;
+    public final uu4 b;
+    public a28 c;
+    public final /* synthetic */ b28 d;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class z18 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ yv7 b;
-    public final /* synthetic */ uv7[] c;
-
-    public /* synthetic */ z18(yv7 yv7Var, uv7[] uv7VarArr) {
-        this.b = yv7Var;
-        this.c = uv7VarArr;
+    public z18(b28 b28Var, z96 z96Var, uu4 uu4Var) {
+        uu4Var.getClass();
+        this.d = b28Var;
+        this.a = z96Var;
+        this.b = uu4Var;
+        z96Var.a(this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uv7[] uv7VarArr = this.c;
-        yv7 yv7Var = this.b;
-        switch (b) {
-            case 0:
-                uv7 uv7Var = uv7VarArr[0];
-                if (uv7Var != null) {
-                    yv7Var.n(uv7Var, 1);
-                    uv7VarArr[0] = null;
-                    break;
-                }
-                break;
-            default:
-                OpusDred.lambda$loadDocument$12(yv7Var, uv7VarArr);
-                break;
+    @Override // ea6
+    public final void b(ha6 ha6Var, x96 x96Var) {
+        if (x96Var == x96.ON_START) {
+            b28 b28Var = this.d;
+            vt vtVar = b28Var.b;
+            uu4 uu4Var = this.b;
+            vtVar.addLast(uu4Var);
+            a28 a28Var = new a28(b28Var, uu4Var);
+            uu4Var.b.add(a28Var);
+            b28Var.c();
+            uu4Var.c = new f23(0, b28Var, b28.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
+            this.c = a28Var;
+            return;
+        }
+        if (x96Var != x96.ON_STOP) {
+            if (x96Var == x96.ON_DESTROY) {
+                cancel();
+            }
+        } else {
+            a28 a28Var2 = this.c;
+            if (a28Var2 != null) {
+                a28Var2.cancel();
+            }
         }
     }
 
-    public /* synthetic */ z18(uv7[] uv7VarArr, yv7 yv7Var) {
-        this.c = uv7VarArr;
-        this.b = yv7Var;
+    @Override // jc1
+    public final void cancel() {
+        this.a.b(this);
+        this.b.b.remove(this);
+        a28 a28Var = this.c;
+        if (a28Var != null) {
+            a28Var.cancel();
+        }
+        this.c = null;
     }
 }

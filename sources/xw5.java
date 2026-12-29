@@ -2,48 +2,68 @@
 
 import android.content.ClipDescription;
 import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
+import android.os.Bundle;
+import android.os.ResultReceiver;
+import android.text.TextUtils;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xw5 implements yw5 {
-    public final InputContentInfo a;
+public final class xw5 extends InputConnectionWrapper {
+    public final /* synthetic */ yw5 a;
 
-    public xw5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xw5(InputConnection inputConnection, yw5 yw5Var) {
+        super(inputConnection, false);
+        this.a = yw5Var;
     }
 
-    @Override // yw5
-    public final Uri a() {
-        return this.a.getContentUri();
-    }
-
-    @Override // yw5
-    public final void b() {
-        this.a.requestPermission();
-    }
-
-    @Override // yw5
-    public final Uri c() {
-        return this.a.getLinkUri();
-    }
-
-    @Override // yw5
-    public final Object d() {
-        return this.a;
-    }
-
-    @Override // yw5
-    public final void e() {
-        this.a.releasePermission();
-    }
-
-    @Override // yw5
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
-
-    public xw5(Object obj) {
-        this.a = (InputContentInfo) obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+    public final boolean performPrivateCommand(String str, Bundle bundle) {
+        Object[] objArr;
+        ResultReceiver resultReceiver;
+        yw5 yw5Var = this.a;
+        boolean z = false;
+        z = false;
+        z = false;
+        z = false;
+        if (bundle != null) {
+            if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
+                objArr = false;
+            } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
+                objArr = true;
+            }
+            try {
+                resultReceiver = (ResultReceiver) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER");
+                try {
+                    Uri uri = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI");
+                    ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION");
+                    Uri uri2 = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI");
+                    int i = bundle.getInt(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS");
+                    Bundle bundle2 = (Bundle) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS");
+                    if (uri != null && clipDescription != null) {
+                        z = yw5Var.b(new nk4(uri, clipDescription, uri2), i, bundle2);
+                    }
+                    if (resultReceiver != null) {
+                        resultReceiver.send(z ? 1 : 0, null);
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    if (resultReceiver != null) {
+                        resultReceiver.send(0, null);
+                    }
+                    throw th;
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                resultReceiver = null;
+            }
+        }
+        if (z) {
+            return true;
+        }
+        return super.performPrivateCommand(str, bundle);
     }
 }

@@ -1,39 +1,33 @@
 // default package
 
-import android.text.TextUtils;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class uy4 extends bz4 {
-    public final /* synthetic */ cz4 y;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class uy4 extends sh9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dz4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uy4(cz4 cz4Var) {
-        super(cz4Var);
-        this.y = cz4Var;
+    public /* synthetic */ uy4(dz4 dz4Var, byte b) {
+        this.a = b;
+        this.b = dz4Var;
     }
 
-    @Override // bz4
-    public final void F(boolean z) {
-        cz4 cz4Var = this.y;
-        r7 r7Var = cz4Var.K;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
-        }
-        cz4Var.s.e(z, true);
-    }
-
-    @Override // of9
-    public final void f() {
-        super.f();
-        boolean isEmpty = TextUtils.isEmpty(this.f);
-        zab zabVar = this.y.s;
-        if (isEmpty) {
-            zabVar.setStickerType(11);
-            zabVar.d.setText(ki6.M0(2131745322, null));
-        } else {
-            zabVar.setStickerType(1);
-            zabVar.d.setText(ki6.a0(null, null, 2131747735, this.f));
+    @Override // sh9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        dz4 dz4Var = this.b;
+        switch (b) {
+            case 0:
+                dz4Var.invalidate();
+                break;
+            default:
+                r7 r7Var = dz4Var.K;
+                if (dz4Var.n.M1 && r7Var != null && r7Var.getSearchField() != null) {
+                    nm.x1(r7Var.getSearchContainer());
+                    break;
+                }
+                break;
         }
     }
 }

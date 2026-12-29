@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public class nn0 implements an0 {
-    public final wie a;
+    public final ule a;
     public mn0 b;
     public mn0 c;
     public mn0 d;
@@ -13,8 +13,8 @@ public class nn0 implements an0 {
     public float n;
     public float r;
 
-    public nn0(wie wieVar) {
-        this.a = wieVar;
+    public nn0(ule uleVar) {
+        this.a = uleVar;
         float O = nm.O(1.0f);
         float O2 = nm.O(0.33333334f);
         this.n = O;
@@ -31,7 +31,7 @@ public class nn0 implements an0 {
     }
 
     @Override // an0
-    public int M1() {
+    public int N1() {
         return a(this.b);
     }
 
@@ -55,11 +55,11 @@ public class nn0 implements an0 {
         if (mn0Var == null) {
             return 0;
         }
-        wie wieVar = this.a;
-        if ((wieVar instanceof x73) || (wieVar == null ? aje.I.o() : wieVar.a())) {
+        ule uleVar = this.a;
+        if ((uleVar instanceof y73) || (uleVar == null ? yle.I.o() : uleVar.a())) {
             z = true;
         }
-        return mn0Var.e(wieVar, z);
+        return mn0Var.e(uleVar, z);
     }
 
     public float b() {
@@ -83,13 +83,13 @@ public class nn0 implements an0 {
     }
 
     @Override // an0
-    public final int l() {
-        return a(this.e);
+    public int k0() {
+        return a(this.c);
     }
 
     @Override // an0
-    public int l0() {
-        return a(this.c);
+    public final int l() {
+        return a(this.e);
     }
 
     @Override // an0

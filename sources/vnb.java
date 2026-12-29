@@ -1,44 +1,25 @@
 // default package
 
-import android.view.MenuItem;
-import java.lang.reflect.Method;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vnb implements MenuItem.OnMenuItemClickListener {
-    public static final Class[] d = {MenuItem.class};
-    public final /* synthetic */ byte a = 0;
-    public Object b;
-    public Object c;
+public abstract class vnb extends Exception {
+    public final String a;
 
-    public vnb(r87 r87Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
-        this.c = r87Var;
-        this.b = onMenuItemClickListener;
+    public vnb(String str, String str2) {
+        super(str, null);
+        this.a = str2;
     }
 
-    @Override // android.view.MenuItem.OnMenuItemClickListener
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        switch (this.a) {
-            case 0:
-                Object obj = this.b;
-                Method method = (Method) this.c;
-                boolean z = false;
-                try {
-                    if (method.getReturnType() == Boolean.TYPE) {
-                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
-                    } else {
-                        method.invoke(obj, menuItem);
-                        z = true;
-                    }
-                } catch (Exception e) {
-                    wte.l(e);
-                }
-                return z;
-            default:
-                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((r87) this.c).f(menuItem));
-        }
+    @Override // java.lang.Throwable
+    public final String toString() {
+        String str = this.a;
+        return h50.k(new StringBuilder(), super.toString(), str != null ? h50.i("; request-id: ", str) : "");
     }
 
-    public /* synthetic */ vnb() {
+    public vnb(String str, String str2, IOException iOException) {
+        super(str, iOException);
+        this.a = str2;
     }
 }

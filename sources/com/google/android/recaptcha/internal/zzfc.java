@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzfc extends dob implements kx4 {
+final class zzfc extends lqb implements lx4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzhk zzc;
@@ -11,8 +11,8 @@ final class zzfc extends dob implements kx4 {
     final /* synthetic */ long zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfc(zzhk zzhkVar, zzfp zzfpVar, zzxn zzxnVar, long j, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzfc(zzhk zzhkVar, zzfp zzfpVar, zzxn zzxnVar, long j, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzc = zzhkVar;
         this.zzd = zzfpVar;
         this.zze = zzxnVar;
@@ -20,13 +20,13 @@ final class zzfc extends dob implements kx4 {
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        return new zzfc(this.zzc, this.zzd, this.zze, this.zzf, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzfc(this.zzc, this.zzd, this.zze, this.zzf, wy2Var);
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfc) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzfc) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x003d, code lost:
@@ -48,9 +48,9 @@ final class zzfc extends dob implements kx4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zzb;
-        qz2 qz2Var = qz2.a;
+        sz2 sz2Var = sz2.a;
         if (i == 0) {
-            gwh.b(obj);
+            wzh.b(obj);
             zzhkVar = this.zzc;
             zzfp zzfpVar = this.zzd;
             zzxn zzxnVar = this.zze;
@@ -60,11 +60,11 @@ final class zzfc extends dob implements kx4 {
             obj = new zzhg(new zzfb(zzfpVar, zzxnVar, j, null));
         } else {
             if (i != 1) {
-                gwh.b(obj);
-                return j4f.a;
+                wzh.b(obj);
+                return a8f.a;
             }
             zzhkVar = (zzhk) this.zza;
-            gwh.b(obj);
+            wzh.b(obj);
         }
         this.zza = null;
         this.zzb = 2;

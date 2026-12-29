@@ -1,15 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class r1f {
-    public final float a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class r1f extends re3 {
+    public final /* synthetic */ h2f F;
 
-    public r1f(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
+    public r1f(h2f h2fVar) {
+        this.F = h2fVar;
+    }
+
+    @Override // re3
+    public final void O() {
+        this.F.b.invalidate();
+    }
+
+    @Override // re3
+    public final void P(ci9 ci9Var) {
+        this.F.b.invalidate();
+    }
+
+    @Override // re3, zva
+    public final boolean q(ci9 ci9Var, ci9 ci9Var2, ua9 ua9Var, int i, int i2, int i3, int i4) {
+        h2f h2fVar = this.F;
+        sn8 sn8Var = h2fVar.x1;
+        zmb zmbVar = h2fVar.Q1;
+        if (zmbVar == null || ci9Var == ci9Var2 || ci9Var2.a != sn8Var || zmbVar.getParent() != sn8Var || h2fVar.Q1.getVisibility() != 0) {
+            return super.q(ci9Var, ci9Var2, ua9Var, i, i2, i3, i4);
+        }
+        d(ci9Var);
+        d(ci9Var2);
+        return false;
     }
 }

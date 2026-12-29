@@ -5,21 +5,21 @@ import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class y10 {
-    public final qnb a;
+    public final ypb a;
     public final Handler b;
-    public oa4 c;
+    public pa4 c;
     public n10 d;
     public byte f;
     public b20 h;
     public float g = 1.0f;
     public byte e = 0;
 
-    public y10(Context context, Looper looper, oa4 oa4Var) {
-        this.a = czh.a(new x10(context, (byte) 0));
-        this.c = oa4Var;
+    public y10(Context context, Looper looper, pa4 pa4Var) {
+        this.a = t2i.a(new x10(context, (byte) 0));
+        this.c = pa4Var;
         this.b = new Handler(looper);
     }
 
@@ -38,9 +38,9 @@ public final class y10 {
             float f = i == 4 ? 0.2f : 1.0f;
             if (this.g != f) {
                 this.g = f;
-                oa4 oa4Var = this.c;
-                if (oa4Var != null) {
-                    oa4Var.h.j(34);
+                pa4 pa4Var = this.c;
+                if (pa4Var != null) {
+                    pa4Var.h.j(34);
                 }
             }
         }

@@ -1,19 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class lzg implements mz7 {
-    public static final lzg a = new lzg();
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        fhg.l(emb.p(p9g.class, emb.r(emb.p(p9g.class, new o8g(1)), 2)));
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class lzg implements ServiceConnection {
+    public final int a;
+    public final /* synthetic */ hi0 b;
+
+    public lzg(hi0 hi0Var, int i) {
+        this.b = hi0Var;
+        this.a = i;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        hi0 hi0Var = this.b;
+        if (iBinder == null) {
+            hi0Var.z();
+            return;
         }
-        throw null;
+        synchronized (hi0Var.m) {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
+            hi0Var.n = (queryLocalInterface == null || !(queryLocalInterface instanceof kbg)) ? new kbg(iBinder) : (kbg) queryLocalInterface;
+        }
+        hi0 hi0Var2 = this.b;
+        int i = this.a;
+        cch cchVar = new cch(hi0Var2, 0, null);
+        rhg rhgVar = hi0Var2.k;
+        rhgVar.sendMessage(rhgVar.obtainMessage(7, i, -1, cchVar));
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        hi0 hi0Var = this.b;
+        synchronized (hi0Var.m) {
+            hi0Var.n = null;
+        }
+        hi0 hi0Var2 = this.b;
+        int i = this.a;
+        rhg rhgVar = hi0Var2.k;
+        rhgVar.sendMessage(rhgVar.obtainMessage(6, i, 1));
     }
 }

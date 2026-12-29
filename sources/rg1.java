@@ -1,94 +1,88 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rg1 implements RequestDelegate {
+public final /* synthetic */ class rg1 implements vm7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jh1 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ rg1(jh1 jh1Var, byte b) {
+    public /* synthetic */ rg1(Object obj, byte b) {
         this.a = b;
-        this.b = jh1Var;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // vm7
+    public final void a(int i) {
+        bn8 bn8Var;
         byte b = this.a;
-        final byte b2 = 0;
-        final jh1 jh1Var = this.b;
+        vk vkVar = vk.b;
+        vk vkVar2 = vk.a;
+        Object obj = this.b;
+        byte b2 = 1;
         switch (b) {
             case 0:
-                if (tLObject != null) {
-                    final j6d j6dVar = (j6d) tLObject;
-                    final byte b3 = 1;
-                    nm.h3(new Runnable() { // from class: pg1
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b3;
-                            j6d j6dVar2 = j6dVar;
-                            jh1 jh1Var2 = jh1Var;
-                            switch (b4) {
-                                case 0:
-                                    jh1Var2.d1(j6dVar2);
-                                    break;
-                                default:
-                                    jh1Var2.e1(j6dVar2);
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                }
+                ((kh1) obj).f1(true);
                 break;
             case 1:
-                jh1Var.getClass();
-                if (tLObject instanceof Vector) {
-                    ArrayList<T> arrayList = ((Vector) tLObject).objects;
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        if (arrayList.get(i) instanceof qzc) {
-                            arrayList2.add((qzc) arrayList.get(i));
-                        }
-                    }
-                    jh1Var.getMessagesController().q4(arrayList2, false);
-                    break;
-                }
+                b62 b62Var = (b62) obj;
+                w22 w22Var = b62Var.d;
+                qk.X(w22Var.Q2, w22Var.k0(), w22Var.f0() + 1, new fs0(b62Var, i, b2));
                 break;
             case 2:
-                jh1Var.getClass();
-                nm.h3(new z11(jh1Var, tLObject, (byte) 22));
+                o35 o35Var = (o35) obj;
+                if (i == 0) {
+                    vkVar = vkVar2;
+                }
+                o35Var.A0(uk.j(0L, vkVar), true, false, true);
+                o35Var.q1.setText("");
                 break;
             case 3:
-                if (tLObject != null) {
-                    final j6d j6dVar2 = (j6d) tLObject;
-                    nm.h3(new Runnable() { // from class: pg1
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b2;
-                            j6d j6dVar22 = j6dVar2;
-                            jh1 jh1Var2 = jh1Var;
-                            switch (b4) {
-                                case 0:
-                                    jh1Var2.d1(j6dVar22);
-                                    break;
-                                default:
-                                    jh1Var2.e1(j6dVar22);
-                                    break;
-                            }
-                        }
-                    });
+                ((NotificationsCustomSettingsActivity) obj).y0(true);
+                break;
+            case 4:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.m9;
+                if (photoViewer.H != null && (bn8Var = photoViewer.i0) != null && i > 0) {
+                    v41.F(bn8Var, true).j();
                     break;
                 }
                 break;
-            default:
-                nm.h3(new fx0(jh1Var, tL_error, tLObject, (byte) 15));
+            case 5:
+                ProfileActivity profileActivity = (ProfileActivity) obj;
+                RectF rectF = ProfileActivity.o7;
+                if (i != 1) {
+                    profileActivity.getNotificationCenter().k(82, Long.valueOf(profileActivity.h1));
+                    break;
+                } else {
+                    profileActivity.getNotificationCenter().n(profileActivity, 4);
+                    profileActivity.getNotificationCenter().k(4, new Object[0]);
+                    profileActivity.M1 = (byte) 0;
+                    profileActivity.finishFragment();
+                    break;
+                }
+            case 6:
+                a4b a4bVar = (a4b) obj;
+                if (i == 0) {
+                    vkVar = vkVar2;
+                }
+                a4bVar.t = vkVar;
+                a4bVar.a(true);
                 break;
+            default:
+                xxe xxeVar = ((exe) obj).a;
+                if (i != 0) {
+                    xxeVar.finishFragment();
+                    break;
+                } else {
+                    xxeVar.a1(false);
+                    break;
+                }
         }
     }
 }

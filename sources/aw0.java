@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aw0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,9 +20,9 @@ public final /* synthetic */ class aw0 implements Runnable {
         hx0 hx0Var = this.b;
         switch (b) {
             case 0:
-                cx0 cx0Var = hx0Var.a;
-                if (cx0Var != null) {
-                    cx0Var.c(str);
+                dx0 dx0Var = hx0Var.a;
+                if (dx0Var != null) {
+                    dx0Var.c(str);
                     break;
                 }
                 break;
@@ -32,9 +32,9 @@ public final /* synthetic */ class aw0 implements Runnable {
                 hx0Var.a0 = false;
                 hx0Var.b = str;
                 hx0Var.a();
-                cx0 cx0Var2 = hx0Var.a;
-                if (cx0Var2 != null) {
-                    cx0Var2.onResume();
+                dx0 dx0Var2 = hx0Var.a;
+                if (dx0Var2 != null) {
+                    dx0Var2.onResume();
                     hx0Var.a.loadUrl(str);
                     break;
                 }

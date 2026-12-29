@@ -8,17 +8,17 @@ import android.widget.ImageView;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class w30 extends ep {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w30(vsf vsfVar) {
+    public w30(pwf pwfVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = vsfVar;
+        this.c = pwfVar;
     }
 
     @Override // ep
@@ -30,7 +30,7 @@ public final class w30 extends ep {
                 a aVar = (a) obj;
                 j40 j40Var = (j40) obj2;
                 j40Var.J2 = f;
-                hua titleTextView = aVar.getTitleTextView();
+                bwa titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f2 = 1.0f - f;
                 titleTextView.setTranslationX(nm.M(-52.0f) * f2);
@@ -58,42 +58,42 @@ public final class w30 extends ep {
                 yv1Var.n7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 break;
             case 2:
-                qy2 qy2Var = (qy2) obj2;
-                qy2Var.l0 = f;
-                qy2Var.invalidate();
+                sy2 sy2Var = (sy2) obj2;
+                sy2Var.l0 = f;
+                sy2Var.invalidate();
                 break;
             case 3:
-                bl4 bl4Var = (bl4) obj2;
-                bl4Var.B0 = f;
-                int i = bl4Var.c0;
-                wie wieVar = bl4Var.a;
-                bl4Var.b0.setColor(ro2.f(f, aje.u0(i, wieVar), aje.u0(bl4Var.h0, wieVar)));
-                ov ovVar = bl4Var.J;
+                cl4 cl4Var = (cl4) obj2;
+                cl4Var.B0 = f;
+                int i = cl4Var.c0;
+                ule uleVar = cl4Var.a;
+                cl4Var.b0.setColor(so2.f(f, yle.u0(i, uleVar), yle.u0(cl4Var.h0, uleVar)));
+                ov ovVar = cl4Var.J;
                 ovVar.n1();
                 ovVar.invalidate();
-                ((bl4) obj).invalidate();
+                ((cl4) obj).invalidate();
                 break;
             case 4:
                 ((View) obj).setAlpha(f);
-                sg8 sg8Var = ((PhotoViewer) obj2).G1;
-                if (sg8Var != null) {
-                    sg8Var.setVideoThumbFlashAlpha(f);
+                li8 li8Var = ((PhotoViewer) obj2).G1;
+                if (li8Var != null) {
+                    li8Var.setVideoThumbFlashAlpha(f);
                     break;
                 }
                 break;
             case 5:
-                vsf vsfVar = (vsf) obj2;
-                vsfVar.H = f;
-                vsfVar.invalidate();
+                pwf pwfVar = (pwf) obj2;
+                pwfVar.H = f;
+                pwfVar.invalidate();
                 break;
             default:
-                k1g k1gVar = (k1g) obj2;
-                k1gVar.I = f;
-                j1g j1gVar = k1gVar.P;
-                if (j1gVar != null) {
-                    j1gVar.b(f);
+                e5g e5gVar = (e5g) obj2;
+                e5gVar.I = f;
+                d5g d5gVar = e5gVar.P;
+                if (d5gVar != null) {
+                    d5gVar.b(f);
                 }
-                k1gVar.invalidate();
+                e5gVar.invalidate();
                 break;
         }
     }
@@ -108,15 +108,15 @@ public final class w30 extends ep {
             case 1:
                 return Float.valueOf(yv1.Zd);
             case 2:
-                return Float.valueOf(((qy2) obj2).l0);
+                return Float.valueOf(((sy2) obj2).l0);
             case 3:
-                return Float.valueOf(((bl4) obj2).B0);
+                return Float.valueOf(((cl4) obj2).B0);
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                return Float.valueOf(((vsf) obj2).H);
+                return Float.valueOf(((pwf) obj2).H);
             default:
-                return Float.valueOf(((k1g) obj2).I);
+                return Float.valueOf(((e5g) obj2).I);
         }
     }
 
@@ -128,10 +128,10 @@ public final class w30 extends ep {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w30(k1g k1gVar) {
+    public w30(e5g e5gVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = k1gVar;
+        this.c = e5gVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

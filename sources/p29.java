@@ -1,26 +1,41 @@
 // default package
 
-import android.content.Context;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class p29 extends c3b {
-    public final /* synthetic */ byte F3;
-    public final /* synthetic */ q29 G3;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class p29 implements fu5 {
+    public final /* synthetic */ Runnable[] a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ p29(q29 q29Var, Context context, int i, long j, wie wieVar, byte b) {
-        super(context, i, j, wieVar, null);
-        this.F3 = b;
-        this.G3 = q29Var;
+    public p29(Runnable[] runnableArr) {
+        this.a = runnableArr;
     }
 
-    @Override // c3b, dz0, zh0
-    public final u41 i() {
-        byte b = this.F3;
-        q29 q29Var = this.G3;
-        switch (b) {
+    @Override // fu5
+    public final void A(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.A()) {
+            Runnable[] runnableArr = this.a;
+            if (runnableArr[0] != null) {
+                ic9 x = imageReceiver.x();
+                if (x == null) {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                } else if (x.u()) {
+                    x.C0 = new gz8(runnableArr, (byte) 8);
+                } else {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                }
+            }
         }
-        return u41.b0(q29Var.a.a);
+    }
+
+    @Override // fu5
+    public final void p(ImageReceiver imageReceiver) {
+    }
+
+    @Override // fu5
+    public final void J(int i, Drawable drawable) {
     }
 }

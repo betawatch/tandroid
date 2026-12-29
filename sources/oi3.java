@@ -1,35 +1,208 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oi3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xi3 b;
+public final class oi3 extends d01 {
+    public final ni3 R1;
+    public final m81 S1;
+    public final c57 T1;
+    public h81 U1;
+    public final eb5[] V1;
+    public final oi2[] W1;
+    public final LinearLayout X1;
+    public final e81 Y1;
+    public final long Z1;
+    public final x81 a2;
 
-    public /* synthetic */ oi3(xi3 xi3Var, byte b) {
-        this.a = b;
-        this.b = xi3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r6v0 */
+    /* JADX WARN: Type inference failed for: r6v1, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r6v3 */
+    public oi3(t81 t81Var, m81 m81Var, x81 x81Var, c57 c57Var) {
+        super((e) t81Var, false, !x81Var.h(), (ule) null);
+        String M0;
+        int i;
+        String str;
+        ?? r6 = 1;
+        boolean z = false;
+        String str2 = null;
+        int i2 = 8;
+        this.V1 = new eb5[8];
+        this.W1 = new oi2[8];
+        this.T1 = c57Var;
+        this.S1 = m81Var;
+        this.a2 = x81Var;
+        this.Z1 = m81Var.a;
+        this.s0 = false;
+        S0();
+        this.s0 = true;
+        this.t1 = 0.2f;
+        Activity parentActivity = t81Var.getParentActivity();
+        D();
+        this.x0 = false;
+        LinearLayout linearLayout = new LinearLayout(parentActivity);
+        this.X1 = linearLayout;
+        linearLayout.setOrientation(1);
+        ni3 ni3Var = new ni3(getContext(), m81Var.a, c57Var);
+        this.R1 = ni3Var;
+        linearLayout.addView(ni3Var, euh.t(-2, -2, 1, 0, 16, 0, 16));
+        int i3 = 0;
+        oi2 oi2Var = null;
+        while (i3 < i2) {
+            if (i3 == 0) {
+                M0 = fj6.M0(2131748399, str2);
+                i = yle.Uj;
+            } else if (i3 == r6) {
+                M0 = fj6.M0(2131748365, str2);
+                i = yle.Qj;
+            } else if (i3 == 2) {
+                M0 = fj6.M0(2131748404, str2);
+                i = yle.Rj;
+            } else if (i3 == 3) {
+                M0 = fj6.M0(2131748401, str2);
+                i = yle.Sj;
+            } else if (i3 == 4) {
+                M0 = fj6.M0(2131748411, str2);
+                i = yle.Vj;
+            } else if (i3 == 5) {
+                M0 = fj6.M0(2131748397, str2);
+                i = yle.Wj;
+            } else if (i3 == 7) {
+                M0 = fj6.M0(2131748396, str2);
+                i = yle.Xj;
+            } else {
+                M0 = fj6.M0(2131748402, str2);
+                i = yle.Yj;
+            }
+            String str3 = M0;
+            int i4 = i;
+            n81 n81Var = (n81) m81Var.d.get(i3);
+            long j = n81Var != null ? n81Var.a : 0L;
+            eb5[] eb5VarArr = this.V1;
+            if (j > 0) {
+                eb5 eb5Var = new eb5();
+                Paint paint = new Paint((int) r6);
+                eb5Var.e = paint;
+                eb5Var.b = r6;
+                eb5Var.c = false;
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(nm.M(5.0f));
+                paint.setStrokeCap(Paint.Cap.ROUND);
+                paint.setStrokeJoin(Paint.Join.ROUND);
+                eb5VarArr[i3] = eb5Var;
+                eb5 eb5Var2 = this.V1[i3];
+                eb5Var2.d = j;
+                eb5Var2.a = i4;
+                oi2 oi2Var2 = new oi2(4, 21, null, parentActivity, false);
+                oi2Var2.setTag(Integer.valueOf(i3));
+                oi2Var2.setBackgroundDrawable(yle.L0(false));
+                this.X1.addView(oi2Var2, euh.o(-1, 50));
+                oi2Var2.e(str3, nm.j0(j, false, false), true, true, false);
+                if (oi2Var2.getTextView() != null) {
+                    ane.X(oi2Var2.getTextView(), yle.d5, null);
+                } else {
+                    oi2Var2.setTextColor(yle.v0(null, yle.d5, false));
+                }
+                int i5 = yle.e7;
+                ki2 ki2Var = oi2Var2.r;
+                if (ki2Var != null) {
+                    ki2Var.b(i4, i4, i5);
+                }
+                oi2Var2.setOnClickListener(new vh3(this, x81Var, (byte) 1));
+                this.W1[i3] = oi2Var2;
+                oi2Var = oi2Var2;
+                str = null;
+            } else {
+                str = str2;
+                eb5VarArr[i3] = str;
+                this.W1[i3] = str;
+            }
+            i3++;
+            str2 = str;
+            i2 = 8;
+            r6 = 1;
+        }
+        if (oi2Var != null) {
+            oi2Var.setNeedDivider(false);
+        }
+        ni3 ni3Var2 = this.R1;
+        eb5[] eb5VarArr2 = this.V1;
+        ni3Var2.b = eb5VarArr2;
+        ni3Var2.J = x81Var;
+        ni3Var2.invalidate();
+        ni3Var2.c = new float[eb5VarArr2.length];
+        ni3Var2.d = new float[eb5VarArr2.length];
+        ni3Var2.e = new float[eb5VarArr2.length];
+        ni3Var2.c(false);
+        if (ni3Var2.H > 1) {
+            ni3Var2.f = 0.0f;
+        } else {
+            ni3Var2.f = 1.0f;
+        }
+        e81 e81Var = new e81(this, getContext(), t81Var);
+        this.Y1 = e81Var;
+        int M = nm.M(80.0f);
+        if (e81Var.x == null) {
+            e81Var.w = M;
+            int i6 = 0;
+            while (true) {
+                qjf qjfVar = e81Var.n;
+                if (i6 >= qjfVar.getViewPages().length) {
+                    break;
+                }
+                ch9 a = e81Var.a(qjfVar.getViewPages()[i6]);
+                if (a != null) {
+                    a.setPadding(a.getPaddingLeft(), 0, a.getPaddingRight(), M);
+                }
+                i6++;
+            }
+        }
+        this.Y1.setCacheModel(x81Var);
+        this.Y1.setDelegate(new c57(this, x81Var, z, (byte) 25));
+        yz0 yz0Var = this.s1;
+        if (yz0Var != null) {
+            yz0Var.setChildLayout(this.Y1);
+        } else {
+            U0();
+            this.X1.addView(this.U1, euh.r(-1, 72, 80));
+        }
+        if (this.U1 != null) {
+            this.U1.a(this.R1.a(), true);
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xi3 xi3Var = this.b;
-        switch (b) {
-            case 0:
-                xi3Var.Z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xi3Var.invalidate();
-                break;
-            case 1:
-                xi3Var.a4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xi3Var.invalidate();
-                break;
-            default:
-                xi3Var.C4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xi3Var.invalidate();
-                break;
+    @Override // d01
+    public final bh9 C0(ch9 ch9Var) {
+        return new vc(this, (byte) 5);
+    }
+
+    @Override // d01
+    public final CharSequence F0() {
+        return this.q1.getMessagesController().e1(this.Z1);
+    }
+
+    @Override // d01
+    public final void L0(uwa uwaVar) {
+        this.m1.l(new fq2(this, (byte) 6));
+        if (this.s1 != null) {
+            U0();
+            uwaVar.addView(this.U1, euh.e(-1, 72, 80));
+        }
+    }
+
+    public final void U0() {
+        h81 h81Var = new h81(getContext());
+        this.U1 = h81Var;
+        h81Var.a.setOnClickListener(new uh3(this, (byte) 1));
+        ni3 ni3Var = this.R1;
+        if (ni3Var != null) {
+            this.U1.a(ni3Var.a(), true);
         }
     }
 }

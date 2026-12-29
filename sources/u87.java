@@ -1,18 +1,19 @@
 // default package
 
-import android.widget.PopupWindow;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class u87 extends qq {
+    public final /* synthetic */ d97 h;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class u87 implements PopupWindow.OnDismissListener {
-    public final /* synthetic */ w87 a;
-
-    public u87(w87 w87Var) {
-        this.a = w87Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u87(d97 d97Var, cf3 cf3Var) {
+        super(cf3Var);
+        this.h = d97Var;
     }
 
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        this.a.c();
+    @Override // qq
+    public final void q() {
+        super.q();
+        this.h.D0 = null;
     }
 }

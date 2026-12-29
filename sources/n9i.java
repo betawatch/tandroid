@@ -1,53 +1,36 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class n9i extends o1g {
-    public final nr5 Z(oz7 oz7Var, String str, int i) {
-        Parcel R = R();
-        sig.b(R, oz7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        nr5 T = oz7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+public final class n9i extends pki {
+    private static final n9i zzb;
+    private int zzd;
+    private int zze;
+
+    static {
+        n9i n9iVar = new n9i();
+        zzb = n9iVar;
+        pki.e(n9i.class, n9iVar);
     }
 
-    public final nr5 a0(oz7 oz7Var, String str, int i) {
-        Parcel R = R();
-        sig.b(R, oz7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        nr5 T = oz7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final nr5 b0(oz7 oz7Var, String str, boolean z, long j) {
-        Parcel R = R();
-        sig.b(R, oz7Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        nr5 T = oz7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final nr5 c0(oz7 oz7Var, String str, int i, oz7 oz7Var2) {
-        Parcel R = R();
-        sig.b(R, oz7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        sig.b(R, oz7Var2);
-        Parcel P = P(R, 8);
-        nr5 T = oz7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    @Override // pki
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new mmi(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", fm5.n});
+        }
+        if (i2 == 3) {
+            return new n9i();
+        }
+        if (i2 == 4) {
+            return new reh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

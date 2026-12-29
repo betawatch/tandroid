@@ -1,55 +1,40 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Context;
+import java.util.HashSet;
+import org.telegram.ui.c0;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class lme extends hb9 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class lme extends u01 implements rle {
+    public int e;
+    public final /* synthetic */ c0 f;
 
-    static {
-        String str = t7f.a;
-        d = "1";
-        e = "2";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lme(c0 c0Var, Context context) {
+        super(context);
+        this.f = c0Var;
     }
 
-    public lme() {
-        this.b = false;
-        this.c = false;
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(yle.Ej));
     }
 
-    @Override // hb9
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // hb9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(hb9.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof lme)) {
-            return false;
+    @Override // rle
+    public final void updateColors() {
+        t01 t01Var = this.d;
+        if (t01Var != null) {
+            try {
+                int v0 = yle.v0(null, yle.Ej, false);
+                if (v0 != this.e) {
+                    this.e = v0;
+                    t01Var.setOuterColor(v0);
+                    t01Var.invalidate();
+                }
+            } catch (Exception e) {
+                ug4.g(e, true);
+            }
         }
-        lme lmeVar = (lme) obj;
-        return this.c == lmeVar.c && this.b == lmeVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public lme(boolean z) {
-        this.b = true;
-        this.c = z;
     }
 }

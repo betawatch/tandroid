@@ -1,21 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class g9d extends TLObject {
-    public static g9d a(InputSerializedData inputSerializedData, int i, boolean z) {
-        g9d g9dVar;
-        if (i != 16313608) {
-            g9dVar = i != 732034510 ? null : new i9d();
-        } else {
-            h9d h9dVar = new h9d();
-            h9dVar.colors = new ArrayList<>();
-            g9dVar = h9dVar;
-        }
-        return (g9d) TLObject.TLdeserialize("help.PeerColors", g9dVar, inputSerializedData, i, z);
+public final class g9d extends f9d {
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "channels.channelParticipants";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.count = inputSerializedData.readInt32(z);
+        this.participants = Vector.deserialize(inputSerializedData, new wxc((byte) 26), z);
+        this.chats = Vector.deserialize(inputSerializedData, new nfe((byte) 12), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1699676497);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.participants);
+        Vector.serialize(outputSerializedData, this.chats);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

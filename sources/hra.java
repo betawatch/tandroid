@@ -1,53 +1,82 @@
 // default package
 
-import android.util.Log;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class hra extends dob implements mx4 {
-    public boolean a;
-    public /* synthetic */ fr4 b;
-    public /* synthetic */ Throwable c;
-    public final /* synthetic */ mra d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hra implements p5a, er6 {
+    public final /* synthetic */ jra a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hra(mra mraVar, uy2 uy2Var) {
-        super(3, uy2Var);
-        this.d = mraVar;
+    public /* synthetic */ hra(jra jraVar) {
+        this.a = jraVar;
     }
 
-    @Override // mx4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        hra hraVar = new hra(this.d, (uy2) obj3);
-        hraVar.b = (fr4) obj;
-        hraVar.c = (Throwable) obj2;
-        return hraVar.invokeSuspend(j4f.a);
+    @Override // p5a
+    public final sp6 X0() {
+        return null;
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        boolean z = this.a;
-        if (!z) {
-            gwh.b(obj);
-            fr4 fr4Var = this.b;
-            Throwable th = this.c;
-            yha a = this.d.b.a(null);
-            uha uhaVar = new uha(a, null, null);
-            Log.d("FirebaseSessions", "Init session datastore failed with exception message: " + th.getMessage() + ". Emit fallback session " + a.a);
-            this.b = null;
-            this.a = true;
-            Object c = fr4Var.c(uhaVar, this);
-            qz2 qz2Var = qz2.a;
-            if (c == qz2Var) {
-                return qz2Var;
-            }
-        } else {
-            if (!z) {
-                vce.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            }
-            gwh.b(obj);
+    @Override // er6
+    public final boolean b(fr6 fr6Var, boolean z) {
+        int intValue = ((Integer) fr6Var.getTag()).intValue();
+        jra jraVar = this.a;
+        TLObject E = jraVar.E(intValue);
+        if (!(E instanceof TLRPC.ChannelParticipant)) {
+            return false;
         }
-        return j4f.a;
+        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+        tL_chatChannelParticipant.user_id = dc7.G1(channelParticipant.peer);
+        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+        tL_chatChannelParticipant.date = channelParticipant.date;
+        return jraVar.s.s1.h(tL_chatChannelParticipant, true, !z, fr6Var);
+    }
+
+    @Override // p5a
+    public final void q(int i) {
+        jra jraVar = this.a;
+        jraVar.f();
+        if (i != 1) {
+            return;
+        }
+        int i2 = jraVar.r - 1;
+        jraVar.r = i2;
+        if (i2 != 0) {
+            return;
+        }
+        int i3 = 0;
+        while (true) {
+            nsa nsaVar = jraVar.s;
+            lra[] lraVarArr = nsaVar.b0;
+            if (i3 >= lraVarArr.length) {
+                return;
+            }
+            lra lraVar = lraVarArr[i3];
+            if (lraVar.y == 7) {
+                if (jraVar.h == 0) {
+                    lraVar.r.e(false, true);
+                } else {
+                    nsaVar.j(lraVar.h, 0, null);
+                }
+            }
+            i3++;
+        }
+    }
+
+    @Override // p5a
+    public final boolean q1(int i) {
+        return true;
+    }
+
+    @Override // p5a
+    public final sp6 t0() {
+        return null;
+    }
+
+    @Override // p5a
+    public final void H1(ArrayList arrayList) {
     }
 }

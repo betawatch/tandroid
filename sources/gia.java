@@ -1,47 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class gia {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final t83 e;
-    public final String f;
-    public final String g;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-    public gia(String str, String str2, int i, long j, t83 t83Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = t83Var;
-        this.f = str3;
-        this.g = str4;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class gia implements Iterator, wy2 {
+    public byte a;
+    public Object b;
+    public wy2 c;
+
+    public final RuntimeException a() {
+        byte b = this.a;
+        if (b == 4) {
+            return new NoSuchElementException();
+        }
+        if (b == 5) {
+            return new IllegalStateException("Iterator has failed.");
+        }
+        return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    public final void c(Object obj, ao9 ao9Var) {
+        this.b = obj;
+        this.a = (byte) 3;
+        this.c = ao9Var;
+    }
+
+    @Override // wy2
+    public final jz2 getContext() {
+        return a64.a;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b;
+        while (true) {
+            b = this.a;
+            if (b != 0) {
+                break;
+            }
+            this.a = (byte) 5;
+            wy2 wy2Var = this.c;
+            wy2Var.getClass();
+            this.c = null;
+            wy2Var.resumeWith(a8f.a);
+        }
+        if (b == 1) {
+            throw null;
+        }
+        if (b == 2 || b == 3) {
             return true;
         }
-        if (!(obj instanceof gia)) {
+        if (b == 4) {
             return false;
         }
-        gia giaVar = (gia) obj;
-        return uy5.a(this.a, giaVar.a) && uy5.a(this.b, giaVar.b) && this.c == giaVar.c && this.d == giaVar.d && this.e.equals(giaVar.e) && this.f.equals(giaVar.f) && uy5.a(this.g, giaVar.g);
+        throw a();
     }
 
-    public final int hashCode() {
-        int k = (du2.k(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j = this.d;
-        return this.g.hashCode() + du2.k((this.e.hashCode() + ((k + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            if (hasNext()) {
+                return next();
+            }
+            wa5.o();
+            return null;
+        }
+        if (b == 2) {
+            this.a = (byte) 1;
+            throw null;
+        }
+        if (b != 3) {
+            throw a();
+        }
+        this.a = (byte) 0;
+        Object obj = this.b;
+        this.b = null;
+        return obj;
     }
 
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // wy2
+    public final void resumeWith(Object obj) {
+        wzh.b(obj);
+        this.a = (byte) 4;
     }
 }

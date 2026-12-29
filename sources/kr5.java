@@ -1,14 +1,26 @@
 // default package
 
-import android.os.IBinder;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class kr5 {
+    public final xle a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public boolean e;
+    public di h;
+    public tv1 i;
+    public tv1 j;
+    public sw9 k;
+    public wv1 m;
+    public boolean f = true;
+    public boolean g = true;
+    public short l = 200;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class kr5 implements mr5 {
-    public IBinder a;
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public kr5(xle xleVar, int i, boolean z, boolean z2) {
+        this.a = xleVar;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
     }
 }

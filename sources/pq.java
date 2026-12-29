@@ -13,9 +13,9 @@ import androidx.appcompat.widget.ActionBarOverlayLayout;
 import androidx.appcompat.widget.Toolbar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class pq extends ns2 {
+public abstract class pq extends os2 {
     public nq d;
     public final oq e;
 
@@ -34,8 +34,8 @@ public abstract class pq extends ns2 {
         } else {
             i2 = i;
         }
-        this.e = new l46() { // from class: oq
-            @Override // l46
+        this.e = new m46() { // from class: oq
+            @Override // m46
             public final boolean i(KeyEvent keyEvent) {
                 return pq.this.d(keyEvent);
             }
@@ -50,7 +50,7 @@ public abstract class pq extends ns2 {
         c.a();
     }
 
-    @Override // ns2, android.app.Dialog
+    @Override // os2, android.app.Dialog
     public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
         nq nqVar = (nq) c();
         nqVar.l();
@@ -98,7 +98,7 @@ public abstract class pq extends ns2 {
 
     @Override // android.app.Dialog, android.view.Window.Callback
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return aqh.a(this.e, getWindow().getDecorView(), this, keyEvent);
+        return uth.a(this.e, getWindow().getDecorView(), this, keyEvent);
     }
 
     @Override // android.app.Dialog
@@ -117,7 +117,7 @@ public abstract class pq extends ns2 {
         }
     }
 
-    @Override // ns2, android.app.Dialog
+    @Override // os2, android.app.Dialog
     public void onCreate(Bundle bundle) {
         nq nqVar = (nq) c();
         LayoutInflater from = LayoutInflater.from(nqVar.e);
@@ -130,18 +130,18 @@ public abstract class pq extends ns2 {
         c().a();
     }
 
-    @Override // ns2, android.app.Dialog
+    @Override // os2, android.app.Dialog
     public final void onStop() {
-        zff zffVar;
+        wjf wjfVar;
         super.onStop();
-        kzf r = ((nq) c()).r();
-        if (r == null || (zffVar = r.s) == null) {
+        e3g r = ((nq) c()).r();
+        if (r == null || (wjfVar = r.s) == null) {
             return;
         }
-        zffVar.a();
+        wjfVar.a();
     }
 
-    @Override // ns2, android.app.Dialog
+    @Override // os2, android.app.Dialog
     public final void setContentView(int i) {
         nq nqVar = (nq) c();
         nqVar.l();
@@ -163,8 +163,8 @@ public abstract class pq extends ns2 {
             actionBarOverlayLayout.setWindowTitle(string);
             return;
         }
-        kzf kzfVar = nqVar.n;
-        if (kzfVar == null) {
+        e3g e3gVar = nqVar.n;
+        if (e3gVar == null) {
             TextView textView = nqVar.O;
             if (textView != null) {
                 textView.setText(string);
@@ -172,21 +172,21 @@ public abstract class pq extends ns2 {
             }
             return;
         }
-        mse mseVar = (mse) kzfVar.e;
-        if (mseVar.g) {
+        nve nveVar = (nve) e3gVar.e;
+        if (nveVar.g) {
             return;
         }
-        Toolbar toolbar = mseVar.a;
-        mseVar.h = string;
-        if ((mseVar.b & 8) != 0) {
+        Toolbar toolbar = nveVar.a;
+        nveVar.h = string;
+        if ((nveVar.b & 8) != 0) {
             toolbar.setTitle(string);
-            if (mseVar.g) {
-                fef.m(toolbar.getRootView(), string);
+            if (nveVar.g) {
+                cif.m(toolbar.getRootView(), string);
             }
         }
     }
 
-    @Override // ns2, android.app.Dialog
+    @Override // os2, android.app.Dialog
     public final void setContentView(View view) {
         nq nqVar = (nq) c();
         nqVar.l();
@@ -196,7 +196,7 @@ public abstract class pq extends ns2 {
         nqVar.h.a(nqVar.f.getCallback());
     }
 
-    @Override // ns2, android.app.Dialog
+    @Override // os2, android.app.Dialog
     public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         nq nqVar = (nq) c();
         nqVar.l();
@@ -216,18 +216,18 @@ public abstract class pq extends ns2 {
             actionBarOverlayLayout.setWindowTitle(charSequence);
             return;
         }
-        kzf kzfVar = nqVar.n;
-        if (kzfVar != null) {
-            mse mseVar = (mse) kzfVar.e;
-            if (mseVar.g) {
+        e3g e3gVar = nqVar.n;
+        if (e3gVar != null) {
+            nve nveVar = (nve) e3gVar.e;
+            if (nveVar.g) {
                 return;
             }
-            Toolbar toolbar = mseVar.a;
-            mseVar.h = charSequence;
-            if ((mseVar.b & 8) != 0) {
+            Toolbar toolbar = nveVar.a;
+            nveVar.h = charSequence;
+            if ((nveVar.b & 8) != 0) {
                 toolbar.setTitle(charSequence);
-                if (mseVar.g) {
-                    fef.m(toolbar.getRootView(), charSequence);
+                if (nveVar.g) {
+                    cif.m(toolbar.getRootView(), charSequence);
                     return;
                 }
                 return;

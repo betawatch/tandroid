@@ -6,7 +6,7 @@ import android.text.style.ClickableSpan;
 import android.view.View;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class am extends ClickableSpan {
     public final /* synthetic */ byte a;
@@ -29,17 +29,17 @@ public final class am extends ClickableSpan {
                 if (wj0Var != null) {
                     wj0Var.run();
                 }
-                e21.u(a.b, (String) this.c);
+                f21.u(a.b, (String) this.c);
                 break;
             case 1:
-                ((kp5) this.b).a((my) this.c, (qge) this.d);
+                ((mp5) this.b).a((my) this.c, (mje) this.d);
                 break;
             default:
                 ze zeVar = ((ze[]) this.b)[0];
                 if (zeVar != null) {
                     zeVar.dismiss();
                 }
-                e21.u((Context) this.d, "https://t.me/" + ((String) this.c));
+                f21.u((Context) this.d, "https://t.me/" + ((String) this.c));
                 break;
         }
     }
@@ -48,7 +48,7 @@ public final class am extends ClickableSpan {
     public final void updateDrawState(TextPaint textPaint) {
         switch (this.a) {
             case 0:
-                textPaint.setColor(aje.u0(aje.Rc, (wie) this.d));
+                textPaint.setColor(yle.u0(yle.Rc, (ule) this.d));
                 textPaint.setUnderlineText(false);
                 break;
             case 1:

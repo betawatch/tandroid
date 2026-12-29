@@ -3,7 +3,7 @@
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rw1 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -21,8 +21,8 @@ public final /* synthetic */ class rw1 implements View.OnLongClickListener {
         switch (b) {
             case 0:
                 float f = ChatActivityEnterView.s9;
-                uy1 uy1Var = chatActivityEnterView.I0;
-                if (uy1Var != null && uy1Var.length() > 0) {
+                vy1 vy1Var = chatActivityEnterView.I0;
+                if (vy1Var != null && vy1Var.length() > 0) {
                     break;
                 }
                 break;

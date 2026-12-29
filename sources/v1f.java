@@ -1,40 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class v1f {
-    public static v1f d;
-    public long a;
-    public long b;
-    public boolean c;
+import android.text.Spanned;
+import android.text.style.CharacterStyle;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-    public final void a(double d2, double d3, long j) {
-        double d4 = (0.01720197f * ((j - 946728000000L) / 8.64E7f)) + 6.24006f;
-        double sin = (Math.sin(r3 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * r3) * 3.4906598739326E-4d) + (Math.sin(d4) * 0.03341960161924362d) + d4 + 1.796593063d + 3.141592653589793d;
-        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d4) * 0.0053d) + Math.round((r2 - 9.0E-4f) - r6) + 9.0E-4f + ((-d3) / 360.0d);
-        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
-        double d5 = d2 * 0.01745329238474369d;
-        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d5))) / (Math.cos(asin) * Math.cos(d5));
-        if (sin3 >= 1.0d) {
-            this.c = true;
-            this.a = -1L;
-            this.b = -1L;
-        } else {
-            if (sin3 <= -1.0d) {
-                this.c = false;
-                this.a = -1L;
-                this.b = -1L;
-                return;
-            }
-            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
-            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
-            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
-            this.b = round;
-            if (round >= j || this.a <= j) {
-                this.c = true;
-            } else {
-                this.c = false;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class v1f extends ov7 {
+    public final /* synthetic */ h2f e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v1f(h2f h2fVar, e eVar, ule uleVar, tlb tlbVar) {
+        super(eVar, uleVar, tlbVar);
+        this.e = h2fVar;
+    }
+
+    @Override // ov7
+    public final void a() {
+        this.e.dismiss();
+    }
+
+    @Override // ov7
+    public final FrameLayout b() {
+        return (FrameLayout) this.e.b;
+    }
+
+    @Override // ov7
+    public final int m() {
+        return yle.u0(yle.b5, this.e.K0);
+    }
+
+    @Override // ov7
+    public final void r(l4a l4aVar) {
+        h2f h2fVar = this.e;
+        if (h2fVar.L || !nm.O1(h2fVar.getContext())) {
+            return;
+        }
+        if (h2fVar.a2 && l4aVar.getWindow() != null) {
+            l4aVar.getWindow().addFlags(TLObject.FLAG_13);
+        }
+        h2fVar.W1 = l4aVar;
+        l4aVar.show();
+    }
+
+    @Override // ov7
+    public final CharacterStyle u(od6 od6Var, CharacterStyle characterStyle) {
+        if (characterStyle == null || !(od6Var.getText() instanceof Spanned)) {
+            return null;
+        }
+        Spanned spanned = (Spanned) od6Var.getText();
+        for (f2f f2fVar : (f2f[]) spanned.getSpans(0, spanned.length(), f2f.class)) {
+            if (f2fVar.a == characterStyle) {
+                return f2fVar;
             }
         }
+        return null;
     }
 }

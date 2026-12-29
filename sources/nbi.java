@@ -1,20 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class nbi {
-    public final String a;
-    public final long b;
-    public final int c;
-    public final long d;
-    public final long e;
-    public long f;
+public final class nbi extends pki {
+    private static final nbi zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
 
-    public nbi(o9i o9iVar) {
-        this.a = o9iVar.a;
-        this.b = o9iVar.b;
-        this.c = o9iVar.c;
-        this.d = o9iVar.d;
-        this.e = o9iVar.e;
+    static {
+        nbi nbiVar = new nbi();
+        zzb = nbiVar;
+        pki.e(nbi.class, nbiVar);
+    }
+
+    @Override // pki
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new mmi(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", yji.r, "zzf", d8i.r});
+        }
+        if (i2 == 3) {
+            return new nbi();
+        }
+        if (i2 == 4) {
+            return new reh(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

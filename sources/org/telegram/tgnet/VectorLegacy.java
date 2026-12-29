@@ -2,7 +2,7 @@ package org.telegram.tgnet;
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class VectorLegacy {
     private VectorLegacy() {
@@ -21,39 +21,39 @@ public class VectorLegacy {
         return arrayList;
     }
 
-    public static ArrayList<cic> deserialize_IntUserIdAsPeer(InputSerializedData inputSerializedData, boolean z) {
+    public static ArrayList<ukc> deserialize_IntUserIdAsPeer(InputSerializedData inputSerializedData, boolean z) {
         ArrayList<Integer> deserializeInt = Vector.deserializeInt(inputSerializedData, z);
-        ArrayList<cic> arrayList = new ArrayList<>(deserializeInt.size());
+        ArrayList<ukc> arrayList = new ArrayList<>(deserializeInt.size());
         int size = deserializeInt.size();
         int i = 0;
         while (i < size) {
             Integer num = deserializeInt.get(i);
             i++;
             int intValue = num.intValue();
-            tic ticVar = new tic();
-            ticVar.user_id = intValue;
-            arrayList.add(ticVar);
+            llc llcVar = new llc();
+            llcVar.user_id = intValue;
+            arrayList.add(llcVar);
         }
         return arrayList;
     }
 
-    public static ArrayList<cic> deserialize_LongUserIdAsPeer(InputSerializedData inputSerializedData, boolean z) {
+    public static ArrayList<ukc> deserialize_LongUserIdAsPeer(InputSerializedData inputSerializedData, boolean z) {
         ArrayList<Long> deserializeLong = Vector.deserializeLong(inputSerializedData, z);
-        ArrayList<cic> arrayList = new ArrayList<>(deserializeLong.size());
+        ArrayList<ukc> arrayList = new ArrayList<>(deserializeLong.size());
         int size = deserializeLong.size();
         int i = 0;
         while (i < size) {
             Long l = deserializeLong.get(i);
             i++;
             long longValue = l.longValue();
-            tic ticVar = new tic();
-            ticVar.user_id = longValue;
-            arrayList.add(ticVar);
+            llc llcVar = new llc();
+            llcVar.user_id = longValue;
+            arrayList.add(llcVar);
         }
         return arrayList;
     }
 
-    public static void serialize_PeerAsIntUserId(OutputSerializedData outputSerializedData, ArrayList<cic> arrayList) {
+    public static void serialize_PeerAsIntUserId(OutputSerializedData outputSerializedData, ArrayList<ukc> arrayList) {
         outputSerializedData.writeInt32(Vector.constructor);
         int size = arrayList.size();
         outputSerializedData.writeInt32(size);
@@ -62,7 +62,7 @@ public class VectorLegacy {
         }
     }
 
-    public static void serialize_PeerAsLongUserId(OutputSerializedData outputSerializedData, ArrayList<cic> arrayList) {
+    public static void serialize_PeerAsLongUserId(OutputSerializedData outputSerializedData, ArrayList<ukc> arrayList) {
         outputSerializedData.writeInt32(Vector.constructor);
         int size = arrayList.size();
         outputSerializedData.writeInt32(size);

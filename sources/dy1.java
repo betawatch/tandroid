@@ -1,39 +1,99 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.widget.ImageView;
+import android.graphics.Canvas;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class dy1 extends ImageView {
-    public float a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class dy1 extends f02 {
+    public final /* synthetic */ byte C0 = 0;
+    public final /* synthetic */ ChatActivityEnterView D0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dy1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.b = chatActivityEnterView;
+    public dy1(ChatActivityEnterView chatActivityEnterView, Context context, ule uleVar) {
+        super(R.drawable.input_done, uleVar, context, true);
+        this.D0 = chatActivityEnterView;
+    }
+
+    @Override // f02
+    public final boolean b() {
+        switch (this.C0) {
+            case 0:
+                return this.D0.e();
+            default:
+                return super.b();
+        }
+    }
+
+    @Override // f02
+    public final boolean c() {
+        byte b = this.C0;
+        ChatActivityEnterView chatActivityEnterView = this.D0;
+        switch (b) {
+            case 0:
+                return !chatActivityEnterView.e() && chatActivityEnterView.K0 == Integer.MAX_VALUE;
+            default:
+                return !chatActivityEnterView.i4;
+        }
+    }
+
+    @Override // f02, android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.C0) {
+            case 0:
+                if (!this.D0.G7) {
+                    super.draw(canvas);
+                    break;
+                }
+                break;
+            default:
+                super.draw(canvas);
+                break;
+        }
+    }
+
+    @Override // f02
+    public final boolean f() {
+        switch (this.C0) {
+            case 0:
+                be7 be7Var = this.D0.P0;
+                if ((be7Var == null || be7Var.x0) && this.w <= 0) {
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // f02
+    public final boolean j() {
+        switch (this.C0) {
+            case 0:
+                return this.D0.l6;
+            default:
+                return super.j();
+        }
     }
 
     @Override // android.view.View
-    public final float getTranslationX() {
-        return this.a;
+    public final void setAlpha(float f) {
+        switch (this.C0) {
+            case 0:
+                super.setAlpha(f);
+                float f2 = ChatActivityEnterView.s9;
+                this.D0.y2();
+                break;
+            default:
+                super.setAlpha(f);
+                break;
+        }
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        this.a = f;
-        float M = nm.M(-44.0f) + this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        float f2 = M + chatActivityEnterView.H + chatActivityEnterView.y;
-        vx1 vx1Var = chatActivityEnterView.C2;
-        float M2 = nm.M((vx1Var == null || vx1Var.getVisibility() != 0) ? 0.0f : -44.0f);
-        vx1 vx1Var2 = chatActivityEnterView.C2;
-        float alpha = (M2 * (vx1Var2 == null ? 0.0f : vx1Var2.getAlpha())) + f2;
-        vx1 vx1Var3 = chatActivityEnterView.p2;
-        float M3 = nm.M((vx1Var3 == null || vx1Var3.getVisibility() != 0) ? 0.0f : -44.0f);
-        vx1 vx1Var4 = chatActivityEnterView.p2;
-        super.setTranslationX((M3 * (vx1Var4 != null ? vx1Var4.getAlpha() : 0.0f)) + alpha);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, ule uleVar) {
+        super(i, uleVar, activity, true);
+        this.D0 = chatActivityEnterView;
     }
 }

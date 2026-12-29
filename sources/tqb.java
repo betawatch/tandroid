@@ -1,82 +1,282 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.ComposeShader;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.util.SparseArray;
+import android.view.View;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
+import java.util.Iterator;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class tqb extends TLObject {
-    public String address;
-    public ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
-    public String first_name;
-    public t0c geo;
-    public int heading;
-    public boolean invert_media;
-    public String last_name;
-    public String message;
-    public boolean no_webpage;
-    public int period;
-    public String phone_number;
-    public String provider;
-    public int proximity_notification_radius;
-    public TLRPC.ReplyMarkup reply_markup;
-    public ylc rich_message;
-    public String title;
-    public String vcard;
-    public String venue_id;
-    public String venue_type;
+public final class tqb extends Drawable {
+    public static float u;
+    public static float v;
+    public static long w;
+    public static uua x;
+    public static WeakReference y;
+    public Paint c;
+    public int d;
+    public int e;
+    public Bitmap f;
+    public Canvas g;
+    public LinearGradient h;
+    public Matrix i;
+    public ImageReceiver j;
+    public int k;
+    public int l;
+    public Integer m;
+    public ule n;
+    public float o;
+    public static final int[] t = new int[2];
+    public static boolean z = tuh.e(32);
+    public final ArrayList a = new ArrayList();
+    public final HashMap b = new HashMap();
+    public float p = 1.0f;
+    public final SparseArray q = new SparseArray();
+    public boolean r = true;
+    public boolean s = false;
 
-    public static tqb TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject brbVar;
-        switch (i) {
-            case -2137335386:
-                brbVar = new brb();
-                break;
-            case arb.constructor /* -1970903652 */:
-                brbVar = new arb();
-                break;
-            case -1937807902:
-                brbVar = new drb();
-                break;
-            case -1222451611:
-                brbVar = new xqb();
-                break;
-            case -1163823052:
-                brbVar = new erb();
-                break;
-            case 85477117:
-                brbVar = new wqb();
-                break;
-            case 174161531:
-                brbVar = new crb();
-                break;
-            case TLRPC.TL_botInlineMessageMediaAuto_layer74.constructor /* 175419739 */:
-                brbVar = new TLRPC.TL_botInlineMessageMediaAuto_layer74();
-                break;
-            case vqb.constructor /* 416402882 */:
-                brbVar = new vqb();
-                break;
-            case 894081801:
-                brbVar = new zqb();
-                break;
-            case TLRPC.TL_botInlineMessageMediaContact_layer81.constructor /* 904770772 */:
-                brbVar = new TLRPC.TL_botInlineMessageMediaContact_layer81();
-                break;
-            case 982505656:
-                brbVar = new yqb();
-                break;
-            case TLRPC.TL_botInlineMessageMediaVenue_layer77.constructor /* 1130767150 */:
-                brbVar = new TLRPC.TL_botInlineMessageMediaVenue_layer77();
-                break;
-            case uqb.constructor /* 1984755728 */:
-                brbVar = new uqb();
-                break;
-            default:
-                brbVar = null;
-                break;
+    public final void a(Object obj, Paint paint) {
+        this.a.add(obj);
+        this.b.put(obj, new Paint(paint));
+    }
+
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final tqb clone() {
+        tqb tqbVar = new tqb();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                tqbVar.d = this.d;
+                tqbVar.e = this.e;
+                return tqbVar;
+            }
+            tqbVar.a.add(arrayList.get(i));
+            Paint paint = (Paint) this.b.get(arrayList.get(i));
+            if (paint != null) {
+                Paint paint2 = new Paint();
+                paint2.setColor(paint.getColor());
+                paint2.setStrokeCap(paint.getStrokeCap());
+                paint2.setStrokeJoin(paint.getStrokeJoin());
+                paint2.setStrokeWidth(paint.getStrokeWidth());
+                paint2.setStyle(paint.getStyle());
+                tqbVar.b.put(arrayList.get(i), paint2);
+            }
+            i++;
         }
-        return (tqb) TLObject.TLdeserialize("BotInlineMessage", brbVar, inputSerializedData, i, z);
+    }
+
+    public final void c(int i, ule uleVar) {
+        this.l = i;
+        this.n = uleVar;
+    }
+
+    public final void d(float f, int i, ule uleVar) {
+        Shader bitmapShader;
+        Integer num = this.m;
+        int u0 = num == null ? yle.u0(i, uleVar) : num.intValue();
+        this.n = uleVar;
+        if (this.k != u0) {
+            this.o = f;
+            this.l = i;
+            this.k = u0;
+            v = nm.q.x << 1;
+            boolean z2 = z;
+            HashMap hashMap = this.b;
+            if (!z2) {
+                int p = so2.p(u0, 70);
+                for (Paint paint : hashMap.values()) {
+                    paint.setShader(null);
+                    paint.setColor(p);
+                }
+                return;
+            }
+            float M = nm.M(180.0f) / v;
+            int argb = Color.argb((int) ((Color.alpha(u0) / 2) * this.o), Color.red(u0), Color.green(u0), Color.blue(u0));
+            float f2 = (1.0f - M) / 2.0f;
+            float f3 = M / 2.0f;
+            Shader.TileMode tileMode = Shader.TileMode.REPEAT;
+            this.h = new LinearGradient(0.0f, 0.0f, v, 0.0f, new int[]{0, 0, argb, 0, 0}, new float[]{0.0f, f2 - f3, f2, f3 + f2, 1.0f}, tileMode);
+            if (Build.VERSION.SDK_INT >= 28) {
+                bitmapShader = new LinearGradient(0.0f, 0.0f, v, 0.0f, new int[]{argb, argb}, (float[]) null, tileMode);
+            } else {
+                if (this.f == null) {
+                    this.f = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+                    this.g = new Canvas(this.f);
+                }
+                this.g.drawColor(argb);
+                bitmapShader = new BitmapShader(this.f, tileMode, tileMode);
+            }
+            Matrix matrix = new Matrix();
+            this.i = matrix;
+            this.h.setLocalMatrix(matrix);
+            Iterator it = hashMap.values().iterator();
+            while (it.hasNext()) {
+                ((Paint) it.next()).setShader(new ComposeShader(this.h, bitmapShader, PorterDuff.Mode.ADD));
+            }
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int i;
+        long currentTimeMillis = System.currentTimeMillis();
+        float f = getBounds().left;
+        float f2 = getBounds().top;
+        float width = getBounds().width();
+        float height = getBounds().height();
+        int i2 = this.l;
+        if (i2 >= 0) {
+            d(this.o, i2, this.n);
+        }
+        float f3 = ((int) width) / this.d;
+        float f4 = ((int) height) / this.e;
+        float max = this.r ? Math.max(f3, f4) : Math.min(f3, f4);
+        if (this.h != null && v > 0.0f && z) {
+            if (x == null || y.get() == this) {
+                long j = currentTimeMillis - w;
+                if (j > 64) {
+                    j = 64;
+                }
+                if (j < 0) {
+                    j = 0;
+                }
+                w = currentTimeMillis;
+                u = zt6.d(j, v, 1800.0f, u);
+                while (true) {
+                    float f5 = u;
+                    float f6 = v;
+                    if (f5 < f6 / 2.0f) {
+                        break;
+                    } else {
+                        u = f5 - f6;
+                    }
+                }
+                y = new WeakReference(this);
+                uua uuaVar = x;
+                if (uuaVar != null) {
+                    nm.r(uuaVar);
+                }
+                uua uuaVar2 = new uua((byte) 9);
+                x = uuaVar2;
+                nm.i3(uuaVar2, ((int) (1000.0f / nm.r)) - 1);
+            }
+            ImageReceiver imageReceiver = this.j;
+            if (imageReceiver != null) {
+                View view = imageReceiver.e;
+                int[] iArr = t;
+                if (view != null) {
+                    view.getLocationInWindow(iArr);
+                }
+                i = iArr[0];
+            } else {
+                i = 0;
+            }
+            Matrix matrix = this.i;
+            if (matrix != null) {
+                matrix.reset();
+                this.i.postTranslate(((-i) + u) - f, 0.0f);
+                float f7 = 1.0f / max;
+                this.i.postScale(f7, f7);
+                this.h.setLocalMatrix(this.i);
+                ImageReceiver imageReceiver2 = this.j;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.invalidate();
+                }
+            }
+        }
+        canvas.save();
+        canvas.translate(f, f2);
+        if (!this.r || this.s) {
+            canvas.translate(h50.c(this.d, max, width, 2.0f), h50.c(this.e, max, height, 2.0f));
+        }
+        canvas.scale(max, max);
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        for (int i3 = 0; i3 < size; i3++) {
+            Object obj = arrayList.get(i3);
+            if (obj instanceof Matrix) {
+                canvas.save();
+                canvas.concat((Matrix) obj);
+            } else if (obj == null) {
+                canvas.restore();
+            } else {
+                Paint paint = (Paint) this.q.get(i3);
+                if (paint == null) {
+                    paint = this.c;
+                }
+                if (paint == null) {
+                    paint = (Paint) this.b.get(obj);
+                }
+                Paint paint2 = paint;
+                int alpha = paint2.getAlpha();
+                paint2.setAlpha((int) (this.p * alpha));
+                if (obj instanceof Path) {
+                    canvas.drawPath((Path) obj, paint2);
+                } else if (obj instanceof Rect) {
+                    canvas.drawRect((Rect) obj, paint2);
+                } else if (obj instanceof RectF) {
+                    canvas.drawRect((RectF) obj, paint2);
+                } else if (obj instanceof nqb) {
+                    nqb nqbVar = (nqb) obj;
+                    canvas.drawLine(nqbVar.a, nqbVar.b, nqbVar.c, nqbVar.d, paint2);
+                } else if (obj instanceof mqb) {
+                    mqb mqbVar = (mqb) obj;
+                    canvas.drawCircle(mqbVar.a, mqbVar.b, mqbVar.c, paint2);
+                } else if (obj instanceof oqb) {
+                    canvas.drawOval(((oqb) obj).a, paint2);
+                } else if (obj instanceof qqb) {
+                    qqb qqbVar = (qqb) obj;
+                    RectF rectF = qqbVar.a;
+                    float f8 = qqbVar.b;
+                    canvas.drawRoundRect(rectF, f8, f8, paint2);
+                }
+                paint2.setAlpha(alpha);
+            }
+        }
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.d;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.e;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.p = i / 255.0f;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

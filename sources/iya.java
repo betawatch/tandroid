@@ -1,31 +1,22 @@
 // default package
 
-import android.graphics.Paint;
+import android.media.Spatializer;
+import android.media.Spatializer$OnSpatializerStateChangedListener;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class iya extends jb6 {
-    public final Paint q;
-    public int r;
-    public final wie s;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class iya implements Spatializer$OnSpatializerStateChangedListener {
+    public final /* synthetic */ Runnable a;
 
-    public iya(cm1 cm1Var, wie wieVar) {
-        super(cm1Var, false, null);
-        Paint paint = new Paint();
-        this.q = paint;
-        this.r = 0;
-        this.s = wieVar;
-        this.c.setStrokeWidth(nm.O(1.0f));
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
+    public iya(Runnable runnable) {
+        this.a = runnable;
     }
 
-    @Override // jb6
-    public final void a() {
-        super.a();
-        this.r = ro2.f(0.3f, aje.u0(aje.X5, this.s), this.m);
+    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
+    }
+
+    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
     }
 }

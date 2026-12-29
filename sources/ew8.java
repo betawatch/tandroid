@@ -1,45 +1,38 @@
 // default package
 
+import android.graphics.Canvas;
+import android.text.TextPaint;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ew8 implements f05, af9, ej5 {
-    public final /* synthetic */ gw8 a;
+public final class ew8 extends View implements rle {
+    public TextPaint a;
+    public int b;
 
-    public /* synthetic */ ew8(gw8 gw8Var) {
-        this.a = gw8Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        TextPaint textPaint = this.a;
+        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
+        hv8.d().f(-nm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - nm.M(1.5f), hv8.d().e());
+        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + textPaint.descent()) / 2.0f)), textPaint);
     }
 
-    @Override // ej5
-    public final void a(ArrayList arrayList, boolean z, boolean z2) {
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            throw null;
+    @Override // rle
+    public final void updateColors() {
+        try {
+            this.a.setColor(yle.v0(null, yle.U6, false));
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
-        this.a.i0();
     }
 
-    @Override // af9
-    public final boolean f(int i, View view) {
-        gw8 gw8Var = this.a;
-        if (i < gw8Var.r || i >= gw8Var.s) {
-            return false;
-        }
-        if (!gw8Var.H) {
-            throw null;
-        }
-        gw8Var.h0(Long.valueOf(gw8Var.getMessagesController().C0.keyAt(i - gw8Var.r)), view);
-        return true;
-    }
-
-    @Override // f05
-    public final Object k(Object obj) {
-        if (((Integer) obj).intValue() == this.a.x) {
-            return Integer.valueOf(aje.q1(0.12f, aje.v0(null, aje.j7, false)));
-        }
-        return null;
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

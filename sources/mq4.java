@@ -1,67 +1,110 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
+import android.content.SharedPreferences;
+import android.graphics.Point;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class mq4 extends View {
-    public final RectF a;
-    private final Path b;
-    public final zk4 c;
-    public long d;
-    public final /* synthetic */ oq4 e;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class mq4 {
+    public static mq4 b;
+    public static mq4 c;
+    public final SharedPreferences a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mq4(oq4 oq4Var, Activity activity) {
-        super(activity);
-        this.e = oq4Var;
-        this.a = new RectF();
-        this.b = new Path();
-        this.c = new zk4(this, (byte) 10);
+    public mq4(String str, int i, int i2) {
+        this.a = a.b.getSharedPreferences(h50.h(i, i2, str, "_"), 0);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        nq4 nq4Var;
-        oq4 oq4Var = this.e;
-        boolean z = oq4Var.e;
-        um8 um8Var = oq4Var.b;
-        long duration = um8Var.getDuration();
-        if (duration > 0 && aje.e2 != null) {
-            float a = trh.a(um8Var.k() / duration, 0.0f, 1.0f);
-            float O = nm.O(1.5f);
-            yw9 a0 = z ? um8Var.a0() : null;
-            if (a0 != null) {
-                a0.h(0.0f, 0.0f, getWidth(), O, a, this.b);
-                canvas.drawPath(this.b, aje.e2);
-            } else {
-                RectF rectF = this.a;
-                rectF.set(O, O, getWidth() - O, getHeight() - O);
-                canvas.drawArc(rectF, -90.0f, a * 360.0f, false, aje.e2);
+    public static mq4 c(boolean z) {
+        if (z) {
+            mq4 mq4Var = c;
+            if (mq4Var != null) {
+                return mq4Var;
+            }
+            Point point = nm.q;
+            mq4 mq4Var2 = new mq4("pip_round_", point.x, point.y);
+            c = mq4Var2;
+            return mq4Var2;
+        }
+        mq4 mq4Var3 = b;
+        if (mq4Var3 != null) {
+            return mq4Var3;
+        }
+        Point point2 = nm.q;
+        mq4 mq4Var4 = new mq4("pip_floating_", point2.x, point2.y);
+        b = mq4Var4;
+        return mq4Var4;
+    }
+
+    public final void a(long j) {
+        HashMap b2 = b();
+        Integer num = (Integer) b2.get(Long.valueOf(j));
+        b2.put(Long.valueOf(j), Integer.valueOf(num != null ? 1 + num.intValue() : 1));
+        f(b2);
+    }
+
+    public final HashMap b() {
+        HashMap hashMap = new HashMap();
+        String string = this.a.getString("market_search_collections", "");
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split(",")) {
+                int indexOf = str.indexOf(58);
+                if (indexOf > 0) {
+                    try {
+                        hashMap.put(Long.valueOf(Long.parseLong(str.substring(0, indexOf))), Integer.valueOf(Integer.parseInt(str.substring(indexOf + 1))));
+                    } catch (NumberFormatException unused) {
+                    }
+                }
             }
         }
-        if (z && um8Var.E() && (nq4Var = oq4Var.k) != null) {
-            nq4Var.invalidate();
+        return hashMap;
+    }
+
+    public final ArrayList d() {
+        ArrayList arrayList = new ArrayList();
+        String string = this.a.getString("market_search_recent", "");
+        if (!TextUtils.isEmpty(string)) {
+            for (String str : string.split("\n")) {
+                if (!TextUtils.isEmpty(str)) {
+                    arrayList.add(str);
+                }
+            }
         }
-        zk4 zk4Var = this.c;
-        removeCallbacks(zk4Var);
-        if (oq4Var.O) {
-            return;
+        return arrayList;
+    }
+
+    public final void e(String str) {
+        ArrayList d = d();
+        boolean z = false;
+        for (int size = d.size() - 1; size >= 0; size--) {
+            if (((String) d.get(size)).equalsIgnoreCase(str)) {
+                d.remove(size);
+                z = true;
+            }
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.d > 500) {
-            this.d = elapsedRealtime;
-            oq4Var.u();
+        if (z) {
+            this.a.edit().putString("market_search_recent", TextUtils.join("\n", d)).apply();
         }
-        if (um8Var.g()) {
-            postInvalidateOnAnimation();
-        } else {
-            postDelayed(zk4Var, 250L);
+    }
+
+    public final void f(HashMap hashMap) {
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry entry : hashMap.entrySet()) {
+            if (sb.length() > 0) {
+                sb.append(',');
+            }
+            sb.append(entry.getKey());
+            sb.append(':');
+            sb.append(entry.getValue());
         }
+        this.a.edit().putString("market_search_collections", sb.toString()).apply();
+    }
+
+    public mq4(int i) {
+        this.a = mk7.w1(i).d4;
     }
 }

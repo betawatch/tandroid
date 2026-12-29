@@ -1,52 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class m69 extends c4 {
-    public static final Parcelable.Creator<m69> CREATOR = new f7g((byte) 28);
-    public final p69 a;
-    public final m71 b;
+public final class m69 implements g77 {
+    public final g93 a;
+    public final c18 b;
+    public final cl2 c;
+    public final d8i d;
+    public final int e;
 
-    public m69(String str, int i) {
-        dvh.h(str);
-        try {
-            this.a = p69.a(str);
-            try {
-                this.b = m71.a(i);
-            } catch (l71 e) {
-                throw new IllegalArgumentException(e);
-            }
-        } catch (o69 e2) {
-            throw new IllegalArgumentException(e2);
-        }
+    public m69(g93 g93Var, ud3 ud3Var) {
+        c18 c18Var = new c18(ud3Var, (byte) 29);
+        cl2 cl2Var = new cl2((byte) 6);
+        d8i d8iVar = new d8i((byte) 18);
+        this.a = g93Var;
+        this.b = c18Var;
+        this.c = cl2Var;
+        this.d = d8iVar;
+        this.e = TLObject.FLAG_20;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof m69)) {
-            return false;
-        }
-        m69 m69Var = (m69) obj;
-        return this.a.equals(m69Var.a) && this.b.equals(m69Var.b);
+    @Override // g77
+    /* renamed from: e, reason: merged with bridge method [inline-methods] */
+    public final n69 d(u07 u07Var) {
+        u07Var.b.getClass();
+        return new n69(u07Var, this.a, this.b, this.c.s(u07Var), this.d, this.e, null);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    @Override // g77
+    public final g77 a() {
+        return this;
     }
 
-    public final String toString() {
-        return h50.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+    @Override // g77
+    public final g77 b() {
+        return this;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        this.a.getClass();
-        wwh.l(parcel, 2, "public-key");
-        wwh.i(parcel, 3, Integer.valueOf(this.b.a.a()));
-        wwh.s(parcel, r);
+    @Override // g77
+    public final g77 c(yji yjiVar) {
+        return this;
     }
 }

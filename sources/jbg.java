@@ -1,31 +1,133 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.util.Log;
+import com.google.android.gms.common.data.DataHolder;
+import org.telegram.messenger.WearAuthListenerService;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jbg extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
+public final class jbg extends h5g {
+    public volatile int b;
+    public final /* synthetic */ WearAuthListenerService c;
 
-    public jbg(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jbg(WearAuthListenerService wearAuthListenerService) {
+        super("com.google.android.gms.wearable.internal.IWearableListener", (byte) 12);
+        this.c = wearAuthListenerService;
+        this.b = -1;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    public final boolean T(Runnable runnable, String str, Object obj) {
+        if (Log.isLoggable("WearableLS", 3)) {
+            Log.d("WearableLS", String.format("%s: %s %s", str, this.c.a.toString(), obj));
+        }
+        int callingUid = Binder.getCallingUid();
+        if (callingUid != this.b) {
+            if (orh.a(this.c).b() && w4i.b(callingUid, this.c, "com.google.android.wearable.app.cn")) {
+                this.b = callingUid;
+            } else {
+                if (!w4i.a(this.c, callingUid)) {
+                    Log.e("WearableLS", "Caller is not GooglePlayServices; caller UID: " + callingUid);
+                    return false;
+                }
+                this.b = callingUid;
+            }
+        }
+        synchronized (this.c.f) {
+            WearAuthListenerService wearAuthListenerService = this.c;
+            if (wearAuthListenerService.h) {
+                return false;
+            }
+            wearAuthListenerService.b.post(runnable);
+            return true;
+        }
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // h5g
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        q3h q3hVar;
+        byte b = 23;
+        if (i == 13) {
+            fbh fbhVar = (fbh) bng.a(parcel, fbh.CREATOR);
+            IBinder readStrongBinder = parcel.readStrongBinder();
+            if (readStrongBinder == null) {
+                q3hVar = null;
+            } else {
+                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IRpcResponseCallback");
+                q3hVar = queryLocalInterface instanceof q3h ? (q3h) queryLocalInterface : new q3h(readStrongBinder, "com.google.android.gms.wearable.internal.IRpcResponseCallback", (byte) 9);
+            }
+            bng.b(parcel);
+            T(new ay4(this, fbhVar, q3hVar, b), "onRequestReceived", fbhVar);
+            return true;
+        }
+        if (i == 14) {
+            bng.b(parcel);
+            return true;
+        }
+        byte b2 = 21;
+        boolean z = false;
+        switch (i) {
+            case 1:
+                DataHolder dataHolder = (DataHolder) bng.a(parcel, DataHolder.CREATOR);
+                bng.b(parcel);
+                Runnable o9gVar = new o9g(this, dataHolder);
+                try {
+                    String valueOf = String.valueOf(dataHolder);
+                    int i2 = dataHolder.n;
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(valueOf);
+                    sb.append(", rows=");
+                    sb.append(i2);
+                    return !T(o9gVar, "onDataItemChanged", sb.toString()) ? true : true;
+                } finally {
+                    dataHolder.close();
+                }
+            case 2:
+                Object obj = (fbh) bng.a(parcel, fbh.CREATOR);
+                bng.b(parcel);
+                T(new trg(this, obj, z, b2), "onMessageReceived", obj);
+                return true;
+            case 3:
+                Object obj2 = (weh) bng.a(parcel, weh.CREATOR);
+                bng.b(parcel);
+                T(new bx((Binder) this, obj2, (byte) 17), "onPeerConnected", obj2);
+                return true;
+            case 4:
+                Object obj3 = (weh) bng.a(parcel, weh.CREATOR);
+                bng.b(parcel);
+                T(new bx((Binder) this, obj3, (byte) 18), "onPeerDisconnected", obj3);
+                return true;
+            case 5:
+                Object createTypedArrayList = parcel.createTypedArrayList(weh.CREATOR);
+                bng.b(parcel);
+                T(new bx((Binder) this, createTypedArrayList, (byte) 19), "onConnectedNodes", createTypedArrayList);
+                return true;
+            case 6:
+                Object obj4 = (g2i) bng.a(parcel, g2i.CREATOR);
+                bng.b(parcel);
+                T(new bx(this, obj4, b2), "onNotificationReceived", obj4);
+                return true;
+            case 7:
+                Object obj5 = (tig) bng.a(parcel, tig.CREATOR);
+                bng.b(parcel);
+                T(new trg(this, obj5, z, b), "onChannelEvent", obj5);
+                return true;
+            case 8:
+                Object obj6 = (seg) bng.a(parcel, seg.CREATOR);
+                bng.b(parcel);
+                T(new bx((Binder) this, obj6, (byte) 20), "onConnectedCapabilityChanged", obj6);
+                return true;
+            case 9:
+                Object obj7 = (onh) bng.a(parcel, onh.CREATOR);
+                bng.b(parcel);
+                T(new bx((Binder) this, obj7, (byte) 22), "onEntityUpdate", obj7);
+                return true;
+            default:
+                return false;
+        }
     }
 }

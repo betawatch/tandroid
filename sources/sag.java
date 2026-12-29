@@ -1,33 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class sag extends fr2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ hr2 h;
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sag(hr2 hr2Var, byte b) {
-        super(hr2Var, (char) 0);
-        this.f = b;
-        this.h = hr2Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class sag extends Fragment implements fa6 {
+    public static final WeakHashMap b = new WeakHashMap();
+    public final so8 a = new so8();
+
+    @Override // fa6
+    public final void a(String str, ba6 ba6Var) {
+        this.a.a(str, ba6Var);
     }
 
-    @Override // fr2
-    public final Object b(int i) {
-        byte b = this.f;
-        hr2 hr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = hr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new rbg(hr2Var, i);
-            default:
-                Object[] objArr2 = hr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+    @Override // fa6
+    public final ba6 b(Class cls, String str) {
+        return (ba6) cls.cast(((Map) this.a.b).get(str));
+    }
+
+    @Override // android.app.Fragment
+    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.dump(str, fileDescriptor, printWriter, strArr);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((ba6) it.next()).dump(str, fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override // fa6
+    public final Activity e() {
+        return getActivity();
+    }
+
+    @Override // android.app.Fragment
+    public final void onActivityResult(int i, int i2, Intent intent) {
+        super.onActivityResult(i, i2, intent);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((ba6) it.next()).onActivityResult(i, i2, intent);
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a.b(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onDestroy() {
+        super.onDestroy();
+        so8 so8Var = this.a;
+        so8Var.a = (byte) 5;
+        Iterator it = ((Map) so8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((ba6) it.next()).onDestroy();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onResume() {
+        super.onResume();
+        so8 so8Var = this.a;
+        so8Var.a = (byte) 3;
+        Iterator it = ((Map) so8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((ba6) it.next()).onResume();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        this.a.c(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onStart() {
+        super.onStart();
+        so8 so8Var = this.a;
+        so8Var.a = (byte) 2;
+        Iterator it = ((Map) so8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((ba6) it.next()).onStart();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onStop() {
+        super.onStop();
+        so8 so8Var = this.a;
+        so8Var.a = (byte) 4;
+        Iterator it = ((Map) so8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((ba6) it.next()).onStop();
         }
     }
 }

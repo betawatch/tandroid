@@ -1,35 +1,25 @@
 // default package
 
-import android.content.Context;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class cge extends kd6 {
-    public final /* synthetic */ byte P;
-    public final /* synthetic */ dge Q;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class cge {
+    public int a;
+    public ByteBuffer b;
+    public int c;
+    public int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cge(dge dgeVar, Context context, wie wieVar, byte b) {
-        super(context, wieVar);
-        this.P = b;
-        this.Q = dgeVar;
+    public cge() {
+        if (wki.I == null) {
+            wki.I = new wki((byte) 29);
+        }
     }
 
-    @Override // kd6
-    public final int c() {
-        byte b = this.P;
-        dge dgeVar = this.Q;
-        switch (b) {
+    public final int a(int i) {
+        if (i < this.d) {
+            return this.b.getShort(this.c + i);
         }
-        return dgeVar.a(super.c());
-    }
-
-    @Override // kd6
-    public final int d(int i) {
-        byte b = this.P;
-        dge dgeVar = this.Q;
-        switch (b) {
-        }
-        return dgeVar.a(i);
+        return 0;
     }
 }

@@ -5,34 +5,54 @@ import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public class oic extends nic {
-    public static final int constructor = -1707742823;
-
     @Override // org.telegram.tgnet.TLObject
-    public String getName() {
-        return "peerStories";
+    public final String getName() {
+        return "messageReplies";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.peer = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.max_read_id = inputSerializedData.readInt32(z);
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        this.comments = TLObject.hasFlag(readInt32, 1);
+        this.replies = inputSerializedData.readInt32(z);
+        this.replies_pts = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.recent_repliers = Vector.deserialize(inputSerializedData, new r67((byte) 26), z);
         }
-        this.stories = Vector.deserialize(inputSerializedData, new vce((byte) 19), z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.channel_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.max_id = inputSerializedData.readInt32(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.read_max_id = inputSerializedData.readInt32(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
-    public void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(constructor);
-        outputSerializedData.writeInt32(this.flags);
-        this.peer.serializeToStream(outputSerializedData);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.max_read_id);
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-2083123262);
+        int flag = TLObject.setFlag(this.flags, 1, this.comments);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.replies);
+        outputSerializedData.writeInt32(this.replies_pts);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            Vector.serialize(outputSerializedData, this.recent_repliers);
         }
-        Vector.serialize(outputSerializedData, this.stories);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeInt64(this.channel_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeInt32(this.max_id);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeInt32(this.read_max_id);
+        }
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class eb0 extends j13 {
+public final class eb0 extends k13 {
     public final long a;
     public final String b;
     public final String c;
@@ -21,8 +21,8 @@ public final class eb0 extends j13 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof j13) {
-            eb0 eb0Var = (eb0) ((j13) obj);
+        if (obj instanceof k13) {
+            eb0 eb0Var = (eb0) ((k13) obj);
             if (this.a == eb0Var.a && this.b.equals(eb0Var.b)) {
                 String str = eb0Var.c;
                 String str2 = this.c;
@@ -55,6 +55,6 @@ public final class eb0 extends j13 {
         sb.append(", offset=");
         sb.append(this.d);
         sb.append(", importance=");
-        return emb.k(sb, this.e, "}");
+        return mob.k(sb, this.e, "}");
     }
 }

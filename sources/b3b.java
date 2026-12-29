@@ -1,103 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class b3b extends View implements tie {
-    public final ImageReceiver a;
-    public final ImageReceiver b;
-    private final Path c;
-    public final Paint d;
+public final class b3b implements l31 {
+    public final int[] a = new int[2];
+    public final /* synthetic */ uy0 b;
+    public final /* synthetic */ v4b c;
 
-    public b3b(Context context, TLObject tLObject, TLObject tLObject2) {
-        super(context);
-        Path path = new Path();
-        this.c = path;
-        Paint paint = new Paint(1);
-        this.d = paint;
-        bke bkeVar = cke.a;
-        sd0 sd0Var = new sd0((wie) null);
-        sd0Var.n(tLObject);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.a = imageReceiver;
-        imageReceiver.o0(nm.M(30.0f));
-        imageReceiver.S(tLObject, sd0Var, null);
-        sd0 sd0Var2 = new sd0((wie) null);
-        sd0Var2.n(tLObject2);
-        ImageReceiver imageReceiver2 = new ImageReceiver(this);
-        this.b = imageReceiver2;
-        imageReceiver2.o0(nm.M(30.0f));
-        imageReceiver2.S(tLObject2, sd0Var2, null);
-        paint.setColor(aje.v0(null, aje.y6, false));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(nm.M(2.0f));
-        path.rewind();
-        path.moveTo(0.0f, -nm.M(8.0f));
-        path.lineTo(nm.M(6.166f), 0.0f);
-        path.lineTo(0.0f, nm.M(8.0f));
+    public b3b(v4b v4bVar, uy0 uy0Var) {
+        this.c = v4bVar;
+        this.b = uy0Var;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.H();
-        this.b.H();
+    @Override // l31
+    public final boolean a() {
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.J();
-        this.b.J();
+    @Override // l31
+    public final boolean d() {
+        return true;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int width = (getWidth() / 2) - (nm.M(156.0f) / 2);
-        float height = (getHeight() / 2) - nm.M(30.0f);
-        float M = nm.M(60.0f);
-        float M2 = nm.M(60.0f);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.g0(width, height, M, M2);
-        imageReceiver.g(canvas);
-        canvas.save();
-        canvas.translate((getWidth() / 2.0f) - (nm.M(6.166f) / 2.0f), getHeight() / 2.0f);
-        canvas.drawPath(this.c, this.d);
-        canvas.restore();
-        float M3 = nm.M(96.0f) + width;
-        float M4 = nm.M(60.0f);
-        float M5 = nm.M(60.0f);
-        ImageReceiver imageReceiver2 = this.b;
-        imageReceiver2.g0(M3, height, M4, M5);
-        imageReceiver2.g(canvas);
+    @Override // l31
+    public final int e(int i) {
+        uy0 uy0Var = this.b;
+        int[] iArr = this.a;
+        uy0Var.getLocationInWindow(iArr);
+        int height = (uy0Var.getHeight() + iArr[1]) - uy0Var.getPaddingBottom();
+        h3b h3bVar = this.c.S1;
+        h3bVar.getLocationInWindow(iArr);
+        return nm.M(4.0f) + (height - ((int) (h3bVar.b() + iArr[1])));
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(100.0f), TLObject.FLAG_30));
+    @Override // l31
+    public final boolean f(int i) {
+        return false;
     }
 
-    @Override // tie
-    public final void updateColors() {
-        try {
-            this.d.setColor(aje.v0(null, aje.y6, false));
-            invalidate();
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
+    @Override // l31
+    public final int h(int i) {
+        return 0;
     }
 
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // l31
+    public final void b(float f) {
+    }
+
+    @Override // l31
+    public final void c(o41 o41Var) {
+    }
+
+    @Override // l31
+    public final void g(o41 o41Var) {
     }
 }

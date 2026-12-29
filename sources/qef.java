@@ -1,19 +1,7 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qef {
-    public final LinkedHashMap a = new LinkedHashMap();
-
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        Iterator it = linkedHashMap.values().iterator();
-        while (it.hasNext()) {
-            ((kef) it.next()).a();
-        }
-        linkedHashMap.clear();
-    }
+public interface qef {
+    public static final gj9 a = fv5.u(new nef());
 }

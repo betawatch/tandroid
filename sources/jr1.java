@@ -1,31 +1,46 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class jr1 implements uv7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ qv6 b;
-    public final /* synthetic */ yv1 c;
-    public final /* synthetic */ yv1 d;
+public final class jr1 implements Runnable {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ ne9 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ af9 n;
+    public final /* synthetic */ dc7 r;
+    public final /* synthetic */ yv1 s;
 
-    public jr1(yv1 yv1Var, int i, qv6 qv6Var, yv1 yv1Var2) {
-        this.d = yv1Var;
-        this.a = i;
-        this.b = qv6Var;
-        this.c = yv1Var2;
+    public jr1(yv1 yv1Var, boolean z, boolean z2, int i, boolean z3, ne9 ne9Var, float f, float f2, af9 af9Var, dc7 dc7Var) {
+        this.s = yv1Var;
+        this.a = z;
+        this.b = z2;
+        this.c = i;
+        this.d = z3;
+        this.e = ne9Var;
+        this.f = f;
+        this.h = f2;
+        this.n = af9Var;
+        this.r = dc7Var;
     }
 
-    @Override // uv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3;
-        int i4 = yv7.C;
-        if (i == i4 && ((Integer) objArr[10]).intValue() == this.a) {
-            this.b.run();
-            nm.i3(new ir1(this.c, i, i2, objArr, (byte) 0), 50L);
-            i3 = ((e) this.d).currentAccount;
-            yv7.f(i3).n(this, i4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a) {
+            return;
+        }
+        yv1 yv1Var = this.s;
+        if (yv1Var.sd != null) {
+            yv1Var.sd = null;
+            if (this.b) {
+                yv1Var.G6(new ir1(this, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 0));
+            } else {
+                yv1Var.G6(new oj1(this, this.r, (byte) 21));
+            }
+            yv1Var.T5(true);
         }
     }
 }

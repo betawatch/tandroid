@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class nk {
     public final int a;
@@ -16,7 +16,7 @@ public final class nk {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public nk(wie wieVar) {
+    public nk(ule uleVar) {
         this(r11, r12, r13, r14, r15, r16, r17, r18, r19);
         int i;
         int v0;
@@ -27,17 +27,17 @@ public final class nk {
         int i6;
         int i7;
         int i8;
-        if (wieVar != null) {
-            int f = wieVar.f(aje.d5);
-            int f2 = wieVar.f(aje.b5);
-            wieVar.f(aje.sj);
-            int f3 = wieVar.f(aje.wj);
-            int f4 = wieVar.f(aje.y8);
-            int f5 = wieVar.f(aje.A8);
-            int f6 = wieVar.f(aje.c6);
-            int f7 = wieVar.f(aje.Bi);
-            int f8 = wieVar.f(aje.xi);
-            v0 = wieVar.f(aje.zi);
+        if (uleVar != null) {
+            int f = uleVar.f(yle.d5);
+            int f2 = uleVar.f(yle.b5);
+            uleVar.f(yle.sj);
+            int f3 = uleVar.f(yle.wj);
+            int f4 = uleVar.f(yle.y8);
+            int f5 = uleVar.f(yle.A8);
+            int f6 = uleVar.f(yle.c6);
+            int f7 = uleVar.f(yle.Bi);
+            int f8 = uleVar.f(yle.xi);
+            v0 = uleVar.f(yle.zi);
             i = f;
             i2 = f2;
             i3 = f3;
@@ -47,17 +47,17 @@ public final class nk {
             i7 = f7;
             i8 = f8;
         } else {
-            int v02 = aje.v0(null, aje.d5, false);
-            int v03 = aje.v0(null, aje.b5, false);
-            aje.v0(null, aje.sj, false);
-            int v04 = aje.v0(null, aje.wj, false);
-            int v05 = aje.v0(null, aje.y8, false);
-            int v06 = aje.v0(null, aje.A8, false);
-            int v07 = aje.v0(null, aje.c6, false);
-            int v08 = aje.v0(null, aje.Bi, false);
-            int v09 = aje.v0(null, aje.xi, false);
+            int v02 = yle.v0(null, yle.d5, false);
+            int v03 = yle.v0(null, yle.b5, false);
+            yle.v0(null, yle.sj, false);
+            int v04 = yle.v0(null, yle.wj, false);
+            int v05 = yle.v0(null, yle.y8, false);
+            int v06 = yle.v0(null, yle.A8, false);
+            int v07 = yle.v0(null, yle.c6, false);
+            int v08 = yle.v0(null, yle.Bi, false);
+            int v09 = yle.v0(null, yle.xi, false);
             i = v02;
-            v0 = aje.v0(null, aje.zi, false);
+            v0 = yle.v0(null, yle.zi, false);
             i2 = v03;
             i3 = v04;
             i4 = v05;

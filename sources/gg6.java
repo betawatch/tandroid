@@ -3,27 +3,29 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class gg6 extends c3f {
+public final class gg6 extends u6f {
     public static final /* synthetic */ int b = 0;
 
     static {
-        c3f.h(new gg6());
+        u6f.h(new gg6());
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        ((hg6) view).set((jg6) d3fVar.H);
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        ((hg6) view).set((mg6) v6fVar.H);
     }
 
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new hg6(context);
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        hg6 hg6Var = new hg6(i, context, false);
+        hg6Var.setLayoutParams(new oh9(-2, -2));
+        return hg6Var;
     }
 
-    @Override // c3f
-    public final boolean e(d3f d3fVar, d3f d3fVar2) {
-        return d3fVar.H == d3fVar2.H;
+    @Override // u6f
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        return v6fVar.H == v6fVar2.H;
     }
 }

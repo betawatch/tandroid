@@ -1,27 +1,57 @@
 // default package
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class uu5 extends hv5 {
-    public static uu5 j(HashMap hashMap) {
-        Set entrySet = hashMap.entrySet();
-        tu5 tu5Var = new tu5(entrySet != null ? entrySet.size() : 4);
-        tu5Var.F(entrySet);
-        return tu5Var.D();
+public final class uu5 implements we6 {
+    public static final uu5 b = new uu5(null);
+    public static final i96 c = new i96(uu5.class, (byte) 0);
+    public final Object a;
+
+    public uu5(Object obj) {
+        this.a = obj;
     }
 
-    @Override // hv5
-    /* renamed from: i */
-    public final yu5 values() {
-        return ((nh9) this).n.keySet();
+    @Override // we6
+    public final void b(Runnable runnable, Executor executor) {
+        wyh.l(executor, "Executor was null.");
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            c.a().log(Level.SEVERE, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
+        }
     }
 
-    @Override // hv5, java.util.Map
-    public final Collection values() {
-        return ((nh9) this).n.keySet();
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.a;
     }
 }

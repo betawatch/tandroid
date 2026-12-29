@@ -1,33 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f4b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a15 b;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ f4b(a15 a15Var, byte b) {
-        this.a = b;
-        this.b = a15Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class f4b extends c4b {
+    public final boolean c;
+    public final ImageReceiver d;
+
+    public f4b(View view, lsc lscVar) {
+        this.a = lscVar.name;
+        this.b = h3i.a(lscVar);
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        l9b.m1(imageReceiver, lscVar.document, ex7.p2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a15 a15Var = this.b;
-        switch (b) {
-            case 0:
-                a15Var.a(Boolean.FALSE, "PRODUCT_NOT_FOUND");
-                break;
-            case 1:
-                a15Var.a(Boolean.FALSE, "PRODUCT_NO_ONETIME_OFFER_DETAILS");
-                break;
-            case 2:
-                a15Var.a(Boolean.FALSE, null);
-                break;
-            default:
-                nm.h3(new f4b(a15Var, (byte) 2));
-                break;
+    @Override // c4b
+    public final void a() {
+        if (this.c) {
+            this.d.J();
         }
+    }
+
+    @Override // c4b
+    public final boolean b() {
+        return this.d.x() != null;
+    }
+
+    public f4b(cg0 cg0Var, lsc lscVar) {
+        this.a = lscVar.name;
+        this.b = h3i.a(lscVar);
+        this.c = false;
+        this.d = cg0Var.getImageReceiver();
     }
 }

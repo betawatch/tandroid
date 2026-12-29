@@ -1,123 +1,131 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g06 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e42 b;
-    public final /* synthetic */ String c;
+public final class g06 extends bh9 {
+    public final /* synthetic */ l06 c;
 
-    public /* synthetic */ g06(e42 e42Var, String str, byte b) {
-        this.a = b;
-        this.b = e42Var;
-        this.c = str;
+    public g06(l06 l06Var) {
+        this.c = l06Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v1, types: [ki6] */
-    /* JADX WARN: Type inference failed for: r3v0 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v5 */
-    /* JADX WARN: Type inference failed for: r9v1 */
-    /* JADX WARN: Type inference failed for: r9v2 */
-    /* JADX WARN: Type inference failed for: r9v5 */
-    /* JADX WARN: Type inference failed for: r9v7 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        String K;
-        String str;
-        ?? r3 = 0;
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                e42 e42Var = this.b;
-                String str2 = this.c;
-                e42Var.getClass();
-                nm.h3(new g06(e42Var, str2, b));
-                break;
-            case 1:
-                e42 e42Var2 = this.b;
-                String str3 = this.c;
-                v3a v3aVar = (v3a) e42Var2.h;
-                tu3 tu3Var = ((k06) e42Var2.r).f2;
-                v3aVar.g(str3, true, tu3Var != null, true, tu3Var != null, 0L, false, 0, 0);
-                is3 is3Var = Utilities.g;
-                g06 g06Var = new g06(e42Var2, str3, (byte) 2);
-                e42Var2.n = g06Var;
-                is3Var.b(g06Var);
-                break;
-            default:
-                e42 e42Var3 = this.b;
-                String str4 = this.c;
-                ArrayList arrayList = ((k06) e42Var3.r).X1;
-                String lowerCase = str4.trim().toLowerCase();
-                byte b2 = 3;
-                if (lowerCase.length() != 0) {
-                    String S0 = ki6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.length() == 0) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < arrayList.size()) {
-                        TLObject tLObject = (TLObject) arrayList.get(i2);
-                        boolean z = tLObject instanceof qzc;
-                        if (z) {
-                            qzc qzcVar = (qzc) tLObject;
-                            str = hx2.m(r3, qzcVar.first_name, qzcVar.last_name).toLowerCase();
-                            K = n6f.p(qzcVar);
-                        } else {
-                            tub tubVar = (tub) tLObject;
-                            String str5 = tubVar.title;
-                            K = pe2.K(tubVar, r3);
-                            str = str5;
-                        }
-                        String S02 = ki6.D0().S0(str, true, r3);
-                        if (str.equals(S02)) {
-                            S02 = null;
-                        }
-                        boolean z2 = r3;
-                        int i3 = r3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str6 = strArr[i3];
-                                ?? r9 = (str.startsWith(str6) || g59.s(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || g59.s(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
-                                if (r9 != 0) {
-                                    if (r9 != 1) {
-                                        arrayList3.add(nm.s0(h50.i("@", K), null, "@" + str6));
-                                    } else if (z) {
-                                        qzc qzcVar2 = (qzc) tLObject;
-                                        arrayList3.add(nm.s0(qzcVar2.first_name, qzcVar2.last_name, str6));
-                                    } else {
-                                        arrayList3.add(nm.s0(((tub) tLObject).title, null, str6));
-                                    }
-                                    arrayList2.add(tLObject);
-                                } else {
-                                    z2 = r9;
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r3 = 0;
-                    }
-                    nm.h3(new oz5((Object) e42Var3, (Object) arrayList2, (Object) arrayList3, (byte) 3));
-                    break;
-                } else {
-                    nm.h3(new oz5(e42Var3, new ArrayList(), new ArrayList(), b2));
-                    break;
-                }
+    @Override // bh9
+    public final boolean D(ci9 ci9Var) {
+        int i = ci9Var.f;
+        return i == 3 || i == 1;
+    }
+
+    public final TLObject E(int i) {
+        l06 l06Var = this.c;
+        if (l06Var.f2 == null) {
+            return (TLObject) l06Var.X1.get(i - l06Var.R1);
         }
+        g0c g0cVar = (g0c) l06Var.g2.get(i - l06Var.R1);
+        boolean D = gj3.D(g0cVar.id);
+        int i2 = l06Var.a;
+        return D ? mk7.w1(i2).b2(Long.valueOf(g0cVar.id)) : mk7.w1(i2).O0(Long.valueOf(-g0cVar.id));
+    }
+
+    @Override // gh9
+    public final int b() {
+        return this.c.V1;
+    }
+
+    @Override // gh9
+    public final int d(int i) {
+        l06 l06Var = this.c;
+        if (i == l06Var.Q1) {
+            return 1;
+        }
+        if (i == 0) {
+            return 2;
+        }
+        if (i >= l06Var.R1 && i < l06Var.S1) {
+            return 3;
+        }
+        if (i == l06Var.U1) {
+            return 4;
+        }
+        return i == l06Var.T1 ? 5 : 0;
+    }
+
+    @Override // gh9
+    public final void t(ci9 ci9Var, int i) {
+        int i2 = ci9Var.f;
+        View view = ci9Var.a;
+        if (i2 == 2) {
+            view.requestLayout();
+            return;
+        }
+        if (i2 == 3) {
+            sj5 sj5Var = (sj5) view;
+            TLObject E = E(i);
+            Object object = sj5Var.getObject();
+            long j = object instanceof k2d ? ((k2d) object).id : object instanceof bxb ? -((bxb) object).id : 0L;
+            l06 l06Var = this.c;
+            sj5Var.e(E, null, null, i != l06Var.S1);
+            long j2 = E instanceof k2d ? ((k2d) E).id : E instanceof bxb ? -((bxb) E).id : 0L;
+            if (j2 != 0) {
+                sp6 sp6Var = l06Var.M1;
+                if (sp6Var == null || sp6Var.h(j2) < 0) {
+                    sj5Var.c(l06Var.Y1.h(j2) >= 0, j == j2);
+                    sj5Var.setCheckBoxEnabled(true);
+                } else {
+                    sj5Var.c(true, false);
+                    sj5Var.setCheckBoxEnabled(false);
+                }
+            }
+        }
+    }
+
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        View view;
+        View view2;
+        Context context = viewGroup.getContext();
+        if (i != 2) {
+            l06 l06Var = this.c;
+            int i2 = 0;
+            if (i != 3) {
+                if (i != 4) {
+                    View view3 = null;
+                    boolean z = false;
+                    if (i != 5) {
+                        br6 br6Var = new br6(context, null);
+                        br6Var.b(R.drawable.msg_link, 7, fj6.M0(2131742800, null), true);
+                        int i3 = yle.h5;
+                        br6Var.a(i3, i3);
+                        view2 = br6Var;
+                    } else {
+                        ij5 ij5Var = new ij5(context, view3, i2, z ? 1 : 0, (byte) 1);
+                        ij5Var.setLayoutParams(new oh9(-1, -1));
+                        ij5Var.e.setVisibility(8);
+                        uu3 uu3Var = l06Var.f2;
+                        qza qzaVar = ij5Var.d;
+                        if (uu3Var != null) {
+                            qzaVar.setText(fj6.M0(2131750649, null));
+                        } else {
+                            qzaVar.setText(fj6.M0(2131747759, null));
+                        }
+                        ij5Var.setAnimateLayoutChange(true);
+                        view2 = ij5Var;
+                    }
+                } else {
+                    view2 = new View(context);
+                }
+                return new mg9(view2);
+            }
+            view = new sj5(context, 1, 0, l06Var.f2 != null);
+        } else {
+            view = new ub((byte) 18, context, this);
+        }
+        view2 = view;
+        return new mg9(view2);
     }
 }

@@ -1,48 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public enum kqe extends vre {
-    public kqe() {
-        super("AttributeValue_doubleQuoted", 37);
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public interface kqe {
+    void F(float f);
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        String g = xl1Var.g(vre.J0);
-        int length = g.length();
-        ape apeVar = fpeVar.i;
-        if (length > 0) {
-            apeVar.w(g);
-        } else {
-            apeVar.j = true;
-        }
-        char d = xl1Var.d();
-        if (d == 0) {
-            fpeVar.m(this);
-            fpeVar.i.v((char) 65533);
-            return;
-        }
-        if (d == '\"') {
-            fpeVar.c = vre.h0;
-            return;
-        }
-        if (d != '&') {
-            if (d != 65535) {
-                fpeVar.i.v(d);
-                return;
-            } else {
-                fpeVar.l(this);
-                fpeVar.c = vre.a;
-                return;
-            }
-        }
-        int[] c = fpeVar.c('\"', true);
-        ape apeVar2 = fpeVar.i;
-        if (c != null) {
-            apeVar2.x(c);
-        } else {
-            apeVar2.v('&');
-        }
-    }
+    void H(boolean z);
+
+    void K(float f, int i);
+
+    void O(float f);
+
+    void S(long j);
+
+    void W(boolean z);
+
+    void X(float f, int i);
+
+    void Y(float f);
+
+    void Z(float f);
+
+    void d(int i);
+
+    void d0(float f, int i);
+
+    void e0(float f);
+
+    void g(float f);
+
+    void g0();
+
+    void j0(float f);
+
+    void l0(int i, long j);
+
+    void n(float f);
+
+    void r(long j, boolean z);
+
+    void r0(long j);
+
+    void u();
+
+    void z(boolean z, float f);
 }

@@ -1,23 +1,16 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class xu4 implements Parcelable {
-    public static final Parcelable.Creator<xu4> CREATOR = new x41((byte) 18);
-    public String a;
-    public int b;
+public final class xu4 implements gv4 {
+    public final /* synthetic */ au4 a;
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public xu4(au4 au4Var) {
+        this.a = au4Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeInt(this.b);
+    @Override // gv4
+    public final void a() {
+        this.a.getClass();
     }
 }

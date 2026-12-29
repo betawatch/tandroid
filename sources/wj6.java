@@ -1,46 +1,51 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wj6 implements RequestDelegate {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wj6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ek6 b;
+    public final /* synthetic */ lk6 b;
+    public final /* synthetic */ mq5 c;
 
-    public /* synthetic */ wj6(ek6 ek6Var, byte b) {
+    public /* synthetic */ wj6(lk6 lk6Var, mq5 mq5Var, byte b) {
         this.a = b;
-        this.b = ek6Var;
+        this.b = lk6Var;
+        this.c = mq5Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        ek6 ek6Var = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                if (tL_error == null) {
-                    ek6Var.getMessagesController().f4((ezc) tLObject, false);
-                    break;
-                }
-                break;
-            case 1:
-                if (tL_error == null) {
-                    ek6Var.getMessagesController().f4((ezc) tLObject, false);
-                    break;
+                lk6 lk6Var = this.b;
+                mq5 mq5Var = this.c;
+                if (lk6Var.K != null && lk6Var.getParentActivity() != null) {
+                    try {
+                        ((vn2) mq5Var).z();
+                        ((jbi) a.j()).initializeMaps(a.b);
+                        ((vn2) lk6Var.K).q(new px(lk6Var, (byte) 9));
+                        lk6Var.A0 = true;
+                        if (lk6Var.B0) {
+                            ((vn2) lk6Var.K).D();
+                            break;
+                        }
+                    } catch (Exception e) {
+                        ug4.g(e, true);
+                        return;
+                    }
                 }
                 break;
             default:
-                if (!(tLObject instanceof x9d)) {
-                    ek6Var.getClass();
-                    break;
-                } else {
-                    x9d x9dVar = (x9d) tLObject;
-                    ek6Var.getMessagesController().d4(x9dVar.pts, -1, x9dVar.pts_count);
-                    break;
+                lk6 lk6Var2 = this.b;
+                mq5 mq5Var2 = this.c;
+                try {
+                    ((vn2) mq5Var2).z();
+                } catch (Exception unused) {
                 }
+                nm.h3(new wj6(lk6Var2, mq5Var2, (byte) 0));
+                break;
         }
     }
 }

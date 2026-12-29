@@ -1,35 +1,38 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class k4e extends TLMethod {
-    public String file_name;
-    public long import_id;
-    public TLRPC.InputMedia media;
-    public p5c peer;
+    private int flags;
+    public int folder_id;
+    public boolean force;
+    public ArrayList<u5c> order;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.uploadImportedMedia";
+        return "messages.reorderPinnedDialogs";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(713433234);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.import_id);
-        outputSerializedData.writeString(this.file_name);
-        this.media.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(991616823);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        outputSerializedData.writeInt32(this.folder_id);
+        Vector.serialize(outputSerializedData, this.order);
     }
 }

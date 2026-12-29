@@ -1,47 +1,9 @@
 // default package
 
-import android.util.LongSparseArray;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class a77 extends ph0 {
-    public static final a77[] b = new a77[4];
-    public final LongSparseArray a;
-
-    public a77(int i) {
-        super(i);
-        this.a = new LongSparseArray();
-    }
-
-    public static a77 a(int i) {
-        a77 a77Var;
-        a77[] a77VarArr = b;
-        a77 a77Var2 = a77VarArr[i];
-        if (a77Var2 != null) {
-            return a77Var2;
-        }
-        synchronized (a77.class) {
-            a77Var = a77VarArr[i];
-            if (a77Var == null) {
-                a77Var = new a77(i);
-                a77VarArr[i] = a77Var;
-            }
-        }
-        return a77Var;
-    }
-
-    public final void b(swc swcVar) {
-        long j = -xa7.G1(swcVar.peer);
-        this.a.put(j, null);
-        vub P0 = getMessagesController().P0(j);
-        if (P0 != null) {
-            P0.requests_pending = swcVar.requests_pending;
-            P0.recent_requesters = swcVar.recent_requesters;
-            P0.flags |= 131072;
-            getMessagesStorage().T1(P0, false);
-            yv7 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(yv7.V, P0, 0, bool, bool);
-        }
-    }
+public interface a77 {
+    void a(sq8 sq8Var, j47 j47Var, List list);
 }

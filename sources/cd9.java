@@ -1,81 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.media.Rating;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class cd9 extends cg0 {
-    public boolean K;
-    public cn L;
-    public en M;
-    public boolean N;
-    public final /* synthetic */ ed9 O;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class cd9 implements Parcelable {
+    public static final Parcelable.Creator<cd9> CREATOR = new y47((byte) 12);
+    public final int a;
+    public final float b;
+    public Rating c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cd9(ed9 ed9Var, Context context) {
-        super(context);
-        this.O = ed9Var;
-        getImageReceiver().R(3);
+    public cd9(int i, float f) {
+        this.a = i;
+        this.b = f;
     }
 
-    @Override // cg0, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.N = true;
-        cn cnVar = this.L;
-        if (cnVar != null) {
-            cnVar.b(this);
+    public static cd9 c(float f) {
+        if (f >= 0.0f && f <= 100.0f) {
+            return new cd9(6, f);
         }
-        en enVar = this.M;
-        if (enVar != null) {
-            enVar.f(this);
-        }
+        tgg.d("Rating", "Invalid percentage-based rating value");
+        return null;
     }
 
-    @Override // cg0, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.N = false;
-        cn cnVar = this.L;
-        if (cnVar != null) {
-            cnVar.o(this);
-        }
-        en enVar = this.M;
-        if (enVar != null) {
-            enVar.d(this);
-        }
-    }
-
-    @Override // cg0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        cn cnVar = this.L;
-        if (cnVar != null) {
-            cnVar.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.L.setAlpha(yv7.d4);
-            this.L.draw(canvas);
-            this.K = true;
-            return;
-        }
-        en enVar = this.M;
-        if (enVar != null) {
-            enVar.e(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            this.M.b(canvas);
-            this.K = true;
-            return;
-        }
-        if (getImageReceiver().x() != null && getImageReceiver().x().m0) {
-            this.K = true;
-        }
-        if (!this.K && getImageReceiver().x() != null && !getImageReceiver().x().m0) {
-            ed9 ed9Var = this.O;
-            if (ed9Var.a != 2 || ed9Var.z) {
-                getImageReceiver().x().J(0, false, false);
-                getImageReceiver().x().start();
-            } else {
-                getImageReceiver().x().J(getImageReceiver().x().e[0] - 1, false, false);
+    public static cd9 d(float f, int i) {
+        float f2;
+        if (i == 3) {
+            f2 = 3.0f;
+        } else if (i == 4) {
+            f2 = 4.0f;
+        } else {
+            if (i != 5) {
+                tgg.d("Rating", "Invalid rating style (" + i + ") for a star rating");
+                return null;
             }
+            f2 = 5.0f;
         }
-        super.onDraw(canvas);
+        if (f >= 0.0f && f <= f2) {
+            return new cd9(i, f);
+        }
+        tgg.d("Rating", "Trying to set out of range star-based rating");
+        return null;
+    }
+
+    public final float a() {
+        int i = this.a;
+        if ((i == 3 || i == 4 || i == 5) && b()) {
+            return this.b;
+        }
+        return -1.0f;
+    }
+
+    public final boolean b() {
+        return this.b >= 0.0f;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return this.a;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Rating:style=");
+        sb.append(this.a);
+        sb.append(" rating=");
+        float f = this.b;
+        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeFloat(this.b);
     }
 }

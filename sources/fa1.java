@@ -1,26 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fa1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ za1 b;
+import android.view.View;
 
-    public /* synthetic */ fa1(za1 za1Var, byte b) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fa1 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ab1 b;
+
+    public /* synthetic */ fa1(ab1 ab1Var, byte b) {
         this.a = b;
-        this.b = za1Var;
+        this.b = ab1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        za1 za1Var = this.b;
-        switch (b) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        switch (this.a) {
             case 0:
-                za1Var.t0(false);
-                break;
+                Long l = (Long) view.getTag();
+                ab1 ab1Var = this.b;
+                oe2 i1 = ab1Var.getMessagesController().i1(l.longValue(), false, null);
+                bxb O0 = ab1Var.getMessagesController().O0(l);
+                ab1Var.P = O0;
+                if (i1 == null) {
+                    ab1Var.Q = l;
+                    ab1Var.getMessagesController().h3(0, l.longValue(), true);
+                    break;
+                } else {
+                    ulf.l(O0, null, false, null, ab1Var.getParentActivity(), ab1Var, ab1Var.getAccountInstance());
+                    break;
+                }
             default:
-                za1Var.k0();
+                ab1.s0(this.b);
                 break;
         }
     }

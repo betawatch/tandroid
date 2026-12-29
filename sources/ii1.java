@@ -1,79 +1,101 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ii1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ d8f d;
+public final /* synthetic */ class ii1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ubf b;
 
-    public /* synthetic */ ii1(o5b o5bVar, TLObject tLObject, TLRPC.TL_error tL_error, d8f d8fVar) {
-        this.b = tLObject;
-        this.c = tL_error;
-        this.d = d8fVar;
+    public /* synthetic */ ii1(ubf ubfVar, byte b) {
+        this.a = b;
+        this.b = ubfVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        d8f d8fVar = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        TLObject tLObject = this.b;
+        final ubf ubfVar = this.b;
         switch (b) {
             case 0:
-                if (tLObject == null) {
-                    e R = LaunchActivity.R();
-                    if (tL_error == null || R == null || !"CHANNEL_PRIVATE".equals(tL_error.text)) {
-                        u41.Y().g0(tL_error, false);
-                    } else {
-                        LaunchActivity launchActivity = LaunchActivity.N1;
-                        if (launchActivity == null || !launchActivity.isFinishing()) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, R.getResourceProvider(), R.getContext());
-                            String M0 = ki6.M0(R.string.AppName, null);
-                            ze zeVar = alertDialog$Builder.a;
-                            zeVar.V = M0;
-                            HashMap hashMap = new HashMap();
-                            int i = aje.F5;
-                            hashMap.put("info1", Integer.valueOf(aje.v0(null, i, false)));
-                            hashMap.put("info2", Integer.valueOf(aje.v0(null, i, false)));
-                            alertDialog$Builder.l(R.raw.not_available, 52, aje.v0(null, i, false), hashMap);
-                            zeVar.a0 = true;
-                            zeVar.V = ki6.M0(2131752258, null);
-                            zeVar.X = ki6.M0(2131752377, null);
-                            h50.v(null, 2131751964, alertDialog$Builder, null);
+                nm.h3(new ji1(tLObject, ubfVar, tL_error));
+                break;
+            case 1:
+                ubfVar.a(tLObject instanceof e9d ? ((e9d) tLObject).participant : null);
+                break;
+            case 2:
+                final byte b2 = 0;
+                nm.h3(new Runnable() { // from class: q6b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z;
+                        byte b3 = b2;
+                        ubf ubfVar2 = ubfVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b3) {
+                            case 0:
+                                if (!(tLObject2 instanceof g6d)) {
+                                    ubfVar2.a(0L);
+                                    break;
+                                } else {
+                                    ubfVar2.a(Long.valueOf(((g6d) tLObject2).stars_amount));
+                                    break;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    zz6.e0(t9f.w0).N1(tL_messages_stickerSet, true);
+                                    if (!zz6.e0(t9f.w0).E0(tL_messages_stickerSet.set.id, true)) {
+                                        zz6.e0(t9f.w0).j2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                ubfVar2.a(Boolean.valueOf(z));
+                                break;
                         }
                     }
-                    d8fVar.a(null);
-                    break;
-                } else {
-                    d8fVar.a((ahd) tLObject);
-                    break;
-                }
+                });
                 break;
             default:
-                if (!(tLObject instanceof afd)) {
-                    o5b.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
-                    d8fVar.a(null);
-                    break;
-                } else {
-                    d8fVar.a((afd) tLObject);
-                    break;
-                }
+                final byte b3 = 1;
+                nm.h3(new Runnable() { // from class: q6b
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        boolean z;
+                        byte b32 = b3;
+                        ubf ubfVar2 = ubfVar;
+                        TLObject tLObject2 = tLObject;
+                        switch (b32) {
+                            case 0:
+                                if (!(tLObject2 instanceof g6d)) {
+                                    ubfVar2.a(0L);
+                                    break;
+                                } else {
+                                    ubfVar2.a(Long.valueOf(((g6d) tLObject2).stars_amount));
+                                    break;
+                                }
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    z = true;
+                                    zz6.e0(t9f.w0).N1(tL_messages_stickerSet, true);
+                                    if (!zz6.e0(t9f.w0).E0(tL_messages_stickerSet.set.id, true)) {
+                                        zz6.e0(t9f.w0).j2(null, tL_messages_stickerSet, 2, null, false, false);
+                                    }
+                                } else {
+                                    z = false;
+                                }
+                                ubfVar2.a(Boolean.valueOf(z));
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-    }
-
-    public /* synthetic */ ii1(TLObject tLObject, d8f d8fVar, TLRPC.TL_error tL_error) {
-        this.b = tLObject;
-        this.d = d8fVar;
-        this.c = tL_error;
     }
 }

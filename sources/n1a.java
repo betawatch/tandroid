@@ -1,23 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class n1a {
-    public boolean a;
-    public boolean b;
-    public long c = 104857600;
-
-    public final boolean a() {
-        return this.a || this.b;
+public final class n1a extends dv6 {
+    @Override // dv6
+    public final boolean V0(pu6 pu6Var) {
+        return false;
     }
 
-    public void b() {
-        if (a()) {
-            this.b = false;
-            this.a = false;
-        } else {
-            this.a = true;
-            this.b = true;
-        }
+    @Override // dv6
+    public final boolean W0(pu6 pu6Var) {
+        return false;
     }
 }

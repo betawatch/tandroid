@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class zoh {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class zoh implements s08 {
+    public static final zoh a = new zoh();
 
-    public /* synthetic */ zoh(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
     }
 
-    private final void a(int i) {
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,54 +1,51 @@
 // default package
 
-import androidx.datastore.core.NativeSharedCounter;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jp7 extends dob implements kx4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ np7 b;
+public final class jp7 implements mn7 {
+    public final float a;
+    public final ip7 b;
+    public final ip7 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jp7(np7 np7Var, uy2 uy2Var, byte b) {
-        super(2, uy2Var);
-        this.a = b;
-        this.b = np7Var;
+    public jp7(float f, ip7 ip7Var, ip7 ip7Var2) {
+        this.a = f;
+        this.b = ip7Var;
+        this.c = ip7Var2;
     }
 
-    @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        byte b = this.a;
-        np7 np7Var = this.b;
-        switch (b) {
-            case 0:
-                return new jp7(np7Var, uy2Var, (byte) 0);
-            default:
-                return new jp7(np7Var, uy2Var, (byte) 1);
-        }
+    @Override // mn7
+    public final et4 a() {
+        return null;
     }
 
-    @Override // kx4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        j4f j4fVar = j4f.a;
-        pz2 pz2Var = (pz2) obj;
-        uy2 uy2Var = (uy2) obj2;
-        switch (b) {
-        }
-        return ((jp7) create(pz2Var, uy2Var)).invokeSuspend(j4fVar);
+    @Override // mn7
+    public final byte[] c() {
+        return null;
     }
 
-    @Override // oh0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        NativeSharedCounter nativeSharedCounter = gna.b;
-        np7 np7Var = this.b;
-        gwh.b(obj);
-        switch (b) {
-            case 0:
-                return new Integer(nativeSharedCounter.nativeGetCounterValue(((gna) np7Var.i.getValue()).a));
-            default:
-                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((gna) np7Var.i.getValue()).a));
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof jp7)) {
+            return false;
         }
+        jp7 jp7Var = (jp7) obj;
+        return Float.compare(this.a, jp7Var.a) == 0 && Objects.equals(this.b, jp7Var.b) && Objects.equals(this.c, jp7Var.c);
+    }
+
+    public final int hashCode() {
+        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
+        ip7 ip7Var = this.b;
+        int hashCode = (floatToIntBits + (ip7Var != null ? ip7Var.hashCode() : 0)) * 31;
+        ip7 ip7Var2 = this.c;
+        return hashCode + (ip7Var2 != null ? ip7Var2.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
+    }
+
+    @Override // mn7
+    public final void b(a17 a17Var) {
     }
 }

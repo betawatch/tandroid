@@ -1,19 +1,15 @@
 // default package
 
-import com.google.android.gms.common.api.Scope;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class x4g {
-    public static final ry5 a;
-    public static final mp b;
+public final class x4g {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
 
-    static {
-        kp kpVar = new kp();
-        ry5 ry5Var = new ry5((byte) 2);
-        a = ry5Var;
-        new Scope(1, "profile");
-        new Scope(1, "email");
-        b = new mp("SignIn.API", ry5Var, kpVar);
+    public x4g(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
     }
 }

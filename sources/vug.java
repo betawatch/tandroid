@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
-public final class vug implements mz7 {
-    public static final vug a = new vug();
+public final class vug implements nwg {
+    public nwg[] a;
 
-    static {
-        fhg.l(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, fhg.k(fhg.i(qmg.class, new ilg(1)), 2)), 3)));
+    @Override // nwg
+    public final boolean zza(Class cls) {
+        for (nwg nwgVar : this.a) {
+            if (nwgVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // nwg
+    public final d0h zzb(Class cls) {
+        for (nwg nwgVar : this.a) {
+            if (nwgVar.zza(cls)) {
+                return nwgVar.zzb(cls);
+            }
         }
-        throw null;
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

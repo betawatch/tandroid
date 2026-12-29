@@ -1,100 +1,192 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class cg3 extends eg3 implements Comparable {
-    public final boolean H;
-    public final boolean e;
-    public final boolean f;
-    public final boolean h;
-    public final boolean n;
-    public final int r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
+import android.os.Bundle;
+import android.os.Parcelable;
+import android.util.SparseArray;
+import android.util.SparseBooleanArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Map;
 
-    public cg3(int i, wwe wweVar, int i2, bg3 bg3Var, int i3, String str, String str2) {
-        super(i, wweVar, i2);
-        int i4;
-        boolean z = false;
-        this.f = g59.c(i3, false);
-        int i5 = this.d.e;
-        int i6 = bg3Var.C;
-        oh9 oh9Var = bg3Var.y;
-        int i7 = i5 & (~i6);
-        this.h = (i7 & 1) != 0;
-        this.n = (i7 & 2) != 0;
-        oh9 u = str2 != null ? dv5.u(str2) : oh9Var.isEmpty() ? dv5.u("") : oh9Var;
-        int i8 = 0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class cg3 extends j0f {
+    public static final cg3 F0 = new cg3(new bg3());
+    public static final String G0;
+    public static final String H0;
+    public static final String I0;
+    public static final String J0;
+    public static final String K0;
+    public static final String L0;
+    public static final String M0;
+    public static final String N0;
+    public static final String O0;
+    public static final String P0;
+    public static final String Q0;
+    public static final String R0;
+    public static final String S0;
+    public static final String T0;
+    public static final String U0;
+    public static final String V0;
+    public static final String W0;
+    public static final String X0;
+    public static final String Y0;
+    public final boolean A0;
+    public final boolean B0;
+    public final boolean C0;
+    public final SparseArray D0;
+    public final SparseBooleanArray E0;
+    public final boolean w0;
+    public final boolean x0;
+    public final boolean y0;
+    public final boolean z0;
+
+    static {
+        String str = lbf.a;
+        G0 = "rs";
+        H0 = "rt";
+        I0 = "ru";
+        J0 = "rv";
+        K0 = "rw";
+        L0 = "rx";
+        M0 = "ry";
+        N0 = "rz";
+        O0 = "s0";
+        P0 = "s1";
+        Q0 = "s2";
+        R0 = "s3";
+        S0 = "s4";
+        T0 = "s5";
+        U0 = "s6";
+        V0 = "s7";
+        W0 = "s8";
+        X0 = "s9";
+        Y0 = "sa";
+    }
+
+    public cg3(bg3 bg3Var) {
+        super(bg3Var);
+        this.w0 = bg3Var.J;
+        this.x0 = bg3Var.K;
+        this.y0 = bg3Var.L;
+        this.z0 = bg3Var.M;
+        this.A0 = bg3Var.N;
+        this.B0 = bg3Var.O;
+        this.C0 = bg3Var.P;
+        this.D0 = bg3Var.Q;
+        this.E0 = bg3Var.R;
+    }
+
+    @Override // j0f
+    public final i0f a() {
+        return new bg3(this);
+    }
+
+    @Override // j0f
+    public final Bundle c() {
+        Bundle c = super.c();
+        c.putBoolean(G0, this.w0);
+        c.putBoolean(H0, false);
+        c.putBoolean(I0, this.x0);
+        c.putBoolean(U0, false);
+        c.putBoolean(J0, this.y0);
+        c.putBoolean(K0, false);
+        c.putBoolean(L0, false);
+        c.putBoolean(M0, false);
+        c.putBoolean(V0, false);
+        c.putBoolean(Y0, this.z0);
+        c.putBoolean(W0, this.A0);
+        c.putBoolean(N0, this.B0);
+        c.putBoolean(O0, false);
+        c.putBoolean(P0, this.C0);
+        c.putBoolean(X0, false);
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        SparseArray sparseArray = new SparseArray();
+        int i = 0;
         while (true) {
-            if (i8 >= u.d) {
-                i4 = 0;
-                i8 = Integer.MAX_VALUE;
-                break;
-            } else {
-                i4 = gg3.g(this.d, (String) u.get(i8), bg3Var.D);
-                if (i4 > 0) {
-                    break;
-                } else {
-                    i8++;
+            SparseArray sparseArray2 = this.D0;
+            if (i >= sparseArray2.size()) {
+                SparseBooleanArray sparseBooleanArray = this.E0;
+                int[] iArr = new int[sparseBooleanArray.size()];
+                for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
+                    iArr[i2] = sparseBooleanArray.keyAt(i2);
+                }
+                c.putIntArray(T0, iArr);
+                return c;
+            }
+            int keyAt = sparseArray2.keyAt(i);
+            for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
+                if (entry.getValue() != null) {
+                    cze.e();
+                    return null;
+                }
+                arrayList2.add((b0f) entry.getKey());
+                arrayList.add(Integer.valueOf(keyAt));
+            }
+            c.putIntArray(Q0, xsh.f(arrayList));
+            c.putParcelableArrayList(R0, w41.e(arrayList2, new h51((byte) 5)));
+            SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
+            if (sparseArray.size() > 0) {
+                sparseArray.keyAt(0);
+                eu2.u(sparseArray.valueAt(0));
+                throw null;
+            }
+            c.putSparseParcelableArray(S0, sparseArray3);
+            i++;
+        }
+    }
+
+    @Override // j0f
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && cg3.class == obj.getClass()) {
+            cg3 cg3Var = (cg3) obj;
+            if (super.equals(cg3Var) && this.w0 == cg3Var.w0 && this.x0 == cg3Var.x0 && this.y0 == cg3Var.y0 && this.z0 == cg3Var.z0 && this.A0 == cg3Var.A0 && this.B0 == cg3Var.B0 && this.C0 == cg3Var.C0) {
+                SparseBooleanArray sparseBooleanArray = cg3Var.E0;
+                SparseBooleanArray sparseBooleanArray2 = this.E0;
+                int size = sparseBooleanArray2.size();
+                if (sparseBooleanArray.size() == size) {
+                    int i = 0;
+                    while (true) {
+                        if (i >= size) {
+                            SparseArray sparseArray = cg3Var.D0;
+                            SparseArray sparseArray2 = this.D0;
+                            int size2 = sparseArray2.size();
+                            if (sparseArray.size() == size2) {
+                                for (int i2 = 0; i2 < size2; i2++) {
+                                    int indexOfKey = sparseArray.indexOfKey(sparseArray2.keyAt(i2));
+                                    if (indexOfKey >= 0) {
+                                        Map map = (Map) sparseArray2.valueAt(i2);
+                                        Map map2 = (Map) sparseArray.valueAt(indexOfKey);
+                                        if (map2.size() == map.size()) {
+                                            for (Map.Entry entry : map.entrySet()) {
+                                                b0f b0fVar = (b0f) entry.getKey();
+                                                if (map2.containsKey(b0fVar) && Objects.equals(entry.getValue(), map2.get(b0fVar))) {
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                return true;
+                            }
+                        } else {
+                            if (sparseBooleanArray.indexOfKey(sparseBooleanArray2.keyAt(i)) < 0) {
+                                break;
+                            }
+                            i++;
+                        }
+                    }
                 }
             }
         }
-        this.r = i8;
-        this.s = i4;
-        int i9 = str2 != null ? 1088 : bg3Var.A;
-        int i10 = this.d.f;
-        z28 z28Var = gg3.l;
-        int bitCount = (i10 == 0 || i10 != i9) ? Integer.bitCount(i10 & i9) : Integer.MAX_VALUE;
-        this.w = bitCount;
-        dt4 dt4Var = this.d;
-        this.H = (dt4Var.f & 1088) != 0;
-        int f = gg3.f(dt4Var, bg3Var.z);
-        this.x = f;
-        int g = gg3.g(this.d, str, gg3.h(str) == null);
-        this.y = g;
-        boolean z2 = i4 > 0 || (oh9Var.isEmpty() && bitCount > 0) || ((oh9Var.isEmpty() && f != Integer.MAX_VALUE) || this.h || ((this.n && g > 0) || bg3Var.x));
-        if (g59.c(i3, bg3Var.B0) && z2) {
-            z = true;
-        }
-        this.e = z;
-    }
-
-    @Override // eg3
-    public final int a() {
-        return this.e ? 1 : 0;
-    }
-
-    @Override // eg3
-    public final boolean b(eg3 eg3Var) {
         return false;
     }
 
-    @Override // java.lang.Comparable
-    /* renamed from: c, reason: merged with bridge method [inline-methods] */
-    public final int compareTo(cg3 cg3Var) {
-        lr2 d = lr2.a.d(this.f, cg3Var.f);
-        Integer valueOf = Integer.valueOf(this.r);
-        Integer valueOf2 = Integer.valueOf(cg3Var.r);
-        lr7 lr7Var = lr7.b;
-        lr7 lr7Var2 = lr7.c;
-        lr2 c = d.c(valueOf, valueOf2, lr7Var2);
-        int i = cg3Var.s;
-        int i2 = this.s;
-        lr2 a = c.a(i2, i);
-        int i3 = cg3Var.w;
-        int i4 = this.w;
-        lr2 d2 = a.a(i4, i3).c(Integer.valueOf(this.x), Integer.valueOf(cg3Var.x), lr7Var2).d(this.h, cg3Var.h);
-        Boolean valueOf3 = Boolean.valueOf(this.n);
-        Boolean valueOf4 = Boolean.valueOf(cg3Var.n);
-        if (i2 != 0) {
-            lr7Var = lr7Var2;
-        }
-        lr2 a2 = d2.c(valueOf3, valueOf4, lr7Var).a(this.y, cg3Var.y);
-        if (i4 == 0) {
-            a2 = a2.e(this.H, cg3Var.H);
-        }
-        return a2.f();
+    @Override // j0f
+    public final int hashCode() {
+        return (((((((((((((((super.hashCode() + 31) * 31) + (this.w0 ? 1 : 0)) * 961) + (this.x0 ? 1 : 0)) * 961) + (this.y0 ? 1 : 0)) * 28629151) + (this.z0 ? 1 : 0)) * 31) + (this.A0 ? 1 : 0)) * 31) + (this.B0 ? 1 : 0)) * 961) + (this.C0 ? 1 : 0)) * 31;
     }
 }

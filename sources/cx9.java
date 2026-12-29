@@ -1,167 +1,192 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.s;
+import android.hardware.camera2.CameraDevice;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cx9 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ox9 b;
-    public final /* synthetic */ lx9 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ h1d r;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class cx9 extends CameraDevice.StateCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ix9 b;
 
-    public /* synthetic */ cx9(ox9 ox9Var, lx9 lx9Var, long j, File file, boolean z, int i, int i2, h1d h1dVar) {
-        this.b = ox9Var;
-        this.c = lx9Var;
-        this.d = j;
-        this.e = file;
-        this.f = z;
-        this.h = i;
-        this.n = i2;
-        this.r = h1dVar;
+    public /* synthetic */ cx9(ix9 ix9Var, byte b) {
+        this.a = b;
+        this.b = ix9Var;
     }
 
-    private final void a() {
-        ox9 ox9Var = this.b;
-        lx9 lx9Var = this.c;
-        File file = this.e;
-        long j = this.d;
-        boolean z = this.f;
-        int i = this.h;
-        int i2 = this.n;
-        h1d h1dVar = this.r;
-        synchronized (ox9Var.g) {
-            if (ox9Var.M || lx9Var.d || lx9Var.e) {
-                return;
-            }
-            lx9Var.e = true;
-            ox9Var.e.b(lx9Var.a, file.length(), file);
-            ox9Var.i.post(new cx9(ox9Var, lx9Var, j, file, z, i, i2, h1dVar));
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onClosed(CameraDevice cameraDevice) {
+        byte b = this.a;
+        ix9 ix9Var = this.b;
+        switch (b) {
+            case 0:
+                ix9Var.J(cameraDevice);
+                break;
+            default:
+                ix9Var.J(cameraDevice);
+                break;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        h1d h1dVar;
-        ox9 ox9Var;
-        c90 c90Var;
-        c90 c90Var2;
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onDisconnected(CameraDevice cameraDevice) {
         switch (this.a) {
             case 0:
-                a();
-                return;
-            default:
-                ox9 ox9Var2 = this.b;
-                lx9 lx9Var = this.c;
-                long j = this.d;
-                File file = this.e;
-                boolean z = this.f;
-                int i = this.h;
-                int i2 = this.n;
-                h1d h1dVar2 = this.r;
-                int i3 = ox9Var2.l0;
-                if (i3 == 10 || i3 == 9) {
-                    return;
-                }
-                ox9Var2.F(8);
-                rv9 rv9Var = ox9Var2.o;
-                StringBuilder sb = new StringBuilder("output completed: generation=");
-                sb.append(lx9Var.a);
-                sb.append(", durationMs=");
-                sb.append(j);
-                sb.append(", size=");
-                sb.append(file.length());
-                String str = ", hasAudio=";
-                sb.append(", hasAudio=");
-                sb.append(z);
-                rv9Var.b(sb.toString());
-                ox9Var2.t("completed");
-                mk4 mk4Var = ox9Var2.d;
-                long j2 = lx9Var.a;
-                s sVar = (s) mk4Var.a;
-                vx5 vx5Var = sVar.e0;
-                if (vx5Var == null) {
-                    ox9Var = ox9Var2;
-                } else {
-                    sVar.e0 = null;
-                    sVar.n0 = true;
-                    gfe gfeVar = sVar.c0;
-                    if (gfeVar == 0) {
-                        h1dVar = h1dVar2;
-                        ox9Var = ox9Var2;
-                        c90Var2 = null;
-                    } else {
-                        synchronized (gfeVar) {
-                            try {
-                                try {
-                                    ffe ffeVar = (ffe) gfeVar.c.get(Long.valueOf(j2));
-                                    if (ffeVar != null) {
-                                        if (!ffeVar.e) {
-                                            h1dVar = h1dVar2;
-                                            ox9Var = ox9Var2;
-                                            c90Var = new c90(Math.max(ffeVar.c, file.length()), ffeVar.f, ffeVar.g, ffeVar.h, ffeVar.i);
-                                        }
-                                    }
-                                    h1dVar = h1dVar2;
-                                    ox9Var = ox9Var2;
-                                    c90Var = new c90(file.length(), (p3c) null, (k3c) null, (byte[]) null, (byte[]) null);
-                                } catch (Throwable th) {
-                                    th = th;
-                                    str = gfeVar;
-                                    throw th;
-                                }
-                            } catch (Throwable th2) {
-                                th = th2;
-                            }
+                this.b.j.b("camera disconnected: id=" + cameraDevice.getId() + ", closing=" + this.b.w0.contains(cameraDevice));
+                if (!this.b.w0.contains(cameraDevice)) {
+                    ix9 ix9Var = this.b;
+                    if (cameraDevice != ix9Var.s0) {
+                        boolean z = (!ix9Var.V || this.b.Z || this.b.W) ? false : true;
+                        ix9 ix9Var2 = this.b;
+                        if (ix9Var2.y == cameraDevice) {
+                            ix9Var2.k();
+                            ix9Var2 = this.b;
+                            ix9Var2.y = null;
                         }
-                        c90Var2 = c90Var;
+                        ix9Var2.l(cameraDevice, 1);
+                        if (z) {
+                            this.b.Q(new IllegalStateException("Camera device disconnected"));
+                            break;
+                        }
+                    } else {
+                        ix9Var.C(cameraDevice, "disconnected", null);
+                        break;
                     }
-                    daf o = sVar.o(file, j, c90Var2);
-                    o.u = !z;
-                    o.h = i;
-                    o.k = i;
-                    o.i = i2;
-                    o.l = i2;
-                    o.t = h1dVar;
-                    uu6 uu6Var = new uu6(0, file.getAbsolutePath(), 0, true, 0, 0);
-                    uu6Var.x = vx5Var.c;
-                    uu6Var.y = vx5Var.d;
-                    sVar.f.M(uu6Var, o, vx5Var.a, vx5Var.b, false, vx5Var.e);
-                    gfe gfeVar2 = sVar.c0;
-                    if (gfeVar2 != null) {
-                        gfeVar2.d(false);
-                    }
-                    sVar.c0 = null;
-                    MediaController.x().W(false);
-                    if (sVar.g0) {
-                        sVar.g0 = false;
-                        sVar.V = null;
-                    }
+                } else {
+                    cameraDevice.close();
+                    break;
                 }
-                if (ox9Var.L) {
-                    ox9Var.A();
-                    return;
+                break;
+            default:
+                ix9 ix9Var3 = this.b;
+                lx9 lx9Var = ix9Var3.j;
+                StringBuilder sb = new StringBuilder("warm camera disconnected: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", closing=");
+                ArrayList arrayList = ix9Var3.w0;
+                sb.append(arrayList.contains(cameraDevice));
+                lx9Var.b(sb.toString());
+                if (!arrayList.contains(cameraDevice)) {
+                    ix9Var3.C(cameraDevice, "disconnected", null);
+                    break;
+                } else {
+                    cameraDevice.close();
+                    break;
                 }
-                return;
         }
     }
 
-    public /* synthetic */ cx9(ox9 ox9Var, lx9 lx9Var, File file, long j, boolean z, int i, int i2, h1d h1dVar) {
-        this.b = ox9Var;
-        this.c = lx9Var;
-        this.e = file;
-        this.d = j;
-        this.f = z;
-        this.h = i;
-        this.n = i2;
-        this.r = h1dVar;
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onError(CameraDevice cameraDevice, int i) {
+        byte b = this.a;
+        ix9 ix9Var = this.b;
+        switch (b) {
+            case 0:
+                lx9 lx9Var = ix9Var.j;
+                StringBuilder sb = new StringBuilder("camera error: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", error=");
+                sb.append(ix9.e(i));
+                sb.append(" (");
+                sb.append(i);
+                sb.append("), closing=");
+                ArrayList arrayList = ix9Var.w0;
+                sb.append(arrayList.contains(cameraDevice));
+                lx9Var.b(sb.toString());
+                if (!arrayList.contains(cameraDevice)) {
+                    if (cameraDevice != ix9Var.s0) {
+                        if (ix9Var.y == cameraDevice) {
+                            ix9Var.k();
+                            ix9Var.y = null;
+                        }
+                        ix9Var.l(cameraDevice, 1);
+                        ix9Var.Q(new IllegalStateException("Camera device error: " + ix9.e(i) + " (" + i + ")"));
+                        break;
+                    } else {
+                        ix9Var.C(cameraDevice, "error=" + ix9.e(i) + " (" + i + ")", null);
+                        break;
+                    }
+                } else {
+                    cameraDevice.close();
+                    break;
+                }
+            default:
+                lx9 lx9Var2 = ix9Var.j;
+                StringBuilder sb2 = new StringBuilder("warm camera error: id=");
+                sb2.append(cameraDevice.getId());
+                sb2.append(", error=");
+                sb2.append(ix9.e(i));
+                sb2.append(" (");
+                sb2.append(i);
+                sb2.append("), closing=");
+                ArrayList arrayList2 = ix9Var.w0;
+                sb2.append(arrayList2.contains(cameraDevice));
+                lx9Var2.b(sb2.toString());
+                if (!arrayList2.contains(cameraDevice)) {
+                    ix9Var.C(cameraDevice, "error=" + ix9.e(i) + " (" + i + ")", new IllegalStateException("Warm camera device error: " + ix9.e(i) + " (" + i + ")"));
+                    break;
+                } else {
+                    cameraDevice.close();
+                    break;
+                }
+        }
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onOpened(CameraDevice cameraDevice) {
+        String str;
+        switch (this.a) {
+            case 0:
+                lx9 lx9Var = this.b.j;
+                StringBuilder sb = new StringBuilder("camera opened: id=");
+                sb.append(cameraDevice.getId());
+                sb.append(", elapsedMs=");
+                sb.append(ix9.y(this.b.H0));
+                if (this.b.X) {
+                    str = ", switchElapsedMs=" + ix9.y(this.b.J0);
+                } else {
+                    str = "";
+                }
+                sb.append(str);
+                lx9Var.b(sb.toString());
+                if (this.b.V) {
+                    ix9 ix9Var = this.b;
+                    if (!ix9Var.W) {
+                        ix9Var.y = cameraDevice;
+                        boolean z = ix9Var.n0;
+                        ix9 ix9Var2 = this.b;
+                        if (!z) {
+                            ix9Var2.r();
+                            break;
+                        } else if (ix9Var2.z0 == null && ix9Var2.s0 != null) {
+                            ix9Var2.s();
+                            break;
+                        } else {
+                            ix9Var2.j.b("active camera opened; waiting for dual peer before sessions");
+                            break;
+                        }
+                    }
+                }
+                ix9 ix9Var3 = this.b;
+                ix9Var3.l(cameraDevice, ix9Var3.W ? 2 : 1);
+                break;
+            default:
+                if (!this.b.V || this.b.Z || !this.b.n0 || this.b.t0 == null || !cameraDevice.getId().equals(this.b.t0.a)) {
+                    this.b.j.b("stale warm camera open ignored: id=" + cameraDevice.getId());
+                    this.b.l(cameraDevice, 1);
+                    break;
+                } else {
+                    ix9 ix9Var4 = this.b;
+                    ix9Var4.s0 = cameraDevice;
+                    ix9Var4.j.b("warm camera opened: id=" + cameraDevice.getId() + ", facing=" + this.b.t0.b + ", elapsedMs=" + ix9.y(this.b.C0));
+                    ix9 ix9Var5 = this.b;
+                    if (ix9Var5.y != null && ix9Var5.z == null && !ix9Var5.W) {
+                        ix9Var5.j.b("both camera devices opened; configuring dual sessions");
+                        this.b.s();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

@@ -1,108 +1,30 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+import android.content.Context;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ob3 implements a66, sy7, re {
-    public static final ob3 b = new ob3(0);
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ob3 implements f55 {
+    public final pb3 a;
+    public final xn2 b;
 
-    public /* synthetic */ ob3(byte b2) {
-        this.a = b2;
+    public ob3(pb3 pb3Var, xn2 xn2Var) {
+        this.a = pb3Var;
+        this.b = xn2Var;
     }
 
-    @Override // sy7
-    public final String b(int i) {
-        switch (this.a) {
-            case 17:
-                return String.valueOf(i);
-            case 18:
-                switch (i) {
-                    case 0:
-                        return ki6.M0(2131748728, null);
-                    case 1:
-                        return ki6.M0(2131750752, null);
-                    case 2:
-                        return ki6.M0(2131748322, null);
-                    case 3:
-                        return ki6.M0(2131754126, null);
-                    case 4:
-                        return ki6.M0(2131748301, null);
-                    case 5:
-                        return ki6.M0(2131748706, null);
-                    case 6:
-                        return ki6.M0(2131748708, null);
-                    case 7:
-                        return ki6.M0(2131753849, null);
-                    case 8:
-                        return ki6.M0(2131745121, null);
-                    case 9:
-                        return ki6.M0(2131747395, null);
-                    case 10:
-                        return ki6.M0(2131747400, null);
-                    default:
-                        return ki6.M0(2131751528, null);
-                }
-            case 19:
-                if (i == 0) {
-                    return ki6.M0(2131748170, null);
-                }
-                Calendar calendar = Calendar.getInstance();
-                int i2 = calendar.get(1);
-                calendar.add(6, i);
-                long timeInMillis = calendar.getTimeInMillis();
-                if (calendar.get(1) != i2) {
-                    return ki6.D0().x0().format(timeInMillis);
-                }
-                return ki6.D0().z0().format(timeInMillis) + ", " + ki6.D0().v0().format(timeInMillis);
-            case 20:
-            default:
-                return ki6.G(i + 1, "Times", new Object[0]);
-            case 21:
-                return String.format("%02d", Integer.valueOf(i));
-            case 22:
-                return String.format("%02d", Integer.valueOf(i));
-            case 23:
-                Calendar calendar2 = Calendar.getInstance();
-                calendar2.set(5, 1);
-                calendar2.set(2, i);
-                return calendar2.getDisplayName(2, 1, Locale.getDefault());
-            case 24:
-                return String.format("%02d", Integer.valueOf(i));
-            case 25:
-                return String.format("%02d", Integer.valueOf(i));
-            case 26:
-                if (i == 0) {
-                    return ki6.M0(2131748170, null);
-                }
-                Calendar calendar3 = Calendar.getInstance();
-                int i3 = calendar3.get(1);
-                calendar3.add(6, i);
-                long timeInMillis2 = calendar3.getTimeInMillis();
-                return calendar3.get(1) == i3 ? ki6.D0().v0().format(timeInMillis2) : ki6.D0().x0().format(timeInMillis2);
-            case 27:
-                return String.format("%02d", Integer.valueOf(i));
-            case 28:
-                return String.format("%02d", Integer.valueOf(i));
-        }
+    @Override // f55
+    public final boolean d(int i, int i2) {
+        return false;
     }
 
-    @Override // a66
-    public final void o(Exception exc) {
-        switch (this.a) {
-            case 1:
-                tg4.g(exc, true);
-                break;
-            default:
-                tg4.g(exc, true);
-                break;
-        }
+    @Override // f55
+    public final m55 f(Context context, boolean z) {
+        return new qb3(context, this.a, this.b);
     }
 
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        zeVar.dismiss();
+    @Override // qy3
+    public final long g(long j) {
+        return j;
     }
 }

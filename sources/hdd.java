@@ -1,34 +1,37 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class hdd extends TLObject {
-    /* JADX WARN: Multi-variable type inference failed */
-    public static hdd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        jdd jddVar;
-        if (i == -1071681560) {
-            jddVar = new jdd();
-        } else if (i == -130358751) {
-            idd iddVar = new idd();
-            iddVar.dialogs = new ArrayList<>();
-            iddVar.messages = new ArrayList<>();
-            iddVar.chats = new ArrayList<>();
-            iddVar.users = new ArrayList<>();
-            jddVar = iddVar;
-        } else if (i != 1153080793) {
-            jddVar = null;
-        } else {
-            kdd kddVar = new kdd();
-            kddVar.dialogs = new ArrayList<>();
-            kddVar.messages = new ArrayList<>();
-            kddVar.chats = new ArrayList<>();
-            kddVar.users = new ArrayList<>();
-            jddVar = kddVar;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class hdd extends TLObject {
+    private int flags;
+    public String result;
+
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "messages.botWidgetQueryAnswer";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        this.flags = readInt32;
+        if (TLObject.hasFlag(readInt32, 1)) {
+            this.result = inputSerializedData.readString(z);
         }
-        return (hdd) TLObject.TLdeserialize("messages.SavedDialogs", jddVar, inputSerializedData, i, z);
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1783156701);
+        int flag = TLObject.setFlag(this.flags, 1, this.result != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.result);
+        }
     }
 }

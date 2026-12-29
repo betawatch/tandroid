@@ -1,65 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.net.Uri;
-import android.os.Build;
-import android.webkit.RenderProcessGoneDetail;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.KeyEvent;
+import android.webkit.JsPromptResult;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class yw0 extends WebViewClient {
-    public final /* synthetic */ WebView a;
-    public final /* synthetic */ zw0 b;
+public final class yw0 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ JsPromptResult b;
+    public final /* synthetic */ ox3 c;
+    public final /* synthetic */ ze d;
 
-    public yw0(zw0 zw0Var, WebView webView) {
-        this.b = zw0Var;
-        this.a = webView;
+    public yw0(boolean[] zArr, JsPromptResult jsPromptResult, ox3 ox3Var, ze zeVar) {
+        this.a = zArr;
+        this.b = jsPromptResult;
+        this.c = ox3Var;
+        this.d = zeVar;
     }
 
-    @Override // android.webkit.WebViewClient
-    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-        int i = Build.VERSION.SDK_INT;
-        cx0 cx0Var = this.b.e;
-        if (i >= 26) {
-            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
-            sb.append(renderProcessGoneDetail == null ? null : Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit()));
-            sb.append(" didCrash=");
-            sb.append(renderProcessGoneDetail == null ? null : Boolean.valueOf(renderProcessGoneDetail.didCrash()));
-            cx0Var.b(sb.toString());
-        } else {
-            cx0Var.b("newWebView.onRenderProcessGone");
-        }
-        try {
-            if (!nm.O1(cx0Var.getContext())) {
-                return true;
-            }
-            Context context = cx0Var.getContext();
-            hx0 hx0Var = cx0Var.U;
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, hx0Var == null ? null : hx0Var.e, context);
-            ze zeVar = alertDialog$Builder.a;
-            zeVar.V = ki6.M0(2131752027, null);
-            zeVar.X = nm.S2(ki6.M0(2131752028, null), -1, 0, new nt0(this, (byte) 5), null);
-            alertDialog$Builder.j(ki6.M0(2131747396, null), null);
-            zeVar.setOnDismissListener(new n1(this, (byte) 8));
-            alertDialog$Builder.o();
-            return true;
-        } catch (Exception e) {
-            tg4.g(e, true);
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
             return false;
         }
-    }
-
-    @Override // android.webkit.WebViewClient
-    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
-        hx0 hx0Var = this.b.e.U;
-        if (hx0Var != null) {
-            Uri parse = Uri.parse(str);
-            boolean z = hx0.U0;
-            hx0Var.E(parse, null, !hx0Var.s0, false, false);
-            this.a.destroy();
+        boolean[] zArr = this.a;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            this.b.confirm(this.c.getText().toString());
+            this.d.dismiss();
         }
         return true;
     }

@@ -1,129 +1,67 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class i97 implements l63 {
-    public static final mt2 b = new mt2(new w61(new g51((byte) 14), lr7.b), new w61(new g51((byte) 15), lr7.c));
-    public final ArrayList a = new ArrayList();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class i97 extends zm8 {
+    public final /* synthetic */ l97 a;
 
-    @Override // l63
-    public final dv5 C(long j) {
-        ArrayList arrayList = this.a;
-        if (!arrayList.isEmpty()) {
-            if (j >= ((m63) arrayList.get(0)).b) {
-                ArrayList arrayList2 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    m63 m63Var = (m63) arrayList.get(i);
-                    if (j >= m63Var.b && j < m63Var.d) {
-                        arrayList2.add(m63Var);
+    public i97(l97 l97Var) {
+        this.a = l97Var;
+    }
+
+    @Override // zm8, fn8
+    public final void L(int i, ydf ydfVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            l97 l97Var = this.a;
+            if (i < l97Var.U.size()) {
+                l97Var.y.t0((ntb) l97Var.U.get(i), z, i2);
+            }
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0065 A[LOOP:0: B:6:0x001d->B:13:0x0065, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x003c A[SYNTHETIC] */
+    @Override // zm8, fn8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final gn8 M(dc7 dc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        if (i >= 0) {
+            l97 l97Var = this.a;
+            if (i < l97Var.U.size()) {
+                int childCount = l97Var.getListView().getChildCount();
+                Object obj = l97Var.U.get(i);
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = l97Var.getListView().getChildAt(i2);
+                    if (childAt instanceof sy2) {
+                        sy2 sy2Var = (sy2) childAt;
+                        if (sy2Var.getResult() == obj) {
+                            imageReceiver = sy2Var.getPhotoImage();
+                            if (imageReceiver == null) {
+                                int[] iArr = new int[2];
+                                childAt.getLocationInWindow(iArr);
+                                gn8 gn8Var = new gn8();
+                                gn8Var.b = iArr[0];
+                                gn8Var.c = iArr[1];
+                                gn8Var.d = l97Var.getListView();
+                                gn8Var.a = imageReceiver;
+                                gn8Var.e = imageReceiver.o();
+                                gn8Var.h = imageReceiver.y();
+                                return gn8Var;
+                            }
+                        }
                     }
-                    if (j < m63Var.b) {
-                        break;
+                    imageReceiver = null;
+                    if (imageReceiver == null) {
                     }
                 }
-                oh9 x = dv5.x(b, arrayList2);
-                bv5 p = dv5.p();
-                for (int i2 = 0; i2 < x.d; i2++) {
-                    p.d(((m63) x.get(i2)).a);
-                }
-                return p.g();
             }
         }
-        xr4 xr4Var = dv5.b;
-        return oh9.e;
-    }
-
-    @Override // l63
-    public final long W(long j) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            return -9223372036854775807L;
-        }
-        if (j < ((m63) arrayList.get(0)).b) {
-            return -9223372036854775807L;
-        }
-        long j2 = ((m63) arrayList.get(0)).b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            long j3 = ((m63) arrayList.get(i)).b;
-            long j4 = ((m63) arrayList.get(i)).d;
-            if (j4 > j) {
-                if (j3 > j) {
-                    break;
-                }
-                j2 = Math.max(j2, j3);
-            } else {
-                j2 = Math.max(j2, j4);
-            }
-        }
-        return j2;
-    }
-
-    @Override // l63
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // l63
-    public final long f(long j) {
-        int i = 0;
-        long j2 = -9223372036854775807L;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            long j3 = ((m63) arrayList.get(i)).b;
-            long j4 = ((m63) arrayList.get(i)).d;
-            if (j < j3) {
-                j2 = j2 == -9223372036854775807L ? j3 : Math.min(j2, j3);
-            } else {
-                if (j < j4) {
-                    j2 = j2 == -9223372036854775807L ? j4 : Math.min(j2, j4);
-                }
-                i++;
-            }
-        }
-        if (j2 != -9223372036854775807L) {
-            return j2;
-        }
-        return Long.MIN_VALUE;
-    }
-
-    @Override // l63
-    public final boolean j(m63 m63Var, long j) {
-        long j2 = m63Var.b;
-        evh.f(j2 != -9223372036854775807L);
-        evh.f(m63Var.c != -9223372036854775807L);
-        boolean z = j2 <= j && j < m63Var.d;
-        ArrayList arrayList = this.a;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (j2 >= ((m63) arrayList.get(size)).b) {
-                arrayList.add(size + 1, m63Var);
-                return z;
-            }
-        }
-        arrayList.add(0, m63Var);
-        return z;
-    }
-
-    @Override // l63
-    public final void n0(long j) {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                return;
-            }
-            long j2 = ((m63) arrayList.get(i)).b;
-            if (j > j2 && j > ((m63) arrayList.get(i)).d) {
-                arrayList.remove(i);
-                i--;
-            } else if (j < j2) {
-                return;
-            }
-            i++;
-        }
+        return null;
     }
 }

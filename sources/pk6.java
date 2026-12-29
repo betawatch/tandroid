@@ -1,155 +1,225 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PointF;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class pk6 extends n74 {
-    public uac A0;
-    public final hk6 v0;
-    public boolean w0;
-    public int x0;
-    public int y0;
-    public TLRPC.MessageMedia z0;
+public final class pk6 extends FrameLayout {
+    public static lp4 y;
+    public final vo a;
+    public final vo b;
+    public final cg0 c;
+    public final ShapeDrawable d;
+    public boolean e;
+    public final ule f;
+    public boolean h;
+    public CharSequence n;
+    public String r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
 
-    public pk6(Context context, PointF pointF, int i, TLRPC.MessageMedia messageMedia, uac uacVar, float f, int i2) {
-        super(context, pointF);
-        hk6 hk6Var = new hk6(context, f);
-        this.v0 = hk6Var;
-        hk6Var.setMaxWidth(i2);
-        r(i, messageMedia, uacVar);
-        hk6Var.e(0, this.x0);
-        addView(hk6Var, nqh.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
+    public pk6(Context context, ule uleVar) {
+        super(context);
+        this.w = 0.0f;
+        this.f = uleVar;
+        cg0 cg0Var = new cg0(context);
+        this.c = cg0Var;
+        ShapeDrawable I = yle.I(nm.M(42.0f), -1);
+        this.d = I;
+        cg0Var.setBackground(I);
+        cg0Var.u(nm.M(30.0f), nm.M(30.0f));
+        boolean z = fj6.a0;
+        addView(cg0Var, euh.d(42, 42.0f, (z ? 5 : 3) | 48, z ? 0.0f : 15.0f, 11.0f, z ? 15.0f : 0.0f, 0.0f));
+        vo voVar = new vo(context, true, true, true);
+        this.a = voVar;
+        i63 i63Var = i63.h;
+        voVar.b(0.4f, 350L, i63Var);
+        voVar.setScaleProperty(0.6f);
+        voVar.setTextSize(nm.M(16.0f));
+        voVar.setEllipsizeByGradient(true);
+        ane.U(voVar, yle.A6, uleVar);
+        voVar.setTypeface(nm.o());
+        voVar.setGravity(fj6.a0 ? 5 : 3);
+        voVar.getDrawable().N = nm.q.x;
+        ex7.i(voVar);
+        boolean z2 = fj6.a0;
+        addView(voVar, euh.d(-1, 22.0f, (z2 ? 5 : 3) | 48, z2 ? 16 : 73, 10.0f, z2 ? 73 : 16, 0.0f));
+        vo voVar2 = new vo(context, true, true, true);
+        this.b = voVar2;
+        voVar2.setScaleProperty(0.6f);
+        voVar2.b(0.4f, 350L, i63Var);
+        voVar2.setTextSize(nm.M(14.0f));
+        voVar2.setEllipsizeByGradient(true);
+        ane.U(voVar2, yle.u6, uleVar);
+        voVar2.setGravity(fj6.a0 ? 5 : 3);
+        boolean z3 = fj6.a0;
+        addView(voVar2, euh.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 16 : 73, 35.0f, z3 ? 73 : 16, 0.0f));
+        cg0Var.setAlpha(this.w);
+        voVar.setAlpha(this.w);
+        voVar2.setAlpha(this.w);
     }
 
-    public static String q(double d) {
-        double abs = Math.abs(d);
-        double floor = Math.floor(abs);
-        String k = emb.k(new StringBuilder(""), (int) floor, "°");
-        double floor2 = Math.floor((abs - floor) * 60.0d);
-        StringBuilder sb = new StringBuilder(k);
-        sb.append(floor2 <= 0.0d ? "0" : "");
-        sb.append(floor2 < 10.0d ? "0" : "");
-        String k2 = emb.k(sb, (int) floor2, "'");
-        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
-        StringBuilder sb2 = new StringBuilder(k2);
-        sb2.append(floor3 <= 0.0d ? "0" : "");
-        sb2.append(floor3 < 10.0d ? "0" : "");
-        return emb.k(sb2, (int) floor3, "\"");
-    }
-
-    @Override // n74
-    public final m74 a() {
-        return new ok6(this, getContext());
-    }
-
-    public int getColor() {
-        return this.x0;
-    }
-
-    @Override // n74
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override // n74
-    public ie9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new ie9();
+    public final void a(TLRPC.TL_messageMediaVenue tL_messageMediaVenue, int i, boolean z, boolean z2) {
+        String str;
+        CharSequence charSequence;
+        this.e = z;
+        vo voVar = this.a;
+        if (tL_messageMediaVenue != null) {
+            if (TextUtils.equals(this.r, tL_messageMediaVenue.emoji) && TextUtils.equals(this.s, tL_messageMediaVenue.title)) {
+                charSequence = this.n;
+            } else {
+                charSequence = tL_messageMediaVenue.title;
+                if (!TextUtils.isEmpty(tL_messageMediaVenue.emoji)) {
+                    charSequence = oz3.m(tL_messageMediaVenue.emoji + " " + ((Object) charSequence), voVar.getPaint().getFontMetricsInt(), false, null, 0);
+                }
+                this.r = tL_messageMediaVenue.emoji;
+                this.s = tL_messageMediaVenue.title;
+                this.n = charSequence;
+            }
+            voVar.c(charSequence, this.h && !fj6.a0 && z2, true);
         }
-        float scaleX = viewGroup.getScaleX();
-        float M = (nm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (nm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float u = g59.u(M, 2.0f, getPositionX(), scaleX);
-        return new ie9(u, g59.u(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + u) - u, M2 * scaleX);
+        vo voVar2 = this.b;
+        if (tL_messageMediaVenue != null) {
+            voVar2.c(tL_messageMediaVenue.address, this.h && !fj6.a0 && z2, true);
+        }
+        int i2 = i % 7;
+        int i3 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 4 ? i2 != 5 ? -1285237 : -12338729 : -7900675 : -13187226 : -12214795 : -868277 : -1351584;
+        cg0 cg0Var = this.c;
+        if (tL_messageMediaVenue != null && (str = tL_messageMediaVenue.icon) != null) {
+            if ("pin".equals(str) || "city".equals(tL_messageMediaVenue.icon) || "country".equals(tL_messageMediaVenue.icon) || tL_messageMediaVenue.icon.startsWith("emoji")) {
+                Drawable mutate = getResources().getDrawable("city".equals(tL_messageMediaVenue.icon) ? R.drawable.location_city : "country".equals(tL_messageMediaVenue.icon) ? R.drawable.location_country : R.drawable.pin).mutate();
+                ane.x(this, mutate, yle.Wi, this.f, PorterDuff.Mode.MULTIPLY);
+                wo2 wo2Var = new wo2(yle.I(nm.M(42.0f), 0), mutate);
+                int M = nm.M(42.0f);
+                int M2 = nm.M(42.0f);
+                wo2Var.h = M;
+                wo2Var.n = M2;
+                int M3 = nm.M(24.0f);
+                int M4 = nm.M(24.0f);
+                wo2Var.e = M3;
+                wo2Var.f = M4;
+                cg0Var.setImageDrawable(wo2Var);
+            } else {
+                cg0Var.p(tL_messageMediaVenue.icon, null, null);
+            }
+        }
+        this.d.getPaint().setColor(i3);
+        setWillNotDraw(false);
+        setClickable(tL_messageMediaVenue == null);
+        ValueAnimator valueAnimator = this.x;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        boolean z3 = tL_messageMediaVenue == null;
+        final float f = this.w;
+        final float f2 = z3 ? 0.0f : 1.0f;
+        final long abs = (long) (Math.abs(f - f2) * 150.0f);
+        this.x = ValueAnimator.ofFloat(f, f2);
+        final long elapsedRealtime = SystemClock.elapsedRealtime();
+        this.x.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ok6
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                float elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+                long j = abs;
+                float V1 = nm.V1(f, f2, j > 0 ? Math.min(Math.max(elapsedRealtime2 / j, 0.0f), 1.0f) : 1.0f);
+                pk6 pk6Var = pk6.this;
+                pk6Var.w = V1;
+                pk6Var.c.setAlpha(V1);
+                pk6Var.a.setAlpha(pk6Var.w);
+                pk6Var.b.setAlpha(pk6Var.w);
+                pk6Var.invalidate();
+            }
+        });
+        this.x.setDuration(z3 ? Long.MAX_VALUE : abs);
+        this.x.start();
+        cg0Var.setAlpha(f);
+        voVar.setAlpha(f);
+        voVar2.setAlpha(f);
+        try {
+            try {
+                if (tL_messageMediaVenue == null) {
+                    setContentDescription(null);
+                } else {
+                    StringBuilder sb = new StringBuilder();
+                    if (tL_messageMediaVenue != null && !TextUtils.isEmpty(tL_messageMediaVenue.title)) {
+                        sb.append(tL_messageMediaVenue.title);
+                    }
+                    String str2 = tL_messageMediaVenue != null ? tL_messageMediaVenue.address : null;
+                    if (!TextUtils.isEmpty(str2)) {
+                        if (sb.length() > 0) {
+                            sb.append(", ");
+                        }
+                        sb.append((CharSequence) str2);
+                    }
+                    setContentDescription(sb.length() > 0 ? sb.toString() : null);
+                }
+            } catch (Exception unused) {
+            }
+        } catch (Exception unused2) {
+            setContentDescription(null);
+        }
+        invalidate();
     }
 
-    @Override // n74
-    public float getStickyPaddingBottom() {
-        return this.v0.N;
+    public cg0 getImageView() {
+        return this.c;
     }
 
-    @Override // n74
-    public float getStickyPaddingLeft() {
-        return this.v0.M;
-    }
-
-    @Override // n74
-    public float getStickyPaddingRight() {
-        return this.v0.M;
-    }
-
-    @Override // n74
-    public float getStickyPaddingTop() {
-        return this.v0.N;
-    }
-
-    public int getType() {
-        return this.y0;
-    }
-
-    public int getTypesCount() {
-        return this.v0.getTypesCount() - (!this.w0 ? 1 : 0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        lp4 lp4Var = y;
+        ule uleVar = this.f;
+        if (lp4Var == null) {
+            lp4 lp4Var2 = new lp4(getContext(), uleVar);
+            y = lp4Var2;
+            lp4Var2.setIsSingleCell(true);
+        }
+        int indexOfChild = getParent() instanceof ViewGroup ? ((ViewGroup) getParent()).indexOfChild(this) : 0;
+        lp4 lp4Var3 = y;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        int M = nm.M(56.0f);
+        lp4Var3.S = measuredWidth;
+        lp4Var3.T = measuredHeight;
+        lp4Var3.U = M * (-indexOfChild);
+        y.setViewType(4);
+        y.updateColors();
+        y.f();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.w) * 255.0f), 31);
+        canvas.translate(nm.M(2.0f), nu8.E(56.0f, getMeasuredHeight(), 2));
+        y.draw(canvas);
+        canvas.restore();
+        super.onDraw(canvas);
+        if (this.e) {
+            Paint c = uleVar == null ? null : uleVar.c("paintDivider");
+            if (c == null) {
+                c = yle.h0;
+            }
+            canvas.drawLine(fj6.a0 ? 0.0f : nm.M(72.0f), getHeight() - 1, fj6.a0 ? getWidth() - nm.M(72.0f) : getWidth(), getHeight() - 1, c);
+        }
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(64.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
     }
 
-    public final void r(int i, TLRPC.MessageMedia messageMedia, uac uacVar) {
-        String str;
-        this.z0 = messageMedia;
-        this.A0 = uacVar;
-        String str2 = null;
-        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
-            t0c t0cVar = messageMedia.geo;
-            double d = t0cVar.lat;
-            double d2 = t0cVar._long;
-            StringBuilder sb = new StringBuilder(q(d));
-            sb.append(d > 0.0d ? "N" : "S");
-            sb.append(" ");
-            sb.append(q(d2));
-            sb.append(d2 > 0.0d ? "E" : "W");
-            str = sb.toString();
-        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-            String upperCase = messageMedia.title.toUpperCase();
-            str2 = ((TLRPC.TL_messageMediaVenue) messageMedia).emoji;
-            str = upperCase;
-        } else {
-            str = "";
-        }
-        hk6 hk6Var = this.v0;
-        hk6Var.d(i, str2);
-        hk6Var.setText(str);
-        m();
-    }
-
-    public void setColor(int i) {
-        this.w0 = true;
-        this.x0 = i;
-    }
-
-    public void setMaxWidth(int i) {
-        this.v0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.y0 = i;
-        this.v0.e(i, this.x0);
+    public void setAllowTextAnimation(boolean z) {
+        this.h = z;
     }
 }

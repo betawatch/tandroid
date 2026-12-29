@@ -1,27 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class lj2 implements jh6 {
-    public final long a = eh6.h.getAndIncrement();
-    public final n93 b;
-    public final byte c;
-    public final dt4 d;
-    public final int e;
-    public final Object f;
-    public final long h;
-    public final long n;
-    public final cab r;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lj2(h93 h93Var, n93 n93Var, int i, dt4 dt4Var, int i2, Object obj, long j, long j2, String str) {
-        this.r = new cab(h93Var);
-        this.b = n93Var;
-        this.c = i;
-        this.d = dt4Var;
-        this.e = i2;
-        this.f = obj;
-        this.h = j;
-        this.n = j2;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class lj2 {
+    public final ArrayList a;
+
+    public lj2(JSONArray jSONArray) {
+        ArrayList arrayList = new ArrayList();
+        if (jSONArray != null) {
+            for (int i = 0; i < jSONArray.length(); i++) {
+                JSONObject optJSONObject = jSONArray.optJSONObject(i);
+                if (optJSONObject != null) {
+                    arrayList.add(new xy8(optJSONObject));
+                }
+            }
+        }
+        this.a = arrayList;
+    }
+
+    public final synchronized List a() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.a));
+    }
+
+    public final kj2 b(int i) {
+        return (kj2) this.a.get(i);
+    }
+
+    public lj2(byte b) {
+        switch (b) {
+            case 3:
+                this.a = new ArrayList();
+                break;
+            default:
+                this.a = new ArrayList();
+                break;
+        }
+    }
+
+    public lj2(ArrayList arrayList) {
+        this.a = arrayList;
+    }
+
+    public lj2(kj2 kj2Var) {
+        ArrayList arrayList = new ArrayList(1);
+        this.a = arrayList;
+        arrayList.add(kj2Var);
     }
 }

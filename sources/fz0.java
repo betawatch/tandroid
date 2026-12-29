@@ -5,15 +5,15 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class fz0 extends d01 {
     public final LinearLayout R1;
     public FrameLayout S1;
-    public v61 T1;
+    public w61 T1;
 
-    public fz0(Context context, wie wieVar) {
-        super(context, (e) null, false, false, wieVar);
+    public fz0(Context context, ule uleVar) {
+        super(context, (e) null, false, false, uleVar);
         LinearLayout linearLayout = new LinearLayout(context);
         this.R1 = linearLayout;
         linearLayout.setOrientation(1);

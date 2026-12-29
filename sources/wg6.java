@@ -1,503 +1,331 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
+import android.content.Context;
+import android.media.AudioManager;
 import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.VideoSink;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class wg6 implements um8 {
-    public static wg6 H;
-    public xm8 a;
-    public sg6 b;
-    public qkb c;
-    public vg6 d;
-    public vm8 e;
-    public yg6 f;
-    public tg6 h;
-    public VideoSink n;
-    public vz9 r;
-    public boolean s;
-    public final ug6 w = new ug6(this, 1);
-    public LaunchActivity x;
-    public boolean y;
+public abstract class wg6 implements ax7 {
+    public static wg6 Q;
+    public int H;
+    public volatile boolean I;
+    public volatile boolean J;
+    public boolean L;
+    public Runnable M;
+    public Runnable N;
+    public ArrayList O;
+    public ArrayList P;
+    public final TL_stories.StoryItem a;
+    public final long b;
+    public final int c;
+    public final Context d;
+    public final int e;
+    public final y6c f;
+    public final boolean h;
+    public boolean n;
+    public r3c s;
+    public boolean x;
+    public u3c y;
+    public boolean r = false;
+    public boolean w = false;
+    public float K = 1.0f;
 
-    public static boolean a(sg6 sg6Var) {
-        xm8 xm8Var;
-        wg6 wg6Var = H;
-        return (sg6Var == null || wg6Var == null || wg6Var.b != sg6Var || (xm8Var = wg6Var.a) == null || !xm8Var.f() || wg6Var.a.c == 0) ? false : true;
+    public wg6(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, y6c y6cVar, boolean z2) {
+        this.d = context;
+        this.e = i;
+        this.f = y6cVar;
+        this.a = storyItem;
+        this.b = j;
+        this.c = i2;
+        this.h = z;
+        this.n = z2;
+        ug4.b("[LivePlayer] setup to call " + y6cVar.id);
+        ex7.f(i).a(this, ex7.y2);
     }
 
-    @Override // um8
-    public final void B(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // um8
-    public final View C(LaunchActivity launchActivity) {
-        sg6 sg6Var = this.b;
-        return new tg6(launchActivity, sg6Var != null ? sg6Var.e : b6f.w0);
-    }
-
-    @Override // um8
-    public final void D(View view) {
-        if (view == this.h) {
-            vg6 vg6Var = this.d;
-            if (vg6Var != null) {
-                vg6Var.a = null;
-            }
-            this.h = null;
-        }
-        tg6 tg6Var = (tg6) view;
-        die dieVar = tg6Var.c;
-        if (dieVar != null) {
-            dieVar.e();
-        }
-        tg6Var.y = false;
-        tg6Var.f(false, false);
-    }
-
-    @Override // um8
-    public final boolean E() {
-        return false;
-    }
-
-    @Override // um8
-    public final void F(View view) {
-        tg6 tg6Var;
-        sg6 sg6Var = this.b;
-        if (sg6Var == null || view != (tg6Var = this.h)) {
-            return;
-        }
-        if (sg6Var instanceof ty9) {
-            this.r = ((ty9) sg6Var).X;
-            this.s = true;
-            tg6Var.a(sg6Var);
+    public static wg6 g(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, y6c y6cVar, boolean z2, boolean z3) {
+        wg6 g0aVar;
+        if (!z || z2) {
+            g0aVar = new g0a(context, i, storyItem, j, i2, z, y6cVar, z2, z3);
         } else {
-            ny9 ny9Var = (ny9) sg6Var;
-            this.n = ny9Var.e0;
-            f().a = this.h.getSink();
-            ny9Var.L(f());
+            g0aVar = new m0a(context, i, storyItem, j, i2, true, y6cVar, false);
+            m0a.c0.add(g0aVar);
+            AudioManager audioManager = (AudioManager) context.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
+            audioManager.setMode(0);
+            audioManager.setBluetoothScoOn(false);
         }
-        this.b.F(1.0f);
-        e(true);
+        g0aVar.n();
+        return g0aVar;
     }
 
-    @Override // um8
-    public final View G() {
-        return null;
-    }
-
-    @Override // um8
-    public final boolean H() {
-        sg6 sg6Var;
-        qkb qkbVar = this.c;
-        return (qkbVar == null || qkbVar.K0 || (sg6Var = this.b) == null || qkbVar.E0 != sg6Var) ? false : true;
-    }
-
-    @Override // um8
-    public final void I(ym8 ym8Var) {
-        sg6 sg6Var = this.b;
-        if (sg6Var == null) {
+    public final void A() {
+        this.M = null;
+        if (this.w) {
             return;
         }
-        if (sg6Var instanceof ty9) {
-            ty9 ty9Var = (ty9) sg6Var;
-            this.r = ty9Var.X;
-            this.s = true;
-            yg6 yg6Var = new yg6(ym8Var);
-            this.f = yg6Var;
-            ty9Var.L(yg6Var);
+        z(a.o());
+        iae iaeVar = new iae();
+        iaeVar.call = this.f;
+        int i = this.H;
+        iaeVar.sources.add(Integer.valueOf(i));
+        ConnectionsManager.getInstance(this.e).sendRequest(iaeVar, new vg6(this, i, (byte) 0));
+    }
+
+    public final void B() {
+        this.N = null;
+        if (this.w) {
             return;
         }
-        ny9 ny9Var = (ny9) sg6Var;
-        this.e = new vm8(ym8Var);
-        f().a = this.e;
-        this.n = ny9Var.e0;
-        ny9Var.L(f());
+        vae vaeVar = new vae();
+        vaeVar.call = this.f;
+        ConnectionsManager.getInstance(this.e).sendRequest(vaeVar, new tg6(this, (byte) 1));
     }
 
-    @Override // um8
-    public final int J() {
-        return 0;
-    }
-
-    @Override // um8
-    public final int L() {
-        int i;
-        tg6 tg6Var;
-        sg6 sg6Var = this.b;
-        if (sg6Var instanceof ty9) {
-            int i2 = ((ty9) sg6Var).Z;
-            if (i2 > 0) {
-                return i2;
-            }
-            return 9;
-        }
-        vg6 vg6Var = this.d;
-        if (vg6Var != null && vg6Var.b > 0) {
-            return this.d.b;
-        }
-        qkb qkbVar = this.c;
-        die dieVar = (qkbVar == null || (tg6Var = qkbVar.H0) == null) ? null : tg6Var.c;
-        if (dieVar == null || (i = dieVar.e) <= 0) {
-            return 9;
-        }
-        return i;
-    }
-
-    @Override // um8
-    public final boolean P() {
-        sg6 sg6Var = this.b;
-        return (sg6Var == null || sg6Var.w) ? false : true;
-    }
-
-    @Override // um8
-    public final boolean Q() {
-        return true;
-    }
-
-    @Override // um8
-    public final po8 S() {
-        return null;
-    }
-
-    @Override // um8
-    public final boolean T() {
-        return false;
-    }
-
-    @Override // um8
-    public final void U() {
-        VideoSink videoSink;
-        this.y = false;
-        sg6 sg6Var = this.b;
-        qkb qkbVar = this.c;
-        boolean z = (this.h == null && this.n == null && !this.s) ? false : true;
-        this.a = null;
-        c(null);
-        vg6 vg6Var = this.d;
-        if (vg6Var != null) {
-            vg6Var.a = null;
-        }
-        vm8 vm8Var = this.e;
-        if (vm8Var != null) {
-            vm8Var.a();
-            this.e = null;
-        }
-        if (!z || qkbVar == null) {
-            this.c = null;
-            if (sg6Var != null && !sg6Var.w && (qkbVar == null || qkbVar.E0 != sg6Var)) {
-                if (sg6Var.n || sg6Var == sg6.Q) {
-                    sg6Var.d();
-                } else {
-                    sg6Var.h();
-                }
-            }
-            yg6 yg6Var = this.f;
-            if (yg6Var != null) {
-                ym8 ym8Var = yg6Var.a;
-                SurfaceTexture surfaceTexture = ym8Var.a;
-                ym8Var.a = null;
-                this.f = null;
-                yg6Var.c(surfaceTexture);
-                return;
-            }
+    public final void C(boolean z) {
+        if (this.w || this.r == z) {
             return;
         }
-        e(false);
-        if ((sg6Var instanceof ny9) && (videoSink = this.n) != null) {
-            ((ny9) sg6Var).L(videoSink);
+        if (this.n && z) {
+            return;
         }
-        if ((sg6Var instanceof ty9) && this.s) {
-            ((ty9) sg6Var).L(this.r);
-        }
-        this.n = null;
-        this.r = null;
-        this.s = false;
-        yg6 yg6Var2 = this.f;
-        if (yg6Var2 != null) {
-            ym8 ym8Var2 = yg6Var2.a;
-            SurfaceTexture surfaceTexture2 = ym8Var2.a;
-            ym8Var2.a = null;
-            this.f = null;
-            yg6Var2.c(surfaceTexture2);
-        }
-        this.c = null;
-        qkbVar.o(false);
+        this.r = z;
+        ex7.f(this.e).k(ex7.H2, Long.valueOf(j()));
     }
 
-    @Override // um8
-    public final void X(View view) {
-        this.h = (tg6) view;
-    }
-
-    @Override // um8
-    public final void Y() {
-        LaunchActivity launchActivity;
-        sg6 sg6Var = this.b;
-        if (sg6Var != null) {
-            int i = sg6Var.e;
-            if (!sg6Var.w) {
-                if (i != b6f.w0 && (launchActivity = LaunchActivity.N1) != null) {
-                    launchActivity.P0(i);
+    public final void E(boolean z) {
+        if (this.w) {
+            z = false;
+        }
+        if (this.L != z) {
+            this.L = z;
+            Runnable runnable = this.M;
+            if (!z) {
+                if (runnable != null) {
+                    nm.r(runnable);
+                    this.M = null;
                 }
-                e T = LaunchActivity.T();
-                TL_stories.StoryItem t = gj7.w1(i).S1().t(sg6Var.c, sg6Var.b);
-                if (t == null) {
-                    t = sg6Var.a;
-                }
-                if (T != null && t != null && T.getContext() != null) {
-                    T.getOrCreateStoryViewer().E(i, T.getContext(), t, null);
-                    return;
-                }
-                xm8 xm8Var = this.a;
-                if (xm8Var != null) {
-                    xm8Var.b();
+                Runnable runnable2 = this.N;
+                if (runnable2 != null) {
+                    nm.r(runnable2);
+                    this.N = null;
                     return;
                 }
                 return;
             }
-        }
-        xm8 xm8Var2 = this.a;
-        if (xm8Var2 != null) {
-            xm8Var2.b();
-        }
-    }
-
-    @Override // um8
-    public final int Z() {
-        int i;
-        tg6 tg6Var;
-        sg6 sg6Var = this.b;
-        if (sg6Var instanceof ty9) {
-            int i2 = ((ty9) sg6Var).a0;
-            if (i2 > 0) {
-                return i2;
+            if (runnable != null) {
+                nm.r(runnable);
             }
-            return 16;
-        }
-        vg6 vg6Var = this.d;
-        if (vg6Var != null && vg6Var.c > 0) {
-            return this.d.c;
-        }
-        qkb qkbVar = this.c;
-        die dieVar = (qkbVar == null || (tg6Var = qkbVar.H0) == null) ? null : tg6Var.c;
-        if (dieVar == null || (i = dieVar.f) <= 0) {
-            return 16;
-        }
-        return i;
-    }
-
-    @Override // um8
-    public final yw9 a0() {
-        return null;
-    }
-
-    @Override // um8
-    public final void b() {
-        if (this.y) {
-            return;
-        }
-        this.y = true;
-        sg6 sg6Var = this.b;
-        if (sg6Var != null) {
-            sg6Var.F(0.0f);
-        }
-    }
-
-    @Override // um8
-    public final float b0() {
-        return 0.0f;
-    }
-
-    public final void c(sg6 sg6Var) {
-        sg6 sg6Var2 = this.b;
-        if (sg6Var2 != sg6Var) {
-            if (sg6Var2 instanceof ty9) {
-                ((ty9) sg6Var2).b0 = null;
+            ug6 ug6Var = new ug6(this, (byte) 1);
+            this.M = ug6Var;
+            nm.i3(ug6Var, 4000L);
+            Runnable runnable3 = this.N;
+            if (runnable3 != null) {
+                nm.r(runnable3);
             }
-            this.b = sg6Var;
-            if (sg6Var instanceof ty9) {
-                ((ty9) sg6Var).b0 = new ug6(this, (byte) 0);
+            ug6 ug6Var2 = new ug6(this, (byte) 2);
+            this.N = ug6Var2;
+            nm.i3(ug6Var2, o() ? 5000 : 20000);
+        }
+    }
+
+    public final void F(float f) {
+        po8 po8Var;
+        float l = Utilities.l(f);
+        ah6 ah6Var = ah6.H;
+        if (ah6Var != null && ah6Var.b == this && (po8Var = ah6Var.a) != null && po8Var.f() && ah6Var.a.c != 0) {
+            ah6 ah6Var2 = ah6.H;
+            l = (ah6Var2 == null || !ah6Var2.y) ? 1.0f : 0.0f;
+        }
+        ug4.b("setVolume(" + l + ")");
+        if (Math.abs(l - this.K) >= 0.01f) {
+            this.K = l;
+            if (this.w) {
+                return;
             }
+            a();
         }
     }
 
-    public final void e(boolean z) {
-        ekb ekbVar;
-        qkb qkbVar = this.c;
-        if (qkbVar == null || (ekbVar = qkbVar.s) == null) {
-            return;
-        }
-        ekbVar.setVisibility(z ? 8 : 0);
+    public final void G() {
+        e1d e1dVar = new e1d();
+        int i = this.e;
+        e1dVar.peer = mk7.w1(i).C1(this.b);
+        TL_stories.TL_storyItemDeleted tL_storyItemDeleted = new TL_stories.TL_storyItemDeleted();
+        e1dVar.story = tL_storyItemDeleted;
+        tL_storyItemDeleted.id = this.c;
+        mk7.w1(i).S1().b0(e1dVar);
+        h();
     }
 
-    public final vg6 f() {
-        vg6 vg6Var = this.d;
-        if (vg6Var != null) {
-            return vg6Var;
-        }
-        vg6 vg6Var2 = new vg6(this);
-        this.d = vg6Var2;
-        return vg6Var2;
-    }
+    public abstract void a();
 
-    @Override // um8
-    public final boolean g() {
-        return !this.y;
-    }
-
-    @Override // um8
-    public final long getDuration() {
-        return 0L;
-    }
-
-    @Override // um8
-    public final void i() {
-        if (this.y) {
-            this.y = false;
-            sg6 sg6Var = this.b;
-            if (sg6Var != null) {
-                sg6Var.F(1.0f);
-            }
-        }
-    }
-
-    @Override // um8
-    public final boolean i0() {
+    public boolean b() {
         return false;
     }
 
-    @Override // um8
-    public final boolean j0() {
+    public boolean c() {
         return true;
     }
 
-    @Override // um8
-    public final long k() {
+    public abstract void d();
+
+    @Override // ax7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ex7.y2) {
+            long longValue = ((Long) objArr[0]).longValue();
+            r3c r3cVar = (r3c) objArr[1];
+            if (this.b == longValue) {
+                hre.a(this.s, r3cVar);
+                this.s = r3cVar;
+                ex7.f(this.e).k(ex7.H2, Long.valueOf(r3cVar.id));
+            }
+        }
+    }
+
+    public final boolean e() {
+        if (this.s == null || o()) {
+            return false;
+        }
+        return !this.s.messages_enabled;
+    }
+
+    public final void h() {
+        if (this.w) {
+            return;
+        }
+        this.w = true;
+        E(false);
+        int i = this.e;
+        ex7.f(i).n(this, ex7.y2);
+        ug4.b("[LivePlayer] destroyed");
+        if (this.x) {
+            gbe gbeVar = new gbe();
+            gbeVar.call = this.f;
+            gbeVar.source = this.H;
+            ConnectionsManager.getInstance(i).sendRequest(gbeVar, new tg6(this, (byte) 3));
+        }
+        t();
+        if (Q == this) {
+            Q = null;
+            ex7.f(i).k(ex7.H2, Long.valueOf(j()));
+        }
+    }
+
+    public final boolean i(y6c y6cVar) {
+        y6c y6cVar2 = this.f;
+        return y6cVar2 == y6cVar || y6cVar2.id == y6cVar.id;
+    }
+
+    public final long j() {
+        r3c r3cVar = this.s;
+        if (r3cVar != null) {
+            return r3cVar.id;
+        }
+        y6c y6cVar = this.f;
+        if (y6cVar != null) {
+            return y6cVar.id;
+        }
         return 0L;
     }
 
-    @Override // um8
-    public final boolean k0() {
+    public final int k() {
+        r3c r3cVar = this.s;
+        return (r3cVar == null || (r3cVar.flags & 16) == 0) ? ConnectionsManager.DEFAULT_DATACENTER_ID : r3cVar.stream_dc_id;
+    }
+
+    public final ukc l() {
+        r3c r3cVar = this.s;
+        if (r3cVar == null) {
+            return null;
+        }
+        return r3cVar.default_send_as;
+    }
+
+    public final long m() {
+        r3c r3cVar = this.s;
+        if (r3cVar == null) {
+            return 0L;
+        }
+        return r3cVar.send_paid_messages_stars;
+    }
+
+    public void n() {
+        if (this.w) {
+            return;
+        }
+        int nextInt = (Utilities.b.nextInt() & ConnectionsManager.DEFAULT_DATACENTER_ID) | 1;
+        s(nextInt, "{\"fingerprints\": [], \"ufrag\": \"\", \"pwd\": \"\", \"ssrc\": " + nextInt + ", \"ssrc-groups\": []}");
+    }
+
+    public final boolean o() {
+        r3c r3cVar = this.s;
+        if (r3cVar != null && r3cVar.creator) {
+            return true;
+        }
+        long j = this.b;
+        int i = this.e;
+        return j >= 0 ? t9f.h(i).e() == j : qe2.w(14, mk7.w1(i).O0(Long.valueOf(-j)));
+    }
+
+    public final boolean p() {
+        return !this.w && this.r;
+    }
+
+    public boolean q() {
         return false;
     }
 
-    @Override // um8
-    public final void l(View view) {
-        VideoSink videoSink;
-        e(false);
-        if (view == this.h) {
-            vg6 vg6Var = this.d;
-            if (vg6Var != null) {
-                vg6Var.a = null;
-            }
-            sg6 sg6Var = this.b;
-            if ((sg6Var instanceof ny9) && (videoSink = this.n) != null) {
-                ((ny9) sg6Var).L(videoSink);
-            }
-            sg6 sg6Var2 = this.b;
-            if ((sg6Var2 instanceof ty9) && this.s) {
-                ((ty9) sg6Var2).L(this.r);
-            }
-            this.n = null;
-            this.r = null;
-            this.s = false;
-            this.h = null;
-        }
-    }
-
-    @Override // um8
-    public final int q() {
-        return 0;
-    }
-
-    @Override // um8
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        VideoSink videoSink;
-        if (this.f != null) {
-            sg6 sg6Var = this.b;
-            if ((sg6Var instanceof ty9) && this.s) {
-                ((ty9) sg6Var).L(this.r);
-            }
-            this.r = null;
-            this.s = false;
-            yg6 yg6Var = this.f;
-            this.f = null;
-            if (yg6Var != null) {
-                yg6Var.c(surfaceTexture);
-                return;
-            } else {
-                surfaceTexture.release();
-                return;
-            }
-        }
-        vm8 vm8Var = this.e;
-        this.e = null;
-        vg6 vg6Var = this.d;
-        if (vg6Var != null) {
-            vg6Var.a = null;
-        }
-        sg6 sg6Var2 = this.b;
-        if ((sg6Var2 instanceof ny9) && (videoSink = this.n) != null) {
-            ((ny9) sg6Var2).L(videoSink);
-        }
-        this.n = null;
-        if (vm8Var != null) {
-            vm8Var.a();
-        }
-        surfaceTexture.release();
-    }
-
-    @Override // um8
-    public final boolean s() {
+    public boolean r() {
         return false;
     }
 
-    @Override // um8
-    public final boolean u() {
-        return true;
+    public final void s(int i, String str) {
+        this.H = i;
+        this.I = true;
+        ebe ebeVar = new ebe();
+        boolean z = !this.n;
+        ebeVar.muted = z;
+        ebeVar.video_stopped = z;
+        ebeVar.call = this.f;
+        d0c d0cVar = new d0c();
+        ebeVar.params = d0cVar;
+        d0cVar.data = str;
+        q8c q8cVar = new q8c();
+        ebeVar.join_as = q8cVar;
+        q8cVar.user_id = t9f.h(j5.a(this.e).a).e();
+        ConnectionsManager.getInstance(this.e).sendRequest(ebeVar, new vg6(this, i, (byte) 1));
     }
 
-    @Override // um8
-    public final boolean x(boolean z, float f, j7a j7aVar) {
-        return false;
+    public abstract void t();
+
+    public abstract void x();
+
+    public abstract void y(d0c d0cVar, boolean z);
+
+    public abstract void z(boolean z);
+
+    public void H() {
     }
 
-    @Override // um8
-    public final boolean z() {
-        return false;
+    public void f() {
     }
 
-    @Override // um8
-    public final void K() {
+    public void u() {
     }
 
-    @Override // um8
-    public final void N(float f) {
+    public void v() {
     }
 
-    @Override // um8
-    public final void d(long j) {
+    public void D(boolean z) {
     }
 
-    @Override // um8
-    public final void l0(int i) {
-    }
-
-    @Override // um8
-    public final void d0(int i, ArrayList arrayList) {
-    }
-
-    @Override // um8
-    public final void h0(Canvas canvas, int i, int i2) {
+    public void w(TLRPC.TL_error tL_error) {
     }
 }

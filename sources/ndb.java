@@ -1,24 +1,23 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class ndb implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ d8f b;
-    public final /* synthetic */ deb c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ndb extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final ule b;
 
-    public ndb(deb debVar, long j, d8f d8fVar) {
-        this.c = debVar;
-        this.a = j;
-        this.b = d8fVar;
+    public ndb(int i, ule uleVar) {
+        this.a = i;
+        this.b = uleVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        nm.h3(new o99((Object) this, (Object) tLObject, this.a, (Object) this.b, (byte) 12));
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(yle.u0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

@@ -1,46 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zm6 implements Runnable {
+public final /* synthetic */ class zm6 implements RequestDelegate {
     public final /* synthetic */ byte a;
     public final /* synthetic */ an6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ zm6(an6 an6Var, byte b) {
+    public /* synthetic */ zm6(an6 an6Var, String str, String str2, byte b) {
         this.a = b;
         this.b = an6Var;
+        this.c = str;
+        this.d = str2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        an6 an6Var = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                bn6 bn6Var = an6Var.d;
-                if (an6Var.b) {
-                    boolean z = bn6Var.Q;
-                    pa9 pa9Var = bn6Var.P;
-                    qj1 qj1Var = bn6Var.n;
-                    if (z && System.currentTimeMillis() - an6Var.a >= 10000) {
-                        qj1Var.setAnimation(pa9Var);
-                        pa9Var.J(0, false, false);
-                        pa9Var.v0 = new zm6(an6Var, (byte) 1);
-                        qj1Var.d();
-                        an6Var.a = System.currentTimeMillis();
-                    }
-                    qj1Var.postDelayed(an6Var.c, 1000L);
-                    break;
-                }
-                break;
-            case 1:
-                nm.h3(new zm6(an6Var, (byte) 2));
+                nm.h3(new wm6(this.b, tL_error, this.c, this.d, tLObject));
                 break;
             default:
-                bn6 bn6Var2 = an6Var.d;
-                pa9 pa9Var2 = bn6Var2.O;
-                pa9Var2.J(0, false, false);
-                bn6Var2.n.setAnimation(pa9Var2);
+                nm.h3(new wm6(this.b, tL_error, tLObject, this.c, this.d));
                 break;
         }
     }

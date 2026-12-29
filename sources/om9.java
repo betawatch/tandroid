@@ -1,32 +1,15 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public class om9 implements Parcelable {
-    public static final Parcelable.Creator<om9> CREATOR = new r37(18);
-    public pr5 a;
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class om9 extends cn {
+    @Override // cn, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return nm.M(24.0f);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        synchronized (this) {
-            pr5 pr5Var = this.a;
-            if (pr5Var == null) {
-                pr5Var = new nm9(this);
-                this.a = pr5Var;
-            }
-            parcel.writeStrongBinder(pr5Var.asBinder());
-        }
-    }
-
-    public void a(int i, Bundle bundle) {
+    @Override // cn, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return nm.M(24.0f);
     }
 }

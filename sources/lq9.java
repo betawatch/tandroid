@@ -1,95 +1,71 @@
 // default package
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class lq9 {
-    public final do9 a;
-    public final int b;
-    public final int c;
-    public final ar9 d;
-    public final TL_iv.RichText e;
-    public final /* synthetic */ mq9 f;
+public final class lq9 extends HorizontalScrollView {
+    public final cl2 a;
+    public final sn b;
+    public final sn c;
+    public final /* synthetic */ qq9 d;
 
-    public lq9(mq9 mq9Var, do9 do9Var, int i, int i2, ar9 ar9Var) {
-        TL_iv.textButton textbutton;
-        this.f = mq9Var;
-        this.a = do9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = ar9Var;
-        if (ar9Var == null || (textbutton = ar9Var.a) == null) {
-            this.e = ju9.f(new SpannableStringBuilder(do9Var.getText().subSequence(i, i2)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lq9(qq9 qq9Var, Context context) {
+        super(context);
+        this.d = qq9Var;
+        this.a = new cl2((byte) 17);
+        i63 i63Var = i63.h;
+        this.b = new sn(300L, this, i63Var);
+        this.c = new sn(300L, this, i63Var);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float e = this.b.e(canScrollHorizontally(-1));
+        float e2 = this.c.e(canScrollHorizontally(1));
+        if (e > 0.0f || e2 > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), ex7.d4, 31);
         } else {
-            this.e = textbutton.text;
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+        if (e > 0.0f || e2 > 0.0f) {
+            canvas2.save();
+            cl2 cl2Var = this.a;
+            if (e > 0.0f) {
+                RectF rectF = nm.P;
+                rectF.set(getScrollX(), 0.0f, nm.M(48.0f) + getScrollX(), getHeight());
+                cl2Var.l(canvas2, rectF, 0, e);
+            }
+            if (e2 > 0.0f) {
+                RectF rectF2 = nm.P;
+                rectF2.set((getWidth() + getScrollX()) - nm.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+                cl2Var.l(canvas2, rectF2, 2, e2);
+            }
+            canvas2.restore();
         }
     }
 
-    public final void a(TL_keyboard.InlineButtonType inlineButtonType) {
-        do9 do9Var;
-        Editable text;
-        int i;
-        TL_iv.textButton textbutton;
-        if (!ar9.c(inlineButtonType) || (text = (do9Var = this.a).getText()) == null || (i = this.b) < 0) {
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
             return;
         }
-        int length = text.length();
-        int i2 = this.c;
-        if (i2 > length || i >= i2) {
-            return;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.o0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
         }
-        mq9 mq9Var = this.f;
-        bp9 bp9Var = mq9Var.U3;
-        if (bp9Var != null) {
-            bp9Var.d();
-        }
-        aq9 aq9Var = mq9Var.y3;
-        if (aq9Var != null) {
-            aq9Var.e(false);
-        }
-        do9Var.setLocked(false);
-        for (ar9 ar9Var : (ar9[]) text.getSpans(i, i2, ar9.class)) {
-            text.removeSpan(ar9Var);
-        }
-        ju9.n(text, i, i2);
-        ju9.m(text, i, i2);
-        ar9 ar9Var2 = this.d;
-        if (ar9Var2 == null || (textbutton = ar9Var2.a) == null) {
-            textbutton = new TL_iv.textButton();
-        }
-        textbutton.text = this.e;
-        textbutton.type = inlineButtonType;
-        if (textbutton.style == null) {
-            textbutton.style = new xlc();
-        }
-        ar9 ar9Var3 = new ar9(textbutton);
-        ar9Var3.a(mq9Var.q3, mq9Var.r3, do9Var);
-        text.setSpan(ar9Var3, i, i2, 33);
-        ar9Var3.d(text);
-        do9Var.setSelection(Math.min(i2, do9Var.length()));
-        mq9Var.T3 = true;
-        try {
-            lx3 lx3Var = do9Var.X1;
-            if (lx3Var != null) {
-                lx3Var.l();
-            }
-            do9Var.z2 = true;
-            do9Var.invalidate();
-            do9Var.requestLayout();
-            do9Var.f();
-            mq9Var.T3 = false;
-            bp9 bp9Var2 = mq9Var.U3;
-            if (bp9Var2 != null) {
-                bp9Var2.h();
-            }
-            mq9Var.s3.onContentChanged();
-        } catch (Throwable th) {
-            mq9Var.T3 = false;
-            throw th;
-        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

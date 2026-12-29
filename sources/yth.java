@@ -1,28 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class yth extends ath {
-    @Override // ath
-    public final void a(oph ophVar, oph ophVar2, long j) {
-        mrh mrhVar = (mrh) k2i.l(ophVar, j);
-        mrh mrhVar2 = (mrh) k2i.l(ophVar2, j);
-        int size = mrhVar.size();
-        int size2 = mrhVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!mrhVar.zza()) {
-                mrhVar = mrhVar.zza(size2 + size);
-            }
-            mrhVar.addAll(mrhVar2);
-        }
-        if (size > 0) {
-            mrhVar2 = mrhVar;
-        }
-        k2i.d(j, ophVar, mrhVar2);
-    }
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicInteger;
 
-    @Override // ath
-    public final void b(long j, Object obj) {
-        ((mrh) k2i.l(obj, j)).zzb();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class yth {
+    public static i66 a() {
+        h66 h66Var = (h66) do7.c().a(h66.class);
+        bch bchVar = h66Var.b;
+        bchVar.getClass();
+        n3i n3iVar = h66Var.a;
+        i66 i66Var = new i66(bchVar, n3iVar, (Executor) h66Var.c.a.get());
+        zzf zzfVar = new zzf((byte) 23, false);
+        zzfVar.d = i66Var.f;
+        zia ziaVar = new zia((byte) 24, false);
+        ziaVar.c = i66.i();
+        zzfVar.e = new cuh(ziaVar);
+        cz czVar = new cz(zzfVar, 1);
+        Task task = n3iVar.e;
+        zkg.a(1, new ue1(n3iVar, czVar, enh.c, task.isSuccessful() ? (String) task.getResult() : u96.c.a(n3iVar.g), (byte) 3));
+        ((AtomicInteger) ((bch) i66Var.d.get()).b).incrementAndGet();
+        return i66Var;
     }
 }

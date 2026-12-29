@@ -17,9 +17,9 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class rn0 extends Drawable implements tie {
+public final class rn0 extends Drawable implements rle {
     public final Paint H;
     public int I;
     public boolean J;
@@ -48,7 +48,7 @@ public final class rn0 extends Drawable implements tie {
         this.s = paint2;
         wo woVar = new wo(this, (byte) 1);
         this.H = new Paint(1);
-        this.K = yv7.d4;
+        this.K = ex7.d4;
         this.b = in0Var;
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         paint2.setFilterBitmap(true);
@@ -58,7 +58,7 @@ public final class rn0 extends Drawable implements tie {
 
     public static LinearGradient a(int i, boolean z) {
         int alpha = Color.alpha(i);
-        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{ro2.p(i, 0), ro2.p(i, (alpha * 96) / yv7.H4), ro2.p(i, (alpha * yv7.F2) / yv7.H4), ro2.p(i, (alpha * yv7.I3) / yv7.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{ro2.p(i, 0), ro2.p(i, (alpha * 96) / yv7.d4), ro2.p(i, (alpha * yv7.F2) / yv7.d4), ro2.p(i, (alpha * yv7.I3) / yv7.d4), ro2.p(i, (alpha * yv7.d4) / yv7.d4)}, (float[]) null, Shader.TileMode.CLAMP);
+        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{so2.p(i, 0), so2.p(i, (alpha * 96) / ex7.H4), so2.p(i, (alpha * ex7.F2) / ex7.H4), so2.p(i, (alpha * ex7.I3) / ex7.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{so2.p(i, 0), so2.p(i, (alpha * 96) / ex7.d4), so2.p(i, (alpha * ex7.F2) / ex7.d4), so2.p(i, (alpha * ex7.I3) / ex7.d4), so2.p(i, (alpha * ex7.d4) / ex7.d4)}, (float[]) null, Shader.TileMode.CLAMP);
     }
 
     public final void b(int i, boolean z) {
@@ -90,13 +90,13 @@ public final class rn0 extends Drawable implements tie {
             return;
         }
         in0 in0Var = this.b;
-        u65 w = in0.w(in0Var.r);
+        v65 w = in0.w(in0Var.r);
         if (!this.J) {
-            boolean z2 = w instanceof z65;
+            boolean z2 = w instanceof a75;
             Matrix matrix = this.c;
             Matrix matrix2 = this.e;
             if (z2) {
-                int i2 = ((z65) w).b;
+                int i2 = ((a75) w).b;
                 int i3 = this.I;
                 Paint paint = this.H;
                 if (i3 != i2 || this.f == null) {
@@ -113,9 +113,9 @@ public final class rn0 extends Drawable implements tie {
                 canvas.drawRect(bounds, paint);
                 return;
             }
-            if ((w instanceof y65) && (i = Build.VERSION.SDK_INT) >= 28) {
-                y65 y65Var = (y65) w;
-                Bitmap bitmap = y65Var.f;
+            if ((w instanceof z65) && (i = Build.VERSION.SDK_INT) >= 28) {
+                z65 z65Var = (z65) w;
+                Bitmap bitmap = z65Var.f;
                 if (bitmap != null) {
                     boolean z3 = true;
                     if (this.I != -16777216 || this.f == null) {
@@ -146,7 +146,7 @@ public final class rn0 extends Drawable implements tie {
                     matrix2.set(matrix);
                     matrix2.postTranslate(bounds.left, bounds.top + height);
                     this.f.setLocalMatrix(matrix2);
-                    Matrix a2 = y65Var.a();
+                    Matrix a2 = z65Var.a();
                     Matrix matrix3 = this.r;
                     matrix3.set(a2);
                     matrix3.postTranslate(-in0Var.d, -in0Var.e);
@@ -187,17 +187,17 @@ public final class rn0 extends Drawable implements tie {
         this.K = i;
     }
 
-    @Override // tie
+    @Override // rle
     public final void updateColors() {
         try {
             this.b.updateColors();
             invalidateSelf();
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
     }
 

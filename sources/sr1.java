@@ -1,123 +1,35 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class sr1 extends bn0 {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ yv1 w;
+public final class sr1 extends m8 {
+    public final /* synthetic */ yv1 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sr1(yv1 yv1Var, wie wieVar, int i, byte b) {
-        super(i, wieVar);
-        this.s = b;
-        this.w = yv1Var;
+    public sr1(yv1 yv1Var, qr1 qr1Var) {
+        super(qr1Var, -2, -2);
+        this.p = yv1Var;
     }
 
-    @Override // bn0, an0
-    public final int D0() {
-        switch (this.s) {
-            case 2:
-                return e().D0();
-            default:
-                return super.D0();
-        }
-    }
-
-    @Override // bn0, an0
-    public final int M1() {
-        switch (this.s) {
-            case 2:
-                return e().M1();
-            default:
-                return super.M1();
-        }
-    }
-
-    @Override // bn0, an0
-    public final int O0() {
-        switch (this.s) {
-            case 1:
-                return 0;
-            case 2:
-                return e().O0();
-            default:
-                return super.O0();
-        }
-    }
-
-    public final bn0 e() {
-        wv1 wv1Var;
-        boolean z = fna.B0;
-        yv1 yv1Var = this.w;
-        return (z && (wv1Var = yv1Var.Na) != null && wv1Var.a()) ? yv1Var.x : yv1Var.y;
-    }
-
-    @Override // bn0, an0
-    public final int l() {
-        int i;
-        int i2;
-        byte b = this.s;
-        yv1 yv1Var = this.w;
-        switch (b) {
-            case 0:
-                i = ((e) yv1Var).currentAccount;
-                if (!ksg.d(i, yv1Var.Na)) {
-                    return aje.E(ro2.p(yv1Var.getThemedColor(aje.De), yv7.d4), yv1Var.Na);
-                }
-                wv1 wv1Var = yv1Var.Na;
-                if (wv1Var == null || wv1Var.a()) {
-                    a();
-                    return aje.E(this.d, yv1Var.Na);
-                }
-                a();
-                return ro2.p(this.d, yv7.s3);
-            case 1:
-                return yv1Var.x.l();
-            case 2:
-                return e().l();
-            default:
-                i2 = ((e) yv1Var).currentAccount;
-                if (!ksg.d(i2, yv1Var.Na)) {
-                    return ro2.p(yv1Var.getThemedColor(aje.X5), yv7.d4);
-                }
-                wv1 wv1Var2 = yv1Var.Na;
-                if (wv1Var2 == null || wv1Var2.a()) {
-                    a();
-                    return this.d;
-                }
-                a();
-                return ro2.p(this.d, yv7.s3);
-        }
-    }
-
-    @Override // bn0, an0
-    public final int l0() {
-        wv1 wv1Var;
-        switch (this.s) {
-            case 0:
-                int l0 = super.l0();
-                if (l0 == 0 || (wv1Var = this.w.Na) == null || !wv1Var.a()) {
-                    return l0;
-                }
-                return 385875967;
-            case 1:
-                return 0;
-            case 2:
-                return e().l0();
-            default:
-                return super.l0();
-        }
-    }
-
-    @Override // bn0, an0
-    public final int v1() {
-        switch (this.s) {
-            case 2:
-                return e().v1();
-            default:
-                return super.v1();
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        yv1 yv1Var = this.p;
+        if (yv1Var.p9 == this) {
+            yv1Var.p9 = null;
+            yv1Var.u9 = null;
+            yv1Var.t9 = null;
+            yv1Var.G0.R = true;
+            if (yv1Var.q9) {
+                yv1Var.F6(false, true, 0.0f);
+            } else {
+                yv1Var.q9 = true;
+            }
+            ts1 ts1Var = yv1Var.e0;
+            if (ts1Var == null || ts1Var.getEditField() == null) {
+                return;
+            }
+            yv1Var.e0.getEditField().setAllowDrawCursor(true);
         }
     }
 }

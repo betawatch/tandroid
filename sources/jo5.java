@@ -1,48 +1,73 @@
 // default package
 
-import android.text.TextUtils;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class jo5 {
-    public final int a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
+public final class jo5 extends w2a {
+    public final Map K;
+    public xu3 L;
 
-    public jo5(int i, String str, int i2, String str2, String str3, String str4) {
-        this.a = i;
-        this.b = i2;
-        this.c = str;
-        this.d = str2;
-        this.e = str3;
-        this.f = str4;
+    public jo5(cl2 cl2Var, fv3 fv3Var, cv3 cv3Var, Map map) {
+        super(cl2Var, fv3Var, cv3Var);
+        this.K = map;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // w2a
+    public final et4 q(et4 et4Var) {
+        xu3 xu3Var;
+        xu3 xu3Var2 = this.L;
+        if (xu3Var2 == null) {
+            xu3Var2 = et4Var.x;
         }
-        if (obj != null && jo5.class == obj.getClass()) {
-            jo5 jo5Var = (jo5) obj;
-            if (this.a == jo5Var.a && this.b == jo5Var.b && TextUtils.equals(this.c, jo5Var.c) && TextUtils.equals(this.d, jo5Var.d) && TextUtils.equals(this.e, jo5Var.e) && TextUtils.equals(this.f, jo5Var.f)) {
-                return true;
+        if (xu3Var2 != null && (xu3Var = (xu3) this.K.get(xu3Var2.c)) != null) {
+            xu3Var2 = xu3Var;
+        }
+        on7 on7Var = et4Var.m;
+        on7 on7Var2 = null;
+        if (on7Var != null) {
+            mn7[] mn7VarArr = on7Var.a;
+            int length = mn7VarArr.length;
+            int i = 0;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= length) {
+                    i2 = -1;
+                    break;
+                }
+                mn7 mn7Var = mn7VarArr[i2];
+                if ((mn7Var instanceof gx8) && "com.apple.streaming.transportStreamTimestamp".equals(((gx8) mn7Var).b)) {
+                    break;
+                }
+                i2++;
             }
+            if (i2 != -1) {
+                if (length != 1) {
+                    mn7[] mn7VarArr2 = new mn7[length - 1];
+                    while (i < length) {
+                        if (i != i2) {
+                            mn7VarArr2[i < i2 ? i : i - 1] = mn7VarArr[i];
+                        }
+                        i++;
+                    }
+                    on7Var2 = new on7(mn7VarArr2);
+                }
+            }
+            if (xu3Var2 == et4Var.x || on7Var != et4Var.m) {
+                dt4 a = et4Var.a();
+                a.w = xu3Var2;
+                a.l = on7Var;
+                et4Var = new et4(a);
+            }
+            return super.q(et4Var);
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = ((this.a * 31) + this.b) * 31;
-        String str = this.c;
-        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.d;
-        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.e;
-        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
-        String str4 = this.f;
-        return hashCode3 + (str4 != null ? str4.hashCode() : 0);
+        on7Var = on7Var2;
+        if (xu3Var2 == et4Var.x) {
+        }
+        dt4 a2 = et4Var.a();
+        a2.w = xu3Var2;
+        a2.l = on7Var;
+        et4Var = new et4(a2);
+        return super.q(et4Var);
     }
 }

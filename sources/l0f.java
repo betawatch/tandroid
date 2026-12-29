@@ -1,6 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface l0f {
+public final class l0f {
+    public static final l0f b;
+    public static final String c;
+    public final fv5 a;
+
+    static {
+        yr4 yr4Var = fv5.b;
+        b = new l0f(gj9.e);
+        String str = lbf.a;
+        c = "0";
+    }
+
+    public l0f(gj9 gj9Var) {
+        this.a = fv5.q(gj9Var);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            fv5 fv5Var = this.a;
+            if (i2 >= fv5Var.size()) {
+                return false;
+            }
+            k0f k0fVar = (k0f) fv5Var.get(i2);
+            boolean[] zArr = k0fVar.e;
+            int length = zArr.length;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
+                    break;
+                }
+                if (!zArr[i3]) {
+                    i3++;
+                } else if (k0fVar.b.c == i) {
+                    return true;
+                }
+            }
+            i2++;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || l0f.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((l0f) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
 }

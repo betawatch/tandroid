@@ -13,7 +13,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class um implements Runnable {
     public final /* synthetic */ byte a;
@@ -43,8 +43,8 @@ public final /* synthetic */ class um implements Runnable {
         switch (b) {
             case 0:
                 int i = ymVar.e;
-                xl7 b0 = xl7.b0(i);
-                SQLiteDatabase sQLiteDatabase = b0.b;
+                cn7 c0 = cn7.c0(i);
+                SQLiteDatabase sQLiteDatabase = c0.b;
                 if (sQLiteDatabase != null) {
                     try {
                         String join = TextUtils.join(",", arrayList);
@@ -61,7 +61,7 @@ public final /* synthetic */ class um implements Runnable {
                                     hashSet.remove(Long.valueOf(TLdeserialize.id));
                                 }
                             } catch (Exception e) {
-                                tg4.g(e, true);
+                                ug4.g(e, true);
                             }
                             if (byteBufferValue != null) {
                                 byteBufferValue.reuse();
@@ -71,24 +71,24 @@ public final /* synthetic */ class um implements Runnable {
                             ymVar.d(arrayList2);
                             if (!hashSet.isEmpty()) {
                                 ArrayList<Long> arrayList3 = new ArrayList<>(hashSet);
-                                vxd vxdVar = new vxd();
-                                vxdVar.document_id = arrayList3;
-                                ConnectionsManager.getInstance(i).sendRequest(vxdVar, new wm(ymVar, arrayList3, objArr2 == true ? 1 : 0));
+                                q0e q0eVar = new q0e();
+                                q0eVar.document_id = arrayList3;
+                                ConnectionsManager.getInstance(i).sendRequest(q0eVar, new wm(ymVar, arrayList3, objArr2 == true ? 1 : 0));
                             }
                         } else {
-                            yv7.f(i).d(new vm(ymVar, arrayList2, hashSet, objArr == true ? 1 : 0));
+                            ex7.f(i).d(new vm(ymVar, arrayList2, hashSet, objArr == true ? 1 : 0));
                         }
                         queryFinalized.dispose();
                         break;
                     } catch (SQLiteException e2) {
-                        b0.p(e2, true);
+                        c0.p(e2, true);
                         return;
                     }
                 }
                 break;
             default:
                 try {
-                    SQLitePreparedStatement executeFast = xl7.b0(ymVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
+                    SQLitePreparedStatement executeFast = cn7.c0(ymVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
                         if (arrayList.get(i2) instanceof TLRPC.Document) {
                             TLRPC.Document document = (TLRPC.Document) arrayList.get(i2);
@@ -120,7 +120,7 @@ public final /* synthetic */ class um implements Runnable {
                     executeFast.dispose();
                     break;
                 } catch (SQLiteException e5) {
-                    tg4.g(e5, true);
+                    ug4.g(e5, true);
                 }
         }
     }

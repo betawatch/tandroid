@@ -1,39 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tf2 implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hg2 b;
+import org.telegram.ui.ActionBar.e;
 
-    public /* synthetic */ tf2(hg2 hg2Var, byte b) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tf2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ig2 b;
+
+    public /* synthetic */ tf2(ig2 ig2Var, byte b) {
         this.a = b;
-        this.b = hg2Var;
+        this.b = ig2Var;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        hg2 hg2Var = this.b;
+        ig2 ig2Var = this.b;
         switch (b) {
             case 0:
-                hg2Var.X1 = (ahd) obj;
-                hg2Var.W1 = true;
-                hg2Var.Q0(true);
-                hg2Var.V1 = false;
+                ig2Var.p1.f();
+                break;
+            case 1:
+                ig2Var.A0(true);
+                break;
+            case 2:
+                yv1 yv1Var = ig2Var.t1;
+                e m0 = sbb.m0(yv1Var.getMessagesController().O0(Long.valueOf(-yv1Var.a())), true);
+                ai0 ai0Var = new ai0();
+                ai0Var.a = true;
+                m0.setResourceProvider(yv1Var.getResourceProvider());
+                ai0Var.c = new sd((byte) 23);
+                ai0Var.d = new tf2(ig2Var, (byte) 3);
+                ai0Var.b = new tf2(ig2Var, (byte) 4);
+                ai0Var.e = true;
+                ig2Var.P1 = m0;
+                yv1Var.showAsSheet(m0, ai0Var);
+                break;
+            case 3:
+                ig2Var.E0();
+                break;
+            case 4:
+                ig2Var.P1 = null;
+                break;
+            case 5:
+                ig2Var.E0();
+                break;
+            case 6:
+                ig2Var.P1 = null;
                 break;
             default:
-                ji1 ji1Var = (ji1) obj;
-                if (hg2Var.getContext() != null) {
-                    yv1 yv1Var = hg2Var.t1;
-                    gb6 gb6Var = new gb6(22, hg2Var.a, hg2Var.K0, hg2Var.getContext(), yv1Var);
-                    gb6Var.n1(ji1Var);
-                    gb6Var.m1(hg2Var.X1, true);
-                    gb6Var.o1(hg2Var.t1.a());
-                    gb6Var.K2 = new sf2(hg2Var, (byte) 2);
-                    gb6Var.show();
-                    break;
-                }
+                ig2Var.M1.c(ig2Var.y1);
                 break;
         }
     }

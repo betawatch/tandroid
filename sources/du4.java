@@ -1,333 +1,283 @@
 // default package
 
-import android.animation.LayoutTransition;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.res.TypedArray;
-import android.graphics.Canvas;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
 import android.util.AttributeSet;
-import android.util.Log;
+import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowInsets;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class du4 extends FrameLayout {
-    public final ArrayList a;
-    public final ArrayList b;
-    public View.OnApplyWindowInsetsListener c;
-    public boolean d;
+public abstract class du4 extends ms2 {
+    public boolean P;
+    public boolean Q;
+    public final be3 N = new be3((Object) new cu4(this), (byte) 7);
+    public final ja6 O = new ja6(this);
+    public boolean R = true;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public du4(Context context, AttributeSet attributeSet, bv4 bv4Var) {
-        super(context, attributeSet);
-        context.getClass();
-        attributeSet.getClass();
-        this.a = new ArrayList();
-        this.b = new ArrayList();
-        this.d = true;
-        String classAttribute = attributeSet.getClassAttribute();
-        int i = 0;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, ia9.b, 0, 0);
-        classAttribute = classAttribute == null ? obtainStyledAttributes.getString(0) : classAttribute;
-        String string = obtainStyledAttributes.getString(1);
-        obtainStyledAttributes.recycle();
-        int id = getId();
-        zt4 C = bv4Var.C(id);
-        if (classAttribute != null && C == null) {
-            if (id == -1) {
-                vce.b(ss6.o("FragmentContainerView must have an android:id to add Fragment ", classAttribute, string != null ? " with tag ".concat(string) : ""));
-                throw null;
+    public du4() {
+        final byte b = 1;
+        ((aq) this.e.d).f("android:support:lifecycle", new es2(this, b));
+        final byte b2 = 0;
+        o(new pv2(this) { // from class: bu4
+            public final /* synthetic */ du4 b;
+
+            {
+                this.b = this;
             }
-            vu4 H = bv4Var.H();
-            context.getClassLoader();
-            zt4 a = H.a(classAttribute);
-            a.getClass();
-            a.R = id;
-            a.S = id;
-            a.T = string;
-            a.N = bv4Var;
-            bu4 bu4Var = bv4Var.w;
-            a.O = bu4Var;
-            a.Y = true;
-            if ((bu4Var == null ? null : bu4Var.a) != null) {
-                a.Y = true;
-            }
-            jf0 jf0Var = new jf0(bv4Var);
-            jf0Var.o = true;
-            a.Z = this;
-            a.J = true;
-            jf0Var.f(getId(), a, string);
-            if (jf0Var.g) {
-                vce.b("This transaction is already being added to the back stack");
-                throw null;
-            }
-            bv4 bv4Var2 = jf0Var.q;
-            if (bv4Var2.w != null && !bv4Var2.J) {
-                bv4Var2.z(true);
-                jf0 jf0Var2 = bv4Var2.h;
-                if (jf0Var2 != null) {
-                    jf0Var2.r = false;
-                    jf0Var2.d();
-                    if (bv4.K(3)) {
-                        Log.d("FragmentManager", "Reversing mTransitioningOp " + bv4Var2.h + " as part of execSingleAction for action " + jf0Var);
-                    }
-                    bv4Var2.h.e(false, false);
-                    bv4Var2.h.a(bv4Var2.L, bv4Var2.M);
-                    ArrayList arrayList = bv4Var2.h.a;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        zt4 zt4Var = ((rv4) obj).b;
-                        if (zt4Var != null) {
-                            zt4Var.y = false;
-                        }
-                    }
-                    bv4Var2.h = null;
+
+            @Override // pv2
+            public final void accept(Object obj) {
+                byte b3 = b2;
+                du4 du4Var = this.b;
+                switch (b3) {
+                    case 0:
+                        du4Var.N.A();
+                        break;
+                    default:
+                        du4Var.N.A();
+                        break;
                 }
-                jf0Var.a(bv4Var2.L, bv4Var2.M);
-                bv4Var2.b = true;
-                try {
-                    bv4Var2.W(bv4Var2.L, bv4Var2.M);
-                    bv4Var2.d();
-                    bv4Var2.h0();
-                    bv4Var2.v();
-                    ((HashMap) bv4Var2.c.c).values().removeAll(Collections.singleton(null));
-                } catch (Throwable th) {
-                    bv4Var2.d();
-                    throw th;
+            }
+        });
+        this.I.add(new pv2(this) { // from class: bu4
+            public final /* synthetic */ du4 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // pv2
+            public final void accept(Object obj) {
+                byte b3 = b;
+                du4 du4Var = this.b;
+                switch (b3) {
+                    case 0:
+                        du4Var.N.A();
+                        break;
+                    default:
+                        du4Var.N.A();
+                        break;
+                }
+            }
+        });
+        fs2 fs2Var = new fs2(this, b);
+        py2 py2Var = this.b;
+        py2Var.getClass();
+        if (((ms2) py2Var.c) != null) {
+            fs2Var.a();
+        }
+        ((CopyOnWriteArraySet) py2Var.b).add(fs2Var);
+    }
+
+    public static boolean u(cv4 cv4Var) {
+        boolean z = false;
+        for (au4 au4Var : cv4Var.c.s()) {
+            if (au4Var != null) {
+                cu4 cu4Var = au4Var.O;
+                if ((cu4Var == null ? null : cu4Var.e) != null) {
+                    z |= u(au4Var.l());
+                }
+                if (au4Var.h0.b.compareTo(y96.d) >= 0) {
+                    ja6 ja6Var = au4Var.h0;
+                    ja6Var.d("setCurrentState");
+                    ja6Var.f(y96.c);
+                    z = true;
                 }
             }
         }
-        ArrayList q = bv4Var.c.q();
-        int size2 = q.size();
-        while (i < size2) {
-            Object obj2 = q.get(i);
-            i++;
-            zt4 zt4Var2 = ((ov4) obj2).c;
-            getId();
-        }
+        return z;
     }
 
-    public final void a(View view) {
-        if (this.b.contains(view)) {
-            this.a.add(view);
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        view.getClass();
-        Object tag = view.getTag(R.id.fragment_container_view_tag);
-        if ((tag instanceof zt4 ? (zt4) tag : null) != null) {
-            super.addView(view, i, layoutParams);
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x0037, code lost:
+    
+        if (r0.equals("--list-dumpables") == false) goto L32;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0046, code lost:
+    
+        if (android.os.Build.VERSION.SDK_INT < 33) goto L32;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0040, code lost:
+    
+        if (r0.equals("--dump-dumpable") != false) goto L24;
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    @Override // android.app.Activity
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.dump(str, fileDescriptor, printWriter, strArr);
+        if (strArr != null && strArr.length != 0) {
+            String str2 = strArr[0];
+            switch (str2.hashCode()) {
+                case -645125871:
+                    if (str2.equals("--translation") && Build.VERSION.SDK_INT >= 31) {
+                    }
+                    break;
+                case 100470631:
+                    break;
+                case 472614934:
+                    break;
+                case 1159329357:
+                    if (str2.equals("--contentcapture") && Build.VERSION.SDK_INT >= 29) {
+                    }
+                    break;
+                case 1455016274:
+                    if (str2.equals("--autofill") && Build.VERSION.SDK_INT >= 26) {
+                    }
+                    break;
+            }
             return;
         }
-        throw new IllegalStateException(("Views added to a FragmentContainerView must be associated with a Fragment. View " + view + " is not associated with a Fragment.").toString());
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final WindowInsets dispatchApplyWindowInsets(WindowInsets windowInsets) {
-        g0g i;
-        windowInsets.getClass();
-        g0g h = g0g.h(null, windowInsets);
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = this.c;
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.getClass();
-            WindowInsets onApplyWindowInsets = onApplyWindowInsetsListener.onApplyWindowInsets(this, windowInsets);
-            onApplyWindowInsets.getClass();
-            i = g0g.h(null, onApplyWindowInsets);
-        } else {
-            i = fef.i(this, h);
+        printWriter.print(str);
+        printWriter.print("Local FragmentActivity ");
+        printWriter.print(Integer.toHexString(System.identityHashCode(this)));
+        printWriter.println(" State:");
+        String str3 = str + "  ";
+        printWriter.print(str3);
+        printWriter.print("mCreated=");
+        printWriter.print(this.P);
+        printWriter.print(" mResumed=");
+        printWriter.print(this.Q);
+        printWriter.print(" mStopped=");
+        printWriter.print(this.R);
+        if (getApplication() != null) {
+            new kf4(this, f()).H(str3, printWriter);
         }
-        if (!i.a.n()) {
-            int childCount = getChildCount();
-            for (int i2 = 0; i2 < childCount; i2++) {
-                fef.b(getChildAt(i2), i);
-            }
+        ((cu4) this.N.b).d.w(str, fileDescriptor, printWriter, strArr);
+    }
+
+    @Override // ms2, android.app.Activity
+    public void onActivityResult(int i, int i2, Intent intent) {
+        this.N.A();
+        super.onActivityResult(i, i2, intent);
+    }
+
+    @Override // ms2, ls2, android.app.Activity
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.O.e(x96.ON_CREATE);
+        dv4 dv4Var = ((cu4) this.N.b).d;
+        dv4Var.H = false;
+        dv4Var.I = false;
+        dv4Var.O.g = false;
+        dv4Var.u(1);
+    }
+
+    @Override // android.app.Activity, android.view.LayoutInflater.Factory
+    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
+        eu4 eu4Var = (eu4) ((cu4) this.N.b).d.f.onCreateView(null, str, context, attributeSet);
+        return eu4Var == null ? super.onCreateView(str, context, attributeSet) : eu4Var;
+    }
+
+    @Override // android.app.Activity
+    public void onDestroy() {
+        super.onDestroy();
+        ((cu4) this.N.b).d.l();
+        this.O.e(x96.ON_DESTROY);
+    }
+
+    @Override // ms2, android.app.Activity, android.view.Window.Callback
+    public final boolean onMenuItemSelected(int i, MenuItem menuItem) {
+        if (super.onMenuItemSelected(i, menuItem)) {
+            return true;
         }
-        return windowInsets;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.getClass();
-        if (this.d) {
-            ArrayList arrayList = this.a;
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                super.drawChild(canvas, (View) obj, getDrawingTime());
-            }
+        if (i == 6) {
+            return ((cu4) this.N.b).d.j();
         }
-        super.dispatchDraw(canvas);
+        return false;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        canvas.getClass();
-        view.getClass();
-        if (this.d) {
-            ArrayList arrayList = this.a;
-            if (!arrayList.isEmpty() && arrayList.contains(view)) {
-                return false;
-            }
+    @Override // android.app.Activity
+    public void onPause() {
+        super.onPause();
+        this.Q = false;
+        ((cu4) this.N.b).d.u(5);
+        this.O.e(x96.ON_PAUSE);
+    }
+
+    @Override // android.app.Activity
+    public final void onPostResume() {
+        super.onPostResume();
+        this.O.e(x96.ON_RESUME);
+        dv4 dv4Var = ((cu4) this.N.b).d;
+        dv4Var.H = false;
+        dv4Var.I = false;
+        dv4Var.O.g = false;
+        dv4Var.u(7);
+    }
+
+    @Override // ms2, android.app.Activity
+    public void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
+        this.N.A();
+        super.onRequestPermissionsResult(i, strArr, iArr);
+    }
+
+    @Override // android.app.Activity
+    public void onResume() {
+        be3 be3Var = this.N;
+        be3Var.A();
+        super.onResume();
+        this.Q = true;
+        ((cu4) be3Var.b).d.A(true);
+    }
+
+    @Override // android.app.Activity
+    public void onStart() {
+        be3 be3Var = this.N;
+        be3Var.A();
+        cu4 cu4Var = (cu4) be3Var.b;
+        super.onStart();
+        this.R = false;
+        if (!this.P) {
+            this.P = true;
+            dv4 dv4Var = cu4Var.d;
+            dv4Var.H = false;
+            dv4Var.I = false;
+            dv4Var.O.g = false;
+            dv4Var.u(4);
         }
-        return super.drawChild(canvas, view, j);
+        cu4Var.d.A(true);
+        this.O.e(x96.ON_START);
+        dv4 dv4Var2 = cu4Var.d;
+        dv4Var2.H = false;
+        dv4Var2.I = false;
+        dv4Var2.O.g = false;
+        dv4Var2.u(5);
     }
 
-    @Override // android.view.ViewGroup
-    public final void endViewTransition(View view) {
-        view.getClass();
-        this.b.remove(view);
-        if (this.a.remove(view)) {
-            this.d = true;
+    @Override // android.app.Activity
+    public final void onStateNotSaved() {
+        this.N.A();
+    }
+
+    @Override // android.app.Activity
+    public void onStop() {
+        super.onStop();
+        this.R = true;
+        while (u(s())) {
         }
-        super.endViewTransition(view);
+        dv4 dv4Var = ((cu4) this.N.b).d;
+        dv4Var.I = true;
+        dv4Var.O.g = true;
+        dv4Var.u(4);
+        this.O.e(x96.ON_STOP);
     }
 
-    public final <F extends zt4> F getFragment() {
-        zt4 zt4Var;
-        cu4 cu4Var;
-        bv4 s;
-        View view = this;
-        while (true) {
-            if (view == null) {
-                zt4Var = null;
-                break;
-            }
-            Object tag = view.getTag(R.id.fragment_container_view_tag);
-            zt4Var = tag instanceof zt4 ? (zt4) tag : null;
-            if (zt4Var != null) {
-                break;
-            }
-            Object parent = view.getParent();
-            view = parent instanceof View ? (View) parent : null;
-        }
-        if (zt4Var == null) {
-            Context context = getContext();
-            while (true) {
-                if (!(context instanceof ContextWrapper)) {
-                    cu4Var = null;
-                    break;
-                }
-                if (context instanceof cu4) {
-                    cu4Var = (cu4) context;
-                    break;
-                }
-                context = ((ContextWrapper) context).getBaseContext();
-            }
-            if (cu4Var == null) {
-                fn4.e(this, " is not within a subclass of FragmentActivity.", "View ");
-                return null;
-            }
-            s = cu4Var.s();
-        } else {
-            if (!zt4Var.t()) {
-                fn4.h("The Fragment ", zt4Var, " that owns View ", this, " has already been destroyed. Nested fragments should always use the child FragmentManager.");
-                return null;
-            }
-            s = zt4Var.l();
-        }
-        return (F) s.C(getId());
+    public final dv4 s() {
+        return ((cu4) this.N.b).d;
     }
 
-    @Override // android.view.View
-    public final WindowInsets onApplyWindowInsets(WindowInsets windowInsets) {
-        windowInsets.getClass();
-        return windowInsets;
-    }
-
-    @Override // android.view.ViewGroup
-    public final void removeAllViewsInLayout() {
-        int childCount = getChildCount();
-        while (true) {
-            childCount--;
-            if (-1 >= childCount) {
-                super.removeAllViewsInLayout();
-                return;
-            } else {
-                View childAt = getChildAt(childCount);
-                childAt.getClass();
-                a(childAt);
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewManager
-    public final void removeView(View view) {
-        view.getClass();
-        a(view);
-        super.removeView(view);
-    }
-
-    @Override // android.view.ViewGroup
-    public final void removeViewAt(int i) {
-        View childAt = getChildAt(i);
-        childAt.getClass();
-        a(childAt);
-        super.removeViewAt(i);
-    }
-
-    @Override // android.view.ViewGroup
-    public final void removeViewInLayout(View view) {
-        view.getClass();
-        a(view);
-        super.removeViewInLayout(view);
-    }
-
-    @Override // android.view.ViewGroup
-    public final void removeViews(int i, int i2) {
-        int i3 = i + i2;
-        for (int i4 = i; i4 < i3; i4++) {
-            View childAt = getChildAt(i4);
-            childAt.getClass();
-            a(childAt);
-        }
-        super.removeViews(i, i2);
-    }
-
-    @Override // android.view.ViewGroup
-    public final void removeViewsInLayout(int i, int i2) {
-        int i3 = i + i2;
-        for (int i4 = i; i4 < i3; i4++) {
-            View childAt = getChildAt(i4);
-            childAt.getClass();
-            a(childAt);
-        }
-        super.removeViewsInLayout(i, i2);
-    }
-
-    public final void setDrawDisappearingViewsLast(boolean z) {
-        this.d = z;
-    }
-
-    @Override // android.view.ViewGroup
-    public void setLayoutTransition(LayoutTransition layoutTransition) {
-        throw new UnsupportedOperationException("FragmentContainerView does not support Layout Transitions or animateLayoutChanges=\"true\".");
-    }
-
-    @Override // android.view.View
-    public void setOnApplyWindowInsetsListener(View.OnApplyWindowInsetsListener onApplyWindowInsetsListener) {
-        this.c = onApplyWindowInsetsListener;
-    }
-
-    @Override // android.view.ViewGroup
-    public final void startViewTransition(View view) {
-        view.getClass();
-        if (view.getParent() == this) {
-            this.b.add(view);
-        }
-        super.startViewTransition(view);
+    @Override // android.app.Activity, android.view.LayoutInflater.Factory2
+    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
+        eu4 eu4Var = (eu4) ((cu4) this.N.b).d.f.onCreateView(view, str, context, attributeSet);
+        return eu4Var == null ? super.onCreateView(view, str, context, attributeSet) : eu4Var;
     }
 }

@@ -8,13 +8,13 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class a0 extends View {
     public ImageReceiver a;
     public ImageReceiver b;
     public View c;
-    public sg8 d;
+    public li8 d;
     Path e;
     public Drawable f;
 
@@ -28,7 +28,7 @@ public final class a0 extends View {
         imageReceiver.g0(M - nm.M(30.0f), measuredHeight - nm.M(30.0f), nm.M(60.0f), nm.M(60.0f));
         this.b.g0(M2 - nm.M(30.0f), measuredHeight - nm.M(30.0f), nm.M(60.0f), nm.M(60.0f));
         Drawable drawable = this.f;
-        drawable.setBounds(mq1.z(2, measuredWidth, drawable), mq1.y(2, measuredHeight, drawable), mq1.w(2, measuredWidth, drawable), mq1.j(2, measuredHeight, drawable));
+        drawable.setBounds(oq1.z(2, measuredWidth, drawable), oq1.y(2, measuredHeight, drawable), oq1.w(2, measuredWidth, drawable), oq1.j(2, measuredHeight, drawable));
         drawable.draw(canvas);
         this.e.reset();
         this.e.addCircle(M2, measuredHeight, nm.M(30.0f), Path.Direction.CW);

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class pk0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,12 +24,12 @@ public final class pk0 implements Runnable {
         switch (b) {
             case 0:
                 kl0 kl0Var = zk0Var.p0;
-                yrg yrgVar = kl0Var.c;
-                if (yrgVar == null) {
-                    yrgVar = new hl0();
-                    kl0Var.c = yrgVar;
+                nvg nvgVar = kl0Var.c;
+                if (nvgVar == null) {
+                    nvgVar = new hl0();
+                    kl0Var.c = nvgVar;
                 }
-                yrgVar.a(i, charSequence);
+                nvgVar.a(i, charSequence);
                 break;
             default:
                 zk0Var.U(i, charSequence);

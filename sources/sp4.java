@@ -2,41 +2,42 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class sp4 {
-    public final dr4 a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public boolean e = true;
-    public boolean f;
-    public long g;
+public final class sp4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ up4 b;
 
-    public sp4(dr4 dr4Var) {
-        this.a = dr4Var;
+    public /* synthetic */ sp4(up4 up4Var, byte b) {
+        this.a = b;
+        this.b = up4Var;
     }
 
-    public final void a() {
-        if (this.f) {
-            boolean z = this.b;
-            dr4 dr4Var = this.a;
-            if (z || this.c || this.d || !this.e) {
-                br4 br4Var = dr4Var.b;
-                if (br4Var.e()) {
-                    br4Var.G = true;
-                    br4Var.x.start();
-                    br4Var.D.setEmpty();
-                    return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        up4 up4Var = this.b;
+        switch (b) {
+            case 0:
+                View view = up4Var.m;
+                if (view.getWindowVisibility() == 0 && view.isShown()) {
+                    tp4 tp4Var = up4Var.s;
+                    tp4Var.getClass();
+                    System.currentTimeMillis();
+                    tp4Var.c = false;
+                    up4Var.s.a();
+                    break;
                 }
-                return;
-            }
-            View view = dr4Var.a;
-            qq4 qq4Var = dr4Var.l;
-            view.removeOnLayoutChangeListener(qq4Var);
-            dr4Var.a.addOnLayoutChangeListener(qq4Var);
-            dr4Var.c();
-            this.g = System.currentTimeMillis();
+                break;
+            default:
+                View view2 = up4Var.m;
+                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
+                    tp4 tp4Var2 = up4Var.s;
+                    tp4Var2.b = false;
+                    tp4Var2.a();
+                    break;
+                }
+                break;
         }
     }
 }

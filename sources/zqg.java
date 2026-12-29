@@ -1,155 +1,192 @@
 // default package
 
-import java.util.Collection;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
 import java.util.Iterator;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class zqg {
-    public static final Object a(ch3[] ch3VarArr, dob dobVar) {
-        if (ch3VarArr.length == 0) {
-            return c64.a;
+    public static final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
         }
-        xe0 xe0Var = new xe0(ch3VarArr);
-        lc1 lc1Var = new lc1(1, dph.a(dobVar));
-        lc1Var.s();
-        int length = ch3VarArr.length;
-        ve0[] ve0VarArr = new ve0[length];
-        for (int i = 0; i < length; i++) {
-            ch3 ch3Var = ch3VarArr[i];
-            ch3Var.start();
-            ve0 ve0Var = new ve0(xe0Var, lc1Var);
-            ve0Var.f = tph.c(ch3Var, true, ve0Var);
-            ve0VarArr[i] = ve0Var;
-        }
-        we0 we0Var = new we0(ve0VarArr);
-        for (int i2 = 0; i2 < length; i2++) {
-            ve0 ve0Var2 = ve0VarArr[i2];
-            ve0Var2.getClass();
-            ny.a.putObjectVolatile(ve0Var2, ve0.n, we0Var);
-        }
-        if (lc1Var.r() instanceof gv7) {
-            lc1Var.v(we0Var);
-        } else {
-            we0Var.b();
-        }
-        return lc1Var.q();
+        return sb.toString();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x003d  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    public static final void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
+            }
+            return;
+        }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            sb.append(' ');
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            noh nohVar = noh.c;
+            sb.append(nci.a(new noh(((String) obj).getBytes(buh.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof noh) {
+            sb.append(": \"");
+            sb.append(nci.a((noh) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof ith) {
+            sb.append(" {");
+            c((ith) obj, sb, i + 2);
+            sb.append("\n");
+            while (i2 < i) {
+                sb.append(' ');
+                i2++;
+            }
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj.toString());
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i4 = i + 2;
+        b(sb, i4, "key", entry.getKey());
+        b(sb, i4, "value", entry.getValue());
+        sb.append("\n");
+        while (i2 < i) {
+            sb.append(' ');
+            i2++;
+        }
+        sb.append("}");
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:103:0x01f7, code lost:
+    
+        if (((java.lang.Double) r4).doubleValue() == 0.0d) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:81:0x01c5, code lost:
+    
+        if (((java.lang.Boolean) r4).booleanValue() == false) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0230, code lost:
+    
+        r6 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x01d4, code lost:
+    
+        if (((java.lang.Integer) r4).intValue() == 0) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:99:0x01e5, code lost:
+    
+        if (((java.lang.Float) r4).floatValue() == 0.0f) goto L115;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static final Object b(Collection collection, vy2 vy2Var) {
-        ze0 ze0Var;
-        int i;
-        Iterator it;
-        if (vy2Var instanceof ze0) {
-            ze0Var = (ze0) vy2Var;
-            int i2 = ze0Var.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                ze0Var.c = i2 - TLObject.FLAG_31;
-                Object obj = ze0Var.b;
-                i = ze0Var.c;
-                if (i != 0) {
-                    gwh.b(obj);
-                    it = collection.iterator();
-                } else {
-                    if (i != 1) {
-                        vce.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    it = ze0Var.a;
-                    gwh.b(obj);
+    public static void c(ith ithVar, StringBuilder sb, int i) {
+        boolean equals;
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        TreeSet treeSet = new TreeSet();
+        for (Method method : ithVar.getClass().getDeclaredMethods()) {
+            hashMap2.put(method.getName(), method);
+            if (method.getParameterTypes().length == 0) {
+                hashMap.put(method.getName(), method);
+                if (method.getName().startsWith("get")) {
+                    treeSet.add(method.getName());
                 }
-                while (it.hasNext()) {
-                    h26 h26Var = (h26) it.next();
-                    ze0Var.a = it;
-                    ze0Var.c = 1;
-                    Object join = h26Var.join(ze0Var);
-                    qz2 qz2Var = qz2.a;
-                    if (join == qz2Var) {
-                        return qz2Var;
-                    }
-                }
-                return j4f.a;
             }
         }
-        ze0Var = new ze0(vy2Var);
-        Object obj2 = ze0Var.b;
-        i = ze0Var.c;
-        if (i != 0) {
-        }
+        Iterator it = treeSet.iterator();
         while (it.hasNext()) {
-        }
-        return j4f.a;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x003f  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0054  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0035  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:13:0x004f -> B:10:0x0052). Please report as a decompilation issue!!! */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object c(h26[] h26VarArr, vy2 vy2Var) {
-        ye0 ye0Var;
-        int i;
-        int i2;
-        h26[] h26VarArr2;
-        int length;
-        if (vy2Var instanceof ye0) {
-            ye0Var = (ye0) vy2Var;
-            int i3 = ye0Var.e;
-            if ((i3 & TLObject.FLAG_31) != 0) {
-                ye0Var.e = i3 - TLObject.FLAG_31;
-                Object obj = ye0Var.d;
-                i = ye0Var.e;
-                if (i != 0) {
-                    gwh.b(obj);
-                    i2 = 0;
-                    h26VarArr2 = h26VarArr;
-                    length = h26VarArr.length;
-                    if (i2 < length) {
+            String str = (String) it.next();
+            String substring = str.startsWith("get") ? str.substring(3) : str;
+            boolean z = true;
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List")) {
+                String valueOf = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String n = eu2.n(4, 1, substring);
+                String concat = n.length() != 0 ? valueOf.concat(n) : new String(valueOf);
+                Method method2 = (Method) hashMap.get(str);
+                if (method2 != null && method2.getReturnType().equals(List.class)) {
+                    b(sb, i, a(concat), ith.e(method2, ithVar, new Object[0]));
+                }
+            }
+            if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
+                String valueOf2 = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String n2 = eu2.n(3, 1, substring);
+                String concat2 = n2.length() != 0 ? valueOf2.concat(n2) : new String(valueOf2);
+                Method method3 = (Method) hashMap.get(str);
+                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
+                    b(sb, i, a(concat2), ith.e(method3, ithVar, new Object[0]));
+                }
+            }
+            if (((Method) hashMap2.get(substring.length() != 0 ? "set".concat(substring) : new String("set"))) != null) {
+                if (substring.endsWith("Bytes")) {
+                    String n3 = eu2.n(5, 0, substring);
+                    if (!hashMap.containsKey(n3.length() != 0 ? "get".concat(n3) : new String("get"))) {
                     }
-                } else {
-                    if (i != 1) {
-                        vce.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
+                }
+                String valueOf3 = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String substring2 = substring.substring(1);
+                String concat3 = substring2.length() != 0 ? valueOf3.concat(substring2) : new String(valueOf3);
+                Method method4 = (Method) hashMap.get(substring.length() != 0 ? "get".concat(substring) : new String("get"));
+                Method method5 = (Method) hashMap.get(substring.length() != 0 ? "has".concat(substring) : new String("has"));
+                if (method4 != null) {
+                    Object e = ith.e(method4, ithVar, new Object[0]);
+                    if (method5 == null) {
+                        if (!(e instanceof Boolean)) {
+                            if (!(e instanceof Integer)) {
+                                if (!(e instanceof Float)) {
+                                    if (!(e instanceof Double)) {
+                                        equals = e instanceof String ? e.equals("") : e instanceof noh ? e.equals(noh.c) : !(e instanceof ljh) ? false : false;
+                                    }
+                                }
+                            }
+                        }
+                        if (equals) {
+                            z = false;
+                        }
+                    } else {
+                        z = ((Boolean) ith.e(method5, ithVar, new Object[0])).booleanValue();
                     }
-                    length = ye0Var.c;
-                    i2 = ye0Var.b;
-                    h26[] h26VarArr3 = (h26[]) ye0Var.a;
-                    gwh.b(obj);
-                    h26VarArr2 = h26VarArr3;
-                    i2++;
-                    if (i2 < length) {
-                        h26 h26Var = h26VarArr2[i2];
-                        ye0Var.a = h26VarArr2;
-                        ye0Var.b = i2;
-                        ye0Var.c = length;
-                        ye0Var.e = 1;
-                        Object join = h26Var.join(ye0Var);
-                        qz2 qz2Var = qz2.a;
-                        if (join == qz2Var) {
-                            return qz2Var;
-                        }
-                        i2++;
-                        if (i2 < length) {
-                            return j4f.a;
-                        }
+                    if (z) {
+                        b(sb, i, a(concat3), e);
                     }
                 }
             }
         }
-        ye0Var = new ye0(vy2Var);
-        Object obj2 = ye0Var.d;
-        i = ye0Var.e;
-        if (i != 0) {
+        k5i k5iVar = ithVar.zzb;
+        if (k5iVar != null) {
+            for (int i2 = 0; i2 < k5iVar.a; i2++) {
+                b(sb, i, String.valueOf(k5iVar.b[i2] >>> 3), k5iVar.c[i2]);
+            }
         }
     }
 }

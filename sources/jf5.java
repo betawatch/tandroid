@@ -1,15 +1,35 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class jf5 extends lw8 {
-    public final /* synthetic */ mg5 I;
+public final class jf5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ og5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jf5(mg5 mg5Var, LaunchActivity launchActivity, boolean z) {
-        super(launchActivity, z);
-        this.I = mg5Var;
+    public /* synthetic */ jf5(og5 og5Var, byte b) {
+        this.a = b;
+        this.b = og5Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        og5 og5Var = this.b;
+        switch (b) {
+            case 0:
+                og5Var.P2 = null;
+                break;
+            case 1:
+                og5Var.N1.setVisibility(4);
+                og5Var.O1.setVisibility(4);
+                og5Var.M1.setVisibility(4);
+                break;
+            default:
+                og5Var.Z1 = null;
+                break;
+        }
     }
 }

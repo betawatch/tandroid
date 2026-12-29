@@ -2,18 +2,19 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* loaded from: classes.dex */
-public final class lr4 extends vy2 {
+/* loaded from: classes2.dex */
+public final class lr4 extends xy2 {
     public /* synthetic */ Object a;
     public int b;
-    public final /* synthetic */ jf4 c;
-    public jf4 d;
-    public fr4 e;
+    public final /* synthetic */ ey3 c;
+    public ey3 d;
+    public gr4 e;
+    public c2a f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lr4(jf4 jf4Var, uy2 uy2Var) {
-        super(uy2Var);
-        this.c = jf4Var;
+    public lr4(ey3 ey3Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.c = ey3Var;
     }
 
     @Override // oh0

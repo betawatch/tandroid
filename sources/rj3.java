@@ -1,40 +1,38 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class rj3 extends bn {
-    public final /* synthetic */ byte e;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class rj3 extends wo2 {
+    public int H;
+    public final /* synthetic */ Drawable I;
+    public final /* synthetic */ Drawable J;
+    public final /* synthetic */ rl3 K;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rj3(Drawable drawable, int i, int i2, byte b) {
-        super(i, i2, drawable);
-        this.e = b;
+    public rj3(rl3 rl3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super(drawable, drawable2);
+        this.K = rl3Var;
+        this.I = drawable3;
+        this.J = drawable4;
     }
 
-    @Override // bn, android.graphics.drawable.Drawable
+    @Override // wo2, android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
-        switch (this.e) {
-            case 0:
-                canvas.save();
-                canvas.translate(nm.M(-2.0f), nm.M(1.0f));
-                super.draw(canvas);
-                canvas.restore();
-                break;
-            case 1:
-                canvas.save();
-                canvas.translate(nm.M(-2.0f), nm.M(1.0f));
-                super.draw(canvas);
-                canvas.restore();
-                break;
-            default:
-                canvas.save();
-                canvas.translate(0.0f, nm.M(1.0f));
-                super.draw(canvas);
-                canvas.restore();
-                break;
+        rl3 rl3Var = this.K;
+        int i = rl3Var.b;
+        int f = rl3Var.f(i == 0 ? yle.m8 : yle.G8);
+        if (this.H != f) {
+            this.H = f;
+            int f2 = so2.f(0.1f, rl3Var.f(i == 0 ? yle.u8 : yle.J8), f);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            this.I.setColorFilter(new PorterDuffColorFilter(f2, mode));
+            this.J.setColorFilter(new PorterDuffColorFilter(f, mode));
         }
+        super.draw(canvas);
     }
 }

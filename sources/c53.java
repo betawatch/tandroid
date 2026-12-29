@@ -1,41 +1,25 @@
 // default package
 
+import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class c53 extends c4 {
-    public static final Parcelable.Creator<c53> CREATOR = new sbg((byte) 0);
-    public final String a;
-    public final String b;
+    public static final Parcelable.Creator<c53> CREATOR = new y41((byte) 14);
+    public final Bundle a;
 
-    public c53(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof c53)) {
-            return false;
-        }
-        c53 c53Var = (c53) obj;
-        return tth.a(this.a, c53Var.a) && tth.a(this.b, c53Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+    public c53(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 1, this.a);
-        wwh.l(parcel, 2, this.b);
-        wwh.s(parcel, r);
+        parcel.getClass();
+        int r = n0i.r(parcel, 20293);
+        n0i.b(parcel, 1, this.a);
+        n0i.s(parcel, r);
     }
 }

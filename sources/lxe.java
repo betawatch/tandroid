@@ -1,13 +1,37 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lxe implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mxe b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class lxe extends TL_wallet.walletTransaction {
-    public final TL_wallet.walletTransaction a;
+    public /* synthetic */ lxe(mxe mxeVar, byte b) {
+        this.a = b;
+        this.b = mxeVar;
+    }
 
-    public lxe(TL_wallet.walletTransaction wallettransaction) {
-        this.a = wallettransaction;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mxe mxeVar = this.b;
+        switch (b) {
+            case 0:
+                mxeVar.F = null;
+                if (mxeVar.G != -1) {
+                    mxeVar.H.getNotificationCenter().j(mxeVar.G);
+                    mxeVar.G = -1;
+                    break;
+                }
+                break;
+            default:
+                mxeVar.F = null;
+                if (mxeVar.G != -1) {
+                    mxeVar.H.getNotificationCenter().j(mxeVar.G);
+                    mxeVar.G = -1;
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import android.graphics.Paint;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class kx0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final /* synthetic */ class kx0 implements ValueAnimator.AnimatorUpdateLi
         switch (b) {
             case 0:
                 Paint paint = ny0Var.U;
-                paint.setColor(ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                paint.setColor(so2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
                 ny0Var.F();
                 ny0Var.f.invalidate();
                 lx lxVar = ny0Var.c1;
@@ -38,7 +38,7 @@ public final /* synthetic */ class kx0 implements ValueAnimator.AnimatorUpdateLi
                 ny0Var.K();
                 break;
             default:
-                ny0Var.W = ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                ny0Var.W = so2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
                 ny0Var.h();
                 break;
         }

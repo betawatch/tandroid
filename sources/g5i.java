@@ -1,49 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class g5i extends vgi {
-    private static final g5i zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private dhi zzi;
-    private dhi zzj;
-    private String zzk;
+public final class g5i implements s08 {
+    public static final g5i a = new g5i();
 
     static {
-        g5i g5iVar = new g5i();
-        zzb = g5iVar;
-        vgi.e(g5i.class, g5iVar);
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
     }
 
-    public g5i() {
-        rii riiVar = rii.d;
-        this.zzi = riiVar;
-        this.zzj = riiVar;
-        this.zzk = "";
-    }
-
-    @Override // vgi
-    public final Object h(int i, vgi vgiVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i2 == 2) {
-            return new sii(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", k1i.n, "zzf", "zzg", gn7.n, "zzh", "zzi", yai.class, "zzj", yai.class, "zzk"});
-        }
-        if (i2 == 3) {
-            return new g5i();
-        }
-        if (i2 == 4) {
-            return new xah(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        throw null;
     }
 }

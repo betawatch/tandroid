@@ -1,34 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qcg extends c4 {
-    public static final Parcelable.Creator<qcg> CREATOR = new sbg((byte) 7);
-    public final String a;
+public final class qcg extends q75 {
+    public final Context F;
 
-    public qcg(String str) {
-        this.a = str;
+    public qcg(bi4 bi4Var, x75 x75Var, y75 y75Var, Context context, Looper looper) {
+        super(45, bi4Var, x75Var, y75Var, context, looper);
+        this.F = context;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof qcg) {
-            return tth.a(this.a, ((qcg) obj).a);
+    @Override // hi0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return false;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        return queryLocalInterface instanceof cih ? (cih) queryLocalInterface : new cih(iBinder);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // hi0
+    public final int i() {
+        return 12200000;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 1, this.a);
-        wwh.s(parcel, r);
+    @Override // hi0
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
+    }
+
+    @Override // hi0
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
+    }
+
+    @Override // hi0
+    public final boolean x() {
+        return true;
     }
 }

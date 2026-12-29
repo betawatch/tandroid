@@ -1,6 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ovh {
+public final class ovh {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
+
+    public /* synthetic */ ovh(cvh cvhVar) {
+        this.a = cvhVar.a;
+        this.b = cvhVar.b;
+        this.c = cvhVar.c;
+        this.d = cvhVar.d;
+        this.e = cvhVar.e;
+        this.f = cvhVar.f;
+    }
 }

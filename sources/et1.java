@@ -1,11 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class et1 {
-    public final /* synthetic */ yv1 a;
+import android.app.Activity;
 
-    public et1(yv1 yv1Var) {
-        this.a = yv1Var;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class et1 extends w2f {
+    public final /* synthetic */ yv1 H;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public et1(yv1 yv1Var, Activity activity, yv1 yv1Var2, ule uleVar) {
+        super(yv1Var2, uleVar, activity);
+        this.H = yv1Var;
     }
 }

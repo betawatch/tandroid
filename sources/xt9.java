@@ -1,97 +1,201 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class xt9 extends FrameLayout {
-    public final do9 a;
-    public qhc b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class xt9 extends tt9 {
+    public final wu9 c0;
+    public final wu9 d0;
+    public final boolean e0;
+    public final ike[] f0;
 
-    public xt9(Context context, wie wieVar) {
-        super(context);
-        do9 do9Var = new do9(context, wieVar);
-        this.a = do9Var;
-        do9Var.setTextSize(1, Math.max(8, fna.S0 - 2));
-        do9Var.setAllowNewlines(true);
-        setCompact(false);
-        addView(do9Var, nqh.e(-1, -2, 51));
-    }
-
-    public final void a() {
-        do9 do9Var = this.a;
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) do9Var.getLayoutParams();
-        qhc qhcVar = this.b;
-        int i = qhcVar.align_right ? 5 : qhcVar.align_center ? 1 : 3;
-        layoutParams.gravity = qhcVar.valign_middle ? i | 16 : qhcVar.valign_bottom ? i | 80 : i | 48;
-        do9Var.setLayoutParams(layoutParams);
-        qhc qhcVar2 = this.b;
-        do9Var.setGravity(qhcVar2.align_right ? 53 : qhcVar2.align_center ? 49 : 51);
-        do9Var.setTypeface(null);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x001e, code lost:
-    
-        if ((ju9.q(0, r0.length(), r0) & 1) == 0) goto L8;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(qhc qhcVar) {
-        boolean z;
-        this.b = qhcVar;
-        a();
-        CharSequence h = hee.h(qhcVar);
-        if (qhcVar.header) {
-            z = true;
-            if (h.length() != 0) {
-            }
-            do9 do9Var = this.a;
-            do9Var.setAutoBold(z);
-            do9Var.setTextSilently(nz3.m(h, do9Var.getPaint().getFontMetricsInt(), false, null, 0));
-            do9Var.f();
+    public xt9(xu9 xu9Var, Rect rect, int i, CharSequence charSequence, CharSequence charSequence2) {
+        super(xu9Var, rect, i);
+        wu9 wu9Var = !TextUtils.isEmpty(charSequence) ? new wu9(xu9Var, charSequence, this.c) : null;
+        this.c0 = wu9Var;
+        wu9 wu9Var2 = TextUtils.isEmpty(charSequence2) ? null : new wu9(xu9Var, charSequence2, this.c);
+        this.d0 = wu9Var2;
+        this.e0 = xu9Var.H();
+        ArrayList arrayList = new ArrayList(2);
+        if (wu9Var != null) {
+            arrayList.add(wu9Var);
         }
-        z = false;
-        do9 do9Var2 = this.a;
-        do9Var2.setAutoBold(z);
-        do9Var2.setTextSilently(nz3.m(h, do9Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        do9Var2.f();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        do9 do9Var = this.a;
-        if (do9Var.getVisibility() == 0 && motionEvent.getActionMasked() != 3) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            boolean z = x >= ((float) do9Var.getLeft()) && x < ((float) do9Var.getRight());
-            boolean z2 = y < ((float) do9Var.getTop()) || y >= ((float) do9Var.getBottom());
-            if (z && z2 && do9Var.getHeight() > 0) {
-                float max = Math.max(0.0f, Math.min(y - do9Var.getTop(), do9Var.getHeight() - 1));
-                MotionEvent obtain = MotionEvent.obtain(motionEvent);
-                obtain.setLocation(x - do9Var.getLeft(), max);
-                boolean onTouchEvent = do9Var.onTouchEvent(obtain);
-                obtain.recycle();
-                return onTouchEvent;
-            }
+        if (wu9Var2 != null) {
+            arrayList.add(wu9Var2);
         }
-        return super.dispatchTouchEvent(motionEvent);
+        this.f0 = (ike[]) arrayList.toArray(new ike[0]);
     }
 
-    public void setCompact(boolean z) {
-        do9 do9Var = this.a;
-        if (z) {
-            do9Var.setPadding(nm.M(5.0f), nm.M(5.0f), nm.M(5.0f), nm.M(5.0f));
-            do9Var.setMinHeight(nm.M(18.0f));
+    @Override // tt9
+    public final int J() {
+        Rect rect = this.b;
+        int i = rect.top;
+        wu9 wu9Var = this.c0;
+        int k0 = k0() + (wu9Var != null ? wu9Var.b.getHeight() : 0) + i;
+        wu9 wu9Var2 = this.d0;
+        return k0 + (wu9Var2 != null ? wu9Var2.b.getHeight() : 0) + rect.bottom;
+    }
+
+    @Override // tt9
+    public final int K() {
+        int i;
+        int i2;
+        Rect rect = this.b;
+        wu9 wu9Var = this.d0;
+        if (wu9Var != null) {
+            i = wu9Var.q() + rect.left;
+            i2 = rect.right;
         } else {
-            do9Var.setPadding(nm.M(12.0f), nm.M(8.0f), nm.M(12.0f), nm.M(9.0f));
-            do9Var.setMinHeight(nm.M(36.0f));
+            i = rect.left;
+            wu9 wu9Var2 = this.c0;
+            if (wu9Var2 != null) {
+                return wu9Var2.q() + i + rect.right;
+            }
+            i2 = rect.right;
+        }
+        return i + i2;
+    }
+
+    @Override // tt9
+    public final int L() {
+        wu9 wu9Var = this.c0;
+        int max = wu9Var != null ? Math.max(0, wu9Var.r()) : 0;
+        wu9 wu9Var2 = this.d0;
+        if (wu9Var2 != null) {
+            max = Math.max(max, wu9Var2.r());
+        }
+        Rect rect = this.b;
+        return rect.left + max + rect.right;
+    }
+
+    @Override // tt9
+    public final ike[] M() {
+        return this.f0;
+    }
+
+    @Override // tt9
+    public final void U() {
+        wu9 wu9Var = this.c0;
+        if (wu9Var != null) {
+            wu9Var.k(this.b0);
+        }
+        wu9 wu9Var2 = this.d0;
+        if (wu9Var2 != null) {
+            wu9Var2.k(this.b0);
         }
     }
 
-    public void setLocked(boolean z) {
-        this.a.setLocked(z);
+    @Override // tt9
+    public final void W() {
+        wu9 wu9Var = this.c0;
+        if (wu9Var != null) {
+            wu9Var.h(this.b0);
+        }
+        wu9 wu9Var2 = this.d0;
+        if (wu9Var2 != null) {
+            wu9Var2.h(this.b0);
+        }
+    }
+
+    @Override // tt9
+    public final void X(Canvas canvas) {
+        wu9 wu9Var = this.c0;
+        if (wu9Var != null) {
+            wu9Var.d(canvas, wu9Var.W);
+        }
+        wu9 wu9Var2 = this.d0;
+        if (wu9Var2 != null) {
+            canvas.save();
+            canvas.translate(j0(), k0() + (wu9Var != null ? wu9Var.b.getHeight() : 0));
+            wu9Var2.d(canvas, wu9Var2.W);
+            canvas.restore();
+        }
+    }
+
+    @Override // tt9
+    public final boolean Z(MotionEvent motionEvent) {
+        wu9 wu9Var = this.c0;
+        int height = wu9Var != null ? wu9Var.b.getHeight() : 0;
+        int k0 = k0();
+        float y = motionEvent.getY();
+        int i = this.b.top;
+        float f = y - i;
+        if (wu9Var != null && f >= 0.0f && f < height) {
+            motionEvent.offsetLocation(0.0f, -i);
+            boolean t = wu9Var.t(motionEvent);
+            motionEvent.offsetLocation(0.0f, r5.top);
+            return t;
+        }
+        wu9 wu9Var2 = this.d0;
+        if (wu9Var2 == null || f < height + k0) {
+            return false;
+        }
+        int j0 = j0();
+        motionEvent.offsetLocation(-j0, -r6);
+        boolean t2 = wu9Var2.t(motionEvent);
+        motionEvent.offsetLocation(j0, i + height + k0);
+        return t2;
+    }
+
+    @Override // tt9
+    public final void a0(int i, int i2, int i3) {
+        this.Y = i;
+        this.Z = i2;
+        this.a0 = i3;
+        wu9 wu9Var = this.c0;
+        if (wu9Var != null) {
+            wu9Var.c = i - wu9Var.f;
+            wu9Var.d = i2;
+            wu9Var.e = i3;
+        }
+        wu9 wu9Var2 = this.d0;
+        if (wu9Var2 != null) {
+            wu9Var2.c = (j0() + i) - wu9Var2.f;
+            wu9Var2.d = k0() + (wu9Var != null ? wu9Var.b.getHeight() : 0) + i2;
+            wu9Var2.e = i3;
+        }
+    }
+
+    public final int j0() {
+        wu9 wu9Var = this.d0;
+        if (wu9Var == null || !this.e0) {
+            return 0;
+        }
+        int i = this.a.C;
+        Rect rect = this.b;
+        return Math.max(0, ((i - rect.left) - rect.right) - wu9Var.r());
+    }
+
+    public final int k0() {
+        if (this.c0 == null || this.d0 == null) {
+            return 0;
+        }
+        return nm.M(4.0f);
+    }
+
+    @Override // tt9
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        StaticLayout staticLayout;
+        tt9.m(spannableStringBuilder, this.c0, null);
+        wu9 wu9Var = this.d0;
+        if (wu9Var == null || (staticLayout = wu9Var.b) == null || TextUtils.isEmpty(staticLayout.getText())) {
+            return;
+        }
+        if (spannableStringBuilder.length() > 0 && spannableStringBuilder.charAt(spannableStringBuilder.length() - 1) != '\n') {
+            spannableStringBuilder.append('\n');
+        }
+        spannableStringBuilder.append(staticLayout.getText());
+    }
+
+    @Override // tt9
+    public final boolean w() {
+        return false;
     }
 }

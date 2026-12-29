@@ -1,27 +1,22 @@
 // default package
 
-import java.security.SecureRandom;
-import java.util.List;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class e0a {
-    public static final /* synthetic */ int a = 0;
+public final class e0a extends VoIPService.ProxyVideoSink {
+    public final /* synthetic */ g0a a;
 
-    static {
-        try {
-            Class<?>[] clsArr = {String.class};
-            SecureRandom secureRandom = wm7.a;
-            try {
-                Class.forName("javax.net.ssl.SNIHostName").getConstructor(clsArr);
-            } catch (Exception unused) {
-            }
-            try {
-                Class.forName("javax.net.ssl.SSLParameters").getMethod("setServerNames", List.class);
-            } catch (Exception unused2) {
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
+    public e0a(g0a g0aVar) {
+        this.a = g0aVar;
+    }
+
+    @Override // org.telegram.messenger.voip.VoIPService.ProxyVideoSink, org.webrtc.VideoSink
+    public final synchronized void onFrame(VideoFrame videoFrame) {
+        super.onFrame(videoFrame);
+        if (this.a.r) {
+            nm.h3(new um9(this, (byte) 16));
         }
     }
 }

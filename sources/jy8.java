@@ -1,39 +1,70 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-import java.util.Arrays;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class jy8 implements d05 {
+    public static final jy8 a;
+    private static final oia descriptor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jy8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qzc b;
-
-    public /* synthetic */ jy8(qzc qzcVar, byte b) {
-        this.a = b;
-        this.b = qzcVar;
+    static {
+        jy8 jy8Var = new jy8();
+        a = jy8Var;
+        yq8 yq8Var = new yq8("com.google.firebase.sessions.ProcessData", jy8Var, 2);
+        yq8Var.j("pid", false);
+        yq8Var.j("uuid", false);
+        descriptor = yq8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qzc qzcVar = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.o7;
-                nm.g("@" + n6f.p(qzcVar));
-                break;
-            case 1:
-                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
-                break;
-            case 2:
-                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
-                break;
-            default:
-                mu8.c1(new ArrayList(Arrays.asList(qzcVar)));
-                break;
+    @Override // d05
+    public final e46[] a() {
+        return new e46[]{ky5.a, fnb.a};
+    }
+
+    @Override // e46
+    public final void b(d50 d50Var, Object obj) {
+        ly8 ly8Var = (ly8) obj;
+        ly8Var.getClass();
+        oia oiaVar = descriptor;
+        d50 a2 = d50Var.a(oiaVar);
+        int i = ly8Var.a;
+        a2.c(oiaVar, 0);
+        a2.d(i);
+        String str = ly8Var.b;
+        str.getClass();
+        a2.c(oiaVar, 1);
+        a2.k(str);
+        a2.l(oiaVar);
+    }
+
+    @Override // e46
+    public final Object c(cmi cmiVar) {
+        oia oiaVar = descriptor;
+        cmi a2 = cmiVar.a(oiaVar);
+        String str = null;
+        boolean z = true;
+        int i = 0;
+        int i2 = 0;
+        while (z) {
+            int c = a2.c(oiaVar);
+            if (c == -1) {
+                z = false;
+            } else if (c == 0) {
+                i2 = a2.e(oiaVar, 0);
+                i |= 1;
+            } else {
+                if (c != 1) {
+                    throw new v36(c);
+                }
+                str = a2.n(oiaVar, 1);
+                i |= 2;
+            }
         }
+        a2.o(oiaVar);
+        return new ly8(i, i2, str);
+    }
+
+    @Override // e46
+    public final oia d() {
+        return descriptor;
     }
 }

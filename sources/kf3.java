@@ -1,23 +1,33 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class kf3 {
-    public static final Logger f = Logger.getLogger(p0f.class.getName());
-    public final bl2 a;
-    public final Executor b;
-    public final km7 c;
-    public final h0a d;
-    public final h0a e;
+public final class kf3 extends v84 {
+    public static final kf3 d;
+    public qz2 c;
 
-    public kf3(Executor executor, km7 km7Var, bl2 bl2Var, h0a h0aVar, h0a h0aVar2) {
-        this.b = executor;
-        this.c = km7Var;
-        this.a = bl2Var;
-        this.d = h0aVar;
-        this.e = h0aVar2;
+    static {
+        int i = xhe.c;
+        int i2 = xhe.d;
+        long j = xhe.e;
+        String str = xhe.a;
+        kf3 kf3Var = new kf3();
+        kf3Var.c = new qz2(i, j, str, i2);
+        d = kf3Var;
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    }
+
+    @Override // mz2
+    public final void d(jz2 jz2Var, Runnable runnable) {
+        this.c.b(runnable, false);
+    }
+
+    @Override // mz2
+    public final String toString() {
+        return "Dispatchers.Default";
     }
 }

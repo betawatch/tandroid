@@ -1,17 +1,16 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class y5c extends p5c {
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputPeerSelf";
-    }
+public abstract class y5c extends TLObject {
+    public long access_hash;
+    public byte[] file_reference;
+    public long id;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2107670217);
+    public static y5c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (y5c) TLObject.TLdeserialize("InputDocument", i != 448771445 ? i != 1928391342 ? null : new z5c((byte) 1) : new z5c((byte) 0), inputSerializedData, i, z);
     }
 }

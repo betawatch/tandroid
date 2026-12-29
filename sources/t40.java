@@ -4,9 +4,9 @@ import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class t40 extends jf9 {
+public final class t40 extends bh9 {
     public final /* synthetic */ byte c;
     public final Context d;
 
@@ -15,16 +15,16 @@ public final class t40 extends jf9 {
         this.d = context;
     }
 
-    @Override // jf9
-    public final boolean D(kg9 kg9Var) {
+    @Override // bh9
+    public final boolean D(ci9 ci9Var) {
         switch (this.c) {
             case 0:
-                if (kg9Var.b() == 1) {
+                if (ci9Var.b() == 1) {
                     break;
                 }
                 break;
             default:
-                int b = kg9Var.b();
+                int b = ci9Var.b();
                 if (b == 1 || b == 2 || b == 3 || b == 4 || b == 7) {
                     break;
                 }
@@ -33,7 +33,7 @@ public final class t40 extends jf9 {
         return true;
     }
 
-    @Override // of9
+    @Override // gh9
     public final int b() {
         switch (this.c) {
             case 0:
@@ -43,7 +43,7 @@ public final class t40 extends jf9 {
         }
     }
 
-    @Override // of9
+    @Override // gh9
     public final int d(int i) {
         switch (this.c) {
             case 0:
@@ -62,89 +62,89 @@ public final class t40 extends jf9 {
         }
     }
 
-    @Override // of9
-    public final void t(kg9 kg9Var, int i) {
+    @Override // gh9
+    public final void t(ci9 ci9Var, int i) {
         switch (this.c) {
             case 0:
-                int i2 = kg9Var.f;
-                View view = kg9Var.a;
+                int i2 = ci9Var.f;
+                View view = ci9Var.a;
                 if (i2 != 0) {
                     if (i2 != 1) {
-                        ((jge) view).setText(ki6.M0(2131753876, null));
+                        ((fje) view).setText(fj6.M0(2131753876, null));
                         break;
                     } else {
-                        ((rhe) view).c(ki6.M0(2131753875, null), ki6.M0(((f50) kfg.a.a()) == f50.b ? 2131753873 : 2131753874, null), false, false);
+                        ((nke) view).c(fj6.M0(2131753875, null), fj6.M0(((f50) djg.a.a()) == f50.b ? 2131753873 : 2131753874, null), false, false);
                         break;
                     }
                 } else {
-                    ((zl5) view).setText(ki6.M0(2131753877, null));
+                    ((bm5) view).setText(fj6.M0(2131753877, null));
                     break;
                 }
             default:
-                int i3 = kg9Var.f;
-                View view2 = kg9Var.a;
+                int i3 = ci9Var.f;
+                View view2 = ci9Var.a;
                 if (i3 != 0) {
                     if (i3 != 1) {
                         if (i3 != 2) {
-                            ((jge) view2).setText(i == 5 ? ki6.M0(2131745548, null) : ki6.M0(2131745551, null));
+                            ((fje) view2).setText(i == 5 ? fj6.M0(2131745515, null) : fj6.M0(2131745518, null));
                             break;
                         } else {
-                            rhe rheVar = (rhe) view2;
+                            nke nkeVar = (nke) view2;
                             if (i != 1) {
                                 if (i != 2) {
                                     if (i != 3) {
-                                        rheVar.c(ki6.M0(2131745558, null), px9.h0(kfg.e.a()), false, false);
+                                        nkeVar.c(fj6.M0(2131745525, null), jz9.h0(djg.e.a()), false, false);
                                         break;
                                     } else {
-                                        rheVar.c(ki6.M0(2131745550, null), emb.k(new StringBuilder(), ((kx9) kfg.d.a()).a, " FPS"), false, true);
+                                        nkeVar.c(fj6.M0(2131745517, null), mob.k(new StringBuilder(), ((ez9) djg.d.a()).a, " FPS"), false, true);
                                         break;
                                     }
                                 } else {
-                                    String M0 = ki6.M0(2131745557, null);
-                                    jx9 jx9Var = (jx9) kfg.c.a();
-                                    rheVar.c(M0, jx9Var == jx9.a ? ki6.M0(2131745556, null) : jx9Var == jx9.b ? ki6.M0(2131745554, null) : ki6.M0(2131745555, null), false, true);
+                                    String M0 = fj6.M0(2131745524, null);
+                                    dz9 dz9Var = (dz9) djg.c.a();
+                                    nkeVar.c(M0, dz9Var == dz9.a ? fj6.M0(2131745523, null) : dz9Var == dz9.b ? fj6.M0(2131745521, null) : fj6.M0(2131745522, null), false, true);
                                     break;
                                 }
                             } else {
-                                rheVar.c(ki6.M0(2131745547, null), emb.k(new StringBuilder(), ((mx9) kfg.b.a()).a, "p"), false, true);
+                                nkeVar.c(fj6.M0(2131745514, null), mob.k(new StringBuilder(), ((gz9) djg.b.a()).a, "p"), false, true);
                                 break;
                             }
                         }
                     } else {
-                        ((xfe) view2).f(ki6.M0(2131745552, null), kfg.f.a(), false);
+                        ((tie) view2).f(fj6.M0(2131745519, null), djg.f.a(), false);
                         break;
                     }
                 } else {
-                    ((zl5) view2).setText(i == 0 ? ki6.M0(2131745549, null) : ki6.M0(2131745553, null));
+                    ((bm5) view2).setText(i == 0 ? fj6.M0(2131745516, null) : fj6.M0(2131745520, null));
                     break;
                 }
         }
     }
 
-    @Override // of9
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        View jgeVar;
+    @Override // gh9
+    public final ci9 x(ViewGroup viewGroup, int i) {
+        View fjeVar;
         switch (this.c) {
             case 0:
                 Context context = this.d;
-                View zl5Var = i == 0 ? new zl5(context) : i == 1 ? new rhe(context) : new jge(context);
-                zl5Var.setLayoutParams(new wf9(-1, -2));
-                return new ue9(zl5Var);
+                View bm5Var = i == 0 ? new bm5(context) : i == 1 ? new nke(context) : new fje(context);
+                bm5Var.setLayoutParams(new oh9(-1, -2));
+                return new mg9(bm5Var);
             default:
                 Context context2 = this.d;
                 if (i == 0) {
-                    jgeVar = new zl5(context2);
+                    fjeVar = new bm5(context2);
                 } else if (i == 1) {
-                    jgeVar = new xfe(context2);
+                    fjeVar = new tie(context2);
                 } else if (i == 2) {
-                    rhe rheVar = new rhe(context2);
-                    rheVar.setCanDisable(true);
-                    jgeVar = rheVar;
+                    nke nkeVar = new nke(context2);
+                    nkeVar.setCanDisable(true);
+                    fjeVar = nkeVar;
                 } else {
-                    jgeVar = new jge(context2);
+                    fjeVar = new fje(context2);
                 }
-                jgeVar.setLayoutParams(new wf9(-1, -2));
-                return new ue9(jgeVar);
+                fjeVar.setLayoutParams(new oh9(-1, -2));
+                return new mg9(fjeVar);
         }
     }
 }

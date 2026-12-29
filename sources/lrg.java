@@ -1,23 +1,19 @@
 // default package
 
-import java.io.File;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class lrg {
-    public static boolean a(File file) {
-        if (!file.isDirectory()) {
-            file.delete();
-            return true;
+public final class lrg implements s08 {
+    public static final lrg a = new lrg();
+
+    static {
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        File[] listFiles = file.listFiles();
-        if (listFiles == null) {
-            return false;
-        }
-        boolean z = true;
-        for (File file2 : listFiles) {
-            z = a(file2) && z;
-        }
-        return z;
+        throw null;
     }
 }

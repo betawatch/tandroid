@@ -1,25 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class xs1 extends m27 {
-    public final /* synthetic */ yv1 l;
+public final class xs1 extends fw1 {
+    public final /* synthetic */ yv1 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xs1(yv1 yv1Var, cs1 cs1Var, fs1 fs1Var) {
-        super(cs1Var, fs1Var);
-        this.l = yv1Var;
+    public xs1(yv1 yv1Var, Context context, ule uleVar, ur1 ur1Var, kn0 kn0Var) {
+        super(context, uleVar, ur1Var, kn0Var);
+        this.Q = yv1Var;
     }
 
-    @Override // m27
-    public final void e(int i) {
-        if (this.l.zb) {
-            if (i == 0) {
-                i = 1;
-            } else if (i == 1) {
-                i = 0;
-            }
-        }
-        this.b = i;
+    @Override // fw1, android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        this.Q.Sd.s(3, i == 0, getMeasuredWidth() > 0);
     }
 }

@@ -1,45 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class klg {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class klg implements s08 {
+    public static final klg a = new klg();
 
     static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw new bng("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            }
-            if ((0 - 0) + length > Integer.MAX_VALUE) {
-                throw bng.a();
-            }
-        } catch (bng e) {
-            throw new IllegalArgumentException(e);
-        }
+        zkg.l(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, mob.s(mob.q(leg.class, new edg(1)), 2)), 3)), 4)));
     }
 
-    public static blg a(Object obj, Object obj2) {
-        blg blgVar = (blg) ((pbg) obj);
-        zkg zkgVar = (zkg) blgVar.a(5);
-        zkgVar.a(blgVar);
-        pbg pbgVar = (pbg) obj2;
-        if (zkgVar.a.getClass().isInstance(pbgVar)) {
-            zkgVar.a((blg) pbgVar);
-            return zkgVar.c();
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        ji6.l("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+        throw null;
     }
 }

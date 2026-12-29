@@ -1,21 +1,31 @@
 // default package
 
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.common.api.Status;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class r85 implements km9 {
-    public final Status a;
-    public final GoogleSignInAccount b;
+public final class r85 extends c4 {
+    public static final Parcelable.Creator<r85> CREATOR = new y47((byte) 27);
+    public final int a;
+    public final int b;
+    public final Bundle c;
 
-    public r85(GoogleSignInAccount googleSignInAccount, Status status) {
-        this.b = googleSignInAccount;
-        this.a = status;
+    public r85(int i, int i2, Bundle bundle) {
+        this.a = i;
+        this.b = i2;
+        this.c = bundle;
     }
 
-    @Override // km9
-    public final Status a() {
-        return this.a;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        n0i.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        n0i.b(parcel, 3, this.c);
+        n0i.s(parcel, r);
     }
 }

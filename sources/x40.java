@@ -2,7 +2,7 @@
 
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class x40 implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final /* synthetic */ class x40 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        o4f o4fVar;
+        f8f f8fVar;
         byte b = this.a;
         long j = this.c;
         long j2 = this.b;
@@ -70,41 +70,41 @@ public final /* synthetic */ class x40 implements Runnable {
                 }
                 break;
             case 2:
-                ((ab2) obj).r0(j2, j);
+                ((bb2) obj).r0(j2, j);
                 break;
             case 3:
-                ((mq3) obj).f(j2, Math.max(120L, j - j2));
+                ((nq3) obj).f(j2, Math.max(120L, j - j2));
                 break;
             case 4:
-                gj7 gj7Var = (gj7) obj;
-                xo6 xo6Var = gj7Var.O1;
-                HashMap hashMap = gj7Var.Q1;
+                mk7 mk7Var = (mk7) obj;
+                sp6 sp6Var = mk7Var.O1;
+                HashMap hashMap = mk7Var.Q1;
                 if (j2 == 0) {
-                    zi7 zi7Var = (zi7) xo6Var.f(j);
-                    if (zi7Var != null) {
-                        gj7Var.P(zi7Var);
-                        gj7Var.N1.remove(zi7Var);
-                        xo6Var.l(j);
+                    ek7 ek7Var = (ek7) sp6Var.f(j);
+                    if (ek7Var != null) {
+                        mk7Var.P(ek7Var);
+                        mk7Var.N1.remove(ek7Var);
+                        sp6Var.l(j);
                         break;
                     }
                 } else {
                     String str = j + "_" + j2;
-                    zi7 zi7Var2 = (zi7) hashMap.get(str);
-                    if (zi7Var2 != null) {
-                        gj7Var.P(zi7Var2);
-                        gj7Var.P1.remove(zi7Var2);
+                    ek7 ek7Var2 = (ek7) hashMap.get(str);
+                    if (ek7Var2 != null) {
+                        mk7Var.P(ek7Var2);
+                        mk7Var.P1.remove(ek7Var2);
                         hashMap.remove(str);
                         break;
                     }
                 }
                 break;
             default:
-                yuf yufVar = (yuf) obj;
-                yufVar.h = j2;
-                yufVar.n = j;
-                xa xaVar = yufVar.a;
-                if (xaVar != null && (o4fVar = xaVar.j3) != null && xaVar.K) {
-                    o4fVar.O(true);
+                vyf vyfVar = (vyf) obj;
+                vyfVar.h = j2;
+                vyfVar.n = j;
+                xa xaVar = vyfVar.a;
+                if (xaVar != null && (f8fVar = xaVar.j3) != null && xaVar.K) {
+                    f8fVar.O(true);
                     break;
                 }
                 break;

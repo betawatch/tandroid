@@ -1,41 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class sci extends vgi {
+public final class sci extends pki {
     private static final sci zzb;
     private int zzd;
     private int zze;
-    private dhi zzf;
-    private dhi zzg;
-    private int zzh;
+    private int zzf;
+    private ski zzg;
+    private ski zzh;
+    private xki zzi;
+    private xki zzj;
+    private int zzk;
 
     static {
         sci sciVar = new sci();
         zzb = sciVar;
-        vgi.e(sci.class, sciVar);
+        pki.e(sci.class, sciVar);
     }
 
     public sci() {
-        rii riiVar = rii.d;
-        this.zzf = riiVar;
-        this.zzg = riiVar;
+        qki qkiVar = qki.d;
+        this.zzg = qkiVar;
+        this.zzh = qkiVar;
+        lmi lmiVar = lmi.d;
+        this.zzi = lmiVar;
+        this.zzj = lmiVar;
     }
 
-    @Override // vgi
-    public final Object h(int i, vgi vgiVar) {
+    @Override // pki
+    public final Object h(int i, pki pkiVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new sii(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001᠌\u0000\u0002\u001b\u0003\u001b\u0004င\u0001", new Object[]{"zzd", "zze", kl2.y, "zzf", yai.class, "zzg", yai.class, "zzh"});
+            return new mmi(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001င\u0000\u0002᠌\u0001\u0003\u0016\u0004\u0016\u0005\u001a\u0006\u001a\u0007᠌\u0002", new Object[]{"zzd", "zze", "zzf", yji.s, "zzg", "zzh", "zzi", "zzj", "zzk", lo7.n});
         }
         if (i2 == 3) {
             return new sci();
         }
         if (i2 == 4) {
-            return new wai(zzb);
+            return new reh(zzb);
         }
         if (i2 != 5) {
             return null;

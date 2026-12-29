@@ -1,19 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class syh implements mz7 {
-    public static final syh a = new syh();
+public enum syh implements ypg {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    c(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(ex7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(ex7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(ex7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ex7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ex7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.A1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ex7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ex7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(407),
+    d(9999);
 
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    syh(int i) {
+        this.a = i;
     }
 
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // ypg
+    public final int zza() {
+        return this.a;
     }
 }

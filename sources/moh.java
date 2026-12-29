@@ -1,35 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class moh extends g4h {
-    private static final moh zzb;
-    private int zzd;
-    private int zze;
+public final class moh implements s08 {
+    public static final moh a = new moh();
 
     static {
-        moh mohVar = new moh();
-        zzb = mohVar;
-        g4h.k(moh.class, mohVar);
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)), 4)));
     }
 
-    @Override // g4h
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wch(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", btg.g});
-        }
-        if (i2 == 3) {
-            return new moh();
-        }
-        if (i2 == 4) {
-            return new hrg(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

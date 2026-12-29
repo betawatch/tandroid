@@ -1,62 +1,6 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class hl1 extends ks5 implements gl1 {
-    public final String b;
-    public final int c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final ks5[] g;
-
-    public hl1(String str, int i, int i2, long j, long j2, ks5[] ks5VarArr) {
-        super("CHAP");
-        String str2;
-        evh.f(i <= i2);
-        this.b = str;
-        this.c = i;
-        this.d = i2;
-        int length = ks5VarArr.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length) {
-                str2 = null;
-                break;
-            }
-            ks5 ks5Var = ks5VarArr[i3];
-            if (ks5Var instanceof kge) {
-                kge kgeVar = (kge) ks5Var;
-                dv5 dv5Var = kgeVar.c;
-                if (kgeVar.a.equals("TIT2") && !dv5Var.isEmpty()) {
-                    str2 = (String) dv5Var.get(0);
-                    break;
-                }
-            }
-            i3++;
-        }
-        if (str2 != null) {
-            new u56(null, str2);
-        }
-        this.e = j;
-        this.f = j2;
-        this.g = ks5VarArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || hl1.class != obj.getClass()) {
-            return false;
-        }
-        hl1 hl1Var = (hl1) obj;
-        return this.c == hl1Var.c && this.d == hl1Var.d && this.e == hl1Var.e && this.f == hl1Var.f && this.b.equals(hl1Var.b) && Arrays.equals(this.g, hl1Var.g);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((((((((527 + this.c) * 31) + this.d) * 31) + ((int) this.e)) * 31) + ((int) this.f)) * 31);
-    }
+public interface hl1 extends mn7 {
 }

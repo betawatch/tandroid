@@ -1,33 +1,32 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.Stories.ProfileStoriesView;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class y39 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ az8 b;
+    public final /* synthetic */ i49 b;
 
-    public /* synthetic */ y39(az8 az8Var, byte b) {
+    public /* synthetic */ y39(i49 i49Var, byte b) {
         this.a = b;
-        this.b = az8Var;
+        this.b = i49Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        az8 az8Var = this.b;
+        i49 i49Var = this.b;
         switch (b) {
             case 0:
-                int i = ProfileStoriesView.w0;
-                ProfileActivity profileActivity = az8Var.y0;
-                RectF rectF = ProfileActivity.o7;
-                profileActivity.x3(false);
+                i49Var.c();
+                break;
+            case 1:
+                i49Var.d();
+                break;
+            case 2:
+                i49Var.g(false);
                 break;
             default:
-                az8Var.invalidate();
+                i49Var.e();
                 break;
         }
     }

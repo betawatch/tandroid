@@ -2,31 +2,62 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class oxc extends zsc {
-    public long channel_id;
-    public int read_max_id;
-    public cic saved_peer_id;
+public final class oxc extends rvc {
+    public boolean closed;
+    public int flags;
+    public boolean hidden;
+    public long icon_emoji_id;
+    public ukc peer;
+    public String title;
+    public int topic_id;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateReadMonoForumInbox";
+        return "updateEditForumTopic";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.channel_id = inputSerializedData.readInt64(z);
-        this.saved_peer_id = cic.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.read_max_id = inputSerializedData.readInt32(z);
+        this.flags = inputSerializedData.readInt32(z);
+        this.peer = ukc.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.topic_id = inputSerializedData.readInt32(z);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.title = inputSerializedData.readString(z);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.icon_emoji_id = inputSerializedData.readInt64(z);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.closed = inputSerializedData.readBool(z);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            this.hidden = inputSerializedData.readBool(z);
+        }
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(2008081266);
-        outputSerializedData.writeInt64(this.channel_id);
-        this.saved_peer_id.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.read_max_id);
+        outputSerializedData.writeInt32(593913436);
+        int flag = TLObject.setFlag(this.flags, 1, this.title != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.topic_id);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.title);
+        }
+        if (TLObject.hasFlag(this.flags, 2)) {
+            outputSerializedData.writeInt64(this.icon_emoji_id);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            outputSerializedData.writeBool(this.closed);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            outputSerializedData.writeBool(this.hidden);
+        }
     }
 }

@@ -18,18 +18,18 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.k;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class qx extends kf9 {
+public final class qx extends ch9 {
     public final /* synthetic */ byte i3 = 2;
     public final Object j3;
     public final /* synthetic */ KeyEvent.Callback k3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qx(ym2 ym2Var, Activity activity) {
+    public qx(zm2 zm2Var, Activity activity) {
         super(activity, null);
-        this.k3 = ym2Var;
-        this.j3 = new bl2((byte) 17);
+        this.k3 = zm2Var;
+        this.j3 = new cl2((byte) 17);
     }
 
     public final void I1(boolean z, int i, int i2, int i3, int i4) {
@@ -45,11 +45,11 @@ public final class qx extends kf9 {
         }
     }
 
-    @Override // kf9
+    @Override // ch9
     public final boolean L0(float f) {
         switch (this.i3) {
             case 4:
-                return f >= ((float) (nm.M(58.0f) + ((g1f) this.k3).I));
+                return f >= ((float) (nm.M(58.0f) + ((y4f) this.k3).I));
             default:
                 return super.L0(f);
         }
@@ -57,7 +57,7 @@ public final class qx extends kf9 {
 
     /* JADX WARN: Removed duplicated region for block: B:36:0x009a  */
     /* JADX WARN: Removed duplicated region for block: B:42:0x00ba  */
-    @Override // kf9, android.view.ViewGroup, android.view.View
+    @Override // ch9, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -75,30 +75,30 @@ public final class qx extends kf9 {
                 super.dispatchDraw(canvas);
                 break;
             case 1:
-                ym2 ym2Var = (ym2) callback;
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (ym2Var.d * 255.0f), 31);
+                zm2 zm2Var = (zm2) callback;
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (zm2Var.d * 255.0f), 31);
                 canvas.save();
                 float paddingLeft = getPaddingLeft();
                 float width = getWidth() - getPaddingRight();
                 canvas.clipRect(paddingLeft, 0.0f, width, getHeight());
-                canvas.translate((1.0f - ym2Var.d) * width, 0.0f);
+                canvas.translate((1.0f - zm2Var.d) * width, 0.0f);
                 super.dispatchDraw(canvas);
                 canvas.restore();
                 canvas.save();
                 RectF rectF = nm.P;
                 rectF.set(paddingLeft, 0.0f, nm.M(12.0f) + paddingLeft, getHeight());
-                bl2 bl2Var = (bl2) obj;
-                bl2Var.l(canvas, rectF, 0, ym2Var.d);
+                cl2 cl2Var = (cl2) obj;
+                cl2Var.l(canvas, rectF, 0, zm2Var.d);
                 rectF.set(width - nm.M(12.0f), 0.0f, width, getHeight());
-                bl2Var.l(canvas, rectF, 2, ym2Var.d);
+                cl2Var.l(canvas, rectF, 2, zm2Var.d);
                 canvas.restore();
                 canvas.restore();
                 break;
             case 2:
                 Paint paint = (Paint) obj;
-                e24 e24Var = (e24) callback;
-                sn snVar = e24Var.F1;
-                if (snVar != null && e24Var.D1 >= 0 && e24Var.E1 >= 0 && e24Var.q1 != null && this.K) {
+                f24 f24Var = (f24) callback;
+                sn snVar = f24Var.F1;
+                if (snVar != null && f24Var.D1 >= 0 && f24Var.E1 >= 0 && f24Var.q1 != null && this.K) {
                     float f2 = snVar.f(false, 0.0f);
                     if (f2 > 0.0f) {
                         int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
@@ -106,13 +106,13 @@ public final class qx extends kf9 {
                         for (int i4 = 0; i4 < getChildCount(); i4++) {
                             View childAt = getChildAt(i4);
                             int U = RecyclerView.U(childAt);
-                            if (U != -1 && U >= e24Var.D1 && U <= e24Var.E1) {
+                            if (U != -1 && U >= f24Var.D1 && U <= f24Var.E1) {
                                 i2 = Math.min(i2, childAt.getTop() + ((int) childAt.getTranslationY()));
                                 i3 = Math.max(i3, childAt.getBottom() + ((int) childAt.getTranslationY()));
                             }
                         }
                         if (i2 < i3) {
-                            paint.setColor(aje.q1(f2, aje.u0(aje.we, this.r2)));
+                            paint.setColor(yle.q1(f2, yle.u0(yle.we, this.r2)));
                             canvas.drawRect(0.0f, i2, getMeasuredWidth(), i3, paint);
                         }
                         invalidate();
@@ -122,12 +122,12 @@ public final class qx extends kf9 {
                 break;
             case 3:
                 LongSparseIntArray longSparseIntArray = (LongSparseIntArray) obj;
-                mg5 mg5Var = (mg5) callback;
-                RectF rectF2 = mg5Var.o2;
-                LongSparseIntArray longSparseIntArray2 = mg5Var.q4;
-                cg5 cg5Var = mg5Var.P1;
+                og5 og5Var = (og5) callback;
+                RectF rectF2 = og5Var.o2;
+                LongSparseIntArray longSparseIntArray2 = og5Var.q4;
+                eg5 eg5Var = og5Var.P1;
                 float f3 = Float.MAX_VALUE;
-                boolean z2 = cg5Var.K != Float.MAX_VALUE;
+                boolean z2 = eg5Var.K != Float.MAX_VALUE;
                 longSparseIntArray.clear();
                 for (int i5 = 0; i5 < longSparseIntArray2.size(); i5++) {
                     longSparseIntArray.put(longSparseIntArray2.keyAt(i5), 1);
@@ -139,26 +139,26 @@ public final class qx extends kf9 {
                 boolean z3 = false;
                 while (i6 < childCount) {
                     View childAt2 = getChildAt(i6);
-                    kg9 J = J(childAt2);
+                    ci9 J = J(childAt2);
                     if (J != null) {
                         int i7 = J.f;
                         z = z2;
                         if (i7 != 3 && i7 != 4 && i7 != 5 && i7 != 6 && i7 != 7) {
                             if (i7 == 1) {
                                 View view = J.a;
-                                if (view instanceof si5) {
-                                    si5 si5Var = (si5) view;
+                                if (view instanceof ui5) {
+                                    ui5 ui5Var = (ui5) view;
                                     i = childCount;
-                                    longSparseIntArray2.append(si5Var.getPeerId(), 1);
-                                    if (longSparseIntArray.get(si5Var.getPeerId(), 0) == 0) {
+                                    longSparseIntArray2.append(ui5Var.getPeerId(), 1);
+                                    if (longSparseIntArray.get(ui5Var.getPeerId(), 0) == 0) {
                                         z3 = true;
                                     } else {
-                                        longSparseIntArray.delete(si5Var.getPeerId());
+                                        longSparseIntArray.delete(ui5Var.getPeerId());
                                     }
                                     if (z) {
                                         f4 = Math.max(f4, childAt2.getY() + childAt2.getMeasuredHeight());
                                         f3 = Math.min(f3, Math.max(0.0f, childAt2.getY()));
-                                    } else if (!cg5Var.I.contains(J)) {
+                                    } else if (!eg5Var.I.contains(J)) {
                                         f3 = Math.min(f3, Math.max(0, childAt2.getTop()));
                                         f4 = Math.max(f4, childAt2.getBottom());
                                     }
@@ -187,20 +187,20 @@ public final class qx extends kf9 {
                     z3 = true;
                 }
                 if (z3) {
-                    mg5Var.I1();
+                    og5Var.I1();
                 }
                 if (z4) {
-                    float f5 = cg5Var.K;
-                    float f6 = cg5Var.F;
+                    float f5 = eg5Var.K;
+                    float f6 = eg5Var.F;
                     float f7 = 1.0f - f6;
                     f = (f3 * f6) + (f5 * f7);
-                    f4 = (f4 * f6) + (f7 * cg5Var.J);
+                    f4 = (f4 * f6) + (f7 * eg5Var.J);
                 } else {
                     f = f3;
                 }
                 if (f3 != Float.MAX_VALUE) {
                     rectF2.set((getMeasuredWidth() - (nm.S1() ? Math.min(nm.M(420.0f), getMeasuredWidth()) : getMeasuredWidth())) >> 1, f, getMeasuredWidth() - r5, Math.min(getMeasuredHeight() - getTranslationY(), f4));
-                    canvas.drawRoundRect(rectF2, nm.M(13.0f), nm.M(13.0f), mg5Var.v2);
+                    canvas.drawRoundRect(rectF2, nm.M(13.0f), nm.M(13.0f), og5Var.v2);
                 }
                 canvas.save();
                 canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
@@ -213,7 +213,7 @@ public final class qx extends kf9 {
         }
     }
 
-    @Override // kf9, android.view.ViewGroup, android.view.View
+    @Override // ch9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.i3) {
             case 1:
@@ -222,17 +222,17 @@ public final class qx extends kf9 {
                 }
                 break;
             case 4:
-                ((g1f) this.k3).J = true;
+                ((y4f) this.k3).J = true;
                 break;
         }
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.i3) {
             case 3:
-                if (view != ((mg5) this.k3).L4) {
+                if (view != ((og5) this.k3).L4) {
                     break;
                 }
                 break;
@@ -240,13 +240,13 @@ public final class qx extends kf9 {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.i3) {
             case 2:
                 super.onDetachedFromWindow();
-                e24 e24Var = (e24) this.k3;
-                nn.release(e24Var.b, (LongSparseArray<cn>) e24Var.k1);
+                f24 f24Var = (f24) this.k3;
+                nn.release(f24Var.b, (LongSparseArray<cn>) f24Var.k1);
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -254,7 +254,7 @@ public final class qx extends kf9 {
         }
     }
 
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         MotionEvent motionEvent2;
         m8 m8Var;
@@ -281,18 +281,18 @@ public final class qx extends kf9 {
                 getParent().requestDisallowInterceptTouchEvent(true);
                 return super.onInterceptTouchEvent(motionEvent);
             case 2:
-                my2 e = my2.e();
-                e24 e24Var = (e24) this.k3;
-                return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, e24Var.p1, e24Var.G1, this.r2);
+                oy2 e = oy2.e();
+                f24 f24Var = (f24) this.k3;
+                return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, f24Var.p1, f24Var.G1, this.r2);
             case 3:
             default:
                 return super.onInterceptTouchEvent(motionEvent);
             case 4:
-                return super.onInterceptTouchEvent(motionEvent) || ((d1f) obj).d(this, motionEvent);
+                return super.onInterceptTouchEvent(motionEvent) || ((v4f) obj).d(this, motionEvent);
         }
     }
 
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
         byte b = this.i3;
@@ -308,33 +308,33 @@ public final class qx extends kf9 {
                 break;
             case 2:
                 super.onLayout(z, i, i2, i3, i4);
-                ((e24) callback).o1.a();
+                ((f24) callback).o1.a();
                 break;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                cg5 cg5Var = ((mg5) callback).P1;
-                HashSet hashSet = cg5Var.I;
-                mg5 mg5Var = cg5Var.L;
-                HashSet hashSet2 = cg5Var.H;
-                if (cg5Var.G == null) {
+                eg5 eg5Var = ((og5) callback).P1;
+                HashSet hashSet = eg5Var.I;
+                og5 og5Var = eg5Var.L;
+                HashSet hashSet2 = eg5Var.H;
+                if (eg5Var.G == null) {
                     hashSet2.clear();
-                    hashSet2.addAll(cg5Var.q);
+                    hashSet2.addAll(eg5Var.q);
                     hashSet.clear();
-                    hashSet.addAll(cg5Var.p);
-                    cg5Var.J = 0.0f;
-                    cg5Var.K = Float.MAX_VALUE;
+                    hashSet.addAll(eg5Var.p);
+                    eg5Var.J = 0.0f;
+                    eg5Var.K = Float.MAX_VALUE;
                     if (!hashSet2.isEmpty() || !hashSet.isEmpty()) {
-                        qx qxVar = mg5Var.I1;
+                        qx qxVar = og5Var.I1;
                         int childCount = qxVar.getChildCount();
                         for (int i6 = 0; i6 < childCount; i6++) {
                             View childAt = qxVar.getChildAt(i6);
-                            kg9 J = qxVar.J(childAt);
+                            ci9 J = qxVar.J(childAt);
                             if (J != null && (i5 = J.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(J)) {
-                                cg5Var.J = Math.max(cg5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                                cg5Var.K = Math.min(cg5Var.K, Math.max(0.0f, childAt.getY()));
+                                eg5Var.J = Math.max(eg5Var.J, childAt.getY() + childAt.getMeasuredHeight());
+                                eg5Var.K = Math.min(eg5Var.K, Math.max(0.0f, childAt.getY()));
                             }
                         }
-                        cg5Var.F = 0.0f;
+                        eg5Var.F = 0.0f;
                         qxVar.invalidate();
                         break;
                     }
@@ -343,12 +343,12 @@ public final class qx extends kf9 {
         }
     }
 
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.i3) {
             case 2:
                 View.MeasureSpec.getSize(i);
-                ((e24) this.k3).w1.x1(40);
+                ((f24) this.k3).w1.x1(40);
                 super.onMeasure(i, i2);
                 break;
             default:
@@ -357,7 +357,7 @@ public final class qx extends kf9 {
         }
     }
 
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         m8 m8Var;
         switch (this.i3) {
@@ -370,7 +370,7 @@ public final class qx extends kf9 {
                 }
                 break;
             case 4:
-                if (((g1f) this.k3).P == null) {
+                if (((y4f) this.k3).P == null) {
                     break;
                 }
                 break;
@@ -390,18 +390,18 @@ public final class qx extends kf9 {
                 }
                 break;
             case 2:
-                e24 e24Var = (e24) this.k3;
-                e24Var.o1.a();
-                e24Var.b.invalidate();
+                f24 f24Var = (f24) this.k3;
+                f24Var.o1.a();
+                f24Var.b.invalidate();
                 break;
         }
     }
 
-    @Override // kf9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         switch (this.i3) {
             case 4:
-                if (!((g1f) this.k3).L) {
+                if (!((y4f) this.k3).L) {
                     super.requestLayout();
                     break;
                 }
@@ -412,15 +412,15 @@ public final class qx extends kf9 {
         }
     }
 
-    @Override // kf9, android.view.View
+    @Override // ch9, android.view.View
     public final void setVisibility(int i) {
         switch (this.i3) {
             case 3:
                 if (getVisibility() != i) {
                     for (int i2 = 0; i2 < getChildCount(); i2++) {
                         View childAt = getChildAt(i2);
-                        if (childAt instanceof sg5) {
-                            ((mg5) this.k3).A0((sg5) childAt, childAt.isAttachedToWindow() && i == 0);
+                        if (childAt instanceof ug5) {
+                            ((og5) this.k3).A0((ug5) childAt, childAt.isAttachedToWindow() && i == 0);
                         }
                     }
                 }
@@ -433,23 +433,23 @@ public final class qx extends kf9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qx(g1f g1fVar, Context context, d1f d1fVar) {
+    public qx(y4f y4fVar, Context context, v4f v4fVar) {
         super(context, null);
-        this.k3 = g1fVar;
-        this.j3 = d1fVar;
+        this.k3 = y4fVar;
+        this.j3 = v4fVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qx(e24 e24Var, Context context, wie wieVar) {
-        super(context, wieVar);
-        this.k3 = e24Var;
+    public qx(f24 f24Var, Context context, ule uleVar) {
+        super(context, uleVar);
+        this.k3 = f24Var;
         this.j3 = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qx(mg5 mg5Var, LaunchActivity launchActivity) {
+    public qx(og5 og5Var, LaunchActivity launchActivity) {
         super(launchActivity, null);
-        this.k3 = mg5Var;
+        this.k3 = og5Var;
         this.j3 = new LongSparseIntArray();
     }
 

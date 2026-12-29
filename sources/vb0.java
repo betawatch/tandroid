@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class vb0 extends sa4 {
+public final class vb0 extends ta4 {
     public final byte[] a;
     public final byte[] b;
 
@@ -17,11 +17,11 @@ public final class vb0 extends sa4 {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof sa4) {
-            sa4 sa4Var = (sa4) obj;
-            boolean z = sa4Var instanceof vb0;
-            if (Arrays.equals(this.a, ((vb0) sa4Var).a)) {
-                if (Arrays.equals(this.b, ((vb0) sa4Var).b)) {
+        if (obj instanceof ta4) {
+            ta4 ta4Var = (ta4) obj;
+            boolean z = ta4Var instanceof vb0;
+            if (Arrays.equals(this.a, ((vb0) ta4Var).a)) {
+                if (Arrays.equals(this.b, ((vb0) ta4Var).b)) {
                     return true;
                 }
             }

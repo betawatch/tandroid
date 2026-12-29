@@ -1,7 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public interface xe6 {
-    void h(Object obj, cp4 cp4Var);
+public final class xe6 {
+    public final Object a;
+    public final String b;
+
+    public xe6(Object obj, String str) {
+        this.a = obj;
+        this.b = str;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof xe6)) {
+            return false;
+        }
+        xe6 xe6Var = (xe6) obj;
+        return this.a == xe6Var.a && this.b.equals(xe6Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
+    }
 }

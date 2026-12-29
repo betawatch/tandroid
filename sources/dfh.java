@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class dfh implements mz7 {
+public final class dfh implements s08 {
     public static final dfh a = new dfh();
-    public static final kf4 b = new kf4("maxLabels", h50.o(fhg.i(qmg.class, new ilg(1))));
-    public static final kf4 c = new kf4("confidenceThreshold", h50.o(fhg.i(qmg.class, new ilg(2))));
-    public static final kf4 d = new kf4("customLocalModelOptions", h50.o(fhg.i(qmg.class, new ilg(3))));
 
-    @Override // r64
-    public final void a(Object obj, Object obj2) {
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, null);
-        nz7Var.a(c, ((mzh) obj).a);
-        nz7Var.a(d, null);
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

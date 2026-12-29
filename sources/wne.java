@@ -1,68 +1,36 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class wne {
-    public final String b;
-    public int a = 0;
-    public final ArrayList d = new ArrayList();
-    public final long c = System.currentTimeMillis();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class wne extends FrameLayout {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ Rect b;
+    public final /* synthetic */ ooe c;
 
-    public wne(String str) {
-        this.b = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wne(ooe ooeVar, Context context, int i, Rect rect) {
+        super(context);
+        this.c = ooeVar;
+        this.a = i;
+        this.b = rect;
     }
 
-    public static void a(vne vneVar) {
-        if (vneVar != null) {
-            if (vneVar.b < 0) {
-                wne wneVar = vneVar.e;
-                int i = wneVar.a;
-                wneVar.a = i - 1;
-                vneVar.d = i;
-            }
-            vneVar.b = System.currentTimeMillis();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ooe ooeVar = this.c;
+        Drawable drawable = ooeVar.r;
+        Rect rect = this.b;
+        if (this.a == 0) {
+            drawable.setBounds(ooeVar.a0.getLeft() - rect.left, 0, ooeVar.a0.getRight() + rect.right, getMeasuredHeight());
+        } else {
+            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
         }
-    }
-
-    public static void b(wne wneVar) {
-        if (wneVar != null) {
-            ArrayList arrayList = wneVar.d;
-            long currentTimeMillis = System.currentTimeMillis() - wneVar.c;
-            StringBuilder sb = new StringBuilder(wneVar.b);
-            sb.append(" total=");
-            sb.append(currentTimeMillis);
-            sb.append("ms\n");
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (arrayList.get(i) != null) {
-                    sb.append("#");
-                    sb.append(i);
-                    int i2 = ((vne) arrayList.get(i)).d;
-                    for (int i3 = 0; i3 < i2; i3++) {
-                        sb.append(" ");
-                    }
-                    sb.append(" ");
-                    sb.append(arrayList.get(i));
-                    sb.append("\n");
-                }
-            }
-            tg4.b(sb.toString());
-        }
-    }
-
-    public static void c(wne wneVar, String str) {
-        if (wneVar != null) {
-            wneVar.d.add(new une(wneVar, str));
-        }
-    }
-
-    public static vne d(wne wneVar, String str) {
-        if (wneVar == null) {
-            return null;
-        }
-        vne vneVar = new vne(wneVar, str);
-        wneVar.d.add(vneVar);
-        return vneVar;
+        ooeVar.r.draw(canvas);
     }
 }

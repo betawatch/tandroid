@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public interface dv3 {
-    public static final as3 t = new as3(1);
+    void J(int i, h77 h77Var);
 
-    void release();
+    void a(int i, h77 h77Var, Exception exc);
+
+    void n(int i, h77 h77Var, int i2);
+
+    void x(int i, h77 h77Var, lo7 lo7Var);
+
+    void z(int i, h77 h77Var);
 }

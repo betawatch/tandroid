@@ -1,26 +1,37 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class pvc extends zsc {
-    public nac difference;
+public final class pvc extends TLObject {
+    public static final /* synthetic */ int a = 0;
+    public TLRPC.Document document;
+    public ArrayList<String> languages = new ArrayList<>();
+    public int version;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateLangPack";
+        return "transcriptionModel";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.difference = nac.a(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.languages = Vector.deserializeString(inputSerializedData, z);
+        this.version = inputSerializedData.readInt32(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1442983757);
-        this.difference.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(12676885);
+        this.document.serializeToStream(outputSerializedData);
+        Vector.serializeString(outputSerializedData, this.languages);
+        outputSerializedData.writeInt32(this.version);
     }
 }

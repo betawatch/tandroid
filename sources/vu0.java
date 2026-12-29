@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class vu0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -37,9 +37,9 @@ public final /* synthetic */ class vu0 implements RequestDelegate {
                                 if (tLObject2 instanceof Vector) {
                                     Vector vector = (Vector) tLObject2;
                                     for (int i = 0; i < vector.objects.size(); i++) {
-                                        bv0Var2.j.add((qzc) vector.objects.get(i));
+                                        bv0Var2.j.add((k2d) vector.objects.get(i));
                                     }
-                                    gj7.w1(bv0Var2.a).q4(bv0Var2.j, false);
+                                    mk7.w1(bv0Var2.a).o4(bv0Var2.j, false);
                                     break;
                                 }
                                 break;
@@ -47,12 +47,12 @@ public final /* synthetic */ class vu0 implements RequestDelegate {
                                 int i2 = bv0Var2.a;
                                 bv0Var2.l = new ArrayList();
                                 bv0Var2.k = false;
-                                if (tLObject2 instanceof uad) {
-                                    uad uadVar = (uad) tLObject2;
-                                    gj7.w1(i2).j4(uadVar.chats, false);
-                                    bv0Var2.l.addAll(uadVar.chats);
+                                if (tLObject2 instanceof odd) {
+                                    odd oddVar = (odd) tLObject2;
+                                    mk7.w1(i2).h4(oddVar.chats, false);
+                                    bv0Var2.l.addAll(oddVar.chats);
                                 }
-                                yv7.f(i2).k(yv7.T3, new Object[0]);
+                                ex7.f(i2).k(ex7.T3, new Object[0]);
                                 break;
                         }
                     }
@@ -73,9 +73,9 @@ public final /* synthetic */ class vu0 implements RequestDelegate {
                                 if (tLObject2 instanceof Vector) {
                                     Vector vector = (Vector) tLObject2;
                                     for (int i = 0; i < vector.objects.size(); i++) {
-                                        bv0Var2.j.add((qzc) vector.objects.get(i));
+                                        bv0Var2.j.add((k2d) vector.objects.get(i));
                                     }
-                                    gj7.w1(bv0Var2.a).q4(bv0Var2.j, false);
+                                    mk7.w1(bv0Var2.a).o4(bv0Var2.j, false);
                                     break;
                                 }
                                 break;
@@ -83,12 +83,12 @@ public final /* synthetic */ class vu0 implements RequestDelegate {
                                 int i2 = bv0Var2.a;
                                 bv0Var2.l = new ArrayList();
                                 bv0Var2.k = false;
-                                if (tLObject2 instanceof uad) {
-                                    uad uadVar = (uad) tLObject2;
-                                    gj7.w1(i2).j4(uadVar.chats, false);
-                                    bv0Var2.l.addAll(uadVar.chats);
+                                if (tLObject2 instanceof odd) {
+                                    odd oddVar = (odd) tLObject2;
+                                    mk7.w1(i2).h4(oddVar.chats, false);
+                                    bv0Var2.l.addAll(oddVar.chats);
                                 }
-                                yv7.f(i2).k(yv7.T3, new Object[0]);
+                                ex7.f(i2).k(ex7.T3, new Object[0]);
                                 break;
                         }
                     }

@@ -1,38 +1,33 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class zld extends TLMethod {
-    public String slug;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class zld extends TLObject {
+    public String domain;
+    public int expires;
+    public String payload;
 
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        z3d z3dVar;
-        if (-1708937439 != i) {
-            z3dVar = null;
-        } else {
-            z3dVar = new z3d();
-            z3dVar.entities = new ArrayList<>();
-            z3dVar.chats = new ArrayList<>();
-            z3dVar.users = new ArrayList<>();
-        }
-        return (z3d) TLObject.TLdeserialize("account.resolvedBusinessChatLinks", z3dVar, inputSerializedData, i, z);
+    @Override // org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "wallet.proofChallenge";
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.resolveBusinessChatLink";
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.payload = inputSerializedData.readString(z);
+        this.expires = inputSerializedData.readInt32(z);
+        this.domain = inputSerializedData.readString(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1418913262);
-        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeInt32(-1713105145);
+        outputSerializedData.writeString(this.payload);
+        outputSerializedData.writeInt32(this.expires);
+        outputSerializedData.writeString(this.domain);
     }
 }

@@ -1,55 +1,77 @@
 // default package
 
-import java.util.Arrays;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public abstract class gcg {
-    public static oy4[] a(oy4[] oy4VarArr, oy4[] oy4VarArr2, long[] jArr) {
-        int i;
-        oy4[] oy4VarArr3 = (oy4[]) oy4VarArr2.clone();
-        Arrays.sort(oy4VarArr3, new a23((byte) 23));
-        long[] jArr2 = new long[oy4VarArr3.length];
-        for (int i2 = 0; i2 < oy4VarArr3.length; i2++) {
-            jArr2[i2] = oy4VarArr3[i2].b();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class gcg extends s8f implements ListIterator {
+    public final int b;
+    public int c;
+    public final ucg d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gcg(ucg ucgVar, int i) {
+        super((byte) 6);
+        int size = ucgVar.size();
+        ndi.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = ucgVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            wa5.o();
+            return null;
         }
-        oy4[] oy4VarArr4 = new oy4[oy4VarArr.length];
-        int i3 = 0;
-        boolean z = false;
-        for (oy4 oy4Var : oy4VarArr) {
-            long b = oy4Var.b();
-            int binarySearch = Arrays.binarySearch(jArr2, b);
-            if (binarySearch >= 0) {
-                if (oy4Var.c(oy4VarArr3[binarySearch])) {
-                    oy4VarArr3[binarySearch] = oy4Var;
-                }
-                z = true;
-            } else {
-                if (Arrays.binarySearch(jArr, b) >= 0) {
-                    oy4VarArr4[i3] = oy4Var;
-                    i3++;
-                }
-                z = true;
-            }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            wa5.o();
+            return null;
         }
-        oy4[] oy4VarArr5 = new oy4[oy4VarArr3.length];
-        int i4 = 0;
-        for (oy4 oy4Var2 : oy4VarArr3) {
-            if (Arrays.binarySearch(jArr, oy4Var2.b()) >= 0) {
-                oy4VarArr5[i4] = oy4Var2;
-                i4++;
-            }
-        }
-        a23 a23Var = oy4.k;
-        Arrays.sort(oy4VarArr5, 0, i4, a23Var);
-        if (!z) {
-            for (0; i < i4; i + 1) {
-                oy4 oy4Var3 = oy4VarArr5[i];
-                int binarySearch2 = Arrays.binarySearch(oy4VarArr, oy4Var3, a23Var);
-                i = (binarySearch2 >= 0 && oy4VarArr[binarySearch2] == oy4Var3) ? i + 1 : 0;
-            }
-            return oy4VarArr;
-        }
-        return nz4.e(oy4VarArr4, i3, oy4VarArr5, 0, i4);
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

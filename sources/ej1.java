@@ -1,15 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.view.View;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ej1 extends bme {
-    @Override // bme
-    public final String c() {
-        return ki6.M0(2131752271, null);
+public final /* synthetic */ class ej1 implements ubf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ij1 b;
+
+    public /* synthetic */ ej1(ij1 ij1Var, byte b) {
+        this.a = b;
+        this.b = ij1Var;
     }
 
-    @Override // bme
-    public final int d() {
-        return 13;
+    @Override // ubf
+    public final void a(Object obj) {
+        byte b = this.a;
+        ij1 ij1Var = this.b;
+        View view = (View) obj;
+        switch (b) {
+            case 0:
+                if (view instanceof zoe) {
+                    view.setBackgroundColor(yle.u0(yle.c5, ij1Var.b));
+                    break;
+                }
+                break;
+            default:
+                if (view instanceof zoe) {
+                    zoe zoeVar = (zoe) view;
+                    zoeVar.setFallbackWallpaper(zoeVar.K.a.b ? null : ij1Var.w);
+                    break;
+                }
+                break;
+        }
     }
 }

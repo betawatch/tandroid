@@ -1,81 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Arrays;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class xlb extends Drawable {
-    public bn0 a;
-    public int b;
-    public int c;
-    public int f;
-    public p65 j;
-    public boolean l;
-    public float m;
-    public float d = 1.0f;
-    public final RectF e = new RectF();
-    public final Paint g = new Paint(1);
-    public final s65 h = new s65();
-    public final float[] i = new float[8];
-    public int k = cke.b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class xlb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zlb b;
 
-    public final void a() {
-        this.k = cke.b;
-        bn0 bn0Var = this.a;
-        if (bn0Var == null) {
-            return;
-        }
-        this.b = aje.q1(this.d, bn0Var.l0());
-        this.c = aje.q1(this.d, this.a.O0());
-        this.j = new p65(nm.O(1.0f), this.b, nm.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
+    public /* synthetic */ xlb(zlb zlbVar, byte b) {
+        this.a = b;
+        this.b = zlbVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k != cke.b) {
-            try {
-                a();
-            } catch (Exception e) {
-                tg4.g(e, true);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zlb zlbVar = this.b;
+        switch (b) {
+            case 0:
+                lmb lmbVar = zlbVar.m0;
+                lmbVar.b0 = 0.0f;
+                lmbVar.V();
+                break;
+            default:
+                lmb lmbVar2 = zlbVar.m0;
+                lmbVar2.a0 = 0.0f;
+                lmbVar2.d0 = 0.0f;
+                lmbVar2.V();
+                break;
         }
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
-        RectF rectF = this.e;
-        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
-        if (this.l) {
-            rectF.set(getBounds());
-            min = this.m;
-        }
-        Paint paint = this.g;
-        if (Color.alpha(paint.getColor()) > 0) {
-            canvas.drawCircle(centerX, centerY, min, paint);
-        }
-        if (this.j != null) {
-            Arrays.fill(this.i, min);
-            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,30 +1,28 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ntb extends esb {
-    public TLRPC.ChannelParticipant new_participant;
-    public TLRPC.ChannelParticipant prev_participant;
+public abstract class ntb extends TLObject {
+    public z4d content;
+    public String description;
+    public TLRPC.Document document;
+    public String id;
+    public TLRPC.Photo photo;
+    public long query_id;
+    public btb send_message;
+    public z4d thumb;
+    public String title;
+    public boolean transcribed;
+    public ArrayList<qvc> transcription_timestamps;
+    public String type;
+    public String url;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "channelAdminLogEventActionParticipantSubExtend";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.prev_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.new_participant = TLRPC.ChannelParticipant.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1684286899);
-        this.prev_participant.serializeToStream(outputSerializedData);
-        this.new_participant.serializeToStream(outputSerializedData);
+    public static ntb a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (ntb) TLObject.TLdeserialize("BotInlineResult", i != -1832358669 ? i != 295067450 ? i != 400266251 ? null : new ptb() : new qtb() : new otb(), inputSerializedData, i, z);
     }
 }

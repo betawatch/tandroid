@@ -1,66 +1,28 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.Random;
-import java.util.regex.Pattern;
-import org.json.JSONObject;
+import android.database.ContentObserver;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class gf1 {
-    public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
-    public static final Random b = new Random(SystemClock.elapsedRealtime());
+public final class gf1 extends ContentObserver {
+    public final /* synthetic */ byte a;
 
-    public static String a(String str, JSONObject jSONObject) {
-        if (jSONObject == null || !jSONObject.has(str)) {
-            return null;
-        }
-        return jSONObject.optString(str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gf1(Handler handler, byte b) {
+        super(handler);
+        this.a = b;
     }
 
-    public static void b(String str) {
-        if (TextUtils.isEmpty(str)) {
-            ji6.l("Namespace cannot be null or empty");
-            return;
+    @Override // android.database.ContentObserver
+    public final void onChange(boolean z) {
+        switch (this.a) {
+            case 0:
+                sp.C(sp.g());
+                break;
+            default:
+                kni.e.set(true);
+                break;
         }
-        if (str.length() > 128) {
-            ji6.l("Invalid namespace length");
-        } else if (!str.startsWith("urn:x-cast:")) {
-            ji6.l("Namespace must begin with the prefix \"urn:x-cast:\"");
-        } else {
-            if (str.length() != 11) {
-                return;
-            }
-            ji6.l("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
-        }
-    }
-
-    public static ArrayList c(int[] iArr) {
-        ArrayList arrayList = new ArrayList();
-        int length = iArr.length;
-        int i = 0;
-        while (i < length) {
-            i = ss6.g(iArr[i], i, 1, arrayList);
-        }
-        return arrayList;
-    }
-
-    public static boolean d(Object obj, Object obj2) {
-        return obj == null ? obj2 == null : obj2 != null && obj.equals(obj2);
-    }
-
-    public static int[] e(AbstractCollection abstractCollection) {
-        int[] iArr = new int[abstractCollection.size()];
-        Iterator it = abstractCollection.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            iArr[i] = ((Integer) it.next()).intValue();
-            i++;
-        }
-        return iArr;
     }
 }

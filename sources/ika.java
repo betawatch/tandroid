@@ -1,30 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ika extends c3f {
-    public static final /* synthetic */ int b = 0;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ika {
+    public static final ika a;
+    public static final ika b;
+    public static final /* synthetic */ ika[] c;
 
     static {
-        c3f.h(new ika());
+        ika ikaVar = new ika("CRASHLYTICS", 0);
+        a = ikaVar;
+        ika ikaVar2 = new ika("PERFORMANCE", 1);
+        b = ikaVar2;
+        c = new ika[]{ikaVar, ikaVar2, new ika("MATT_SAYS_HI", 2)};
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        Object obj = d3fVar.H;
-        if (obj instanceof r09) {
-            r09 r09Var = (r09) obj;
-            ((kka) view).b(d3fVar.m, r09Var.d, r09Var.e, z);
-        } else if (obj instanceof ui7) {
-            ((kka) view).a(d3fVar.m, ((ui7) obj).b, true, z);
-        }
+    public static ika valueOf(String str) {
+        return (ika) Enum.valueOf(ika.class, str);
     }
 
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new kka(context);
+    public static ika[] values() {
+        return (ika[]) c.clone();
     }
 }

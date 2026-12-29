@@ -1,67 +1,58 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class z0f extends li4 {
-    public final /* synthetic */ g1f Y;
+public final class z0f extends Drawable {
+    public final ic9 a;
+    public int b;
+    public final TextPaint c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z0f(g1f g1fVar, int i, qx qxVar) {
-        super(5, i, qxVar);
-        this.Y = g1fVar;
+    public z0f(TextPaint textPaint) {
+        wo woVar = new wo(this, (byte) 13);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        ic9 ic9Var = new ic9(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
+        this.a = ic9Var;
+        ic9Var.setCallback(woVar);
+        ic9Var.G(1);
+        ic9Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
+        ic9Var.F(true);
+        ic9Var.start();
     }
 
-    @Override // li4
-    public final boolean A1() {
-        g1f g1fVar = this.Y;
-        return g1fVar.n.getAdapter() == g1fVar.w;
-    }
-
-    @Override // tb6
-    public final boolean X0() {
-        return ki6.a0;
-    }
-
-    @Override // nd5, tb6, vf9
-    public final int n0(int i, ij2 ij2Var, hg9 hg9Var) {
-        int i2;
-        View m;
-        g1f g1fVar = this.Y;
-        if (g1fVar.R) {
-            return super.n0(i, ij2Var, hg9Var);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        ic9 ic9Var = this.a;
+        if (color != i) {
+            ic9Var.d0 = true;
+            ic9Var.M(color, "Comp 1");
+            ic9Var.j();
+            ic9Var.F(true);
+            ic9Var.R(0L);
+            this.b = color;
         }
-        int i3 = 0;
-        if (g1fVar.P != null) {
-            return 0;
-        }
-        if (g1fVar.Q) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                qx qxVar = g1fVar.n;
-                View q = q(i3);
-                qxVar.getClass();
-                int U = RecyclerView.U(q);
-                if (U < 1) {
-                    i2 = U;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = g1fVar.r.m(i2)) != null && m.getTop() - i > nm.M(58.0f)) {
-                i = m.getTop() - nm.M(58.0f);
-            }
-        }
-        return super.n0(i, ij2Var, hg9Var);
+        ic9Var.draw(canvas);
     }
 
-    @Override // nd5, tb6, vf9
-    public final boolean x0() {
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,18 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class rmb implements Comparable {
-    public final long a;
-    public final byte[] b;
+public final class rmb implements oe0 {
+    public final et4 a;
 
-    public rmb(long j, byte[] bArr) {
-        this.a = j;
-        this.b = bArr;
+    public rmb(et4 et4Var) {
+        this.a = et4Var;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((rmb) obj).a);
+    @Override // oe0
+    public final int getType() {
+        return 1718776947;
     }
 }

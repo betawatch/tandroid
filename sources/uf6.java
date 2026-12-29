@@ -1,273 +1,157 @@
 // default package
 
-import android.graphics.Typeface;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Comparator;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.Layout;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uf6 implements Comparator {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class uf6 extends ViewGroup {
+    public int H;
+    public boolean I;
+    public final /* synthetic */ vf6 J;
+    public final long a;
+    public boolean b;
+    public long c;
+    public final ImageReceiver d;
+    public final TextView e;
+    public final wr3 f;
+    public final Paint h;
+    public final sn n;
+    public final sn r;
+    public final RectF s;
+    private final Path w;
+    public int x;
+    public int y;
 
-    public /* synthetic */ uf6(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uf6(vf6 vf6Var, Context context, long j) {
+        super(context);
+        this.J = vf6Var;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
+        Paint paint = new Paint(1);
+        this.h = paint;
+        i63 i63Var = i63.h;
+        this.n = new sn(this, 0L, 320L, i63Var);
+        this.r = new sn(this, 0L, 320L, i63Var);
+        this.s = new RectF();
+        this.w = new Path();
+        this.a = j;
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTextColor(-1);
+        textView.setIncludeFontPadding(false);
+        addView(textView);
+        wr3 wr3Var = new wr3(textView);
+        this.f = wr3Var;
+        wr3Var.c(-9717249, -1, true);
+        imageReceiver.o0(nm.M(11.0f));
+        paint.setColor(-13946053);
+        setWillNotDraw(false);
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        int compare;
-        int i;
-        int i2;
-        switch (this.a) {
-            case 0:
-                break;
-            case 1:
-                break;
-            case 2:
-                break;
-            case 3:
-                long j = b6f.h(((Integer) obj).intValue()).c0;
-                long j2 = b6f.h(((Integer) obj2).intValue()).c0;
-                if (j <= j2) {
-                    if (j < j2) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = false;
+        float f = this.n.f(false, this.y);
+        float f2 = this.r.f(false, this.H);
+        RectF rectF = this.s;
+        float f3 = 0.0f;
+        rectF.set(0.0f, 0.0f, f, f2);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, nm.M(14.0f), nm.M(14.0f), Path.Direction.CW);
+        canvas.drawPath(this.w, this.h);
+        if (Build.VERSION.SDK_INT >= 29) {
+            vf6 vf6Var = this.J;
+            if (vf6Var.b != null && canvas.isHardwareAccelerated()) {
+                View view = this;
+                float f4 = 0.0f;
+                while (true) {
+                    if (view == vf6Var.d) {
+                        z = true;
                         break;
                     }
-                } else {
-                    break;
-                }
-                break;
-            case 4:
-                uo5 uo5Var = (uo5) obj;
-                uo5 uo5Var2 = (uo5) obj2;
-                int compare2 = Integer.compare(uo5Var.b, uo5Var2.b);
-                if (compare2 == 0) {
-                    break;
-                }
-                break;
-            case 5:
-                xa7 xa7Var = (xa7) obj;
-                xa7 xa7Var2 = (xa7) obj2;
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                int j1 = xa7Var.j1();
-                int j12 = xa7Var2.j1();
-                long j3 = xa7Var.k.grouped_id;
-                long j4 = xa7Var2.k.grouped_id;
-                if (j1 >= 0 || j12 >= 0) {
-                    if (j3 == 0 || j3 != j4) {
+                    f3 += view.getX();
+                    f4 += view.getY();
+                    Object parent = view.getParent();
+                    if (!(parent instanceof View)) {
                         break;
                     } else {
-                        compare = Integer.compare(j12, j1);
+                        view = (View) parent;
                     }
-                } else if (j3 == 0 || j3 != j4) {
-                    break;
-                } else {
-                    compare = Integer.compare(j1, j12);
                 }
-                break;
-            case 6:
-                int i3 = ((TLRPC.MessageEntity) obj).offset;
-                int i4 = ((TLRPC.MessageEntity) obj2).offset;
-                if (i3 <= i4) {
-                    if (i3 < i4) {
-                        break;
-                    }
-                } else {
-                    break;
+                if (z) {
+                    canvas.save();
+                    canvas.clipPath(this.w);
+                    canvas.translate(-f3, -f4);
+                    float f5 = vf6Var.c;
+                    canvas.scale(f5, f5);
+                    canvas.drawRenderNode(vf6Var.b);
+                    canvas.restore();
                 }
-                break;
-            case 7:
-                double d = ((tsc) obj).rating;
-                double d2 = ((tsc) obj2).rating;
-                if (d <= d2) {
-                    if (d < d2) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            case 8:
-                double d3 = ((tsc) obj).rating;
-                double d4 = ((tsc) obj2).rating;
-                if (d3 <= d4) {
-                    if (d3 < d4) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            case 9:
-                double d5 = ((tsc) obj).rating;
-                double d6 = ((tsc) obj2).rating;
-                if (d5 <= d6) {
-                    if (d5 < d6) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            case 10:
-                int i5 = ((TLRPC.MessageEntity) obj).offset;
-                int i6 = ((TLRPC.MessageEntity) obj2).offset;
-                if (i5 <= i6) {
-                    if (i5 < i6) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            case 11:
-                break;
-            case 12:
-                break;
-            case 13:
-                int i7 = ((TLRPC.MessageEntity) obj).offset;
-                int i8 = ((TLRPC.MessageEntity) obj2).offset;
-                if (i7 <= i8) {
-                    if (i7 < i8) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            case 14:
-                break;
-            case 15:
-                break;
-            case 16:
-                break;
-            case 17:
-                zsc zscVar = (zsc) obj;
-                zsc zscVar2 = (zsc) obj2;
-                int Z1 = gj7.Z1(zscVar);
-                int Z12 = gj7.Z1(zscVar2);
-                if (Z1 == Z12) {
-                    if (Z1 != 0) {
-                        if (Z1 != 1) {
-                            if (Z1 == 2) {
-                                long W1 = gj7.W1(zscVar);
-                                long W12 = gj7.W1(zscVar2);
-                                if (W1 != W12) {
-                                    Typeface typeface = nm.a;
-                                    if (W1 != W12) {
-                                        if (W1 <= W12) {
-                                            break;
-                                        } else {
-                                            break;
-                                        }
-                                    }
-                                } else {
-                                    break;
-                                }
-                            }
-                        } else {
-                            break;
-                        }
-                    } else {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            case 18:
-                break;
-            case 19:
-                xa7 xa7Var3 = (xa7) obj;
-                xa7 xa7Var4 = (xa7) obj2;
-                if (xa7Var3.k.date != xa7Var4.k.date || xa7Var3.j1() < 0 || xa7Var4.j1() < 0) {
-                    i = xa7Var4.k.date;
-                    i2 = xa7Var3.k.date;
-                } else {
-                    i = xa7Var4.j1();
-                    i2 = xa7Var3.j1();
-                }
-                break;
-            case 20:
-                break;
-            case 21:
-                cmc cmcVar = (cmc) obj;
-                cmc cmcVar2 = (cmc) obj2;
-                int i9 = cmcVar.count;
-                int i10 = cmcVar2.count;
-                if (i9 != i10) {
-                    break;
-                } else {
-                    break;
-                }
-            case 22:
-                cmc cmcVar3 = (cmc) obj;
-                cmc cmcVar4 = (cmc) obj2;
-                int i11 = cmcVar3.count;
-                int i12 = cmcVar4.count;
-                if (i11 != i12) {
-                    break;
-                } else {
-                    break;
-                }
-            case 23:
-                int i13 = ((ni7) obj).f;
-                int i14 = ((ni7) obj2).f;
-                if (i13 <= i14) {
-                    if (i13 < i14) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            case 24:
-                ezc ezcVar = (ezc) obj;
-                ezc ezcVar2 = (ezc) obj2;
-                break;
-            case 25:
-                break;
-            case 26:
-                break;
-            case 27:
-                int i15 = ((ni7) obj).f;
-                int i16 = ((ni7) obj2).f;
-                if (i15 <= i16) {
-                    if (i15 < i16) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            case 28:
-                int i17 = ((ni7) obj).f;
-                int i18 = ((ni7) obj2).f;
-                if (i17 <= i18) {
-                    if (i17 < i18) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            default:
-                int i19 = ((to3) obj).b;
-                int i20 = ((to3) obj2).b;
-                if (i19 >= i20) {
-                    if (i19 > i20) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
+            }
         }
-        return -1;
+        canvas.save();
+        canvas.clipPath(this.w);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+        this.d.g(canvas);
     }
 
-    public /* synthetic */ uf6(uv7 uv7Var, byte b) {
-        this.a = b;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.H();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.J();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView = this.e;
+        Layout layout = textView.getLayout();
+        int M = nm.M(19.0f);
+        int i5 = 0;
+        if (layout != null && layout.getLineCount() > 0) {
+            i5 = layout.getLineBaseline(0);
+        }
+        int i6 = M - i5;
+        textView.layout(nm.M(32.0f), i6, textView.getMeasuredWidth() + nm.M(32.0f), textView.getMeasuredHeight() + i6);
+        this.d.g0(nm.M(4.0f), nm.M(3.0f), nm.M(22.0f), nm.M(22.0f));
+        setPivotX(0.0f);
+        setPivotY(i4 - i2);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size - nm.M(44.0f)), TLObject.FLAG_31);
+        TextView textView = this.e;
+        textView.measure(makeMeasureSpec, 0);
+        this.y = nm.M(44.0f) + textView.getMeasuredWidth();
+        int e = zt6.e(8.0f, textView.getMeasuredHeight(), nm.M(28.0f));
+        this.H = e;
+        setMeasuredDimension(size, e);
+        if (!this.I) {
+            this.I = true;
+            this.n.f(true, this.y);
+            this.r.f(true, this.H);
+        }
+        invalidate();
     }
 }

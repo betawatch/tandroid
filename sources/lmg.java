@@ -1,7 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class lmg {
-    public static final sc4[] a = {new sc4("app_client", 4), new sc4("carrier_auth", 1), new sc4("wear3_oem_companion", 1), new sc4("wear_consent", 2), new sc4("wear_consent_recordoptin", 1), new sc4("wear_consent_supervised", 1), new sc4("wear_fast_pair_account_key_sync", 1), new sc4("wear_get_related_configs", 1), new sc4("wear_get_node_id", 1), new sc4("wear_retry_connection", 1), new sc4("wear_set_cloud_sync_setting_by_node", 1), new sc4("wear_update_config", 1), new sc4("wear_update_connection_retry_strategy", 1), new sc4("wearable_services", 1)};
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        lmg.class.getClassLoader();
+    }
 }

@@ -1,15 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class vx7 {
-    public final long a;
-    public final long b;
-    public final boolean c;
+import android.app.Notification;
+import android.app.Person;
 
-    public vx7(long j, long j2, boolean z) {
-        this.a = j;
-        this.b = j2;
-        this.c = z;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class vx7 {
+    public static Notification.MessagingStyle a(Person person) {
+        return new Notification.MessagingStyle(person);
+    }
+
+    public static Notification.MessagingStyle b(Notification.MessagingStyle messagingStyle, boolean z) {
+        return messagingStyle.setGroupConversation(z);
     }
 }

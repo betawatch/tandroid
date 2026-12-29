@@ -5,9 +5,9 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class f3 extends lja {
+public class f3 extends gla {
     public final Map b;
     public final /* synthetic */ z2 c;
 
@@ -19,7 +19,7 @@ public class f3 extends lja {
         this.b = map;
     }
 
-    @Override // lja, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // gla, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final void clear() {
         Iterator it = iterator();
         while (true) {
@@ -62,7 +62,7 @@ public class f3 extends lja {
         return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 1);
     }
 
-    @Override // lja, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // gla, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
         int i;
         Collection collection = (Collection) this.b.remove(obj);

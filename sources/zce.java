@@ -1,148 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class zce extends d01 implements uv7 {
-    public final uk R1;
-    public final mi2 S1;
-    public final FrameLayout T1;
-    public Runnable U1;
-    public int V1;
-    public o4f W1;
+public final class zce extends TLMethod {
+    public int album_id;
+    public g8c peer;
 
-    public zce(Context context, wie wieVar, uk ukVar, Runnable runnable) {
-        super(context, (e) null, false, false, wieVar);
-        this.t1 = 0.2f;
-        this.U1 = runnable;
-        D();
-        kf9 kf9Var = this.m1;
-        int i = this.v0;
-        kf9Var.setPadding(i, 0, i, 0);
-        this.m1.setOnItemClickListener(new i79(this, (byte) 22));
-        qe3 qe3Var = new qe3();
-        qe3Var.m = false;
-        qe3Var.C = false;
-        qe3Var.o(h63.h);
-        qe3Var.n(350L);
-        this.m1.setItemAnimator(qe3Var);
-        p0(aje.u0(aje.b5, wieVar));
-        this.R1 = ukVar;
-        mi2 mi2Var = new mi2(context, wieVar, (byte) 7);
-        this.S1 = mi2Var;
-        ((TextView) mi2Var.c).setText(ki6.a0(null, null, 2131743492, uk.j(ukVar.b - o5b.v(this.a, true).p().b, vk.b).d()));
-        ((TextView) mi2Var.d).setVisibility(8);
-        this.n1.setTitle(F0());
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.T1 = frameLayout;
-        v61 v61Var = new v61(this.K0, getContext(), true);
-        v61Var.setRoundRadius(24);
-        frameLayout.addView(v61Var, nqh.t(-1, 48, 17, 20, 24, 20, 20));
-        v61Var.i(ki6.M0(2131751964, null), false, true);
-        v61Var.setOnClickListener(new dja(this, (byte) 24));
-        o4f o4fVar = this.W1;
-        if (o4fVar != null) {
-            o4fVar.O(false);
-        }
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
-    @Override // dz0
-    public final void C() {
-        super.C();
-        yv7.f(this.a).n(this, yv7.B3);
-        yv7.f(this.a).n(this, yv7.E3);
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "stories.deleteAlbum";
     }
 
-    @Override // d01
-    public final jf9 C0(kf9 kf9Var) {
-        o4f o4fVar = new o4f(this.m1, getContext(), this.a, 0, true, new o7b(this, (byte) 6), this.K0);
-        this.W1 = o4fVar;
-        return o4fVar;
-    }
-
-    @Override // d01
-    public final CharSequence F0() {
-        mi2 mi2Var = this.S1;
-        if (mi2Var == null) {
-            return null;
-        }
-        return ((TextView) mi2Var.c).getText();
-    }
-
-    @Override // uv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        Runnable runnable;
-        if (i == yv7.B3 || i == yv7.E3) {
-            o4f o4fVar = this.W1;
-            if (o4fVar != null) {
-                o4fVar.O(true);
-            }
-            uk p = o5b.v(this.a, true).p();
-            TextView textView = (TextView) this.S1.c;
-            uk ukVar = this.R1;
-            textView.setText(ki6.a0(null, null, 2131743492, uk.j(ukVar.b - p.b, vk.b).d()));
-            a01 a01Var = this.n1;
-            if (a01Var != null) {
-                a01Var.setTitle(F0());
-            }
-            if (p.b < ukVar.b || (runnable = this.U1) == null) {
-                return;
-            }
-            runnable.run();
-            this.U1 = null;
-            dismiss();
-        }
-    }
-
-    @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
-    public final void dismiss() {
-        super.dismiss();
-        mi2 mi2Var = this.S1;
-        if (mi2Var != null) {
-            ((hpf) mi2Var.b).setPaused(true);
-        }
-    }
-
-    @Override // dz0
-    public final void m0() {
-        super.m0();
-        try {
-            int u0 = aje.u0(aje.b5, this.K0);
-            if (u0 != this.V1) {
-                this.V1 = u0;
-                p0(u0);
-            }
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // dz0, android.app.Dialog
-    public final void show() {
-        rs1 rs1Var;
-        if (o5b.v(this.a, true).p().b >= this.R1.b) {
-            Runnable runnable = this.U1;
-            if (runnable != null) {
-                runnable.run();
-                this.U1 = null;
-                return;
-            }
-            return;
-        }
-        e R = LaunchActivity.R();
-        if (R instanceof yv1) {
-            yv1 yv1Var = (yv1) R;
-            if (yv1Var.g8() && (rs1Var = yv1Var.e0) != null) {
-                rs1Var.W();
-            }
-        }
-        super.show();
-        yv7.f(this.a).b(this, yv7.B3);
-        yv7.f(this.a).b(this, yv7.E3);
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-1925949744);
+        this.peer.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(this.album_id);
     }
 }

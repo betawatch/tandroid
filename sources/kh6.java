@@ -1,7 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public interface kh6 {
-    void c();
+    void E(nh6 nh6Var, long j, long j2);
+
+    void R(nh6 nh6Var, long j, long j2, int i);
+
+    void i(nh6 nh6Var, long j, long j2, boolean z);
+
+    lh6 o0(nh6 nh6Var, long j, long j2, IOException iOException, int i);
 }

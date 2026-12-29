@@ -1,49 +1,37 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class uc7 extends od2 {
-    public int Ke;
-    public int Le;
-    public int Me;
-    public final /* synthetic */ vc7 Ne;
+public final class uc7 implements qg9 {
+    public final /* synthetic */ wc7 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uc7(vc7 vc7Var, Context context, int i, wie wieVar) {
-        super(context, i, true, null, wieVar);
-        this.Ne = vc7Var;
-        this.Ke = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.Le = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.Me = -1;
+    public uc7(wc7 wc7Var) {
+        this.a = wc7Var;
     }
 
-    @Override // android.view.View
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override // od2
-    public final oxa k3() {
-        return oxa.d(1, this, this.Ne.I);
-    }
-
-    @Override // od2, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (!this.Hb.x0 || i2 == 0 || this.Ke == Integer.MAX_VALUE || i4 == 0 || this.Le == Integer.MAX_VALUE) {
+    @Override // qg9
+    public final void f(int i, View view) {
+        wc7 wc7Var = this.a;
+        if (wc7Var.a != 1 || wc7Var.r.f.size() <= 1) {
             return;
         }
-        if (this.Me == (getMessageObject() == null ? 0 : getMessageObject().j1())) {
-            if (!this.Ne.D0) {
-                setTranslationY(-(i2 - this.Ke));
-                animate().translationY(0.0f).setDuration(320L).setInterpolator(h63.h).start();
-            }
-            this.Ke = getTop();
-            this.Le = getBottom();
-            this.Me = getMessageObject() != null ? getMessageObject().j1() : 0;
+        int j1 = ((dc7) wc7Var.r.f.get(i)).j1();
+        boolean z = wc7Var.r.g.get(j1, false);
+        boolean z2 = !z;
+        if (wc7Var.r.g.size() == 1 && z) {
+            return;
         }
+        fc7 fc7Var = wc7Var.r;
+        if (z) {
+            fc7Var.g.delete(j1);
+        } else {
+            fc7Var.g.put(j1, z2);
+        }
+        if (view instanceof pd2) {
+            ((pd2) view).D3(z2, z2, true);
+        }
+        wc7Var.l(true);
     }
 }

@@ -5,9 +5,9 @@ import java.io.File;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c30 implements d8f {
+public final /* synthetic */ class c30 implements ubf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ j40 b;
 
@@ -16,47 +16,47 @@ public final /* synthetic */ class c30 implements d8f {
         this.b = j40Var;
     }
 
-    @Override // d8f
+    @Override // ubf
     public final void a(Object obj) {
         TLRPC.Document I0;
         byte b = this.a;
         j40 j40Var = this.b;
         switch (b) {
             case 0:
-                xa7 xa7Var = (xa7) obj;
-                if (xa7Var != null && j40Var.o2 != null && (I0 = xa7Var.I0()) != null) {
+                dc7 dc7Var = (dc7) obj;
+                if (dc7Var != null && j40Var.o2 != null && (I0 = dc7Var.I0()) != null) {
                     if (I0.id == 0) {
                         ze zeVar = new ze(3, null, j40Var.getContext());
                         zeVar.r(180L);
-                        File file = new File(xa7Var.k.attachPath);
+                        File file = new File(dc7Var.k.attachPath);
                         if (file.exists()) {
-                            og4.I(j40Var.a).i0(new sh7(j40Var, zeVar, I0, (byte) 6), file.getAbsolutePath());
+                            pg4.I(j40Var.a).i0(new xi7(j40Var, zeVar, I0, (byte) 6), file.getAbsolutePath());
                             break;
                         }
                     } else {
-                        bmd bmdVar = new bmd();
-                        i3c i3cVar = new i3c((byte) 0);
-                        bmdVar.id = i3cVar;
-                        i3cVar.id = I0.id;
-                        i3cVar.access_hash = I0.access_hash;
-                        i3cVar.file_reference = I0.file_reference;
-                        bj7 bj7Var = j40Var.o2;
-                        if (bj7Var != null) {
-                            bj7Var.c.add(0, bj7Var.d(I0));
-                            bj7Var.e();
+                        wod wodVar = new wod();
+                        z5c z5cVar = new z5c((byte) 0);
+                        wodVar.id = z5cVar;
+                        z5cVar.id = I0.id;
+                        z5cVar.access_hash = I0.access_hash;
+                        z5cVar.file_reference = I0.file_reference;
+                        hk7 hk7Var = j40Var.o2;
+                        if (hk7Var != null) {
+                            hk7Var.c.add(0, hk7Var.d(I0));
+                            hk7Var.e();
                         }
                         j40Var.p2.clear();
                         j40Var.p2.addAll(j40Var.o2.c);
                         j40Var.s1.f();
-                        ConnectionsManager.getInstance(j40Var.a).sendRequest(bmdVar, null);
+                        ConnectionsManager.getInstance(j40Var.a).sendRequest(wodVar, null);
                         break;
                     }
                 }
                 break;
             default:
                 FrameLayout frameLayout = (FrameLayout) j40Var.b;
-                wie wieVar = j40Var.K0;
-                new u41(frameLayout, wieVar).o(t41.J, wieVar).j();
+                ule uleVar = j40Var.K0;
+                new v41(frameLayout, uleVar).o(u41.J, uleVar).j();
                 break;
         }
     }

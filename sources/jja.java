@@ -1,197 +1,87 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.RandomAccess;
-import java.util.Set;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class jja extends AbstractCollection implements Set {
-    public final Set a;
-    public final cs8 b;
+public final /* synthetic */ class jja implements d05 {
+    public static final jja a;
+    private static final oia descriptor;
 
-    public jja(Set set, cs8 cs8Var) {
-        this.a = set;
-        this.b = cs8Var;
+    static {
+        jja jjaVar = new jja();
+        a = jjaVar;
+        yq8 yq8Var = new yq8("com.google.firebase.sessions.settings.SessionConfigs", jjaVar, 5);
+        yq8Var.j("sessionsEnabled", false);
+        yq8Var.j("sessionSamplingRate", false);
+        yq8Var.j("sessionTimeoutSeconds", false);
+        yq8Var.j("cacheDurationSeconds", false);
+        yq8Var.j("cacheUpdatedTimeSeconds", false);
+        descriptor = yq8Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        evh.f(this.b.apply(obj));
-        return this.a.add(obj);
+    @Override // d05
+    public final e46[] a() {
+        e46 a2 = vwg.a(ho0.a);
+        e46 a3 = vwg.a(lt3.a);
+        ky5 ky5Var = ky5.a;
+        return new e46[]{a2, a3, vwg.a(ky5Var), vwg.a(ky5Var), vwg.a(rp6.a)};
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean addAll(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            evh.f(this.b.apply(it.next()));
-        }
-        return this.a.addAll(collection);
+    @Override // e46
+    public final void b(d50 d50Var, Object obj) {
+        lja ljaVar = (lja) obj;
+        ljaVar.getClass();
+        oia oiaVar = descriptor;
+        d50 a2 = d50Var.a(oiaVar);
+        a2.h(oiaVar, 0, ho0.a, ljaVar.a);
+        a2.h(oiaVar, 1, lt3.a, ljaVar.b);
+        ky5 ky5Var = ky5.a;
+        a2.h(oiaVar, 2, ky5Var, ljaVar.c);
+        a2.h(oiaVar, 3, ky5Var, ljaVar.d);
+        a2.h(oiaVar, 4, rp6.a, ljaVar.e);
+        a2.l(oiaVar);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        Set set = this.a;
-        boolean z = set instanceof RandomAccess;
-        cs8 cs8Var = this.b;
-        if (!z || !(set instanceof List)) {
-            Iterator it = set.iterator();
-            cs8Var.getClass();
-            while (it.hasNext()) {
-                if (cs8Var.apply(it.next())) {
-                    it.remove();
-                }
-            }
-            return;
-        }
-        List list = (List) set;
-        cs8Var.getClass();
+    @Override // e46
+    public final Object c(cmi cmiVar) {
+        oia oiaVar = descriptor;
+        cmi a2 = cmiVar.a(oiaVar);
         int i = 0;
-        for (int i2 = 0; i2 < list.size(); i2++) {
-            Object obj = list.get(i2);
-            if (!cs8Var.apply(obj)) {
-                if (i2 > i) {
-                    try {
-                        list.set(i, obj);
-                    } catch (IllegalArgumentException unused) {
-                        pph.d(list, cs8Var, i, i2);
-                        return;
-                    } catch (UnsupportedOperationException unused2) {
-                        pph.d(list, cs8Var, i, i2);
-                        return;
-                    }
-                }
-                i++;
-            }
-        }
-        list.subList(i, list.size()).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        boolean z;
-        Set set = this.a;
-        set.getClass();
-        try {
-            z = set.contains(obj);
-        } catch (ClassCastException | NullPointerException unused) {
-            z = false;
-        }
-        if (z) {
-            return this.b.apply(obj);
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            if (!contains(it.next())) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        return jxh.a(this, obj);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return jxh.c(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        return !pph.a(this.a, this.b);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        cs8 cs8Var = this.b;
-        cs8Var.getClass();
-        return new o16(it, cs8Var);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        return contains(obj) && this.a.remove(obj);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean removeAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean retainAll(Collection collection) {
-        Iterator it = this.a.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (this.b.apply(next) && !collection.contains(next)) {
-                it.remove();
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        Iterator it = this.a.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            if (this.b.apply(it.next())) {
-                i++;
-            }
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final Object[] toArray() {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            o16 o16Var = (o16) it;
-            if (!o16Var.hasNext()) {
-                return arrayList.toArray();
-            }
-            arrayList.add(o16Var.next());
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final Object[] toArray(Object[] objArr) {
-        Iterator it = iterator();
-        ArrayList arrayList = new ArrayList();
-        while (true) {
-            o16 o16Var = (o16) it;
-            if (o16Var.hasNext()) {
-                arrayList.add(o16Var.next());
+        Boolean bool = null;
+        Double d = null;
+        Integer num = null;
+        Integer num2 = null;
+        Long l = null;
+        boolean z = true;
+        while (z) {
+            int c = a2.c(oiaVar);
+            if (c == -1) {
+                z = false;
+            } else if (c == 0) {
+                bool = (Boolean) a2.j(oiaVar, 0, ho0.a, bool);
+                i |= 1;
+            } else if (c == 1) {
+                d = (Double) a2.j(oiaVar, 1, lt3.a, d);
+                i |= 2;
+            } else if (c == 2) {
+                num = (Integer) a2.j(oiaVar, 2, ky5.a, num);
+                i |= 4;
+            } else if (c == 3) {
+                num2 = (Integer) a2.j(oiaVar, 3, ky5.a, num2);
+                i |= 8;
             } else {
-                return arrayList.toArray(objArr);
+                if (c != 4) {
+                    throw new v36(c);
+                }
+                l = (Long) a2.j(oiaVar, 4, rp6.a, l);
+                i |= 16;
             }
         }
+        a2.o(oiaVar);
+        return new lja(i, bool, d, num, num2, l);
+    }
+
+    @Override // e46
+    public final oia d() {
+        return descriptor;
     }
 }

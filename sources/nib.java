@@ -1,284 +1,47 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.text.TextUtils;
+import android.graphics.Insets;
+import android.graphics.Rect;
+import android.os.Build;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nib implements CameraView.CameraViewDelegate, re, y9f, igb, c08, j1g, lhb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xjb b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class nib implements View.OnApplyWindowInsetsListener {
+    public final /* synthetic */ oib a;
 
-    public /* synthetic */ nib(xjb xjbVar, byte b) {
-        this.a = b;
-        this.b = xjbVar;
+    public nib(oib oibVar) {
+        this.a = oibVar;
     }
 
-    @Override // y9f
-    public final void a(lk4 lk4Var) {
-        kgb kgbVar;
-        wu6 wu6Var;
-        if (lk4Var == null || (kgbVar = this.b.O1) == null || (wu6Var = kgbVar.a1) == null) {
-            return;
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public final WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        WindowInsets windowInsets2;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        oib oibVar = this.a;
+        c3b c3bVar = oibVar.b;
+        Rect rect = oibVar.h;
+        int i5 = Build.VERSION.SDK_INT;
+        if (i5 >= 30) {
+            Insets insets = windowInsets.getInsets(647);
+            i = insets.left;
+            i2 = insets.top;
+            i3 = insets.right;
+            i4 = insets.bottom;
+            rect.set(i, i2, i3, i4);
+        } else {
+            rect.set(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
         }
-        lk4Var.c(new mk4(wu6Var));
-    }
-
-    @Override // j1g
-    public final void b(float f) {
-        xjb xjbVar = this.b;
-        cjb cjbVar = xjbVar.F0;
-        if (cjbVar != null) {
-            xjbVar.X1 = f;
-            cjbVar.setZoom(f);
+        c3bVar.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        c3bVar.requestLayout();
+        if (i5 < 30) {
+            return windowInsets.consumeSystemWindowInsets();
         }
-        xjbVar.j0(true);
-    }
-
-    @Override // lhb
-    public final void c(final aib aibVar, final boolean z, final boolean z2, boolean z3, final boolean z4, final p5c p5cVar, final int i, oeb oebVar, final ghb ghbVar) {
-        int i2 = 0;
-        switch (this.a) {
-            case 11:
-                ArrayList arrayList = aibVar.b;
-                xjb xjbVar = this.b;
-                if (xjbVar.O1 != null) {
-                    xjbVar.b1.x(5, true);
-                    xjbVar.O1.E0 = aibVar;
-                    int i3 = xjbVar.c;
-                    int i4 = fb1.b;
-                    SerializedData serializedData = new SerializedData(true);
-                    fb1.c(serializedData, aibVar);
-                    SerializedData serializedData2 = new SerializedData(serializedData.length());
-                    serializedData.cleanup();
-                    fb1.c(serializedData2, aibVar);
-                    gj7.w1(i3).d4.edit().putString("story_privacy2", Utilities.f(serializedData2.toByteArray())).apply();
-                    serializedData2.cleanup();
-                    kgb kgbVar = xjbVar.O1;
-                    kgbVar.G0 = z3;
-                    kgbVar.H0 = z2;
-                    kgbVar.F0.clear();
-                    xjbVar.O1.F0.addAll(arrayList);
-                    kgb kgbVar2 = xjbVar.O1;
-                    kgbVar2.l = true;
-                    kgbVar2.v0 = p5cVar;
-                    ArrayList arrayList2 = xjbVar.L1;
-                    if (arrayList2 != null) {
-                        int size = arrayList2.size();
-                        while (i2 < size) {
-                            Object obj = arrayList2.get(i2);
-                            i2++;
-                            kgb kgbVar3 = (kgb) obj;
-                            kgbVar3.E0 = aibVar;
-                            ArrayList arrayList3 = kgbVar3.F0;
-                            kgbVar3.G0 = z3;
-                            kgbVar3.H0 = z2;
-                            arrayList3.clear();
-                            arrayList3.addAll(arrayList);
-                            kgbVar3.l = true;
-                            kgbVar3.v0 = p5cVar;
-                        }
-                    }
-                    xjbVar.g(new oeb(xjbVar, oebVar, (byte) 18));
-                    break;
-                }
-                break;
-            default:
-                String[] strArr = z4 ? new String[0] : new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
-                final xjb xjbVar2 = this.b;
-                nuh.b(strArr, strArr, new d8f() { // from class: mib
-                    @Override // d8f
-                    public final void a(Object obj2) {
-                        boolean z5;
-                        final boolean z6;
-                        final xjb xjbVar3 = xjb.this;
-                        int i5 = xjbVar3.c;
-                        boolean booleanValue = ((Boolean) obj2).booleanValue();
-                        final ghb ghbVar2 = ghbVar;
-                        if (!booleanValue) {
-                            ghbVar2.run();
-                            return;
-                        }
-                        cjb cjbVar = xjbVar3.F0;
-                        if (cjbVar == null || cjbVar.isFrontface()) {
-                            z5 = true;
-                            z6 = true;
-                        } else {
-                            z6 = false;
-                            z5 = true;
-                        }
-                        final yae yaeVar = new yae();
-                        yaeVar.privacy_rules = new ArrayList<>();
-                        yaeVar.noforwards = z2 ^ z5;
-                        p5c p5cVar2 = p5cVar;
-                        yaeVar.peer = p5cVar2 == null ? new y5c() : p5cVar2;
-                        final long e = (p5cVar2 == null || (p5cVar2 instanceof y5c)) ? b6f.h(i5).e() : fj3.m(p5cVar2);
-                        yaeVar.privacy_rules.addAll(aibVar.b);
-                        yaeVar.random_id = Utilities.b.nextLong();
-                        final boolean z7 = z4;
-                        yaeVar.rtmp_stream = z7;
-                        yaeVar.messages_enabled = Boolean.valueOf(z);
-                        yaeVar.send_paid_messages_stars = Long.valueOf(i);
-                        ConnectionsManager.getInstance(i5).sendRequest(yaeVar, new RequestDelegate() { // from class: pib
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                nm.h3(new r4b(xjb.this, tLObject, yaeVar, z7, e, z6, tL_error, ghbVar2));
-                            }
-                        });
-                    }
-                });
-                break;
-        }
-    }
-
-    @Override // igb
-    public final Bitmap g(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b.O1.L.getAbsolutePath(), options);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
-    public final void onCameraInit() {
-        xjb xjbVar = this.b;
-        String B = xjbVar.B();
-        if (TextUtils.equals(B, xjbVar.E())) {
-            B = null;
-        }
-        xjbVar.e0(xjbVar.j0 == 0 ? B : null);
-        k1g k1gVar = xjbVar.Z0;
-        if (k1gVar != null) {
-            xjbVar.X1 = 0.0f;
-            k1gVar.b(false, 0.0f);
-        }
-        xjbVar.m0(true);
-    }
-
-    @Override // c08
-    public final g0g q1(View view, g0g g0gVar) {
-        dx5 J0 = nm.J0(g0gVar, false);
-        int i = J0.a;
-        xjb xjbVar = this.b;
-        xjbVar.c0 = i;
-        xjbVar.d0 = J0.b;
-        xjbVar.e0 = J0.c;
-        xjbVar.f0 = J0.d;
-        xjbVar.n.requestLayout();
-        return g0g.b;
-    }
-
-    @Override // re
-    public final void u(ze zeVar, int i) {
-        byte b = this.a;
-        kgb kgbVar = null;
-        xjb xjbVar = this.b;
-        switch (b) {
-            case 1:
-                xjbVar.getClass();
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    xjbVar.b.startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    tg4.g(e, true);
-                    return;
-                }
-            case 2:
-            case 4:
-            case 7:
-            case 8:
-            default:
-                kgb kgbVar2 = xjbVar.O1;
-                if (kgbVar2 == null || kgbVar2.g || ((kgbVar2.n && !kgbVar2.u) || !kgbVar2.c)) {
-                    kgbVar = kgbVar2;
-                } else {
-                    gj7.w1(xjbVar.c).S1().w.b(xjbVar.O1);
-                    xjbVar.O1 = null;
-                }
-                if (kgbVar != null && (kgbVar.o || kgbVar.g || (kgbVar.n && !kgbVar.u))) {
-                    xjbVar.p(true);
-                    break;
-                } else {
-                    xjbVar.J(0, true);
-                    break;
-                }
-            case 3:
-                xjbVar.getClass();
-                try {
-                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    xjbVar.b.startActivity(intent2);
-                    break;
-                } catch (Exception e2) {
-                    tg4.g(e2, true);
-                    return;
-                }
-            case 5:
-                try {
-                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    xjbVar.b.startActivity(intent3);
-                    break;
-                } catch (Exception e3) {
-                    tg4.g(e3, true);
-                    return;
-                }
-            case 6:
-                xjbVar.getClass();
-                try {
-                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    xjbVar.b.startActivity(intent4);
-                    break;
-                } catch (Exception e4) {
-                    tg4.g(e4, true);
-                    return;
-                }
-            case 9:
-                int i2 = xjbVar.c;
-                kgb kgbVar3 = xjbVar.O1;
-                if (kgbVar3 != null) {
-                    kgbVar3.D0 = gj7.w1(i2).s5();
-                    xjbVar.Z1 = !xjbVar.O1.c;
-                    xjbVar.g(null);
-                    xjbVar.j();
-                    xjbVar.k();
-                    xjbVar.x();
-                    kgb kgbVar4 = xjbVar.O1;
-                    kgbVar4.i(true);
-                    kgbVar4.C0 = xjbVar.g1.getText();
-                    xjbVar.O1 = null;
-                    xjbVar.W(kgbVar4, true);
-                    pu3 pu3Var = gj7.w1(i2).S1().w;
-                    if (kgbVar4.c) {
-                        pu3Var.d(kgbVar4);
-                    } else {
-                        ArrayList arrayList = pu3Var.b;
-                        if (!kgbVar4.u) {
-                            pu3Var.e(kgbVar4);
-                            kgbVar4.b = Utilities.b.nextLong();
-                            ou3 ou3Var = new ou3(kgbVar4);
-                            arrayList.remove(kgbVar4);
-                            arrayList.add(0, kgbVar4);
-                            pu3Var.a(ou3Var);
-                        }
-                    }
-                    xjbVar.J(0, true);
-                    break;
-                }
-                break;
-        }
+        windowInsets2 = WindowInsets.CONSUMED;
+        return windowInsets2;
     }
 }

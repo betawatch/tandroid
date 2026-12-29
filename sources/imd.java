@@ -1,30 +1,38 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class imd extends TLMethod {
-    public String email;
-    public xyb purpose;
-
-    @Override // org.telegram.tgnet.TLMethod
-    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (j4d) TLObject.TLdeserialize("account.sentEmailCode", -2128640689 != i ? null : new j4d(), inputSerializedData, i, z);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class imd {
+    public static ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            whc whcVar = (whc) obj;
+            TLRPC.MessageMedia messageMedia = whcVar instanceof xhc ? ((xhc) whcVar).media : null;
+            if (messageMedia != null) {
+                arrayList2.add(messageMedia);
+            }
+        }
+        return arrayList2;
     }
 
-    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "account.sendVerifyEmailCode";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1730136133);
-        this.purpose.serializeToStream(outputSerializedData);
-        outputSerializedData.writeString(this.email);
+    public static ArrayList b(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            xhc xhcVar = new xhc();
+            xhcVar.media = (TLRPC.MessageMedia) obj;
+            arrayList2.add(xhcVar);
+        }
+        return arrayList2;
     }
 }

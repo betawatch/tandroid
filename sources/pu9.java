@@ -1,158 +1,191 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.SweepGradient;
-import android.os.Build;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class pu9 {
-    public static float i;
-    public static float j;
-    public final Paint a = new Paint(1);
-    public final Paint b;
-    public final SweepGradient[] c;
-    public int d;
-    public final Matrix e;
-    private final Path f;
-    public final RectF g;
-    public final RectF h;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class pu9 extends tt9 {
+    public final wu9 c0;
+    public final wu9 d0;
+    public final wu9[] e0;
+    public final boolean f0;
 
-    public pu9() {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new SweepGradient[4];
-        this.d = -1;
-        this.e = new Matrix();
-        this.f = new Path();
-        this.g = new RectF();
-        this.h = new RectF();
-        paint.setStyle(Paint.Style.STROKE);
+    public pu9(xu9 xu9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2, Layout.Alignment alignment) {
+        super(xu9Var, rect, i);
+        this.f0 = alignment == Layout.Alignment.ALIGN_CENTER;
+        wu9 wu9Var = new wu9(xu9Var, spannableStringBuilder, this.c, alignment);
+        this.c0 = wu9Var;
+        wu9 wu9Var2 = !TextUtils.isEmpty(spannableStringBuilder2) ? new wu9(xu9Var, spannableStringBuilder2, this.c, alignment) : null;
+        this.d0 = wu9Var2;
+        this.e0 = wu9Var2 == null ? new wu9[]{wu9Var} : new wu9[]{wu9Var, wu9Var2};
     }
 
-    public final void a(float f, float f2, int i2, Canvas canvas, RectF rectF) {
-        float f3;
-        float f4;
-        float f5 = 0.004f;
-        if (f2 <= 0.004f || u79.a(f, f2, i2, canvas, rectF)) {
-            return;
+    @Override // tt9
+    public final int J() {
+        Rect rect = this.b;
+        int j0 = j0() + this.c0.b.getHeight() + rect.top;
+        wu9 wu9Var = this.d0;
+        return j0 + (wu9Var != null ? wu9Var.b.getHeight() : 0) + rect.bottom;
+    }
+
+    @Override // tt9
+    public final int K() {
+        wu9 wu9Var = this.d0;
+        if (wu9Var == null) {
+            wu9Var = this.c0;
         }
-        int i3 = this.d;
-        float[][] fArr = dfg.a;
-        int i4 = 4;
-        SweepGradient[] sweepGradientArr = this.c;
-        int i5 = 1;
-        if (i3 != 1) {
-            this.d = 1;
-            int i6 = 0;
-            while (i6 < i4) {
-                float[] fArr2 = fArr[i6];
-                int[] iArr = new int[73];
-                float f6 = f5;
-                float[] fArr3 = new float[73];
-                int i7 = i4;
-                int i8 = 0;
-                for (int i9 = 73; i8 < i9; i9 = 73) {
-                    int i10 = i5;
-                    double radians = Math.toRadians(i8 * 5);
-                    int[] iArr2 = iArr;
-                    SweepGradient[] sweepGradientArr2 = sweepGradientArr;
-                    float pow = (float) Math.pow(Math.abs(Math.cos(radians)), fArr2[6]);
-                    float f7 = (((float) Math.sin(radians)) < 0.0f ? fArr2[11] : fArr2[12]) / 100.0f;
-                    iArr2[i8] = ((int) ((Math.max(0.0f, Math.min(1.0f, (((fArr2[5] / 100.0f) - f7) * pow) + f7)) * 255.0f) + 0.5f)) << 24;
-                    fArr3[i8] = i8 / 72.0f;
-                    i8++;
-                    i5 = i10;
-                    iArr = iArr2;
-                    sweepGradientArr = sweepGradientArr2;
-                }
-                SweepGradient[] sweepGradientArr3 = sweepGradientArr;
-                sweepGradientArr3[i6] = new SweepGradient(0.0f, 0.0f, iArr, fArr3);
-                i6++;
-                f5 = f6;
-                i4 = i7;
-                sweepGradientArr = sweepGradientArr3;
+        Rect rect = this.b;
+        return wu9Var.q() + rect.left + rect.right;
+    }
+
+    @Override // tt9
+    public final int L() {
+        Rect rect = this.b;
+        int i = rect.left;
+        int r = this.c0.r();
+        wu9 wu9Var = this.d0;
+        return Math.max(r, wu9Var != null ? wu9Var.r() : 0) + i + rect.right;
+    }
+
+    @Override // tt9
+    public final ike[] M() {
+        return this.e0;
+    }
+
+    @Override // tt9
+    public final void U() {
+        this.c0.k(this.b0);
+        wu9 wu9Var = this.d0;
+        if (wu9Var != null) {
+            wu9Var.k(this.b0);
+        }
+    }
+
+    @Override // tt9
+    public final void W() {
+        this.c0.h(this.b0);
+        wu9 wu9Var = this.d0;
+        if (wu9Var != null) {
+            wu9Var.h(this.b0);
+        }
+    }
+
+    @Override // tt9
+    public final void X(Canvas canvas) {
+        canvas.save();
+        wu9 wu9Var = this.c0;
+        canvas.translate(k0(wu9Var), 0.0f);
+        wu9Var.d(canvas, wu9Var.W);
+        canvas.restore();
+        wu9 wu9Var2 = this.d0;
+        if (wu9Var2 != null) {
+            canvas.save();
+            canvas.translate(k0(wu9Var2), j0() + wu9Var.b.getHeight());
+            wu9Var2.d(canvas, wu9Var2.W);
+            canvas.restore();
+        }
+    }
+
+    @Override // tt9
+    public final boolean Z(MotionEvent motionEvent) {
+        int i;
+        wu9 wu9Var = this.c0;
+        int height = wu9Var.b.getHeight();
+        float y = motionEvent.getY();
+        int i2 = 0;
+        if (y < 0.0f || y >= height) {
+            wu9Var = this.d0;
+            if (wu9Var == null || y < j0() + height) {
+                return false;
             }
+            int k0 = k0(wu9Var);
+            i2 = j0() + height;
+            i = k0;
+        } else {
+            i = k0(wu9Var);
         }
-        float f8 = f5;
-        int i11 = i4;
-        SweepGradient[] sweepGradientArr4 = sweepGradientArr;
-        int i12 = i5;
-        float[] fArr4 = fArr[i2];
-        float f9 = i;
-        float f10 = j;
-        float O = nm.O(fArr4[8]);
-        RectF rectF2 = this.g;
-        rectF2.set(rectF);
-        rectF2.inset(O, O);
-        float max = Math.max(0.0f, f - O);
-        Matrix matrix = this.e;
-        matrix.setRotate(f9);
-        matrix.postScale(rectF2.width() / Math.max(1.0f, rectF2.height()), 1.0f);
-        matrix.postTranslate(rectF2.centerX(), rectF2.centerY());
-        float O2 = nm.O(fArr4[i11]);
-        RectF rectF3 = this.h;
-        if (O2 > 0.05f) {
-            sweepGradientArr4[i2].setLocalMatrix(matrix);
-            SweepGradient sweepGradient = sweepGradientArr4[i2];
-            Paint paint = this.b;
-            paint.setShader(sweepGradient);
-            paint.setColor(-1);
-            paint.setAlpha((int) (f2 * 255.0f));
-            paint.setStrokeWidth(O2);
-            rectF3.set(rectF2);
-            float f11 = (-O2) / 2.0f;
-            rectF3.inset(f11, f11);
-            float f12 = (O2 / 2.0f) + max;
-            canvas.drawRoundRect(rectF3, f12, f12, paint);
-            paint.setShader(null);
+        motionEvent.offsetLocation(-i, -i2);
+        boolean t = wu9Var.t(motionEvent);
+        motionEvent.offsetLocation(i, i2);
+        return t;
+    }
+
+    @Override // tt9, kq7
+    public final Layout a() {
+        return this.c0.b;
+    }
+
+    @Override // tt9
+    public final void a0(int i, int i2, int i3) {
+        wu9 wu9Var = this.c0;
+        wu9Var.c = (k0(wu9Var) + i) - wu9Var.f;
+        wu9Var.d = i2;
+        wu9Var.e = i3;
+        wu9 wu9Var2 = this.d0;
+        if (wu9Var2 != null) {
+            wu9Var2.c = (k0(wu9Var2) + i) - wu9Var2.f;
+            wu9Var2.d = j0() + wu9Var.b.getHeight() + i2;
+            wu9Var2.e = i3;
         }
-        double radians2 = Math.toRadians(f9);
-        float f13 = (float) (-Math.sin(radians2));
-        float cos = (float) Math.cos(radians2);
-        float O3 = nm.O(fArr4[0]);
-        float O4 = nm.O(fArr4[2]);
-        float min = Math.min(1.0f, (fArr4[i12] / 100.0f) * (f10 + 1.0f));
-        float min2 = Math.min(1.0f, (1.0f - f10) * (fArr4[3] / 100.0f));
-        int i13 = Build.VERSION.SDK_INT >= 29 ? i12 : 0;
-        float min3 = Math.min(max, Math.min(rectF2.width(), rectF2.height()) / 2.0f);
-        int i14 = 0;
-        for (int i15 = 2; i14 < i15; i15 = 2) {
-            if (i14 == 0) {
-                f3 = O3;
-                f4 = min;
-            } else {
-                f3 = -O4;
-                f4 = min2;
+    }
+
+    public final int j0() {
+        if (this.d0 != null) {
+            return nm.M(2.0f);
+        }
+        return 0;
+    }
+
+    public final int k0(wu9 wu9Var) {
+        int M;
+        int r;
+        Rect rect = this.b;
+        boolean z = this.f0;
+        xu9 xu9Var = this.a;
+        if (z) {
+            M = (((xu9Var.C + xu9Var.T) - xu9Var.S) - wu9Var.r()) / 2;
+            r = rect.left;
+        } else {
+            if (!xu9Var.H()) {
+                return 0;
             }
-            if (f4 > f8 && Math.abs(f3) >= 0.1f) {
-                rectF3.set(rectF2);
-                rectF3.offset(f13 * f3, f3 * cos);
-                this.f.rewind();
-                this.f.addRoundRect(rectF3, min3, min3, Path.Direction.CW);
-                canvas.save();
-                vz.f(canvas, this.f);
-                Paint paint2 = this.a;
-                if (i13 != 0) {
-                    int round = Math.round(Math.min(1.0f, f4) * 255.0f);
-                    paint2.setColor((round << 16) | (-16777216) | (round << 8) | round);
-                    paint2.setAlpha((int) (f2 * 255.0f));
-                    vz.w(i12, paint2);
-                } else {
-                    paint2.setColor(-1);
-                    paint2.setAlpha((int) (f4 * 255.0f * f2));
-                }
-                canvas.drawRoundRect(rectF2, min3, min3, paint2);
-                if (i13 != 0) {
-                    vz.w(0, paint2);
-                }
-                canvas.restore();
-            }
-            i14++;
+            M = (((xu9Var.C + xu9Var.T) - nm.M(14.0f)) - rect.right) - rect.left;
+            r = wu9Var.r();
         }
+        return M - r;
+    }
+
+    @Override // tt9
+    public final void l(SpannableStringBuilder spannableStringBuilder) {
+        tt9.m(spannableStringBuilder, null, this.e0);
+    }
+
+    @Override // tt9
+    public final boolean v(CharacterStyle characterStyle, int i, lt9 lt9Var) {
+        boolean o = this.c0.o(characterStyle, lt9Var);
+        Rect rect = this.b;
+        if (o) {
+            lt9Var.e = (k0(r0) + rect.left) - r0.f;
+            lt9Var.f = i + rect.top;
+            return true;
+        }
+        wu9 wu9Var = this.d0;
+        if (wu9Var == null || !wu9Var.o(characterStyle, lt9Var)) {
+            return false;
+        }
+        lt9Var.e = (k0(wu9Var) + rect.left) - wu9Var.f;
+        lt9Var.f = j0() + r0.b.getHeight() + i + rect.top;
+        return true;
+    }
+
+    @Override // tt9
+    public final boolean w() {
+        return this.f0;
     }
 }

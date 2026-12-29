@@ -1,7 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public interface y55 {
-    void q(int i);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class y55 {
+    public boolean a;
+    public final /* synthetic */ d65 b;
+
+    public y55(d65 d65Var) {
+        this.b = d65Var;
+    }
 }

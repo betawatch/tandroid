@@ -1,69 +1,23 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.os.Build;
-import android.security.identity.IdentityCredential;
-import android.security.keystore.KeyGenParameterSpec;
-import android.util.Log;
-import java.io.IOException;
-import java.security.InvalidAlgorithmParameterException;
-import java.security.InvalidKeyException;
-import java.security.KeyStore;
-import java.security.KeyStoreException;
-import java.security.NoSuchAlgorithmException;
-import java.security.NoSuchProviderException;
-import java.security.Signature;
-import java.security.UnrecoverableKeyException;
-import java.security.cert.CertificateException;
-import javax.crypto.Cipher;
-import javax.crypto.KeyGenerator;
-import javax.crypto.Mac;
-import javax.crypto.NoSuchPaddingException;
-import javax.crypto.SecretKey;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
 /* loaded from: classes.dex */
 public abstract class tfh {
-    public static fl0 a() {
-        try {
-            KeyStore keyStore = KeyStore.getInstance("AndroidKeyStore");
-            keyStore.load(null);
-            KeyGenParameterSpec.Builder b = e63.b("androidxBiometric", 3);
-            e63.d(b);
-            e63.e(b);
-            KeyGenerator keyGenerator = KeyGenerator.getInstance("AES", "AndroidKeyStore");
-            e63.c(keyGenerator, e63.a(b));
-            keyGenerator.generateKey();
-            SecretKey secretKey = (SecretKey) keyStore.getKey("androidxBiometric", null);
-            Cipher cipher = Cipher.getInstance("AES/CBC/PKCS7Padding");
-            cipher.init(1, secretKey);
-            return new fl0(cipher);
-        } catch (IOException | InvalidAlgorithmParameterException | InvalidKeyException | KeyStoreException | NoSuchAlgorithmException | NoSuchProviderException | UnrecoverableKeyException | CertificateException | NoSuchPaddingException e) {
-            Log.w("CryptoObjectUtils", "Failed to create fake crypto object.", e);
+    public static ddh a(int i) {
+        if (i == 0) {
+            return ddh.b;
+        }
+        if (i == 1) {
+            return ddh.c;
+        }
+        if (i == 2) {
+            return ddh.d;
+        }
+        if (i == 3) {
+            return ddh.e;
+        }
+        if (i != 4) {
             return null;
         }
-    }
-
-    public static BiometricPrompt.CryptoObject b(fl0 fl0Var) {
-        IdentityCredential identityCredential;
-        if (fl0Var == null) {
-            return null;
-        }
-        Cipher cipher = fl0Var.b;
-        if (cipher != null) {
-            return f63.b(cipher);
-        }
-        Signature signature = fl0Var.a;
-        if (signature != null) {
-            return f63.a(signature);
-        }
-        Mac mac = fl0Var.c;
-        if (mac != null) {
-            return f63.c(mac);
-        }
-        if (Build.VERSION.SDK_INT < 30 || (identityCredential = fl0Var.d) == null) {
-            return null;
-        }
-        return g63.a(identityCredential);
+        return ddh.f;
     }
 }

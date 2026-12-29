@@ -1,184 +1,454 @@
 // default package
 
-import java.nio.ByteOrder;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import android.view.animation.Interpolator;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ae6 implements oe0 {
-    public final oh9 a;
-    public final int b;
+public final class ae6 implements Iterable {
+    public final wd6 a;
+    public final mc4 c;
+    public final zd6 d;
+    public boolean f;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList e = new ArrayList();
 
-    public ae6(int i, oh9 oh9Var) {
-        this.b = i;
-        this.a = oh9Var;
+    public ae6(wd6 wd6Var, Interpolator interpolator, long j) {
+        this.a = wd6Var;
+        this.d = new zd6(this, wd6Var);
+        if (interpolator == null || j <= 0) {
+            this.c = null;
+        } else {
+            this.c = new mc4(0, new cf3((Object) this, (byte) 16), interpolator, j);
+        }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static ae6 b(int i, z68 z68Var) {
-        oe0 wkbVar;
-        String str;
-        int i2 = 4;
-        ebh.b(4, "initialCapacity");
-        Object[] objArr = new Object[4];
-        int i3 = z68Var.c;
-        int i4 = -2;
+    public final void c(float f) {
+        zd6 zd6Var = this.d;
+        boolean z = zd6Var.a.y(f) || (zd6Var.c.a(f) || (zd6Var.g.a(f) || (zd6Var.f.a(f) || (zd6Var.e.a(f) || (zd6Var.d.a(f) || zd6Var.b.a(f))))));
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            xd6 xd6Var = (xd6) obj;
+            boolean z2 = xd6Var.f.a(f) || (xd6Var.e.a(f) || (xd6Var.d.a(f) || xd6Var.c.a(f)));
+            Object obj2 = xd6Var.a;
+            if (obj2 instanceof gcf) {
+                z2 = ((gcf) obj2).a(f) || z2;
+            }
+            z = z2 || z;
+        }
+        if (z) {
+            this.a.K0();
+            if (f == 1.0f) {
+                l(true);
+            }
+        }
+    }
+
+    public final xd6 g(int i) {
+        return (xd6) this.b.get(i);
+    }
+
+    public final void h(boolean z) {
+        ArrayList arrayList;
+        ArrayList arrayList2 = this.e;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
         int i5 = 0;
-        while (z68Var.a() > 8) {
-            int o = z68Var.o();
-            int o2 = z68Var.b + z68Var.o();
-            z68Var.M(o2);
-            if (o != 1414744396) {
-                te0 te0Var = null;
-                switch (o) {
-                    case 1718776947:
-                        if (i4 == 2) {
-                            z68Var.O(i2);
-                            int o3 = z68Var.o();
-                            int o4 = z68Var.o();
-                            z68Var.O(i2);
-                            int o5 = z68Var.o();
-                            switch (o5) {
-                                case 808802372:
-                                case 877677894:
-                                case 1145656883:
-                                case 1145656920:
-                                case 1482049860:
-                                case 1684633208:
-                                case 2021026148:
-                                    str = "video/mp4v-es";
-                                    break;
-                                case 826496577:
-                                case 828601953:
-                                case 875967048:
-                                    str = "video/avc";
-                                    break;
-                                case 842289229:
-                                    str = "video/mp42";
-                                    break;
-                                case 859066445:
-                                    str = "video/mp43";
-                                    break;
-                                case 1196444237:
-                                case 1735420525:
-                                    str = "video/mjpeg";
-                                    break;
-                                default:
-                                    str = null;
-                                    break;
-                            }
-                            if (str != null) {
-                                ct4 ct4Var = new ct4();
-                                ct4Var.z = o3;
-                                ct4Var.A = o4;
-                                ct4Var.s = sm7.n(str);
-                                wkbVar = new wkb(new dt4(ct4Var));
-                                break;
-                            } else {
-                                vs8.q(o5, "Ignoring track with unsupported compression ", "StreamFormatChunk");
-                                wkbVar = te0Var;
-                                break;
-                            }
-                        } else {
-                            if (i4 == 1) {
-                                int t = z68Var.t();
-                                String str2 = t != 1 ? t != 85 ? t != 255 ? t != 8192 ? t != 8193 ? null : "audio/vnd.dts" : "audio/ac3" : "audio/mp4a-latm" : "audio/mpeg" : "audio/raw";
-                                if (str2 != null) {
-                                    int t2 = z68Var.t();
-                                    int o6 = z68Var.o();
-                                    z68Var.O(6);
-                                    int t3 = z68Var.t();
-                                    String str3 = t7f.a;
-                                    int H = t7f.H(t3, ByteOrder.LITTLE_ENDIAN);
-                                    int t4 = z68Var.a() > 0 ? z68Var.t() : 0;
-                                    ct4 ct4Var2 = new ct4();
-                                    ct4Var2.s = sm7.n(str2);
-                                    ct4Var2.M = t2;
-                                    ct4Var2.O = o6;
-                                    if (str2.equals("audio/raw") && H != 0) {
-                                        ct4Var2.P = H;
-                                    }
-                                    if (str2.equals("audio/mp4a-latm") && t4 > 0) {
-                                        byte[] bArr = new byte[t4];
-                                        z68Var.k(0, t4, bArr);
-                                        ct4Var2.v = dv5.u(bArr);
-                                    }
-                                    wkbVar = new wkb(new dt4(ct4Var2));
-                                    break;
-                                } else {
-                                    vs8.q(t, "Ignoring track with unsupported format tag ", "StreamFormatChunk");
-                                }
-                            } else {
-                                cdg.g("StreamFormatChunk", "Ignoring strf box for unsupported track type: ".concat(t7f.M(i4)));
-                            }
-                            wkbVar = te0Var;
-                        }
-                    case 1751742049:
-                        int o7 = z68Var.o();
-                        z68Var.O(8);
-                        int o8 = z68Var.o();
-                        int o9 = z68Var.o();
-                        z68Var.O(i2);
-                        z68Var.o();
-                        z68Var.O(12);
-                        wkbVar = new se0(o7, o8, o9);
-                        break;
-                    case 1752331379:
-                        int o10 = z68Var.o();
-                        z68Var.O(12);
-                        z68Var.o();
-                        int o11 = z68Var.o();
-                        int o12 = z68Var.o();
-                        z68Var.O(i2);
-                        int o13 = z68Var.o();
-                        int o14 = z68Var.o();
-                        z68Var.O(i2);
-                        te0Var = new te0(o10, o11, o12, o13, o14, z68Var.o());
-                        wkbVar = te0Var;
-                        break;
-                    case 1852994675:
-                        wkbVar = new ykb(z68Var.y(z68Var.a(), StandardCharsets.UTF_8));
-                        break;
-                    default:
-                        wkbVar = te0Var;
-                        break;
+        while (i5 < size) {
+            Object obj = arrayList2.get(i5);
+            i5++;
+            xd6 xd6Var = (xd6) obj;
+            Object obj2 = xd6Var.a;
+            fcf fcfVar = xd6Var.f;
+            gcf gcfVar = xd6Var.e;
+            if (obj2 instanceof yd6) {
+                yd6 yd6Var = (yd6) obj2;
+                boolean z2 = xd6Var.b == 0;
+                arrayList2.size();
+                int b = yd6Var.b(z2);
+                int width = yd6Var.getWidth();
+                int height = yd6Var.getHeight();
+                int i6 = b + width + i;
+                int i7 = i2 + b + height;
+                if (!z || xd6Var.c() <= 0.0f) {
+                    arrayList = arrayList2;
+                    gcfVar.d(i, i2, i6, i7);
+                    fcfVar.d(b);
+                } else {
+                    float f = i;
+                    float f2 = i2;
+                    float f3 = i6;
+                    arrayList = arrayList2;
+                    float f4 = i7;
+                    if (gcfVar.b(f, f2, f3, f4)) {
+                        k();
+                        gcfVar.e(f, f2, f3, f4);
+                    }
+                    float f5 = b;
+                    if (fcfVar.b(f5)) {
+                        k();
+                        fcfVar.c = f5;
+                    }
                 }
+                i3 = Math.max(i3, width);
+                i4 = Math.max(i4, height);
+                i2 = i7;
+                i = i6;
             } else {
-                wkbVar = b(z68Var.o(), z68Var);
+                arrayList = arrayList2;
             }
-            if (wkbVar != null) {
-                if (wkbVar.getType() == 1752331379) {
-                    i4 = ((te0) wkbVar).a();
-                }
-                int i6 = i5 + 1;
-                int b = xu5.b(objArr.length, i6);
-                if (b > objArr.length) {
-                    objArr = Arrays.copyOf(objArr, b);
-                }
-                objArr[i5] = wkbVar;
-                i5 = i6;
-            }
-            z68Var.N(o2);
-            z68Var.M(i3);
-            i2 = 4;
+            arrayList2 = arrayList;
         }
-        return new ae6(i, dv5.o(i5, objArr));
-    }
-
-    public final oe0 a(Class cls) {
-        xr4 listIterator = this.a.listIterator(0);
-        while (listIterator.hasNext()) {
-            oe0 oe0Var = (oe0) listIterator.next();
-            if (oe0Var.getClass() == cls) {
-                return oe0Var;
+        ArrayList arrayList3 = this.b;
+        if (z) {
+            int size2 = arrayList3.size();
+            int i8 = 0;
+            while (i8 < size2) {
+                Object obj3 = arrayList3.get(i8);
+                i8++;
+                Object obj4 = ((xd6) obj3).a;
             }
         }
-        return null;
+        int size3 = arrayList3.size();
+        int i9 = 0;
+        while (i9 < size3) {
+            Object obj5 = arrayList3.get(i9);
+            i9++;
+            Object obj6 = ((xd6) obj5).a;
+        }
+        zd6 zd6Var = this.d;
+        if (!z) {
+            zd6Var.f.d(i);
+            zd6Var.g.d(i2);
+            zd6Var.d.d(i3);
+            zd6Var.e.d(i4);
+            zd6Var.a.b();
+            return;
+        }
+        fcf fcfVar2 = zd6Var.f;
+        wd6 wd6Var = zd6Var.a;
+        fcf fcfVar3 = zd6Var.e;
+        fcf fcfVar4 = zd6Var.d;
+        fcf fcfVar5 = zd6Var.g;
+        float f6 = i;
+        if (fcfVar2.b(f6)) {
+            k();
+            zd6Var.f.c = f6;
+        }
+        float f7 = i2;
+        if (fcfVar5.b(f7)) {
+            k();
+            fcfVar5.c = f7;
+        }
+        float f8 = i3;
+        if (fcfVar4.b(f8)) {
+            k();
+            fcfVar4.c = f8;
+        }
+        float f9 = i4;
+        if (fcfVar3.b(f9)) {
+            k();
+            fcfVar3.c = f9;
+        }
+        if (wd6Var.s()) {
+            k();
+            wd6Var.B();
+        }
     }
 
-    @Override // oe0
-    public final int getType() {
-        return this.b;
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return this.b.iterator();
+    }
+
+    public final void k() {
+        if (this.f) {
+            return;
+        }
+        this.f = true;
+        mc4 mc4Var = this.c;
+        if (mc4Var == null) {
+            l(false);
+            return;
+        }
+        mc4Var.b();
+        l(false);
+        mc4Var.c(0.0f);
+    }
+
+    public final void l(boolean z) {
+        ArrayList arrayList = this.b;
+        boolean z2 = false;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            xd6 xd6Var = (xd6) arrayList.get(size);
+            xd6Var.a(z);
+            if (xd6Var.c() == 0.0f && xd6Var.h) {
+                arrayList.remove(size);
+                Object obj = xd6Var.a;
+                if (obj instanceof hi3) {
+                    ((hi3) obj).a();
+                }
+                z2 = true;
+            }
+        }
+        if (z2) {
+            arrayList.trimToSize();
+        }
+        zd6 zd6Var = this.d;
+        zd6Var.b.c(z);
+        zd6Var.d.c(z);
+        zd6Var.e.c(z);
+        zd6Var.f.c(z);
+        zd6Var.g.c(z);
+        zd6Var.c.c(z);
+        zd6Var.a.o(z);
+    }
+
+    public final void m(List list, boolean z) {
+        boolean isEmpty;
+        boolean z2;
+        boolean z3;
+        int i;
+        boolean z4;
+        mc4 mc4Var = this.c;
+        zd6 zd6Var = this.d;
+        ArrayList arrayList = this.e;
+        ArrayList arrayList2 = this.b;
+        if (!z) {
+            if (mc4Var != null) {
+                mc4Var.b();
+                l(false);
+                mc4Var.c(0.0f);
+            } else {
+                l(false);
+            }
+            for (int size = arrayList2.size() - 1; size >= 0; size--) {
+                Object obj = ((xd6) arrayList2.get(size)).a;
+                if (obj instanceof hi3) {
+                    ((hi3) obj).a();
+                }
+            }
+            arrayList2.clear();
+            arrayList.clear();
+            int size2 = list != null ? list.size() : 0;
+            if (size2 > 0) {
+                arrayList2.ensureCapacity(size2);
+                arrayList.ensureCapacity(size2);
+                Iterator it = list.iterator();
+                while (it.hasNext()) {
+                    xd6 xd6Var = new xd6(arrayList.size(), it.next(), true);
+                    arrayList2.add(xd6Var);
+                    arrayList.add(xd6Var);
+                }
+                arrayList2.trimToSize();
+                arrayList.trimToSize();
+            }
+            zd6Var.a(size2, false);
+            h(false);
+            this.a.K0();
+            return;
+        }
+        if (list != null && !list.isEmpty()) {
+            if (arrayList.size() == list.size()) {
+                for (int i2 = 0; i2 < list.size(); i2++) {
+                    if (((xd6) arrayList.get(i2)).equals(list.get(i2))) {
+                    }
+                }
+                isEmpty = true;
+            }
+            isEmpty = false;
+            break;
+        }
+        isEmpty = arrayList.isEmpty();
+        if (isEmpty) {
+            return;
+        }
+        k();
+        if (list == null || list.isEmpty()) {
+            if (!this.f) {
+                int size3 = arrayList2.size();
+                int i3 = 0;
+                while (true) {
+                    if (i3 >= size3) {
+                        break;
+                    }
+                    Object obj2 = arrayList2.get(i3);
+                    i3++;
+                    if (((xd6) obj2).d.b(0.0f)) {
+                        k();
+                        break;
+                    }
+                }
+            }
+            if (this.f) {
+                int size4 = arrayList2.size();
+                int i4 = 0;
+                while (i4 < size4) {
+                    Object obj3 = arrayList2.get(i4);
+                    i4++;
+                    xd6 xd6Var2 = (xd6) obj3;
+                    if (xd6Var2.d.b(0.0f)) {
+                        k();
+                        xd6Var2.d.c = 0.0f;
+                        xd6Var2.h = true;
+                        int binarySearch = Collections.binarySearch(arrayList, xd6Var2);
+                        if (binarySearch >= 0) {
+                            arrayList.remove(binarySearch);
+                        }
+                        zd6Var.a(arrayList.size(), true);
+                    }
+                }
+            }
+            z2 = true;
+            z3 = false;
+        } else {
+            boolean z5 = false;
+            int i5 = 0;
+            boolean z6 = false;
+            for (int i6 = 0; i6 < arrayList2.size(); i6++) {
+                xd6 xd6Var3 = (xd6) arrayList2.get(i6);
+                Object obj4 = xd6Var3.a;
+                fcf fcfVar = xd6Var3.d;
+                fcf fcfVar2 = xd6Var3.c;
+                int indexOf = list.indexOf(obj4);
+                if (indexOf != -1) {
+                    i5++;
+                    float f = indexOf;
+                    if (fcfVar2.b(f)) {
+                        k();
+                        fcfVar2.c = f;
+                    }
+                    if (xd6Var3.b != indexOf) {
+                        xd6Var3.b = indexOf;
+                        z5 = z5 || !xd6Var3.h;
+                        z6 = true;
+                    }
+                    if (fcfVar.b(1.0f)) {
+                        k();
+                        fcfVar.c = 1.0f;
+                        xd6Var3.h = false;
+                        arrayList.add(xd6Var3);
+                        zd6Var.a(arrayList.size(), true);
+                        z5 = true;
+                    }
+                } else if (fcfVar.b(0.0f)) {
+                    k();
+                    fcfVar.c = 0.0f;
+                    xd6Var3.h = true;
+                    if (z5) {
+                        z4 = arrayList.remove(xd6Var3);
+                    } else {
+                        int binarySearch2 = Collections.binarySearch(arrayList, xd6Var3);
+                        if (binarySearch2 >= 0) {
+                            arrayList.remove(binarySearch2);
+                            z4 = true;
+                        } else {
+                            z4 = false;
+                        }
+                    }
+                    if (!z4) {
+                        s98.d();
+                        return;
+                    }
+                    zd6Var.a(arrayList.size(), true);
+                } else {
+                    continue;
+                }
+            }
+            if (z5) {
+                Collections.sort(arrayList);
+            }
+            if (i5 < list.size()) {
+                arrayList2.ensureCapacity((list.size() - i5) + arrayList2.size());
+                int i7 = 0;
+                for (Object obj5 : list) {
+                    if (obj5 == null) {
+                        int size5 = arrayList2.size();
+                        i = 0;
+                        int i8 = 0;
+                        while (i8 < size5) {
+                            Object obj6 = arrayList2.get(i8);
+                            i8++;
+                            if (((xd6) obj6).a == null) {
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                        i = -1;
+                    } else {
+                        int size6 = arrayList2.size();
+                        i = 0;
+                        int i9 = 0;
+                        while (i9 < size6) {
+                            Object obj7 = arrayList2.get(i9);
+                            i9++;
+                            if (obj5.equals(((xd6) obj7).a)) {
+                                break;
+                            } else {
+                                i++;
+                            }
+                        }
+                        i = -1;
+                    }
+                    if (i == -1) {
+                        if (i7 != arrayList2.size()) {
+                            z6 = true;
+                        }
+                        k();
+                        xd6 xd6Var4 = new xd6(i7, obj5, false);
+                        xd6Var4.d.c = 1.0f;
+                        xd6Var4.h = false;
+                        arrayList2.add(xd6Var4);
+                        int binarySearch3 = Collections.binarySearch(arrayList, xd6Var4);
+                        if (binarySearch3 >= 0) {
+                            ej6.j("Element already exists in list");
+                            return;
+                        } else {
+                            arrayList.add((-binarySearch3) - 1, xd6Var4);
+                            zd6Var.a(arrayList.size(), true);
+                        }
+                    }
+                    i7++;
+                }
+            }
+            z3 = z6;
+            z2 = true;
+        }
+        if (z3) {
+            Collections.sort(arrayList2);
+        }
+        h(z2);
+        if (this.f) {
+            this.f = false;
+            if (mc4Var != null) {
+                mc4Var.a(1.0f);
+                return;
+            }
+            return;
+        }
+        if (mc4Var == null) {
+            int size7 = arrayList2.size();
+            int i10 = 0;
+            while (i10 < size7) {
+                Object obj8 = arrayList2.get(i10);
+                i10++;
+                xd6 xd6Var5 = (xd6) obj8;
+                fcf fcfVar3 = xd6Var5.d;
+                fcfVar3.b = fcfVar3.a;
+                fcf fcfVar4 = xd6Var5.c;
+                fcfVar4.b = fcfVar4.a;
+            }
+        }
     }
 }

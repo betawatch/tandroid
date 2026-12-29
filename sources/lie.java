@@ -1,45 +1,92 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lie implements d8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ String c;
+import j$.util.Objects;
+import java.util.ArrayDeque;
+import java.util.LinkedHashMap;
 
-    public /* synthetic */ lie(boolean z, String str, byte b) {
-        this.a = b;
-        this.b = z;
-        this.c = str;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class lie extends ws2 {
+    public fs6 d;
+    public zq7 e;
+    public kw4 f;
+    public final g55 h;
+
+    public lie(g55 g55Var, mef mefVar) {
+        super(mefVar);
+        this.h = g55Var;
     }
 
-    @Override // d8f
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        boolean z = this.b;
-        qsf qsfVar = (qsf) obj;
-        switch (b) {
-            case 0:
-                if (qsfVar != null && z && aje.vm.add(str)) {
-                    zie zieVar = aje.I;
-                    yie i = zieVar != null ? zieVar.i(false) : null;
-                    if (i != null && str.equals(i.o)) {
-                        aje.t1(true);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (qsfVar != null && z && aje.vm.add(str)) {
-                    zie zieVar2 = aje.I;
-                    vie vieVar = zieVar2 != null ? zieVar2.m0 : null;
-                    if (vieVar != null && str.equals(vieVar.c)) {
-                        aje.t1(true);
-                        break;
-                    }
-                }
-                break;
+    @Override // k55
+    public final void C() {
+        this.d.getClass();
+        mef mefVar = (mef) this.a;
+        fs6 fs6Var = this.d;
+        Objects.requireNonNull(fs6Var);
+        mefVar.f(new sg3(fs6Var, (byte) 2), true);
+    }
+
+    @Override // ws2, k55
+    public final void I(n55 n55Var) {
+        ((mef) this.a).f(new wf1(this, n55Var, (byte) 5), true);
+    }
+
+    @Override // ws2
+    public final synchronized void e() {
+        fs6 fs6Var = this.d;
+        fs6Var.getClass();
+        fs6Var.F0();
+        super.e();
+    }
+
+    @Override // ws2
+    public final int g() {
+        int size;
+        fs6 fs6Var = this.d;
+        fs6Var.getClass();
+        synchronized (fs6Var) {
+            size = ((ArrayDeque) fs6Var.f).size();
         }
+        return size;
+    }
+
+    @Override // ws2
+    public final void j(final int i, final long j) {
+        final kw4 kw4Var = this.f;
+        kw4Var.getClass();
+        this.e.getClass();
+        ((mef) this.a).f(new lef() { // from class: kie
+            @Override // lef
+            public final void run() {
+                lie lieVar = lie.this;
+                int i2 = i;
+                kw4 kw4Var2 = kw4Var;
+                long j2 = j;
+                et4 et4Var = kw4Var2.a;
+                n55 n55Var = new n55(i2, -1, et4Var.A, et4Var.B);
+                fs6 fs6Var = lieVar.d;
+                fs6Var.getClass();
+                fs6Var.w(n55Var, j2);
+                int i3 = kw4Var2.a.A;
+                LinkedHashMap linkedHashMap = nb3.a;
+                synchronized (nb3.class) {
+                }
+            }
+        }, true);
+    }
+
+    @Override // ws2
+    public final void n(kw4 kw4Var, boolean z) {
+        this.f = kw4Var;
+    }
+
+    @Override // ws2
+    public final void p(zq7 zq7Var) {
+        this.e = zq7Var;
+    }
+
+    @Override // ws2
+    public final void q(nf3 nf3Var) {
+        this.d = new fs6(this.h, nf3Var, (mef) this.a);
     }
 }

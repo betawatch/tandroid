@@ -1,48 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pz9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wz9 b;
-    public final /* synthetic */ Runnable c;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-    public /* synthetic */ pz9(wz9 wz9Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = wz9Var;
-        this.c = runnable;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class pz9 {
+    public static final HashMap a = new HashMap();
+    public static final HashSet b = new HashSet();
+    public static final HashMap c = new HashMap();
+
+    public static int a(long j) {
+        long[] jArr = (long[]) a.get(Long.valueOf(j));
+        if (jArr != null) {
+            return (int) jArr[0];
+        }
+        return 0;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        wz9 wz9Var = this.b;
-        switch (b) {
-            case 0:
-                if (!wz9Var.h) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                if (!wz9Var.h) {
-                    wz9Var.h = true;
-                    wz9Var.e.C();
-                    wz9Var.b.removeCallbacks(wz9Var.n);
-                    ea4 ea4Var = wz9Var.f;
-                    if (ea4Var != null) {
-                        ea4Var.h1();
-                        wz9Var.f = null;
-                    }
-                    wz9Var.g = null;
-                    wz9Var.a.quitSafely();
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
+    public static void b(long j, File file, Runnable runnable) {
+        if (a.containsKey(Long.valueOf(j))) {
+            return;
         }
+        HashMap hashMap = c;
+        ArrayList arrayList = (ArrayList) hashMap.get(Long.valueOf(j));
+        if (arrayList == null) {
+            Long valueOf = Long.valueOf(j);
+            ArrayList arrayList2 = new ArrayList();
+            hashMap.put(valueOf, arrayList2);
+            arrayList = arrayList2;
+        }
+        if (!arrayList.contains(runnable)) {
+            arrayList.add(runnable);
+        }
+        if (file == null || !b.add(Long.valueOf(j))) {
+            return;
+        }
+        Utilities.e.b(new xy9(file, j, (byte) 1));
     }
 }

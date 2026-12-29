@@ -1,46 +1,48 @@
 // default package
 
 import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class u3c extends q3c {
-    public h4c call;
+public abstract class u3c extends TLObject {
+    public String about;
+    public int active_date;
+    public float amplitude;
+    public boolean can_self_unmute;
+    public int date;
     public int flags;
-    public int scale;
-    public long time_ms;
-    public int video_channel;
-    public int video_quality;
+    public int hasCameraFrame;
+    public int hasPresentationFrame;
+    public boolean hasVoice;
+    public boolean hasVoiceDelayed;
+    public boolean just_joined;
+    public long lastActiveDate;
+    public long lastRaiseHandDate;
+    public long lastSpeakTime;
+    public int lastTypingDate;
+    public long lastVisibleDate;
+    public long lastVoiceUpdateTime;
+    public boolean left;
+    public boolean min;
+    public boolean muted;
+    public boolean muted_by_you;
+    public long paid_stars_total;
+    public ukc peer;
+    public v3c presentation;
+    public String presentationEndpoint;
+    public long raise_hand_rating;
+    public boolean self;
+    public int source;
+    public boolean versioned;
+    public v3c video;
+    public String videoEndpoint;
+    public int videoIndex;
+    public boolean video_joined;
+    public int volume;
+    public boolean volume_by_admin;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "inputGroupCallStream";
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.call = h4c.a(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.time_ms = inputSerializedData.readInt64(z);
-        this.scale = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.video_channel = inputSerializedData.readInt32(z);
-            this.video_quality = inputSerializedData.readInt32(z);
-        }
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(93890858);
-        outputSerializedData.writeInt32(this.flags);
-        this.call.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt64(this.time_ms);
-        outputSerializedData.writeInt32(this.scale);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.video_channel);
-            outputSerializedData.writeInt32(this.video_quality);
-        }
+    public static u3c a(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (u3c) TLObject.TLdeserialize("GroupCallParticipant", i != -341428482 ? i != 708691884 ? null : new x3c() : new y3c(), inputSerializedData, i, z);
     }
 }

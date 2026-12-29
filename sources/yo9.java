@@ -1,18 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class yo9 {
-    public static final yo9 e = new yo9(-1, 0, 0, -1);
-    public final long a;
-    public final int b;
-    public final int c;
-    public final int d;
+import android.content.Context;
+import android.view.View;
 
-    public yo9(int i, int i2, int i3, long j) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class yo9 extends u6f {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        u6f.h(new yo9());
+    }
+
+    @Override // u6f
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        zo9 zo9Var = (zo9) view;
+        nm0 nm0Var = (nm0) v6fVar.H;
+        xo9 xo9Var = (xo9) v6fVar.I;
+        zo9Var.a = nm0Var;
+        zo9Var.I = xo9Var;
+        zo9Var.c(nm0Var);
+        zo9Var.i();
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        zo9 zo9Var = new zo9(i, uleVar, context);
+        zo9Var.setBackground(new nq9(yle.u0(yle.X5, uleVar)));
+        return zo9Var;
+    }
+
+    @Override // u6f
+    public final boolean f() {
+        return false;
     }
 }

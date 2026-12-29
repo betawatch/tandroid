@@ -1,33 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class eeh extends c4 {
-    public static final Parcelable.Creator<eeh> CREATOR = new u0h((byte) 29);
-    public final String a;
-    public final String b;
-    public final float c;
-    public final int d;
+public final class eeh implements s08 {
+    public static final eeh a = new eeh();
 
-    public eeh(float f, int i, String str, String str2) {
-        this.b = str2;
-        this.c = f;
-        this.a = str;
-        this.d = i;
+    static {
+        zkg.l(mob.p(jdg.class, mob.r(mob.p(jdg.class, mob.r(mob.p(jdg.class, new icg(1)), 2)), 3)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 2, this.b);
-        wwh.q(parcel, 3, 4);
-        parcel.writeFloat(this.c);
-        wwh.l(parcel, 4, this.a);
-        wwh.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        wwh.s(parcel, r);
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,32 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class bee {
-    public final int a;
-    public final int b;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 
-    public bee(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class bee extends TLMethod {
+    public y4c channel;
+    public twb filter;
+    private int flags;
+    public boolean force;
+    public int limit;
+    public int pts;
+
+    @Override // org.telegram.tgnet.TLMethod
+    public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return (vkd) TLObject.TLdeserialize("updates.ChannelDifference", i != -761405123 ? i != 364083073 ? i != 1041346555 ? null : new xkd() : new ykd() : new wkd(), inputSerializedData, i, z);
     }
 
-    public final int a() {
-        return this.b - this.a;
+    @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
+    public final String getName() {
+        return "updates.getChannelDifference";
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || bee.class != obj.getClass()) {
-            return false;
-        }
-        bee beeVar = (bee) obj;
-        return this.b == beeVar.b && this.a == beeVar.a;
-    }
-
-    public final int hashCode() {
-        return (this.a * 31) + this.b;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(51854712);
+        int flag = TLObject.setFlag(this.flags, 1, this.force);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        this.channel.serializeToStream(outputSerializedData);
+        ((uwb) this.filter).getClass();
+        outputSerializedData.writeInt32(-1798033689);
+        outputSerializedData.writeInt32(this.pts);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

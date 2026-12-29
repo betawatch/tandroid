@@ -1,84 +1,65 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class fm4 extends FrameLayout implements tie {
-    public hua a;
-    public ImageView b;
-    public vo2 c;
-    public int d;
-    public int e;
+public final class fm4 extends FrameLayout implements rle {
+    public TextView a;
+    public TextView b;
+    public d69 c;
+    public boolean d;
+    public i0c e;
 
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.H6));
-        hashSet.add(Integer.valueOf(aje.e7));
+    public i0c getSuggestedFilter() {
+        return this.e;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        ImageView imageView = this.b;
-        int i5 = i3 - i;
-        hua huaVar = this.a;
-        int textHeight = ((i4 - i2) - huaVar.getTextHeight()) / 2;
-        if (ki6.a0) {
-            M = (getMeasuredWidth() - huaVar.getMeasuredWidth()) - nm.M(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
-        } else {
-            M = nm.M(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, yle.h0);
         }
-        huaVar.layout(M, textHeight, huaVar.getMeasuredWidth() + M, huaVar.getMeasuredHeight() + textHeight);
-        int M2 = !ki6.a0 ? nm.M(20.0f) : (i5 - imageView.getMeasuredWidth()) - nm.M(20.0f);
-        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setEnabled(true);
+        accessibilityNodeInfo.setText(this.c.getText());
+        accessibilityNodeInfo.setClassName("android.widget.Button");
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        Typeface typeface = nm.a;
-        this.a.measure(vs8.g(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(20.0f), TLObject.FLAG_30));
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(50.0f), TLObject.FLAG_30));
-        setMeasuredDimension(size, nm.M(50.0f));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), nm.M(64.0f));
+        measureChildWithMargins(this.c, i, 0, i2, 0);
+        TextView textView = this.a;
+        d69 d69Var = this.c;
+        measureChildWithMargins(textView, i, d69Var.getMeasuredWidth(), i2, 0);
+        measureChildWithMargins(this.b, i, d69Var.getMeasuredWidth(), i2, 0);
     }
 
-    @Override // tie
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.c.setOnClickListener(onClickListener);
+    }
+
+    @Override // rle
     public final void updateColors() {
-        ImageView imageView = this.b;
-        if (imageView != null) {
-            try {
-                if (imageView.getDrawable() instanceof vo2) {
-                    vo2 vo2Var = (vo2) imageView.getDrawable();
-                    int v0 = aje.v0(null, aje.H6, false);
-                    int v02 = aje.v0(null, aje.e7, false);
-                    if (vo2Var == this.c && v0 == this.d && v02 == this.e) {
-                        return;
-                    }
-                    this.c = vo2Var;
-                    this.d = v0;
-                    this.e = v02;
-                    Drawable drawable = vo2Var.a;
-                    if (drawable != null) {
-                        drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
-                    }
-                    Drawable drawable2 = vo2Var.b;
-                    if (drawable2 != null) {
-                        drawable2.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
-                    }
-                    imageView.invalidate();
-                }
-            } catch (Exception e) {
-                tg4.g(e, true);
-            }
+        try {
+            this.c.setProgressColor(yle.v0(null, yle.wi, false));
+            invalidate();
+        } catch (Exception e) {
+            ug4.g(e, true);
         }
+    }
+
+    @Override // rle
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

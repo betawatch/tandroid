@@ -1,10 +1,10 @@
 package org.scilab.forge.jlatexmath;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public class NewEnvironmentMacro extends NewCommandMacro {
     public static void addNewEnvironment(String str, String str2, String str3, int i) {
-        String q = rh4.q(str, "@env");
+        String q = sh4.q(str, "@env");
         StringBuilder sb = new StringBuilder();
         sb.append(str2);
         sb.append(" #");
@@ -17,10 +17,10 @@ public class NewEnvironmentMacro extends NewCommandMacro {
 
     public static void addReNewEnvironment(String str, String str2, String str3, int i) {
         if (NewCommandMacro.macrocode.get(str + "@env") == null) {
-            pn0.k(ss6.o("Environment ", str, "is not defined ! Use newenvironment instead ..."));
+            pn0.k(zt6.o("Environment ", str, "is not defined ! Use newenvironment instead ..."));
             return;
         }
-        String q = rh4.q(str, "@env");
+        String q = sh4.q(str, "@env");
         StringBuilder sb = new StringBuilder();
         sb.append(str2);
         sb.append(" #");

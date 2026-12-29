@@ -1,37 +1,48 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zi5 implements Runnable {
+public final /* synthetic */ class zi5 implements kv4, re, t18 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jj5 b;
+    public final /* synthetic */ lj5 b;
 
-    public /* synthetic */ zi5(jj5 jj5Var, byte b) {
+    public /* synthetic */ zi5(lj5 lj5Var, byte b) {
         this.a = b;
-        this.b = jj5Var;
+        this.b = lj5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // kv4
+    public final void a(int i) {
+        this.b.b.a(Math.min(i, r1.g0));
+    }
+
+    @Override // re
+    public final void u(ze zeVar, int i) {
         byte b = this.a;
-        jj5 jj5Var = this.b;
+        lj5 lj5Var = this.b;
         switch (b) {
-            case 0:
-                jj5Var.finishFragment();
-                break;
             case 1:
-                jj5Var.s0();
-                jj5Var.o0();
-                break;
-            case 2:
-                jj5Var.getClass();
-                jj5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                lj5Var.A0();
                 break;
             default:
-                jj5Var.n.postOnAnimation(new zi5(jj5Var, (byte) 1));
+                lj5Var.finishFragment();
                 break;
         }
+    }
+
+    @Override // t18
+    public final b4g w1(View view, b4g b4gVar) {
+        int i = nm.J0(b4gVar, false).d;
+        lj5 lj5Var = this.b;
+        lj5Var.q0 = i;
+        v91 v91Var = lj5Var.J;
+        if (v91Var != null) {
+            v91Var.setPadding(0, 0, 0, i);
+        }
+        lj5Var.t0();
+        lj5Var.r0();
+        return b4g.b;
     }
 }

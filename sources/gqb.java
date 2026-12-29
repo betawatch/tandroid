@@ -1,44 +1,52 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class gqb extends TLObject {
-    public int day;
-    public int flags;
-    public int month;
-    public int year;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public interface gqb extends MenuItem {
+    gqb a(u97 u97Var);
 
-    public static gqb a(InputSerializedData inputSerializedData, int i, boolean z) {
-        return (gqb) TLObject.TLdeserialize("birthday", 1821253126 != i ? null : new gqb(), inputSerializedData, i, z);
-    }
+    u97 b();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final String getName() {
-        return "birthday";
-    }
+    @Override // android.view.MenuItem
+    int getAlphabeticModifiers();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.flags = inputSerializedData.readInt32(z);
-        this.day = inputSerializedData.readInt32(z);
-        this.month = inputSerializedData.readInt32(z);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            this.year = inputSerializedData.readInt32(z);
-        }
-    }
+    @Override // android.view.MenuItem
+    CharSequence getContentDescription();
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1821253126);
-        outputSerializedData.writeInt32(this.flags);
-        outputSerializedData.writeInt32(this.day);
-        outputSerializedData.writeInt32(this.month);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt32(this.year);
-        }
-    }
+    @Override // android.view.MenuItem
+    ColorStateList getIconTintList();
+
+    @Override // android.view.MenuItem
+    PorterDuff.Mode getIconTintMode();
+
+    @Override // android.view.MenuItem
+    int getNumericModifiers();
+
+    @Override // android.view.MenuItem
+    CharSequence getTooltipText();
+
+    @Override // android.view.MenuItem
+    MenuItem setAlphabeticShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    gqb setContentDescription(CharSequence charSequence);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintList(ColorStateList colorStateList);
+
+    @Override // android.view.MenuItem
+    MenuItem setIconTintMode(PorterDuff.Mode mode);
+
+    @Override // android.view.MenuItem
+    MenuItem setNumericShortcut(char c, int i);
+
+    @Override // android.view.MenuItem
+    MenuItem setShortcut(char c, char c2, int i, int i2);
+
+    @Override // android.view.MenuItem
+    gqb setTooltipText(CharSequence charSequence);
 }

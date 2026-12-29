@@ -1,45 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class s4f extends qe3 {
-    public final /* synthetic */ t4f F;
+public final class s4f implements jeb {
+    public final /* synthetic */ y4f a;
 
-    public s4f(t4f t4fVar) {
-        this.F = t4fVar;
+    public s4f(y4f y4fVar) {
+        this.a = y4fVar;
     }
 
-    @Override // qe3
-    public final void M() {
-        t4f t4fVar = this.F;
-        if (t4fVar.h1()) {
-            t4fVar.invalidate();
-        }
-        t4fVar.O1();
+    @Override // jeb
+    public final boolean b() {
+        return this.a.b.a();
     }
 
-    @Override // qe3
-    public final void O() {
-        t4f t4fVar = this.F;
-        if (t4fVar.h1()) {
-            t4fVar.invalidate();
-        }
-        t4fVar.O1();
+    @Override // jeb
+    public final void d(TLRPC.Document document, String str, Object obj, yb7 yb7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 
-    @Override // qe3
-    public final void P(kg9 kg9Var) {
-        t4f t4fVar = this.F;
-        t4fVar.invalidate();
-        t4fVar.O1();
-    }
-
-    @Override // qe3
-    public final void Q() {
-        t4f t4fVar = this.F;
-        if (t4fVar.h1()) {
-            t4fVar.invalidate();
-        }
-        t4fVar.O1();
+    @Override // jeb
+    public final boolean e() {
+        return this.a.b.c();
     }
 }

@@ -1,64 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class t5g extends p75 {
-    public final ife F;
+public final class t5g extends o5g implements Set, j$.util.Set {
+    public static final Object[] w;
+    public static final t5g x;
+    public transient s5g n;
+    public final transient Object[] r;
+    public final transient Object[] s;
 
-    public t5g(Context context, Looper looper, ai4 ai4Var, ife ifeVar, w75 w75Var, x75 x75Var) {
-        super(yv7.s4, ai4Var, w75Var, x75Var, context, looper);
-        this.F = ifeVar;
+    static {
+        Object[] objArr = new Object[0];
+        w = objArr;
+        x = new t5g(objArr, objArr);
     }
 
-    @Override // hi0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public t5g(Object[] objArr, Object[] objArr2) {
+        super((byte) 0);
+        this.r = objArr;
+        this.s = objArr2;
+    }
+
+    @Override // o5g
+    public final int c(Object[] objArr) {
+        System.arraycopy(this.r, 0, objArr, 0, 0);
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj == null) {
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        return queryLocalInterface instanceof k5g ? (k5g) queryLocalInterface : new k5g(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+        int length = this.s.length;
+        return false;
     }
 
-    @Override // hi0
-    public final sc4[] f() {
-        return kgg.c;
-    }
-
-    @Override // hi0
-    public final Bundle h() {
-        ife ifeVar = this.F;
-        ifeVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = ifeVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return bundle;
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (set.size() == 0) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
-    @Override // hi0
-    public final int i() {
-        return 203400000;
+    @Override // o5g
+    public final int g() {
+        return 0;
     }
 
-    @Override // hi0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    @Override // o5g
+    public final int h() {
+        return 0;
     }
 
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return 0;
     }
 
-    @Override // hi0
-    public final boolean p() {
-        return true;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        s5g s5gVar = this.n;
+        if (s5gVar == null) {
+            p5g p5gVar = r5g.n;
+            s5gVar = s5g.s;
+            this.n = s5gVar;
+        }
+        return s5gVar.listIterator(0);
+    }
+
+    @Override // o5g
+    public final Object[] k() {
+        return this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 0;
     }
 }

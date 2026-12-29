@@ -1,30 +1,74 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class ywd extends TLMethod {
-    public long chat_id;
-    public String title;
+    public int add_offset;
+    public int filter_id;
+    private int flags;
+    public long hash;
+    public int limit;
+    public c3c max_position;
+    public c3c min_position;
+    public c3c offset_position;
+    public boolean offset_to_max_read;
+    public e3c settings;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        qad qadVar;
+        if (i != -1250931436) {
+            qadVar = i != -945711390 ? null : new sad();
+        } else {
+            rad radVar = new rad();
+            radVar.messages = new ArrayList<>();
+            radVar.chats = new ArrayList<>();
+            radVar.users = new ArrayList<>();
+            qadVar = radVar;
+        }
+        return (qad) TLObject.TLdeserialize("feed.FeedMessages", qadVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.editChatTitle";
+        return "feed.getFeed";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1937260541);
-        outputSerializedData.writeInt64(this.chat_id);
-        outputSerializedData.writeString(this.title);
+        outputSerializedData.writeInt32(-1679650959);
+        int flag = TLObject.setFlag(this.flags, 8, this.offset_to_max_read);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 16, this.settings != null);
+        this.flags = flag2;
+        int flag3 = TLObject.setFlag(flag2, 1, this.offset_position != null);
+        this.flags = flag3;
+        int flag4 = TLObject.setFlag(flag3, 2, this.max_position != null);
+        this.flags = flag4;
+        int flag5 = TLObject.setFlag(flag4, 4, this.min_position != null);
+        this.flags = flag5;
+        outputSerializedData.writeInt32(flag5);
+        outputSerializedData.writeInt32(this.filter_id);
+        if (TLObject.hasFlag(this.flags, 16)) {
+            this.settings.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 1)) {
+            this.offset_position.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt32(this.add_offset);
+        outputSerializedData.writeInt32(this.limit);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.max_position.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.min_position.serializeToStream(outputSerializedData);
+        }
+        outputSerializedData.writeInt64(this.hash);
     }
 }

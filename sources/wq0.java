@@ -8,11 +8,11 @@ import android.view.View;
 import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public abstract class wq0 extends FrameLayout {
     public ObjectAnimator a;
-    public b99 b;
+    public ua9 b;
     public ov c;
     public Paint d;
     public float e;
@@ -51,9 +51,9 @@ public abstract class wq0 extends FrameLayout {
         this.a = ofFloat;
         ofFloat.addListener(new g0(this, (byte) 26));
         this.a.setDuration(150L);
-        this.a.setInterpolator(h63.f);
+        this.a.setInterpolator(i63.f);
         this.a.start();
-        ar0 ar0Var = ((sy1) this).w.p0;
+        ar0 ar0Var = ((ty1) this).w.p0;
         if (ar0Var != null) {
             ar0Var.setOpened(false);
         }
@@ -71,7 +71,7 @@ public abstract class wq0 extends FrameLayout {
             this.a.setInterpolator(new OvershootInterpolator(0.8f));
         } else {
             ofFloat.setDuration(150L);
-            this.a.setInterpolator(h63.f);
+            this.a.setInterpolator(i63.f);
         }
         this.a.start();
     }
@@ -84,7 +84,7 @@ public abstract class wq0 extends FrameLayout {
         return false;
     }
 
-    public kf9 getListView() {
+    public ch9 getListView() {
         return this.c;
     }
 

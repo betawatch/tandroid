@@ -1,70 +1,54 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.LinearGradient;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
-import android.view.View;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pg5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ View f;
+public final class pg5 implements lc4 {
+    public final mc4 a;
+    public final mc4 b;
+    public final fo0 c;
+    public final fo0 d;
+    public final hnf e;
+    public final s45 f;
+    public boolean h;
 
-    public /* synthetic */ pg5(View view, int i, int i2, int i3, int i4, byte b) {
-        this.a = b;
-        this.f = view;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
+    public pg5(hnf hnfVar, s45 s45Var) {
+        i63 i63Var = i63.h;
+        this.a = new mc4(1, this, i63Var, 350L);
+        this.b = new mc4(2, this, i63Var, 350L);
+        this.c = new fo0(0, this, i63Var, 350L, true);
+        this.d = new fo0(3, this, i63Var, 350L, true);
+        this.h = true;
+        this.e = hnfVar;
+        this.f = s45Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        int i = this.e;
-        int i2 = this.d;
-        int i3 = this.c;
-        int i4 = this.b;
-        View view = this.f;
-        switch (b) {
-            case 0:
-                qg5 qg5Var = (qg5) view;
-                qg5Var.P = ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
-                qg5Var.Q = ro2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                qg5Var.J.setColorFilter(new PorterDuffColorFilter(qg5Var.P, PorterDuff.Mode.MULTIPLY));
-                qg5Var.I.setColor(qg5Var.P);
-                qg5Var.r.setColor(qg5Var.Q);
-                qg5Var.N.d(ro2.p(qg5Var.Q, 38));
-                qg5Var.invalidate();
-                break;
-            case 1:
-                lh5 lh5Var = (lh5) view;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lh5Var.E0 = ro2.f(floatValue, i4, i3);
-                int f = ro2.f(floatValue, i2, i);
-                lh5Var.G0 = f;
-                lh5Var.W.setColor(f);
-                if (lh5Var.V > 0.0f) {
-                    lh5Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                g8b g8bVar = (g8b) view;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                g8bVar.r = ro2.f(floatValue2, i4, i3);
-                g8bVar.s = ro2.f(floatValue2, i2, i);
-                g8bVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{g8bVar.r, g8bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-                g8bVar.invalidate();
-                break;
+    @Override // lc4
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
+        hnf hnfVar = this.e;
+        if (i == 1) {
+            hnfVar.setTranslationX(this.a.f);
         }
+        if (i == 2) {
+            hnfVar.setTranslationY(this.b.f);
+        }
+        fo0 fo0Var = this.d;
+        fo0 fo0Var2 = this.c;
+        if (i == 0) {
+            hnfVar.setAlpha(nm.V1(0.5f, 1.0f, fo0Var.e) * fo0Var2.e);
+            hnfVar.setScaleX(nm.V1(0.3f, 1.0f, f));
+            hnfVar.setScaleY(nm.V1(0.3f, 1.0f, f));
+            hnfVar.setVisibility(f > 0.0f ? 0 : 8);
+        }
+        if (i == 3) {
+            hnfVar.setAlpha(nm.V1(0.5f, 1.0f, fo0Var.e) * fo0Var2.e);
+        }
+        s45 s45Var = this.f;
+        if (s45Var != null) {
+            s45Var.run();
+        }
+    }
+
+    @Override // lc4
+    public final void V(float f, int i) {
     }
 }

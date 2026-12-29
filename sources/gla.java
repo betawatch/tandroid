@@ -1,62 +1,103 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class gla extends ila {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ fla g;
-    public final /* synthetic */ jla h;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-    public /* synthetic */ gla(jla jlaVar, fla flaVar, byte b) {
-        this.f = b;
-        this.h = jlaVar;
-        this.g = flaVar;
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public abstract class gla extends AbstractSet {
+    public final /* synthetic */ byte a;
 
-    @Override // ila
-    public final void a() {
-        byte b = this.f;
-        jla jlaVar = this.h;
-        switch (b) {
-            case 0:
-                ala alaVar = jlaVar.h;
-                float f = alaVar.i;
-                float f2 = alaVar.j;
-                this.d = f;
-                this.e = f2;
-                break;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
             default:
-                ala alaVar2 = jlaVar.h;
-                float f3 = alaVar2.d;
-                float f4 = alaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                break;
+                return super.add(obj);
         }
     }
 
-    @Override // ila
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        fla flaVar = this.g;
-        jla jlaVar = this.h;
-        switch (b) {
-            case 0:
-                ala alaVar = jlaVar.h;
-                alaVar.i = f;
-                alaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                flaVar.a();
-                break;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
             default:
-                ala alaVar2 = jlaVar.h;
-                alaVar2.d = f;
-                alaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                flaVar.a();
-                break;
+                return super.addAll(collection);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public void clear() {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                super.clear();
+                return;
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean remove(Object obj) {
+        switch (this.a) {
+            case 1:
+                throw new UnsupportedOperationException();
+            default:
+                return super.remove(obj);
+        }
+    }
+
+    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                if (collection instanceof pv5) {
+                    collection = ((mj9) ((pv5) collection)).o();
+                }
+                boolean z = false;
+                if (!(collection instanceof Set) || collection.size() <= size()) {
+                    Iterator it = collection.iterator();
+                    while (it.hasNext()) {
+                        z |= remove(it.next());
+                    }
+                } else {
+                    Iterator<E> it2 = iterator();
+                    while (it2.hasNext()) {
+                        if (collection.contains(it2.next())) {
+                            it2.remove();
+                            z = true;
+                        }
+                    }
+                }
+                return z;
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                return t7i.a(this, collection);
+            default:
+                return x7i.a(this, collection);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                return super.retainAll(collection);
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                collection.getClass();
+                return super.retainAll(collection);
+            default:
+                collection.getClass();
+                return super.retainAll(collection);
         }
     }
 }

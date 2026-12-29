@@ -1,41 +1,29 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class el5 implements mpa {
-    @Override // mpa
-    public final tub e() {
-        return null;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class el5 extends c4 {
+    public static final Parcelable.Creator<el5> CREATOR = new img(3);
+    public final String a;
+    public final byte[] b;
+    public final int c;
+
+    public el5(int i, String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
     }
 
-    @Override // mpa
-    public final kf9 f() {
-        return null;
-    }
-
-    @Override // mpa
-    public final boolean f0() {
-        return false;
-    }
-
-    @Override // mpa
-    public final boolean h(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override // mpa
-    public final boolean x() {
-        return true;
-    }
-
-    @Override // mpa
-    public final void O() {
-    }
-
-    @Override // mpa
-    public final void d0() {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = n0i.r(parcel, 20293);
+        n0i.l(parcel, 2, this.a);
+        n0i.c(parcel, 3, this.b);
+        n0i.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        n0i.s(parcel, r);
     }
 }

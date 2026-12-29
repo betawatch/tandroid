@@ -1,42 +1,51 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class fpg extends p75 {
-    @Override // hi0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class fpg extends mog {
+    public final /* synthetic */ npg s;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fpg(npg npgVar) {
+        super((byte) 4);
+        this.s = npgVar;
+    }
+
+    @Override // mog
+    public final xng B() {
+        return new zog(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Map.Entry)) {
+            return false;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        return queryLocalInterface instanceof gvg ? (gvg) queryLocalInterface : new gvg(iBinder);
+        Map.Entry entry = (Map.Entry) obj;
+        Object obj2 = this.s.get(entry.getKey());
+        return obj2 != null && obj2.equals(entry.getValue());
     }
 
-    @Override // hi0
-    public final sc4[] f() {
-        return ang.b;
+    @Override // mog, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return f8i.a(this.s.entrySet());
     }
 
-    @Override // hi0
-    public final int i() {
-        return 261200000;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return A().listIterator(0);
     }
 
-    @Override // hi0
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.s.d.size();
     }
 
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override // hi0
-    public final boolean x() {
-        return true;
+    @Override // o5g
+    public final s8f u() {
+        return A().listIterator(0);
     }
 }

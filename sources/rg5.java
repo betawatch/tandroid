@@ -1,133 +1,70 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class rg5 extends jf9 {
-    public ne2 c;
-    public final int d;
-    public ArrayList h;
-    public we5 n;
-    public final mg5 r;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public boolean s = false;
+public final /* synthetic */ class rg5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ View f;
 
-    public rg5(ne2 ne2Var, int i, mg5 mg5Var) {
-        this.c = ne2Var;
-        this.d = i;
-        this.r = mg5Var;
+    public /* synthetic */ rg5(View view, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    @Override // jf9
-    public final boolean D(kg9 kg9Var) {
-        return false;
-    }
-
-    public final void E(ArrayList arrayList, we5 we5Var) {
-        this.h = arrayList;
-        this.n = we5Var;
-    }
-
-    public final void F(ov ovVar, boolean z) {
-        this.s = z;
-        for (int i = 0; i < ovVar.getChildCount(); i++) {
-            View childAt = ovVar.getChildAt(i);
-            if (childAt instanceof qg5) {
-                qg5 qg5Var = (qg5) childAt;
-                if (qg5Var.getVideoParticipant() != null) {
-                    qg5Var.b(z);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
+        switch (b) {
+            case 0:
+                sg5 sg5Var = (sg5) view;
+                sg5Var.P = so2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                sg5Var.Q = so2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                sg5Var.J.setColorFilter(new PorterDuffColorFilter(sg5Var.P, PorterDuff.Mode.MULTIPLY));
+                sg5Var.I.setColor(sg5Var.P);
+                sg5Var.r.setColor(sg5Var.Q);
+                sg5Var.N.d(so2.p(sg5Var.Q, 38));
+                sg5Var.invalidate();
+                break;
+            case 1:
+                nh5 nh5Var = (nh5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nh5Var.E0 = so2.f(floatValue, i4, i3);
+                int f = so2.f(floatValue, i2, i);
+                nh5Var.G0 = f;
+                nh5Var.W.setColor(f);
+                if (nh5Var.V > 0.0f) {
+                    nh5Var.invalidate();
+                    break;
                 }
-            }
+                break;
+            default:
+                z9b z9bVar = (z9b) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z9bVar.r = so2.f(floatValue2, i4, i3);
+                z9bVar.s = so2.f(floatValue2, i2, i);
+                z9bVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{z9bVar.r, z9bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                z9bVar.invalidate();
+                break;
         }
-    }
-
-    public final void G(kf9 kf9Var, boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.f;
-        if (!z) {
-            arrayList2.clear();
-            ne2 ne2Var = this.c;
-            if (!ne2Var.b.rtmp_stream) {
-                arrayList2.addAll(ne2Var.g);
-            }
-            arrayList.clear();
-            ne2 ne2Var2 = this.c;
-            if (!ne2Var2.b.rtmp_stream) {
-                arrayList.addAll(ne2Var2.f);
-            }
-            f();
-            return;
-        }
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        ArrayList arrayList4 = new ArrayList(arrayList);
-        arrayList2.clear();
-        ne2 ne2Var3 = this.c;
-        if (!ne2Var3.b.rtmp_stream) {
-            arrayList2.addAll(ne2Var3.g);
-        }
-        arrayList.clear();
-        ne2 ne2Var4 = this.c;
-        if (!ne2Var4.b.rtmp_stream) {
-            arrayList.addAll(ne2Var4.f);
-        }
-        s2f.b(new og5(this, arrayList4, arrayList3), true).c(this);
-        nm.a4(kf9Var);
-    }
-
-    @Override // of9
-    public final int b() {
-        return this.f.size() + this.e.size();
-    }
-
-    @Override // of9
-    public final void t(kg9 kg9Var, int i) {
-        d1c d1cVar;
-        oe2 oe2Var;
-        qg5 qg5Var = (qg5) kg9Var.a;
-        oe2 oe2Var2 = qg5Var.f;
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            oe2Var = (oe2) arrayList.get(i);
-            d1cVar = ((oe2) arrayList.get(i)).a;
-        } else {
-            int size = i - arrayList.size();
-            ArrayList arrayList2 = this.f;
-            if (size >= arrayList2.size()) {
-                return;
-            }
-            d1cVar = (d1c) arrayList2.get(i - arrayList.size());
-            oe2Var = null;
-        }
-        qg5Var.e(oe2Var, d1cVar);
-        if (oe2Var2 != null && !oe2Var2.equals(oe2Var) && qg5Var.O && qg5Var.getRenderer() != null) {
-            qg5Var.b(false);
-            if (oe2Var != null) {
-                qg5Var.b(true);
-                return;
-            }
-            return;
-        }
-        if (qg5Var.O) {
-            if (qg5Var.getRenderer() == null && oe2Var != null && this.s) {
-                qg5Var.b(true);
-            } else {
-                if (qg5Var.getRenderer() == null || oe2Var != null) {
-                    return;
-                }
-                qg5Var.b(false);
-            }
-        }
-    }
-
-    @Override // of9
-    public final kg9 x(ViewGroup viewGroup, int i) {
-        return new ue9(new qg5(this, viewGroup.getContext()));
     }
 }

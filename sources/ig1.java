@@ -1,248 +1,37 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class ig1 extends FrameLayout implements tie {
-    public final sn H;
-    public boolean I;
-    public float J;
-    public ValueAnimator K;
-    public boolean L;
-    public boolean M;
-    public final sn N;
-    public boolean a;
-    public final wie b;
-    public final hua c;
-    public final ImageView d;
-    public final xj2 e;
-    public final vo f;
-    public final Drawable[] h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
-    public g1d w;
-    public boolean x;
-    public long y;
+public final /* synthetic */ class ig1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jg1 b;
 
-    public ig1(Context context, wie wieVar) {
-        super(context);
-        this.a = false;
-        this.H = new sn(300L, this, h63.f);
-        this.I = true;
-        this.N = new sn(400L, this, h63.h);
-        this.b = wieVar;
-        cke.h(aje.X5, wieVar, this);
-        hua huaVar = new hua(getContext());
-        this.c = huaVar;
-        huaVar.setTextSize(16);
-        cke.W(huaVar, aje.A6, wieVar);
-        huaVar.setEllipsizeByGradient(true);
-        addView(huaVar, nqh.d(-1, -2.0f, 48, 70.0f, 9.0f, 0.0f, 50.0f));
-        ImageView imageView = new ImageView(getContext());
-        this.d = imageView;
-        xj2 xj2Var = new xj2(nm.M(7.0f), nm.M(1.35f), aje.u0(aje.h6, wieVar));
-        this.e = xj2Var;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageDrawable(xj2Var);
-        imageView.setAlpha(0.0f);
-        imageView.setVisibility(0);
-        xj2Var.setBounds(0, 0, nm.M(14.0f), nm.M(14.0f));
-        addView(imageView, nqh.d(14, 14.0f, 48, 70.0f, 35.0f, 0.0f, 0.0f));
-        vo voVar = new vo(getContext(), false, true, true);
-        this.f = voVar;
-        voVar.setTextColor(aje.u0(aje.t6, wieVar));
-        voVar.b(0.4f, 120L, h63.g);
-        voVar.setTextSize(nm.M(13.0f));
-        addView(voVar, nqh.d(-1, -2.0f, 48, 70.0f, 23.0f, 0.0f, 0.0f));
-        Drawable[] drawableArr = {context.getDrawable(R.drawable.msg_link_1).mutate(), context.getDrawable(R.drawable.msg_link_2).mutate()};
-        this.h = drawableArr;
-        Drawable drawable = drawableArr[0];
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        drawable.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        drawableArr[1].setColorFilter(new PorterDuffColorFilter(-1, mode));
-        mg1.L.setColor(aje.u0(aje.xi, wieVar));
-        mg1.M.setColor(aje.u0(aje.P8, wieVar));
+    public /* synthetic */ ig1(jg1 jg1Var, byte b) {
+        this.a = b;
+        this.b = jg1Var;
     }
 
-    public final void a(g1d g1dVar, boolean z, boolean z2, long j) {
-        this.w = g1dVar;
-        this.x = z;
-        this.y = j;
-        invalidate();
-        if (this.w == null) {
-            this.L = false;
-            this.M = false;
-            return;
-        }
-        this.L = g1dVar.active;
-        byte b = 1;
-        this.M = j == 0 && g1dVar.editable;
-        b(g1dVar.username);
-        boolean z3 = this.a;
-        boolean z4 = this.M;
-        vo voVar = this.f;
-        if (z3) {
-            voVar.c(ki6.M0(z4 ? 2131743095 : this.L ? 2131743096 : 2131743094, null), z2, !this.L);
-        } else {
-            voVar.c(ki6.M0(z4 ? 2131743099 : this.L ? 2131743100 : 2131743098, null), z2, !this.L);
-        }
-        boolean z5 = this.L || this.M;
-        ValueAnimator valueAnimator = this.K;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.K = null;
-        }
-        if (z2) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, z5 ? 1.0f : 0.0f);
-            this.K = ofFloat;
-            ofFloat.addUpdateListener(new hg1(this, b));
-            this.K.setDuration(120L);
-            this.K.setInterpolator(h63.g);
-            this.K.start();
-            return;
-        }
-        this.J = z5 ? 1.0f : 0.0f;
-        int i = aje.t6;
-        wie wieVar = this.b;
-        int f = ro2.f(this.J, aje.u0(i, wieVar), aje.u0(aje.h6, wieVar));
-        this.e.b(f);
-        voVar.setTextColor(f);
-    }
-
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(aje.xi));
-        hashSet.add(Integer.valueOf(aje.P8));
-        hashSet.add(Integer.valueOf(aje.t6));
-        hashSet.add(Integer.valueOf(aje.h6));
-    }
-
-    public final void b(String str) {
-        if (this.M) {
-            str = getUsernameEditable();
-        }
-        boolean isEmpty = TextUtils.isEmpty(str);
-        hua huaVar = this.c;
-        if (!isEmpty) {
-            huaVar.l("@" + str, false);
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("@");
-            SpannableString spannableString = new SpannableString(ki6.M0(2131743097, null));
-            spannableString.setSpan(new at4(aje.B6, this.b), 0, spannableString.length(), 33);
-            spannableStringBuilder.append((CharSequence) spannableString);
-            huaVar.l(spannableStringBuilder, false);
-        }
-    }
-
-    public String getUsernameEditable() {
-        return null;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float f2;
-        super.onDraw(canvas);
-        float f3 = this.N.f(false, this.L ? 1.0f : 0.0f);
-        Drawable[] drawableArr = this.h;
-        if (f3 < 1.0f) {
-            f2 = 0.0f;
-            canvas.drawCircle(nm.M(35.0f), nm.M(29.0f), nm.M(16.0f), mg1.M);
-            drawableArr[1].setAlpha((int) ((1.0f - f3) * 255.0f));
-            f = 255.0f;
-            drawableArr[1].setBounds(mq1.z(2, nm.M(35.0f), drawableArr[1]), mq1.y(2, nm.M(29.0f), drawableArr[1]), mq1.w(2, nm.M(35.0f), drawableArr[1]), mq1.j(2, nm.M(29.0f), drawableArr[1]));
-            drawableArr[1].draw(canvas);
-        } else {
-            f = 255.0f;
-            f2 = 0.0f;
-        }
-        if (f3 > f2) {
-            Paint paint = mg1.L;
-            int i = (int) (f3 * f);
-            paint.setAlpha(i);
-            canvas.drawCircle(nm.M(35.0f), nm.M(29.0f), nm.M(16.0f) * f3, paint);
-            drawableArr[0].setAlpha(i);
-            drawableArr[0].setBounds(mq1.z(2, nm.M(35.0f), drawableArr[0]), mq1.y(2, nm.M(29.0f), drawableArr[0]), mq1.w(2, nm.M(35.0f), drawableArr[0]), mq1.j(2, nm.M(29.0f), drawableArr[0]));
-            drawableArr[0].draw(canvas);
-        }
-        float f4 = this.H.f(false, this.x ? 1.0f : f2);
-        if (f4 > f2) {
-            int alpha = aje.h0.getAlpha();
-            aje.h0.setAlpha((int) (alpha * f4));
-            canvas.drawRect(nm.M(70.0f), getHeight() - 1, getWidth(), getHeight(), aje.h0);
-            aje.h0.setAlpha(alpha);
-        }
-        if (this.I) {
-            Paint paint2 = mg1.N;
-            paint2.setColor(aje.v0(null, aje.Di, false));
-            paint2.setAlpha((int) (paint2.getAlpha() * f3));
-            RectF rectF = nm.P;
-            rectF.set(getWidth() - nm.M(37.0f), nm.M(25.0f), getWidth() - nm.M(21.0f), nm.M(27.0f));
-            canvas.drawRoundRect(rectF, nm.M(0.3f), nm.M(0.3f), paint2);
-            rectF.set(getWidth() - nm.M(37.0f), nm.M(31.0f), getWidth() - nm.M(21.0f), nm.M(33.0f));
-            canvas.drawRoundRect(rectF, nm.M(0.3f), nm.M(0.3f), paint2);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(58.0f), TLObject.FLAG_30));
-    }
-
-    public void setLoading(boolean z) {
-        if (this.r != z) {
-            this.r = z;
-            ValueAnimator valueAnimator = this.s;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            byte b = 0;
-            this.d.setVisibility(0);
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new hg1(this, b));
-            this.s.addListener(new y7(this, z, (byte) 11));
-            this.s.setInterpolator(h63.g);
-            this.s.setDuration(200L);
-            this.s.start();
-        }
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        xj2 xj2Var;
-        vo voVar;
-        wie wieVar = this.b;
-        try {
-            mg1.L.setColor(aje.u0(aje.xi, wieVar));
-            mg1.M.setColor(aje.u0(aje.P8, wieVar));
-            ValueAnimator valueAnimator = this.K;
-            if ((valueAnimator == null || !valueAnimator.isRunning()) && (xj2Var = this.e) != null && (voVar = this.f) != null) {
-                int f = ro2.f(this.J, aje.u0(aje.t6, wieVar), aje.u0(aje.h6, wieVar));
-                xj2Var.b(f);
-                voVar.setTextColor(f);
-            }
-            invalidate();
-        } catch (Exception e) {
-            tg4.g(e, true);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        jg1 jg1Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jg1Var.n = floatValue;
+                jg1Var.f.setTranslationX(floatValue * nm.M(16.0f));
+                jg1Var.d.setAlpha(jg1Var.n);
+                break;
+            default:
+                jg1Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i = yle.t6;
+                ule uleVar = jg1Var.b;
+                int f = so2.f(jg1Var.J, yle.u0(i, uleVar), yle.u0(yle.h6, uleVar));
+                jg1Var.e.b(f);
+                jg1Var.f.setTextColor(f);
+                break;
         }
     }
 }

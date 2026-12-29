@@ -1,43 +1,32 @@
 // default package
 
-import android.app.PendingIntent;
 import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class v4g extends gh9 {
-    public final Context a;
-    public final /* synthetic */ u75 b;
+public final class v4g {
+    public static final v4g b;
+    public cl0 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v4g(u75 u75Var, Context context) {
-        super(Looper.myLooper() == null ? Looper.getMainLooper() : Looper.myLooper(), (byte) 1);
-        this.b = u75Var;
-        this.a = context.getApplicationContext();
+    static {
+        v4g v4gVar = new v4g();
+        v4gVar.a = null;
+        b = v4gVar;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
+    public static cl0 a(Context context) {
+        cl0 cl0Var;
+        v4g v4gVar = b;
+        synchronized (v4gVar) {
+            cl0Var = v4gVar.a;
+            if (cl0Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                cl0Var = new cl0(context, false);
+                v4gVar.a = cl0Var;
+            }
         }
-        int i2 = v75.a;
-        u75 u75Var = this.b;
-        Context context = this.a;
-        int c = u75Var.c(context, i2);
-        int i3 = o85.e;
-        if (c == 1 || c == 2 || c == 3 || c == 9) {
-            Intent a = u75Var.a(c, context, "n");
-            u75Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
-        }
+        return cl0Var;
     }
 }

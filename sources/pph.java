@@ -1,59 +1,19 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class pph {
-    public static boolean a(Iterable iterable, cs8 cs8Var) {
-        Iterator it = iterable.iterator();
-        evh.l(cs8Var, "predicate");
-        int i = 0;
-        while (true) {
-            if (!it.hasNext()) {
-                i = -1;
-                break;
-            }
-            if (cs8Var.apply(it.next())) {
-                break;
-            }
-            i++;
-        }
-        return i != -1;
+public final class pph implements s08 {
+    public static final pph a = new pph();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)), 3)));
     }
 
-    public static Object b(AbstractCollection abstractCollection, Object obj) {
-        Iterator it = abstractCollection.iterator();
-        return it.hasNext() ? it.next() : obj;
-    }
-
-    public static Object c(Iterable iterable) {
-        Object next;
-        if (!(iterable instanceof List)) {
-            Iterator it = iterable.iterator();
-            do {
-                next = it.next();
-            } while (it.hasNext());
-            return next;
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        List list = (List) iterable;
-        if (!list.isEmpty()) {
-            return mq1.n(1, list);
-        }
-        ua5.n();
-        return null;
-    }
-
-    public static void d(List list, cs8 cs8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (cs8Var.apply(list.get(size))) {
-                list.remove(size);
-            }
-        }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
-        }
+        throw null;
     }
 }

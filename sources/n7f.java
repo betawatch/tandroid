@@ -1,180 +1,87 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class n7f implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o7f b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class n7f extends TLObject {
+    public final boolean a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final String f;
+    public final /* synthetic */ o7f i;
 
-    public /* synthetic */ n7f(o7f o7fVar, String str, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.b = o7fVar;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
+    public n7f(o7f o7fVar, NativeByteBuffer nativeByteBuffer) {
+        this.i = o7fVar;
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 2058772876) {
+            this.b = nativeByteBuffer.readInt64(true);
+            this.d = nativeByteBuffer.readInt32(true);
+            this.e = nativeByteBuffer.readString(true);
+            this.f = nativeByteBuffer.readString(true);
+            return;
+        }
+        if (readInt32 != 2058772877) {
+            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+            return;
+        }
+        this.a = true;
+        long readInt64 = nativeByteBuffer.readInt64(true);
+        this.c = readInt64;
+        this.b = readInt64;
+        this.d = nativeByteBuffer.readInt32(true);
+        this.e = nativeByteBuffer.readString(true);
+        this.f = nativeByteBuffer.readString(true);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:77:0x00c3, code lost:
-    
-        if (r3 == false) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x00d3, code lost:
-    
-        if (r0 == false) goto L37;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0177 A[LOOP:1: B:29:0x00f8->B:47:0x0177, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0137 A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r8v20 */
-    /* JADX WARN: Type inference failed for: r8v21 */
-    /* JADX WARN: Type inference failed for: r8v8, types: [int] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        String str;
-        boolean z;
-        boolean z2;
-        switch (this.a) {
-            case 0:
-                o7f o7fVar = this.b;
-                String str2 = this.c;
-                boolean z3 = this.d;
-                boolean z4 = this.e;
-                o7fVar.getClass();
-                nm.h3(new n7f(o7fVar, str2, z3, z4, (byte) 1));
-                break;
-            case 1:
-                o7f o7fVar2 = this.b;
-                String str3 = this.c;
-                boolean z5 = this.d;
-                boolean z6 = this.e;
-                o7fVar2.f.g(str3, true, z5, z6, o7fVar2.w.K, 0L, false, 0, 0);
-                is3 is3Var = Utilities.g;
-                n7f n7fVar = new n7f(o7fVar2, str3, z6, z5, (byte) 2);
-                o7fVar2.h = n7fVar;
-                is3Var.b(n7fVar);
-                break;
-            default:
-                o7f o7fVar3 = this.b;
-                String str4 = this.c;
-                boolean z7 = this.d;
-                boolean z8 = this.e;
-                ArrayList arrayList = o7fVar3.r;
-                String lowerCase = str4.trim().toLowerCase();
-                if (lowerCase.length() == 0) {
-                    nm.h3(new pdb(o7fVar3, new ArrayList(), new ArrayList(), (byte) 22));
-                    break;
-                } else {
-                    boolean z9 = false;
-                    String S0 = ki6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.length() == 0) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < arrayList.size()) {
-                        TLObject tLObject = (TLObject) arrayList.get(i2);
-                        String[] strArr2 = new String[3];
-                        boolean z10 = tLObject instanceof qzc;
-                        if (!z10) {
-                            tub tubVar = (tub) tLObject;
-                            strArr2[z9 ? 1 : 0] = tubVar.title.toLowerCase();
-                            str = tubVar.username;
-                            break;
-                        } else {
-                            qzc qzcVar = (qzc) tLObject;
-                            strArr2[z9 ? 1 : 0] = hx2.m(z9 ? 1 : 0, qzcVar.first_name, qzcVar.last_name).toLowerCase();
-                            str = n6f.p(qzcVar);
-                            if (n6f.B(qzcVar)) {
-                                strArr2[2] = ki6.M0(2131745828, null).toLowerCase();
-                            } else if (n6f.D(qzcVar)) {
-                                if (o7fVar3.w.K) {
-                                    strArr2[2] = ki6.M0(2131745463, null).toLowerCase();
-                                }
-                                z = z8;
-                                z2 = z7;
-                            } else if (qzcVar.bot) {
-                            }
-                            z = z8;
-                            String S02 = ki6.D0().S0(strArr2[z9 ? 1 : 0], true, z9);
-                            strArr2[1] = S02;
-                            if (strArr2[z9 ? 1 : 0].equals(S02)) {
-                                strArr2[1] = null;
-                            }
-                            int i3 = z9 ? 1 : 0;
-                            int i4 = i3;
-                            boolean z11 = z9;
-                            while (i4 < i) {
-                                String str5 = strArr[i4];
-                                int i5 = i3;
-                                for (?? r8 = z11; r8 < 3; r8++) {
-                                    String str6 = strArr2[r8];
-                                    if (str6 != null) {
-                                        if (str6.startsWith(str5)) {
-                                            z2 = z7;
-                                        } else {
-                                            z2 = z7;
-                                            if (g59.s(" ", str5, str6)) {
-                                            }
-                                        }
-                                        i3 = 1;
-                                        if (i3 == 0 && str != null && str.toLowerCase().startsWith(str5)) {
-                                            i3 = 2;
-                                        }
-                                        if (i3 == 0) {
-                                            if (i3 != 1) {
-                                                arrayList3.add(nm.s0(h50.i("@", str), null, "@" + str5));
-                                            } else if (z10) {
-                                                qzc qzcVar2 = (qzc) tLObject;
-                                                arrayList3.add(nm.s0(qzcVar2.first_name, qzcVar2.last_name, str5));
-                                            } else {
-                                                arrayList3.add(nm.s0(((tub) tLObject).title, null, str5));
-                                            }
-                                            arrayList2.add(tLObject);
-                                        } else {
-                                            i4++;
-                                            z7 = z2;
-                                            z11 = false;
-                                        }
-                                    } else {
-                                        z2 = z7;
-                                    }
-                                    z7 = z2;
-                                }
-                                z2 = z7;
-                                i3 = i5;
-                                if (i3 == 0) {
-                                    i3 = 2;
-                                }
-                                if (i3 == 0) {
-                                }
-                            }
-                            z2 = z7;
-                        }
-                        i2++;
-                        z8 = z;
-                        z7 = z2;
-                        z9 = false;
-                    }
-                    nm.h3(new pdb(o7fVar3, arrayList2, arrayList3, (byte) 22));
-                    break;
-                }
+    public final long a() {
+        return (mk7.w1(this.i.a).r4.A3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z = this.a;
+        String str = this.f;
+        String str2 = this.e;
+        int i = this.d;
+        if (z) {
+            outputSerializedData.writeInt32(2058772877);
+            outputSerializedData.writeInt64(this.c);
+            outputSerializedData.writeInt32(i);
+            outputSerializedData.writeString(str2);
+            outputSerializedData.writeString(str);
+            return;
         }
+        outputSerializedData.writeInt32(2058772876);
+        outputSerializedData.writeInt64(this.b);
+        outputSerializedData.writeInt32(i);
+        outputSerializedData.writeString(str2);
+        outputSerializedData.writeString(str);
+    }
+
+    public n7f(o7f o7fVar, uyc uycVar) {
+        this.i = o7fVar;
+        this.b = uycVar.hash;
+        this.d = uycVar.date;
+        this.e = uycVar.device;
+        this.f = uycVar.location;
+    }
+
+    public n7f(o7f o7fVar, vyc vycVar) {
+        this.i = o7fVar;
+        this.a = true;
+        long j = vycVar.bot_id;
+        this.c = j;
+        this.b = j;
+        this.d = vycVar.date;
+        this.e = vycVar.device;
+        this.f = vycVar.location;
     }
 }

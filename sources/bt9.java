@@ -1,48 +1,77 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
+import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class bt9 {
-    public float a;
-    public boolean b;
-    public float c;
-    public float d;
-    public float e;
-    public ValueAnimator f;
-    private final Path g = new Path();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class bt9 extends u6f {
+    public static final /* synthetic */ int b = 0;
 
-    public final void a(Canvas canvas) {
-        if (this.a > 0.0f) {
-            this.g.rewind();
-            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
-            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
-        }
+    static {
+        u6f.h(new bt9());
     }
 
-    public final boolean b() {
-        return this.b && this.a >= 1.0f;
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
+    
+        if ((r2 instanceof org.telegram.tgnet.tl.TL_iv.pageBlockSlideshow) == false) goto L10;
+     */
+    @Override // u6f
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, v6f v6fVar, boolean z, f8f f8fVar, l8f l8fVar) {
+        ct9 ct9Var = (ct9) view;
+        nm0 nm0Var = (nm0) v6fVar.H;
+        yr9 yr9Var = (yr9) v6fVar.I;
+        ArrayList arrayList = ct9Var.H;
+        ct9Var.a = nm0Var;
+        ct9Var.R = yr9Var;
+        ct9Var.c(nm0Var);
+        if (nm0Var != null) {
+            nm0 nm0Var2 = ct9Var.a;
+            if (nm0Var2 != null) {
+                TL_iv.PageBlock pageBlock = nm0Var2.b;
+                if (!(pageBlock instanceof TL_iv.pageBlockCollage)) {
+                }
+            }
+            if (nm0Var.g == null) {
+                nm0Var.g = new c87();
+            }
+        }
+        ct9Var.p();
+        ct9Var.w.b();
+        if (ct9Var.d0 >= arrayList.size()) {
+            ct9Var.d0 = Math.max(0, arrayList.size() - 1);
+        }
+        ct9Var.e0 = 0.0f;
+        ct9Var.b0.f(true, ct9Var.m() ? 1.0f : 0.0f);
+        ct9Var.q(false);
+        ct9Var.requestLayout();
+        ct9Var.invalidate();
     }
 
-    public final void c(View view, float f, float f2, float f3, float f4) {
-        if (this.b || this.f != null) {
-            return;
-        }
-        this.c = f;
-        this.d = f2;
-        this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.f = ofFloat;
-        ofFloat.setDuration((long) Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
-        this.f.setInterpolator(h63.j);
-        this.f.addUpdateListener(new rl(this, view, (byte) 29));
-        this.f.addListener(new e98((Object) this, (Object) view, (byte) 13));
-        this.f.start();
+    @Override // u6f
+    public final boolean c(v6f v6fVar, v6f v6fVar2) {
+        return v6fVar.d == v6fVar2.d;
+    }
+
+    @Override // u6f
+    public final View d(Context context, ch9 ch9Var, int i, ule uleVar) {
+        ct9 ct9Var = new ct9(context, uleVar);
+        ct9Var.setBackground(new nq9(yle.u0(yle.X5, uleVar)));
+        return ct9Var;
+    }
+
+    @Override // u6f
+    public final boolean e(v6f v6fVar, v6f v6fVar2) {
+        return v6fVar.d == v6fVar2.d;
+    }
+
+    @Override // u6f
+    public final boolean f() {
+        return false;
     }
 }

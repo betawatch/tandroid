@@ -1,40 +1,131 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class ckg {
-    public static final /* synthetic */ int[] a;
-    public static final /* synthetic */ int[] b;
+import android.os.Parcel;
+import android.os.RemoteException;
+import java.util.Iterator;
 
-    static {
-        int[] iArr = new int[mng.values().length];
-        b = iArr;
-        try {
-            iArr[mng.r.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ckg implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ skg b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ ckg(skg skgVar, int i, byte b) {
+        this.a = b;
+        this.b = skgVar;
+        this.c = i;
+    }
+
+    private final void a() {
+        skg skgVar = this.b;
+        alg algVar = skgVar.c;
+        algVar.y = -1;
+        algVar.z = -1;
+        algVar.u = null;
+        algVar.v = null;
+        algVar.w = 0.0d;
+        algVar.j();
+        algVar.x = false;
+        algVar.A = null;
+        alg algVar2 = skgVar.c;
+        algVar2.G = (byte) 1;
+        int i = this.c;
+        synchronized (algVar2.F) {
+            Iterator it = skgVar.c.F.iterator();
+            while (it.hasNext()) {
+                ieg iegVar = ((obg) it.next()).a.e;
+                if (iegVar != null) {
+                    try {
+                        wu2 wu2Var = new wu2(i, null, null);
+                        xdg xdgVar = (xdg) iegVar;
+                        Parcel R = xdgVar.R();
+                        jmg.c(R, wu2Var);
+                        xdgVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        df1.m.a(e, "Unable to call %s on %s.", "onDisconnected", ieg.class.getSimpleName());
+                    }
+                }
+            }
         }
-        try {
-            b[mng.w.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        skgVar.c.h();
+        alg algVar3 = skgVar.c;
+        xe6 xe6Var = zd3.q0(algVar3.g, algVar3.l, "castDeviceControllerListenerKey").b;
+        ryh.i(xe6Var, "Key must not be null");
+        algVar3.c(xe6Var, 8415);
+    }
+
+    private final void b() {
+        skg skgVar = this.b;
+        int i = this.c;
+        alg algVar = skgVar.c;
+        if (i == 0) {
+            algVar.G = (byte) 2;
+            algVar.n = true;
+            algVar.o = true;
+            synchronized (algVar.F) {
+                Iterator it = skgVar.c.F.iterator();
+                while (it.hasNext()) {
+                    ((obg) it.next()).a();
+                }
+            }
+            return;
         }
-        try {
-            int[] iArr2 = b;
-            mng mngVar = mng.b;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
+        algVar.G = (byte) 1;
+        synchronized (algVar.F) {
+            Iterator it2 = skgVar.c.F.iterator();
+            while (it2.hasNext()) {
+                ieg iegVar = ((obg) it2.next()).a.e;
+                if (iegVar != null) {
+                    try {
+                        wu2 wu2Var = new wu2(i, null, null);
+                        xdg xdgVar = (xdg) iegVar;
+                        Parcel R = xdgVar.R();
+                        jmg.c(R, wu2Var);
+                        xdgVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        df1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", ieg.class.getSimpleName());
+                    }
+                }
+            }
         }
-        int[] iArr3 = new int[vs8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
+        skgVar.c.h();
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                b();
+                return;
+            case 2:
+                this.b.c.E.b(this.c);
+                return;
+            default:
+                skg skgVar = this.b;
+                alg algVar = skgVar.c;
+                algVar.G = (byte) 3;
+                int i = this.c;
+                synchronized (algVar.F) {
+                    Iterator it = skgVar.c.F.iterator();
+                    while (it.hasNext()) {
+                        ieg iegVar = ((obg) it.next()).a.e;
+                        if (iegVar != null) {
+                            try {
+                                xdg xdgVar = (xdg) iegVar;
+                                Parcel R = xdgVar.R();
+                                R.writeInt(i);
+                                xdgVar.V(R, 2);
+                            } catch (RemoteException e) {
+                                df1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", ieg.class.getSimpleName());
+                            }
+                        }
+                    }
+                }
+                return;
         }
     }
 }

@@ -1,100 +1,318 @@
 // default package
 
-import android.text.TextUtils;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class iza implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c3b b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class iza extends Thread {
+    public EGLSurface H;
+    public EGLContext I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int[] S;
+    public float T;
+    public final /* synthetic */ jza U;
+    public final hza c;
+    public final SurfaceTexture d;
+    public boolean f;
+    public int h;
+    public int n;
+    public int r;
+    public EGL10 w;
+    public EGLDisplay x;
+    public EGLConfig y;
+    public volatile boolean a = true;
+    public volatile boolean b = false;
+    public final Object e = new Object();
+    public final float s = nm.O(1.2f);
+    public boolean Q = true;
+    public int R = 0;
 
-    public /* synthetic */ iza(c3b c3bVar, String str, byte b) {
-        this.a = b;
-        this.b = c3bVar;
-        this.c = str;
+    public iza(jza jzaVar, SurfaceTexture surfaceTexture, int i, int i2, hza hzaVar) {
+        this.U = jzaVar;
+        this.c = hzaVar;
+        this.d = surfaceTexture;
+        this.h = i;
+        this.n = i2;
+        this.r = (int) Utilities.i(((i * i2) / 250000.0f) * 1000.0f, 10000.0f, 500.0f);
     }
 
-    @Override // java.lang.Runnable
+    public static void a() {
+        while (true) {
+            int glGetError = GLES20.glGetError();
+            if (glGetError == 0) {
+                return;
+            }
+            ug4.d("spoiler gles error " + glGetError);
+        }
+    }
+
+    public final void b() {
+        int[] iArr = this.S;
+        if (iArr != null) {
+            GLES20.glDeleteBuffers(2, iArr, 0);
+        }
+        int[] iArr2 = new int[2];
+        this.S = iArr2;
+        GLES20.glGenBuffers(2, iArr2, 0);
+        for (int i = 0; i < 2; i++) {
+            GLES20.glBindBuffer(34962, this.S[i]);
+            GLES20.glBufferData(34962, this.r * 24, null, 35048);
+        }
+        a();
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
     public final void run() {
-        switch (this.a) {
-            case 0:
-                c3b c3bVar = this.b;
-                String str = this.c;
-                e21.w(c3bVar.getContext(), ((String) gj7.w1(c3bVar.a).r4.W1.g) + str, false);
-                break;
-            case 1:
-                c3b c3bVar2 = this.b;
-                String str2 = this.c;
-                e21.w(c3bVar2.getContext(), ((String) gj7.w1(c3bVar2.a).r4.W1.g) + str2, false);
-                break;
-            case 2:
-                c3b c3bVar3 = this.b;
-                String str3 = this.c;
-                c3bVar3.dismiss();
-                e21.u(c3bVar3.getContext(), "https://" + gj7.w1(c3bVar3.a).S2 + "/" + str3);
-                break;
-            case 3:
-                c3b c3bVar4 = this.b;
-                String str4 = this.c;
-                e21.w(c3bVar4.getContext(), ((String) gj7.w1(c3bVar4.a).r4.W1.g) + str4, false);
-                break;
-            case 4:
-                c3b c3bVar5 = this.b;
-                String str5 = this.c;
-                e21.w(c3bVar5.getContext(), ((String) gj7.w1(c3bVar5.a).r4.W1.g) + str5, false);
-                break;
-            case 5:
-                c3b c3bVar6 = this.b;
-                String str6 = this.c;
-                e21.w(c3bVar6.getContext(), ((String) gj7.w1(c3bVar6.a).r4.W1.g) + str6, false);
-                break;
-            case 6:
-                c3b c3bVar7 = this.b;
-                String str7 = this.c;
-                e21.w(c3bVar7.getContext(), ((String) gj7.w1(c3bVar7.a).r4.W1.g) + str7, false);
-                break;
-            case 7:
-                c3b c3bVar8 = this.b;
-                String str8 = this.c;
-                long j = c3bVar8.R1;
-                c3bVar8.e2.setLoading(false);
-                if (!TextUtils.isEmpty(str8)) {
-                    c3bVar8.dismiss();
-                    e R = LaunchActivity.R();
-                    if (R != null) {
-                        if (R instanceof yv1) {
-                            yv1 yv1Var = (yv1) R;
-                            if (yv1Var.a() == j) {
-                                u41.b0(yv1Var).I(R.raw.gift, ki6.M0(2131744549, null), nm.X2(ki6.a0(null, null, 2131744547, fj3.s(j)))).k(true);
-                                break;
+        int i;
+        int i2;
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.w = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(0);
+        this.x = eglGetDisplay;
+        int i3 = 3;
+        int i4 = 2;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            this.a = false;
+        } else {
+            if (this.w.eglInitialize(eglGetDisplay, new int[2])) {
+                EGLConfig[] eGLConfigArr = new EGLConfig[1];
+                if (this.w.eglChooseConfig(this.x, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 64, 12344}, eGLConfigArr, 1, new int[1])) {
+                    EGLConfig eGLConfig = eGLConfigArr[0];
+                    this.y = eGLConfig;
+                    EGLContext eglCreateContext = this.w.eglCreateContext(this.x, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 3, 12344});
+                    this.I = eglCreateContext;
+                    if (eglCreateContext == null) {
+                        this.a = false;
+                    } else {
+                        EGLSurface eglCreateWindowSurface = this.w.eglCreateWindowSurface(this.x, this.y, this.d, null);
+                        this.H = eglCreateWindowSurface;
+                        if (eglCreateWindowSurface == null) {
+                            this.a = false;
+                        } else if (this.w.eglMakeCurrent(this.x, eglCreateWindowSurface, eglCreateWindowSurface, this.I)) {
+                            b();
+                            int glCreateShader = GLES20.glCreateShader(35633);
+                            int glCreateShader2 = GLES20.glCreateShader(35632);
+                            if (glCreateShader == 0 || glCreateShader2 == 0) {
+                                this.a = false;
+                            } else {
+                                GLES20.glShaderSource(glCreateShader, nm.z2(null, R.raw.spoiler_vertex));
+                                GLES20.glCompileShader(glCreateShader);
+                                int[] iArr = new int[1];
+                                GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+                                if (iArr[0] == 0) {
+                                    ug4.d("SpoilerEffect2, compile vertex shader error: " + GLES20.glGetShaderInfoLog(glCreateShader));
+                                    GLES20.glDeleteShader(glCreateShader);
+                                    this.a = false;
+                                } else {
+                                    GLES20.glShaderSource(glCreateShader2, nm.z2(null, R.raw.spoiler_fragment));
+                                    GLES20.glCompileShader(glCreateShader2);
+                                    GLES20.glGetShaderiv(glCreateShader2, 35713, iArr, 0);
+                                    if (iArr[0] == 0) {
+                                        ug4.d("SpoilerEffect2, compile fragment shader error: " + GLES20.glGetShaderInfoLog(glCreateShader2));
+                                        GLES20.glDeleteShader(glCreateShader2);
+                                        this.a = false;
+                                    } else {
+                                        int glCreateProgram = GLES20.glCreateProgram();
+                                        this.J = glCreateProgram;
+                                        if (glCreateProgram == 0) {
+                                            this.a = false;
+                                        } else {
+                                            GLES20.glAttachShader(glCreateProgram, glCreateShader);
+                                            GLES20.glAttachShader(this.J, glCreateShader2);
+                                            GLES30.glTransformFeedbackVaryings(this.J, new String[]{"outPosition", "outVelocity", "outTime", "outDuration"}, 35980);
+                                            GLES20.glLinkProgram(this.J);
+                                            GLES20.glGetProgramiv(this.J, 35714, iArr, 0);
+                                            int i5 = iArr[0];
+                                            int i6 = this.J;
+                                            if (i5 == 0) {
+                                                ug4.d("SpoilerEffect2, link draw program error: " + GLES20.glGetProgramInfoLog(i6));
+                                                this.a = false;
+                                            } else {
+                                                this.K = GLES20.glGetUniformLocation(i6, "reset");
+                                                this.L = GLES20.glGetUniformLocation(this.J, "time");
+                                                this.M = GLES20.glGetUniformLocation(this.J, "deltaTime");
+                                                this.N = GLES20.glGetUniformLocation(this.J, "size");
+                                                this.O = GLES20.glGetUniformLocation(this.J, "r");
+                                                this.P = GLES20.glGetUniformLocation(this.J, "seed");
+                                                GLES20.glViewport(0, 0, this.h, this.n);
+                                                GLES20.glEnable(3042);
+                                                GLES20.glBlendFunc(770, 771);
+                                                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                                                GLES20.glUseProgram(this.J);
+                                                GLES20.glUniform2f(this.N, this.h, this.n);
+                                                GLES20.glUniform1f(this.K, this.Q ? 1.0f : 0.0f);
+                                                GLES20.glUniform1f(this.O, this.s);
+                                                GLES20.glUniform1f(this.P, Utilities.c.nextInt(256) / 256.0f);
+                                            }
+                                        }
+                                    }
+                                }
                             }
+                        } else {
+                            this.a = false;
                         }
-                        yv7 f = yv7.f(c3bVar8.a);
-                        Long valueOf = Long.valueOf(j);
-                        Boolean bool = Boolean.FALSE;
-                        f.k(6, valueOf, bool);
-                        yv7.f(c3bVar8.a).k(5, Long.valueOf(j), bool);
-                        yv1 ra = yv1.ra(j);
-                        ra.whenFullyVisible(new r0b((Object) c3bVar8, (Object) ra, (byte) 3));
-                        R.presentFragment(ra);
-                        break;
                     }
                 } else {
-                    c3bVar8.D2(0, true, null);
-                    break;
+                    this.a = false;
                 }
-                break;
-            default:
-                c3b c3bVar9 = this.b;
-                nm.g(this.c);
-                n41 k = c3bVar9.i().k(false);
-                k.u = true;
-                k.j();
-                break;
+            } else {
+                this.a = false;
+            }
         }
+        long nanoTime = System.nanoTime();
+        while (this.a) {
+            long nanoTime2 = System.nanoTime();
+            double d = (nanoTime2 - nanoTime) / 1.0E9d;
+            jza jzaVar = this.U;
+            double d2 = jzaVar.a;
+            if (d < d2) {
+                double d3 = d2 - d;
+                long j = (long) (d3 * 1000.0d);
+                i = i3;
+                i2 = i4;
+                try {
+                    Thread.sleep(j, (int) ((d3 - (j / 1000.0d)) * 1.0E9d));
+                } catch (Exception unused) {
+                }
+                d = this.U.a;
+            } else {
+                i = i3;
+                i2 = i4;
+                double d4 = jzaVar.b;
+                if (d > d4) {
+                    d = d4;
+                }
+            }
+            while (this.b) {
+                try {
+                    Thread.sleep(1000L);
+                } catch (Exception unused2) {
+                }
+            }
+            synchronized (this.e) {
+                if (this.f) {
+                    GLES20.glUniform2f(this.N, this.h, this.n);
+                    GLES20.glViewport(0, 0, this.h, this.n);
+                    int i7 = (int) Utilities.i(((this.h * this.n) / 250000.0f) * 1000.0f, 10000.0f, 500.0f);
+                    if (i7 > this.r) {
+                        this.Q = true;
+                        b();
+                    }
+                    this.r = i7;
+                    this.f = false;
+                }
+            }
+            float f = (float) d;
+            EGL10 egl102 = this.w;
+            EGLDisplay eGLDisplay = this.x;
+            EGLSurface eGLSurface = this.H;
+            if (egl102.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.I)) {
+                float f2 = f * 0.65f;
+                float f3 = this.T + f2;
+                this.T = f3;
+                if (f3 > 1000.0f) {
+                    this.T = 0.0f;
+                }
+                GLES20.glClear(TLObject.FLAG_14);
+                GLES20.glBindBuffer(34962, this.S[this.R]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 24, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 24, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 1, 5126, false, 24, 16);
+                GLES20.glEnableVertexAttribArray(i2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 24, 20);
+                GLES20.glEnableVertexAttribArray(i);
+                GLES30.glBindBufferBase(35982, 0, this.S[1 - this.R]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 24, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 24, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 1, 5126, false, 24, 16);
+                GLES20.glEnableVertexAttribArray(i2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 24, 20);
+                GLES20.glEnableVertexAttribArray(i);
+                GLES20.glUniform1f(this.L, this.T);
+                GLES20.glUniform1f(this.M, f2);
+                GLES30.glBeginTransformFeedback(0);
+                GLES20.glDrawArrays(0, 0, this.r);
+                GLES30.glEndTransformFeedback();
+                if (this.Q) {
+                    this.Q = false;
+                    GLES20.glUniform1f(this.K, 0.0f);
+                }
+                this.R = 1 - this.R;
+                this.w.eglSwapBuffers(this.x, this.H);
+                a();
+            } else {
+                this.a = false;
+            }
+            nm.r(this.c);
+            nm.h3(this.c);
+            i3 = i;
+            nanoTime = nanoTime2;
+            i4 = i2;
+        }
+        int i8 = i4;
+        int[] iArr2 = this.S;
+        if (iArr2 != null) {
+            try {
+                GLES20.glDeleteBuffers(i8, iArr2, 0);
+            } catch (Exception e) {
+                ug4.g(e, true);
+            }
+            this.S = null;
+        }
+        int i9 = this.J;
+        if (i9 != 0) {
+            try {
+                GLES20.glDeleteProgram(i9);
+            } catch (Exception e2) {
+                ug4.g(e2, true);
+            }
+            this.J = 0;
+        }
+        EGL10 egl103 = this.w;
+        if (egl103 != null) {
+            try {
+                EGLDisplay eGLDisplay2 = this.x;
+                EGLSurface eGLSurface2 = EGL10.EGL_NO_SURFACE;
+                egl103.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL10.EGL_NO_CONTEXT);
+            } catch (Exception e3) {
+                ug4.g(e3, true);
+            }
+            try {
+                this.w.eglDestroySurface(this.x, this.H);
+            } catch (Exception e4) {
+                ug4.g(e4, true);
+            }
+            try {
+                this.w.eglDestroyContext(this.x, this.I);
+            } catch (Exception e5) {
+                ug4.g(e5, true);
+            }
+        }
+        try {
+            this.d.release();
+        } catch (Exception e6) {
+            ug4.g(e6, true);
+        }
+        a();
     }
 }

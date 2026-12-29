@@ -1,11 +1,114 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.io.Serializable;
+import java.util.Iterator;
+
 /* loaded from: classes.dex */
-public abstract class cjg {
-    public static final /* synthetic */ int a = 0;
+public final class cjg implements Serializable, Iterable {
+    public static final cjg c = new cjg(epg.b);
+    public static final pig d;
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        cjg.class.getClassLoader();
+        d = mgg.a() ? new jif() : new rdf();
+    }
+
+    public cjg(byte[] bArr) {
+        this.b = bArr;
+    }
+
+    public static cjg g(int i, int i2, byte[] bArr) {
+        return new cjg(d.c(i, i2, bArr));
+    }
+
+    public final int c() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof cjg) || size() != ((cjg) obj).size()) {
+            return false;
+        }
+        if (size() == 0) {
+            return true;
+        }
+        if (!(obj instanceof cjg)) {
+            return obj.equals(this);
+        }
+        cjg cjgVar = (cjg) obj;
+        int i = this.a;
+        int i2 = cjgVar.a;
+        if (i != 0 && i2 != 0 && i != i2) {
+            return false;
+        }
+        int size = size();
+        if (size > cjgVar.size()) {
+            int size2 = size();
+            StringBuilder sb = new StringBuilder(40);
+            sb.append("Length too large: ");
+            sb.append(size);
+            sb.append(size2);
+            throw new IllegalArgumentException(sb.toString());
+        }
+        if (size > cjgVar.size()) {
+            int size3 = cjgVar.size();
+            StringBuilder sb2 = new StringBuilder(59);
+            sb2.append("Ran off end of other: 0, ");
+            sb2.append(size);
+            sb2.append(", ");
+            sb2.append(size3);
+            throw new IllegalArgumentException(sb2.toString());
+        }
+        byte[] bArr = cjgVar.b;
+        int c2 = c() + size;
+        int c3 = c();
+        int c4 = cjgVar.c();
+        while (c3 < c2) {
+            if (this.b[c3] != bArr[c4]) {
+                return false;
+            }
+            c3++;
+            c4++;
+        }
+        return true;
+    }
+
+    public final byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int size = size();
+        int c2 = c();
+        int i2 = size;
+        for (int i3 = c2; i3 < c2 + size; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new e71(this);
+    }
+
+    public final int size() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
     }
 }

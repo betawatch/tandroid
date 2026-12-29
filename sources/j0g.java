@@ -1,74 +1,41 @@
 // default package
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-import org.telegram.tgnet.TLObject;
+import java.io.BufferedOutputStream;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public class j0g extends t2i {
-    public final WindowInsetsController a;
-    public final Window b;
-
-    public j0g(Window window, p77 p77Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
-    }
-
-    @Override // t2i
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override // t2i
-    public boolean b() {
-        this.a.setSystemBarsAppearance(0, 0);
-        return (this.a.getSystemBarsAppearance() & 16) != 0;
-    }
-
-    @Override // t2i
-    public boolean c() {
-        this.a.setSystemBarsAppearance(0, 0);
-        return (this.a.getSystemBarsAppearance() & 8) != 0;
-    }
-
-    @Override // t2i
-    public final void d() {
-        i(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override // t2i
-    public final void e(boolean z) {
-        if (z) {
-            h(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(8, 8);
-        } else {
-            i(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(0, 8);
+public final class j0g extends BufferedOutputStream {
+    public final void a(i0g i0gVar) {
+        byte[] bArr;
+        write((i0gVar.a ? 128 : 0) | (i0gVar.b ? 64 : 0) | (i0gVar.c ? 32 : 0) | (i0gVar.d ? 16 : 0) | (i0gVar.e & 15));
+        byte[] bArr2 = i0gVar.g;
+        int length = bArr2 == null ? 0 : bArr2.length;
+        write(length <= 125 ? length | 128 : length <= 65535 ? ex7.c4 : 255);
+        byte[] bArr3 = i0gVar.g;
+        int length2 = bArr3 == null ? 0 : bArr3.length;
+        if (length2 > 125) {
+            if (length2 <= 65535) {
+                bArr = new byte[]{(byte) ((length2 >> 8) & ex7.d4), (byte) (length2 & ex7.d4)};
+            } else {
+                bArr = new byte[8];
+                for (int i = 7; i >= 0; i--) {
+                    bArr[i] = (byte) (length2 & ex7.d4);
+                    length2 >>>= 8;
+                }
+            }
+            write(bArr);
         }
-    }
-
-    @Override // t2i
-    public void f() {
-        this.b.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(TLObject.FLAG_12);
-    }
-
-    @Override // t2i
-    public final void g() {
-        this.a.show(519);
-    }
-
-    public final void h(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+        byte[] bArr4 = new byte[4];
+        bo7.a.nextBytes(bArr4);
+        write(bArr4);
+        byte[] bArr5 = i0gVar.g;
+        if (bArr5 == null) {
+            return;
+        }
+        byte[] bArr6 = new byte[bArr5.length];
+        for (int i2 = 0; i2 < bArr5.length; i2++) {
+            bArr6[i2] = (byte) ((bArr5[i2] ^ bArr4[i2 % 4]) & ex7.d4);
+        }
+        write(bArr6);
     }
 }

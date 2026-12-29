@@ -2,54 +2,28 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class lwc extends zsc {
-    public hic notify_settings;
-    public ugc peer;
+public final class lwc extends rvc {
+    public long channel_id;
+    public boolean enabled;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "updateNotifySettings";
+        return "updateChannelViewForumAsMessages";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        TLObject zgcVar;
-        int readInt32 = inputSerializedData.readInt32(z);
-        switch (readInt32) {
-            case -1613493288:
-                zgcVar = new zgc();
-                break;
-            case -1261946036:
-                zgcVar = new ahc();
-                break;
-            case -1103664743:
-                zgcVar = new xgc();
-                break;
-            case -1073230141:
-                zgcVar = new wgc();
-                break;
-            case -703403793:
-                zgcVar = new vgc();
-                break;
-            case 577659656:
-                zgcVar = new ygc();
-                break;
-            default:
-                zgcVar = null;
-                break;
-        }
-        this.peer = (ugc) TLObject.TLdeserialize("NotifyPeer", zgcVar, inputSerializedData, readInt32, z);
-        this.notify_settings = hic.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        this.channel_id = inputSerializedData.readInt64(z);
+        this.enabled = inputSerializedData.readBool(z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-1094555409);
-        this.peer.serializeToStream(outputSerializedData);
-        this.notify_settings.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(129403168);
+        outputSerializedData.writeInt64(this.channel_id);
+        outputSerializedData.writeBool(this.enabled);
     }
 }

@@ -10,19 +10,19 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ex extends View implements bhe, mx {
+public final class ex extends View implements xje, mx {
     public kx a;
     public TL_iv.pageBlockTitle b;
     public int c;
     public int d;
-    public final kp5 e;
+    public final mp5 e;
     public final my f;
 
-    public ex(Activity activity, kp5 kp5Var, my myVar) {
+    public ex(Activity activity, mp5 mp5Var, my myVar) {
         super(activity);
-        this.e = kp5Var;
+        this.e = mp5Var;
         this.f = myVar;
     }
 
@@ -32,7 +32,7 @@ public final class ex extends View implements bhe, mx {
         if (kxVar == null) {
             return -1;
         }
-        return vs8.i(this.e, 18.0f, kxVar.m() + kxVar.s);
+        return nu8.i(this.e, 18.0f, kxVar.m() + kxVar.s);
     }
 
     @Override // mx
@@ -41,7 +41,7 @@ public final class ex extends View implements bhe, mx {
         if (kxVar == null) {
             return -1;
         }
-        return vs8.D(this.e, 18.0f, kxVar.n() + kxVar.s);
+        return nu8.D(this.e, 18.0f, kxVar.n() + kxVar.s);
     }
 
     @Override // mx
@@ -50,14 +50,14 @@ public final class ex extends View implements bhe, mx {
         if (kxVar == null) {
             return -1;
         }
-        return vs8.D(this.e, 18.0f, kxVar.o() + kxVar.s);
+        return nu8.D(this.e, 18.0f, kxVar.o() + kxVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return vs8.a(this);
+        return nu8.a(this);
     }
 
-    @Override // bhe
+    @Override // xje
     public final void h(ArrayList arrayList) {
         kx kxVar = this.a;
         if (kxVar != null) {
@@ -114,31 +114,31 @@ public final class ex extends View implements bhe, mx {
         ex exVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        kp5 kp5Var = this.e;
-        kp5Var.getClass();
+        mp5 mp5Var = this.e;
+        mp5Var.getClass();
         this.c = nm.M(18.0f);
         TL_iv.pageBlockTitle pageblocktitle = this.b;
         if (pageblocktitle != null) {
             if (pageblocktitle.first) {
-                kp5Var.getClass();
+                mp5Var.getClass();
                 i3 = nm.M(8.0f);
-                kp5Var.getClass();
+                mp5Var.getClass();
                 this.d = nm.M(16.0f);
             } else {
-                kp5Var.getClass();
+                mp5Var.getClass();
                 this.d = nm.M(8.0f);
                 i3 = 0;
             }
             TL_iv.RichText richText = this.b.text;
-            kp5 kp5Var2 = this.e;
-            int i4 = vs8.i(kp5Var2, 36.0f, size);
+            mp5 mp5Var2 = this.e;
+            int i4 = nu8.i(mp5Var2, 36.0f, size);
             TL_iv.pageBlockTitle pageblocktitle2 = this.b;
             my myVar = this.f;
             exVar = this;
-            kx n = l.n(kp5Var2, exVar, null, richText, i4, 0, pageblocktitle2, (myVar == null || !myVar.K) ? Layout.Alignment.ALIGN_NORMAL : t8b.a(), 0, this.f);
+            kx n = l.n(mp5Var2, exVar, null, richText, i4, 0, pageblocktitle2, (myVar == null || !myVar.K) ? Layout.Alignment.ALIGN_NORMAL : mab.a(), 0, this.f);
             exVar.a = n;
             if (n != null) {
-                kp5Var.getClass();
+                mp5Var.getClass();
                 i3 += exVar.a.d.getHeight() + nm.M(16.0f);
                 kx kxVar = exVar.a;
                 kxVar.s = exVar.c;

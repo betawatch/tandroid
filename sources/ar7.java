@@ -1,16 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class ar7 {
-    public final int a;
-    public final byte b;
-    public final int c;
+    public final o55 a;
+    public final long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ar7(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public ar7(o55 o55Var, long j) {
+        this.a = o55Var;
+        this.b = j;
     }
 }

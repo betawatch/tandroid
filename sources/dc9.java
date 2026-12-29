@@ -1,296 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.drawable.ColorDrawable;
-import android.os.Build;
-import android.util.LongSparseArray;
-import android.widget.FrameLayout;
-import j$.util.Comparator$-CC;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class dc9 extends FrameLayout {
-    public bc9 H;
-    public cc9 I;
-    public cc9 J;
-    public ac9 K;
-    public final ArrayList L;
-    public final ArrayList M;
-    public t97 N;
-    public final wie O;
-    public int a;
-    public final int b;
-    public final xa7 c;
-    public final TLRPC.Reaction d;
-    public final vb9 e;
-    public final wb9 f;
-    public final yb9 h;
-    public final ArrayList n;
-    public final LongSparseArray r;
-    public String s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
-
-    public dc9(Context context, wie wieVar, int i, xa7 xa7Var, TLRPC.ReactionCount reactionCount, boolean z) {
-        super(context);
-        this.n = new ArrayList();
-        this.r = new LongSparseArray();
-        byte b = 1;
-        this.y = true;
-        ArrayList arrayList = new ArrayList();
-        this.L = arrayList;
-        this.M = new ArrayList();
-        this.b = i;
-        this.c = xa7Var;
-        TLRPC.Reaction reaction = reactionCount == null ? null : reactionCount.reaction;
-        this.d = reaction;
-        this.O = wieVar;
-        this.a = reactionCount == null ? 6 : reactionCount.count;
-        vb9 vb9Var = new vb9(this, context, wieVar);
-        this.e = vb9Var;
-        tb6 tb6Var = new tb6();
-        vb9Var.setLayoutManager(tb6Var);
-        byte b2 = 0;
-        if (Build.VERSION.SDK_INT >= 29) {
-            vb9Var.setVerticalScrollbarThumbDrawable(new ColorDrawable(aje.v0(null, aje.c6, false)));
-        }
-        wb9 wb9Var = new wb9(this, i, context, wieVar, z);
-        this.f = wb9Var;
-        vb9Var.setAdapter(wb9Var);
-        vb9Var.setOnItemClickListener(new i79(this, b));
-        vb9Var.setOnItemLongClickListener(new tb9(this, b2));
-        vb9Var.l(new xb9(this, tb6Var));
-        vb9Var.setVerticalScrollBarEnabled(true);
-        vb9Var.setAlpha(0.0f);
-        addView(vb9Var, nqh.c(-1.0f, -1));
-        yb9 yb9Var = new yb9(this, context, wieVar);
-        this.h = yb9Var;
-        yb9Var.e(aje.A8, aje.c6, -1);
-        yb9Var.setIsSingleCell(true);
-        yb9Var.setItemsCount(this.a);
-        addView(yb9Var, nqh.c(-1.0f, -1));
-        if (reaction != null && (reaction instanceof TLRPC.TL_reactionCustomEmoji) && !gj7.w1(i).T3()) {
-            arrayList.clear();
-            arrayList.add(id9.e(reaction));
-            e();
-        }
-        yb9Var.setViewType(arrayList.isEmpty() ? 16 : 23);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public int getLoadCount() {
-        return this.d == null ? 100 : 50;
-    }
-
-    public final /* synthetic */ void b(TLObject tLObject) {
-        ArrayList arrayList;
-        if (!(tLObject instanceof mcd)) {
-            this.w = false;
-            return;
-        }
-        mcd mcdVar = (mcd) tLObject;
-        int i = this.b;
-        gj7.w1(i).q4(mcdVar.users, false);
-        gj7.w1(i).j4(mcdVar.chats, false);
-        HashSet hashSet = new HashSet();
-        int i2 = 0;
-        while (true) {
-            int size = mcdVar.reactions.size();
-            arrayList = this.n;
-            if (i2 >= size) {
-                break;
-            }
-            arrayList.add(mcdVar.reactions.get(i2));
-            long G1 = xa7.G1(mcdVar.reactions.get(i2).peer_id);
-            LongSparseArray longSparseArray = this.r;
-            ArrayList arrayList2 = (ArrayList) longSparseArray.get(G1);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-            }
-            int i3 = 0;
-            while (i3 < arrayList2.size()) {
-                if (((kfc) arrayList2.get(i3)).reaction == null) {
-                    arrayList2.remove(i3);
-                    i3--;
-                }
-                i3++;
-            }
-            id9 e = id9.e(mcdVar.reactions.get(i2).reaction);
-            if (e.g != 0) {
-                hashSet.add(e);
-            }
-            arrayList2.add(mcdVar.reactions.get(i2));
-            longSparseArray.put(G1, arrayList2);
-            i2++;
-        }
-        if (this.d == null) {
-            ArrayList arrayList3 = this.L;
-            arrayList3.clear();
-            arrayList3.addAll(hashSet);
-            e();
-        }
-        Collections.sort(arrayList, Comparator$-CC.comparingInt(new tn((byte) 12)));
-        this.f.f();
-        if (!this.x) {
-            ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
-            duration.setInterpolator(h63.f);
-            duration.addUpdateListener(new py8(this, (byte) 10));
-            duration.addListener(new kw8((Object) this, (byte) 7));
-            duration.start();
-            f();
-            this.x = true;
-        }
-        String str = mcdVar.next_offset;
-        this.s = str;
-        if (str == null) {
-            this.y = false;
-        }
-        this.w = false;
-    }
-
-    public final void c() {
-        this.w = true;
-        int i = this.b;
-        gj7 w1 = gj7.w1(i);
-        zyd zydVar = new zyd();
-        xa7 xa7Var = this.c;
-        zydVar.peer = w1.n1(xa7.E0(xa7Var.k));
-        zydVar.id = xa7Var.j1();
-        zydVar.limit = getLoadCount();
-        zydVar.reaction = this.d;
-        zydVar.offset = this.s;
-        ConnectionsManager.getInstance(i).sendRequest(zydVar, new wj5(this, (byte) 23), 64);
-    }
-
-    public final void d(List list) {
-        ArrayList arrayList = this.n;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                pb9 pb9Var = (pb9) it.next();
-                TLObject tLObject = pb9Var.a;
-                if (pb9Var.c > 0) {
-                    int i = 0;
-                    while (true) {
-                        if (i < arrayList.size()) {
-                            kfc kfcVar = (kfc) arrayList.get(i);
-                            if (kfcVar != null && kfcVar.date <= 0 && xa7.G1(kfcVar.peer_id) == pb9Var.b) {
-                                kfcVar.date = pb9Var.c;
-                                kfcVar.dateIsSeen = true;
-                                break;
-                            }
-                            i++;
-                        } else {
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        ArrayList arrayList2 = new ArrayList(list.size());
-        Iterator it2 = list.iterator();
-        while (it2.hasNext()) {
-            pb9 pb9Var2 = (pb9) it2.next();
-            long j = pb9Var2.b;
-            TLObject tLObject2 = pb9Var2.a;
-            LongSparseArray longSparseArray = this.r;
-            if (((ArrayList) longSparseArray.get(j)) == null) {
-                lfc lfcVar = new lfc();
-                lfcVar.reaction = null;
-                if (tLObject2 instanceof qzc) {
-                    tic ticVar = new tic();
-                    lfcVar.peer_id = ticVar;
-                    ticVar.user_id = ((qzc) tLObject2).id;
-                } else if (tLObject2 instanceof tub) {
-                    ric ricVar = new ric();
-                    lfcVar.peer_id = ricVar;
-                    ricVar.chat_id = ((tub) tLObject2).id;
-                }
-                lfcVar.date = pb9Var2.c;
-                lfcVar.dateIsSeen = true;
-                ArrayList arrayList3 = new ArrayList();
-                arrayList3.add(lfcVar);
-                longSparseArray.put(xa7.G1(lfcVar.peer_id), arrayList3);
-                arrayList2.add(lfcVar);
-            }
-        }
-        arrayList.isEmpty();
-        arrayList.addAll(arrayList2);
-        Collections.sort(arrayList, Comparator$-CC.comparingInt(new tn((byte) 11)));
-        this.f.f();
-        f();
-    }
-
-    public final void e() {
-        int i;
-        ArrayList arrayList = this.M;
-        arrayList.clear();
-        ArrayList arrayList2 = new ArrayList();
-        HashSet hashSet = new HashSet();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList3 = this.L;
-            int size = arrayList3.size();
-            i = this.b;
-            if (i2 >= size) {
-                break;
-            }
-            x7c n1 = xa7.n1(cn.e(i, ((id9) arrayList3.get(i2)).g));
-            if (n1 != null && !hashSet.contains(Long.valueOf(n1.id))) {
-                arrayList2.add(n1);
-                hashSet.add(Long.valueOf(n1.id));
-            }
-            i2++;
-        }
-        if (gj7.w1(i).T3()) {
-            return;
-        }
-        arrayList.addAll(arrayList2);
-        t97 t97Var = new t97(this.b, 1, this.O, getContext(), arrayList2);
-        this.N = t97Var;
-        t97Var.O = false;
-    }
-
-    public final void f() {
-        if (this.H != null) {
-            int size = this.n.size();
-            if (size == 0) {
-                size = this.a;
-            }
-            int M = nm.M(size * 50);
-            t97 t97Var = this.N;
-            if (t97Var != null) {
-                M = g59.v(8.0f, t97Var.getMeasuredHeight(), M);
-            }
-            vb9 vb9Var = this.e;
-            if (vb9Var.getMeasuredHeight() != 0) {
-                M = Math.min(vb9Var.getMeasuredHeight(), M);
-            }
-            this.H.i(this, M);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.x || this.w) {
-            return;
-        }
-        c();
-    }
-
-    public void setPredictiveCount(int i) {
-        this.a = i;
-        this.h.setItemsCount(i);
-    }
+/* loaded from: classes.dex */
+public abstract class dc9 {
+    public static final int[] a = {R.attr.background, R.attr.backgroundSplit, R.attr.backgroundStacked, R.attr.contentInsetEnd, R.attr.contentInsetEndWithActions, R.attr.contentInsetLeft, R.attr.contentInsetRight, R.attr.contentInsetStart, R.attr.contentInsetStartWithNavigation, R.attr.customNavigationLayout, R.attr.displayOptions, R.attr.divider, R.attr.elevation, R.attr.height, R.attr.hideOnContentScroll, R.attr.homeAsUpIndicator, R.attr.homeLayout, R.attr.icon, R.attr.indeterminateProgressStyle, R.attr.itemPadding, R.attr.logo, R.attr.navigationMode, R.attr.popupTheme, R.attr.progressBarPadding, R.attr.progressBarStyle, R.attr.subtitle, R.attr.subtitleTextStyle, R.attr.title, R.attr.titleTextStyle};
+    public static final int[] b = {android.R.attr.layout_gravity};
+    public static final int[] c = {android.R.attr.minWidth};
+    public static final int[] d = {R.attr.background, R.attr.backgroundSplit, R.attr.closeItemLayout, R.attr.height, R.attr.subtitleTextStyle, R.attr.titleTextStyle};
+    public static final int[] e = {android.R.attr.layout, R.attr.buttonIconDimen, R.attr.buttonPanelSideLayout, R.attr.listItemLayout, R.attr.listLayout, R.attr.multiChoiceItemLayout, R.attr.showTitle, R.attr.singleChoiceItemLayout};
+    public static final int[] f = {android.R.attr.src, R.attr.srcCompat, R.attr.tint, R.attr.tintMode};
+    public static final int[] g = {android.R.attr.thumb, R.attr.tickMark, R.attr.tickMarkTint, R.attr.tickMarkTintMode};
+    public static final int[] h = {android.R.attr.textAppearance, android.R.attr.drawableTop, android.R.attr.drawableBottom, android.R.attr.drawableLeft, android.R.attr.drawableRight, android.R.attr.drawableStart, android.R.attr.drawableEnd};
+    public static final int[] i = {android.R.attr.textAppearance, R.attr.autoSizeMaxTextSize, R.attr.autoSizeMinTextSize, R.attr.autoSizePresetSizes, R.attr.autoSizeStepGranularity, R.attr.autoSizeTextType, R.attr.drawableBottomCompat, R.attr.drawableEndCompat, R.attr.drawableLeftCompat, R.attr.drawableRightCompat, R.attr.drawableStartCompat, R.attr.drawableTint, R.attr.drawableTintMode, R.attr.drawableTopCompat, R.attr.emojiCompatEnabled, R.attr.firstBaselineToTopHeight, R.attr.fontFamily, R.attr.fontVariationSettings, R.attr.lastBaselineToBottomHeight, R.attr.lineHeight, R.attr.textAllCaps, R.attr.textLocale};
+    public static final int[] j = {android.R.attr.windowIsFloating, android.R.attr.windowAnimationStyle, R.attr.actionBarDivider, R.attr.actionBarItemBackground, R.attr.actionBarPopupTheme, R.attr.actionBarSize, R.attr.actionBarSplitStyle, R.attr.actionBarStyle, R.attr.actionBarTabBarStyle, R.attr.actionBarTabStyle, R.attr.actionBarTabTextStyle, R.attr.actionBarTheme, R.attr.actionBarWidgetTheme, R.attr.actionButtonStyle, R.attr.actionDropDownStyle, R.attr.actionMenuTextAppearance, R.attr.actionMenuTextColor, R.attr.actionModeBackground, R.attr.actionModeCloseButtonStyle, R.attr.actionModeCloseContentDescription, R.attr.actionModeCloseDrawable, R.attr.actionModeCopyDrawable, R.attr.actionModeCutDrawable, R.attr.actionModeFindDrawable, R.attr.actionModePasteDrawable, R.attr.actionModePopupWindowStyle, R.attr.actionModeSelectAllDrawable, R.attr.actionModeShareDrawable, R.attr.actionModeSplitBackground, R.attr.actionModeStyle, R.attr.actionModeTheme, R.attr.actionModeWebSearchDrawable, R.attr.actionOverflowButtonStyle, R.attr.actionOverflowMenuStyle, R.attr.activityChooserViewStyle, R.attr.alertDialogButtonGroupStyle, R.attr.alertDialogCenterButtons, R.attr.alertDialogStyle, R.attr.alertDialogTheme, R.attr.autoCompleteTextViewStyle, R.attr.borderlessButtonStyle, R.attr.buttonBarButtonStyle, R.attr.buttonBarNegativeButtonStyle, R.attr.buttonBarNeutralButtonStyle, R.attr.buttonBarPositiveButtonStyle, R.attr.buttonBarStyle, R.attr.buttonStyle, R.attr.buttonStyleSmall, R.attr.checkboxStyle, R.attr.checkedTextViewStyle, R.attr.colorAccent, R.attr.colorBackgroundFloating, R.attr.colorButtonNormal, R.attr.colorControlActivated, R.attr.colorControlHighlight, R.attr.colorControlNormal, R.attr.colorError, R.attr.colorPrimary, R.attr.colorPrimaryDark, R.attr.colorSwitchThumbNormal, R.attr.controlBackground, R.attr.dialogCornerRadius, R.attr.dialogPreferredPadding, R.attr.dialogTheme, R.attr.dividerHorizontal, R.attr.dividerVertical, R.attr.dropDownListViewStyle, R.attr.dropdownListPreferredItemHeight, R.attr.editTextBackground, R.attr.editTextColor, R.attr.editTextStyle, R.attr.homeAsUpIndicator, R.attr.imageButtonStyle, R.attr.listChoiceBackgroundIndicator, R.attr.listChoiceIndicatorMultipleAnimated, R.attr.listChoiceIndicatorSingleAnimated, R.attr.listDividerAlertDialog, R.attr.listMenuViewStyle, R.attr.listPopupWindowStyle, R.attr.listPreferredItemHeight, R.attr.listPreferredItemHeightLarge, R.attr.listPreferredItemHeightSmall, R.attr.listPreferredItemPaddingEnd, R.attr.listPreferredItemPaddingLeft, R.attr.listPreferredItemPaddingRight, R.attr.listPreferredItemPaddingStart, R.attr.panelBackground, R.attr.panelMenuListTheme, R.attr.panelMenuListWidth, R.attr.popupMenuStyle, R.attr.popupWindowStyle, R.attr.radioButtonStyle, R.attr.ratingBarStyle, R.attr.ratingBarStyleIndicator, R.attr.ratingBarStyleSmall, R.attr.searchViewStyle, R.attr.seekBarStyle, R.attr.selectableItemBackground, R.attr.selectableItemBackgroundBorderless, R.attr.spinnerDropDownItemStyle, R.attr.spinnerStyle, R.attr.switchStyle, R.attr.textAppearanceLargePopupMenu, R.attr.textAppearanceListItem, R.attr.textAppearanceListItemSecondary, R.attr.textAppearanceListItemSmall, R.attr.textAppearancePopupMenuHeader, R.attr.textAppearanceSearchResultSubtitle, R.attr.textAppearanceSearchResultTitle, R.attr.textAppearanceSmallPopupMenu, R.attr.textColorAlertDialogListItem, R.attr.textColorSearchUrl, R.attr.toolbarNavigationButtonStyle, R.attr.toolbarStyle, R.attr.tooltipForegroundColor, R.attr.tooltipFrameBackground, R.attr.viewInflaterClass, R.attr.windowActionBar, R.attr.windowActionBarOverlay, R.attr.windowActionModeOverlay, R.attr.windowFixedHeightMajor, R.attr.windowFixedHeightMinor, R.attr.windowFixedWidthMajor, R.attr.windowFixedWidthMinor, R.attr.windowMinWidthMajor, R.attr.windowMinWidthMinor, R.attr.windowNoTitle};
+    public static final int[] k = {R.attr.allowStacking};
+    public static final int[] l = {android.R.attr.checkMark, R.attr.checkMarkCompat, R.attr.checkMarkTint, R.attr.checkMarkTintMode};
+    public static final int[] m = {android.R.attr.button, R.attr.buttonCompat, R.attr.buttonTint, R.attr.buttonTintMode};
+    public static final int[] n = {android.R.attr.gravity, android.R.attr.orientation, android.R.attr.baselineAligned, android.R.attr.baselineAlignedChildIndex, android.R.attr.weightSum, R.attr.divider, R.attr.dividerPadding, R.attr.measureWithLargestChild, R.attr.showDividers};
+    public static final int[] o = {android.R.attr.dropDownHorizontalOffset, android.R.attr.dropDownVerticalOffset};
+    public static final int[] p = {android.R.attr.enabled, android.R.attr.id, android.R.attr.visible, android.R.attr.menuCategory, android.R.attr.orderInCategory, android.R.attr.checkableBehavior};
+    public static final int[] q = {android.R.attr.icon, android.R.attr.enabled, android.R.attr.id, android.R.attr.checked, android.R.attr.visible, android.R.attr.menuCategory, android.R.attr.orderInCategory, android.R.attr.title, android.R.attr.titleCondensed, android.R.attr.alphabeticShortcut, android.R.attr.numericShortcut, android.R.attr.checkable, android.R.attr.onClick, R.attr.actionLayout, R.attr.actionProviderClass, R.attr.actionViewClass, R.attr.alphabeticModifiers, R.attr.contentDescription, R.attr.iconTint, R.attr.iconTintMode, R.attr.numericModifiers, R.attr.showAsAction, R.attr.tooltipText};
+    public static final int[] r = {android.R.attr.windowAnimationStyle, android.R.attr.itemTextAppearance, android.R.attr.horizontalDivider, android.R.attr.verticalDivider, android.R.attr.headerBackground, android.R.attr.itemBackground, android.R.attr.itemIconDisabledAlpha, R.attr.preserveIconSpacing, R.attr.subMenuArrow};
+    public static final int[] s = {android.R.attr.popupBackground, android.R.attr.popupAnimationStyle, R.attr.overlapAnchor};
+    public static final int[] t = {R.attr.paddingBottomNoButtons, R.attr.paddingTopNoTitle};
+    public static final int[] u = {android.R.attr.focusable, android.R.attr.maxWidth, android.R.attr.inputType, android.R.attr.imeOptions, R.attr.closeIcon, R.attr.commitIcon, R.attr.defaultQueryHint, R.attr.goIcon, R.attr.iconifiedByDefault, R.attr.layout, R.attr.queryBackground, R.attr.queryHint, R.attr.searchHintIcon, R.attr.searchIcon, R.attr.submitBackground, R.attr.suggestionRowLayout, R.attr.voiceIcon};
+    public static final int[] v = {android.R.attr.entries, android.R.attr.popupBackground, android.R.attr.prompt, android.R.attr.dropDownWidth, R.attr.popupTheme};
+    public static final int[] w = {android.R.attr.textSize, android.R.attr.typeface, android.R.attr.textStyle, android.R.attr.textColor, android.R.attr.textColorHint, android.R.attr.textColorLink, android.R.attr.shadowColor, android.R.attr.shadowDx, android.R.attr.shadowDy, android.R.attr.shadowRadius, android.R.attr.fontFamily, android.R.attr.textFontWeight, R.attr.fontFamily, R.attr.fontVariationSettings, R.attr.textAllCaps, R.attr.textLocale};
+    public static final int[] x = {android.R.attr.gravity, android.R.attr.minHeight, R.attr.buttonGravity, R.attr.collapseContentDescription, R.attr.collapseIcon, R.attr.contentInsetEnd, R.attr.contentInsetEndWithActions, R.attr.contentInsetLeft, R.attr.contentInsetRight, R.attr.contentInsetStart, R.attr.contentInsetStartWithNavigation, R.attr.logo, R.attr.logoDescription, R.attr.maxButtonHeight, R.attr.menu, R.attr.navigationContentDescription, R.attr.navigationIcon, R.attr.popupTheme, R.attr.subtitle, R.attr.subtitleTextAppearance, R.attr.subtitleTextColor, R.attr.title, R.attr.titleMargin, R.attr.titleMarginBottom, R.attr.titleMarginEnd, R.attr.titleMarginStart, R.attr.titleMarginTop, R.attr.titleMargins, R.attr.titleTextAppearance, R.attr.titleTextColor};
+    public static final int[] y = {android.R.attr.theme, android.R.attr.focusable, R.attr.paddingEnd, R.attr.paddingStart, R.attr.theme};
+    public static final int[] z = {android.R.attr.background, R.attr.backgroundTint, R.attr.backgroundTintMode};
+    public static final int[] A = {android.R.attr.id, android.R.attr.layout, android.R.attr.inflatedId};
 }

@@ -1,56 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class x52 extends sj6 {
-    public final /* synthetic */ byte H = 0;
-    public final /* synthetic */ uv7 I;
+public final class x52 extends sh9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b62 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x52(qj6 qj6Var, Context context, wie wieVar, boolean z) {
-        super(wieVar, context, false, z);
-        this.I = qj6Var;
+    public /* synthetic */ x52(b62 b62Var, byte b) {
+        this.a = b;
+        this.b = b62Var;
     }
 
-    @Override // of9
-    public final void f() {
-        byte b = this.H;
-        uv7 uv7Var = this.I;
+    @Override // sh9
+    public final void a(RecyclerView recyclerView, int i) {
+        mg9 mg9Var;
+        byte b = this.a;
+        b62 b62Var = this.b;
         switch (b) {
             case 0:
-                a62 a62Var = (a62) uv7Var;
-                x52 x52Var = a62Var.l0;
-                tta ttaVar = a62Var.Q;
-                if (ttaVar != null) {
-                    ttaVar.setShowSearchProgress(x52Var.w);
+                ov ovVar = b62Var.j0;
+                w22 w22Var = b62Var.d;
+                boolean z = i != 0;
+                b62Var.f0 = z;
+                if (!z && b62Var.d0 != null) {
+                    b62Var.d0 = null;
                 }
-                TextView textView = a62Var.P;
-                if (textView != null) {
-                    textView.setText(ki6.a0(null, null, 2131747734, x52Var.h));
+                if (i == 0) {
+                    int q0 = w22Var.q0();
+                    int i2 = w22Var.s;
+                    if (((w22Var.i3.b[0] - i2) - q0) + i2 < w22Var.N0() && (mg9Var = (mg9) ovVar.N(0)) != null) {
+                        View view = mg9Var.a;
+                        if (view.getTop() > 0) {
+                            ovVar.C0(0, view.getTop(), null);
+                            break;
+                        }
+                    }
                 }
-                super.f();
                 break;
             default:
-                qj6 qj6Var = (qj6) uv7Var;
-                tta ttaVar2 = qj6Var.r;
-                if (ttaVar2 != null) {
-                    ttaVar2.setShowSearchProgress(qj6Var.W.w);
+                if (i == 1 && b62Var.x0 && b62Var.y0) {
+                    w22 w22Var2 = b62Var.d;
+                    w22Var2.j(w22Var2.getCurrentFocus());
+                    break;
                 }
-                TextView textView2 = qj6Var.n;
-                if (textView2 != null) {
-                    textView2.setText(ki6.a0(null, null, 2131747734, qj6Var.W.h));
-                }
-                super.f();
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x52(a62 a62Var, Context context, wie wieVar, boolean z) {
-        super(wieVar, context, z, false);
-        this.I = a62Var;
+    @Override // sh9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                b62 b62Var = this.b;
+                b62Var.x0();
+                if (b62Var.d0 != null) {
+                    b62Var.e0 += i2;
+                }
+                b62Var.d.q1(b62Var, i2);
+                break;
+        }
     }
 }

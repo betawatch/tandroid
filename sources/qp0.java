@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qp0 implements ok, bva, aa2, d74 {
+public final /* synthetic */ class qp0 implements ok, wwa, ba2, e74 {
     public final /* synthetic */ yp0 a;
 
     public /* synthetic */ qp0(yp0 yp0Var) {
@@ -18,7 +18,7 @@ public final /* synthetic */ class qp0 implements ok, bva, aa2, d74 {
         yp0Var.b1(false, true);
     }
 
-    @Override // bva
+    @Override // wwa
     public final void m(int i) {
         yp0 yp0Var = this.a;
         int i2 = yp0Var.b2;
@@ -38,20 +38,20 @@ public final /* synthetic */ class qp0 implements ok, bva, aa2, d74 {
         int W0 = yp0Var.W0();
         for (int i4 = 0; i4 < ko0Var.f.getChildCount(); i4++) {
             View childAt = ko0Var.f.getChildAt(i4);
-            if (childAt instanceof zmb) {
-                vo voVar = ((zmb) childAt).r;
-                String G = W0 <= 0 ? "" : ki6.G(W0, "BoostingBoostsCountTitle", Integer.valueOf(W0));
+            if (childAt instanceof hpb) {
+                vo voVar = ((hpb) childAt).r;
+                String G = W0 <= 0 ? "" : fj6.G(W0, "BoostingBoostsCountTitle", Integer.valueOf(W0));
                 voVar.a();
                 voVar.c(G, true, true);
             }
-            if (childAt instanceof ba2) {
-                ba2 ba2Var = (ba2) childAt;
-                int F = ko0Var.F(ba2Var.getChat());
-                boolean V = pe2.V(ba2Var.x);
-                if (ba2Var.y) {
-                    ba2Var.setSubtitle(F >= 1 ? ki6.G(F, V ? "Subscribers" : "Members", new Object[0]) : ki6.M0(V ? 2131751313 : 2131754872, null));
+            if (childAt instanceof ca2) {
+                ca2 ca2Var = (ca2) childAt;
+                int F = ko0Var.F(ca2Var.getChat());
+                boolean V = qe2.V(ca2Var.x);
+                if (ca2Var.y) {
+                    ca2Var.setSubtitle(F >= 1 ? fj6.G(F, V ? "Subscribers" : "Members", new Object[0]) : fj6.M0(V ? 2131751313 : 2131754872, null));
                 } else {
-                    ba2Var.setSubtitle(ki6.G(W0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
+                    ca2Var.setSubtitle(fj6.G(W0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
                 }
             }
         }
@@ -59,7 +59,7 @@ public final /* synthetic */ class qp0 implements ok, bva, aa2, d74 {
         ko0Var.m(ko0Var.e.size() - 12, 12);
     }
 
-    @Override // bva
+    @Override // wwa
     public final void o() {
     }
 }

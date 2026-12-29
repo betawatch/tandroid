@@ -1,87 +1,79 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class eca extends dff {
-    public boolean A0;
-    public final /* synthetic */ jca B0;
-    public final /* synthetic */ jca C0;
+public final class eca extends FrameLayout {
+    public final int a;
+    public final sd0 b;
+    public final cg0 c;
+    public final TextView d;
+    public ViewPropertyAnimator e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eca(jca jcaVar, Context context) {
-        super(context);
-        this.C0 = jcaVar;
-        this.B0 = jcaVar;
+    public eca(Activity activity, int i) {
+        super(activity);
+        this.a = i;
+        this.b = new sd0((ule) null);
+        cg0 cg0Var = new cg0(activity);
+        this.c = cg0Var;
+        cg0Var.setRoundRadius(nm.M(15.0f));
+        addView(cg0Var, euh.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTextColor(-1);
+        textView.setTypeface(nm.o());
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, euh.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 12.0f);
+        textView2.setTextColor(yle.q1(0.85f, -1));
+        addView(textView2, euh.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
+        textView2.setText(nm.K2(fj6.M0(2131748443, null), false, nm.M(2.6666667f), nm.M(0.33f), 1.0f, R.drawable.msg_mini_forumarrow));
+        set(null);
     }
 
-    public final boolean A(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.A0 = true;
+    public final void a(boolean z, boolean z2) {
+        ViewPropertyAnimator viewPropertyAnimator = this.e;
+        if (viewPropertyAnimator != null) {
+            viewPropertyAnimator.cancel();
+            this.e = null;
         }
-        if (this.A0 && this.B0.y <= 0) {
-            try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception unused) {
-            }
+        if (!z2) {
+            setVisibility(z ? 0 : 8);
+            setAlpha(z ? 1.0f : 0.0f);
+        } else {
+            setVisibility(0);
+            ViewPropertyAnimator duration = animate().alpha(z ? 1.0f : 0.0f).setInterpolator(i63.h).withEndAction(new f18((Object) this, z, (byte) 11)).setDuration(320L);
+            this.e = duration;
+            duration.start();
         }
-        return false;
     }
 
-    public final boolean B(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.A0 = true;
+    public void set(g8c g8cVar) {
+        int i = this.a;
+        long e = g8cVar == null ? t9f.h(i).e() : gj3.m(g8cVar);
+        TextView textView = this.d;
+        cg0 cg0Var = this.c;
+        sd0 sd0Var = this.b;
+        if (e >= 0) {
+            k2d b2 = mk7.w1(i).b2(Long.valueOf(e));
+            sd0Var.p(b2);
+            cg0Var.g(b2, sd0Var);
+            textView.setText(faf.r(b2));
+            return;
         }
-        if (!this.A0 || this.B0.y > 0) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float y = motionEvent.getY();
-        currentTopOffset = this.C0.getCurrentTopOffset();
-        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // dff, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        jca jcaVar = this.C0;
-        currentTopOffset = jcaVar.getCurrentTopOffset();
-        if (y < currentTopOffset) {
-            return false;
-        }
-        currentTopOffset2 = jcaVar.getCurrentTopOffset();
-        if (Math.abs(currentTopOffset2 - jcaVar.d) > nm.M(1.0f)) {
-            return false;
-        }
-        return A(motionEvent);
-    }
-
-    @Override // dff, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        jca jcaVar = this.C0;
-        currentTopOffset = jcaVar.getCurrentTopOffset();
-        if (y < currentTopOffset) {
-            return false;
-        }
-        currentTopOffset2 = jcaVar.getCurrentTopOffset();
-        if (Math.abs(currentTopOffset2 - jcaVar.d) > nm.M(1.0f)) {
-            return false;
-        }
-        return B(motionEvent);
+        bxb O0 = mk7.w1(i).O0(Long.valueOf(-e));
+        sd0Var.o(O0);
+        cg0Var.g(O0, sd0Var);
+        textView.setText(O0 == null ? "" : O0.title);
     }
 }

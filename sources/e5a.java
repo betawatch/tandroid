@@ -1,97 +1,29 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class e5a extends ag9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zm3 b;
-    public final /* synthetic */ hm3 c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class e5a {
+    public static final e5a b;
+    public final rv5 a;
 
-    public /* synthetic */ e5a(hm3 hm3Var, zm3 zm3Var, byte b) {
-        this.a = b;
-        this.c = hm3Var;
-        this.b = zm3Var;
+    static {
+        xa8 xa8Var = new xa8((byte) 20, false);
+        xa8Var.b = rv5.p(2, 1, 5);
+        b = new e5a(xa8Var);
     }
 
-    @Override // ag9
-    public final void a(RecyclerView recyclerView, int i) {
-        byte b = this.a;
-        zm3 zm3Var = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    nm.x1(zm3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 1:
-                if (i == 1) {
-                    nm.x1(zm3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 2:
-                if (i == 1) {
-                    nm.x1(zm3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            default:
-                if (i == 1) {
-                    nm.x1(zm3Var.getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-        }
+    public e5a(xa8 xa8Var) {
+        this.a = (rv5) xa8Var.b;
     }
 
-    @Override // ag9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        dl3 dl3Var;
-        int i3;
-        kf9 kf9Var;
-        byte b = this.a;
-        hm3 hm3Var = this.c;
-        switch (b) {
-            case 0:
-                hm3Var.u0.W();
-                hm3Var.T();
-                break;
-            case 1:
-                hm3Var.B0.X();
-                hm3Var.T();
-                break;
-            case 2:
-                i5a i5aVar = hm3Var.h0;
-                tb6 tb6Var = hm3Var.i0;
-                int K0 = tb6Var.K0();
-                int M0 = tb6Var.M0();
-                int abs = Math.abs(tb6Var.M0() - K0) + 1;
-                int b2 = recyclerView.getAdapter().b();
-                if (abs > 0 && (((i5aVar.Y.a() != 0 && !i5aVar.b0) || !i5aVar.a0) && (M0 == b2 - 1 || ((dl3Var = i5aVar.Y) != null && dl3Var.a() != 0 && (i3 = i5aVar.c0) >= 0 && K0 <= i3 && M0 >= i3)))) {
-                    i5aVar.P();
-                }
-                hm3Var.T();
-                break;
-            default:
-                k5a k5aVar = hm3Var.p0;
-                if (k5aVar.e0 && !k5aVar.c0 && !TextUtils.isEmpty(k5aVar.h0) && (kf9Var = k5aVar.d) != null) {
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 < kf9Var.getChildCount()) {
-                            if (!(kf9Var.getChildAt(i4) instanceof kp4)) {
-                                i4++;
-                            } else if (k5aVar.e0 && !k5aVar.c0 && !TextUtils.isEmpty(k5aVar.h0)) {
-                                k5aVar.W(true);
-                            }
-                        }
-                    }
-                }
-                hm3Var.T();
-                break;
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof e5a) && this.a.equals(((e5a) obj).a);
+    }
+
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

@@ -1,66 +1,61 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h6a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n6a b;
+public final class h6a extends EditTextBoldCursor {
+    public final rm Q1;
+    public int R1;
+    public final uo S1;
+    public final /* synthetic */ ule T1;
 
-    public /* synthetic */ h6a(n6a n6aVar, byte b) {
-        this.a = b;
-        this.b = n6aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h6a(Context context, ule uleVar) {
+        super(context);
+        this.T1 = uleVar;
+        this.Q1 = new rm(this);
+        uo uoVar = new uo(false, true, true);
+        this.S1 = uoVar;
+        uoVar.n(0.2f, 160L, i63.h);
+        uoVar.w(nm.M(15.33f));
+        uoVar.setCallback(this);
+        uoVar.b = 5;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        n6a n6aVar = this.b;
-        switch (b) {
-            case 0:
-                h6a h6aVar = n6aVar.e0;
-                if (n6aVar.x != null) {
-                    n6aVar.f0 = r1.S() / n6aVar.x.U();
-                    m6a m6aVar = n6aVar.R;
-                    if (m6aVar != null) {
-                        m6aVar.Zc = (n6aVar.x.U() - n6aVar.x.S()) / 1000;
-                        n6aVar.R.o4();
-                        d7a seekBarWaveform = n6aVar.R.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = n6aVar.f0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            od2 od2Var = seekBarWaveform.n;
-                            if (od2Var != null) {
-                                od2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (n6aVar.x.c0()) {
-                        nm.r(h6aVar);
-                        nm.i3(h6aVar, 16L);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                n6aVar.c();
-                break;
-            case 2:
-                n6aVar.b();
-                break;
-            default:
-                if (n6aVar.d == null) {
-                    nm.h3(new h6a(n6aVar, (byte) 2));
-                    od2 od2Var2 = n6aVar.S;
-                    if (od2Var2 != null) {
-                        od2Var2.setVisibility(0);
-                        n6aVar.S.invalidate();
-                    }
-                }
-                MediaController.x().D0();
-                break;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.Q1.a(yle.u0(this.R1 < 0 ? yle.j7 : yle.J5, this.T1), false);
+        uo uoVar = this.S1;
+        uoVar.u(a);
+        uoVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        uoVar.draw(canvas);
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(36.0f), TLObject.FLAG_30));
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, sx3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        uo uoVar = this.S1;
+        if (uoVar != null) {
+            this.R1 = 12 - charSequence.length();
+            uoVar.a();
+            uoVar.t(this.R1 > 4 ? "" : String.valueOf(this.R1), true, true);
         }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.S1 || super.verifyDrawable(drawable);
     }
 }

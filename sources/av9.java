@@ -1,32 +1,58 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class av9 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a = 1;
-    public float b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class av9 {
+    public final xu9 a;
+    public final ArrayList b;
+    public final int c;
+    public final int d;
+    public final bv9 e;
+    public int f;
+    public int g;
+    public bv9 h;
 
-    public av9(int i) {
-        this.b = i;
+    public av9(xu9 xu9Var, ArrayList arrayList, int i, int i2, bv9 bv9Var, int i3, int i4, bv9 bv9Var2) {
+        this.a = xu9Var;
+        this.b = arrayList;
+        this.c = i;
+        this.d = i2;
+        this.e = bv9Var;
+        this.f = i3;
+        this.g = i4;
+        this.h = bv9Var2;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), nm.O(this.b));
-                break;
-            default:
-                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
-                break;
+    public final TL_iv.RichText a(int i) {
+        int i2 = i == this.c ? this.d : 0;
+        int i3 = i == this.f ? this.g : Integer.MAX_VALUE;
+        return (i2 == 0 && i3 == Integer.MAX_VALUE) ? (TL_iv.RichText) this.b.get(i) : b(i).b(i2, i3);
+    }
+
+    public final bv9 b(int i) {
+        if (i == this.c) {
+            return this.e;
         }
-    }
-
-    public av9(float f) {
-        this.b = f;
+        int i2 = this.f;
+        ArrayList arrayList = this.b;
+        xu9 xu9Var = this.a;
+        if (i != i2) {
+            TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
+            IdentityHashMap identityHashMap = new IdentityHashMap();
+            return new bv9(richText, identityHashMap, xu9Var.o(richText, 0, identityHashMap).length(), 0);
+        }
+        bv9 bv9Var = this.h;
+        if (bv9Var != null) {
+            return bv9Var;
+        }
+        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
+        IdentityHashMap identityHashMap2 = new IdentityHashMap();
+        bv9 bv9Var2 = new bv9(richText2, identityHashMap2, xu9Var.o(richText2, 0, identityHashMap2).length(), 0);
+        this.h = bv9Var2;
+        return bv9Var2;
     }
 }

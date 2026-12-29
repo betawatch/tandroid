@@ -1,32 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class op0 extends np0 {
     @Override // np0, gh0
     public final void d() {
-        this.c.setLayoutParams(nqh.d(40, 40.0f, (ki6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
-        boolean z = ki6.a0;
-        this.d.setLayoutParams(nqh.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 69.0f, 0.0f, z ? 69.0f : 20.0f, 0.0f));
-        boolean z2 = ki6.a0;
-        this.e.setLayoutParams(nqh.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 69.0f, 0.0f, z2 ? 69.0f : 20.0f, 0.0f));
+        this.c.setLayoutParams(euh.d(40, 40.0f, (fj6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        boolean z = fj6.a0;
+        this.d.setLayoutParams(euh.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 69.0f, 0.0f, z ? 69.0f : 20.0f, 0.0f));
+        boolean z2 = fj6.a0;
+        this.e.setLayoutParams(euh.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 69.0f, 0.0f, z2 ? 69.0f : 20.0f, 0.0f));
     }
 
-    public void setGiveaway(gkc gkcVar) {
-        cke.W(this.e, aje.l5, this.a);
-        boolean z = gkcVar instanceof ikc;
+    public void setGiveaway(ymc ymcVar) {
+        ane.W(this.e, yle.l5, this.a);
+        boolean z = ymcVar instanceof anc;
         eh0 eh0Var = this.d;
         sd0 sd0Var = this.b;
         if (z) {
-            ikc ikcVar = (ikc) gkcVar;
+            anc ancVar = (anc) ymcVar;
             sd0Var.f(26);
-            eh0Var.k(ki6.H(',', "BoostingStarsPreparedGiveawaySubscriptionsPlural", (int) ikcVar.stars));
-            setSubtitle(ki6.G(ikcVar.quantity, "AmongWinners", new Object[0]));
-        } else if (gkcVar instanceof hkc) {
-            eh0Var.k(ki6.M0(2131753283, null));
+            eh0Var.k(fj6.H(',', "BoostingStarsPreparedGiveawaySubscriptionsPlural", (int) ancVar.stars));
+            setSubtitle(fj6.G(ancVar.quantity, "AmongWinners", new Object[0]));
+        } else if (ymcVar instanceof zmc) {
+            eh0Var.k(fj6.M0(2131753283, null));
             sd0Var.f(16);
-            hkc hkcVar = (hkc) gkcVar;
-            int i = hkcVar.months;
+            zmc zmcVar = (zmc) ymcVar;
+            int i = zmcVar.months;
             if (i == 12) {
                 sd0Var.h(-31392, -2796986);
             } else if (i == 6) {
@@ -34,7 +34,7 @@ public final class op0 extends np0 {
             } else {
                 sd0Var.h(-6631068, -11945404);
             }
-            setSubtitle(ki6.G(gkcVar.quantity, "BoostingPreparedGiveawaySubscriptionsPlural", ki6.G(hkcVar.months, "Months", new Object[0])));
+            setSubtitle(fj6.G(ymcVar.quantity, "BoostingPreparedGiveawaySubscriptionsPlural", fj6.G(zmcVar.months, "Months", new Object[0])));
         }
         cg0 cg0Var = this.c;
         cg0Var.setImageDrawable(sd0Var);

@@ -6,9 +6,9 @@ import android.os.Build;
 import android.os.Handler;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class sk0 implements pz7 {
+public final class sk0 implements v08 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ zk0 b;
 
@@ -18,12 +18,12 @@ public final class sk0 implements pz7 {
     }
 
     /* JADX WARN: Removed duplicated region for block: B:33:0x00f7  */
-    @Override // pz7
+    @Override // v08
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void G0(Object obj) {
-        hq7 hq7Var;
+        mr7 mr7Var;
         byte b = this.a;
         zk0 zk0Var = this.b;
         switch (b) {
@@ -57,22 +57,22 @@ public final class sk0 implements pz7 {
                     int i2 = Build.VERSION.SDK_INT;
                     int i3 = 0;
                     if (i2 < 29 && ((i == 7 || i == 9) && n != null)) {
-                        KeyguardManager a = p46.a(n);
-                        if ((a == null ? false : p46.b(a)) && rqg.b(zk0Var.p0.c())) {
+                        KeyguardManager a = q46.a(n);
+                        if ((a == null ? false : q46.b(a)) && lug.b(zk0Var.p0.c())) {
                             zk0Var.T();
                             kl0 kl0Var = zk0Var.p0;
-                            hq7Var = kl0Var.q;
-                            if (hq7Var == null) {
-                                hq7Var = new hq7();
-                                kl0Var.q = hq7Var;
+                            mr7Var = kl0Var.q;
+                            if (mr7Var == null) {
+                                mr7Var = new mr7();
+                                kl0Var.q = mr7Var;
                             }
-                            kl0.f(hq7Var, null);
+                            kl0.f(mr7Var, null);
                             break;
                         }
                     }
                     if (zk0Var.S()) {
                         if (charSequence == null) {
-                            charSequence = akh.a(zk0Var.n(), i);
+                            charSequence = fnh.a(zk0Var.n(), i);
                         }
                         kl0 kl0Var2 = zk0Var.p0;
                         if (i == 5) {
@@ -111,10 +111,10 @@ public final class sk0 implements pz7 {
                         zk0Var.U(i, charSequence);
                     }
                     kl0 kl0Var3 = zk0Var.p0;
-                    hq7Var = kl0Var3.q;
-                    if (hq7Var == null) {
+                    mr7Var = kl0Var3.q;
+                    if (mr7Var == null) {
                     }
-                    kl0.f(hq7Var, null);
+                    kl0.f(mr7Var, null);
                 }
                 break;
             default:
@@ -122,12 +122,12 @@ public final class sk0 implements pz7 {
                     zk0Var.O(1);
                     zk0Var.P();
                     kl0 kl0Var4 = zk0Var.p0;
-                    hq7 hq7Var2 = kl0Var4.v;
-                    if (hq7Var2 == null) {
-                        hq7Var2 = new hq7();
-                        kl0Var4.v = hq7Var2;
+                    mr7 mr7Var2 = kl0Var4.v;
+                    if (mr7Var2 == null) {
+                        mr7Var2 = new mr7();
+                        kl0Var4.v = mr7Var2;
                     }
-                    kl0.f(hq7Var2, Boolean.FALSE);
+                    kl0.f(mr7Var2, Boolean.FALSE);
                     break;
                 }
                 break;

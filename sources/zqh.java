@@ -1,23 +1,19 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class zqh {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        ebh.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(eph.e(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+public final class zqh implements s08 {
+    public static final zqh a = new zqh();
+
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
     }
 
-    public static AbstractList b(List list, gx4 gx4Var) {
-        return list instanceof RandomAccess ? new bf6(list, gx4Var) : new cf6(list, gx4Var);
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

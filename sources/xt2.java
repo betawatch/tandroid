@@ -1,85 +1,62 @@
 // default package
 
-import android.view.View;
-import java.util.HashMap;
-import java.util.HashSet;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class xt2 {
-    public int a = 1;
-    public Object b;
-    public Object c;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class xt2 extends bu2 {
+    public final boolean d;
+    public final int e;
+    public volatile boolean f;
 
-    public abstract int a(View view);
-
-    public abstract int b(View view);
-
-    public abstract int c(View view);
-
-    public abstract int d(View view);
-
-    public abstract int e();
-
-    public abstract int f();
-
-    public abstract int g();
-
-    public abstract int h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract int k();
-
-    public abstract int l(View view);
-
-    public abstract int m(View view);
-
-    public final void n() {
-        this.a = 2;
+    public xt2(int i, String str, boolean z) {
+        super(str);
+        this.d = z;
+        this.e = i;
+        this.f = z;
     }
 
-    public final void o(String str) {
-        this.b = str;
-    }
-
-    public abstract void p(int i);
-
-    public final void q(bl2 bl2Var, au2 au2Var) {
-        String str = (String) this.c;
-        if (str != null && !str.isEmpty()) {
-            au2Var.b = (String) this.c;
+    @Override // bu2
+    public final boolean b(SharedPreferences.Editor editor, pcc pccVar) {
+        boolean z;
+        if (!(pccVar instanceof rcc) || (z = ((rcc) pccVar).value) == this.f) {
+            return false;
         }
-        HashMap hashMap = (HashMap) bl2Var.b;
-        String str2 = au2Var.a;
-        if (hashMap.containsKey(str2)) {
-            vce.b(h50.i("Config key registered twice: ", str2));
-        } else if (((HashSet) bl2Var.c).add(au2Var.e())) {
-            hashMap.put(str2, au2Var);
-        } else {
-            ua5.o(au2Var.e(), "Config storage key used twice: ");
+        this.f = z;
+        editor.putBoolean(e(), z);
+        return true;
+    }
+
+    @Override // bu2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        boolean z = this.f;
+        boolean z2 = this.d;
+        if (z == z2) {
+            return false;
+        }
+        this.f = z2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // bu2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = sharedPreferences.getBoolean(e(), this.d);
+        } catch (ClassCastException e) {
+            ug4.g(e, true);
+            this.f = this.d;
         }
     }
 
-    public final void r(boolean z, Number number) {
-        if (z) {
-            return;
-        }
-        throw new IllegalStateException("Config key " + s() + ": default " + number + " is outside its range");
+    public final boolean f() {
+        return this.f;
     }
 
-    public final String s() {
-        String str = (String) this.b;
-        if (str != null && !str.isEmpty()) {
-            return (String) this.b;
-        }
-        vce.b("Config key without a name");
-        return null;
-    }
-
-    public final void t(String str) {
-        this.c = str;
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

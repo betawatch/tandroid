@@ -1,11 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ft1 {
-    public final /* synthetic */ yv1 a;
+public final class ft1 extends bb2 {
+    public boolean Y0;
 
-    public ft1(yv1 yv1Var) {
-        this.a = yv1Var;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.Y0) {
+            return;
+        }
+        v0();
+        this.Y0 = true;
     }
 }

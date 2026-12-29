@@ -16,7 +16,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class lz0 {
     private final Path A;
@@ -31,7 +31,7 @@ public final class lz0 {
     public final Paint i;
     public final Paint j;
     public int k;
-    public final wu9 l;
+    public final qw9 l;
     public int m;
     public final int n;
     public boolean o;
@@ -40,8 +40,8 @@ public final class lz0 {
     public final Bitmap r;
     public final Drawable s;
     public int t;
-    public final qfe u;
-    public qfe v;
+    public final mie u;
+    public mie v;
     public float w;
     public final float[] x;
     private final Path y;
@@ -49,11 +49,11 @@ public final class lz0 {
 
     public lz0(View view, nz0 nz0Var) {
         TextPaint textPaint;
-        fhc fhcVar;
+        xjc xjcVar;
         Paint paint = new Paint(1);
         this.i = paint;
         this.j = new Paint(3);
-        wu9 d0 = aje.d0(822083583, 1, -1);
+        qw9 d0 = yle.d0(822083583, 1, -1);
         this.l = d0;
         this.t = -1;
         this.x = new float[8];
@@ -68,13 +68,13 @@ public final class lz0 {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeJoin(Paint.Join.ROUND);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        h63 h63Var = h63.h;
-        this.e = new sn(320L, view, h63Var);
-        this.f = new sn(320L, view, h63Var);
+        i63 i63Var = i63.h;
+        this.e = new sn(320L, view, i63Var);
+        this.f = new sn(320L, view, i63Var);
         this.r = nz0Var.F;
         String b = nz0Var.b();
         textPaint = oz0.getTextPaint();
-        this.u = new qfe(nz3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, nm.o());
+        this.u = new mie(oz3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, nm.o());
         int i = nz0Var.q;
         this.n = i;
         this.p = nm.B(i) < 0.721f;
@@ -83,7 +83,7 @@ public final class lz0 {
             ArrayList arrayList = lVar.h0;
             if (!arrayList.isEmpty()) {
                 Object g = h50.g(1, arrayList);
-                if ((g instanceof j2d) && ((fhcVar = ((j2d) g).cached_page) == null || fhcVar.local == null)) {
+                if ((g instanceof d5d) && ((xjcVar = ((d5d) g).cached_page) == null || xjcVar.local == null)) {
                     this.s = view.getContext().getResources().getDrawable(R.drawable.msg_instant).mutate();
                 }
             }
@@ -103,12 +103,12 @@ public final class lz0 {
     public final void a(float f, float f2, float f3, Canvas canvas, RectF rectF) {
         int i;
         float f4;
-        int f5 = ro2.f(this.w, this.m, this.n);
+        int f5 = so2.f(this.w, this.m, this.n);
         Paint paint = this.g;
         paint.setColor(f5);
         float f6 = f2 * 255.0f;
         paint.setAlpha((int) f6);
-        paint.setShadowLayer(nm.M(2.33f), 0.0f, nm.M(1.0f), aje.q1(f2, TLObject.FLAG_28));
+        paint.setShadowLayer(nm.M(2.33f), 0.0f, nm.M(1.0f), yle.q1(f2, TLObject.FLAG_28));
         float[] fArr = this.x;
         fArr[3] = f;
         fArr[2] = f;
@@ -129,7 +129,7 @@ public final class lz0 {
         } else {
             canvas.save();
             canvas.clipPath(this.y);
-            int q1 = aje.q1(0.07f * f2 * this.w, nm.B(f5) > 0.721f ? -16777216 : -1);
+            int q1 = yle.q1(0.07f * f2 * this.w, nm.B(f5) > 0.721f ? -16777216 : -1);
             Paint paint2 = this.h;
             paint2.setColor(q1);
             float f8 = rectF.left;
@@ -140,24 +140,24 @@ public final class lz0 {
             canvas.restore();
         }
         float V12 = nm.V1(this.o ? 1.0f : 0.0f, this.p ? 1.0f : 0.0f, this.w);
-        int f10 = ro2.f(V12, i, -1);
+        int f10 = so2.f(V12, i, -1);
         Paint paint3 = this.i;
         paint3.setColor(f10);
         paint3.setStrokeWidth(nm.M(2.0f));
         canvas.save();
         canvas.translate(rectF.left, rectF.centerY());
-        int f11 = ro2.f(V12, 553648127, 553648127);
+        int f11 = so2.f(V12, 553648127, 553648127);
         int M = nm.M(25.0f) + (-nm.M(25.0f));
         int i3 = -nm.M(25.0f);
         int M2 = nm.M(25.0f) + nm.M(25.0f);
         int M3 = nm.M(25.0f);
-        wu9 wu9Var = this.l;
-        wu9Var.setBounds(M, i3, M2, M3);
+        qw9 qw9Var = this.l;
+        qw9Var.setBounds(M, i3, M2, M3);
         if (this.k != f11) {
             this.k = f11;
-            aje.G1(wu9Var, f11, false);
+            yle.G1(qw9Var, f11, false);
         }
-        wu9Var.draw(canvas);
+        qw9Var.draw(canvas);
         canvas.restore();
         canvas.save();
         canvas.translate(rectF.left + nm.M(18.0f), rectF.centerY() - nm.M(6.0f));
@@ -202,23 +202,23 @@ public final class lz0 {
                 i2 = intrinsicHeight - nm.M(2.0f);
             }
         }
-        qfe qfeVar = this.v;
-        if (qfeVar != null) {
-            qfeVar.p = (int) ((rectF.width() - nm.M(100.0f)) - r6);
+        mie mieVar = this.v;
+        if (mieVar != null) {
+            mieVar.p = (int) ((rectF.width() - nm.M(100.0f)) - r6);
             f4 = 1.0f;
-            qfeVar.c(rectF.left + nm.M(60.0f) + i2, rectF.centerY(), rh4.h(1.0f, this.w, f2, f3), f10, canvas);
+            mieVar.c(rectF.left + nm.M(60.0f) + i2, rectF.centerY(), sh4.h(1.0f, this.w, f2, f3), f10, canvas);
         } else {
             f4 = 1.0f;
         }
         float width2 = rectF.width() - nm.M(100.0f);
-        qfe qfeVar2 = this.u;
-        qfeVar2.p = (int) (width2 - r6);
+        mie mieVar2 = this.u;
+        mieVar2.p = (int) (width2 - r6);
         float M6 = rectF.left + nm.M(60.0f) + i2;
         float centerY = rectF.centerY();
         if (this.v != null) {
             f4 = this.w;
         }
-        qfeVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
+        mieVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
     }
 
     public final float b() {

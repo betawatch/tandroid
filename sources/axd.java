@@ -1,33 +1,48 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class axd extends TLMethod {
-    public int msg_id;
-    public p5c peer;
-    public TLRPC.TL_textWithEntities text;
+    private int flags;
+    public int limit;
+    public String offset;
+    public String query;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return ezc.a(inputSerializedData, i, z);
+        vad vadVar;
+        if (173820154 != i) {
+            vadVar = null;
+        } else {
+            vadVar = new vad();
+            vadVar.items = new ArrayList<>();
+            vadVar.chats = new ArrayList<>();
+            vadVar.users = new ArrayList<>();
+        }
+        return (vad) TLObject.TLdeserialize("feed.hiddenChannels", vadVar, inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.editFactCheck";
+        return "feed.getHiddenChannels";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(92925557);
-        this.peer.serializeToStream(outputSerializedData);
-        outputSerializedData.writeInt32(this.msg_id);
-        this.text.serializeToStream(outputSerializedData);
+        outputSerializedData.writeInt32(-310642645);
+        int flag = TLObject.setFlag(this.flags, 1, this.query != null);
+        this.flags = flag;
+        outputSerializedData.writeInt32(flag);
+        if (TLObject.hasFlag(this.flags, 1)) {
+            outputSerializedData.writeString(this.query);
+        }
+        outputSerializedData.writeString(this.offset);
+        outputSerializedData.writeInt32(this.limit);
     }
 }

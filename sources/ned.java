@@ -1,31 +1,35 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class ned extends med {
-    public String data;
-    public long hash;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class ned extends TLObject {
+    public int count;
+    public ArrayList<o2c> invites;
+    public ArrayList<k2d> users;
 
     @Override // org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.widgetPublicData";
+        return "messages.exportedChatInvites";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.hash = inputSerializedData.readInt64(z);
-        this.data = inputSerializedData.readString(z);
-        this.period = inputSerializedData.readInt32(z);
+        this.count = inputSerializedData.readInt32(z);
+        this.invites = Vector.deserialize(inputSerializedData, new u9d((byte) 26), z);
+        this.users = Vector.deserialize(inputSerializedData, new nfe((byte) 5), z);
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(71908351);
-        outputSerializedData.writeInt64(this.hash);
-        outputSerializedData.writeString(this.data);
-        outputSerializedData.writeInt32(this.period);
+        outputSerializedData.writeInt32(-1111085620);
+        outputSerializedData.writeInt32(this.count);
+        Vector.serialize(outputSerializedData, this.invites);
+        Vector.serialize(outputSerializedData, this.users);
     }
 }

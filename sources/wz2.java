@@ -1,34 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class wz2 {
-    public final vz2 a;
-    public long b;
-    public boolean c;
-    public final va2 d = new va2(this, (byte) 21);
+import java.io.IOException;
 
-    public wz2(vz2 vz2Var) {
-        this.a = vz2Var;
-    }
-
-    public final void a(long j) {
-        if (this.c && this.b == j) {
-            return;
-        }
-        this.b = j;
-        if (j <= 0) {
-            b();
-            return;
-        }
-        this.c = true;
-        va2 va2Var = this.d;
-        nm.r(va2Var);
-        nm.i3(va2Var, 1000L);
-    }
-
-    public final void b() {
-        this.c = false;
-        nm.r(this.d);
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class wz2 extends IOException {
 }

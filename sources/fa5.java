@@ -1,75 +1,33 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class fa5 implements Runnable, uv7 {
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public final /* synthetic */ yv7 d;
-    public final /* synthetic */ vm6 e;
-    public final /* synthetic */ c f;
-    public final /* synthetic */ int h;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class fa5 implements Runnable {
+    public volatile boolean a;
+    public Runnable b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ byte[] f;
+    public final /* synthetic */ nbf h;
+    public final /* synthetic */ c n;
 
-    public fa5(yv7 yv7Var, vm6 vm6Var, c cVar, int i) {
-        this.d = yv7Var;
-        this.e = vm6Var;
-        this.f = cVar;
-        this.h = i;
-    }
-
-    public final void a() {
-        if (this.a) {
-            return;
-        }
-        c cVar = this.f;
-        if (cVar.e != null) {
-            int i = 0;
-            if (!this.b) {
-                this.b = true;
-                za5 e = za5.e(this.h);
-                r45 r45Var = new r45(this, (byte) 6);
-                e.k(false);
-                if (e.e < 0) {
-                    r45Var.run();
-                } else {
-                    e.v.add(r45Var);
-                }
-            }
-            if (this.a || !this.c) {
-                return;
-            }
-            ArrayList arrayList = cVar.K;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                if (((na5) obj).d) {
-                    return;
-                }
-            }
-            run();
-        }
-    }
-
-    @Override // uv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == yv7.i4) {
-            a();
-        }
+    public fa5(c cVar, String str, long j, String str2, byte[] bArr, nbf nbfVar) {
+        this.n = cVar;
+        this.c = str;
+        this.d = j;
+        this.e = str2;
+        this.f = bArr;
+        this.h = nbfVar;
     }
 
     @Override // java.lang.Runnable
-    public final void run() {
+    public final synchronized void run() {
         if (this.a) {
             return;
         }
-        this.a = true;
-        nm.r(this);
-        this.d.n(this, yv7.i4);
-        this.e.run();
+        this.b = this.n.b.emulateSend(this.c, this.d, this.e, this.f, new kg2((Object) this, (Object) this.h, (byte) 21));
     }
 }

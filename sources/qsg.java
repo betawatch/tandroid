@@ -1,35 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qsg extends g4h {
-    private static final qsg zzb;
-    private int zzd;
-    private String zze = "";
+public final class qsg implements s08 {
+    public static final qsg a = new qsg();
 
     static {
-        qsg qsgVar = new qsg();
-        zzb = qsgVar;
-        g4h.k(qsg.class, qsgVar);
+        zkg.l(mob.p(jdg.class, new icg(1)));
     }
 
-    @Override // g4h
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new wch(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
-        }
-        if (i2 == 3) {
-            return new qsg();
-        }
-        if (i2 == 4) {
-            return new hrg(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

@@ -1,42 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class y38 extends View {
-    public int a;
-    public float b;
-    public final /* synthetic */ z38 c;
+public final /* synthetic */ class y38 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a48 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y38(z38 z38Var, Context context) {
-        super(context);
-        this.c = z38Var;
-        setPadding(nm.M(4.0f), nm.M(4.0f), nm.M(4.0f), nm.M(4.0f));
-        setLayoutParams(new wf9(-2, 0));
+    public /* synthetic */ y38(a48 a48Var, byte b) {
+        this.a = b;
+        this.b = a48Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        z38 z38Var = this.c;
-        Paint paint = z38Var.j3;
-        z38Var.i3.setColor(this.a);
-        float min = Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f;
-        if (this.b != 0.0f) {
-            min -= (paint.getStrokeWidth() + nm.M(3.0f)) * this.b;
-        }
-        float width = ((getWidth() / 2.0f) + getPaddingLeft()) - getPaddingRight();
-        float height = ((getHeight() / 2.0f) + getPaddingTop()) - getPaddingBottom();
-        z38.J1(width, height, min, this.a, canvas);
-        if (this.b != 0.0f) {
-            paint.setColor(this.a);
-            paint.setAlpha(yv7.d4);
-            canvas.drawCircle(width, height, (Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f) - nm.M(2.0f), paint);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        a48 a48Var = this.b;
+        switch (b) {
+            case 0:
+                EditTextBoldCursor editTextBoldCursor = a48Var.q1;
+                editTextBoldCursor.requestFocus();
+                nm.J3(editTextBoldCursor);
+                break;
+            case 1:
+                f1b f1bVar = a48Var.m1;
+                if (f1bVar != null) {
+                    f1bVar.run();
+                }
+                a48Var.dismiss();
+                break;
+            default:
+                int i = a48Var.a;
+                String str = a48Var.k1.slug;
+                HashMap hashMap = d38.a;
+                cn7 c0 = cn7.c0(i);
+                c0.a.b(new fk7(c0, str, (byte) 14));
+                break;
         }
     }
 }

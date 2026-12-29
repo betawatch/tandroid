@@ -1,24 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.Bundle;
+import android.os.IBinder;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class c51 {
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final byte[] a;
-    public final z41 b = new z41(this);
-    public a51 c;
-    public b51 d;
-
-    static {
-        String str = t7f.a;
-        e = "0";
-        f = "1";
-        g = "2";
-    }
+    public static final int b = i71.a;
+    public final x41 a;
 
     public c51(byte[] bArr) {
-        this.a = bArr;
+        dv5 p = fv5.p();
+        int length = bArr.length;
+        int i = b;
+        int g = lbf.g(length, i);
+        for (int i2 = 0; i2 < g; i2++) {
+            Bundle bundle = new Bundle();
+            int i3 = i2 * i;
+            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
+            p.c(bundle);
+        }
+        this.a = new x41(p.g());
+    }
+
+    public static byte[] a(Bundle bundle) {
+        IBinder binder = bundle.getBinder(d51.g);
+        if (binder != null) {
+            try {
+                fv5 a = x41.a(binder);
+                if (a.isEmpty()) {
+                    return lbf.b;
+                }
+                byte[] byteArray = ((Bundle) gth.c(a)).getByteArray("bytes");
+                if (byteArray != null) {
+                    int size = a.size() - 1;
+                    int i = b;
+                    int i2 = size * i;
+                    byte[] bArr = new byte[byteArray.length + i2];
+                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
+                    for (int i3 = 0; i3 < size; i3++) {
+                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
+                        if (byteArray2 != null && byteArray2.length == i) {
+                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
+                        }
+                    }
+                    return bArr;
+                }
+            } catch (RuntimeException e) {
+                tgg.h("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                return null;
+            }
+        }
+        return null;
     }
 }

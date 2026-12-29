@@ -1,21 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class wse extends zua {
-    public boolean a0;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum wse extends wue {
+    public wse() {
+        super("ScriptDataEscapedDashDash", 23);
+    }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        J();
-        if (getKeyboardHeight() != 0 || this.a0) {
-            this.a0 = true;
-            setPadding(0, 0, 0, 0);
-        } else {
-            int i3 = gj7.f1().getInt("kbd_height", nm.M(200.0f));
-            this.f = i3;
-            setPadding(0, 0, 0, i3);
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        if (yl1Var.j()) {
+            gseVar.l(this);
+            gseVar.c = wue.a;
+            return;
         }
-        super.onMeasure(i, i2);
+        char d = yl1Var.d();
+        use useVar = wue.O;
+        if (d == 0) {
+            gseVar.m(this);
+            gseVar.f((char) 65533);
+            gseVar.c = useVar;
+        } else {
+            if (d == '-') {
+                gseVar.f(d);
+                return;
+            }
+            if (d == '<') {
+                gseVar.c = wue.R;
+            } else if (d != '>') {
+                gseVar.f(d);
+                gseVar.c = useVar;
+            } else {
+                gseVar.f(d);
+                gseVar.c = wue.f;
+            }
+        }
     }
 }

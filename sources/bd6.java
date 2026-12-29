@@ -1,64 +1,81 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class bd6 extends TLObject {
-    public static final /* synthetic */ int j = 0;
-    public int a;
-    public String b;
-    public String c;
-    public j2d d;
-    public boolean e;
-    public boolean f = true;
-    public int i;
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        this.e = (readInt32 & 8) != 0;
-        this.f = (readInt32 & 16) != 0;
-        this.c = inputSerializedData.readString(z);
-        if ((this.a & 1) != 0) {
-            this.d = j2d.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        }
-        if ((this.a & 2) != 0) {
-            this.b = inputSerializedData.readString(z);
-        }
-        if ((this.a & 4) != 0) {
-            this.i = inputSerializedData.readInt32(z);
-        }
+public final class bd6 extends lj5 {
+    public bd6(dd6 dd6Var, Bundle bundle) {
+        super(bundle);
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-625858389);
-        j2d j2dVar = this.d;
-        int i = this.a;
-        this.a = j2dVar != null ? i | 1 : i & (-2);
-        boolean isEmpty = TextUtils.isEmpty(this.b);
-        int i2 = this.a;
-        int i3 = !isEmpty ? i2 | 2 : i2 & (-3);
-        this.a = i3;
-        int i4 = this.e ? i3 | 8 : i3 & (-9);
-        this.a = i4;
-        int i5 = this.f ? i4 | 16 : i4 & (-17);
-        this.a = i5;
-        outputSerializedData.writeInt32(i5);
-        outputSerializedData.writeString(this.c);
-        if ((this.a & 1) != 0) {
-            this.d.serializeToStream(outputSerializedData);
+    public final void H0(TLObject tLObject, HashSet hashSet, TLRPC.TL_error tL_error) {
+        int i = 0;
+        if (!(tLObject instanceof y1d)) {
+            if (!(tLObject instanceof ijd)) {
+                if (tL_error != null) {
+                    dd6.d().g0(tL_error, false);
+                    return;
+                }
+                return;
+            }
+            ijd ijdVar = (ijd) tLObject;
+            mk7.w1(this.currentAccount).o4(ijdVar.users, false);
+            mk7.w1(this.currentAccount).h4(ijdVar.chats, false);
+            if (LaunchActivity.N1 != null) {
+                z6c z6cVar = new z6c();
+                r3c r3cVar = ijdVar.call;
+                z6cVar.id = r3cVar.id;
+                z6cVar.access_hash = r3cVar.access_hash;
+                ulf.g(LaunchActivity.N1, this.currentAccount, z6cVar, false, r3cVar, hashSet);
+                return;
+            }
+            return;
         }
-        if ((this.a & 2) != 0) {
-            outputSerializedData.writeString(this.b);
+        y1d y1dVar = (y1d) tLObject;
+        mk7.w1(this.currentAccount).o4(y1dVar.users, false);
+        mk7.w1(this.currentAccount).h4(y1dVar.chats, false);
+        ArrayList A0 = mk7.A0(y1dVar, ayc.class);
+        int size = A0.size();
+        r3c r3cVar2 = null;
+        while (i < size) {
+            Object obj = A0.get(i);
+            i++;
+            r3cVar2 = ((ayc) obj).call;
         }
-        if ((this.a & 4) != 0) {
-            outputSerializedData.writeInt32(this.i);
+        if (LaunchActivity.N1 == null || r3cVar2 == null) {
+            return;
         }
+        z6c z6cVar2 = new z6c();
+        z6cVar2.id = r3cVar2.id;
+        z6cVar2.access_hash = r3cVar2.access_hash;
+        ulf.g(LaunchActivity.N1, this.currentAccount, z6cVar2, false, r3cVar2, hashSet);
+    }
+
+    @Override // lj5
+    public final void z0(HashSet hashSet) {
+        if (hashSet.size() == 1) {
+            k2d b2 = getMessagesController().b2((Long) hashSet.iterator().next());
+            l2d c2 = getMessagesController().c2(b2.id);
+            if (c2 == null) {
+                kee keeVar = new kee();
+                keeVar.id = getMessagesController().s1(b2.id);
+                getConnectionsManager().sendRequest(keeVar, new j04(this, b2, (byte) 18));
+                return;
+            }
+            ulf.m(b2, false, c2.video_calls_available, getParentActivity(), c2, getAccountInstance());
+        } else {
+            kae kaeVar = new kae();
+            kaeVar.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(kaeVar, new j04(this, hashSet, (byte) 19));
+        }
+        finishFragment();
     }
 }

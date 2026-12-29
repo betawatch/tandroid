@@ -1,53 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class yge extends FrameLayout {
-    public final ImageView a;
-    public final hua b;
-    public final wie c;
-    public boolean d;
+public final class yge extends ViewGroup.MarginLayoutParams {
+    public ahe a;
+    public ahe b;
 
-    public yge(Context context, wie wieVar) {
-        super(context);
-        this.c = wieVar;
-        hua huaVar = new hua(context);
-        this.b = huaVar;
-        cke.W(huaVar, aje.d5, wieVar);
-        huaVar.setTextSize(16);
-        huaVar.setGravity(19);
-        addView(huaVar, nqh.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        cke.s(imageView, aje.w6, wieVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, nqh.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
-        int i = aje.b5;
-        int i2 = sie.a;
-        int v0 = aje.v0(null, i, false);
-        setBackground(sie.d(v0, sie.b(v0), new float[0]));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yge() {
+        super(-2, -2);
+        ahe aheVar = ahe.e;
+        this.a = aheVar;
+        this.b = aheVar;
+        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
+        this.a = aheVar;
+        this.b = aheVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            wie wieVar = this.c;
-            Paint c = wieVar != null ? wieVar.c("paintDivider") : null;
-            if (c == null) {
-                c = aje.h0;
-            }
-            canvas.drawLine(nm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, c);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || yge.class != obj.getClass()) {
+            return false;
+        }
+        yge ygeVar = (yge) obj;
+        return this.b.equals(ygeVar.b) && this.a.equals(ygeVar.a);
     }
 
-    public void setDivider(boolean z) {
-        this.d = z;
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

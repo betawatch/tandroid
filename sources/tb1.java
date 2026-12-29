@@ -1,115 +1,91 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tb1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bc1 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class tb1 extends ui0 {
+    public final xb3 N;
+    public final r88 O;
+    public aa4 P;
+    public long Q;
 
-    public /* synthetic */ tb1(bc1 bc1Var, byte b) {
-        this.a = b;
-        this.b = bc1Var;
+    public tb1() {
+        super(6);
+        this.N = new xb3(1, 0);
+        this.O = new r88();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        byte b3 = 0;
-        bc1 bc1Var = this.b;
-        switch (b) {
-            case 0:
-                CameraView cameraView = bc1Var.d;
-                if (cameraView != null && cameraView.getCameraSession() != null) {
-                    CameraController.getInstance().stopPreview(bc1Var.d.getCameraSession());
-                }
-                nm.h3(new tb1(bc1Var, (byte) 5));
-                break;
-            case 1:
-                float f = bc1Var.d0;
-                float f2 = bc1Var.S ? 1.0f : 0.0f;
-                bc1Var.e0 = f2;
-                if (f != f2) {
-                    ValueAnimator valueAnimator = bc1Var.c0;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
+    @Override // ui0
+    public final void B(long j, long j2) {
+        float[] fArr;
+        while (!k() && this.Q < 100000 + j) {
+            xb3 xb3Var = this.N;
+            xb3Var.clear();
+            ey3 ey3Var = this.c;
+            ey3Var.b();
+            if (A(ey3Var, xb3Var, 0) != -4 || xb3Var.isEndOfStream()) {
+                return;
+            }
+            long j3 = xb3Var.e;
+            this.Q = j3;
+            boolean z = j3 < this.x;
+            if (this.P != null && !z) {
+                xb3Var.c();
+                ByteBuffer byteBuffer = xb3Var.c;
+                String str = lbf.a;
+                if (byteBuffer.remaining() != 16) {
+                    fArr = null;
+                } else {
+                    byte[] array = byteBuffer.array();
+                    int limit = byteBuffer.limit();
+                    r88 r88Var = this.O;
+                    r88Var.L(limit, array);
+                    r88Var.N(byteBuffer.arrayOffset() + 4);
+                    float[] fArr2 = new float[3];
+                    for (int i = 0; i < 3; i++) {
+                        fArr2[i] = Float.intBitsToFloat(r88Var.o());
                     }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(bc1Var.d0, bc1Var.e0);
-                    bc1Var.c0 = ofFloat;
-                    ofFloat.addUpdateListener(new ub1(bc1Var, b3));
-                    bc1Var.c0.setDuration((long) (Math.abs(bc1Var.d0 - bc1Var.e0) * 300.0f));
-                    bc1Var.c0.setInterpolator(h63.f);
-                    bc1Var.c0.start();
-                    xxa xxaVar = bc1Var.f0;
-                    if (xxaVar != null) {
-                        xxaVar.d();
-                    }
-                    boolean z = bc1Var.S;
-                    float f3 = bc1Var.g0;
-                    if (!z) {
-                        f3 = 1.0f - f3;
-                    }
-                    xxa xxaVar2 = new xxa(new op4(f3 * 500.0f));
-                    bc1Var.f0 = xxaVar2;
-                    xxaVar2.b(new vb1(bc1Var, b3));
-                    bc1Var.f0.m = new yxa(500.0f);
-                    bc1Var.f0.m.a(1.0f);
-                    bc1Var.f0.m.b(500.0f);
-                    bc1Var.f0.h();
-                    break;
+                    fArr = fArr2;
                 }
-                break;
-            case 2:
-                if (!bc1Var.isFinishing()) {
-                    bc1Var.W = null;
-                    bc1Var.S = false;
-                    bc1Var.i0.run();
-                    if (!bc1Var.S) {
-                        nm.i3(new tb1(bc1Var, b2), 500L);
-                        break;
-                    }
+                if (fArr != null) {
+                    this.P.b();
                 }
-                break;
-            case 3:
-                CameraView cameraView2 = bc1Var.d;
-                if (cameraView2 != null) {
-                    bc1Var.p0(cameraView2.getTextureView().getBitmap());
-                    break;
-                }
-                break;
-            case 4:
-                bc1Var.finishFragment();
-                break;
-            case 5:
-                ac1 ac1Var = bc1Var.R;
-                if (ac1Var != null) {
-                    ac1Var.D(bc1Var.W);
-                }
-                bc1Var.finishFragment();
-                break;
-            case 6:
-                bc1Var.l0();
-                break;
-            case 7:
-                bc1Var.Z = new f98((byte) 9);
-                Context context = a.b;
-                auh auhVar = new auh();
-                auhVar.a = 256;
-                bc1Var.a0 = new zg0(new sdg(context, auhVar));
-                break;
-            default:
-                if (bc1Var.h.getTag() != null) {
-                    bc1Var.h.setTag(null);
-                    bc1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(h63.f).start();
-                    break;
-                }
-                break;
+            }
+        }
+    }
+
+    @Override // ui0
+    public final int G(et4 et4Var) {
+        return "application/x-camera-motion".equals(et4Var.t) ? y69.b(4, 0, 0, 0) : y69.b(0, 0, 0, 0);
+    }
+
+    @Override // ui0, pq8
+    public final void d(int i, Object obj) {
+        if (i == 8) {
+            this.P = (aa4) obj;
+        }
+    }
+
+    @Override // ui0
+    public final String i() {
+        return "CameraMotionRenderer";
+    }
+
+    @Override // ui0
+    public final void p() {
+        aa4 aa4Var = this.P;
+        if (aa4Var != null) {
+            aa4Var.c();
+        }
+    }
+
+    @Override // ui0
+    public final void r(long j, boolean z, boolean z2) {
+        this.Q = Long.MIN_VALUE;
+        aa4 aa4Var = this.P;
+        if (aa4Var != null) {
+            aa4Var.c();
         }
     }
 }

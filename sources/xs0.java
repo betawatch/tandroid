@@ -6,25 +6,25 @@ import android.graphics.Paint;
 import android.text.Layout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class xs0 extends TextView {
     public final /* synthetic */ byte a;
     public final Paint b;
-    public final /* synthetic */ wie c;
+    public final /* synthetic */ ule c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xs0(Context context, wie wieVar, byte b) {
+    public xs0(Context context, ule uleVar, byte b) {
         super(context);
         this.a = b;
         switch (b) {
             case 1:
-                this.c = wieVar;
+                this.c = uleVar;
                 super(context);
                 this.b = new Paint(1);
                 break;
             default:
-                this.c = wieVar;
+                this.c = uleVar;
                 this.b = new Paint(1);
                 break;
         }
@@ -33,14 +33,14 @@ public final class xs0 extends TextView {
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
         byte b = this.a;
-        wie wieVar = this.c;
+        ule uleVar = this.c;
         switch (b) {
             case 0:
                 int M = nm.M(1.0f) + (getHeight() / 2);
                 int max = Math.max(1, nm.M(0.66f));
                 Layout layout = getLayout();
                 if (layout != null) {
-                    int q1 = aje.q1(0.45f, aje.u0(aje.s6, wieVar));
+                    int q1 = yle.q1(0.45f, yle.u0(yle.s6, uleVar));
                     Paint paint = this.b;
                     paint.setColor(q1);
                     float f = M;
@@ -53,7 +53,7 @@ public final class xs0 extends TextView {
                 super.dispatchDraw(canvas);
                 break;
             default:
-                int q12 = aje.q1(0.8f, aje.u0(aje.t6, wieVar));
+                int q12 = yle.q1(0.8f, yle.u0(yle.t6, uleVar));
                 Paint paint2 = this.b;
                 paint2.setColor(q12);
                 paint2.setStyle(Paint.Style.STROKE);

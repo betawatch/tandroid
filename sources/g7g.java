@@ -1,27 +1,34 @@
 // default package
 
-import android.graphics.PointF;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class g7g extends c4 {
-    public static final Parcelable.Creator<g7g> CREATOR = new oig((byte) 4);
-    public final PointF[] a;
-    public final int b;
+public final class g7g extends u7g {
+    public final /* synthetic */ byte b = 0;
+    public final /* synthetic */ Object c;
 
-    public g7g(PointF[] pointFArr, int i) {
-        this.a = pointFArr;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g7g(h7g h7gVar, h7g h7gVar2) {
+        super(h7gVar2);
+        this.c = h7gVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.o(parcel, 2, this.a, i);
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        wwh.s(parcel, r);
+    @Override // u7g
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((h7g) obj).M(1);
+                break;
+            default:
+                ((fi0) obj).a(new wu2(16, null, null));
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g7g(k7g k7gVar, t7g t7gVar, fi0 fi0Var) {
+        super(t7gVar);
+        this.c = fi0Var;
     }
 }

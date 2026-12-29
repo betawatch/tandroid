@@ -1,29 +1,31 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class y6i extends c4 implements km9 {
-    public static final Parcelable.Creator<y6i> CREATOR = new d2i(12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
+public final class y6i {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final hlg e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    @Override // km9
-    public final Status a() {
-        return this.a;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.k(parcel, 1, this.a, i);
-        wwh.p(parcel, 2, this.b);
-        wwh.m(parcel, 3, this.c);
-        wwh.s(parcel, r);
+    public /* synthetic */ y6i(odf odfVar) {
+        this.a = odfVar.a;
+        this.b = (String) odfVar.b;
+        this.c = (String) odfVar.c;
+        this.d = (String) odfVar.d;
+        this.e = (hlg) odfVar.e;
+        this.f = (String) odfVar.f;
+        this.g = (Boolean) odfVar.g;
+        this.h = (Boolean) odfVar.h;
+        this.i = (Boolean) odfVar.i;
+        this.j = (Integer) odfVar.j;
+        this.k = (Integer) odfVar.k;
     }
 }

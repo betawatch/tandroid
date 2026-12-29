@@ -4,18 +4,18 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class au0 extends zua {
+public final class au0 extends uwa {
     public final /* synthetic */ byte a0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ au0(Context context, jr5 jr5Var, byte b) {
-        super(context, jr5Var);
+    public /* synthetic */ au0(Context context, lr5 lr5Var, byte b) {
+        super(context, lr5Var);
         this.a0 = b;
     }
 
-    @Override // zua
+    @Override // uwa
     public final boolean H() {
         switch (this.a0) {
             case 0:
@@ -27,7 +27,7 @@ public final class au0 extends zua {
         }
     }
 
-    @Override // zua
+    @Override // uwa
     public final boolean I() {
         switch (this.a0) {
             case 0:
@@ -37,7 +37,7 @@ public final class au0 extends zua {
         }
     }
 
-    @Override // zua
+    @Override // uwa
     public final boolean P() {
         switch (this.a0) {
             case 0:

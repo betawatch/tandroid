@@ -2,114 +2,89 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.TextUtils;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class k99 extends FrameLayout implements tie {
-    public final sd0 a;
-    public final ImageReceiver b;
-    public final TextView c;
-    public final TextView d;
-    public final ji2 e;
-    private final Path f;
-    public final Paint h;
-    public final wie n;
-    public final int[] r;
-    public boolean s;
+public final class k99 extends View {
+    public final cn a;
+    public final Drawable b;
+    public float c;
+    public boolean d;
 
-    public k99(Context context, wie wieVar) {
+    public k99(z99 z99Var, Context context, int i, TLRPC.Document document) {
         super(context);
-        this.a = new sd0((wie) null);
-        this.b = new ImageReceiver(this);
-        this.f = new Path();
-        this.h = new Paint(1);
-        this.r = new int[1];
-        this.n = wieVar;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setSingleLine();
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        cke.X(textView, aje.A6, wieVar);
-        textView.setTypeface(nm.o());
-        textView.setTextSize(1, 16.0f);
-        boolean z = ki6.a0;
-        addView(textView, nqh.d(-1, -2.0f, 7, z ? 40.0f : 78.0f, 10.33f, z ? 78.0f : 40.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setLines(2);
-        textView2.setEllipsize(truncateAt);
-        cke.X(textView2, aje.t6, wieVar);
-        textView2.setTextSize(1, 15.0f);
-        boolean z2 = ki6.a0;
-        addView(textView2, nqh.d(-1, -2.0f, 7, z2 ? 40.0f : 78.0f, 32.0f, z2 ? 78.0f : 40.0f, 0.0f));
-        ji2 ji2Var = new ji2(21, wieVar, getContext());
-        this.e = ji2Var;
-        ji2Var.b(-1, aje.X5, aje.e7);
-        ji2Var.setDrawUnchecked(false);
-        ji2Var.setDrawBackgroundAsArc(3);
-        addView(ji2Var, nqh.i(24.0f, 24.0f, 8388659, 33.0f, 25.0f, 0.0f, 0.0f));
+        if (document != null) {
+            this.a = cn.l(z99Var.a, 5, document);
+            this.b = null;
+        } else {
+            this.a = null;
+            Drawable mutate = context.getDrawable(i == 0 ? R.drawable.emoji_tabs_faves : R.drawable.msg_emoji_recent).mutate();
+            this.b = mutate;
+            mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        cn cnVar = this.a;
+        if (cnVar != null) {
+            cnVar.b(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        cn cnVar = this.a;
+        if (cnVar != null) {
+            cnVar.o(this);
+        }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        float measuredWidth = ki6.a0 ? getMeasuredWidth() - nm.M(65.0f) : nm.M(9.0f);
-        float M = nm.M(11.33f);
-        float M2 = nm.M(56.0f);
-        float M3 = nm.M(56.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.g0(measuredWidth, M, M2, M3);
-        imageReceiver.g(canvas);
-        super.onDraw(canvas);
-        canvas.drawPath(this.f, this.h);
-        if (this.s) {
-            Paint V0 = aje.V0(this.n);
-            if (V0 == null) {
-                V0 = aje.h0;
+        float f = this.d ? 1.0f : 0.0f;
+        float f2 = this.c;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.c;
+                f = sh4.z(f, f3, 0.35f, f3);
             }
-            canvas.drawRect(nm.M(ki6.a0 ? 0.0f : 78.0f), getMeasuredHeight() - 1, getWidth() - nm.M(ki6.a0 ? 78.0f : 0.0f), getMeasuredHeight(), V0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(nm.M(78.0f) + (this.s ? 1 : 0), TLObject.FLAG_30));
-        Paint.Style style = Paint.Style.STROKE;
-        Paint paint = this.h;
-        paint.setStyle(style);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(nm.O(1.66f));
-        paint.setColor(aje.q1(0.85f, aje.u0(aje.t6, this.n)));
-        this.f.rewind();
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float O = ki6.a0 ? nm.O(29.66f) : getMeasuredWidth() - nm.O(24.33f);
-        this.f.moveTo(O, measuredHeight - nm.O(5.66f));
-        this.f.lineTo((nm.O(5.33f) * (ki6.a0 ? -1 : 1)) + O, measuredHeight);
-        this.f.lineTo(O, nm.O(5.66f) + measuredHeight);
-    }
-
-    @Override // tie
-    public final void updateColors() {
-        try {
-            this.h.setColor(aje.q1(0.85f, aje.u0(aje.t6, this.n)));
+            this.c = f;
             invalidate();
-        } catch (Exception e) {
-            tg4.g(e, true);
+        }
+        float interpolation = (1.0f - (i63.g.getInterpolation(this.c) * 0.15f)) * nm.M(26.0f);
+        float f4 = interpolation / 2.0f;
+        int width = (int) ((getWidth() / 2.0f) - f4);
+        int height = (int) ((getHeight() / 2.0f) - f4);
+        Drawable drawable = this.a;
+        if (drawable == null) {
+            drawable = this.b;
+        }
+        if (drawable != null) {
+            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
+            m99.b(canvas, drawable);
         }
     }
 
-    @Override // tie
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.d = true;
+            invalidate();
+        } else if (actionMasked == 1 || actionMasked == 3) {
+            this.d = false;
+            invalidate();
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

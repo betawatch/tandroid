@@ -1,93 +1,31 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
 import android.view.View;
-import android.widget.OverScroller;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class a16 implements View.OnTouchListener {
-    public boolean a;
-    public boolean b;
-    public float c;
-    public float d;
-    public VelocityTracker e;
-    public final /* synthetic */ OverScroller f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ Runnable[] n;
-    public final /* synthetic */ View.OnTouchListener r;
-    public final /* synthetic */ g16 s;
+public final class a16 extends m8 {
+    public final /* synthetic */ ViewGroup p;
+    public final /* synthetic */ h16 q;
 
-    public a16(g16 g16Var, OverScroller overScroller, int i, Runnable[] runnableArr, View.OnTouchListener onTouchListener) {
-        this.s = g16Var;
-        this.f = overScroller;
-        this.h = i;
-        this.n = runnableArr;
-        this.r = onTouchListener;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a16(h16 h16Var, View view, ViewGroup viewGroup) {
+        super(view, -2, -2);
+        this.q = h16Var;
+        this.p = viewGroup;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        g16 g16Var = this.s;
-        c16 c16Var = g16Var.E;
-        int actionMasked = motionEvent.getActionMasked();
-        OverScroller overScroller = this.f;
-        if (actionMasked == 0) {
-            boolean z = (c16Var == null || ((motionEvent.getX() > 0.0f ? 1 : (motionEvent.getX() == 0.0f ? 0 : -1)) >= 0 && (motionEvent.getX() > ((float) view.getWidth()) ? 1 : (motionEvent.getX() == ((float) view.getWidth()) ? 0 : -1)) < 0 && (motionEvent.getY() > 0.0f ? 1 : (motionEvent.getY() == 0.0f ? 0 : -1)) >= 0 && (motionEvent.getY() > ((float) view.getHeight()) ? 1 : (motionEvent.getY() == ((float) view.getHeight()) ? 0 : -1)) < 0)) ? false : true;
-            this.a = z;
-            if (z) {
-                overScroller.forceFinished(true);
-                this.b = false;
-                float rawY = motionEvent.getRawY();
-                this.d = rawY;
-                this.c = rawY;
-                VelocityTracker velocityTracker2 = this.e;
-                if (velocityTracker2 != null) {
-                    velocityTracker2.recycle();
-                }
-                VelocityTracker obtain = VelocityTracker.obtain();
-                this.e = obtain;
-                obtain.addMovement(motionEvent);
-                return true;
-            }
-        } else if (this.a) {
-            VelocityTracker velocityTracker3 = this.e;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-            }
-            float rawY2 = motionEvent.getRawY();
-            if (actionMasked == 2) {
-                if (!this.b && Math.abs(rawY2 - this.c) > this.h) {
-                    this.b = true;
-                    this.d = rawY2;
-                }
-                if (this.b && c16Var != null) {
-                    g16Var.e0 = Math.max(0.0f, Math.min(g16Var.d0, (g16Var.e0 + this.d) - rawY2));
-                    this.d = rawY2;
-                    c16Var.invalidate();
-                    return true;
-                }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                this.a = false;
-                boolean z2 = this.b;
-                if (z2 && (velocityTracker = this.e) != null && c16Var != null) {
-                    velocityTracker.computeCurrentVelocity(1000);
-                    overScroller.fling(0, (int) g16Var.e0, 0, (int) (-this.e.getYVelocity()), 0, 0, 0, (int) g16Var.d0);
-                    c16Var.postOnAnimation(this.n[0]);
-                } else if (actionMasked == 1 && !z2) {
-                    g16Var.v();
-                }
-                VelocityTracker velocityTracker4 = this.e;
-                if (velocityTracker4 != null) {
-                    velocityTracker4.recycle();
-                    this.e = null;
-                    return true;
-                }
-            }
+    @Override // m8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        ViewGroup viewGroup = this.p;
+        h16 h16Var = this.q;
+        h16Var.w(viewGroup);
+        Runnable runnable = h16Var.p;
+        if (runnable != null) {
+            runnable.run();
+            h16Var.p = null;
         }
-        View.OnTouchListener onTouchListener = this.r;
-        return onTouchListener != null && onTouchListener.onTouch(view, motionEvent);
     }
 }

@@ -1,55 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.view.ActionMode;
+import android.os.Bundle;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class dq8 extends lq8 {
-    public final /* synthetic */ gq8 J;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class dq8 {
+    public static final dq8 b = new cq8().b();
+    public static final String c;
+    public final dp4 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dq8(gq8 gq8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = gq8Var;
+    static {
+        String str = lbf.a;
+        c = "0";
     }
 
-    @Override // lq8
-    public final void j(boolean z) {
-        this.J.d.w0(this, z);
+    public dq8(dp4 dp4Var) {
+        this.a = dp4Var;
     }
 
-    @Override // lq8
-    public final void k(lq8 lq8Var) {
-        this.J.d.x0(lq8Var);
+    public final boolean a(int i) {
+        return this.a.a.get(i);
     }
 
-    @Override // lq8
-    public final boolean m(ArrayList arrayList) {
-        iq8 iq8Var = this.J.d;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        p00 p00Var = this.d;
-        p00Var.getText().replace(p00Var.getSelectionStart(), p00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+    public final Bundle b() {
+        Bundle bundle = new Bundle();
+        ArrayList<Integer> arrayList = new ArrayList<>();
         int i = 0;
-        while (!arrayList.isEmpty() && i < iq8Var.n) {
-            for (int length = iq8Var.w.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = iq8Var.w;
-                charSequenceArr[length] = charSequenceArr[length - 1];
+        while (true) {
+            dp4 dp4Var = this.a;
+            if (i >= dp4Var.a.size()) {
+                bundle.putIntegerArrayList(c, arrayList);
+                return bundle;
             }
-            iq8Var.w[i] = (CharSequence) arrayList.remove(0);
-            iq8Var.H++;
+            arrayList.add(Integer.valueOf(dp4Var.a(i)));
             i++;
         }
-        iq8Var.D0();
-        iq8Var.k0 = (iq8Var.r0 + i) - 1;
-        iq8Var.b.f();
-        return true;
     }
 
-    @Override // lq8
-    public final void h(p00 p00Var, ActionMode actionMode) {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof dq8) {
+            return this.a.equals(((dq8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -1,13 +1,15 @@
 // default package
 
-import android.media.MediaPlayer;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gif implements MediaPlayer.OnPreparedListener {
-    @Override // android.media.MediaPlayer.OnPreparedListener
-    public final void onPrepared(MediaPlayer mediaPlayer) {
-        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
+public final class gif {
+    public static final ne d = new ne(20, (byte) 11);
+    public int a;
+    public ua9 b;
+    public ua9 c;
+
+    public static gif a() {
+        gif gifVar = (gif) d.c();
+        return gifVar == null ? new gif() : gifVar;
     }
 }

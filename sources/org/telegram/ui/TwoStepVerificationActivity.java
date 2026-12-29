@@ -23,10 +23,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e implements uv7 {
-    public p3d H;
+public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e implements ax7 {
+    public j6d H;
     public boolean I;
     public byte[] J;
     public long K;
@@ -45,25 +45,25 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
     public int X;
     public int Y;
     public int Z;
-    public m82 a;
+    public n82 a;
     public boolean a0;
-    public kf9 b;
+    public ch9 b;
     public int b0;
-    public pta c;
+    public jva c;
     public byte c0;
     private int changePasswordRow;
     public LinearLayout d;
     public String d0;
-    public sa9 e;
-    public g2f e0;
+    public lc9 e;
+    public y5f e0;
     public TextView f;
-    public final b2f f0;
+    public final t5f f0;
     public TextView h;
     public FrameLayout n;
     public EditTextBoldCursor r;
     public ze s;
     private int turnPasswordOffRow;
-    public g64 w;
+    public h64 w;
     public boolean x;
     public boolean y;
 
@@ -72,50 +72,50 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
         this.I = true;
         this.J = new byte[0];
         this.b0 = -1;
-        this.f0 = new b2f(this, (byte) 0);
+        this.f0 = new t5f(this, (byte) 0);
     }
 
-    public static boolean j0(p3d p3dVar, boolean z) {
-        return z ? !(p3dVar.current_algo instanceof xhc) : ((p3dVar.new_algo instanceof xhc) || (p3dVar.current_algo instanceof xhc) || (p3dVar.new_secure_algo instanceof xmc)) ? false : true;
+    public static boolean j0(j6d j6dVar, boolean z) {
+        return z ? !(j6dVar.current_algo instanceof pkc) : ((j6dVar.new_algo instanceof pkc) || (j6dVar.current_algo instanceof pkc) || (j6dVar.new_secure_algo instanceof ppc)) ? false : true;
     }
 
-    public static void n0(p3d p3dVar) {
-        vhc vhcVar = p3dVar.new_algo;
-        if (vhcVar instanceof whc) {
-            whc whcVar = (whc) vhcVar;
-            byte[] bArr = new byte[whcVar.salt1.length + 32];
+    public static void n0(j6d j6dVar) {
+        nkc nkcVar = j6dVar.new_algo;
+        if (nkcVar instanceof okc) {
+            okc okcVar = (okc) nkcVar;
+            byte[] bArr = new byte[okcVar.salt1.length + 32];
             Utilities.b.nextBytes(bArr);
-            byte[] bArr2 = whcVar.salt1;
+            byte[] bArr2 = okcVar.salt1;
             System.arraycopy(bArr2, 0, bArr, 0, bArr2.length);
-            whcVar.salt1 = bArr;
+            okcVar.salt1 = bArr;
         }
-        umc umcVar = p3dVar.new_secure_algo;
-        if (umcVar instanceof vmc) {
-            vmc vmcVar = (vmc) umcVar;
-            byte[] bArr3 = new byte[vmcVar.salt.length + 32];
+        mpc mpcVar = j6dVar.new_secure_algo;
+        if (mpcVar instanceof npc) {
+            npc npcVar = (npc) mpcVar;
+            byte[] bArr3 = new byte[npcVar.salt.length + 32];
             Utilities.b.nextBytes(bArr3);
-            byte[] bArr4 = vmcVar.salt;
+            byte[] bArr4 = npcVar.salt;
             System.arraycopy(bArr4, 0, bArr3, 0, bArr4.length);
-            vmcVar.salt = bArr3;
+            npcVar.salt = bArr3;
         }
     }
 
     public final void A0(Runnable runnable, boolean z, boolean z2) {
         if (!z2) {
             this.x = true;
-            m82 m82Var = this.a;
-            if (m82Var != null) {
-                m82Var.f();
+            n82 n82Var = this.a;
+            if (n82Var != null) {
+                n82Var.f();
             }
         }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new wkd(), new ldb(this, z2, z, runnable), 10);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new rnd(), new ffb(this, z2, z, runnable), 10);
     }
 
     public final void B0() {
         ze zeVar;
-        pta ptaVar = this.c;
-        if (ptaVar != null) {
-            ptaVar.b(false);
+        jva jvaVar = this.c;
+        if (jvaVar != null) {
+            jvaVar.b(false);
         }
         if (!this.I || (zeVar = this.s) == null) {
             return;
@@ -123,7 +123,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
         try {
             zeVar.dismiss();
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
         this.s = null;
     }
@@ -133,9 +133,9 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             return;
         }
         if (!this.I) {
-            pta ptaVar = this.c;
-            if (ptaVar != null) {
-                ptaVar.b(true);
+            jva jvaVar = this.c;
+            if (jvaVar != null) {
+                jvaVar.b(true);
                 return;
             }
             return;
@@ -165,21 +165,21 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
     }
 
     public final void E0() {
-        p3d p3dVar = this.H;
-        if (p3dVar.pending_reset_date == 0 && p3dVar.has_recovery) {
+        j6d j6dVar = this.H;
+        if (j6dVar.pending_reset_date == 0 && j6dVar.has_recovery) {
             C0(true);
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new hkd((byte) 17), new a2f(this, (byte) 1), 10);
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new cnd((byte) 17), new s5f(this, (byte) 1), 10);
             return;
         }
         if (getParentActivity() != null) {
             if (this.H.pending_reset_date == 0) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                alertDialog$Builder.j(ki6.M0(2131745679, null), new g95(this, (byte) 5));
-                alertDialog$Builder.g(ki6.M0(2131752532, null), null);
-                String M0 = ki6.M0(2131745654, null);
+                alertDialog$Builder.j(fj6.M0(2131745646, null), new h95(this, (byte) 5));
+                alertDialog$Builder.g(fj6.M0(2131752532, null), null);
+                String M0 = fj6.M0(2131745621, null);
                 ze zeVar = alertDialog$Builder.a;
                 zeVar.V = M0;
-                zeVar.X = ki6.M0(2131745633, null);
+                zeVar.X = fj6.M0(2131745600, null);
                 showDialog(zeVar);
                 return;
             }
@@ -188,25 +188,25 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
                 return;
             }
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-            alertDialog$Builder2.j(ki6.M0(2131745679, null), new g95(this, (byte) 4));
-            alertDialog$Builder2.g(ki6.M0(2131752532, null), null);
-            String M02 = ki6.M0(2131745654, null);
+            alertDialog$Builder2.j(fj6.M0(2131745646, null), new h95(this, (byte) 4));
+            alertDialog$Builder2.g(fj6.M0(2131752532, null), null);
+            String M02 = fj6.M0(2131745621, null);
             ze zeVar2 = alertDialog$Builder2.a;
             zeVar2.V = M02;
-            zeVar2.X = ki6.M0(2131745627, null);
+            zeVar2.X = fj6.M0(2131745594, null);
             showDialog(zeVar2);
             TextView textView = (TextView) zeVar2.d(-1);
             if (textView != null) {
-                cke.X(textView, aje.k7, null);
+                ane.X(textView, yle.k7, null);
             }
         }
     }
 
     public final void F0(Runnable runnable) {
         byte[] bArr;
-        p3d p3dVar = this.H;
-        if (p3dVar == null || p3dVar.current_algo == null || (bArr = this.J) == null || bArr.length <= 0) {
-            A0(runnable, true, p3dVar != null);
+        j6d j6dVar = this.H;
+        if (j6dVar == null || j6dVar.current_algo == null || (bArr = this.J) == null || bArr.length <= 0) {
+            A0(runnable, true, j6dVar != null);
         } else if (runnable != null) {
             runnable.run();
         }
@@ -223,20 +223,20 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
         }
         byte[] k1 = nm.k1(obj);
         C0(false);
-        Utilities.e.b(new joe((Object) this, (Object) k1, (byte) 16));
+        Utilities.e.b(new lne((Object) this, (Object) k1, (byte) 22));
     }
 
     public final void H0() {
         C0(true);
-        getConnectionsManager().sendRequest(new hkd((byte) 14), new a2f(this, (byte) 6));
+        getConnectionsManager().sendRequest(new cnd((byte) 14), new s5f(this, (byte) 6));
     }
 
-    public final void I0(p3d p3dVar, byte[] bArr, long j, byte[] bArr2) {
-        this.H = p3dVar;
+    public final void I0(j6d j6dVar, byte[] bArr, long j, byte[] bArr2) {
+        this.H = j6dVar;
         this.J = bArr;
         this.L = bArr2;
         this.K = j;
-        this.I = (bArr != null && bArr.length > 0) || !p3dVar.has_password;
+        this.I = (bArr != null && bArr.length > 0) || !j6dVar.has_password;
     }
 
     public final void J0(String str, String str2) {
@@ -244,7 +244,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.j(ki6.M0(2131747396, null), null);
+        alertDialog$Builder.j(fj6.M0(2131747363, null), null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = str;
         zeVar.X = str2;
@@ -253,17 +253,17 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
 
     public final void K0() {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = ki6.M0(2131742294, null);
+        String M0 = fj6.M0(2131742259, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
-        zeVar.X = ki6.G(this.b0, "ForceSetPasswordAlertMessageShort", new Object[0]);
-        alertDialog$Builder.j(ki6.M0(2131743382, null), null);
-        alertDialog$Builder.g(ki6.M0(2131750512, null), new g95(this, (byte) 1));
-        cke.X((TextView) alertDialog$Builder.o().d(-2), aje.k7, null);
+        zeVar.X = fj6.G(this.b0, "ForceSetPasswordAlertMessageShort", new Object[0]);
+        alertDialog$Builder.j(fj6.M0(2131743348, null), null);
+        alertDialog$Builder.g(fj6.M0(2131750512, null), new h95(this, (byte) 1));
+        ane.X((TextView) alertDialog$Builder.o().d(-2), yle.k7, null);
     }
 
     public final void L0() {
-        p3d p3dVar;
+        j6d j6dVar;
         int i;
         int i2;
         int i3;
@@ -299,8 +299,8 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             this.U = 1;
             this.Z = 3;
             this.V = 2;
-            p3d p3dVar2 = this.H;
-            if (p3dVar2 == null || p3dVar2.pending_reset_date == 0 || getConnectionsManager().getCurrentTime() > this.H.pending_reset_date) {
+            j6d j6dVar2 = this.H;
+            if (j6dVar2 == null || j6dVar2.pending_reset_date == 0 || getConnectionsManager().getCurrentTime() > this.H.pending_reset_date) {
                 int i14 = this.Z;
                 int i15 = i14 + 1;
                 this.Z = i15;
@@ -315,13 +315,13 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
                 this.Y = i17;
                 i13 = i18;
             }
-        } else if (z || (p3dVar = this.H) == null) {
+        } else if (z || (j6dVar = this.H) == null) {
             i13 = 0;
-        } else if (p3dVar.has_password) {
+        } else if (j6dVar.has_password) {
             this.changePasswordRow = 0;
             this.Z = 2;
             this.turnPasswordOffRow = 1;
-            if (p3dVar.has_recovery) {
+            if (j6dVar.has_recovery) {
                 i = 3;
                 this.Z = 3;
                 this.Q = 2;
@@ -338,25 +338,25 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             this.Z = 2;
             this.O = 1;
         }
-        m82 m82Var = this.a;
-        if (m82Var != null) {
+        n82 n82Var = this.a;
+        if (n82Var != null) {
             if (i4 != i13 || i5 != this.S || i6 != (i2 = this.W) || i7 != this.X || i8 != (i3 = this.Y) || i9 != this.changePasswordRow || i10 != this.N || i11 != this.P || i12 != this.Q) {
-                m82Var.f();
+                n82Var.f();
             } else if (i3 >= 0) {
-                m82Var.g(i3);
+                n82Var.g(i3);
             } else if (i2 >= 0) {
-                m82Var.g(i2);
+                n82Var.g(i2);
             }
         }
-        b2f b2fVar = this.f0;
-        nm.r(b2fVar);
+        t5f t5fVar = this.f0;
+        nm.r(t5fVar);
         if (this.Y >= 0) {
-            nm.i3(b2fVar, 1000L);
+            nm.i3(t5fVar, 1000L);
         }
         if (this.fragmentView != null) {
-            mta mtaVar = this.simpleActionBar;
-            if (mtaVar != null) {
-                mtaVar.setTitle((this.I && this.e0 == null) ? ki6.M0(2131743380, null) : null);
+            gva gvaVar = this.simpleActionBar;
+            if (gvaVar != null) {
+                gvaVar.setTitle((this.I && this.e0 == null) ? fj6.M0(2131743346, null) : null);
             }
             this.c.c(z2, this.fragmentBeginToShow);
             if (!z2) {
@@ -370,29 +370,29 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             boolean isEmpty = TextUtils.isEmpty(this.H.hint);
             EditTextBoldCursor editTextBoldCursor = this.r;
             if (isEmpty) {
-                editTextBoldCursor.setHint(ki6.M0(2131748365, null));
+                editTextBoldCursor.setHint(fj6.M0(2131748332, null));
             } else {
                 editTextBoldCursor.setHint(this.H.hint);
             }
-            nm.i3(new b2f(this, b), 200L);
+            nm.i3(new t5f(this, b), 200L);
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(aje.v6));
-        hashSet.add(Integer.valueOf(aje.j7));
-        hashSet.add(Integer.valueOf(aje.X6));
-        hashSet.add(Integer.valueOf(aje.c6));
-        hashSet.add(Integer.valueOf(aje.n8));
-        hashSet.add(Integer.valueOf(aje.u8));
-        hashSet.add(Integer.valueOf(aje.p8));
-        hashSet.add(Integer.valueOf(aje.m8));
+        hashSet.add(Integer.valueOf(yle.v6));
+        hashSet.add(Integer.valueOf(yle.j7));
+        hashSet.add(Integer.valueOf(yle.X6));
+        hashSet.add(Integer.valueOf(yle.c6));
+        hashSet.add(Integer.valueOf(yle.n8));
+        hashSet.add(Integer.valueOf(yle.u8));
+        hashSet.add(Integer.valueOf(yle.p8));
+        hashSet.add(Integer.valueOf(yle.m8));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x022d  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x026b  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x022c  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x026a  */
     @Override // org.telegram.ui.ActionBar.e
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -400,174 +400,175 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
     public final View createView(Context context) {
         int i;
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setActionBarMenuOnItemClick(new uv8(this, (byte) 27));
-        pta D = this.simpleActionBar.D(1, ki6.M0(this.e0 != null ? 2131751277 : 2131747819, null), null, null);
+        byte b = 28;
+        this.simpleActionBar.setActionBarMenuOnItemClick(new sv8(this, b));
+        jva D = this.simpleActionBar.D(1, fj6.M0(this.e0 != null ? 2131751277 : 2131747786, null), null, null);
         this.c = D;
-        byte b = 0;
+        byte b2 = 0;
         D.a(false, false);
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        cke.h(aje.U6, null, frameLayout);
+        ane.h(yle.U6, null, frameLayout);
         FrameLayout frameLayout2 = (FrameLayout) this.fragmentView;
         LinearLayout linearLayout = new LinearLayout(context);
         this.d = linearLayout;
         linearLayout.setOrientation(1);
         this.d.setGravity(1);
         this.d.setTag(-33024);
-        this.d.setLayoutParams(new wf9(-1, -2));
-        sa9 sa9Var = new sa9(context);
-        this.e = sa9Var;
-        sa9Var.f(R.raw.tsv_setup_intro, 100, 100, null);
+        this.d.setLayoutParams(new oh9(-1, -2));
+        lc9 lc9Var = new lc9(context);
+        this.e = lc9Var;
+        lc9Var.f(R.raw.tsv_setup_intro, 100, 100, null);
         this.e.d();
-        sa9 sa9Var2 = this.e;
+        lc9 lc9Var2 = this.e;
         if (!nm.Q1()) {
             Point point = nm.q;
             if (point.x <= point.y || nm.S1()) {
                 i = 0;
-                sa9Var2.setVisibility(i);
-                this.d.addView(this.e, nqh.t(100, 100, 1, 0, 8, 0, 0));
+                lc9Var2.setVisibility(i);
+                this.d.addView(this.e, euh.t(100, 100, 1, 0, 8, 0, 0));
                 TextView textView = new TextView(context);
                 this.f = textView;
-                int i2 = aje.A6;
-                cke.X(textView, i2, null);
+                int i2 = yle.A6;
+                ane.X(textView, i2, null);
                 this.f.setTextSize(1, 20.0f);
                 this.f.setGravity(1);
                 this.f.setTypeface(nm.o());
-                TextView l = g59.l(this.d, this.f, nqh.t(-2, -2, 1, 24, 12, 24, 0), context);
+                TextView l = y69.l(this.d, this.f, euh.t(-2, -2, 1, 24, 12, 24, 0), context);
                 this.h = l;
-                cke.X(l, aje.x6, null);
+                ane.X(l, yle.x6, null);
                 this.h.setTextSize(1, 15.0f);
                 this.h.setGravity(1);
                 this.h.setLineSpacing(nm.M(2.0f), 1.0f);
-                this.d.addView(this.h, nqh.t(-2, -2, 1, 24, 8, 24, 20));
+                this.d.addView(this.h, euh.t(-2, -2, 1, 24, 8, 24, 20));
                 FrameLayout frameLayout3 = new FrameLayout(context);
                 this.n = frameLayout3;
-                frameLayout3.setLayoutParams(new wf9(-1, -2));
+                frameLayout3.setLayoutParams(new oh9(-1, -2));
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
                 this.r = editTextBoldCursor;
                 editTextBoldCursor.setTextSize(1, 17.0f);
-                cke.X(this.r, i2, null);
-                cke.D(this.r, aje.B6, null);
+                ane.X(this.r, i2, null);
+                ane.D(this.r, yle.B6, null);
                 this.r.setBackground(null);
                 this.r.setPadding(0, 0, 0, 0);
                 this.r.setSingleLine(true);
-                this.r.setInputType(yv7.M1);
+                this.r.setInputType(ex7.M1);
                 this.r.setTransformationMethod(PasswordTransformationMethod.getInstance());
                 this.r.setTypeface(Typeface.DEFAULT);
                 this.r.setImeOptions(268435462);
-                cke.v(this.r, aje.f6, null);
+                ane.v(this.r, yle.f6, null);
                 this.r.setCursorSize(nm.M(20.0f));
                 this.r.setCursorWidth(1.5f);
-                this.r.setContentDescription(ki6.M0(2131751039, null));
-                this.n.addView(this.r, nqh.d(-1, -2.0f, 16, 21.0f, 15.0f, 21.0f, 15.0f));
+                this.r.setContentDescription(fj6.M0(2131751039, null));
+                this.n.addView(this.r, euh.d(-1, -2.0f, 16, 21.0f, 15.0f, 21.0f, 15.0f));
                 this.r.setOnEditorActionListener(new s6(this, (byte) 29));
-                this.r.addTextChangedListener(new e2f(this, b));
-                g64 g64Var = new g64(context, null);
-                this.w = g64Var;
-                g64Var.b();
-                frameLayout2.addView(this.w, nqh.c(-1.0f, -1));
-                kf9 kf9Var = new kf9(context, null);
-                this.b = kf9Var;
-                kf9Var.z1();
+                this.r.addTextChangedListener(new w5f(this, b2));
+                h64 h64Var = new h64(context, null);
+                this.w = h64Var;
+                h64Var.b();
+                frameLayout2.addView(this.w, euh.c(-1.0f, -1));
+                ch9 ch9Var = new ch9(context, null);
+                this.b = ch9Var;
+                ch9Var.z1();
                 this.b.setSectionsDrawBackground(true);
-                this.b.setLayoutManager(new tb6(1, false));
+                this.b.setLayoutManager(new xb6(1, false));
                 this.b.setEmptyView(this.w);
                 this.b.setVerticalScrollBarEnabled(false);
-                frameLayout2.addView(this.b, 0, nqh.c(-1.0f, -1));
-                kf9 kf9Var2 = this.b;
-                m82 m82Var = new m82(this, context, (byte) 28);
-                this.a = m82Var;
-                kf9Var2.setAdapter(m82Var);
-                this.b.setOnItemClickListener(new d2f(this, b));
-                this.f.setText(ki6.M0(2131742151, null));
+                frameLayout2.addView(this.b, 0, euh.c(-1.0f, -1));
+                ch9 ch9Var2 = this.b;
+                n82 n82Var = new n82(this, context, b);
+                this.a = n82Var;
+                ch9Var2.setAdapter(n82Var);
+                this.b.setOnItemClickListener(new v5f(this, b2));
+                this.f.setText(fj6.M0(2131742116, null));
                 if (this.e0 == null) {
-                    byte b2 = this.c0;
-                    if (b2 == 1) {
-                        this.h.setText(ki6.M0(2131746777, null));
+                    byte b3 = this.c0;
+                    if (b3 == 1) {
+                        this.h.setText(fj6.M0(2131746744, null));
                     } else {
                         TextView textView2 = this.h;
-                        if (b2 == 2) {
-                            g59.q(null, null, 2131746780, new Object[]{this.d0}, textView2);
-                        } else if (b2 == 3) {
-                            g59.q(null, null, 2131746779, new Object[]{this.d0}, textView2);
+                        if (b3 == 2) {
+                            y69.q(null, null, 2131746747, new Object[]{this.d0}, textView2);
+                        } else if (b3 == 3) {
+                            y69.q(null, null, 2131746746, new Object[]{this.d0}, textView2);
                         } else {
-                            textView2.setText(ki6.M0(2131746778, null));
+                            textView2.setText(fj6.M0(2131746745, null));
                         }
                     }
                 } else {
-                    this.h.setText(ki6.M0(2131748363, null));
+                    this.h.setText(fj6.M0(2131748330, null));
                 }
                 L0();
                 return this.fragmentView;
             }
         }
         i = 8;
-        sa9Var2.setVisibility(i);
-        this.d.addView(this.e, nqh.t(100, 100, 1, 0, 8, 0, 0));
+        lc9Var2.setVisibility(i);
+        this.d.addView(this.e, euh.t(100, 100, 1, 0, 8, 0, 0));
         TextView textView3 = new TextView(context);
         this.f = textView3;
-        int i22 = aje.A6;
-        cke.X(textView3, i22, null);
+        int i22 = yle.A6;
+        ane.X(textView3, i22, null);
         this.f.setTextSize(1, 20.0f);
         this.f.setGravity(1);
         this.f.setTypeface(nm.o());
-        TextView l2 = g59.l(this.d, this.f, nqh.t(-2, -2, 1, 24, 12, 24, 0), context);
+        TextView l2 = y69.l(this.d, this.f, euh.t(-2, -2, 1, 24, 12, 24, 0), context);
         this.h = l2;
-        cke.X(l2, aje.x6, null);
+        ane.X(l2, yle.x6, null);
         this.h.setTextSize(1, 15.0f);
         this.h.setGravity(1);
         this.h.setLineSpacing(nm.M(2.0f), 1.0f);
-        this.d.addView(this.h, nqh.t(-2, -2, 1, 24, 8, 24, 20));
+        this.d.addView(this.h, euh.t(-2, -2, 1, 24, 8, 24, 20));
         FrameLayout frameLayout32 = new FrameLayout(context);
         this.n = frameLayout32;
-        frameLayout32.setLayoutParams(new wf9(-1, -2));
+        frameLayout32.setLayoutParams(new oh9(-1, -2));
         EditTextBoldCursor editTextBoldCursor2 = new EditTextBoldCursor(context);
         this.r = editTextBoldCursor2;
         editTextBoldCursor2.setTextSize(1, 17.0f);
-        cke.X(this.r, i22, null);
-        cke.D(this.r, aje.B6, null);
+        ane.X(this.r, i22, null);
+        ane.D(this.r, yle.B6, null);
         this.r.setBackground(null);
         this.r.setPadding(0, 0, 0, 0);
         this.r.setSingleLine(true);
-        this.r.setInputType(yv7.M1);
+        this.r.setInputType(ex7.M1);
         this.r.setTransformationMethod(PasswordTransformationMethod.getInstance());
         this.r.setTypeface(Typeface.DEFAULT);
         this.r.setImeOptions(268435462);
-        cke.v(this.r, aje.f6, null);
+        ane.v(this.r, yle.f6, null);
         this.r.setCursorSize(nm.M(20.0f));
         this.r.setCursorWidth(1.5f);
-        this.r.setContentDescription(ki6.M0(2131751039, null));
-        this.n.addView(this.r, nqh.d(-1, -2.0f, 16, 21.0f, 15.0f, 21.0f, 15.0f));
+        this.r.setContentDescription(fj6.M0(2131751039, null));
+        this.n.addView(this.r, euh.d(-1, -2.0f, 16, 21.0f, 15.0f, 21.0f, 15.0f));
         this.r.setOnEditorActionListener(new s6(this, (byte) 29));
-        this.r.addTextChangedListener(new e2f(this, b));
-        g64 g64Var2 = new g64(context, null);
-        this.w = g64Var2;
-        g64Var2.b();
-        frameLayout2.addView(this.w, nqh.c(-1.0f, -1));
-        kf9 kf9Var3 = new kf9(context, null);
-        this.b = kf9Var3;
-        kf9Var3.z1();
+        this.r.addTextChangedListener(new w5f(this, b2));
+        h64 h64Var2 = new h64(context, null);
+        this.w = h64Var2;
+        h64Var2.b();
+        frameLayout2.addView(this.w, euh.c(-1.0f, -1));
+        ch9 ch9Var3 = new ch9(context, null);
+        this.b = ch9Var3;
+        ch9Var3.z1();
         this.b.setSectionsDrawBackground(true);
-        this.b.setLayoutManager(new tb6(1, false));
+        this.b.setLayoutManager(new xb6(1, false));
         this.b.setEmptyView(this.w);
         this.b.setVerticalScrollBarEnabled(false);
-        frameLayout2.addView(this.b, 0, nqh.c(-1.0f, -1));
-        kf9 kf9Var22 = this.b;
-        m82 m82Var2 = new m82(this, context, (byte) 28);
-        this.a = m82Var2;
-        kf9Var22.setAdapter(m82Var2);
-        this.b.setOnItemClickListener(new d2f(this, b));
-        this.f.setText(ki6.M0(2131742151, null));
+        frameLayout2.addView(this.b, 0, euh.c(-1.0f, -1));
+        ch9 ch9Var22 = this.b;
+        n82 n82Var2 = new n82(this, context, b);
+        this.a = n82Var2;
+        ch9Var22.setAdapter(n82Var2);
+        this.b.setOnItemClickListener(new v5f(this, b2));
+        this.f.setText(fj6.M0(2131742116, null));
         if (this.e0 == null) {
         }
         L0();
         return this.fragmentView;
     }
 
-    @Override // uv7
+    @Override // ax7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         Object obj;
-        if (i == yv7.r0) {
+        if (i == ex7.r0) {
             if (objArr != null && objArr.length > 0 && (obj = objArr[0]) != null) {
                 this.J = (byte[]) obj;
             }
@@ -582,21 +583,21 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             super.finishFragment();
             return;
         }
-        Bundle m = du2.m("afterSignup", true);
-        dq6 dq6Var = new dq6();
-        dq6Var.B0(m);
-        presentFragment(dq6Var, true);
+        Bundle m = eu2.m("afterSignup", true);
+        yq6 yq6Var = new yq6();
+        yq6Var.B0(m);
+        presentFragment(yq6Var, true);
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final kf9 getListViewForSimpleGlass() {
+    public final ch9 getListViewForSimpleGlass() {
         return this.b;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new eke(this.w, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (dke) null, aje.b6));
+        arrayList.add(new cne(this.w, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (bne) null, yle.b6));
         return arrayList;
     }
 
@@ -610,49 +611,49 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        alertDialog$Builder.j(ki6.M0(2131752518, null), new g95(this, (byte) 2));
-        alertDialog$Builder.g(ki6.M0(2131752519, null), null);
-        String M0 = ki6.M0(2131752514, null);
+        alertDialog$Builder.j(fj6.M0(2131752518, null), new h95(this, (byte) 2));
+        alertDialog$Builder.g(fj6.M0(2131752519, null), null);
+        String M0 = fj6.M0(2131752514, null);
         ze zeVar = alertDialog$Builder.a;
         zeVar.V = M0;
-        zeVar.X = ki6.M0(2131752520, null);
+        zeVar.X = fj6.M0(2131752520, null);
         showDialog(zeVar);
     }
 
     public final void l0() {
-        ind indVar = new ind();
+        dqd dqdVar = new dqd();
         byte[] bArr = this.J;
         if (bArr == null || bArr.length == 0) {
-            indVar.password = new x2c();
+            dqdVar.password = new o5c();
         }
-        indVar.new_settings = new q3d();
-        b6f.h(this.currentAccount).t();
+        dqdVar.new_settings = new k6d();
+        t9f.h(this.currentAccount).t();
         this.L = null;
-        q3d q3dVar = indVar.new_settings;
-        q3dVar.flags = 3;
-        q3dVar.hint = "";
-        q3dVar.new_password_hash = new byte[0];
-        q3dVar.new_algo = new xhc();
-        indVar.new_settings.email = "";
+        k6d k6dVar = dqdVar.new_settings;
+        k6dVar.flags = 3;
+        k6dVar.hint = "";
+        k6dVar.new_password_hash = new byte[0];
+        k6dVar.new_algo = new pkc();
+        dqdVar.new_settings.email = "";
         C0(false);
-        Utilities.e.b(new joe((Object) this, (Object) indVar, (byte) 14));
+        Utilities.e.b(new lne((Object) this, (Object) dqdVar, (byte) 20));
     }
 
-    public final y2c m0() {
-        p3d p3dVar = this.H;
-        vhc vhcVar = p3dVar.current_algo;
-        if (!(vhcVar instanceof whc)) {
+    public final p5c m0() {
+        j6d j6dVar = this.H;
+        nkc nkcVar = j6dVar.current_algo;
+        if (!(nkcVar instanceof okc)) {
             return null;
         }
-        return qwh.d(this.J, p3dVar.srp_id, p3dVar.srp_B, (whc) vhcVar);
+        return i0i.d(this.J, j6dVar.srp_id, j6dVar.srp_B, (okc) nkcVar);
     }
 
     public final /* synthetic */ void o0(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
-            p3d p3dVar = (p3d) tLObject;
-            this.H = p3dVar;
-            n0(p3dVar);
-            yv7.f(this.currentAccount).k(yv7.s0, this.H);
+            j6d j6dVar = (j6d) tLObject;
+            this.H = j6dVar;
+            n0(j6dVar);
+            ex7.f(this.currentAccount).k(ex7.s0, this.H);
             l0();
         }
     }
@@ -673,19 +674,19 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
     public final void onConfigurationChanged(Configuration configuration) {
         int i;
         super.onConfigurationChanged(configuration);
-        sa9 sa9Var = this.e;
-        if (sa9Var == null) {
+        lc9 lc9Var = this.e;
+        if (lc9Var == null) {
             return;
         }
         if (!nm.Q1()) {
             Point point = nm.q;
             if (point.x <= point.y || nm.S1()) {
                 i = 0;
-                sa9Var.setVisibility(i);
+                lc9Var.setVisibility(i);
             }
         }
         i = 8;
-        sa9Var.setVisibility(i);
+        lc9Var.setVisibility(i);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -693,7 +694,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
         super.onFragmentCreate();
         F0(null);
         L0();
-        yv7.f(this.currentAccount).b(this, yv7.r0);
+        ex7.f(this.currentAccount).b(this, ex7.r0);
         return true;
     }
 
@@ -701,14 +702,14 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
         nm.r(this.f0);
-        yv7.f(this.currentAccount).n(this, yv7.r0);
+        ex7.f(this.currentAccount).n(this, ex7.r0);
         this.y = true;
         ze zeVar = this.s;
         if (zeVar != null) {
             try {
                 zeVar.dismiss();
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
             this.s = null;
         }
@@ -725,12 +726,12 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
     public final void onThemeColorsChanged() {
         try {
             super.onThemeColorsChanged();
-            g64 g64Var = this.w;
-            if (g64Var != null) {
-                g64Var.setProgressBarColor(aje.v0(null, aje.b6, false));
+            h64 h64Var = this.w;
+            if (h64Var != null) {
+                h64Var.setProgressBarColor(yle.v0(null, yle.b6, false));
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 
@@ -750,48 +751,48 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
 
     public final /* synthetic */ void p0(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
-            p3d p3dVar = (p3d) tLObject;
-            this.H = p3dVar;
-            n0(p3dVar);
-            yv7.f(this.currentAccount).k(yv7.s0, this.H);
+            j6d j6dVar = (j6d) tLObject;
+            this.H = j6dVar;
+            n0(j6dVar);
+            ex7.f(this.currentAccount).k(ex7.s0, this.H);
             l0();
         }
     }
 
     public final void q0(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error != null && "SRP_ID_INVALID".equals(tL_error.text)) {
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new wkd(), new a2f(this, (byte) 5), 8);
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new rnd(), new s5f(this, (byte) 5), 8);
             return;
         }
         B0();
         if (tL_error != null) {
             if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                J0(ki6.M0(R.string.AppName, null), tL_error.text);
+                J0(fj6.M0(R.string.AppName, null), tL_error.text);
                 return;
             } else {
                 int intValue = Utilities.A(tL_error.text).intValue();
-                J0(ki6.M0(R.string.AppName, null), ki6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? ki6.G(intValue, "Seconds", new Object[0]) : ki6.G(intValue / 60, "Minutes", new Object[0])));
+                J0(fj6.M0(R.string.AppName, null), fj6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? fj6.G(intValue, "Seconds", new Object[0]) : fj6.G(intValue / 60, "Minutes", new Object[0])));
                 return;
             }
         }
-        if (emb.d(hqb.b, tLObject)) {
+        if (mob.d(psb.b, tLObject)) {
             this.H = null;
             this.J = new byte[0];
-            yv7.f(this.currentAccount).k(yv7.t0, new Object[0]);
-            yv7.f(this.currentAccount).k(yv7.s0, new Object[0]);
+            ex7.f(this.currentAccount).k(ex7.t0, new Object[0]);
+            ex7.f(this.currentAccount).k(ex7.s0, new Object[0]);
             finishFragment();
         }
     }
 
-    public final void r0(ind indVar) {
-        if (indVar.password == null) {
+    public final void r0(dqd dqdVar) {
+        if (dqdVar.password == null) {
             if (this.H.current_algo == null) {
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(new wkd(), new a2f(this, (byte) 3), 8);
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(new rnd(), new s5f(this, (byte) 3), 8);
                 return;
             }
-            indVar.password = m0();
+            dqdVar.password = m0();
         }
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(indVar, new a2f(this, (byte) 4), 10);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(dqdVar, new s5f(this, (byte) 4), 10);
     }
 
     public final void s0(int i) {
@@ -804,39 +805,39 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             return;
         }
         if (i == this.N || i == this.changePasswordRow) {
-            q2f q2fVar = new q2f(this.currentAccount, 0, this.H);
-            q2fVar.O.add(this);
-            q2fVar.L0(this.J, this.K, this.L, false);
-            presentFragment(q2fVar);
+            i6f i6fVar = new i6f(this.currentAccount, 0, this.H);
+            i6fVar.O.add(this);
+            i6fVar.L0(this.J, this.K, this.L, false);
+            presentFragment(i6fVar);
             return;
         }
         byte b = 3;
         if (i == this.P || i == this.Q) {
-            q2f q2fVar2 = new q2f(this.currentAccount, 3, this.H);
-            q2fVar2.O.add(this);
-            q2fVar2.L0(this.J, this.K, this.L, true);
-            presentFragment(q2fVar2);
+            i6f i6fVar2 = new i6f(this.currentAccount, 3, this.H);
+            i6fVar2.O.add(this);
+            i6fVar2.L0(this.J, this.K, this.L, true);
+            presentFragment(i6fVar2);
             return;
         }
         if (i == this.turnPasswordOffRow) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = ki6.M0(2131743389, null);
+            String M0 = fj6.M0(2131743355, null);
             if (this.H.has_secure_values) {
                 StringBuilder l = h50.l(M0, "\n\n");
-                l.append(ki6.M0(2131743390, null));
+                l.append(fj6.M0(2131743356, null));
                 M0 = l.toString();
             }
-            String M02 = ki6.M0(2131743388, null);
-            String M03 = ki6.M0(2131751358, null);
+            String M02 = fj6.M0(2131743354, null);
+            String M03 = fj6.M0(2131751358, null);
             ze zeVar = alertDialog$Builder.a;
             zeVar.X = M0;
             zeVar.V = M02;
-            alertDialog$Builder.j(M03, new g95(this, b));
-            alertDialog$Builder.g(ki6.M0(2131752532, null), null);
+            alertDialog$Builder.j(M03, new h95(this, b));
+            alertDialog$Builder.g(fj6.M0(2131752532, null), null);
             showDialog(zeVar);
             TextView textView = (TextView) zeVar.d(-1);
             if (textView != null) {
-                cke.X(textView, aje.k7, null);
+                ane.X(textView, yle.k7, null);
             }
         }
     }
@@ -844,10 +845,10 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
     public final void t0(TLRPC.TL_error tL_error, TLObject tLObject, boolean z, boolean z2, Runnable runnable) {
         if (tL_error == null) {
             this.x = false;
-            p3d p3dVar = (p3d) tLObject;
-            this.H = p3dVar;
-            if (!j0(p3dVar, false)) {
-                qk.u0(getParentActivity(), ki6.M0(2131743269, null), true);
+            j6d j6dVar = (j6d) tLObject;
+            this.H = j6dVar;
+            if (!j0(j6dVar, false)) {
+                qk.u0(getParentActivity(), fj6.M0(2131743235, null), true);
                 return;
             }
             if (!z || z2) {
@@ -855,7 +856,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
                 this.I = (bArr != null && bArr.length > 0) || !this.H.has_password;
             }
             n0(this.H);
-            yv7.f(this.currentAccount).k(yv7.s0, this.H);
+            ex7.f(this.currentAccount).k(ex7.s0, this.H);
         }
         if (runnable != null) {
             runnable.run();
@@ -867,20 +868,20 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
         B0();
         if (tL_error != null) {
             if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                J0(ki6.M0(R.string.AppName, null), tL_error.text);
+                J0(fj6.M0(R.string.AppName, null), tL_error.text);
                 return;
             } else {
                 int intValue = Utilities.A(tL_error.text).intValue();
-                J0(ki6.M0(R.string.AppName, null), ki6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? ki6.G(intValue, "Seconds", new Object[0]) : ki6.G(intValue / 60, "Minutes", new Object[0])));
+                J0(fj6.M0(R.string.AppName, null), fj6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? fj6.G(intValue, "Seconds", new Object[0]) : fj6.G(intValue / 60, "Minutes", new Object[0])));
                 return;
             }
         }
-        p3d p3dVar = this.H;
-        p3dVar.email_unconfirmed_pattern = ((q5d) tLObject).email_pattern;
-        f2f f2fVar = new f2f(this, this.currentAccount, p3dVar);
-        f2fVar.O.add(this);
-        f2fVar.L0(this.J, this.K, this.L, false);
-        presentFragment(f2fVar);
+        j6d j6dVar = this.H;
+        j6dVar.email_unconfirmed_pattern = ((k8d) tLObject).email_pattern;
+        x5f x5fVar = new x5f(this, this.currentAccount, j6dVar);
+        x5fVar.O.add(this);
+        x5fVar.L0(this.J, this.K, this.L, false);
+        presentFragment(x5fVar);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -893,7 +894,7 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             B0();
         }
         if (!z) {
-            qk.u0(getParentActivity(), ki6.M0(2131743269, null), true);
+            qk.u0(getParentActivity(), fj6.M0(2131743235, null), true);
             return;
         }
         this.J = bArr;
@@ -904,9 +905,9 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             return;
         }
         if (!TextUtils.isEmpty(this.H.email_unconfirmed_pattern)) {
-            q2f q2fVar = new q2f(this.currentAccount, 5, this.H);
-            q2fVar.L0(this.J, this.K, this.L, true);
-            presentFragment(q2fVar, true);
+            i6f i6fVar = new i6f(this.currentAccount, 5, this.H);
+            i6fVar.L0(this.J, this.K, this.L, true);
+            presentFragment(i6fVar, true);
             return;
         }
         nm.x1(this.r);
@@ -922,42 +923,42 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
     public final void w0(byte[] bArr, TLObject tLObject, byte[] bArr2) {
         boolean z;
         byte[] t;
-        r3d r3dVar = (r3d) tLObject;
-        enc encVar = r3dVar.secure_settings;
+        l6d l6dVar = (l6d) tLObject;
+        wpc wpcVar = l6dVar.secure_settings;
         byte b = 0;
-        if (encVar != null) {
-            this.L = encVar.secure_secret;
-            umc umcVar = encVar.secure_algo;
-            if (umcVar instanceof vmc) {
-                t = Utilities.m(bArr, ((vmc) umcVar).salt);
-            } else if (!(umcVar instanceof wmc)) {
+        if (wpcVar != null) {
+            this.L = wpcVar.secure_secret;
+            mpc mpcVar = wpcVar.secure_algo;
+            if (mpcVar instanceof npc) {
+                t = Utilities.m(bArr, ((npc) mpcVar).salt);
+            } else if (!(mpcVar instanceof opc)) {
                 z = false;
-                nm.h3(new c2f(this, z, bArr2, b));
+                nm.h3(new u5f(this, z, bArr2, b));
             } else {
-                byte[] bArr3 = ((wmc) umcVar).salt;
+                byte[] bArr3 = ((opc) mpcVar).salt;
                 t = Utilities.t(bArr3, bArr, bArr3);
             }
-            this.K = r3dVar.secure_settings.secure_secret_id;
+            this.K = l6dVar.secure_settings.secure_secret_id;
             byte[] bArr4 = new byte[32];
             System.arraycopy(t, 0, bArr4, 0, 32);
             byte[] bArr5 = new byte[16];
             System.arraycopy(t, 32, bArr5, 0, 16);
             byte[] bArr6 = this.L;
             Utilities.b(bArr6, bArr4, bArr5, 0, bArr6.length, 0, 0);
-            enc encVar2 = r3dVar.secure_settings;
-            if (!u98.a1(encVar2.secure_secret, Long.valueOf(encVar2.secure_secret_id))) {
-                ind indVar = new ind();
-                indVar.password = m0();
-                q3d q3dVar = new q3d();
-                indVar.new_settings = q3dVar;
-                q3dVar.new_secure_settings = new enc();
-                enc encVar3 = indVar.new_settings.new_secure_settings;
-                encVar3.secure_secret = new byte[0];
-                encVar3.secure_algo = new xmc();
-                q3d q3dVar2 = indVar.new_settings;
-                q3dVar2.new_secure_settings.secure_secret_id = 0L;
-                q3dVar2.flags |= 4;
-                ConnectionsManager.getInstance(this.currentAccount).sendRequest(indVar, new ag1((byte) 2));
+            wpc wpcVar2 = l6dVar.secure_settings;
+            if (!mb8.a1(wpcVar2.secure_secret, Long.valueOf(wpcVar2.secure_secret_id))) {
+                dqd dqdVar = new dqd();
+                dqdVar.password = m0();
+                k6d k6dVar = new k6d();
+                dqdVar.new_settings = k6dVar;
+                k6dVar.new_secure_settings = new wpc();
+                wpc wpcVar3 = dqdVar.new_settings.new_secure_settings;
+                wpcVar3.secure_secret = new byte[0];
+                wpcVar3.secure_algo = new ppc();
+                k6d k6dVar2 = dqdVar.new_settings;
+                k6dVar2.new_secure_settings.secure_secret_id = 0L;
+                k6dVar2.flags |= 4;
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(dqdVar, new bg1((byte) 2));
                 this.L = null;
                 this.K = 0L;
             }
@@ -966,56 +967,56 @@ public class TwoStepVerificationActivity extends org.telegram.ui.ActionBar.e imp
             this.K = 0L;
         }
         z = true;
-        nm.h3(new c2f(this, z, bArr2, b));
+        nm.h3(new u5f(this, z, bArr2, b));
     }
 
     public final /* synthetic */ void x0(TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
-            p3d p3dVar = (p3d) tLObject;
-            this.H = p3dVar;
-            n0(p3dVar);
-            yv7.f(this.currentAccount).k(yv7.s0, this.H);
+            j6d j6dVar = (j6d) tLObject;
+            this.H = j6dVar;
+            n0(j6dVar);
+            ex7.f(this.currentAccount).k(ex7.s0, this.H);
             G0();
         }
     }
 
     public final void y0(TLRPC.TL_error tL_error) {
         if ("SRP_ID_INVALID".equals(tL_error.text)) {
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new wkd(), new a2f(this, (byte) 2), 8);
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new rnd(), new s5f(this, (byte) 2), 8);
             return;
         }
         B0();
         if ("PASSWORD_HASH_INVALID".equals(tL_error.text)) {
             D0(true);
         } else if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-            J0(ki6.M0(R.string.AppName, null), tL_error.text);
+            J0(fj6.M0(R.string.AppName, null), tL_error.text);
         } else {
             int intValue = Utilities.A(tL_error.text).intValue();
-            J0(ki6.M0(R.string.AppName, null), ki6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? ki6.G(intValue, "Seconds", new Object[0]) : ki6.G(intValue / 60, "Minutes", new Object[0])));
+            J0(fj6.M0(R.string.AppName, null), fj6.a0("FloodWaitTime", null, 2131750604, intValue < 60 ? fj6.G(intValue, "Seconds", new Object[0]) : fj6.G(intValue / 60, "Minutes", new Object[0])));
         }
     }
 
     public final void z0(byte[] bArr) {
-        xkd xkdVar = new xkd();
-        vhc vhcVar = this.H.current_algo;
-        byte[] c = vhcVar instanceof whc ? qwh.c(bArr, (whc) vhcVar) : null;
-        zv8 zv8Var = new zv8(this, bArr, c, (byte) 28);
-        p3d p3dVar = this.H;
-        vhc vhcVar2 = p3dVar.current_algo;
-        if (!(vhcVar2 instanceof whc)) {
+        snd sndVar = new snd();
+        nkc nkcVar = this.H.current_algo;
+        byte[] c = nkcVar instanceof okc ? i0i.c(bArr, (okc) nkcVar) : null;
+        xve xveVar = new xve(this, bArr, c, (byte) 1);
+        j6d j6dVar = this.H;
+        nkc nkcVar2 = j6dVar.current_algo;
+        if (!(nkcVar2 instanceof okc)) {
             TLRPC.TL_error tL_error = new TLRPC.TL_error();
             tL_error.text = "PASSWORD_HASH_INVALID";
-            zv8Var.run(null, tL_error);
+            xveVar.run(null, tL_error);
             return;
         }
-        y2c d = qwh.d(c, p3dVar.srp_id, p3dVar.srp_B, (whc) vhcVar2);
-        xkdVar.password = d;
+        p5c d = i0i.d(c, j6dVar.srp_id, j6dVar.srp_B, (okc) nkcVar2);
+        sndVar.password = d;
         if (d != null) {
-            ConnectionsManager.getInstance(this.currentAccount).sendRequest(xkdVar, zv8Var, 10);
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(sndVar, xveVar, 10);
             return;
         }
         TLRPC.TL_error tL_error2 = new TLRPC.TL_error();
         tL_error2.text = "ALGO_INVALID";
-        zv8Var.run(null, tL_error2);
+        xveVar.run(null, tL_error2);
     }
 }

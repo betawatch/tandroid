@@ -3,7 +3,7 @@
 import android.text.SpannableStringBuilder;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eu0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,24 +27,24 @@ public final /* synthetic */ class eu0 implements Runnable {
                 vb vbVar = ru0Var.e0;
                 if (currentTime >= i) {
                     vbVar.g(null, true);
-                    ru0Var.e0.i(s7b.h1(false, ru0Var.b0 ? ki6.M0(2131752912, null) : ki6.H(' ', "BotStarsButtonWithdrawShort", (int) ru0Var.c0), ru0Var.g0), true, true);
+                    ru0Var.e0.i(l9b.h1(false, ru0Var.b0 ? fj6.M0(2131752912, null) : fj6.H(' ', "BotStarsButtonWithdrawShort", (int) ru0Var.c0), ru0Var.g0), true, true);
                     break;
                 } else {
-                    vbVar.i(ki6.M0(2131752911, null), true, true);
+                    vbVar.i(fj6.M0(2131752911, null), true, true);
                     if (ru0Var.v0 == null) {
                         ru0Var.v0 = new SpannableStringBuilder("l");
-                        so2 so2Var = new so2(R.drawable.mini_switch_lock, 0);
-                        so2Var.n = 1;
-                        ru0Var.v0.setSpan(so2Var, 0, 1, 33);
+                        to2 to2Var = new to2(R.drawable.mini_switch_lock, 0);
+                        to2Var.n = 1;
+                        ru0Var.v0.setSpan(to2Var, 0, 1, 33);
                     }
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                     spannableStringBuilder.append((CharSequence) ru0Var.v0).append((CharSequence) ru0.F0(ru0Var.T - currentTime));
                     ru0Var.e0.g(spannableStringBuilder, true);
-                    n41 n41Var = ru0Var.n0;
-                    if (n41Var != null) {
-                        s31 s31Var = n41Var.e;
-                        if ((s31Var instanceof u31) && s31Var.isAttachedToWindow()) {
-                            g59.q(null, null, 2131752895, new Object[]{ru0.F0(ru0Var.T - currentTime)}, ((u31) ru0Var.n0.e).b);
+                    o41 o41Var = ru0Var.n0;
+                    if (o41Var != null) {
+                        t31 t31Var = o41Var.e;
+                        if ((t31Var instanceof v31) && t31Var.isAttachedToWindow()) {
+                            y69.q(null, null, 2131752895, new Object[]{ru0.F0(ru0Var.T - currentTime)}, ((v31) ru0Var.n0.e).b);
                         }
                     }
                     nm.r(eu0Var);
@@ -56,16 +56,16 @@ public final /* synthetic */ class eu0 implements Runnable {
                 ru0Var.C0();
                 break;
             case 2:
-                e21.u(ru0Var.getParentActivity(), ki6.M0(2131752899, null));
+                f21.u(ru0Var.getParentActivity(), fj6.M0(2131752899, null));
                 break;
             case 3:
                 ru0Var.A0();
                 break;
             case 4:
-                e21.u(ru0Var.getParentActivity(), ki6.M0(2131752975, null));
+                f21.u(ru0Var.getParentActivity(), fj6.M0(2131752975, null));
                 break;
             case 5:
-                e21.u(ru0Var.getParentActivity(), ki6.M0(2131752995, null));
+                f21.u(ru0Var.getParentActivity(), fj6.M0(2131752995, null));
                 break;
             default:
                 ru0Var.f0.setLoading(false);

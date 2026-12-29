@@ -1,10 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class yu7 {
-    public String a;
-    public TLRPC.TL_textWithEntities b;
+    public final long a;
+    public final trc b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public String i;
+    public boolean j;
+    public boolean k;
+
+    public yu7(trc trcVar) {
+        long j = uhg.b;
+        uhg.b = 1 + j;
+        this.a = j;
+        this.b = trcVar;
+        String str = trcVar.title;
+        this.c = str == null ? "" : str;
+        String str2 = trcVar.message;
+        this.d = str2 == null ? "" : str2;
+        String str3 = trcVar.button_text;
+        this.e = str3 != null ? str3 : "";
+        this.f = trcVar.url;
+        this.g = trcVar.sponsor_info;
+        this.h = trcVar.additional_info;
+    }
 }

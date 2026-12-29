@@ -3,9 +3,9 @@
 import android.animation.ObjectAnimator;
 import android.graphics.drawable.AnimationDrawable;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class io extends rog {
+public final class io extends hsg {
     public final ObjectAnimator a;
     public final boolean b;
 
@@ -34,29 +34,29 @@ public final class io extends rog {
         }
         joVar.c = i2;
         ObjectAnimator ofInt = ObjectAnimator.ofInt(animationDrawable, "currentIndex", i, numberOfFrames);
-        or2.a(ofInt, true);
+        pr2.a(ofInt, true);
         ofInt.setDuration(joVar.c);
         ofInt.setInterpolator(joVar);
         this.b = z2;
         this.a = ofInt;
     }
 
-    @Override // rog
+    @Override // hsg
     public final boolean a() {
         return this.b;
     }
 
-    @Override // rog
+    @Override // hsg
     public final void b() {
         this.a.reverse();
     }
 
-    @Override // rog
+    @Override // hsg
     public final void c() {
         this.a.start();
     }
 
-    @Override // rog
+    @Override // hsg
     public final void d() {
         this.a.cancel();
     }

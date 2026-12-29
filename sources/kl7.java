@@ -1,198 +1,68 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class kl7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+    public final /* synthetic */ int H;
+    public final /* synthetic */ boolean I;
+    public final /* synthetic */ boolean J;
+    public final /* synthetic */ cn7 a;
+    public final /* synthetic */ wqe b;
+    public final /* synthetic */ xqe c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ int n;
+    public final /* synthetic */ int r;
+    public final /* synthetic */ int s;
+    public final /* synthetic */ int w;
+    public final /* synthetic */ int x;
+    public final /* synthetic */ long y;
 
-    public /* synthetic */ kl7(xl7 xl7Var, int i, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i2, CountDownLatch countDownLatch) {
-        this.e = xl7Var;
-        this.b = i;
-        this.f = arrayList;
-        this.h = arrayList2;
-        this.n = arrayList3;
-        this.c = z;
-        this.d = i2;
-        this.r = countDownLatch;
+    public /* synthetic */ kl7(cn7 cn7Var, wqe wqeVar, xqe xqeVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
+        this.a = cn7Var;
+        this.b = wqeVar;
+        this.c = xqeVar;
+        this.d = j;
+        this.e = j2;
+        this.f = i;
+        this.h = i2;
+        this.n = i3;
+        this.r = i4;
+        this.s = i5;
+        this.w = i6;
+        this.x = i7;
+        this.y = j3;
+        this.H = i8;
+        this.I = z;
+        this.J = z2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        float[] fArr;
-        byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        Object obj4 = this.f;
-        int i = this.d;
-        boolean z = this.c;
-        Object obj5 = this.e;
-        switch (b) {
-            case 0:
-                xl7 xl7Var = (xl7) obj5;
-                int i2 = this.b;
-                ArrayList arrayList = (ArrayList) obj4;
-                ArrayList arrayList2 = (ArrayList) obj3;
-                ArrayList arrayList3 = (ArrayList) obj2;
-                CountDownLatch countDownLatch = (CountDownLatch) obj;
-                SQLiteCursor sQLiteCursor = null;
-                try {
-                    try {
-                        ArrayList arrayList4 = new ArrayList();
-                        ArrayList arrayList5 = new ArrayList();
-                        SQLiteDatabase sQLiteDatabase = xl7Var.b;
-                        Locale locale = Locale.US;
-                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT did FROM shortcut_widget WHERE id = " + i2 + " ORDER BY ord ASC", new Object[0]);
-                        while (queryFinalized.next()) {
-                            try {
-                                long longValue = queryFinalized.longValue(0);
-                                if (longValue != -1) {
-                                    arrayList.add(Long.valueOf(longValue));
-                                    if (arrayList2 != null && arrayList3 != null) {
-                                        if (fj3.D(longValue)) {
-                                            arrayList4.add(Long.valueOf(longValue));
-                                        } else {
-                                            arrayList5.add(Long.valueOf(-longValue));
-                                        }
-                                    }
-                                }
-                            } catch (Exception e) {
-                                e = e;
-                                sQLiteCursor = queryFinalized;
-                                xl7Var.p(e, true);
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                countDownLatch.countDown();
-                                return;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteCursor = queryFinalized;
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                countDownLatch.countDown();
-                                throw th;
-                            }
-                        }
-                        queryFinalized.dispose();
-                        if (!z && arrayList.isEmpty()) {
-                            if (i == 0) {
-                                SQLiteCursor queryFinalized2 = xl7Var.b.queryFinalized("SELECT did FROM dialogs WHERE folder_id = 0 ORDER BY pinned DESC, date DESC LIMIT 0,10", new Object[0]);
-                                while (queryFinalized2.next()) {
-                                    long longValue2 = queryFinalized2.longValue(0);
-                                    if (!fj3.C(longValue2)) {
-                                        arrayList.add(Long.valueOf(longValue2));
-                                        if (arrayList2 != null && arrayList3 != null) {
-                                            if (fj3.D(longValue2)) {
-                                                arrayList4.add(Long.valueOf(longValue2));
-                                            } else {
-                                                arrayList5.add(Long.valueOf(-longValue2));
-                                            }
-                                        }
-                                    }
-                                }
-                                queryFinalized2.dispose();
-                            } else {
-                                SQLiteCursor queryFinalized3 = xl7Var.getMessagesStorage().b.queryFinalized("SELECT did FROM chat_hints WHERE type = 0 ORDER BY rating DESC LIMIT 4", new Object[0]);
-                                while (queryFinalized3.next()) {
-                                    long longValue3 = queryFinalized3.longValue(0);
-                                    arrayList.add(Long.valueOf(longValue3));
-                                    if (arrayList2 != null && arrayList3 != null) {
-                                        if (fj3.D(longValue3)) {
-                                            arrayList4.add(Long.valueOf(longValue3));
-                                        } else {
-                                            arrayList5.add(Long.valueOf(-longValue3));
-                                        }
-                                    }
-                                }
-                                queryFinalized3.dispose();
-                            }
-                        }
-                        if (arrayList2 != null && arrayList3 != null) {
-                            if (!arrayList5.isEmpty()) {
-                                xl7Var.S(TextUtils.join(",", arrayList5), arrayList3);
-                            }
-                            if (!arrayList4.isEmpty()) {
-                                xl7Var.n0(arrayList4, arrayList2, false);
-                            }
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                    }
-                    countDownLatch.countDown();
-                    return;
-                } catch (Throwable th2) {
-                    th = th2;
-                }
-                break;
-            default:
-                zfb zfbVar = (zfb) obj5;
-                bl2 bl2Var = (bl2) obj4;
-                boolean[] zArr = (boolean[]) obj3;
-                sfb sfbVar = (sfb) obj2;
-                String[] strArr = (String[]) obj;
-                if (zfbVar.i) {
-                    return;
-                }
-                int i3 = zfbVar.m;
-                int i4 = this.b;
-                if (i3 == i4 && zfbVar.n) {
-                    zfbVar.m = -1;
-                }
-                if (z) {
-                    zfbVar.f(zfb.b(zfbVar.y.get()), i);
-                    return;
-                }
-                if (bl2Var != null && !zArr[0] && i == 0) {
-                    new Thread(new o99((Object) zfbVar, sfbVar.c, (Object) new wq(i4, sfbVar, bl2Var), (Object) new yma((Object) zfbVar, i4, (Object) sfbVar, (Object) bl2Var, (byte) 9), (byte) 14), "StoryCaptions").start();
-                    return;
-                }
-                if (bl2Var != null || strArr[0] != null) {
-                    zfbVar.k(i4, sfbVar, bl2Var, strArr[0]);
-                    return;
-                }
-                if (i >= 2 || sfbVar == null || (fArr = sfbVar.a) == null) {
-                    return;
-                }
-                long length = fArr.length / 16;
-                long j = sfbVar.c;
-                if (length >= (j - sfbVar.b) - 2000) {
-                    if (i == 0) {
-                        new Thread(new o99((Object) zfbVar, j, (Object) null, (Object) new jfb(zfbVar, i4, i, (byte) 0), (byte) 14), "StoryCaptions").start();
-                        return;
-                    } else {
-                        zfbVar.f(i4 + 1, i + 1);
-                        return;
-                    }
-                }
-                return;
-        }
-    }
-
-    public /* synthetic */ kl7(zfb zfbVar, int i, boolean z, int i2, bl2 bl2Var, boolean[] zArr, sfb sfbVar, String[] strArr) {
-        this.e = zfbVar;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.f = bl2Var;
-        this.h = zArr;
-        this.n = sfbVar;
-        this.r = strArr;
+        cn7 cn7Var = this.a;
+        wqe wqeVar = this.b;
+        xqe xqeVar = this.c;
+        long j = this.d;
+        long j2 = this.e;
+        int i = this.f;
+        int i2 = this.h;
+        int i3 = this.n;
+        int i4 = this.r;
+        int i5 = this.s;
+        int i6 = this.w;
+        int i7 = this.x;
+        long j3 = this.y;
+        int i8 = this.H;
+        boolean z = this.I;
+        boolean z2 = this.J;
+        xqe.a(wqeVar);
+        wqe d = xqe.d(xqeVar, "MessagesStorage.getMessages");
+        em7 h0 = cn7Var.h0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, xqeVar);
+        xqe.a(d);
+        Utilities.d.b(new fk7(xqe.d(xqeVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), h0, (byte) 9));
     }
 }

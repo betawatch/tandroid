@@ -1,32 +1,51 @@
 // default package
 
+import android.view.KeyEvent;
 import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i6a implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n6a b;
+public final class i6a implements TextView.OnEditorActionListener {
+    public final /* synthetic */ h6a a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ TLRPC.Reaction c;
+    public final /* synthetic */ ze[] d;
+    public final /* synthetic */ View e;
 
-    public /* synthetic */ i6a(n6a n6aVar, byte b) {
-        this.a = b;
-        this.b = n6aVar;
+    public i6a(h6a h6aVar, int i, TLRPC.Reaction reaction, ze[] zeVarArr, View view) {
+        this.a = h6aVar;
+        this.b = i;
+        this.c = reaction;
+        this.d = zeVarArr;
+        this.e = view;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        n6a n6aVar = this.b;
-        switch (b) {
-            case 0:
-                if (n6aVar.d0 == null) {
-                    n6aVar.dismiss();
-                    break;
-                }
-                break;
-            default:
-                n6aVar.dismiss();
-                break;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
+        h6a h6aVar = this.a;
+        String obj = h6aVar.getText().toString();
+        if (obj.length() > 12) {
+            nm.E3(h6aVar);
+            return true;
+        }
+        mk7.w1(this.b).B4(af9.e(this.c), obj);
+        ze[] zeVarArr = this.d;
+        ze zeVar = zeVarArr[0];
+        if (zeVar != null) {
+            zeVar.dismiss();
+        }
+        if (zeVarArr[0] == m6a.L) {
+            m6a.L = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

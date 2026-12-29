@@ -1,94 +1,76 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-import java.util.concurrent.atomic.AtomicLong;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class eaf implements hd5 {
-    public final ebf a;
-    public final int b;
-    public final long c;
-    public final AtomicLong d = new AtomicLong();
+public final class eaf {
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
 
-    public eaf(ebf ebfVar, int i, long j) {
-        this.a = ebfVar;
-        this.b = i;
-        this.c = j;
+    public eaf(int i) {
+        this.a = i;
     }
 
-    @Override // x0a
-    public final Surface a() {
-        return this.a.j(this.b);
-    }
-
-    @Override // x0a
-    public final wb3 b() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // u08
-    public final void c(jy3 jy3Var, long j, dt4 dt4Var, boolean z) {
-        int i;
-        String scheme;
-        iz6 iz6Var = jy3Var.a.b;
-        boolean equals = (iz6Var == null || (scheme = iz6Var.a.getScheme()) == null) ? false : scheme.equals("transformer_surface_asset");
-        long b = jy3Var.b(j);
-        AtomicLong atomicLong = this.d;
-        if (dt4Var != null) {
-            if (dt4Var.G % yv7.J2 != 0) {
-                ct4 a = dt4Var.a();
-                a.z = dt4Var.B;
-                a.A = dt4Var.A;
-                a.F = 0;
-                dt4Var = new dt4(a);
-            }
-            dt4 dt4Var2 = dt4Var;
-            if (equals) {
-                i = 4;
-            } else {
-                String str = dt4Var2.t;
-                str.getClass();
-                if (sm7.k(str)) {
-                    i = 2;
-                } else if (str.equals("video/raw")) {
-                    i = 3;
-                } else {
-                    if (!sm7.m(str)) {
-                        ji6.l("MIME type not supported ".concat(str));
-                        return;
-                    }
-                    i = 1;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final mre a(String str, String str2, ubf ubfVar) {
+        lwd lwdVar;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            daf dafVar = (daf) lruCache.get(str);
+            if (dafVar != null) {
+                long j = dafVar.a;
+                if (System.currentTimeMillis() - dafVar.b < 3600000) {
+                    ubfVar.a(Long.valueOf(j));
+                    ug4.b("resolve username from cache " + str + " " + j);
+                    return null;
                 }
+                lruCache.remove(str);
             }
-            this.a.l(this.b, i, dt4Var2, jy3Var.f.b, atomicLong.get() + this.c);
         }
-        atomicLong.addAndGet(b);
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(ubfVar);
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(ubfVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = nm.a;
+        try {
+            Double.parseDouble(str);
+            kwd kwdVar = new kwd();
+            kwdVar.phone = str;
+            lwdVar = kwdVar;
+        } catch (NumberFormatException unused) {
+            lwd lwdVar2 = new lwd();
+            lwdVar2.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                lwdVar2.referer = str2;
+            }
+            lwdVar = lwdVar2;
+        }
+        return new mre((Object) this, (Object) str, ConnectionsManager.getInstance(this.a).sendRequest(lwdVar, new sua(this, str, (byte) 26)), (byte) 3);
     }
 
-    @Override // x0a
-    public final int d() {
-        return this.a.g(this.b);
-    }
-
-    @Override // x0a
-    public final int e(Bitmap bitmap, jv2 jv2Var) {
-        return this.a.n(this.b, bitmap, jv2Var) ? 1 : 2;
-    }
-
-    @Override // x0a
-    public final void f() {
-        this.a.q(this.b);
-    }
-
-    @Override // x0a
-    public final boolean g() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // x0a
-    public final boolean h(long j) {
-        return this.a.f(this.b);
+    public final void b(k2d k2dVar, k2d k2dVar2) {
+        String str;
+        if (k2dVar == null || k2dVar2 == null || (str = k2dVar.username) == null || TextUtils.equals(str, k2dVar2.username)) {
+            return;
+        }
+        String str2 = k2dVar.username;
+        LruCache lruCache = this.b;
+        lruCache.remove(str2);
+        String str3 = k2dVar2.username;
+        if (str3 != null) {
+            lruCache.put(str3, new daf(k2dVar2.id));
+        }
     }
 }

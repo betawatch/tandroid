@@ -29,9 +29,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public abstract class w7 extends FrameLayout implements tie {
+public abstract class w7 extends FrameLayout implements rle {
     public final Paint H;
     public final Paint I;
     public final Paint J;
@@ -50,7 +50,7 @@ public abstract class w7 extends FrameLayout implements tie {
     public int W;
     public float a;
     public ValueAnimator a0;
-    public w7f b;
+    public nbf b;
     public int b0;
     public final s7 c;
     public boolean c0;
@@ -70,13 +70,13 @@ public abstract class w7 extends FrameLayout implements tie {
     public float s;
     public boolean w;
     public boolean x;
-    public final wie y;
+    public final ule y;
 
-    public w7(Context context, wie wieVar) {
+    public w7(Context context, ule uleVar) {
         super(context);
         this.a = 0.5f;
-        h63 h63Var = h63.h;
-        this.e = new sn(1.0f, this, 0L, 320L, h63Var);
+        i63 i63Var = i63.h;
+        this.e = new sn(1.0f, this, 0L, 320L, i63Var);
         this.r = new int[2];
         this.s = 0.0f;
         Paint paint = new Paint(1);
@@ -96,45 +96,45 @@ public abstract class w7 extends FrameLayout implements tie {
         this.R = true;
         this.d0 = false;
         this.e0 = new b1(this, (byte) 5);
-        this.y = wieVar;
+        this.y = uleVar;
         setWillNotDraw(false);
         s7 s7Var = new s7(this, (byte) 0);
         this.c = s7Var;
         s7Var.setCallback(this);
         s7Var.x(nm.o());
-        s7Var.n(0.3f, 165L, h63Var);
+        s7Var.n(0.3f, 165L, i63Var);
         s7Var.w(nm.O(14.0f));
         Paint.Style style = Paint.Style.FILL_AND_STROKE;
         TextPaint textPaint = s7Var.a;
         textPaint.setStyle(style);
         textPaint.setStrokeWidth(nm.O(0.3f));
-        s7Var.b = ki6.a0 ? 5 : 3;
+        s7Var.b = fj6.a0 ? 5 : 3;
         s7 s7Var2 = new s7(this, (byte) 1);
         this.d = s7Var2;
         s7Var2.setCallback(this);
         s7Var2.x(nm.o());
-        s7Var2.n(0.3f, 165L, h63Var);
+        s7Var2.n(0.3f, 165L, i63Var);
         s7Var2.w(nm.O(14.0f));
         TextPaint textPaint2 = s7Var2.a;
         textPaint2.setStyle(style);
         textPaint2.setStrokeWidth(nm.O(0.3f));
-        s7Var2.b = ki6.a0 ? 3 : 5;
+        s7Var2.b = fj6.a0 ? 3 : 5;
         paint.setColor(0);
         paint.setShadowLayer(nm.O(1.33f), 0.0f, nm.O(0.33f), 1056964608);
         ColorMatrix colorMatrix = new ColorMatrix();
         nm.i(colorMatrix, -0.4f);
         nm.h(colorMatrix, 0.1f);
         paint5.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        int u0 = aje.u0(aje.A8, wieVar);
+        int u0 = yle.u0(yle.A8, uleVar);
         this.b0 = u0;
         paint2.setColor(u0);
         boolean z = nm.B(paint2.getColor()) <= 0.721f;
         this.P = z;
         s7Var.u(z ? -1 : -16777216);
         s7Var2.u(this.P ? -1 : -16777216);
-        paint4.setColor(aje.q1(0.025f, -16777216));
-        paint3.setColor(aje.q1(0.35f, -1));
-        paint6.setColor(aje.q1(0.2f, -1));
+        paint4.setColor(yle.q1(0.025f, -16777216));
+        paint3.setColor(yle.q1(0.35f, -1));
+        paint6.setColor(yle.q1(0.2f, -1));
     }
 
     public final void a(Canvas canvas) {
@@ -181,9 +181,9 @@ public abstract class w7 extends FrameLayout implements tie {
     }
 
     public final int c(float f) {
-        int i = aje.bk;
-        wie wieVar = this.y;
-        return ro2.f(trh.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), aje.u0(i, wieVar), aje.u0(aje.ck, wieVar));
+        int i = yle.bk;
+        ule uleVar = this.y;
+        return so2.f(mvh.a((((f * 2.8f) + 0.2f) - 1.0f) / 1.0f, 0.0f, 1.0f), yle.u0(i, uleVar), yle.u0(yle.ck, uleVar));
     }
 
     public final void d(boolean z, float f) {
@@ -192,14 +192,14 @@ public abstract class w7 extends FrameLayout implements tie {
             valueAnimator.cancel();
             this.a0 = null;
         }
-        float a = trh.a(f, 0.0f, 1.0f);
+        float a = mvh.a(f, 0.0f, 1.0f);
         byte b = 1;
         if (z) {
             ValueAnimator ofFloat = ValueAnimator.ofFloat(this.a, a);
             this.a0 = ofFloat;
             ofFloat.addUpdateListener(new f0(this, b));
             this.a0.addListener(new t7(this, a, (byte) 0));
-            this.a0.setInterpolator(h63.h);
+            this.a0.setInterpolator(i63.h);
             this.a0.setDuration(220L);
             this.a0.start();
         } else {
@@ -209,14 +209,14 @@ public abstract class w7 extends FrameLayout implements tie {
         v7 v7Var = (v7) this;
         String str = v7Var.l0;
         if (str == null) {
-            str = axa.a((a * 2.8f) + 0.2f).concat("x");
+            str = vya.a((a * 2.8f) + 0.2f).concat("x");
         }
         s7 s7Var = this.c;
         if (!TextUtils.equals(s7Var.i, str)) {
             s7Var.a();
             s7Var.t(str, true, true);
         }
-        String concat = v7Var.l0 != null ? axa.a((2.8f * a) + 0.2f).concat("x") : null;
+        String concat = v7Var.l0 != null ? vya.a((2.8f * a) + 0.2f).concat("x") : null;
         if (concat != null) {
             s7 s7Var2 = this.d;
             if (!TextUtils.equals(s7Var2.i, concat)) {
@@ -317,14 +317,14 @@ public abstract class w7 extends FrameLayout implements tie {
             }
         }
         boolean z2 = this.R;
-        wie wieVar = this.y;
+        ule uleVar = this.y;
         if (z2) {
-            Drawable q0 = aje.q0();
+            Drawable q0 = yle.q0();
             if (q0 instanceof ColorDrawable) {
                 u0 = ((ColorDrawable) q0).getColor();
             } else {
                 Pair pair = null;
-                Bitmap bitmap = q0 instanceof wn7 ? ((wn7) q0).h : q0 instanceof BitmapDrawable ? ((BitmapDrawable) q0).getBitmap() : null;
+                Bitmap bitmap = q0 instanceof bp7 ? ((bp7) q0).h : q0 instanceof BitmapDrawable ? ((BitmapDrawable) q0).getBitmap() : null;
                 if (bitmap != null) {
                     int i6 = iArr[0];
                     Point point = nm.q;
@@ -348,12 +348,12 @@ public abstract class w7 extends FrameLayout implements tie {
                     this.S = linearGradient;
                     this.M.setShader(linearGradient);
                 }
-                u0 = aje.q1(0.25f, aje.u0(aje.X5, wieVar));
+                u0 = yle.q1(0.25f, yle.u0(yle.X5, uleVar));
             }
         } else {
-            u0 = aje.u0(aje.X5, wieVar);
-            if (!aje.I.o()) {
-                u0 = aje.s(u0, aje.q1(0.18f, -16777216));
+            u0 = yle.u0(yle.X5, uleVar);
+            if (!yle.I.o()) {
+                u0 = yle.s(u0, yle.q1(0.18f, -16777216));
             }
         }
         i5 = u0;
@@ -372,7 +372,7 @@ public abstract class w7 extends FrameLayout implements tie {
             i = View.MeasureSpec.makeMeasureSpec(getPaddingLeft() + getPaddingRight() + View.MeasureSpec.getSize(i), TLObject.FLAG_30);
         }
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + nm.M(44.0f), TLObject.FLAG_30));
-        boolean z = fna.o() >= 2 && crh.e(256);
+        boolean z = apa.o() >= 2 && tuh.e(256);
         if (this.x && this.f == null && !this.d0 && z) {
             this.e0.run();
         }
@@ -408,9 +408,9 @@ public abstract class w7 extends FrameLayout implements tie {
                             i++;
                         }
                     }
-                    w7f w7fVar = this.b;
-                    if (w7fVar != null) {
-                        w7fVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
+                    nbf nbfVar = this.b;
+                    if (nbfVar != null) {
+                        nbfVar.a(Float.valueOf(paddingLeft), Boolean.TRUE);
                         return true;
                     }
                 }
@@ -432,9 +432,9 @@ public abstract class w7 extends FrameLayout implements tie {
             }
             boolean z = !this.j0;
             d(false, max);
-            w7f w7fVar2 = this.b;
-            if (w7fVar2 != null) {
-                w7fVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
+            nbf nbfVar2 = this.b;
+            if (nbfVar2 != null) {
+                nbfVar2.a(Float.valueOf(this.a), Boolean.valueOf(z));
             }
         }
         return true;
@@ -462,8 +462,8 @@ public abstract class w7 extends FrameLayout implements tie {
         invalidate();
     }
 
-    public void setOnValueChange(w7f w7fVar) {
-        this.b = w7fVar;
+    public void setOnValueChange(nbf nbfVar) {
+        this.b = nbfVar;
     }
 
     public void setRoundRadiusDp(float f) {
@@ -481,13 +481,13 @@ public abstract class w7 extends FrameLayout implements tie {
         this.d.u(i);
     }
 
-    @Override // tie
+    @Override // rle
     public final void updateColors() {
         int u0;
         Paint paint = this.I;
         if (paint != null) {
             try {
-                if (paint.getColor() == this.b0 && (u0 = aje.u0(aje.A8, this.y)) != this.b0) {
+                if (paint.getColor() == this.b0 && (u0 = yle.u0(yle.A8, this.y)) != this.b0) {
                     this.b0 = u0;
                     paint.setColor(u0);
                     boolean z = nm.B(u0) <= 0.721f;
@@ -504,7 +504,7 @@ public abstract class w7 extends FrameLayout implements tie {
                     }
                 }
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
                 return;
             }
         }
@@ -515,7 +515,7 @@ public abstract class w7 extends FrameLayout implements tie {
         invalidate();
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
     }
 }

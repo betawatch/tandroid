@@ -1,34 +1,37 @@
 // default package
 
 import android.content.Context;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ps1 extends of2 {
-    public final /* synthetic */ yv1 f;
+public final class ps1 extends gw1 {
+    public final /* synthetic */ byte f;
+    public boolean h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ps1(yv1 yv1Var, Context context) {
-        super(context);
-        this.f = yv1Var;
+    public /* synthetic */ ps1(Context context, lr5 lr5Var, Bundle bundle, byte b) {
+        super(context, lr5Var, bundle);
+        this.f = b;
     }
 
-    @Override // of2
-    public final void a(boolean z) {
-        yv1 yv1Var = this.f;
-        yv1Var.M5();
-        yv1Var.K5();
-        yv1Var.N5();
-        yv1Var.O5();
-        it1 it1Var = yv1Var.fc;
-        if (it1Var != null) {
-            it1Var.setTranslationY(yv1Var.ca + getCurrentHeight());
-        }
-        if (!z) {
-            yv1Var.W7();
-        } else {
-            yv1Var.ma = true;
-            yv1Var.hd();
+    @Override // gw1
+    public final void a() {
+        switch (this.f) {
+            case 0:
+                if (!this.h) {
+                    this.h = true;
+                    super.a();
+                    break;
+                }
+                break;
+            default:
+                if (!this.h) {
+                    this.h = true;
+                    super.a();
+                    break;
+                }
+                break;
         }
     }
 }

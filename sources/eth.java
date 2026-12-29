@@ -1,64 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.io.IOException;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class eth extends g4h {
-    private static final eth zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
+public abstract class eth implements Cloneable {
+    public final ith a;
+    public ith b;
+    public boolean c = false;
 
-    static {
-        eth ethVar = new eth();
-        zzb = ethVar;
-        g4h.k(eth.class, ethVar);
+    public eth(ith ithVar) {
+        this.a = ithVar;
+        this.b = (ith) ithVar.d(4);
     }
 
-    public static /* synthetic */ void n(eth ethVar, boolean z) {
-        ethVar.zzd |= 8;
-        ethVar.zzh = z;
+    public static void b(ith ithVar, ith ithVar2) {
+        z1i z1iVar = z1i.c;
+        z1iVar.getClass();
+        z1iVar.a(ithVar.getClass()).f(ithVar, ithVar2);
     }
 
-    public static /* synthetic */ void o(eth ethVar) {
-        ethVar.zzd |= 16;
-        ethVar.zzi = 0;
-    }
-
-    public static /* synthetic */ void p(eth ethVar, long j) {
-        ethVar.zzd |= 4;
-        ethVar.zzg = j;
-    }
-
-    public static /* synthetic */ void q(eth ethVar) {
-        ethVar.zzd |= 2;
-        ethVar.zzf = true;
-    }
-
-    public static wsh r() {
-        return (wsh) zzb.f();
-    }
-
-    @Override // g4h
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final void a(ith ithVar) {
+        if (this.c) {
+            d();
+            this.c = false;
         }
-        if (i2 == 2) {
-            return new wch(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
+        b(this.b, ithVar);
+    }
+
+    public final void c(byte[] bArr, int i, mqh mqhVar) {
+        if (this.c) {
+            d();
+            this.c = false;
         }
-        if (i2 == 3) {
-            return new eth();
+        try {
+            z1i z1iVar = z1i.c;
+            ith ithVar = this.b;
+            z1iVar.getClass();
+            s2i a = z1iVar.a(ithVar.getClass());
+            ith ithVar2 = this.b;
+            vgg vggVar = new vgg();
+            mqhVar.getClass();
+            a.c(ithVar2, bArr, 0, i, vggVar);
+        } catch (bvh e) {
+            throw e;
+        } catch (IOException e2) {
+            cze.g("Reading from byte array should not throw IOException.", e2);
+        } catch (IndexOutOfBoundsException unused) {
+            throw bvh.a();
         }
-        if (i2 == 4) {
-            return new wsh(zzb);
+    }
+
+    public final /* synthetic */ Object clone() {
+        eth ethVar = (eth) this.a.d(5);
+        ethVar.a(e());
+        return ethVar;
+    }
+
+    public final void d() {
+        ith ithVar = (ith) this.b.d(4);
+        b(ithVar, this.b);
+        this.b = ithVar;
+    }
+
+    public final ith e() {
+        boolean z = this.c;
+        ith ithVar = this.b;
+        if (z) {
+            return ithVar;
         }
-        if (i2 == 5) {
-            return zzb;
+        z1i z1iVar = z1i.c;
+        z1iVar.getClass();
+        z1iVar.a(ithVar.getClass()).b(ithVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final ith f() {
+        ith e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
+            } else {
+                z1i z1iVar = z1i.c;
+                z1iVar.getClass();
+                z = z1iVar.a(e.getClass()).a(e);
+                e.d(2);
+            }
         }
-        throw null;
+        if (z) {
+            return e;
+        }
+        throw new wr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

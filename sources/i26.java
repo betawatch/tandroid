@@ -2,46 +2,26 @@
 
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class i26 extends CancellationException {
-    public final transient h26 a;
+public interface i26 extends hz2 {
+    si2 attachChild(vi2 vi2Var);
 
-    public i26(String str, Throwable th, h26 h26Var) {
-        super(str);
-        this.a = h26Var;
-        if (th != null) {
-            initCause(th);
-        }
-    }
+    void cancel(CancellationException cancellationException);
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof i26)) {
-            return false;
-        }
-        i26 i26Var = (i26) obj;
-        return uy5.a(i26Var.getMessage(), getMessage()) && uy5.a(i26Var.a, this.a) && uy5.a(i26Var.getCause(), getCause());
-    }
+    CancellationException getCancellationException();
 
-    @Override // java.lang.Throwable
-    public final Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
-    }
+    cia getChildren();
 
-    public final int hashCode() {
-        String message = getMessage();
-        message.getClass();
-        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
-        Throwable cause = getCause();
-        return hashCode + (cause != null ? cause.hashCode() : 0);
-    }
+    us3 invokeOnCompletion(xw4 xw4Var);
 
-    @Override // java.lang.Throwable
-    public final String toString() {
-        return super.toString() + "; job=" + this.a;
-    }
+    us3 invokeOnCompletion(boolean z, boolean z2, xw4 xw4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(wy2 wy2Var);
+
+    boolean start();
 }

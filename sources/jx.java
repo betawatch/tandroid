@@ -10,7 +10,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ArticleViewer$WindowView;
 import org.telegram.ui.l;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class jx implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final class jx implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         ArticleViewer$WindowView articleViewer$WindowView;
-        che cheVar;
+        yje yjeVar;
         byte b = this.a;
         byte b2 = 0;
         l lVar = this.b;
@@ -37,7 +37,7 @@ public final class jx implements Runnable {
                             articleViewer$WindowView.performHapticFeedback(0, 2);
                         } catch (Exception unused) {
                         }
-                        lVar.X(((qge) lVar.b.i).b);
+                        lVar.X(((mje) lVar.b.i).b);
                         lVar.b = null;
                         lVar.d = null;
                         View view = lVar.f;
@@ -48,10 +48,10 @@ public final class jx implements Runnable {
                     } else {
                         View view2 = lVar.f;
                         if (view2 != null && lVar.T0.e0(view2)) {
-                            if (lVar.f.getTag() == null || lVar.f.getTag() != "bottomSheet" || (cheVar = lVar.U0) == null) {
+                            if (lVar.f.getTag() == null || lVar.f.getTag() != "bottomSheet" || (yjeVar = lVar.U0) == null) {
                                 lVar.T0.k0();
                             } else {
-                                cheVar.k0();
+                                yjeVar.k0();
                             }
                             if (lVar.T0.w()) {
                                 try {
@@ -90,18 +90,18 @@ public final class jx implements Runnable {
                                     lVar.F0.setShownFromBottom(false);
                                     TextView textView = new TextView(lVar.P);
                                     lVar.G0 = textView;
-                                    int i = aje.c6;
-                                    wu9 d0 = aje.d0(aje.v0(null, i, false), 2, -1);
-                                    yje M2 = cke.M(i);
+                                    int i = yle.c6;
+                                    qw9 d0 = yle.d0(yle.v0(null, i, false), 2, -1);
+                                    wme M2 = ane.M(i);
                                     textView.setBackground(d0);
-                                    cke.j(textView, d0, null, M2, null);
+                                    ane.j(textView, d0, null, M2, null);
                                     lVar.G0.setGravity(16);
                                     lVar.G0.setPadding(nm.M(20.0f), 0, nm.M(20.0f), 0);
                                     lVar.G0.setTextSize(1, 15.0f);
                                     lVar.G0.setTypeface(nm.o());
-                                    lVar.G0.setText(ki6.M0(2131751690, null).toUpperCase());
+                                    lVar.G0.setText(fj6.M0(2131751690, null).toUpperCase());
                                     lVar.G0.setOnClickListener(new hu(lVar, (byte) 5));
-                                    lVar.F0.addView(lVar.G0, nqh.c(48.0f, -2));
+                                    lVar.F0.addView(lVar.G0, euh.c(48.0f, -2));
                                     m8 m8Var2 = new m8(lVar.F0, -2, -2);
                                     lVar.L = m8Var2;
                                     m8Var2.b = false;
@@ -113,10 +113,10 @@ public final class jx implements Runnable {
                                     lVar.L.getContentView().setFocusableInTouchMode(true);
                                     lVar.L.setOnDismissListener(new y6(lVar, b3));
                                 }
-                                cke.X(lVar.G0, aje.y8, null);
+                                ane.X(lVar.G0, yle.y8, null);
                                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = lVar.F0;
                                 if (actionBarPopupWindow$ActionBarPopupWindowLayout2 != null) {
-                                    cke.h(aje.A8, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
+                                    ane.h(yle.A8, null, actionBarPopupWindow$ActionBarPopupWindowLayout2);
                                 }
                                 lVar.F0.measure(View.MeasureSpec.makeMeasureSpec(nm.M(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(nm.M(1000.0f), TLObject.FLAG_31));
                                 lVar.L.setFocusable(true);

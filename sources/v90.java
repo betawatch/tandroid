@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class v90 implements mz7 {
+public final class v90 implements s08 {
     public static final v90 a = new v90();
-    public static final kf4 b = kf4.c("processName");
-    public static final kf4 c = kf4.c("pid");
-    public static final kf4 d = kf4.c("importance");
-    public static final kf4 e = kf4.c("defaultProcess");
+    public static final lf4 b = lf4.c("processName");
+    public static final lf4 c = lf4.c("pid");
+    public static final lf4 d = lf4.c("importance");
+    public static final lf4 e = lf4.c("defaultProcess");
 
-    @Override // r64
+    @Override // s64
     public final void a(Object obj, Object obj2) {
-        yw8 yw8Var = (yw8) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.a(b, yw8Var.a);
-        nz7Var.e(c, yw8Var.b);
-        nz7Var.e(d, yw8Var.c);
-        nz7Var.d(e, yw8Var.d);
+        py8 py8Var = (py8) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.a(b, py8Var.a);
+        t08Var.e(c, py8Var.b);
+        t08Var.e(d, py8Var.c);
+        t08Var.d(e, py8Var.d);
     }
 }

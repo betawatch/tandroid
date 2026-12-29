@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class o90 implements mz7 {
+public final class o90 implements s08 {
     public static final o90 a = new o90();
-    public static final kf4 b = new kf4("startMs", h50.o(h50.n(e59.class, new hz(1))));
-    public static final kf4 c = new kf4("endMs", h50.o(h50.n(e59.class, new hz(2))));
+    public static final lf4 b = new lf4("startMs", h50.o(h50.n(w69.class, new hz(1))));
+    public static final lf4 c = new lf4("endMs", h50.o(h50.n(w69.class, new hz(2))));
 
-    @Override // r64
+    @Override // s64
     public final void a(Object obj, Object obj2) {
-        wme wmeVar = (wme) obj;
-        nz7 nz7Var = (nz7) obj2;
-        nz7Var.g(b, wmeVar.a);
-        nz7Var.g(c, wmeVar.b);
+        xpe xpeVar = (xpe) obj;
+        t08 t08Var = (t08) obj2;
+        t08Var.g(b, xpeVar.a);
+        t08Var.g(c, xpeVar.b);
     }
 }

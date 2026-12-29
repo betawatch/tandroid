@@ -7,7 +7,7 @@ import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class hn0 {
     public int d;
@@ -49,7 +49,7 @@ public final class hn0 {
         float f;
         float f2;
         float[] fArr2 = this.b;
-        this.l = xvh.a(fArr2);
+        this.l = pzh.a(fArr2);
         Rect rect = this.a;
         Rect rect2 = this.m;
         rect2.set(rect);
@@ -96,7 +96,7 @@ public final class hn0 {
             float f7 = this.p;
             float min = Math.min(this.q, f7);
             float f8 = this.r;
-            float g = emb.g(min, f8, 0.41421354f, f7);
+            float g = mob.g(min, f8, 0.41421354f, f7);
             this.u = g;
             int i6 = this.n;
             if (i6 == 0) {
@@ -116,7 +116,7 @@ public final class hn0 {
             float f10 = f3 + g;
             float f11 = width - f4;
             float f12 = f11 - g;
-            float a = f10 <= f12 ? trh.a(f9, f10, f12) : width / 2.0f;
+            float a = f10 <= f12 ? mvh.a(f9, f10, f12) : width / 2.0f;
             this.t = a;
             this.v = a - f3;
             this.w = f11 - a;
@@ -202,7 +202,7 @@ public final class hn0 {
         Rect rect = this.m;
         float f = rect.top;
         float[] fArr = this.b;
-        float a = trh.a((fArr[0] * 2.0f) + f, f, rect.bottom);
+        float a = mvh.a((fArr[0] * 2.0f) + f, f, rect.bottom);
         canvas.save();
         Rect rect2 = this.a;
         canvas.clipRect(rect2.left, rect2.top, rect2.right, a);

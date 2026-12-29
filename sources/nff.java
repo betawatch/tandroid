@@ -1,42 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class nff extends ub6 {
-    public final /* synthetic */ ih2 r;
+public final class nff {
+    public float a;
+    public float b;
+    public long c;
+    public long d;
+    public short e;
+    public i63 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nff(ih2 ih2Var, Context context) {
-        super(context);
-        this.r = ih2Var;
+    public final boolean a(long j) {
+        long j2 = this.e;
+        return j2 > 0 && j - this.c < this.d + j2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((nm.M(21.0f) + r6.getRight()) > ((sff) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // ub6, gg9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, fg9 fg9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - nm.M(21.0f) < 0)) {
-            j += nm.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
-                }
-            }
-            j -= nm.M(60.0f);
+    public final void b(float f) {
+        this.b = f;
+        this.a = f;
+        this.e = (short) 0;
+    }
+
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    public final void c(long j, float f, long j2, long j3, i63 i63Var) {
+        this.a = d(j);
+        this.b = f;
+        this.c = j;
+        this.d = j2;
+        this.e = (int) j3;
+        this.f = i63Var;
+    }
+
+    public final float d(long j) {
+        long j2 = this.e;
+        if (j2 <= 0) {
+            return this.b;
         }
-        int k = k(p(), view);
-        int max = Math.max(yv7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            fg9Var.b(-j, -k, max, this.j);
+        long j3 = (j - this.c) - this.d;
+        if (j3 <= 0) {
+            return this.a;
         }
+        if (j3 >= j2) {
+            this.e = (short) 0;
+            return this.b;
+        }
+        float f = this.a;
+        return (this.f.getInterpolation(j3 / j2) * (this.b - f)) + f;
     }
 }

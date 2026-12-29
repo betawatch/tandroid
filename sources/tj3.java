@@ -1,293 +1,145 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.Rect;
+import android.view.MotionEvent;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class tj3 extends uf9 {
-    public final /* synthetic */ byte a;
+public final class tj3 extends ch9 {
+    public final /* synthetic */ byte i3;
+    public final /* synthetic */ rl3 j3;
 
-    public /* synthetic */ tj3(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tj3(rl3 rl3Var, Context context, byte b) {
+        super(context, null);
+        this.i3 = b;
+        this.j3 = rl3Var;
     }
 
-    @Override // uf9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, hg9 hg9Var) {
-        od2 od2Var;
-        ra7 currentMessagesGroup;
-        od2 od2Var2;
-        ra7 currentMessagesGroup2;
-        od2 od2Var3;
-        ra7 currentMessagesGroup3;
-        switch (this.a) {
-            case 0:
-                int V = RecyclerView.V(view);
-                rect.setEmpty();
-                if (V != 1) {
-                    if (V == 2) {
-                        rect.left = nm.M(31.0f) + (-nm.M(85.0f));
-                        break;
-                    }
-                } else {
-                    rect.left = nm.M(31.0f) + (-nm.M(85.0f));
-                    break;
-                }
-                break;
+    @Override // ch9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        switch (this.i3) {
             case 1:
-                rect.right = nm.M(2.0f);
-                break;
-            case 2:
-                rect.right = nm.M(2.0f);
-                break;
-            case 3:
-                super.d(rect, view, recyclerView, hg9Var);
-                int U = RecyclerView.U(view);
-                rect.left = nm.M(8.0f);
-                if (U == hg9Var.b() - 1) {
-                    rect.right = nm.M(10.0f);
-                }
-                if (U == 0) {
-                    rect.left = nm.M(10.0f);
-                    break;
-                }
-                break;
-            case 4:
-                int M = nm.M(4.0f);
-                rect.top = 0;
-                rect.bottom = M;
-                rect.right = M;
-                rect.left = M;
-                if (RecyclerView.U(view) % 3 != 2) {
-                    rect.right = 0;
-                    break;
-                }
-                break;
-            case 5:
-                int M2 = nm.M(5.0f);
-                rect.right = M2;
-                rect.bottom = M2;
-                break;
-            case 6:
-                RecyclerView.U(view);
-                if (!mg5.t5) {
-                    rect.set(nm.M(4.0f), 0, nm.M(4.0f), 0);
-                    break;
-                } else {
-                    rect.set(0, nm.M(4.0f), 0, nm.M(4.0f));
-                    break;
-                }
-            case 7:
-                rect.top = nm.M(6.0f);
-                break;
-            case 8:
-                rect.bottom = 0;
-                if ((view instanceof od2) && (currentMessagesGroup = (od2Var = (od2) view).getCurrentMessagesGroup()) != null) {
-                    ArrayList arrayList = currentMessagesGroup.e;
-                    oa7 currentPosition = od2Var.getCurrentPosition();
-                    if (currentPosition != null && currentPosition.m != null) {
-                        Point point = nm.q;
-                        float max = Math.max(point.x, point.y) * 0.5f;
-                        int extraInsetHeight = od2Var.getExtraInsetHeight();
-                        int i = 0;
-                        while (true) {
-                            if (i >= currentPosition.m.length) {
-                                int round = (Math.round(nm.p * 7.0f) * (currentPosition.d - currentPosition.c)) + extraInsetHeight;
-                                int size = arrayList.size();
-                                while (true) {
-                                    if (r8 < size) {
-                                        oa7 oa7Var = (oa7) arrayList.get(r8);
-                                        byte b = oa7Var.c;
-                                        byte b2 = currentPosition.c;
-                                        if (b != b2 || ((oa7Var.a == currentPosition.a && oa7Var.b == currentPosition.b && b == b2 && oa7Var.d == currentPosition.d) || b != b2)) {
-                                            r8++;
-                                        } else {
-                                            round = g59.f(4.0f, (int) Math.ceil(max * oa7Var.f), round);
-                                        }
-                                    }
-                                }
-                                rect.bottom = -round;
-                                break;
-                            } else {
-                                extraInsetHeight += (int) Math.ceil(r1[i] * max);
-                                i++;
-                            }
-                        }
+                rl3 rl3Var = this.j3;
+                ArrayList arrayList = rl3Var.T;
+                arrayList.clear();
+                int i = 0;
+                for (int i2 = 0; i2 < getChildCount(); i2++) {
+                    zj3 zj3Var = (zj3) getChildAt(i2);
+                    int U = RecyclerView.U(zj3Var);
+                    zj3Var.b = U;
+                    boolean z = true;
+                    zj3Var.a = true;
+                    zj3Var.d = U == 0;
+                    if (U != rl3Var.H.size() - 1) {
+                        z = false;
                     }
+                    zj3Var.c = z;
+                    arrayList.add(zj3Var);
                 }
-                break;
-            case 9:
-                rect.bottom = 0;
-                if ((view instanceof od2) && (currentMessagesGroup2 = (od2Var2 = (od2) view).getCurrentMessagesGroup()) != null) {
-                    ArrayList arrayList2 = currentMessagesGroup2.e;
-                    oa7 currentPosition2 = od2Var2.getCurrentPosition();
-                    if (currentPosition2 != null && currentPosition2.m != null) {
-                        Point point2 = nm.q;
-                        float max2 = Math.max(point2.x, point2.y) * 0.5f;
-                        int extraInsetHeight2 = od2Var2.getExtraInsetHeight();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 >= currentPosition2.m.length) {
-                                int round2 = (Math.round(nm.p * 7.0f) * (currentPosition2.d - currentPosition2.c)) + extraInsetHeight2;
-                                int size2 = arrayList2.size();
-                                while (true) {
-                                    if (r8 < size2) {
-                                        oa7 oa7Var2 = (oa7) arrayList2.get(r8);
-                                        byte b3 = oa7Var2.c;
-                                        byte b4 = currentPosition2.c;
-                                        if (b3 != b4 || ((oa7Var2.a == currentPosition2.a && oa7Var2.b == currentPosition2.b && b3 == b4 && oa7Var2.d == currentPosition2.d) || b3 != b4)) {
-                                            r8++;
-                                        } else {
-                                            round2 = g59.f(4.0f, (int) Math.ceil(max2 * oa7Var2.f), round2);
-                                        }
-                                    }
-                                }
-                                rect.bottom = -round2;
-                                break;
-                            } else {
-                                extraInsetHeight2 += (int) Math.ceil(r1[i2] * max2);
-                                i2++;
-                            }
-                        }
+                Collections.sort(arrayList, rl3Var.A0);
+                while (i < arrayList.size()) {
+                    zj3 zj3Var2 = (zj3) arrayList.get(i);
+                    int save = canvas.save();
+                    canvas.translate(zj3Var2.getX(), zj3Var2.getY());
+                    if (zj3Var2.getAlpha() != 1.0f) {
+                        canvas2 = canvas;
+                        canvas2.saveLayerAlpha(-nm.M(4.0f), -nm.M(4.0f), nm.M(50.0f), nm.M(50.0f), (int) (zj3Var2.getAlpha() * 255.0f), 31);
+                    } else {
+                        canvas2 = canvas;
                     }
-                }
-                break;
-            case 10:
-                rect.bottom = 0;
-                if ((view instanceof od2) && (currentMessagesGroup3 = (od2Var3 = (od2) view).getCurrentMessagesGroup()) != null) {
-                    ArrayList arrayList3 = currentMessagesGroup3.e;
-                    oa7 currentPosition3 = od2Var3.getCurrentPosition();
-                    if (currentPosition3 != null && currentPosition3.m != null) {
-                        Point point3 = nm.q;
-                        float max3 = Math.max(point3.x, point3.y) * 0.5f;
-                        int extraInsetHeight3 = od2Var3.getExtraInsetHeight();
-                        int i3 = 0;
-                        while (true) {
-                            if (i3 >= currentPosition3.m.length) {
-                                int round3 = (Math.round(nm.p * 7.0f) * (currentPosition3.d - currentPosition3.c)) + extraInsetHeight3;
-                                int size3 = arrayList3.size();
-                                while (true) {
-                                    if (r8 < size3) {
-                                        oa7 oa7Var3 = (oa7) arrayList3.get(r8);
-                                        byte b5 = oa7Var3.c;
-                                        byte b6 = currentPosition3.c;
-                                        if (b5 != b6 || ((oa7Var3.a == currentPosition3.a && oa7Var3.b == currentPosition3.b && b5 == b6 && oa7Var3.d == currentPosition3.d) || b5 != b6)) {
-                                            r8++;
-                                        } else {
-                                            round3 = g59.f(4.0f, (int) Math.ceil(max3 * oa7Var3.f), round3);
-                                        }
-                                    }
-                                }
-                                rect.bottom = -round3;
-                                break;
-                            } else {
-                                extraInsetHeight3 += (int) Math.ceil(r1[i3] * max3);
-                                i3++;
-                            }
-                        }
-                    }
-                }
-                break;
-            case 11:
-                if (view.getLayoutParams() instanceof md5) {
-                    md5 md5Var = (md5) view.getLayoutParams();
-                    if (md5Var.f == 1) {
-                        int M3 = nm.M(2.3400002f);
-                        int i4 = md5Var.e;
-                        rect.left = (i4 * M3) / 3;
-                        rect.right = M3 - (((i4 + 1) * M3) / 3);
-                        break;
-                    }
-                }
-                break;
-            case 12:
-                ue9 ue9Var = (ue9) recyclerView.W(view);
-                if (ue9Var == null) {
-                    rect.left = nm.M(4.0f);
-                    rect.right = nm.M(4.0f);
-                    break;
-                } else {
-                    int b7 = ue9Var.b() % 4;
-                    rect.left = b7 == 0 ? 0 : nm.M(4.0f);
-                    rect.right = b7 != 3 ? nm.M(4.0f) : 0;
-                    break;
-                }
-            case 13:
-                ue9 ue9Var2 = (ue9) recyclerView.W(view);
-                if (ue9Var2 == null) {
-                    rect.left = nm.M(4.0f);
-                    rect.right = nm.M(4.0f);
-                    break;
-                } else {
-                    int b8 = ue9Var2.b() % 4;
-                    rect.left = b8 == 0 ? 0 : nm.M(4.0f);
-                    rect.right = b8 != 3 ? nm.M(4.0f) : 0;
-                    break;
-                }
-            case 14:
-                ue9 ue9Var3 = (ue9) recyclerView.W(view);
-                if (ue9Var3 == null) {
-                    rect.left = nm.M(4.0f);
-                    rect.right = nm.M(4.0f);
-                    break;
-                } else if (ue9Var3.f == 5) {
-                    int b9 = ue9Var3.b() % 4;
-                    rect.left = b9 == 0 ? 0 : nm.M(4.0f);
-                    rect.right = b9 != 3 ? nm.M(4.0f) : 0;
-                    break;
-                } else {
-                    rect.right = 0;
-                    rect.left = 0;
-                    break;
-                }
-            case 15:
-                rect.left = 0;
-                rect.right = 0;
-                rect.bottom = 0;
-                rect.top = 0;
-                break;
-            case 16:
-                int U2 = RecyclerView.U(view);
-                rect.left = nm.M(12.0f);
-                rect.top = 0;
-                rect.bottom = 0;
-                if (U2 == hg9Var.b() - 1) {
-                    rect.right = nm.M(12.0f);
-                    break;
+                    canvas2.scale(zj3Var2.getScaleX(), zj3Var2.getScaleY(), nm.M(14.0f), zj3Var2.getCy());
+                    zj3Var2.draw(canvas2);
+                    canvas2.restoreToCount(save);
+                    i++;
+                    canvas = canvas2;
                 }
                 break;
             default:
-                super.d(rect, view, recyclerView, hg9Var);
-                rect.top = 1;
+                super.dispatchDraw(canvas);
                 break;
         }
     }
 
-    @Override // uf9
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        Canvas canvas2;
-        switch (this.a) {
-            case 17:
-                int width = recyclerView.getWidth();
-                int childCount = recyclerView.getChildCount();
-                int i = childCount - 1;
-                int i2 = 0;
-                while (i2 < i) {
-                    View childAt = recyclerView.getChildAt(i2);
-                    View childAt2 = i2 < childCount + (-2) ? recyclerView.getChildAt(i2 + 1) : null;
-                    if (RecyclerView.U(childAt) < 0 || (childAt instanceof id5) || (childAt2 instanceof id5)) {
-                        canvas2 = canvas;
-                    } else {
-                        float bottom = childAt.getBottom();
-                        canvas2 = canvas;
-                        canvas2.drawLine(ki6.a0 ? 0.0f : nm.M(72.0f), bottom, width - (ki6.a0 ? nm.M(72.0f) : 0), bottom, aje.h0);
+    @Override // ch9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 0:
+                if (motionEvent.getAction() == 0) {
+                    rl3 rl3Var = this.j3;
+                    if (rl3Var.g0 > 0.2f || rl3Var.getAlpha() == 0.0f) {
+                        return false;
                     }
-                    i2++;
-                    canvas = canvas2;
+                }
+                return super.dispatchTouchEvent(motionEvent);
+            default:
+                return false;
+        }
+    }
+
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.i3) {
+            case 0:
+                if (!this.j3.T.contains(view)) {
+                    break;
+                }
+                break;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 1:
+                return false;
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.i3) {
+            case 0:
+                ArrayList arrayList = this.j3.f0;
+                super.onLayout(z, i, i2, i3, i4);
+                for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                    ((Runnable) arrayList.get(i5)).run();
+                }
+                arrayList.clear();
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // ch9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i3) {
+            case 1:
+                return false;
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void q0(int i) {
+        switch (this.i3) {
+            case 1:
+                an5 an5Var = this.j3.N;
+                if (an5Var != null) {
+                    an5Var.f(true);
+                    break;
                 }
                 break;
         }

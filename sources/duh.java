@@ -1,35 +1,26 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class duh extends u8g {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ TaskCompletionSource d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ duh(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public abstract class duh {
+    public static boolean a(f96 f96Var) {
+        Context context = a.b;
+        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(f96Var.a(context));
+        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && f96Var == f96.h);
     }
 
-    @Override // u8g
-    public final void U(Bundle bundle) {
-        byte b = this.c;
-        TaskCompletionSource taskCompletionSource = this.d;
-        switch (b) {
-            case 0:
-                taskCompletionSource.setResult(bundle);
-                break;
-            case 1:
-                taskCompletionSource.setResult(bundle);
-                break;
-            default:
-                taskCompletionSource.setResult(bundle);
-                break;
+    public static void b(f96 f96Var) {
+        Context context = a.b;
+        PackageManager packageManager = context.getPackageManager();
+        f96[] values = f96.values();
+        int length = values.length;
+        for (int i = 0; i < length; i++) {
+            f96 f96Var2 = values[i];
+            packageManager.setComponentEnabledSetting(f96Var2.a(context), f96Var2 == f96Var ? 1 : 2, 1);
         }
     }
 }

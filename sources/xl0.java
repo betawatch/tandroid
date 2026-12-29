@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xl0 implements paf {
+public final /* synthetic */ class xl0 implements lef {
     public final /* synthetic */ byte a;
     public final /* synthetic */ zl0 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class xl0 implements paf {
         this.b = zl0Var;
     }
 
-    @Override // paf
+    @Override // lef
     public final void run() {
         byte b = this.a;
         zl0 zl0Var = this.b;
@@ -21,10 +21,10 @@ public final /* synthetic */ class xl0 implements paf {
                     zl0Var.s = true;
                     break;
                 } else {
-                    mf3 mf3Var = zl0Var.h;
-                    mf3Var.getClass();
-                    mf3Var.b();
-                    mb3.c();
+                    nf3 nf3Var = zl0Var.h;
+                    nf3Var.getClass();
+                    nf3Var.b();
+                    nb3.c();
                     break;
                 }
             case 1:
@@ -32,9 +32,9 @@ public final /* synthetic */ class xl0 implements paf {
                 zl0Var.u();
                 break;
             default:
-                m55 m55Var = zl0Var.n;
-                if (m55Var != null) {
-                    m55Var.a();
+                n55 n55Var = zl0Var.n;
+                if (n55Var != null) {
+                    n55Var.a();
                 }
                 zl0Var.d.clear();
                 break;

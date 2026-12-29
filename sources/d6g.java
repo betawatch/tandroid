@@ -1,62 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class d6g extends p75 {
-    public final Bundle F;
+public final class d6g {
+    public final byte a;
+    public final long b;
 
-    public d6g(ai4 ai4Var, w75 w75Var, x75 x75Var, Context context, Looper looper) {
-        super(yv7.p3, ai4Var, w75Var, x75Var, context, looper);
-        this.F = new Bundle();
+    /* JADX WARN: Multi-variable type inference failed */
+    public d6g(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // hi0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
-        return queryLocalInterface instanceof x6g ? (x6g) queryLocalInterface : new x6g(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+        if (!(obj instanceof d6g)) {
+            return false;
+        }
+        d6g d6gVar = (d6g) obj;
+        return this.a == d6gVar.a && this.b == d6gVar.b;
     }
 
-    @Override // hi0
-    public final sc4[] f() {
-        return ngg.b;
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
-    @Override // hi0
-    public final Bundle h() {
-        return this.F;
-    }
-
-    @Override // hi0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // hi0
-    public final String l() {
-        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
-    }
-
-    @Override // hi0
-    public final String n() {
-        return "com.google.android.gms.auth.api.identity.service.signin.START";
-    }
-
-    @Override // hi0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // hi0
-    public final boolean x() {
-        return true;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return zt6.r(sb, this.b, "}");
     }
 }

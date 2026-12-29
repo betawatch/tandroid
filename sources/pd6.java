@@ -1,70 +1,190 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.style.CharacterStyle;
+import android.view.ViewConfiguration;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public final class pd6 implements d46 {
-    public final d46 a;
-    public final od6 b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final class pd6 {
+    public static final ArrayList s = new ArrayList();
+    public int a;
+    public int b;
+    public Paint c;
+    public Paint d;
+    public int e;
+    public int f;
+    public final CharacterStyle i;
+    public final float j;
+    public final float k;
+    public Rect m;
+    public float n;
+    public final long q;
+    public final ArrayList g = new ArrayList();
+    public int h = 0;
+    private final Path l = new Path();
+    public long o = -1;
+    public long p = -1;
+    public final boolean r = !tuh.e(360928);
 
-    public pd6(d46 d46Var) {
-        flb flbVar = flb.a;
-        this.a = d46Var;
-        this.b = new od6(flb.b, d46Var.d());
+    public pd6(CharacterStyle characterStyle, ule uleVar, float f, float f2, int i) {
+        this.i = characterStyle;
+        d(yle.u0(yle.we, uleVar));
+        this.j = f;
+        this.k = f2;
+        this.q = (long) Math.min(ViewConfiguration.getTapTimeout() * 1.8f, ViewConfiguration.getLongPressTimeout() * 0.8f);
     }
 
-    @Override // d46
-    public final void b(d50 d50Var, Object obj) {
-        Map map = (Map) obj;
-        map.getClass();
-        map.size();
-        od6 od6Var = this.b;
-        d50 a = d50Var.a(od6Var);
-        Map map2 = (Map) obj;
-        map2.getClass();
-        int i = 0;
-        for (Map.Entry entry : map2.entrySet()) {
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            int i2 = i + 1;
-            a.i(od6Var, i, flb.a, key);
-            i += 2;
-            a.i(od6Var, i2, this.a, value);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final boolean a(Canvas canvas) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        float f;
+        boolean z4 = this.r;
+        int M = z4 ? 0 : nm.M(4.0f);
+        boolean z5 = this.a != M;
+        if (this.c == null) {
+            Paint paint = new Paint(1);
+            this.c = paint;
+            paint.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.c.setColor(this.b);
+            this.e = Color.alpha(this.b);
         }
-        a.l(od6Var);
-    }
-
-    @Override // d46
-    public final Object c(iii iiiVar) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = linkedHashMap.size() << 1;
-        iii a = iiiVar.a(d());
-        while (true) {
-            int c = a.c(d());
-            if (c == -1) {
-                a.o(d());
-                return linkedHashMap;
-            }
-            int i = c + size;
-            LinkedHashMap linkedHashMap2 = linkedHashMap;
-            flb flbVar = flb.a;
-            od6 od6Var = this.b;
-            Object k = a.k(od6Var, i, flbVar, null);
-            int c2 = a.c(od6Var);
-            if (c2 == i + 1) {
-                boolean containsKey = linkedHashMap2.containsKey(k);
-                d46 d46Var = this.a;
-                linkedHashMap2.put(k, (!containsKey || (d46Var.d().e() instanceof bv8)) ? a.k(od6Var, c2, d46Var, null) : a.k(od6Var, c2, d46Var, pr6.a(linkedHashMap2, k)));
+        if (this.d == null) {
+            Paint paint2 = new Paint(1);
+            this.d = paint2;
+            paint2.setStyle(Paint.Style.FILL_AND_STROKE);
+            this.d.setColor(this.b);
+            this.f = Color.alpha(this.b);
+        }
+        if (z5) {
+            this.a = M;
+            Paint paint3 = this.c;
+            if (M <= 0) {
+                paint3.setPathEffect(null);
+                this.d.setPathEffect(null);
             } else {
-                t6a.o(h50.h(i, c2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
+                paint3.setPathEffect(new CornerPathEffect(this.a));
+                this.d.setPathEffect(new CornerPathEffect(this.a));
             }
         }
+        Rect rect = this.m;
+        float f2 = this.k;
+        float f3 = this.j;
+        ArrayList arrayList = this.g;
+        if (rect != null || this.h <= 0) {
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
+        } else {
+            ed6 ed6Var = (ed6) arrayList.get(0);
+            RectF rectF = nm.P;
+            ed6Var.computeBounds(rectF, false);
+            this.m = new Rect((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            for (int i = 1; i < this.h; i++) {
+                ed6 ed6Var2 = (ed6) arrayList.get(i);
+                RectF rectF2 = nm.P;
+                ed6Var2.computeBounds(rectF2, false);
+                Rect rect2 = this.m;
+                rect2.left = Math.min(rect2.left, (int) rectF2.left);
+                Rect rect3 = this.m;
+                rect3.top = Math.min(rect3.top, (int) rectF2.top);
+                Rect rect4 = this.m;
+                rect4.right = Math.max(rect4.right, (int) rectF2.right);
+                Rect rect5 = this.m;
+                rect5.bottom = Math.max(rect5.bottom, (int) rectF2.bottom);
+            }
+            z = 0;
+            z2 = z4;
+            z3 = true;
+            f = f3;
+            this.n = (float) Math.sqrt(Math.max(Math.max(Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.top - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d)), Math.max(Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.left - f3, 2.0d), Math.pow(this.m.bottom - f2, 2.0d) + Math.pow(this.m.right - f3, 2.0d))));
+        }
+        if (z2) {
+            for (int i2 = z; i2 < this.h; i2++) {
+                canvas.drawPath((Path) arrayList.get(i2), this.d);
+            }
+        } else {
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            long j = this.o;
+            if (j < 0) {
+                this.o = elapsedRealtime;
+                j = elapsedRealtime;
+            }
+            float interpolation = i63.f.getInterpolation(Math.min(1.0f, (elapsedRealtime - j) / this.q));
+            float min = 1.0f - (this.p < 0 ? 0.0f : Math.min(1.0f, Math.max(0.0f, ((elapsedRealtime - 75) - r11) / 100.0f)));
+            this.c.setAlpha((int) (Math.min(1.0f, interpolation * 5.0f) * this.e * 0.2f * min));
+            this.c.setStrokeWidth(Math.min(1.0f, 0.0f) * nm.M(5.0f));
+            for (int i3 = z; i3 < this.h; i3++) {
+                ((ed6) arrayList.get(i3)).a();
+                canvas.drawPath((Path) arrayList.get(i3), this.c);
+            }
+            this.d.setAlpha((int) (this.f * 0.8f * min));
+            this.d.setStrokeWidth(Math.min(1.0f, 0.0f) * nm.M(5.0f));
+            if (interpolation < 1.0f) {
+                float f4 = interpolation * this.n;
+                canvas.save();
+                this.l.reset();
+                this.l.addCircle(f, f2, f4, Path.Direction.CW);
+                canvas.clipPath(this.l);
+                for (int i4 = z; i4 < this.h; i4++) {
+                    canvas.drawPath((Path) arrayList.get(i4), this.d);
+                }
+                canvas.restore();
+            } else {
+                for (int i5 = z; i5 < this.h; i5++) {
+                    canvas.drawPath((Path) arrayList.get(i5), this.d);
+                }
+            }
+            if (interpolation < 1.0f || this.p >= 0) {
+                return z3;
+            }
+        }
+        return z;
     }
 
-    @Override // d46
-    public final uga d() {
-        return this.b;
+    public final ed6 b() {
+        ArrayList arrayList = s;
+        ed6 ed6Var = !arrayList.isEmpty() ? (ed6) arrayList.remove(0) : new ed6(true);
+        ed6Var.c = !this.r;
+        ed6Var.reset();
+        ArrayList arrayList2 = this.g;
+        arrayList2.add(ed6Var);
+        this.h = arrayList2.size();
+        return ed6Var;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.g;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        s.addAll(arrayList);
+        arrayList.clear();
+        this.h = 0;
+    }
+
+    public final void d(int i) {
+        this.b = i;
+        Paint paint = this.c;
+        if (paint != null) {
+            paint.setColor(i);
+            this.e = Color.alpha(i);
+        }
+        Paint paint2 = this.d;
+        if (paint2 != null) {
+            paint2.setColor(i);
+            this.f = Color.alpha(i);
+        }
     }
 }

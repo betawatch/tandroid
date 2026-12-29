@@ -1,15 +1,12 @@
 // default package
 
-import java.util.Date;
+import android.content.res.Configuration;
+import android.os.Build;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public abstract class mgh {
-    public static long a(Date date) {
-        return (date.getTime() / 1000) + 2082844800;
-    }
-
-    public static Date b(long j) {
-        return new Date((j - 2082844800) * 1000);
+    public static hj6 a(Configuration configuration) {
+        return Build.VERSION.SDK_INT >= 24 ? new hj6(new kj6(kj0.j(configuration))) : hj6.a(configuration.locale);
     }
 }

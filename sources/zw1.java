@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zw1 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -35,14 +35,14 @@ public final /* synthetic */ class zw1 implements Runnable {
                 break;
             default:
                 final String str = (String) obj;
-                p6e p6eVar = new p6e();
-                p6eVar.slug = str;
+                m9e m9eVar = new m9e();
+                m9eVar.slug = str;
                 final int i = this.b;
                 ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
                 final int i2 = this.e;
                 final long j = this.d;
                 final boolean z = this.c;
-                connectionsManager.sendRequest(p6eVar, new RequestDelegate() { // from class: x18
+                connectionsManager.sendRequest(m9eVar, new RequestDelegate() { // from class: p38
                     @Override // org.telegram.tgnet.RequestDelegate
                     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
                         nm.h3(new ax1(tLObject, i, z, j, i2, str));

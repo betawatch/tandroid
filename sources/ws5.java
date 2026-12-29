@@ -1,96 +1,233 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.io.Closeable;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayDeque;
-import java.util.concurrent.Future;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ws5 implements Closeable {
-    public final URL a;
-    public volatile Future b;
-    public Task c;
+public final class ws5 implements wy {
+    public final Context a;
+    public final ky3 b;
+    public final k93 c;
+    public final vy d;
+    public final boolean e;
+    public final ScheduledExecutorService f;
+    public q2a g;
+    public byte h;
+    public volatile byte i;
 
-    public ws5(URL url) {
-        this.a = url;
+    public ws5(Context context, ky3 ky3Var, vy vyVar, k93 k93Var, boolean z) {
+        wyh.q(ky3Var.d != -9223372036854775807L);
+        wyh.q(ky3Var.e != -2147483647);
+        this.a = context;
+        this.b = ky3Var;
+        this.d = vyVar;
+        this.c = k93Var;
+        this.e = z;
+        this.f = Executors.newSingleThreadScheduledExecutor();
+        this.h = (byte) 0;
     }
 
-    public final Bitmap a() {
-        byte[] a;
-        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
-        URL url = this.a;
-        if (isLoggable) {
-            Log.i("FirebaseMessaging", "Starting download of: " + url);
-        }
-        URLConnection openConnection = url.openConnection();
-        if (openConnection.getContentLength() > 1048576) {
-            as3.d("Content-Length exceeds max size of 1048576");
-            return null;
-        }
-        InputStream inputStream = openConnection.getInputStream();
+    public final void a(final Bitmap bitmap, final et4 et4Var) {
         try {
-            b71 b71Var = new b71(inputStream);
-            ArrayDeque arrayDeque = new ArrayDeque(20);
-            int i = 128;
-            int i2 = 0;
-            loop0: while (true) {
-                if (i2 < 2147483639) {
-                    int min = Math.min(i, 2147483639 - i2);
-                    byte[] bArr = new byte[min];
-                    arrayDeque.add(bArr);
-                    int i3 = 0;
-                    while (i3 < min) {
-                        int read = b71Var.read(bArr, i3, min - i3);
-                        if (read == -1) {
-                            a = mtg.a(arrayDeque, i2);
-                            break loop0;
+            q2a q2aVar = this.g;
+            final byte b = 0;
+            TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+            if (q2aVar == null) {
+                this.g = this.d.d(et4Var);
+                this.f.schedule(new Runnable(this) { // from class: us5
+                    public final /* synthetic */ ws5 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = b;
+                        et4 et4Var2 = et4Var;
+                        Bitmap bitmap2 = bitmap;
+                        ws5 ws5Var = this.b;
+                        switch (b2) {
+                            case 0:
+                                ws5Var.a(bitmap2, et4Var2);
+                                break;
+                            default:
+                                ws5Var.a(bitmap2, et4Var2);
+                                break;
                         }
-                        i3 += read;
-                        i2 += read;
                     }
-                    long j = i * (i < 4096 ? 4 : 2);
-                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
-                } else {
-                    if (b71Var.read() != -1) {
-                        throw new OutOfMemoryError("input is too large to fit in a byte array");
+                }, 10L, timeUnit);
+                return;
+            }
+            int e = q2aVar.e(bitmap, new kv2(r6.e, 0, this.b.d));
+            final byte b2 = 1;
+            if (e == 1) {
+                this.i = (byte) 100;
+                this.g.f();
+            } else if (e == 2) {
+                this.f.schedule(new Runnable(this) { // from class: us5
+                    public final /* synthetic */ ws5 b;
+
+                    {
+                        this.b = this;
                     }
-                    a = mtg.a(arrayDeque, 2147483639);
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b22 = b2;
+                        et4 et4Var2 = et4Var;
+                        Bitmap bitmap2 = bitmap;
+                        ws5 ws5Var = this.b;
+                        switch (b22) {
+                            case 0:
+                                ws5Var.a(bitmap2, et4Var2);
+                                break;
+                            default:
+                                ws5Var.a(bitmap2, et4Var2);
+                                break;
+                        }
+                    }
+                }, 10L, timeUnit);
+            } else {
+                if (e != 3) {
+                    throw new IllegalStateException();
                 }
+                this.i = (byte) 100;
             }
-            if (inputStream != null) {
-                inputStream.close();
-            }
-            if (Log.isLoggable("FirebaseMessaging", 2)) {
-                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
-            }
-            if (a.length > 1048576) {
-                as3.d("Image exceeds max size of 1048576");
-                return null;
-            }
-            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
-            if (decodeByteArray == null) {
-                jz.c(url, "Failed to decode image: ");
-                return null;
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
-            }
-            return decodeByteArray;
-        } finally {
+        } catch (cb4 e2) {
+            this.d.a(e2);
+        } catch (RuntimeException e3) {
+            this.d.a(cb4.a(1000, e3));
         }
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.b.cancel(true);
+    @Override // wy
+    public final int b(i50 i50Var) {
+        if (this.h == 2) {
+            i50Var.a = this.i;
+        }
+        return this.h;
+    }
+
+    @Override // wy
+    public final jv5 e() {
+        return lj9.h;
+    }
+
+    @Override // wy
+    public final void release() {
+        this.h = (byte) 0;
+        this.f.shutdownNow();
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0074, code lost:
+    
+        if (android.os.Build.VERSION.SDK_INT >= 26) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x007b, code lost:
+    
+        if (android.os.Build.VERSION.SDK_INT < 34) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0054, code lost:
+    
+        if (r3.equals("image/heif") == false) goto L27;
+     */
+    @Override // wy
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void start() {
+        we6 b;
+        char c = 2;
+        this.h = (byte) 2;
+        ky3 ky3Var = this.b;
+        long j = ky3Var.d;
+        vy vyVar = this.d;
+        vyVar.f(j);
+        boolean z = true;
+        vyVar.c(1);
+        u07 u07Var = ky3Var.a;
+        String a = l4i.a(this.a, u07Var);
+        byte b2 = 0;
+        if (a != null) {
+            String str = lbf.a;
+            switch (a.hashCode()) {
+                case -1487656890:
+                    if (a.equals("image/avif")) {
+                        c = 0;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -1487464693:
+                    if (a.equals("image/heic")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -1487464690:
+                    break;
+                case -1487394660:
+                    if (a.equals("image/jpeg")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -1487018032:
+                    if (a.equals("image/webp")) {
+                        c = 4;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -879272239:
+                    if (a.equals("image/bmp")) {
+                        c = 5;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case -879258763:
+                    if (a.equals("image/png")) {
+                        c = 6;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
+            }
+            switch (c) {
+                case 0:
+                    break;
+                case 1:
+                case 2:
+                    break;
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                    break;
+                default:
+                    z = false;
+                    break;
+            }
+            if (z) {
+                p07 p07Var = u07Var.b;
+                p07Var.getClass();
+                b = this.c.a(p07Var.a);
+                b.b(new ay4(b, new vs5(this), b2), this.f);
+            }
+        }
+        b = uph.b(u88.d("Attempted to load a Bitmap from unsupported MIME type: " + a));
+        b.b(new ay4(b, new vs5(this), b2), this.f);
     }
 }

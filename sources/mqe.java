@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public enum mqe extends vre {
-    public mqe() {
-        super("Rcdata", 2);
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mqe implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pqe b;
+
+    public /* synthetic */ mqe(pqe pqeVar, byte b) {
+        this.a = b;
+        this.b = pqeVar;
     }
 
-    @Override // vre
-    public final void c(fpe fpeVar, xl1 xl1Var) {
-        char i = xl1Var.i();
-        if (i == 0) {
-            fpeVar.m(this);
-            xl1Var.a();
-            fpeVar.f((char) 65533);
-        } else {
-            if (i == '&') {
-                fpeVar.a(vre.d);
-                return;
-            }
-            if (i == '<') {
-                fpeVar.a(vre.s);
-            } else if (i != 65535) {
-                fpeVar.h(xl1Var.g('&', '<', 0));
-            } else {
-                fpeVar.g(new xoe());
-            }
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.c();
     }
 }

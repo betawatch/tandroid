@@ -1,35 +1,48 @@
 // default package
 
-import org.webrtc.SurfaceTextureHelper;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cob implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SurfaceTextureHelper b;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class cob {
+    public final int a;
+    public int b;
+    public boolean c;
+    public long d;
+    public final /* synthetic */ sb0 e;
 
-    public /* synthetic */ cob(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
+    public cob(sb0 sb0Var, int i) {
+        this.e = sb0Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                surfaceTextureHelper.lambda$stopListening$1();
-                break;
-            case 1:
-                surfaceTextureHelper.lambda$dispose$6();
-                break;
-            case 2:
-                surfaceTextureHelper.lambda$returnTextureFrame$5();
-                break;
-            default:
-                surfaceTextureHelper.lambda$forceFrame$3();
-                break;
+    public final void a() {
+        sb0 sb0Var = this.e;
+        krb krbVar = (krb) sb0Var.f;
+        fa4 fa4Var = (fa4) sb0Var.a;
+        int v0 = fa4Var.v0();
+        if (!fa4Var.s() || fa4Var.h() == 1 || fa4Var.h() == 4 || v0 == 0 || v0 == 1) {
+            if (this.c) {
+                krbVar.i(4);
+            }
+            this.c = false;
+            return;
         }
+        ((irb) sb0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.c;
+        int i = this.a;
+        if (z && this.b == v0) {
+            if (elapsedRealtime - this.d >= i) {
+                ((z94) sb0Var.c).a.w1(new o94(2, new dob(4, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.c = true;
+        this.d = elapsedRealtime;
+        this.b = v0;
+        krbVar.i(4);
+        krbVar.k(4, i);
     }
 }

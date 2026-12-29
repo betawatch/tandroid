@@ -1,18 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class ob4 {
-    public static final nb4 a = new nb4();
-    public static final nb4 b;
-
-    static {
-        f59 f59Var = f59.c;
-        nb4 nb4Var = null;
-        try {
-            nb4Var = (nb4) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        b = nb4Var;
-    }
+public final class ob4 {
 }

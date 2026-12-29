@@ -27,9 +27,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9, b66, ok, bc9, xd0, tm3, y52, rl7 {
+public final /* synthetic */ class ag implements m7, a08, ng9, nv2, re, gd8, tg9, d66, ok, td9, xd0, um3, z52, wm7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -50,72 +50,72 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
         Object obj3 = this.b;
         switch (b) {
             case 11:
-                ((yv1) obj3).I9((ra7) obj2, (xa7) obj, i, i2);
+                ((yv1) obj3).I9((xb7) obj2, (dc7) obj, i, i2);
                 break;
             case 12:
                 yv1 yv1Var = (yv1) obj3;
                 yv1Var.getClass();
-                yv1Var.Kb((frb) obj2, z, i, ((Long) obj).longValue());
+                yv1Var.Kb((ntb) obj2, z, i, ((Long) obj).longValue());
                 break;
             case 13:
                 yv1 yv1Var2 = (yv1) obj3;
-                gsc gscVar = (gsc) obj2;
-                xa7 xa7Var = (xa7) obj;
+                zuc zucVar = (zuc) obj2;
+                dc7 dc7Var = (dc7) obj;
                 if (z) {
-                    uk m = uk.m(gscVar != null ? gscVar.price : null);
+                    uk m = uk.m(zucVar != null ? zucVar.price : null);
                     long j = i;
-                    gsc gscVar2 = new gsc();
+                    zuc zucVar2 = new zuc();
                     if (m != null && !m.l()) {
-                        gscVar2.price = m.q();
+                        zucVar2.price = m.q();
                     }
                     if (j > 0) {
-                        gscVar2.schedule_date = (int) j;
-                        gscVar2.flags |= 1;
+                        zucVar2.schedule_date = (int) j;
+                        zucVar2.flags |= 1;
                     }
-                    if (xa7Var != null && xa7Var.k != null) {
-                        yv1Var2.getMessagesController().e(xa7Var, gscVar2);
+                    if (dc7Var != null && dc7Var.k != null) {
+                        yv1Var2.getMessagesController().e(dc7Var, zucVar2);
                         break;
                     }
                 }
                 break;
             case 23:
-                a62 a62Var = (a62) obj3;
-                a62Var.I0.c((TLRPC.TL_messageMediaGeo) obj2, a62Var.J0, z, i, ((Long) obj).longValue());
-                a62Var.d.V(true);
+                b62 b62Var = (b62) obj3;
+                b62Var.I0.c((TLRPC.TL_messageMediaGeo) obj2, b62Var.J0, z, i, ((Long) obj).longValue());
+                b62Var.d.W(true);
                 break;
             default:
-                o82 o82Var = (o82) obj3;
-                o82Var.y0.a((TLRPC.TL_messageMediaToDo) obj2, null, null, null, z, i, ((Long) obj).longValue());
-                o82Var.d.V(true);
+                p82 p82Var = (p82) obj3;
+                p82Var.y0.a((TLRPC.TL_messageMediaToDo) obj2, null, null, null, z, i, ((Long) obj).longValue());
+                p82Var.d.W(true);
                 break;
         }
     }
 
-    @Override // tm3
+    @Override // um3
     public final boolean K() {
         return false;
     }
 
-    @Override // b66
+    @Override // d66
     public final void a(String str) {
         yv1 yv1Var = (yv1) this.b;
         as0 as0Var = (as0) this.c;
         CharSequence charSequence = (CharSequence) this.d;
-        String language = ki6.D0().y.getLanguage();
-        if (str == null || ((str.equals(language) && !str.equals("und")) || gm9.k0().contains(str))) {
+        String language = fj6.D0().y.getLanguage();
+        if (str == null || ((str.equals(language) && !str.equals("und")) || zn9.k0().contains(str))) {
             as0Var.setClickable(false);
         } else {
             as0Var.setOnClickListener(new yi(yv1Var, str, language, charSequence, as0Var, (byte) 4));
         }
     }
 
-    @Override // mv2
+    @Override // nv2
     public final void b(fk0 fk0Var) {
-        m8c m8cVar = (m8c) this.b;
+        dbc dbcVar = (dbc) this.b;
         Purchase purchase = (Purchase) this.c;
         Runnable runnable = (Runnable) this.d;
         StringBuilder sb = new StringBuilder("BillingController consumeGiftPurchase ");
-        sb.append(m8cVar);
+        sb.append(dbcVar);
         sb.append(" ");
         sb.append(purchase.a());
         sb.append(" ");
@@ -124,24 +124,24 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
         int i = fk0Var.a;
         sb.append(i == 0 ? "OK" : Integer.valueOf(i));
         sb.append(" ");
-        g59.r(fk0Var.c, sb);
+        y69.r(fk0Var.c, sb);
         if (runnable != null) {
             runnable.run();
         }
     }
 
-    @Override // y52
+    @Override // z52
     public final void c(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        h92 h92Var = (h92) this.b;
+        i92 i92Var = (i92) this.b;
         nm0 nm0Var = (nm0) this.c;
-        v22 v22Var = (v22) this.d;
-        mq9 mq9Var = h92Var.N;
+        w22 w22Var = (w22) this.d;
+        fs9 fs9Var = i92Var.N;
         if (messageMedia == null || messageMedia.geo == null) {
             return;
         }
-        bp9 bp9Var = mq9Var.U3;
-        if (bp9Var != null) {
-            bp9Var.d();
+        uq9 uq9Var = fs9Var.U3;
+        if (uq9Var != null) {
+            uq9Var.d();
         }
         TL_iv.pageBlockMap pageblockmap = (TL_iv.pageBlockMap) nm0Var.b;
         pageblockmap.geo = messageMedia.geo;
@@ -150,16 +150,16 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
             pageblockmap.w = 600;
             pageblockmap.h = 400;
         }
-        bp9 bp9Var2 = mq9Var.U3;
-        if (bp9Var2 != null) {
-            bp9Var2.h();
+        uq9 uq9Var2 = fs9Var.U3;
+        if (uq9Var2 != null) {
+            uq9Var2.h();
         }
-        h92Var.s0(true);
-        v22Var.V(true);
-        mq9Var.post(new u82(h92Var, nm0Var, (byte) 0));
+        i92Var.s0(true);
+        w22Var.W(true);
+        fs9Var.post(new v82(i92Var, nm0Var, (byte) 0));
     }
 
-    @Override // mb8
+    @Override // gd8
     public final void d(int i) {
         byte b = this.a;
         Object obj = this.d;
@@ -168,69 +168,69 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
         switch (b) {
             case 7:
                 iy0 iy0Var = (iy0) obj3;
-                g38 g38Var = (g38) obj2;
+                x48 x48Var = (x48) obj2;
                 String str = (String) obj;
                 if (i != 3) {
-                    g38Var.dismiss();
+                    x48Var.dismiss();
                 }
-                iy0Var.d.H.D(str, ss6.C(i).toLowerCase(Locale.ROOT), false);
+                iy0Var.d.H.D(str, zt6.C(i).toLowerCase(Locale.ROOT), false);
                 break;
             default:
-                g38 g38Var2 = (g38) obj3;
-                p32 p32Var = (p32) obj2;
+                x48 x48Var2 = (x48) obj3;
+                q32 q32Var = (q32) obj2;
                 String str2 = (String) obj;
                 if (i != 3) {
-                    g38Var2.dismiss();
+                    x48Var2.dismiss();
                 }
-                p32Var.getWebViewContainer().D(str2, ss6.C(i).toLowerCase(Locale.ROOT), false);
+                q32Var.getWebViewContainer().D(str2, zt6.C(i).toLowerCase(Locale.ROOT), false);
                 break;
         }
     }
 
-    @Override // bf9
+    @Override // tg9
     public final boolean e(float f, float f2, int i, final View view) {
         String str;
-        final a91 a91Var = (a91) this.b;
-        kf9 kf9Var = (kf9) this.c;
+        final b91 b91Var = (b91) this.b;
+        ch9 ch9Var = (ch9) this.c;
         e eVar = (e) this.d;
-        p91 p91Var = a91Var.f;
-        b91 b91Var = (b91) kf9Var.getAdapter();
-        final i91 i91Var = (i91) b91Var.e.get(i);
+        q91 q91Var = b91Var.f;
+        c91 c91Var = (c91) ch9Var.getAdapter();
+        final j91 j91Var = (j91) c91Var.e.get(i);
         final byte b = 1;
-        if (!(view instanceof g91) && !(view instanceof xqa)) {
-            e91 e91Var = p91Var.J;
-            if (e91Var != null) {
-                e91Var.a(i91Var.c, i91Var.d, true);
+        if (!(view instanceof h91) && !(view instanceof qsa)) {
+            f91 f91Var = q91Var.J;
+            if (f91Var != null) {
+                f91Var.a(j91Var.c, j91Var.d, true);
             }
             return true;
         }
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(p91Var.getContext(), null);
-        if (view instanceof xqa) {
-            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_view_file, ki6.M0(2131752591, null), false, null).setOnClickListener(new yi(a91Var, i91Var, b91Var, kf9Var, view, (byte) 2));
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(q91Var.getContext(), null);
+        if (view instanceof qsa) {
+            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_view_file, fj6.M0(2131752591, null), false, null).setOnClickListener(new yi(b91Var, j91Var, c91Var, ch9Var, view, (byte) 2));
             str = null;
         } else {
             final byte b2 = 0;
-            if (((g91) view).b.getChildAt(0) instanceof dna) {
+            if (((h91) view).b.getChildAt(0) instanceof yoa) {
                 str = null;
-                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_played, ki6.M0(2131746784, null), false, null).setOnClickListener(new View.OnClickListener() { // from class: y81
+                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_played, fj6.M0(2131746751, null), false, null).setOnClickListener(new View.OnClickListener() { // from class: z81
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view2) {
                         byte b3 = b2;
                         View view3 = view;
-                        i91 i91Var2 = i91Var;
-                        a91 a91Var2 = a91Var;
+                        j91 j91Var2 = j91Var;
+                        b91 b91Var2 = b91Var;
                         switch (b3) {
                             case 0:
-                                a91Var2.f.b(i91Var2.d, (g91) view3);
-                                m8 m8Var = a91Var2.a;
+                                b91Var2.f.b(j91Var2.d, (h91) view3);
+                                m8 m8Var = b91Var2.a;
                                 if (m8Var != null) {
                                     m8Var.d(true);
                                     break;
                                 }
                                 break;
                             default:
-                                a91Var2.f.b(i91Var2.d, (g91) view3);
-                                m8 m8Var2 = a91Var2.a;
+                                b91Var2.f.b(j91Var2.d, (h91) view3);
+                                m8 m8Var2 = b91Var2.a;
                                 if (m8Var2 != null) {
                                     m8Var2.d(true);
                                     break;
@@ -241,25 +241,25 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
                 });
             } else {
                 str = null;
-                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_view_file, ki6.M0(2131752591, null), false, null).setOnClickListener(new View.OnClickListener() { // from class: y81
+                r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_view_file, fj6.M0(2131752591, null), false, null).setOnClickListener(new View.OnClickListener() { // from class: z81
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view2) {
                         byte b3 = b;
                         View view3 = view;
-                        i91 i91Var2 = i91Var;
-                        a91 a91Var2 = a91Var;
+                        j91 j91Var2 = j91Var;
+                        b91 b91Var2 = b91Var;
                         switch (b3) {
                             case 0:
-                                a91Var2.f.b(i91Var2.d, (g91) view3);
-                                m8 m8Var = a91Var2.a;
+                                b91Var2.f.b(j91Var2.d, (h91) view3);
+                                m8 m8Var = b91Var2.a;
                                 if (m8Var != null) {
                                     m8Var.d(true);
                                     break;
                                 }
                                 break;
                             default:
-                                a91Var2.f.b(i91Var2.d, (g91) view3);
-                                m8 m8Var2 = a91Var2.a;
+                                b91Var2.f.b(j91Var2.d, (h91) view3);
+                                m8 m8Var2 = b91Var2.a;
                                 if (m8Var2 != null) {
                                     m8Var2.d(true);
                                     break;
@@ -270,28 +270,28 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
                 });
             }
         }
-        v81 v81Var = i91Var.d;
-        if (v81Var.b != 0 && v81Var.g != 0) {
-            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_viewintopic, ki6.M0(2131742998, str), false, null).setOnClickListener(new b0(a91Var, i91Var, eVar, (byte) 12));
+        w81 w81Var = j91Var.d;
+        if (w81Var.b != 0 && w81Var.g != 0) {
+            r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_viewintopic, fj6.M0(2131742963, str), false, null).setOnClickListener(new b0(b91Var, j91Var, eVar, (byte) 12));
         }
-        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_select, ki6.M0(!p91Var.h.j.contains(i91Var.d) ? 2131745228 : 2131751381, str), false, null).setOnClickListener(new s(a91Var, i91Var, (byte) 28));
-        a91Var.a = qk.N(eVar, actionBarPopupWindow$ActionBarPopupWindowLayout, view, (int) f, (int) f2);
-        p91Var.getRootView().dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_select, fj6.M0(!q91Var.h.j.contains(j91Var.d) ? 2131745195 : 2131751381, str), false, null).setOnClickListener(new s(b91Var, j91Var, (byte) 28));
+        b91Var.a = qk.N(eVar, actionBarPopupWindow$ActionBarPopupWindowLayout, view, (int) f, (int) f2);
+        q91Var.getRootView().dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
         return true;
     }
 
-    @Override // uy7
-    public final void f(wy7 wy7Var, int i) {
+    @Override // a08
+    public final void f(c08 c08Var, int i) {
         byte b = this.a;
         Object obj = this.d;
         Object obj2 = this.c;
         Object obj3 = this.b;
         switch (b) {
             case 1:
-                qk.g(null, null, 0L, 0L, 0, (wy7) obj3, (qj) obj2, (sj) obj);
+                qk.g(null, null, 0L, 0L, 0, (c08) obj3, (qj) obj2, (sj) obj);
                 break;
             default:
-                qk.g(null, null, 0L, 0L, 0, (wy7) obj3, (yj) obj2, (zj) obj);
+                qk.g(null, null, 0L, 0L, 0, (c08) obj3, (yj) obj2, (zj) obj);
                 break;
         }
     }
@@ -304,40 +304,40 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
         kv1 kv1Var = (kv1) this.b;
         switch (b) {
             case 15:
-                od2 od2Var = (od2) obj2;
-                qzc qzcVar = (qzc) obj;
+                pd2 pd2Var = (pd2) obj2;
+                k2d k2dVar = (k2d) obj;
                 int ordinal = ee0Var.ordinal();
                 if (ordinal == 0) {
-                    kv1Var.k(qzcVar, false);
+                    kv1Var.k(k2dVar, false);
                     break;
                 } else if (ordinal == 3) {
-                    kv1Var.h(od2Var, qzcVar);
+                    kv1Var.h(pd2Var, k2dVar);
                     break;
                 } else if (ordinal == 4) {
-                    kv1Var.b(qzcVar);
+                    kv1Var.b(k2dVar);
                     break;
                 } else if (ordinal == 5) {
-                    kv1Var.a.Na(qzcVar);
+                    kv1Var.a.Na(k2dVar);
                     break;
                 }
                 break;
             default:
-                tub tubVar = (tub) obj2;
-                od2 od2Var2 = (od2) obj;
+                bxb bxbVar = (bxb) obj2;
+                pd2 pd2Var2 = (pd2) obj;
                 int ordinal2 = ee0Var.ordinal();
                 if (ordinal2 == 0) {
-                    kv1Var.i(tubVar);
+                    kv1Var.i(bxbVar);
                     break;
                 } else if (ordinal2 != 1 && ordinal2 != 2) {
                     if (ordinal2 == 4) {
-                        kv1Var.a(tubVar);
+                        kv1Var.a(bxbVar);
                         break;
                     } else if (ordinal2 == 5) {
-                        kv1Var.a.La(tubVar);
+                        kv1Var.a.La(bxbVar);
                         break;
                     }
                 } else {
-                    kv1Var.g(od2Var2, tubVar, 0, false);
+                    kv1Var.g(pd2Var2, bxbVar, 0, false);
                     break;
                 }
                 break;
@@ -348,15 +348,15 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
     public final void h(int i) {
         ok okVar = (ok) this.b;
         boolean[] zArr = (boolean[]) this.c;
-        i75 i75Var = (i75) this.d;
+        j75 j75Var = (j75) this.d;
         if (i == 1) {
             okVar.C(2147483646, 0, zArr[0]);
-            ((dz0) i75Var.b).z0.run();
+            ((dz0) j75Var.b).z0.run();
         }
     }
 
-    @Override // bc9
-    public final void i(dc9 dc9Var, int i) {
+    @Override // td9
+    public final void i(vd9 vd9Var, int i) {
         int i2;
         FrameLayout frameLayout = (FrameLayout) this.b;
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.c;
@@ -364,27 +364,27 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
         if (frameLayout != null) {
             int measuredWidth = frameLayout.getMeasuredWidth();
             int measuredHeight = frameLayout.getMeasuredHeight();
-            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(dc9Var.getMeasuredWidth(), TLObject.FLAG_30), 0);
+            frameLayout.measure(View.MeasureSpec.makeMeasureSpec(vd9Var.getMeasuredWidth(), TLObject.FLAG_30), 0);
             i2 = frameLayout.getMeasuredHeight() + nm.M(8.0f);
             frameLayout.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_30));
         } else {
             i2 = 0;
         }
-        actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().f(iArr[0], g59.v(52.0f, i2, i), true);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().f(iArr[0], y69.v(52.0f, i2, i), true);
     }
 
-    @Override // ve9
+    @Override // ng9
     public final int run() {
         e eVar = (e) this.b;
         String str = (String) this.c;
-        kf9 kf9Var = (kf9) this.d;
+        ch9 ch9Var = (ch9) this.d;
         int i = -1;
         try {
             Field declaredField = eVar.getClass().getDeclaredField(str);
             declaredField.setAccessible(true);
-            tb6 tb6Var = (tb6) kf9Var.getLayoutManager();
+            xb6 xb6Var = (xb6) ch9Var.getLayoutManager();
             i = declaredField.getInt(eVar);
-            tb6Var.g1(i, nm.M(60.0f));
+            xb6Var.g1(i, nm.M(60.0f));
             declaredField.setAccessible(false);
             return i;
         } catch (Throwable unused) {
@@ -392,43 +392,43 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
         }
     }
 
-    @Override // tm3
-    public final boolean t(zm3 zm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, uue uueVar) {
+    @Override // um3
+    public final boolean t(an3 an3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, xxe xxeVar) {
         ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.b;
-        xa7 xa7Var = (xa7) this.c;
+        dc7 dc7Var = (dc7) this.c;
         TL_keyboard.TL_inlineButtonTypeSwitchInline tL_inlineButtonTypeSwitchInline = (TL_keyboard.TL_inlineButtonTypeSwitchInline) this.d;
         float f = ChatActivityEnterView.s9;
         yv1 yv1Var = chatActivityEnterView.H3;
-        TLRPC.Message message = xa7Var.k;
+        TLRPC.Message message = dc7Var.k;
         long j = message.from_id.user_id;
         long j2 = message.via_bot_id;
         if (j2 != 0) {
             j = j2;
         }
-        qzc b2 = gj7.w1(chatActivityEnterView.V.a).b2(Long.valueOf(j));
+        k2d b2 = mk7.w1(chatActivityEnterView.V.a).b2(Long.valueOf(j));
         if (b2 == null) {
-            zm3Var.finishFragment();
+            an3Var.finishFragment();
             return true;
         }
-        long j3 = ((wl7) arrayList.get(0)).a;
-        sy6.e0(chatActivityEnterView.U).W1(j3, 0L, "@" + n6f.p(b2) + " " + tL_inlineButtonTypeSwitchInline.query, null, null, null, null, 0L, true, false, null);
+        long j3 = ((bn7) arrayList.get(0)).a;
+        zz6.e0(chatActivityEnterView.U).W1(j3, 0L, "@" + faf.p(b2) + " " + tL_inlineButtonTypeSwitchInline.query, null, null, null, null, 0L, true, false, null);
         if (j3 == chatActivityEnterView.I3) {
-            zm3Var.finishFragment();
+            an3Var.finishFragment();
             return true;
         }
-        if (fj3.B(j3)) {
-            zm3Var.finishFragment();
+        if (gj3.B(j3)) {
+            an3Var.finishFragment();
             return true;
         }
         Bundle bundle = new Bundle();
-        if (fj3.D(j3)) {
+        if (gj3.D(j3)) {
             bundle.putLong("user_id", j3);
         } else {
             bundle.putLong("chat_id", -j3);
         }
-        if (gj7.w1(chatActivityEnterView.V.a).C(bundle, zm3Var, null, null)) {
+        if (mk7.w1(chatActivityEnterView.V.a).C(bundle, an3Var, null, null)) {
             if (!yv1Var.presentFragment(new yv1(bundle), true)) {
-                zm3Var.finishFragment();
+                an3Var.finishFragment();
                 return true;
             }
             if (!nm.S1()) {
@@ -450,7 +450,7 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
                     intent.setData(Uri.parse("package:" + a.b.getPackageName()));
                     activity.startActivity(intent);
                 } catch (Exception e) {
-                    tg4.g(e, true);
+                    ug4.g(e, true);
                 }
                 zArr[0] = true;
                 Boolean bool = Boolean.FALSE;
@@ -459,123 +459,123 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
             case 6:
                 boolean[] zArr2 = (boolean[]) this.c;
                 JsPromptResult jsPromptResult = (JsPromptResult) this.b;
-                nx3 nx3Var = (nx3) this.d;
+                ox3 ox3Var = (ox3) this.d;
                 if (!zArr2[0]) {
                     zArr2[0] = true;
-                    jsPromptResult.confirm(nx3Var.getText().toString());
+                    jsPromptResult.confirm(ox3Var.getText().toString());
                     break;
                 }
                 break;
             case 8:
                 boolean[] zArr3 = (boolean[]) this.c;
-                d8f d8fVar = (d8f) this.b;
+                ubf ubfVar = (ubf) this.b;
                 ze[] zeVarArr = (ze[]) this.d;
                 zArr3[0] = true;
-                d8fVar.a(Boolean.FALSE);
+                ubfVar.a(Boolean.FALSE);
                 zeVarArr[0].dismiss();
                 break;
             case 17:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.b;
-                xa7 xa7Var = (xa7) this.c;
+                dc7 dc7Var = (dc7) this.c;
                 TL_keyboard.KeyboardButtonProto keyboardButtonProto = (TL_keyboard.KeyboardButtonProto) this.d;
                 float f = ChatActivityEnterView.s9;
                 Activity activity2 = chatActivityEnterView.G3;
                 if (activity2.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") == 0) {
-                    vfa.B(chatActivityEnterView.U).n0(xa7Var, keyboardButtonProto);
+                    oha.B(chatActivityEnterView.U).n0(dc7Var, keyboardButtonProto);
                     break;
                 } else {
                     activity2.requestPermissions(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, 2);
-                    chatActivityEnterView.a4 = xa7Var;
+                    chatActivityEnterView.a4 = dc7Var;
                     chatActivityEnterView.b4 = keyboardButtonProto;
                     break;
                 }
             case 20:
-                v22 v22Var = (v22) this.b;
-                ppb ppbVar = (ppb) this.c;
-                qzc qzcVar = (qzc) this.d;
-                int i2 = v22Var.Q2;
-                if (ppbVar == null) {
-                    sy6.e0(i2).Q1(qzcVar.id);
+                w22 w22Var = (w22) this.b;
+                wrb wrbVar = (wrb) this.c;
+                k2d k2dVar = (k2d) this.d;
+                int i2 = w22Var.Q2;
+                if (wrbVar == null) {
+                    zz6.e0(i2).Q1(k2dVar.id);
                     break;
                 } else {
-                    r3e r3eVar = new r3e();
-                    r3eVar.bot = gj7.w1(i2).u1(qzcVar);
-                    r3eVar.enabled = false;
-                    ConnectionsManager.getInstance(i2).sendRequest(r3eVar, new wm(v22Var, ppbVar, (byte) 19), 66);
+                    o6e o6eVar = new o6e();
+                    o6eVar.bot = mk7.w1(i2).u1(k2dVar);
+                    o6eVar.enabled = false;
+                    ConnectionsManager.getInstance(i2).sendRequest(o6eVar, new wm(w22Var, wrbVar, (byte) 19), 66);
                     break;
                 }
             case 22:
-                m52 m52Var = (m52) this.b;
-                k52 k52Var = (k52) this.c;
-                ni2 ni2Var = (ni2) this.d;
-                TextView textView = m52Var.m0;
-                if (k52Var.getText().toString().getBytes(StandardCharsets.UTF_8).length <= 960) {
-                    String trim = k52Var.getText().toString().trim();
-                    m52Var.H0 = TextUtils.isEmpty(trim) ? null : trim;
-                    m52Var.I0 = !ni2Var.b();
-                    if (TextUtils.isEmpty(m52Var.H0)) {
+                n52 n52Var = (n52) this.b;
+                l52 l52Var = (l52) this.c;
+                oi2 oi2Var = (oi2) this.d;
+                TextView textView = n52Var.m0;
+                if (l52Var.getText().toString().getBytes(StandardCharsets.UTF_8).length <= 960) {
+                    String trim = l52Var.getText().toString().trim();
+                    n52Var.H0 = TextUtils.isEmpty(trim) ? null : trim;
+                    n52Var.I0 = !oi2Var.b();
+                    if (TextUtils.isEmpty(n52Var.H0)) {
                         textView.setVisibility(8);
                     } else {
-                        textView.setText(m52Var.H0);
+                        textView.setText(n52Var.H0);
                         textView.setVisibility(0);
                     }
-                    m52Var.z0();
+                    n52Var.z0();
                     zeVar.dismiss();
-                    m52Var.n0();
+                    n52Var.n0();
                     break;
                 } else {
-                    int i3 = -m52Var.K0;
-                    m52Var.K0 = i3;
-                    nm.F3(i3, k52Var, null);
+                    int i3 = -n52Var.K0;
+                    n52Var.K0 = i3;
+                    nm.F3(i3, l52Var, null);
                     break;
                 }
             case 25:
-                o82 o82Var = (o82) this.b;
+                p82 p82Var = (p82) this.b;
                 View view = (View) this.c;
-                lq8 lq8Var = (lq8) this.d;
+                ds8 ds8Var = (ds8) this.d;
                 view.setTag(null);
-                o82Var.m0(view, lq8Var, false);
+                p82Var.m0(view, ds8Var, false);
                 break;
             case 27:
-                lb2 lb2Var = (lb2) this.b;
-                g1d g1dVar = (g1d) this.c;
+                mb2 mb2Var = (mb2) this.b;
+                a4d a4dVar = (a4d) this.c;
                 View view2 = (View) this.d;
-                nb2 nb2Var = lb2Var.a.l3;
-                if (g1dVar.editable) {
-                    if (nb2Var.w0 == null) {
-                        nb2Var.w0 = Boolean.valueOf(g1dVar.active);
+                ob2 ob2Var = mb2Var.a.l3;
+                if (a4dVar.editable) {
+                    if (ob2Var.w0 == null) {
+                        ob2Var.w0 = Boolean.valueOf(a4dVar.active);
                     }
-                    g1dVar.active = !g1dVar.active;
+                    a4dVar.active = !a4dVar.active;
                 } else {
-                    zrd zrdVar = new zrd();
-                    i2c i2cVar = new i2c();
-                    tub tubVar = nb2Var.b0;
-                    i2cVar.channel_id = tubVar.id;
-                    i2cVar.access_hash = tubVar.access_hash;
-                    zrdVar.channel = i2cVar;
-                    zrdVar.username = g1dVar.username;
-                    boolean z = g1dVar.active;
-                    zrdVar.active = !z;
-                    nb2Var.getConnectionsManager().sendRequest(zrdVar, new ik1((Object) lb2Var, (Object) zrdVar, (Object) g1dVar, z, (byte) 2));
-                    nb2Var.T.add(g1dVar.username);
-                    ((ig1) view2).setLoading(true);
+                    uud uudVar = new uud();
+                    z4c z4cVar = new z4c();
+                    bxb bxbVar = ob2Var.b0;
+                    z4cVar.channel_id = bxbVar.id;
+                    z4cVar.access_hash = bxbVar.access_hash;
+                    uudVar.channel = z4cVar;
+                    uudVar.username = a4dVar.username;
+                    boolean z = a4dVar.active;
+                    uudVar.active = !z;
+                    ob2Var.getConnectionsManager().sendRequest(uudVar, new jk1((Object) mb2Var, (Object) uudVar, (Object) a4dVar, z, (byte) 2));
+                    ob2Var.T.add(a4dVar.username);
+                    ((jg1) view2).setLoading(true);
                 }
-                nb2Var.j0();
+                ob2Var.j0();
                 break;
             default:
-                dc2 dc2Var = (dc2) this.b;
-                vub vubVar = (vub) this.c;
-                tub tubVar2 = (tub) this.d;
-                if (vubVar.hidden_prehistory) {
-                    dc2Var.getMessagesController().w5(tubVar2.id, false);
+                ec2 ec2Var = (ec2) this.b;
+                dxb dxbVar = (dxb) this.c;
+                bxb bxbVar2 = (bxb) this.d;
+                if (dxbVar.hidden_prehistory) {
+                    ec2Var.getMessagesController().u5(bxbVar2.id, false);
                 }
-                dc2Var.l0(tubVar2, null);
+                ec2Var.l0(bxbVar2, null);
                 break;
         }
     }
 
-    @Override // tm3
-    public final boolean w(zm3 zm3Var) {
+    @Override // um3
+    public final boolean w(an3 an3Var) {
         return false;
     }
 
@@ -586,16 +586,16 @@ public final /* synthetic */ class ag implements m7, uy7, ve9, mv2, re, mb8, bf9
         this.d = obj2;
     }
 
-    @Override // bf9
+    @Override // tg9
     public final void j() {
     }
 
-    @Override // bf9
+    @Override // tg9
     public final void p(float f) {
     }
 
-    @Override // rl7
+    @Override // wm7
     public final void run(long j) {
-        ((lf2) this.b).s0((y2c) this.c, (TwoStepVerificationActivity) this.d, j);
+        ((mf2) this.b).s0((p5c) this.c, (TwoStepVerificationActivity) this.d, j);
     }
 }

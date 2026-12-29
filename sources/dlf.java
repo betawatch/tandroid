@@ -1,36 +1,23 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class dlf extends AnimatorListenerAdapter {
-    public final /* synthetic */ od2 a;
-    public final /* synthetic */ z97 b;
-    public final /* synthetic */ elf c;
+public final class dlf implements RendererCommon.RendererEvents {
+    public final /* synthetic */ jlf a;
 
-    public dlf(elf elfVar, od2 od2Var, z97 z97Var) {
-        this.c = elfVar;
-        this.a = od2Var;
-        this.b = z97Var;
+    public dlf(jlf jlfVar) {
+        this.a = jlfVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.setEnterTransitionInProgress(false);
-        z97 z97Var = this.b;
-        ArrayList arrayList = (ArrayList) z97Var.c;
-        elf elfVar = this.c;
-        arrayList.remove(elfVar);
-        z97Var.a();
-        ((ViewGroup) z97Var.d).invalidate();
-        ChatActivityEnterView.RecordCircle recordCircle = elfVar.g;
-        if (recordCircle != null) {
-            recordCircle.R = false;
-        }
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        nm.h3(new zff(this, (byte) 8));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        nm.h3(new uua((byte) 16));
     }
 }

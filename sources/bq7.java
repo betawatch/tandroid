@@ -1,33 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bq7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hq7 b;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes3.dex */
-public final class bq7 extends c3f {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        c3f.h(new bq7());
+    public /* synthetic */ bq7(hq7 hq7Var, byte b) {
+        this.a = b;
+        this.b = hq7Var;
     }
 
-    @Override // c3f
-    public final void b(View view, d3f d3fVar, boolean z, o4f o4fVar, t4f t4fVar) {
-        cq7 cq7Var = (cq7) view;
-        cq7Var.a(d3fVar.d, d3fVar.A, (kgb) d3fVar.H);
-        cq7Var.b(d3fVar.e, false);
-        boolean z2 = d3fVar.f;
-        if (cq7Var.h != z2) {
-            cq7Var.h = z2;
-            cq7Var.J.a(z2);
-            cq7Var.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hq7 hq7Var = this.b;
+        switch (b) {
+            case 0:
+                hq7Var.dismiss();
+                break;
+            case 1:
+                hq7Var.X0(true, false);
+                break;
+            default:
+                hq7Var.X0(true, false);
+                break;
         }
-        cq7Var.setOnCheckboxClick(d3fVar.E);
-    }
-
-    @Override // c3f
-    public final View d(Context context, kf9 kf9Var, int i, wie wieVar) {
-        return new cq7(context, wieVar);
     }
 }

@@ -1,74 +1,72 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final class u5e extends TLMethod {
-    public ArrayList<hpc> attributes;
-    public long attributes_hash;
+    public long allow_paid_stars;
+    public boolean background;
+    public boolean clear_draft;
     public int flags;
-    public ArrayList<Long> gift_ids;
-    public int limit;
-    public String offset;
-    public String query;
-    public boolean sort_by_num;
-    public boolean sort_by_price;
-    public boolean sort_desc;
-    public boolean stars_only;
-    public boolean ton_only;
+    public boolean hide_via;
+    public String id;
+    public g8c peer;
+    public long query_id;
+    public h9c quick_reply_shortcut;
+    public long random_id;
+    public k9c reply_to;
+    public int schedule_date;
+    public g8c send_as;
+    public boolean silent;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return TL_stars.resaleStarGifts.TLdeserialize(inputSerializedData, i, z);
+        return y1d.a(inputSerializedData, i, z);
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "payments.getResaleStarGiftsMerged";
+        return "messages.sendInlineBotResult";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(1831727789);
-        int flag = TLObject.setFlag(this.flags, 2, this.sort_by_price);
+        outputSerializedData.writeInt32(-1060145594);
+        int flag = TLObject.setFlag(this.flags, 32, this.silent);
         this.flags = flag;
-        int flag2 = TLObject.setFlag(flag, 4, this.sort_by_num);
+        int flag2 = TLObject.setFlag(flag, 64, this.background);
         this.flags = flag2;
-        int flag3 = TLObject.setFlag(flag2, 16, this.sort_desc);
+        int flag3 = TLObject.setFlag(flag2, 128, this.clear_draft);
         this.flags = flag3;
-        int flag4 = TLObject.setFlag(flag3, 32, this.stars_only);
+        int flag4 = TLObject.setFlag(flag3, 2048, this.hide_via);
         this.flags = flag4;
-        int flag5 = TLObject.setFlag(flag4, 64, this.ton_only);
+        int flag5 = TLObject.setFlag(flag4, 1, this.reply_to != null);
         this.flags = flag5;
-        ArrayList<hpc> arrayList = this.attributes;
-        boolean z = false;
-        int flag6 = TLObject.setFlag(flag5, 8, (arrayList == null || arrayList.isEmpty()) ? false : true);
+        int flag6 = TLObject.setFlag(flag5, 131072, this.quick_reply_shortcut != null);
         this.flags = flag6;
-        String str = this.query;
-        if (str != null && !str.isEmpty()) {
-            z = true;
-        }
-        int flag7 = TLObject.setFlag(flag6, 128, z);
-        this.flags = flag7;
-        outputSerializedData.writeInt32(flag7);
+        outputSerializedData.writeInt32(flag6);
+        this.peer.serializeToStream(outputSerializedData);
         if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeInt64(this.attributes_hash);
+            this.reply_to.serializeToStream(outputSerializedData);
         }
-        Vector.serializeLong(outputSerializedData, this.gift_ids);
-        if (TLObject.hasFlag(this.flags, 8)) {
-            Vector.serialize(outputSerializedData, this.attributes);
+        outputSerializedData.writeInt64(this.random_id);
+        outputSerializedData.writeInt64(this.query_id);
+        outputSerializedData.writeString(this.id);
+        if (TLObject.hasFlag(this.flags, 1024)) {
+            outputSerializedData.writeInt32(this.schedule_date);
         }
-        if (TLObject.hasFlag(this.flags, 128)) {
-            outputSerializedData.writeString(this.query);
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_13)) {
+            this.send_as.serializeToStream(outputSerializedData);
         }
-        outputSerializedData.writeString(this.offset);
-        outputSerializedData.writeInt32(this.limit);
+        if (TLObject.hasFlag(this.flags, 131072)) {
+            this.quick_reply_shortcut.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, TLObject.FLAG_21)) {
+            outputSerializedData.writeInt64(this.allow_paid_stars);
+        }
     }
 }

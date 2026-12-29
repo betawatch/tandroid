@@ -1,45 +1,22 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class v83 extends a2 {
-    public final /* synthetic */ byte f;
+public final class v83 extends g2 {
+    public static final /* synthetic */ be3 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ v83(String str, byte b) {
-        super(str);
-        this.f = b;
+    static {
+        nc4 nc4Var = new nc4(v83.class, "DataEntryUrlBox.java");
+        e = nc4Var.e(nc4Var.d("toString", "com.coremedia.iso.boxes.DataEntryUrlBox", "", "", "java.lang.String"));
     }
 
-    @Override // a2, g01
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(e());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                mph.f(0, allocate);
-                mph.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                d(writableByteChannel);
-                break;
-            default:
-                super.getBox(writableByteChannel);
-                break;
-        }
+    @Override // y1
+    public final long getContentSize() {
+        return 4L;
     }
 
-    @Override // a2, g01
-    public final long getSize() {
-        switch (this.f) {
-            case 1:
-                long b = b();
-                return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
-            default:
-                return super.getSize();
-        }
+    public final String toString() {
+        oq1.q(nc4.b(e, this, this));
+        return "DataEntryUrlBox[]";
     }
 }

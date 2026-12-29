@@ -1,28 +1,26 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q25 implements View.OnClickListener {
+public final /* synthetic */ class q25 implements gw3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ s25 b;
+    public final /* synthetic */ t25 b;
 
-    public /* synthetic */ q25(s25 s25Var, byte b) {
+    public /* synthetic */ q25(t25 t25Var, byte b) {
         this.a = b;
-        this.b = s25Var;
+        this.b = t25Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // gw3
+    public final void a(sza szaVar, float f, float f2) {
         byte b = this.a;
-        s25 s25Var = this.b;
+        t25 t25Var = this.b;
         switch (b) {
             case 0:
-                s25Var.c(null);
+                t25Var.b(f / 1000.0f);
                 break;
             default:
-                s25Var.d();
+                t25Var.b(Math.max(0.0f, f / 1000.0f));
                 break;
         }
     }

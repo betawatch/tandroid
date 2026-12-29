@@ -1,65 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class rei extends c4 {
-    public static final Parcelable.Creator<rei> CREATOR = new d2i(26);
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final int d;
-    public final boolean e;
-    public final String f;
-    public final x1i[] h;
-    public final String n;
-    public final ihi r;
+public final class rei extends pki {
+    private static final rei zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
-    public rei(String str, String str2, boolean z, int i, boolean z2, String str3, x1i[] x1iVarArr, String str4, ihi ihiVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = i;
-        this.e = z2;
-        this.f = str3;
-        this.h = x1iVarArr;
-        this.n = str4;
-        this.r = ihiVar;
+    static {
+        rei reiVar = new rei();
+        zzb = reiVar;
+        pki.e(rei.class, reiVar);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // pki
+    public final Object h(int i, pki pkiVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (!(obj instanceof rei)) {
-            return false;
+        if (i2 == 2) {
+            return new mmi(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        rei reiVar = (rei) obj;
-        return this.c == reiVar.c && this.d == reiVar.d && this.e == reiVar.e && tth.a(this.a, reiVar.a) && tth.a(this.b, reiVar.b) && tth.a(this.f, reiVar.f) && tth.a(this.n, reiVar.n) && tth.a(this.r, reiVar.r) && Arrays.equals(this.h, reiVar.h);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, Boolean.valueOf(this.c), Integer.valueOf(this.d), Boolean.valueOf(this.e), this.f, Integer.valueOf(Arrays.hashCode(this.h)), this.n, this.r});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 1, this.a);
-        wwh.l(parcel, 2, this.b);
-        wwh.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        wwh.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        wwh.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        wwh.l(parcel, 6, this.f);
-        wwh.o(parcel, 7, this.h, i);
-        wwh.l(parcel, 11, this.n);
-        wwh.k(parcel, 12, this.r, i);
-        wwh.s(parcel, r);
+        if (i2 == 3) {
+            return new rei();
+        }
+        if (i2 == 4) {
+            return new pei(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

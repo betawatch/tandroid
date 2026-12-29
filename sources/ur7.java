@@ -1,25 +1,13 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.view.View;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ur7 extends View.BaseSavedState {
-    public static final Parcelable.Creator<ur7> CREATOR = new r37((byte) 4);
-    public int a;
+public interface ur7 extends AutoCloseable {
+    void g(mn7 mn7Var);
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" scrollPosition=");
-        return emb.k(sb, this.a, "}");
-    }
+    void h(int i, ByteBuffer byteBuffer, q21 q21Var);
 
-    @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        super.writeToParcel(parcel, i);
-        parcel.writeInt(this.a);
-    }
+    int k(et4 et4Var);
 }

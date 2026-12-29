@@ -1,38 +1,51 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class zv4 extends AnimatorListenerAdapter {
+public final class zv4 extends CharacterStyle {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ aw4 b;
 
-    public /* synthetic */ zv4(aw4 aw4Var, byte b) {
-        this.a = b;
-        this.b = aw4Var;
+    public zv4(za7 za7Var) {
+        this.a = (byte) 1;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        aw4 aw4Var = this.b;
-        switch (b) {
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
             case 0:
-                int[] iArr = aw4Var.Q;
-                aw4Var.P = iArr;
-                aw4Var.R = 0.0f;
-                aw4Var.c(iArr, 0);
-                if (aw4Var.isAttachedToWindow()) {
-                    nm.i3(aw4Var.U, 2000L);
-                    break;
-                }
+                textPaint.baselineShift = Math.round(textPaint.getTextSize() * 0.0375f) + textPaint.baselineShift;
+                break;
+            case 1:
+                textPaint.setTypeface(nm.o());
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(yle.v0(null, yle.h6, false));
+                textPaint.setAlpha(alpha);
+                break;
+            case 2:
+                textPaint.setTextSize(textPaint.getTextSize() * 0.8f);
+                textPaint.setColor(yle.N2.getColor());
+                break;
+            case 3:
+                textPaint.setColor(yle.i2.linkColor);
+                break;
+            case 4:
+                textPaint.setColor(yle.i2.linkColor);
+                break;
+            case 5:
                 break;
             default:
-                aw4Var.c0 = 1.0f;
-                aw4Var.invalidate();
+                textPaint.setAlpha(128);
                 break;
         }
+    }
+
+    public /* synthetic */ zv4(byte b) {
+        this.a = b;
+    }
+
+    private final void a(TextPaint textPaint) {
     }
 }

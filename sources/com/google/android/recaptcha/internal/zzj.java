@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-final class zzj extends dob implements kx4 {
+final class zzj extends lqb implements lx4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzgr zzc;
@@ -11,8 +11,8 @@ final class zzj extends dob implements kx4 {
     final /* synthetic */ long zzf;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzj(zzgr zzgrVar, zzg zzgVar, String str, long j, uy2 uy2Var) {
-        super(2, uy2Var);
+    public zzj(zzgr zzgrVar, zzg zzgVar, String str, long j, wy2 wy2Var) {
+        super(2, wy2Var);
         this.zzc = zzgrVar;
         this.zzd = zzgVar;
         this.zze = str;
@@ -20,13 +20,13 @@ final class zzj extends dob implements kx4 {
     }
 
     @Override // oh0
-    public final uy2 create(Object obj, uy2 uy2Var) {
-        return new zzj(this.zzc, this.zzd, this.zze, this.zzf, uy2Var);
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new zzj(this.zzc, this.zzd, this.zze, this.zzf, wy2Var);
     }
 
-    @Override // kx4
+    @Override // lx4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzj) create((pz2) obj, (uy2) obj2)).invokeSuspend(j4f.a);
+        return ((zzj) create((rz2) obj, (wy2) obj2)).invokeSuspend(a8f.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x002f, code lost:
@@ -40,9 +40,9 @@ final class zzj extends dob implements kx4 {
     public final Object invokeSuspend(Object obj) {
         zzgr zzgrVar;
         int i = this.zzb;
-        qz2 qz2Var = qz2.a;
+        sz2 sz2Var = sz2.a;
         if (i == 0) {
-            gwh.b(obj);
+            wzh.b(obj);
             zzgrVar = this.zzc;
             zzg zzgVar = this.zzd;
             String str = this.zze;
@@ -52,15 +52,15 @@ final class zzj extends dob implements kx4 {
             obj = new zzhg(new zzb(zzgVar, str, j, null));
         } else {
             if (i != 1) {
-                gwh.b(obj);
+                wzh.b(obj);
                 return obj;
             }
             zzgrVar = (zzgr) this.zza;
-            gwh.b(obj);
+            wzh.b(obj);
         }
         this.zza = null;
         this.zzb = 2;
         Object zza = ((zzhg) obj).zza(zzgrVar.zza(), this);
-        return zza != qz2Var ? zza : qz2Var;
+        return zza != sz2Var ? zza : sz2Var;
     }
 }

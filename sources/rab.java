@@ -1,43 +1,100 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Bundle;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class rab extends u81 {
-    @Override // u81
-    public final void e(int i, Object obj, w7f w7fVar) {
-        xl7.b0(i).a.b(new wz8(i, obj, w7fVar, (byte) 21));
+public final /* synthetic */ class rab implements sg9, lc4 {
+    public final /* synthetic */ sbb a;
+
+    public /* synthetic */ rab(sbb sbbVar) {
+        this.a = sbbVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // u81
-    public final void f(int i, Object obj, long j, t81 t81Var) {
-        cyd cydVar;
-        Integer num = (Integer) obj;
-        byte b = 2;
-        if (num.intValue() == 1) {
-            gyd gydVar = new gyd();
-            gydVar.hash = (int) j;
-            cydVar = gydVar;
-        } else if (num.intValue() == 2) {
-            fyd fydVar = new fyd();
-            fydVar.hash = (int) j;
-            cydVar = fydVar;
-        } else if (num.intValue() == 3) {
-            hyd hydVar = new hyd();
-            hydVar.hash = (int) j;
-            cydVar = hydVar;
+    @Override // lc4
+    public final void G(int i, float f, float f2, mc4 mc4Var) {
+        this.a.B0();
+    }
+
+    @Override // sg9
+    public final boolean f(int i, View view) {
+        final sbb sbbVar = this.a;
+        ze[] zeVarArr = sbbVar.k0;
+        yab yabVar = sbbVar.a0;
+        int i2 = yabVar.M;
+        final byte b = 0;
+        final byte b2 = 1;
+        if (i < i2 || i > yabVar.N) {
+            int i3 = yabVar.Y;
+            if (i >= i3 && i <= yabVar.Z) {
+                ((mbb) sbbVar.U.get(i - i3)).c(sbbVar.a, sbbVar, zeVarArr, true);
+                return true;
+            }
+            int i4 = yabVar.V;
+            if (i >= i4 && i <= yabVar.W) {
+                ((mbb) sbbVar.S.get(i - i4)).c(sbbVar.a, sbbVar, zeVarArr, true);
+                return true;
+            }
+            int i5 = yabVar.b0;
+            if (i >= i5 && i <= yabVar.c0) {
+                ((mbb) sbbVar.T.get(i - i5)).c(sbbVar.a, sbbVar, zeVarArr, true);
+                return true;
+            }
         } else {
-            cyd cydVar2 = new cyd();
-            cydVar2.hash = (int) j;
-            cydVar = cydVar2;
+            final dc7 dc7Var = ((qbb) sbbVar.C0.get(i - i2)).b;
+            if (!dc7Var.K4()) {
+                h16 K = h16.K(sbbVar, view);
+                K.b(R.drawable.msg_stats, fj6.M0(2131742960, null), new Runnable() { // from class: qab
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b;
+                        dc7 dc7Var2 = dc7Var;
+                        sbb sbbVar2 = sbbVar;
+                        switch (b3) {
+                            case 0:
+                                sbbVar2.presentFragment(new je7(dc7Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", sbbVar2.b);
+                                bundle.putInt("message_id", dc7Var2.j1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                sbbVar2.presentFragment(new yv1(bundle), false);
+                                break;
+                        }
+                    }
+                }, false);
+                K.b(R.drawable.msg_msgbubble3, fj6.M0(2131742961, null), new Runnable() { // from class: qab
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        dc7 dc7Var2 = dc7Var;
+                        sbb sbbVar2 = sbbVar;
+                        switch (b3) {
+                            case 0:
+                                sbbVar2.presentFragment(new je7(dc7Var2));
+                                break;
+                            default:
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", sbbVar2.b);
+                                bundle.putInt("message_id", dc7Var2.j1());
+                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+                                sbbVar2.presentFragment(new yv1(bundle), false);
+                                break;
+                        }
+                    }
+                }, false);
+                K.Z(sbbVar.W.c1(view, false));
+                K.c0();
+                return true;
+            }
         }
-        ConnectionsManager.getInstance(i).sendRequest(cydVar, new di7(t81Var, b));
+        return false;
     }
 
-    @Override // u81
-    public final void g(int i, Object obj, Object obj2) {
-        xl7.b0(i).a.b(new wz8(i, obj2, obj, (byte) 22));
+    @Override // lc4
+    public final void V(float f, int i) {
     }
 }

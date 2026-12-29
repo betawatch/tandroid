@@ -1,34 +1,45 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class ia2 extends j73 {
-    public final /* synthetic */ la2 m2;
+public final class ia2 extends ib {
+    public final /* synthetic */ p8a x;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ia2(la2 la2Var, Context context, wie wieVar, int i) {
-        super(i, wieVar, context);
-        this.m2 = la2Var;
+    public ia2(p8a p8aVar, p8a p8aVar2) {
+        super(p8aVar2);
+        this.x = p8aVar;
     }
 
-    @Override // nx3
-    public final void H(int i, int i2) {
-        if (i2 > i) {
-            this.m2.I.C0(0, nm.M(30.0f), null);
-        }
-    }
-
-    @Override // nx3, android.widget.EditText, android.widget.TextView
-    public final boolean onTextContextMenuItem(int i) {
-        if (i == R.id.menu_delete || i == 16908320) {
-            return this.m2.o0();
-        }
-        if (i == 16908322 || i == 16908321) {
+    @Override // ib
+    public final boolean b() {
+        boolean z;
+        boolean z2;
+        ma2 ma2Var = (ma2) this.x.c;
+        lr5 parentLayout = ma2Var.getParentLayout();
+        z = ((e) ma2Var).inPreviewMode;
+        if (z || nm.S1()) {
             return false;
         }
-        return super.onTextContextMenuItem(i);
+        z2 = ((e) ma2Var).inBubbleMode;
+        return (z2 || nm.E || parentLayout == null) ? false : true;
+    }
+
+    @Override // ib
+    public final void e(float f, float f2, boolean z) {
+        ma2 ma2Var = (ma2) this.x.c;
+        if (ma2Var.getParentLayout() != null) {
+            boolean z2 = ((ActionBarLayout) ma2Var.getParentLayout()).n;
+        }
+    }
+
+    @Override // ib
+    public final void g(boolean z) {
+        ma2 ma2Var = (ma2) this.x.c;
+        ma2Var.w.setVisibility(0);
+        ma2Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new s9f(this, z, (byte) 10)).start();
     }
 }

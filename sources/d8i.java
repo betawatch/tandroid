@@ -1,398 +1,438 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.location.Location;
+import android.os.Parcel;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.ShortBuffer;
+import java.nio.channels.FileLock;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.TreeMap;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class d8i {
-    public static int a(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+public final class d8i implements qs2, pj9, g1f, k55, yy2, k50, e79, lif, vg4, z33 {
+    public static d8i J;
+    public static d8i b;
+    public final /* synthetic */ byte a;
+    public static final d8i c = new d8i(1);
+    public static final d8i d = new d8i(2);
+    public static final d8i e = new d8i(3);
+    public static final /* synthetic */ d8i f = new d8i(4);
+    public static final d8i h = new d8i(5);
+    public static final d8i n = new d8i(6);
+    public static final d8i r = new d8i(7);
+    public static final d8i s = new d8i(8);
+    public static final d8i w = new d8i(9);
+    public static final d8i x = new d8i(10);
+    public static final d8i y = new d8i(11);
+    public static final d8i H = new d8i(12);
+    public static final /* synthetic */ d8i I = new d8i(13);
+
+    public d8i() {
+        this.a = (byte) 25;
+        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
     }
 
-    public static int b(int i, byte[] bArr, int i2, int i3, mrh mrhVar, bdg bdgVar) {
-        xph xphVar = (xph) mrhVar;
-        int h = h(bArr, i2, bdgVar);
-        xphVar.g(bdgVar.a);
-        while (h < i3) {
-            int h2 = h(bArr, h, bdgVar);
-            if (i != bdgVar.a) {
+    public static gh6 e(fh6 fh6Var, ne neVar) {
+        IOException iOException = (IOException) neVar.c;
+        if (!(iOException instanceof cp5)) {
+            return null;
+        }
+        int i = ((cp5) iOException).c;
+        if (i != 403 && i != 404 && i != 410 && i != 416 && i != 500 && i != 503) {
+            return null;
+        }
+        if (fh6Var.e) {
+            if (fh6Var.a(2)) {
+                return new gh6(2, 60000L);
+            }
+            if (fh6Var.a(1)) {
+                return new gh6(1, 300000L);
+            }
+            return null;
+        }
+        if (fh6Var.a(1)) {
+            return new gh6(1, 300000L);
+        }
+        if (fh6Var.a(2)) {
+            return new gh6(2, 60000L);
+        }
+        return null;
+    }
+
+    public static long g(ne neVar) {
+        for (Throwable th = (IOException) neVar.c; th != null; th = th.getCause()) {
+            if ((th instanceof u88) || (th instanceof FileNotFoundException) || (th instanceof zo5) || (th instanceof ph6)) {
+                return -9223372036854775807L;
+            }
+            if ((th instanceof l93) && ((l93) th).a == 2008) {
+                return -9223372036854775807L;
+            }
+        }
+        return Math.min((neVar.b - 1) * 1000, 5000);
+    }
+
+    public static short h(short s2, short s3) {
+        int i = s2 + 32768;
+        int i2 = s3 + 32768;
+        int i3 = (i < 32768 || i2 < 32768) ? (i * i2) / 32768 : (((i + i2) << 1) - ((i * i2) / 32768)) - 65535;
+        return (short) ((i3 != 65536 ? i3 : 65535) - 32768);
+    }
+
+    public static synchronized void k() {
+        synchronized (d8i.class) {
+            if (b == null) {
+                b = new d8i((byte) 0);
+            }
+        }
+    }
+
+    @Override // k50
+    public final int F1(int i, int i2, int i3) {
+        switch (this.a) {
+            case 19:
+                return i / 2;
+            default:
+                return i << 1;
+        }
+    }
+
+    @Override // k50
+    public final void I0(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2) {
+        int i3 = 0;
+        switch (this.a) {
+            case 19:
+                int min = Math.min(shortBuffer.remaining() / 2, shortBuffer2.remaining());
+                while (i3 < min) {
+                    shortBuffer2.put(h(shortBuffer.get(), shortBuffer.get()));
+                    i3++;
+                }
                 break;
-            }
-            h = h(bArr, h2, bdgVar);
-            xphVar.g(bdgVar.a);
-        }
-        return h;
-    }
-
-    public static int c(int i, byte[] bArr, int i2, int i3, r1i r1iVar, bdg bdgVar) {
-        if ((i >>> 3) == 0) {
-            throw new hrh("Protocol message contained an invalid tag (zero).");
-        }
-        int i4 = i & 7;
-        if (i4 == 0) {
-            int i5 = i(bArr, i2, bdgVar);
-            r1iVar.a(i, Long.valueOf(bdgVar.b));
-            return i5;
-        }
-        if (i4 == 1) {
-            r1iVar.a(i, Long.valueOf(j(i2, bArr)));
-            return i2 + 8;
-        }
-        if (i4 == 2) {
-            int h = h(bArr, i2, bdgVar);
-            int i6 = bdgVar.a;
-            if (i6 < 0) {
-                throw hrh.b();
-            }
-            if (i6 > bArr.length - h) {
-                throw hrh.a();
-            }
-            if (i6 == 0) {
-                r1iVar.a(i, tkh.c);
-            } else {
-                r1iVar.a(i, tkh.h(h, i6, bArr));
-            }
-            return h + i6;
-        }
-        if (i4 != 3) {
-            if (i4 != 5) {
-                throw new hrh("Protocol message contained an invalid tag (zero).");
-            }
-            r1iVar.a(i, Integer.valueOf(a(i2, bArr)));
-            return i2 + 4;
-        }
-        r1i b = r1i.b();
-        int i7 = (i & (-8)) | 4;
-        int i8 = 0;
-        while (true) {
-            if (i2 >= i3) {
+            default:
+                int min2 = Math.min(shortBuffer.remaining(), shortBuffer2.remaining() / 2);
+                while (i3 < min2) {
+                    short s2 = shortBuffer.get();
+                    shortBuffer2.put(s2);
+                    shortBuffer2.put(s2);
+                    i3++;
+                }
                 break;
+        }
+    }
+
+    @Override // lif
+    public final hif M0(Class cls, a43 a43Var) {
+        a43Var.getClass();
+        return new fv4(true);
+    }
+
+    @Override // pj9
+    public final void accept(Object obj, Object obj2) {
+        qtg qtgVar = (qtg) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        p66 p66Var = new p66(Long.MAX_VALUE, 0, false, null, null);
+        ssh sshVar = qtgVar.B;
+        tc4 tc4Var = null;
+        tc4[] tc4VarArr = sshVar == null ? null : sshVar.b;
+        if (tc4VarArr != null) {
+            int length = tc4VarArr.length;
+            int i = 0;
+            while (true) {
+                if (i >= length) {
+                    break;
+                }
+                tc4 tc4Var2 = tc4VarArr[i];
+                if ("get_last_location_with_request".equals(tc4Var2.a)) {
+                    tc4Var = tc4Var2;
+                    break;
+                }
+                i++;
             }
-            int h2 = h(bArr, i2, bdgVar);
-            int i9 = bdgVar.a;
-            if (i9 == i7) {
-                i8 = i9;
-                i2 = h2;
-                break;
+            if (tc4Var != null && tc4Var.b() >= 1) {
+                u8i u8iVar = (u8i) qtgVar.k();
+                hqg hqgVar = new hqg(taskCompletionSource, (byte) 0);
+                Parcel R = u8iVar.R();
+                int i2 = rmg.a;
+                R.writeInt(1);
+                p66Var.writeToParcel(R, 0);
+                rmg.c(R, hqgVar);
+                u8iVar.V(R, 82);
+                return;
             }
-            i2 = c(i9, bArr, h2, i3, b, bdgVar);
-            i8 = i9;
         }
-        if (i2 > i3 || i8 != i7) {
-            throw new hrh("Failed to parse the message.");
-        }
-        r1iVar.a(i, b);
-        return i2;
-    }
-
-    public static int d(int i, byte[] bArr, int i2, bdg bdgVar) {
-        int i3 = i & yv7.K1;
-        int i4 = i2 + 1;
-        byte b = bArr[i2];
-        if (b >= 0) {
-            bdgVar.a = i3 | (b << 7);
-            return i4;
-        }
-        int i5 = i3 | ((b & Byte.MAX_VALUE) << 7);
-        int i6 = i2 + 2;
-        byte b2 = bArr[i4];
-        if (b2 >= 0) {
-            bdgVar.a = i5 | (b2 << 14);
-            return i6;
-        }
-        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
-        int i8 = i2 + 3;
-        byte b3 = bArr[i6];
-        if (b3 >= 0) {
-            bdgVar.a = i7 | (b3 << 21);
-            return i8;
-        }
-        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
-        int i10 = i2 + 4;
-        byte b4 = bArr[i8];
-        if (b4 >= 0) {
-            bdgVar.a = i9 | (b4 << 28);
-            return i10;
-        }
-        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
-        while (true) {
-            int i12 = i10 + 1;
-            if (bArr[i10] >= 0) {
-                bdgVar.a = i11;
-                return i12;
+        u8i u8iVar2 = (u8i) qtgVar.k();
+        Parcel R2 = u8iVar2.R();
+        Parcel obtain = Parcel.obtain();
+        try {
+            try {
+                u8iVar2.b.transact(7, R2, obtain, 0);
+                obtain.readException();
+                R2.recycle();
+                Location location = (Location) rmg.a(obtain, Location.CREATOR);
+                obtain.recycle();
+                taskCompletionSource.setResult(location);
+            } catch (RuntimeException e2) {
+                obtain.recycle();
+                throw e2;
             }
-            i10 = i12;
+        } catch (Throwable th) {
+            R2.recycle();
+            throw th;
         }
     }
 
-    public static int e(zyh zyhVar, int i, byte[] bArr, int i2, int i3, mrh mrhVar, bdg bdgVar) {
-        int g = g(zyhVar, bArr, i2, i3, bdgVar);
-        mrhVar.add(bdgVar.c);
-        while (g < i3) {
-            int h = h(bArr, g, bdgVar);
-            if (i != bdgVar.a) {
-                break;
+    @Override // g1f
+    public final Object apply(Object obj) {
+        return (byte[]) obj;
+    }
+
+    @Override // vg4
+    public final String b() {
+        return null;
+    }
+
+    public final h1i c(et4 et4Var) {
+        byte b2;
+        byte b3;
+        String str = et4Var.t;
+        if (str != null) {
+            b2 = 1;
+            b3 = 0;
+            switch (str) {
+                case "application/vnd.dvb.ait":
+                    return new ct(b3);
+                case "application/x-icy":
+                    return new gs5();
+                case "application/id3":
+                    return new ls5(null);
+                case "application/x-emsg":
+                    return new ct(b2);
+                case "application/x-scte35":
+                    return new zya();
             }
-            g = g(zyhVar, bArr, h, i3, bdgVar);
-            mrhVar.add(bdgVar.c);
         }
-        return g;
+        ej6.j(h50.i("Attempted to create decoder for unsupported MIME type: ", str));
+        return null;
     }
 
-    public static int f(zyh zyhVar, byte[] bArr, int i, int i2, int i3, bdg bdgVar) {
-        swh swhVar = (swh) zyhVar;
-        Object zza = swhVar.zza();
-        int j = swhVar.j(zza, bArr, i, i2, i3, bdgVar);
-        swhVar.b(zza);
-        bdgVar.c = zza;
-        return j;
-    }
-
-    public static int g(zyh zyhVar, byte[] bArr, int i, int i2, bdg bdgVar) {
-        int i3 = i + 1;
-        int i4 = bArr[i];
-        if (i4 < 0) {
-            i3 = d(i4, bArr, i3, bdgVar);
-            i4 = bdgVar.a;
-        }
-        int i5 = i3;
-        if (i4 < 0 || i4 > i2 - i5) {
-            throw hrh.a();
-        }
-        Object zza = zyhVar.zza();
-        int i6 = i5 + i4;
-        zyhVar.c(zza, bArr, i5, i6, bdgVar);
-        zyhVar.b(zza);
-        bdgVar.c = zza;
-        return i6;
-    }
-
-    public static int h(byte[] bArr, int i, bdg bdgVar) {
-        int i2 = i + 1;
-        byte b = bArr[i];
-        if (b < 0) {
-            return d(b, bArr, i2, bdgVar);
-        }
-        bdgVar.a = b;
-        return i2;
-    }
-
-    public static int i(byte[] bArr, int i, bdg bdgVar) {
-        int i2 = i + 1;
-        long j = bArr[i];
-        if (j >= 0) {
-            bdgVar.b = j;
-            return i2;
-        }
-        int i3 = i + 2;
-        byte b = bArr[i2];
-        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
-        int i4 = 7;
-        while (b < 0) {
-            int i5 = i3 + 1;
-            i4 += 7;
-            j2 |= (r10 & Byte.MAX_VALUE) << i4;
-            b = bArr[i3];
-            i3 = i5;
-        }
-        bdgVar.b = j2;
-        return i3;
-    }
-
-    public static long j(int i, byte[] bArr) {
-        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
-    }
-
-    public static int k(byte[] bArr, int i, bdg bdgVar) {
-        int h = h(bArr, i, bdgVar);
-        int i2 = bdgVar.a;
-        if (i2 < 0) {
-            throw hrh.b();
-        }
-        if (i2 == 0) {
-            bdgVar.c = "";
-            return h;
-        }
-        bdgVar.c = new String(bArr, h, i2, hqh.a);
-        return h + i2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x0115  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0078  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0041 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x001f  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:26:0x0072 -> B:10:0x0075). Please report as a decompilation issue!!! */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static int l(byte[] bArr, int i, bdg bdgVar) {
-        String str;
-        int h = h(bArr, i, bdgVar);
-        int i2 = bdgVar.a;
-        if (i2 < 0) {
-            throw hrh.b();
-        }
-        if (i2 == 0) {
-            bdgVar.c = "";
-            return h;
-        }
-        byte b = -16;
-        byte b2 = -32;
-        switch (s2i.a.a) {
-            case 0:
-                if ((h | i2 | ((bArr.length - h) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(h), Integer.valueOf(i2)));
-                }
-                int i3 = h + i2;
-                char[] cArr = new char[i2];
-                int i4 = h;
-                int i5 = 0;
-                while (i4 < i3) {
-                    byte b3 = bArr[i4];
-                    if (b3 < 0) {
-                        while (i4 < i3) {
-                            int i6 = i4 + 1;
-                            byte b4 = bArr[i4];
-                            if (b4 >= 0) {
-                                int i7 = i5 + 1;
-                                cArr[i5] = (char) b4;
-                                while (i6 < i3) {
-                                    byte b5 = bArr[i6];
-                                    if (b5 >= 0) {
-                                        i6++;
-                                        cArr[i7] = (char) b5;
-                                        i7++;
-                                    } else {
-                                        i5 = i7;
-                                        i4 = i6;
-                                    }
-                                }
-                                i5 = i7;
-                                i4 = i6;
-                            } else if (b4 < -32) {
-                                if (i6 >= i3) {
-                                    throw hrh.c();
-                                }
-                                i4 += 2;
-                                x8i.c(b4, bArr[i6], cArr, i5);
-                                i5++;
-                            } else if (b4 < -16) {
-                                if (i6 >= i3 - 1) {
-                                    throw hrh.c();
-                                }
-                                int i8 = i4 + 2;
-                                i4 += 3;
-                                x8i.b(b4, bArr[i6], bArr[i8], cArr, i5);
-                                i5++;
-                            } else {
-                                if (i6 >= i3 - 2) {
-                                    throw hrh.c();
-                                }
-                                byte b6 = bArr[i6];
-                                int i9 = i4 + 3;
-                                byte b7 = bArr[i4 + 2];
-                                i4 += 4;
-                                int i10 = i5;
-                                x8i.a(b4, b6, b7, bArr[i9], cArr, i10);
-                                i5 = i10 + 2;
-                            }
-                        }
-                        str = new String(cArr, 0, i5);
-                        break;
-                    } else {
-                        i4++;
-                        cArr[i5] = (char) b3;
-                        i5++;
+    public final Object d(FileOutputStream fileOutputStream, wy2 wy2Var) {
+        nq7 nq7Var;
+        int i;
+        FileOutputStream fileOutputStream2;
+        long j;
+        nq7 nq7Var2;
+        if (wy2Var instanceof nq7) {
+            nq7Var = (nq7) wy2Var;
+            int i2 = nq7Var.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                nq7Var.e = i2 - TLObject.FLAG_31;
+                Object obj = nq7Var.c;
+                i = nq7Var.e;
+                if (i == 0) {
+                    if (i != 1) {
+                        rfe.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
                     }
-                }
-                while (i4 < i3) {
-                }
-                str = new String(cArr, 0, i5);
-            default:
-                if ((h | i2 | ((bArr.length - h) - i2)) < 0) {
-                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(h), Integer.valueOf(i2)));
-                }
-                int i11 = h + i2;
-                char[] cArr2 = new char[i2];
-                int i12 = h;
-                int i13 = 0;
-                while (i12 < i11) {
-                    byte a = k2i.a(i12, bArr);
-                    if (a < 0) {
-                        while (i12 < i11) {
-                            int i14 = i12 + 1;
-                            byte a2 = k2i.a(i12, bArr);
-                            if (a2 >= 0) {
-                                int i15 = i13 + 1;
-                                cArr2[i13] = (char) a2;
-                                while (i14 < i11) {
-                                    byte a3 = k2i.a(i14, bArr);
-                                    if (a3 >= 0) {
-                                        i14++;
-                                        cArr2[i15] = (char) a3;
-                                        i15++;
-                                    } else {
-                                        i13 = i15;
-                                        i12 = i14;
-                                    }
-                                }
-                                i13 = i15;
-                                i12 = i14;
-                            } else if (a2 < b2) {
-                                if (i14 >= i11) {
-                                    throw hrh.c();
-                                }
-                                i12 += 2;
-                                x8i.c(a2, k2i.a(i14, bArr), cArr2, i13);
-                                i13++;
-                            } else if (a2 < b) {
-                                if (i14 >= i11 - 1) {
-                                    throw hrh.c();
-                                }
-                                int i16 = i12 + 2;
-                                i12 += 3;
-                                x8i.b(a2, k2i.a(i14, bArr), k2i.a(i16, bArr), cArr2, i13);
-                                i13++;
-                            } else {
-                                if (i14 >= i11 - 2) {
-                                    throw hrh.c();
-                                }
-                                byte a4 = k2i.a(i14, bArr);
-                                int i17 = i12 + 3;
-                                byte a5 = k2i.a(i12 + 2, bArr);
-                                i12 += 4;
-                                int i18 = i13;
-                                x8i.a(a2, a4, a5, k2i.a(i17, bArr), cArr2, i18);
-                                i13 = i18 + 2;
-                            }
-                            b = -16;
-                            b2 = -32;
-                        }
-                        str = new String(cArr2, 0, i13);
-                        break;
-                    } else {
-                        i12++;
-                        cArr2[i13] = (char) a;
-                        i13++;
+                    j = nq7Var.b;
+                    FileOutputStream fileOutputStream3 = nq7Var.a;
+                    wzh.b(obj);
+                    fileOutputStream2 = fileOutputStream3;
+                    nq7Var2 = nq7Var;
+                    j <<= 1;
+                    if (j <= 60000) {
+                        FileLock lock = fileOutputStream2.getChannel().lock(0L, Long.MAX_VALUE, false);
+                        lock.getClass();
+                        return lock;
                     }
+                    try {
+                    } catch (IOException e2) {
+                        String message = e2.getMessage();
+                        if (message == null || inb.f(0, 2, message, "Resource deadlock would occur") < 0) {
+                            throw e2;
+                        }
+                        nq7Var2.a = fileOutputStream2;
+                        nq7Var2.b = j;
+                        nq7Var2.e = 1;
+                        Object a = qkh.a(j, nq7Var2);
+                        sz2 sz2Var = sz2.a;
+                        if (a == sz2Var) {
+                            return sz2Var;
+                        }
+                    }
+                    FileLock lock2 = fileOutputStream2.getChannel().lock(0L, Long.MAX_VALUE, false);
+                    lock2.getClass();
+                    return lock2;
                 }
-                while (i12 < i11) {
+                wzh.b(obj);
+                fileOutputStream2 = fileOutputStream;
+                j = 10;
+                nq7Var2 = nq7Var;
+                if (j <= 60000) {
                 }
-                str = new String(cArr2, 0, i13);
+            }
         }
-        bdgVar.c = str;
-        return h + i2;
+        nq7Var = new nq7(this, wy2Var);
+        Object obj2 = nq7Var.c;
+        i = nq7Var.e;
+        if (i == 0) {
+        }
     }
 
-    public static int m(byte[] bArr, int i, bdg bdgVar) {
-        int h = h(bArr, i, bdgVar);
-        int i2 = bdgVar.a;
-        if (i2 < 0) {
-            throw hrh.b();
+    public final int f(int i) {
+        return i == 7 ? 6 : 3;
+    }
+
+    @Override // e79
+    public final Object get() {
+        return new dl5(Executors.newSingleThreadExecutor(), (byte) 1);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0069  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0090  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0093  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x003f  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0023  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:29:0x0081 -> B:13:0x0063). Please report as a decompilation issue!!! */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:30:0x0084 -> B:13:0x0063). Please report as a decompilation issue!!! */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object i(List list, s93 s93Var, xy2 xy2Var) {
+        x83 x83Var;
+        int i;
+        List list2;
+        Iterator it;
+        mi9 mi9Var;
+        Throwable th;
+        if (xy2Var instanceof x83) {
+            x83Var = (x83) xy2Var;
+            int i2 = x83Var.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                x83Var.e = i2 - TLObject.FLAG_31;
+                Object obj = x83Var.c;
+                i = x83Var.e;
+                Object obj2 = sz2.a;
+                if (i != 0) {
+                    wzh.b(obj);
+                    ArrayList arrayList = new ArrayList();
+                    z83 z83Var = new z83(list, arrayList, null);
+                    x83Var.a = arrayList;
+                    x83Var.e = 1;
+                    if (s93Var.a(z83Var, x83Var) != obj2) {
+                        list2 = arrayList;
+                    }
+                    return obj2;
+                }
+                if (i != 1) {
+                    if (i != 2) {
+                        rfe.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    it = x83Var.b;
+                    mi9Var = (mi9) x83Var.a;
+                    try {
+                        wzh.b(obj);
+                    } catch (Throwable th2) {
+                        Object obj3 = mi9Var.a;
+                        if (obj3 == null) {
+                            mi9Var.a = th2;
+                        } else {
+                            unh.a((Throwable) obj3, th2);
+                        }
+                    }
+                    while (it.hasNext()) {
+                        xw4 xw4Var = (xw4) it.next();
+                        x83Var.a = mi9Var;
+                        x83Var.b = it;
+                        x83Var.e = 2;
+                        if (xw4Var.invoke(x83Var) == obj2) {
+                            return obj2;
+                        }
+                    }
+                    th = (Throwable) mi9Var.a;
+                    if (th == null) {
+                        return a8f.a;
+                    }
+                    throw th;
+                }
+                list2 = (List) x83Var.a;
+                wzh.b(obj);
+                mi9 mi9Var2 = new mi9();
+                it = list2.iterator();
+                mi9Var = mi9Var2;
+                while (it.hasNext()) {
+                }
+                th = (Throwable) mi9Var.a;
+                if (th == null) {
+                }
+            }
         }
-        if (i2 > bArr.length - h) {
-            throw hrh.a();
+        x83Var = new x83(this, xy2Var);
+        Object obj4 = x83Var.c;
+        i = x83Var.e;
+        Object obj22 = sz2.a;
+        if (i != 0) {
         }
-        if (i2 == 0) {
-            bdgVar.c = tkh.c;
-            return h;
+        mi9 mi9Var22 = new mi9();
+        it = list2.iterator();
+        mi9Var = mi9Var22;
+        while (it.hasNext()) {
         }
-        bdgVar.c = tkh.h(h, i2, bArr);
-        return h + i2;
+        th = (Throwable) mi9Var.a;
+        if (th == null) {
+        }
+    }
+
+    public final boolean j(et4 et4Var) {
+        String str = et4Var.t;
+        return "application/id3".equals(str) || "application/x-emsg".equals(str) || "application/x-scte35".equals(str) || "application/x-icy".equals(str) || "application/vnd.dvb.ait".equals(str);
+    }
+
+    @Override // qs2
+    public final Object q0(vn2 vn2Var) {
+        Object i = vn2Var.i(new sa9(mf0.class, Executor.class));
+        i.getClass();
+        return new w84((Executor) i);
+    }
+
+    @Override // lif
+    public final /* synthetic */ hif r1(fk2 fk2Var, a43 a43Var) {
+        return mob.a(this, fk2Var, a43Var);
+    }
+
+    public /* synthetic */ d8i(byte b2) {
+        this.a = b2;
+    }
+
+    @Override // k55
+    public final void C() {
+    }
+
+    @Override // k55
+    public final void F0() {
+    }
+
+    @Override // vg4
+    public final void a() {
+    }
+
+    @Override // k55
+    public final void I(n55 n55Var) {
     }
 }

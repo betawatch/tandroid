@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class qzh implements mz7 {
-    public static final qzh a = new qzh();
-
-    static {
-        fhg.l(fhg.h(mkg.class, fhg.j(fhg.h(mkg.class, new hig(1)), 2)));
-    }
-
-    @Override // r64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class qzh {
+    public static jy5 a(int i, int i2) {
+        if (i2 > Integer.MIN_VALUE) {
+            return new jy5(i, i2 - 1, 1);
         }
-        throw null;
+        jy5 jy5Var = jy5.d;
+        return jy5.d;
     }
 }

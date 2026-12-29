@@ -1,0 +1,32 @@
+// default package
+
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class v59 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b69 b;
+
+    public /* synthetic */ v59(b69 b69Var, byte b) {
+        this.a = b;
+        this.b = b69Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        b69 b69Var = this.b;
+        switch (b) {
+            case 0:
+                b69Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b69Var.e();
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b69Var.U = floatValue;
+                b69Var.r.setUseGyroscope(floatValue);
+                break;
+        }
+    }
+}

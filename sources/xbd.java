@@ -4,19 +4,25 @@ import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public abstract class xbd extends TLObject {
+    /* JADX WARN: Multi-variable type inference failed */
     public static xbd a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject tLObject;
-        if (i != -1103615738) {
-            tLObject = i != -958657434 ? null : new zbd();
+        zbd zbdVar;
+        if (i == 639736408) {
+            zbd zbdVar2 = new zbd();
+            zbdVar2.colors = new ArrayList<>();
+            zbdVar = zbdVar2;
+        } else if (i != 1987928555) {
+            zbdVar = null;
         } else {
             ybd ybdVar = new ybd();
-            ybdVar.sets = new ArrayList<>();
-            ybdVar.unread = new ArrayList<>();
-            tLObject = ybdVar;
+            ybdVar.palette_colors = new ArrayList<>();
+            ybdVar.bg_colors = new ArrayList<>();
+            ybdVar.story_colors = new ArrayList<>();
+            zbdVar = ybdVar;
         }
-        return (xbd) TLObject.TLdeserialize("messages.FeaturedStickers", tLObject, inputSerializedData, i, z);
+        return (xbd) TLObject.TLdeserialize("help.PeerColorSet", zbdVar, inputSerializedData, i, z);
     }
 }

@@ -6,14 +6,14 @@ import android.widget.LinearLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class k9 extends d01 implements e15 {
-    public final d3f R1;
+public final class k9 extends d01 implements f15 {
+    public final v6f R1;
     public final LongSparseArray S1;
     public ArrayList T1;
     public boolean U1;
-    public o4f V1;
+    public f8f V1;
     public int W1;
 
     public k9(Context context) {
@@ -21,10 +21,10 @@ public final class k9 extends d01 implements e15 {
         this.S1 = new LongSparseArray();
         this.T1 = new ArrayList();
         int i = 0;
-        int v0 = aje.v0(null, aje.U6, false);
+        int v0 = yle.v0(null, yle.U6, false);
         this.W1 = v0;
         p0(v0);
-        g15.c(this.a).f.add(this);
+        h15.c(this.a).f.add(this);
         this.E1 = false;
         this.D1 = nm.M(12.0f);
         D();
@@ -34,30 +34,30 @@ public final class k9 extends d01 implements e15 {
         linearLayout.setClipChildren(false);
         linearLayout.setClipToPadding(false);
         linearLayout.setClickable(true);
-        this.R1 = d3f.j(-1, linearLayout);
+        this.R1 = v6f.j(-1, linearLayout);
         this.m1.setPadding(this.v0, nm.M(9.0f), this.v0, nm.M(9.0f));
         this.m1.setOverScrollMode(2);
         this.V1.O(false);
-        ArrayList arrayList = g15.c(this.a).c;
+        ArrayList arrayList = h15.c(this.a).c;
         int size = arrayList.size();
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            c15 c15Var = (c15) obj;
-            j9 j9Var = new j9(context, c15Var);
-            j9Var.a.setOnClickListener(new b0(this, context, c15Var, b));
-            linearLayout.addView(j9Var, nqh.o(-1, -2));
-            this.S1.put(c15Var.b, j9Var);
+            d15 d15Var = (d15) obj;
+            j9 j9Var = new j9(context, d15Var);
+            j9Var.a.setOnClickListener(new b0(this, context, d15Var, b));
+            linearLayout.addView(j9Var, euh.o(-1, -2));
+            this.S1.put(d15Var.b, j9Var);
         }
         c(arrayList);
     }
 
     @Override // d01
-    public final jf9 C0(kf9 kf9Var) {
-        o4f o4fVar = new o4f(this.m1, getContext(), this.a, 0, true, new d(this, (byte) 4), this.K0);
-        this.V1 = o4fVar;
-        o4fVar.r = false;
-        return o4fVar;
+    public final bh9 C0(ch9 ch9Var) {
+        f8f f8fVar = new f8f(this.m1, getContext(), this.a, 0, true, new d(this, (byte) 4), this.K0);
+        this.V1 = f8fVar;
+        f8fVar.r = false;
+        return f8fVar;
     }
 
     @Override // d01
@@ -66,10 +66,10 @@ public final class k9 extends d01 implements e15 {
         if (arrayList == null) {
             return null;
         }
-        return ki6.a0(null, null, 2131750298, Integer.valueOf(arrayList.size()));
+        return fj6.a0(null, null, 2131750298, Integer.valueOf(arrayList.size()));
     }
 
-    @Override // e15
+    @Override // f15
     public final void c(ArrayList arrayList) {
         this.T1 = new ArrayList(arrayList);
         this.n1.setTitle(F0());
@@ -78,10 +78,10 @@ public final class k9 extends d01 implements e15 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            c15 c15Var = (c15) obj;
-            dqc dqcVar = c15Var.f;
-            int i2 = dqcVar != null ? dqcVar.next_round_at : 0;
-            j9 j9Var = (j9) this.S1.get(c15Var.b);
+            d15 d15Var = (d15) obj;
+            vsc vscVar = d15Var.f;
+            int i2 = vscVar != null ? vscVar.next_round_at : 0;
+            j9 j9Var = (j9) this.S1.get(d15Var.b);
             if (j9Var != null) {
                 j9Var.b(this.U1);
                 long max = Math.max(0, i2 - ConnectionsManager.getInstance(this.a).getCurrentTime());
@@ -93,7 +93,7 @@ public final class k9 extends d01 implements e15 {
 
     @Override // dz0, android.app.Dialog, android.content.DialogInterface, zh0
     public final void dismiss() {
-        g15.c(this.a).f.remove(this);
+        h15.c(this.a).f.remove(this);
         super.dismiss();
     }
 
@@ -106,13 +106,13 @@ public final class k9 extends d01 implements e15 {
     public final void m0() {
         try {
             super.m0();
-            int v0 = aje.v0(null, aje.U6, false);
+            int v0 = yle.v0(null, yle.U6, false);
             if (v0 != this.W1) {
                 this.W1 = v0;
                 p0(v0);
             }
         } catch (Exception e) {
-            tg4.g(e, true);
+            ug4.g(e, true);
         }
     }
 }

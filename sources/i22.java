@@ -1,41 +1,64 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i22 {
+public final class i22 extends c6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ j22 b;
+    public final /* synthetic */ w22 b;
 
-    public /* synthetic */ i22(j22 j22Var, byte b) {
+    public /* synthetic */ i22(w22 w22Var, byte b) {
         this.a = b;
-        this.b = j22Var;
+        this.b = w22Var;
     }
 
-    public final void a(Canvas canvas, RectF rectF) {
+    @Override // c6
+    public final void b(int i) {
+        k22 k22Var;
         byte b = this.a;
-        j22 j22Var = this.b;
+        w22 w22Var = this.b;
         switch (b) {
             case 0:
-                j22Var.g(canvas, rectF);
-                break;
-            case 1:
-                kf9 kf9Var = (kf9) j22Var.y;
-                int width = kf9Var.getWidth();
-                int height = kf9Var.getHeight();
-                if ((kf9Var.getParent() instanceof ViewGroup) && ((ViewGroup) kf9Var.getParent()).getClipChildren()) {
-                    canvas.clipRect(0, 0, width, height);
+                k22 k22Var2 = w22Var.K1;
+                if (i != -1) {
+                    k22Var2.J(i);
+                    break;
+                } else if (!k22Var2.s()) {
+                    w22Var.dismiss();
+                    break;
                 }
-                if (kf9Var.getClipToPadding()) {
-                    canvas.clipRect(kf9Var.getPaddingLeft(), kf9Var.getPaddingTop(), width - kf9Var.getPaddingRight(), height - kf9Var.getPaddingBottom());
-                }
-                kf9Var.e(canvas, rectF);
                 break;
             default:
-                j22Var.f(canvas, rectF);
+                gva gvaVar = w22Var.k2;
+                if (i != -100) {
+                    if (i != -101) {
+                        if (i != -102) {
+                            if (i != -103) {
+                                if (i != -1 && (k22Var = w22Var.m4) != null) {
+                                    k22Var.J(i);
+                                    break;
+                                } else {
+                                    w22Var.j2.getActionBarMenuOnItemClick().b(i);
+                                    break;
+                                }
+                            } else {
+                                gvaVar.U(w22Var.r2, w22Var.z2);
+                                break;
+                            }
+                        } else {
+                            r7 r7Var = w22Var.x2;
+                            if (r7Var != null) {
+                                r7Var.callOnClick();
+                                break;
+                            }
+                        }
+                    } else {
+                        w22Var.v2.callOnClick();
+                        break;
+                    }
+                } else {
+                    gvaVar.U(w22Var.o2, w22Var.t2);
+                    break;
+                }
                 break;
         }
     }

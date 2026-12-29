@@ -3,7 +3,7 @@
 import android.util.Log;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final class lj0 {
     public int a;
@@ -29,7 +29,7 @@ public final class lj0 {
         this.c = sb;
         this.b = str;
         int i = 2;
-        dvh.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
+        ryh.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
         while (i <= 7 && !Log.isLoggable(this.b, i)) {
             i++;
         }

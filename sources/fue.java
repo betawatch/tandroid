@@ -1,50 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class fue extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ uue c;
-
-    public /* synthetic */ fue(uue uueVar, boolean z, byte b) {
-        this.a = b;
-        this.c = uueVar;
-        this.b = z;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public enum fue extends wue {
+    public fue() {
+        super("BeforeDoctypePublicIdentifier", 55);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        byte b = this.a;
-        uue uueVar = this.c;
-        boolean z = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                uueVar.e1(z ? 1.0f : 0.0f);
-                if (!z) {
-                    Activity parentActivity = uueVar.getParentActivity();
-                    i = ((e) uueVar).classGuid;
-                    nm.l3(parentActivity, i);
-                    uueVar.v0.setVisibility(8);
-                    uueVar.c1(true);
-                    break;
-                } else {
-                    uueVar.u0.setVisibility(8);
-                    break;
-                }
-            default:
-                if (!z) {
-                    uueVar.s0.setVisibility(8);
-                    break;
-                }
-                break;
+    @Override // wue
+    public final void c(gse gseVar, yl1 yl1Var) {
+        char d = yl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        if (d == '\"') {
+            gseVar.c = wue.x0;
+            return;
+        }
+        if (d == '\'') {
+            gseVar.c = wue.y0;
+            return;
+        }
+        rse rseVar = wue.a;
+        if (d == '>') {
+            gseVar.m(this);
+            gseVar.j();
+            gseVar.c = rseVar;
+        } else if (d != 65535) {
+            gseVar.m(this);
+            gseVar.c = wue.G0;
+        } else {
+            gseVar.l(this);
+            gseVar.j();
+            gseVar.c = rseVar;
         }
     }
 }

@@ -2,37 +2,39 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
 public final class wod extends TLMethod {
+    public y5c after_id;
     private int flags;
-    public String phone_code_hash;
-    public String phone_number;
-    public String reason;
+    public y5c id;
+    public boolean unsave;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        return r5d.a(inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "auth.resendCode";
+        return "account.saveMusic";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-890997469);
-        int flag = TLObject.setFlag(this.flags, 1, this.reason != null);
+        outputSerializedData.writeInt32(-1301859671);
+        int flag = TLObject.setFlag(this.flags, 1, this.unsave);
         this.flags = flag;
-        outputSerializedData.writeInt32(flag);
-        outputSerializedData.writeString(this.phone_number);
-        outputSerializedData.writeString(this.phone_code_hash);
-        if (TLObject.hasFlag(this.flags, 1)) {
-            outputSerializedData.writeString(this.reason);
+        int flag2 = TLObject.setFlag(flag, 2, this.after_id != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        this.id.serializeToStream(outputSerializedData);
+        if (TLObject.hasFlag(this.flags, 2)) {
+            this.after_id.serializeToStream(outputSerializedData);
         }
     }
 }

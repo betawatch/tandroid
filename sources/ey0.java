@@ -7,9 +7,9 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class ey0 extends o32 {
+public final class ey0 extends p32 {
     public final /* synthetic */ byte g0;
     public final /* synthetic */ Object h0;
 
@@ -88,8 +88,8 @@ public final class ey0 extends o32 {
                 }
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(nm.M(24.0f) + size, TLObject.FLAG_30));
             default:
-                p32 p32Var = (p32) obj;
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - p32Var.d.N0()) - nm.M(84.0f)) + p32Var.e0, TLObject.FLAG_30));
+                q32 q32Var = (q32) obj;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - q32Var.d.N0()) - nm.M(84.0f)) + q32Var.e0, TLObject.FLAG_30));
                 break;
         }
     }
@@ -109,7 +109,7 @@ public final class ey0 extends o32 {
         }
     }
 
-    @Override // o32, android.view.View
+    @Override // p32, android.view.View
     public final void setTranslationY(float f) {
         switch (this.g0) {
             case 0:

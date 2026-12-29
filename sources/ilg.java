@@ -1,49 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ilg implements qmg {
-    public final byte a;
+public final class ilg {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ilg(int i) {
-        this.a = i;
+    public ilg(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return qmg.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof qmg)) {
-            return false;
-        }
-        qmg qmgVar = (qmg) obj;
-        return this.a == qmgVar.zza() && kmg.a.equals(qmgVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (kmg.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + kmg.a + ')';
-    }
-
-    @Override // qmg
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // qmg
-    public final kmg zzb() {
-        return kmg.a;
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(zt6.q(String.valueOf(obj), "=", String.valueOf(this.c), mob.n("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

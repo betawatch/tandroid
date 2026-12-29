@@ -1,139 +1,179 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ou8 extends c05 {
+    public static final int BOOLEAN_FIELD_NUMBER = 1;
+    public static final int BYTES_FIELD_NUMBER = 8;
+    private static final ou8 DEFAULT_INSTANCE;
+    public static final int DOUBLE_FIELD_NUMBER = 7;
+    public static final int FLOAT_FIELD_NUMBER = 2;
+    public static final int INTEGER_FIELD_NUMBER = 3;
+    public static final int LONG_FIELD_NUMBER = 4;
+    private static volatile t88 PARSER = null;
+    public static final int STRING_FIELD_NUMBER = 5;
+    public static final int STRING_SET_FIELD_NUMBER = 6;
+    private int valueCase_ = 0;
+    private Object value_;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class ou8 extends View {
-    public final /* synthetic */ pu8 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ou8(pu8 pu8Var, Context context) {
-        super(context);
-        this.a = pu8Var;
+    static {
+        ou8 ou8Var = new ou8();
+        DEFAULT_INSTANCE = ou8Var;
+        c05.j(ou8.class, ou8Var);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a6  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00ed  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0148  */
-    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00f8  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0095  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0051  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        ImageReceiver imageReceiver;
-        boolean z;
-        boolean z2;
-        super.draw(canvas);
-        pu8 pu8Var = this.a;
-        ft8 ft8Var = pu8Var.w;
-        ImageReceiver imageReceiver2 = pu8Var.c;
-        ImageReceiver imageReceiver3 = pu8Var.d;
-        if (pu8Var.s) {
-            imageReceiver2.b0(yt5.b(pu8Var.r), null, at3.f(pu8Var.r, aje.U6, 0.5f, null), "webp", null, 1);
-            if (xa7.j4(pu8Var.r)) {
-                imageReceiver = imageReceiver3;
-                imageReceiver.Z(yt5.d(xa7.K1(pu8Var.r), pu8Var.r), "140_140", null, null, "tgs", null, 1);
-                if (!pu8Var.e) {
-                    if (pu8Var.h == 0.0f) {
-                        pu8Var.h = 1.0f;
-                        if (imageReceiver.x() != null) {
-                            imageReceiver.x().J(0, false, false);
-                        }
-                    }
-                    if (imageReceiver.x() != null) {
-                        imageReceiver.x().start();
-                    }
-                    if (imageReceiver.x() != null && imageReceiver.x().w() && ft8Var.y3) {
-                        nm.r(ft8Var.p3);
-                        nm.i3(ft8Var.p3, 0L);
-                    }
-                } else if (imageReceiver.x() != null) {
-                    imageReceiver.x().stop();
+    public static ou8 n() {
+        return DEFAULT_INSTANCE;
+    }
+
+    public static mu8 v() {
+        return (mu8) ((a05) DEFAULT_INSTANCE.c(5));
+    }
+
+    public final void A(int i) {
+        this.valueCase_ = 3;
+        this.value_ = Integer.valueOf(i);
+    }
+
+    public final void B(long j) {
+        this.valueCase_ = 4;
+        this.value_ = Long.valueOf(j);
+    }
+
+    public final void C(String str) {
+        this.valueCase_ = 5;
+        this.value_ = str;
+    }
+
+    public final void D(lu8 lu8Var) {
+        this.value_ = lu8Var;
+        this.valueCase_ = 6;
+    }
+
+    @Override // c05
+    public final Object c(int i) {
+        t88 t88Var;
+        switch (nu8.F(i)) {
+            case 0:
+                return (byte) 1;
+            case 1:
+                return null;
+            case 2:
+                return new dd9(DEFAULT_INSTANCE, "\u0001\b\u0001\u0000\u0001\b\b\u0000\u0000\u0000\u0001:\u0000\u00024\u0000\u00037\u0000\u00045\u0000\u0005;\u0000\u0006<\u0000\u00073\u0000\b=\u0000", new Object[]{"value_", "valueCase_", lu8.class});
+            case 3:
+                return new ou8();
+            case 4:
+                return new mu8(DEFAULT_INSTANCE);
+            case 5:
+                return DEFAULT_INSTANCE;
+            case 6:
+                t88 t88Var2 = PARSER;
+                if (t88Var2 != null) {
+                    return t88Var2;
                 }
-                if (pu8Var.f) {
-                    if (imageReceiver2.x() != null) {
-                        imageReceiver2.x().stop();
+                synchronized (ou8.class) {
+                    t88Var = PARSER;
+                    if (t88Var == null) {
+                        t88Var = new b05();
+                        PARSER = t88Var;
                     }
-                } else if (imageReceiver2.x() != null) {
-                    imageReceiver2.x().start();
                 }
-                z = pu8Var.f;
-                float f = pu8Var.n;
-                if (z) {
-                    if (f != 0.0f) {
-                        pu8Var.n = f - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f != 1.0f) {
-                    pu8Var.n = f + 0.10666667f;
-                    invalidate();
-                }
-                pu8Var.n = Utilities.i(pu8Var.n, 1.0f, 0.0f);
-                z2 = pu8Var.e;
-                float f2 = pu8Var.h;
-                if (z2) {
-                    if (f2 != 0.0f) {
-                        pu8Var.h = f2 - 0.10666667f;
-                        invalidate();
-                    }
-                } else if (f2 != 1.0f) {
-                    pu8Var.h = f2 + 0.10666667f;
-                    invalidate();
-                }
-                pu8Var.h = Utilities.i(pu8Var.h, 1.0f, 0.0f);
-                float f3 = ft8Var.v3 * 0.45f;
-                float f4 = 1.499267f * f3;
-                float measuredWidth = getMeasuredWidth() - f4;
-                float measuredHeight = (getMeasuredHeight() - f4) / 2.0f;
-                float f5 = f4 - f3;
-                imageReceiver2.g0((f5 - (0.02f * f4)) + measuredWidth, (f5 / 2.0f) + measuredHeight, f3, f3);
-                imageReceiver2.setAlpha((pu8Var.n * 0.7f) + 0.3f);
-                imageReceiver2.g(canvas);
-                if (pu8Var.h == 0.0f) {
-                    imageReceiver.g0(measuredWidth, measuredHeight, f4, f4);
-                    imageReceiver.setAlpha(pu8Var.h);
-                    imageReceiver.g(canvas);
-                    return;
-                }
-                return;
-            }
+                return t88Var;
+            default:
+                i3g.b();
+                return null;
         }
-        imageReceiver = imageReceiver3;
-        if (!pu8Var.e) {
+    }
+
+    public final boolean l() {
+        if (this.valueCase_ == 1) {
+            return ((Boolean) this.value_).booleanValue();
         }
-        if (pu8Var.f) {
+        return false;
+    }
+
+    public final h71 m() {
+        return this.valueCase_ == 8 ? (h71) this.value_ : h71.c;
+    }
+
+    public final double o() {
+        if (this.valueCase_ == 7) {
+            return ((Double) this.value_).doubleValue();
         }
-        z = pu8Var.f;
-        float f6 = pu8Var.n;
-        if (z) {
+        return 0.0d;
+    }
+
+    public final float p() {
+        if (this.valueCase_ == 2) {
+            return ((Float) this.value_).floatValue();
         }
-        pu8Var.n = Utilities.i(pu8Var.n, 1.0f, 0.0f);
-        z2 = pu8Var.e;
-        float f22 = pu8Var.h;
-        if (z2) {
+        return 0.0f;
+    }
+
+    public final int q() {
+        if (this.valueCase_ == 3) {
+            return ((Integer) this.value_).intValue();
         }
-        pu8Var.h = Utilities.i(pu8Var.h, 1.0f, 0.0f);
-        float f32 = ft8Var.v3 * 0.45f;
-        float f42 = 1.499267f * f32;
-        float measuredWidth2 = getMeasuredWidth() - f42;
-        float measuredHeight2 = (getMeasuredHeight() - f42) / 2.0f;
-        float f52 = f42 - f32;
-        imageReceiver2.g0((f52 - (0.02f * f42)) + measuredWidth2, (f52 / 2.0f) + measuredHeight2, f32, f32);
-        imageReceiver2.setAlpha((pu8Var.n * 0.7f) + 0.3f);
-        imageReceiver2.g(canvas);
-        if (pu8Var.h == 0.0f) {
+        return 0;
+    }
+
+    public final long r() {
+        if (this.valueCase_ == 4) {
+            return ((Long) this.value_).longValue();
         }
+        return 0L;
+    }
+
+    public final String s() {
+        return this.valueCase_ == 5 ? (String) this.value_ : "";
+    }
+
+    public final lu8 t() {
+        return this.valueCase_ == 6 ? (lu8) this.value_ : lu8.m();
+    }
+
+    public final int u() {
+        switch (this.valueCase_) {
+            case 0:
+                return 9;
+            case 1:
+                return 1;
+            case 2:
+                return 2;
+            case 3:
+                return 3;
+            case 4:
+                return 4;
+            case 5:
+                return 5;
+            case 6:
+                return 6;
+            case 7:
+                return 7;
+            case 8:
+                return 8;
+            default:
+                return 0;
+        }
+    }
+
+    public final void w(boolean z) {
+        this.valueCase_ = 1;
+        this.value_ = Boolean.valueOf(z);
+    }
+
+    public final void x(h71 h71Var) {
+        this.valueCase_ = 8;
+        this.value_ = h71Var;
+    }
+
+    public final void y(double d) {
+        this.valueCase_ = 7;
+        this.value_ = Double.valueOf(d);
+    }
+
+    public final void z(float f) {
+        this.valueCase_ = 2;
+        this.value_ = Float.valueOf(f);
     }
 }

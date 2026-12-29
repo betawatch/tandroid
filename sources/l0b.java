@@ -1,42 +1,88 @@
 // default package
 
-import android.view.View;
-import android.widget.TextView;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l0b implements View.OnLayoutChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TextView b;
-    public final /* synthetic */ Object c;
+public final class l0b implements bi3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public /* synthetic */ l0b(TextView textView, Object obj, byte b) {
-        this.a = b;
-        this.b = textView;
-        this.c = obj;
+    public l0b(char c) {
+        this.a = c;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        byte b = this.a;
-        Object obj = this.c;
-        TextView textView = this.b;
-        switch (b) {
-            case 0:
-                CharSequence charSequence = (CharSequence) obj;
-                if (i3 - i != i7 - i5) {
-                    nm.h3(new mda((Object) textView, (Object) charSequence, (byte) 29));
+    @Override // bi3
+    public final void a(nie nieVar, nie nieVar2, int i) {
+        bi3 bi3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                bi3Var = (bi3) linkedList.getFirst();
+                break;
+            } else {
+                bi3Var = (bi3) it.next();
+                if (bi3Var.c() <= i) {
                     break;
                 }
-                break;
-            default:
-                kd6 kd6Var = (kd6) textView;
-                r61 r61Var = (r61) obj;
-                if (kd6Var.getLayout() != null && kd6Var.getLayout().getLineCount() > 0) {
-                    r61Var.setTranslationX(Math.min(0.0f, ((kd6Var.getLayout().getLineRight(0) + (kd6Var.getPaddingLeft() + kd6Var.getLeft())) + nm.M(6.0f)) - r61Var.getLeft()));
-                    break;
-                }
-                break;
+            }
         }
+        bi3Var.a(nieVar, nieVar2, i);
+    }
+
+    @Override // bi3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // bi3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // bi3
+    public final int d(ai3 ai3Var, ai3 ai3Var2) {
+        bi3 bi3Var;
+        int i = ai3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                bi3Var = (bi3) linkedList.getFirst();
+                break;
+            }
+            bi3Var = (bi3) it.next();
+            if (bi3Var.c() <= i) {
+                break;
+            }
+        }
+        return bi3Var.d(ai3Var, ai3Var2);
+    }
+
+    @Override // bi3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(bi3 bi3Var) {
+        int c = bi3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((bi3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(bi3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(bi3Var);
+        this.b = c;
     }
 }

@@ -1,37 +1,31 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLEnumObject;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
 public final class jzd extends TLMethod {
-    public p5c peer;
+    public sbc admin_id;
+    public g8c peer;
 
     @Override // org.telegram.tgnet.TLMethod
     public final TLObject deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-        wcd wcdVar;
-        if (1753266509 != i) {
-            wcdVar = null;
-        } else {
-            wcdVar = new wcd();
-            wcdVar.chats = new ArrayList<>();
-            wcdVar.users = new ArrayList<>();
-        }
-        return (wcd) TLObject.TLdeserialize("messages.peerSettings", wcdVar, inputSerializedData, i, z);
+        return TLEnumObject.TLdeserialize(inputSerializedData, i, z, new akd((byte) 13));
     }
 
     @Override // org.telegram.tgnet.TLMethod, org.telegram.tgnet.TLObject
     public final String getName() {
-        return "messages.getPeerSettings";
+        return "messages.deleteRevokedExportedChatInvites";
     }
 
     @Override // org.telegram.tgnet.TLObject
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-270948702);
+        outputSerializedData.writeInt32(1452833749);
         this.peer.serializeToStream(outputSerializedData);
+        this.admin_id.serializeToStream(outputSerializedData);
     }
 }

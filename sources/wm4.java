@@ -1,76 +1,159 @@
 // default package
 
-import android.hardware.fingerprint.FingerprintManager;
-import java.lang.ref.WeakReference;
-import java.security.Signature;
-import javax.crypto.Cipher;
-import javax.crypto.Mac;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.content.res.TypedArray;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wm4 extends FingerprintManager.AuthenticationCallback {
-    public final /* synthetic */ yu9 a;
+public class wm4 extends dj3 {
+    public final Handler E0 = new Handler(Looper.getMainLooper());
+    public final ru3 F0 = new ru3(this, 8);
+    public kl0 G0;
+    public int H0;
+    public int I0;
+    public ImageView J0;
+    public TextView K0;
 
-    public wm4(yu9 yu9Var) {
-        this.a = yu9Var;
+    @Override // au4
+    public final void E() {
+        this.Y = true;
+        this.E0.removeCallbacksAndMessages(null);
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        ((x60) this.a.b).c.a(i, charSequence);
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationFailed() {
-        WeakReference weakReference = ((x60) this.a.b).c.a;
-        if (weakReference.get() == null || !((kl0) weakReference.get()).l) {
-            return;
+    @Override // au4
+    public final void F() {
+        this.Y = true;
+        kl0 kl0Var = this.G0;
+        kl0Var.w = 0;
+        kl0Var.d(1);
+        kl0 kl0Var2 = this.G0;
+        String q = q(R.string.fingerprint_dialog_touch_sensor);
+        mr7 mr7Var = kl0Var2.y;
+        if (mr7Var == null) {
+            mr7Var = new mr7();
+            kl0Var2.y = mr7Var;
         }
-        kl0 kl0Var = (kl0) weakReference.get();
-        hq7 hq7Var = kl0Var.s;
-        if (hq7Var == null) {
-            hq7Var = new hq7();
-            kl0Var.s = hq7Var;
-        }
-        kl0.f(hq7Var, Boolean.TRUE);
+        kl0.f(mr7Var, q);
     }
 
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
-        WeakReference weakReference = ((x60) this.a.b).c.a;
-        if (weakReference.get() != null) {
-            kl0 kl0Var = (kl0) weakReference.get();
-            hq7 hq7Var = kl0Var.r;
-            if (hq7Var == null) {
-                hq7Var = new hq7();
-                kl0Var.r = hq7Var;
-            }
-            kl0.f(hq7Var, charSequence);
+    @Override // dj3
+    public final Dialog P() {
+        ne neVar = new ne(K());
+        gl0 gl0Var = this.G0.d;
+        String str = null;
+        String str2 = gl0Var != null ? gl0Var.a : null;
+        yd ydVar = (yd) neVar.c;
+        ydVar.d = str2;
+        View inflate = LayoutInflater.from(ydVar.a).inflate(R.layout.fingerprint_dialog_layout, (ViewGroup) null);
+        TextView textView = (TextView) inflate.findViewById(R.id.fingerprint_subtitle);
+        if (textView != null) {
+            this.G0.getClass();
+            textView.setVisibility(8);
         }
-    }
-
-    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
-    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
-        yu9 yu9Var = this.a;
-        bl2 f = xm4.f(xm4.b(authenticationResult));
-        yu9Var.getClass();
-        fl0 fl0Var = null;
-        if (f != null) {
-            Cipher cipher = (Cipher) f.c;
-            if (cipher != null) {
-                fl0Var = new fl0(cipher);
+        TextView textView2 = (TextView) inflate.findViewById(R.id.fingerprint_description);
+        if (textView2 != null) {
+            gl0 gl0Var2 = this.G0.d;
+            String str3 = gl0Var2 != null ? gl0Var2.b : null;
+            if (TextUtils.isEmpty(str3)) {
+                textView2.setVisibility(8);
             } else {
-                Signature signature = (Signature) f.b;
-                if (signature != null) {
-                    fl0Var = new fl0(signature);
-                } else {
-                    Mac mac = (Mac) f.d;
-                    if (mac != null) {
-                        fl0Var = new fl0(mac);
-                    }
+                textView2.setVisibility(0);
+                textView2.setText(str3);
+            }
+        }
+        this.J0 = (ImageView) inflate.findViewById(R.id.fingerprint_icon);
+        this.K0 = (TextView) inflate.findViewById(R.id.fingerprint_error);
+        if (lug.b(this.G0.c())) {
+            str = q(R.string.confirm_device_credential_password);
+        } else {
+            kl0 kl0Var = this.G0;
+            String str4 = kl0Var.i;
+            if (str4 != null) {
+                str = str4;
+            } else {
+                gl0 gl0Var3 = kl0Var.d;
+                if (gl0Var3 != null && (str = gl0Var3.c) == null) {
+                    str = "";
                 }
             }
         }
-        ((x60) yu9Var.b).c.b(new el0(fl0Var, 2));
+        jl0 jl0Var = new jl0(this, (byte) 1);
+        ydVar.f = str;
+        ydVar.g = jl0Var;
+        ydVar.k = inflate;
+        af r = neVar.r();
+        r.setCanceledOnTouchOutside(false);
+        return r;
+    }
+
+    public final int Q(int i) {
+        Context n = n();
+        du4 k = k();
+        if (n == null || k == null) {
+            Log.w("FingerprintFragment", "Unable to get themed color. Context or activity is null.");
+            return 0;
+        }
+        TypedValue typedValue = new TypedValue();
+        n.getTheme().resolveAttribute(i, typedValue, true);
+        TypedArray obtainStyledAttributes = k.obtainStyledAttributes(typedValue.data, new int[]{i});
+        int color = obtainStyledAttributes.getColor(0, 0);
+        obtainStyledAttributes.recycle();
+        return color;
+    }
+
+    @Override // dj3, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        kl0 kl0Var = this.G0;
+        mr7 mr7Var = kl0Var.v;
+        if (mr7Var == null) {
+            mr7Var = new mr7();
+            kl0Var.v = mr7Var;
+        }
+        kl0.f(mr7Var, Boolean.TRUE);
+    }
+
+    @Override // dj3, au4
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        du4 k = k();
+        if (k != null) {
+            kl0 kl0Var = (kl0) new hj8(k).L1(kl0.class);
+            this.G0 = kl0Var;
+            mr7 mr7Var = kl0Var.x;
+            if (mr7Var == null) {
+                mr7Var = new mr7();
+                kl0Var.x = mr7Var;
+            }
+            mr7Var.d(this, new cf3((Object) this, (byte) 5));
+            kl0 kl0Var2 = this.G0;
+            mr7 mr7Var2 = kl0Var2.y;
+            if (mr7Var2 == null) {
+                mr7Var2 = new mr7();
+                kl0Var2.y = mr7Var2;
+            }
+            mr7Var2.d(this, new zd3((Object) this, (byte) 7));
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            this.H0 = Q(vm4.a());
+        } else {
+            Context n = n();
+            this.H0 = n != null ? n.getColor(R.color.biometric_error_color) : 0;
+        }
+        this.I0 = Q(android.R.attr.textColorSecondary);
     }
 }

@@ -1,66 +1,84 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'EF2' uses external variables
-	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:451)
-	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:395)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:324)
-	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:262)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:151)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public class t0g {
-    public static final p0g c;
-    public static final q0g d;
-    public static final r0g e;
-    public static final /* synthetic */ t0g[] f;
-    public final u0g a;
-    public final byte b;
+import android.net.Uri;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLObject;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    t0g EF0;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    t0g EF1;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    t0g EF2;
-
-    static {
-        t0g t0gVar = new t0g("DOUBLE", 0, u0g.d, 1);
-        t0g t0gVar2 = new t0g("FLOAT", 1, u0g.c, 5);
-        u0g u0gVar = u0g.b;
-        t0g t0gVar3 = new t0g("INT64", 2, u0gVar, 0);
-        t0g t0gVar4 = new t0g("UINT64", 3, u0gVar, 0);
-        u0g u0gVar2 = u0g.a;
-        t0g t0gVar5 = new t0g("INT32", 4, u0gVar2, 0);
-        t0g t0gVar6 = new t0g("FIXED64", 5, u0gVar, 1);
-        t0g t0gVar7 = new t0g("FIXED32", 6, u0gVar2, 5);
-        t0g t0gVar8 = new t0g("BOOL", 7, u0g.e, 0);
-        p0g p0gVar = new p0g("STRING", 8, u0g.f, 2);
-        c = p0gVar;
-        u0g u0gVar3 = u0g.r;
-        q0g q0gVar = new q0g("GROUP", 9, u0gVar3, 3);
-        d = q0gVar;
-        r0g r0gVar = new r0g("MESSAGE", 10, u0gVar3, 2);
-        e = r0gVar;
-        f = new t0g[]{t0gVar, t0gVar2, t0gVar3, t0gVar4, t0gVar5, t0gVar6, t0gVar7, t0gVar8, p0gVar, q0gVar, r0gVar, new s0g("BYTES", 11, u0g.h, 2), new t0g("UINT32", 12, u0gVar2, 0), new t0g("ENUM", 13, u0g.n, 0), new t0g("SFIXED32", 14, u0gVar2, 5), new t0g("SFIXED64", 15, u0gVar, 1), new t0g("SINT32", 16, u0gVar2, 0), new t0g("SINT64", 17, u0gVar, 0)};
-    }
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes3.dex */
+public final class t0g {
+    public int a;
+    public long b;
+    public long c;
+    public long d;
+    public String e;
+    public String f;
+    public int g;
+    public int h;
+    public long i;
+    public qsb j;
+    public boolean k;
+    public String l;
+    public k2d m;
+    public byte n;
+    public boolean o;
+    public boolean p;
+    public TLObject q;
+    public long r;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public t0g(String str, int i, u0g u0gVar, int i2) {
-        this.a = u0gVar;
-        this.b = i2;
+    public static t0g b(int i, long j, long j2, String str, String str2, int i2, int i3, long j3, qsb qsbVar, boolean z, String str3, k2d k2dVar, int i4, boolean z2, boolean z3) {
+        t0g t0gVar = new t0g();
+        t0gVar.a = i;
+        t0gVar.b = j;
+        t0gVar.c = j2;
+        t0gVar.e = str;
+        t0gVar.f = str2;
+        t0gVar.g = i2;
+        t0gVar.h = i3;
+        t0gVar.i = j3;
+        t0gVar.j = qsbVar;
+        t0gVar.k = z;
+        t0gVar.l = str3;
+        t0gVar.m = k2dVar;
+        t0gVar.n = i4;
+        t0gVar.o = z2;
+        t0gVar.p = z3;
+        if (!z2 && !z3 && !TextUtils.isEmpty(str2)) {
+            try {
+                Uri parse = Uri.parse(str2);
+                t0gVar.o = TextUtils.equals(parse.getQueryParameter("mode"), "compact");
+                t0gVar.p = TextUtils.equals(parse.getQueryParameter("mode"), "fullscreen");
+                return t0gVar;
+            } catch (Exception e) {
+                ug4.g(e, true);
+            }
+        }
+        return t0gVar;
     }
 
-    public static t0g valueOf(String str) {
-        return (t0g) Enum.valueOf(t0g.class, str);
+    public final void a(TLObject tLObject) {
+        this.q = tLObject;
+        this.r = System.currentTimeMillis();
     }
 
-    public static t0g[] values() {
-        return (t0g[]) f.clone();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof t0g)) {
+            return false;
+        }
+        t0g t0gVar = (t0g) obj;
+        if (this.a != t0gVar.a || this.b != t0gVar.b || this.c != t0gVar.c || !TextUtils.equals(this.f, t0gVar.f) || this.g != t0gVar.g || this.h != t0gVar.h) {
+            return false;
+        }
+        qsb qsbVar = this.j;
+        long j = qsbVar == null ? 0L : qsbVar.id;
+        qsb qsbVar2 = t0gVar.j;
+        if (j != (qsbVar2 == null ? 0L : qsbVar2.id) || this.k != t0gVar.k || !TextUtils.equals(this.l, t0gVar.l)) {
+            return false;
+        }
+        k2d k2dVar = this.m;
+        long j2 = k2dVar == null ? 0L : k2dVar.id;
+        k2d k2dVar2 = t0gVar.m;
+        return j2 == (k2dVar2 != null ? k2dVar2.id : 0L) && this.n == t0gVar.n;
     }
 }

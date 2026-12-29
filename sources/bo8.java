@@ -1,16 +1,42 @@
 // default package
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes.dex */
-public abstract class bo8 {
-    public static Bundle a(PlaybackState playbackState) {
-        return playbackState.getExtras();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bo8 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ co8 b;
+    public final /* synthetic */ Runnable c;
+
+    public /* synthetic */ bo8(co8 co8Var, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = co8Var;
+        this.c = runnable;
     }
 
-    public static void b(PlaybackState.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        co8 co8Var = this.b;
+        switch (b) {
+            case 0:
+                pva pvaVar = co8Var.d;
+                if (pvaVar.L) {
+                    co8Var.L = runnable;
+                    pvaVar.a(true);
+                    break;
+                }
+                break;
+            default:
+                pva pvaVar2 = co8Var.d;
+                if (pvaVar2.L) {
+                    co8Var.L = runnable;
+                    pvaVar2.a(true);
+                    break;
+                }
+                break;
+        }
     }
 }

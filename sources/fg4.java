@@ -1,41 +1,77 @@
 // default package
 
+import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fg4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ og4 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ fg4(og4 og4Var, String str, byte b) {
-        this.a = b;
-        this.b = og4Var;
-        this.c = str;
+    public /* synthetic */ fg4(int i, ArrayList arrayList) {
+        this.b = i;
+        this.c = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = 7;
         switch (this.a) {
             case 0:
-                og4 og4Var = this.b;
-                zf4 zf4Var = (zf4) og4Var.w.remove(this.c);
-                if (zf4Var != null && ((ArrayList) zf4Var.b1.d).remove(zf4Var)) {
-                    Utilities.d.b(new pf4(zf4Var, b));
+                ArrayList arrayList = this.c;
+                int i = this.b;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    File file = (File) arrayList.get(i2);
+                    File file2 = new File(file.getAbsolutePath() + ".enc");
+                    if (file2.exists()) {
+                        try {
+                            if (!file2.delete()) {
+                                file2.deleteOnExit();
+                            }
+                        } catch (Exception e) {
+                            ug4.g(e, true);
+                        }
+                        try {
+                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
+                            if (!file3.delete()) {
+                                file3.deleteOnExit();
+                            }
+                        } catch (Exception e2) {
+                            ug4.g(e2, true);
+                        }
+                    } else if (file.exists()) {
+                        try {
+                            if (!file.delete()) {
+                                file.deleteOnExit();
+                            }
+                        } catch (Exception e3) {
+                            ug4.g(e3, true);
+                        }
+                    }
+                    try {
+                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
+                        if (file4.exists() && !file4.delete()) {
+                            file4.deleteOnExit();
+                        }
+                    } catch (Exception e4) {
+                        ug4.g(e4, true);
+                    }
+                }
+                if (i == 2) {
+                    zt5.z().f();
                     break;
                 }
                 break;
             default:
-                og4 og4Var2 = this.b;
-                zf4 zf4Var2 = (zf4) og4Var2.w.remove(this.c);
-                if (zf4Var2 != null && ((ArrayList) zf4Var2.b1.d).remove(zf4Var2)) {
-                    Utilities.d.b(new pf4(zf4Var2, b));
-                    break;
-                }
+                mk7.w1(this.b).o4(this.c, true);
                 break;
         }
+    }
+
+    public /* synthetic */ fg4(ArrayList arrayList, int i) {
+        this.c = arrayList;
+        this.b = i;
     }
 }

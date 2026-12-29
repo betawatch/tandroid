@@ -5,8 +5,8 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public final /* synthetic */ class yh implements RequestDelegate {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
@@ -14,10 +14,10 @@ public final /* synthetic */ class yh implements RequestDelegate {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ yh(int i, v61 v61Var, dz0 dz0Var, long j) {
+    public /* synthetic */ yh(int i, w61 w61Var, dz0 dz0Var, long j) {
         this.a = (byte) 0;
         this.b = i;
-        this.d = v61Var;
+        this.d = w61Var;
         this.e = dz0Var;
         this.c = j;
     }
@@ -31,24 +31,24 @@ public final /* synthetic */ class yh implements RequestDelegate {
         Object obj2 = this.d;
         switch (b) {
             case 0:
-                nm.h3(new tf(tLObject, this.b, (v61) obj2, (dz0) obj, this.c, tL_error));
+                nm.h3(new tf(tLObject, this.b, (w61) obj2, (dz0) obj, this.c, tL_error));
                 break;
             case 1:
                 nm.h3(new v00(obj2, obj, this.b, (Object) tLObject, this.c, (byte) 2));
                 break;
             case 2:
-                yd2 yd2Var = (yd2) obj2;
-                xa7 xa7Var = (xa7) obj;
+                zd2 zd2Var = (zd2) obj2;
+                dc7 dc7Var = (dc7) obj;
                 if (tLObject != null) {
-                    uhd uhdVar = (uhd) tLObject;
-                    TL_stories.StoryItem storyItem = uhdVar.stories.size() > 0 ? uhdVar.stories.get(0) : null;
+                    okd okdVar = (okd) tLObject;
+                    TL_stories.StoryItem storyItem = okdVar.stories.size() > 0 ? okdVar.stories.get(0) : null;
                     if (storyItem == null) {
                         storyItem = new TL_stories.TL_storyItemDeleted();
                     }
                     TL_stories.StoryItem storyItem2 = storyItem;
                     storyItem2.lastUpdateTime = System.currentTimeMillis();
                     storyItem2.id = i;
-                    nm.h3(new kg7((Object) yd2Var, (Object) xa7Var, this.c, (Object) storyItem2, (byte) 6));
+                    nm.h3(new qh7((Object) zd2Var, (Object) dc7Var, this.c, (Object) storyItem2, (byte) 6));
                     break;
                 }
                 break;
@@ -56,45 +56,48 @@ public final /* synthetic */ class yh implements RequestDelegate {
                 nm.h3(new v00(obj2, (Object) tLObject, this.b, obj, this.c, (byte) 5));
                 break;
             case 4:
-                nm.h3(new tf((ec7) obj2, tL_error, tLObject, this.c, this.b, (tub) obj));
+                nm.h3(new tf((kd7) obj2, tL_error, tLObject, this.c, this.b, (bxb) obj));
                 break;
             case 5:
-                gj7 gj7Var = (gj7) obj2;
-                k9d k9dVar = (k9d) obj;
-                if (i == gj7Var.u2) {
-                    gj7Var.t2 = 0;
-                    vcd vcdVar = (vcd) tLObject;
-                    if (vcdVar == null || vcdVar.dialogs.isEmpty()) {
-                        nm.h3(new yg7(gj7Var, b2));
+                mk7 mk7Var = (mk7) obj2;
+                ecd ecdVar = (ecd) obj;
+                if (i == mk7Var.u2) {
+                    mk7Var.t2 = 0;
+                    ofd ofdVar = (ofd) tLObject;
+                    if (ofdVar == null || ofdVar.dialogs.isEmpty()) {
+                        nm.h3(new ei7(mk7Var, b2));
                     } else {
-                        gj7Var.getMessagesStorage().r1(k9dVar.users, k9dVar.chats, true, true);
-                        fbd fbdVar = new fbd();
-                        fbdVar.chats = vcdVar.chats;
-                        fbdVar.users = vcdVar.users;
-                        fbdVar.dialogs = vcdVar.dialogs;
-                        fbdVar.messages = vcdVar.messages;
-                        gj7Var.getMessagesStorage().i1(fbdVar, 2);
-                        nm.h3(new kg7((Object) gj7Var, (Object) k9dVar, (Object) vcdVar, this.c, (byte) 1));
+                        mk7Var.getMessagesStorage().s1(ecdVar.users, ecdVar.chats, true, true);
+                        zdd zddVar = new zdd();
+                        zddVar.chats = ofdVar.chats;
+                        zddVar.users = ofdVar.users;
+                        zddVar.dialogs = ofdVar.dialogs;
+                        zddVar.messages = ofdVar.messages;
+                        mk7Var.getMessagesStorage().j1(zddVar, 2);
+                        nm.h3(new qh7((Object) mk7Var, (Object) ecdVar, (Object) ofdVar, this.c, (byte) 1));
                     }
-                    gj7Var.s2 = false;
+                    mk7Var.s2 = false;
                     break;
                 }
                 break;
             case 6:
-                nm.h3(new xd7(obj2, obj, this.b, this.c, (byte) 18));
+                nm.h3(new v00((xm9) obj2, this.b, tLObject, (String) obj, this.c));
+                break;
+            case 7:
+                nm.h3(new ef7(obj2, obj, this.b, this.c, (byte) 18));
                 break;
             default:
-                nm.h3(new v00(obj2, (Object) tLObject, this.b, obj, this.c, (byte) 12));
+                nm.h3(new v00(obj2, (Object) tLObject, this.b, obj, this.c, (byte) 13));
                 break;
         }
     }
 
-    public /* synthetic */ yh(ec7 ec7Var, long j, int i, tub tubVar) {
+    public /* synthetic */ yh(kd7 kd7Var, long j, int i, bxb bxbVar) {
         this.a = (byte) 4;
-        this.d = ec7Var;
+        this.d = kd7Var;
         this.c = j;
         this.b = i;
-        this.e = tubVar;
+        this.e = bxbVar;
     }
 
     public /* synthetic */ yh(Object obj, int i, Object obj2, long j, byte b) {

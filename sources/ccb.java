@@ -1,32 +1,37 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.StickersActivity;
+import android.net.Uri;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ccb implements b8f, c8f {
-    public final /* synthetic */ StickersActivity a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class ccb {
+    public final int a;
+    public final long b;
+    public final Uri c;
+    public final fv5 d;
+    public final fv5 e;
 
-    public /* synthetic */ ccb(StickersActivity stickersActivity) {
-        this.a = stickersActivity;
+    public ccb(int i, long j, Uri uri, gj9 gj9Var, gj9 gj9Var2) {
+        this.a = i;
+        this.b = j;
+        this.c = uri;
+        this.d = fv5.q(gj9Var);
+        this.e = fv5.q(gj9Var2);
     }
 
-    @Override // c8f
-    public final Boolean f(d3f d3fVar, View view, Integer num, Float f, Float f2) {
-        StickersActivity stickersActivity = this.a;
-        boolean z = false;
-        if (stickersActivity.x.isEmpty() && (d3fVar.H instanceof TLRPC.TL_messages_stickerSet)) {
-            stickersActivity.z0((rbb) view);
-            z = true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return Boolean.valueOf(z);
+        if (!(obj instanceof ccb)) {
+            return false;
+        }
+        ccb ccbVar = (ccb) obj;
+        return this.a == ccbVar.a && this.b == ccbVar.b && Objects.equals(this.c, ccbVar.c) && Objects.equals(this.d, ccbVar.d) && Objects.equals(this.e, ccbVar.e);
     }
 
-    @Override // b8f
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.t0((d3f) obj, (View) obj2);
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

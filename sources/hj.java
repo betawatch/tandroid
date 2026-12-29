@@ -5,9 +5,9 @@ import android.os.Vibrator;
 import android.text.Spanned;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public final class hj extends sm2 {
+public final class hj extends tm2 {
     public final /* synthetic */ Context b;
     public final /* synthetic */ NumberTextView c;
 
@@ -18,7 +18,7 @@ public final class hj extends sm2 {
         this.c = numberTextView;
     }
 
-    @Override // sm2, android.text.InputFilter
+    @Override // tm2, android.text.InputFilter
     public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
         CharSequence filter = super.filter(charSequence, i, i2, spanned, i3, i4);
         if (filter != null && charSequence != null && filter.length() != charSequence.length()) {

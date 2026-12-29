@@ -1,54 +1,121 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import android.os.Looper;
+import android.util.Log;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class ehg extends khg {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ khg e;
+public abstract class ehg {
+    public static ClassLoader a;
+    public static Thread b;
+    public static final mv2 c = new mv2("NO_OWNER", (byte) 3);
 
-    public ehg(khg khgVar, int i, int i2) {
-        this.e = khgVar;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override // sgg
-    public final int g() {
-        return this.e.h() + this.c + this.d;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        t3i.a(i, this.d);
-        return this.e.get(i + this.c);
-    }
-
-    @Override // sgg
-    public final int h() {
-        return this.e.h() + this.c;
-    }
-
-    @Override // sgg
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // sgg
-    public final Object[] m() {
-        return this.e.m();
-    }
-
-    @Override // khg, java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final khg subList(int i, int i2) {
-        t3i.c(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x00aa, code lost:
+    
+        if (r2 == null) goto L54;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static synchronized ClassLoader a() {
+        ClassLoader classLoader;
+        SecurityException e;
+        Thread thread;
+        ThreadGroup threadGroup;
+        synchronized (ehg.class) {
+            classLoader = a;
+            if (classLoader == null) {
+                Thread thread2 = b;
+                ClassLoader classLoader2 = null;
+                if (thread2 == null) {
+                    ThreadGroup threadGroup2 = Looper.getMainLooper().getThread().getThreadGroup();
+                    if (threadGroup2 == null) {
+                        thread2 = null;
+                    } else {
+                        synchronized (Void.class) {
+                            try {
+                                try {
+                                    int activeGroupCount = threadGroup2.activeGroupCount();
+                                    ThreadGroup[] threadGroupArr = new ThreadGroup[activeGroupCount];
+                                    threadGroup2.enumerate(threadGroupArr);
+                                    int i = 0;
+                                    int i2 = 0;
+                                    while (true) {
+                                        if (i2 >= activeGroupCount) {
+                                            threadGroup = null;
+                                            break;
+                                        }
+                                        threadGroup = threadGroupArr[i2];
+                                        if ("dynamiteLoader".equals(threadGroup.getName())) {
+                                            break;
+                                        }
+                                        i2++;
+                                    }
+                                    if (threadGroup == null) {
+                                        threadGroup = new ThreadGroup(threadGroup2, "dynamiteLoader");
+                                    }
+                                    int activeCount = threadGroup.activeCount();
+                                    Thread[] threadArr = new Thread[activeCount];
+                                    threadGroup.enumerate(threadArr);
+                                    while (true) {
+                                        if (i >= activeCount) {
+                                            thread = null;
+                                            break;
+                                        }
+                                        thread = threadArr[i];
+                                        if ("GmsDynamite".equals(thread.getName())) {
+                                            break;
+                                        }
+                                        i++;
+                                    }
+                                    if (thread == null) {
+                                        try {
+                                            uag uagVar = new uag(threadGroup, "GmsDynamite");
+                                            try {
+                                                uagVar.setContextClassLoader(null);
+                                                uagVar.start();
+                                                thread = uagVar;
+                                            } catch (SecurityException e2) {
+                                                e = e2;
+                                                thread = uagVar;
+                                                String message = e.getMessage();
+                                                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 39);
+                                                sb.append("Failed to enumerate thread/threadgroup ");
+                                                sb.append(message);
+                                                Log.w("DynamiteLoaderV2CL", sb.toString());
+                                                thread2 = thread;
+                                                b = thread2;
+                                            }
+                                        } catch (SecurityException e3) {
+                                            e = e3;
+                                        }
+                                    }
+                                } catch (SecurityException e4) {
+                                    e = e4;
+                                    thread = null;
+                                }
+                            } finally {
+                            }
+                        }
+                        thread2 = thread;
+                    }
+                    b = thread2;
+                }
+                synchronized (thread2) {
+                    try {
+                        classLoader2 = b.getContextClassLoader();
+                    } catch (SecurityException e5) {
+                        String message2 = e5.getMessage();
+                        StringBuilder sb2 = new StringBuilder(String.valueOf(message2).length() + 41);
+                        sb2.append("Failed to get thread context classloader ");
+                        sb2.append(message2);
+                        Log.w("DynamiteLoaderV2CL", sb2.toString());
+                    }
+                }
+                classLoader = classLoader2;
+                a = classLoader;
+            }
+        }
+        return classLoader;
     }
 }

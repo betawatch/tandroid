@@ -1,52 +1,27 @@
 // default package
 
-import java.util.Arrays;
 import java.util.Collection;
-import java.util.Iterator;
+import java.util.HashMap;
+import java.util.Set;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class wu5 extends xu5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
-
-    public wu5(int i) {
-        ebh.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+public abstract class wu5 extends jv5 {
+    public static wu5 j(HashMap hashMap) {
+        Set entrySet = hashMap.entrySet();
+        vu5 vu5Var = new vu5(entrySet != null ? entrySet.size() : 4);
+        vu5Var.F(entrySet);
+        return vu5Var.D();
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    @Override // jv5
+    /* renamed from: i */
+    public final av5 values() {
+        return ((fj9) this).n.keySet();
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof yu5) {
-                this.b = ((yu5) collection).g(this.b, this.a);
-                return;
-            }
-        }
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            a(it.next());
-        }
-    }
-
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = xu5.b(objArr.length, this.b + i);
-        if (b > objArr.length || this.c) {
-            this.a = Arrays.copyOf(this.a, b);
-            this.c = false;
-        }
+    @Override // jv5, java.util.Map
+    public final Collection values() {
+        return ((fj9) this).n.keySet();
     }
 }

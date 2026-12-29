@@ -1,40 +1,63 @@
 // default package
 
 import android.content.Context;
-import org.telegram.messenger.Utilities;
+import android.view.View;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes3.dex */
-public final class cjb extends pv3 {
-    public final /* synthetic */ xjb f0;
+public final class cjb extends ijf {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ xjb c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cjb(xjb xjbVar, Context context, boolean z) {
-        super(context, z);
-        this.f0 = xjbVar;
+    public /* synthetic */ cjb(xjb xjbVar, Context context, byte b) {
+        this.a = b;
+        this.c = xjbVar;
+        this.b = context;
     }
 
-    @Override // pv3
-    public final void k0(boolean z) {
-        xjb xjbVar = this.f0;
-        xjbVar.s1.b(xjbVar.g1.getText());
-        xjbVar.s1.a(false, z, xjbVar.o0);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        de9 de9Var = this.f0.S0;
-        if (de9Var != null) {
-            de9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+    @Override // ijf
+    public final void b(View view, int i, int i2) {
+        switch (this.a) {
+            case 0:
+                ((sjb) view).b(i2);
+                break;
+            default:
+                ((sjb) view).b(i2);
+                break;
         }
     }
 
-    @Override // pv3, org.telegram.messenger.camera.CameraView
-    public final void toggleDual() {
-        super.toggleDual();
-        xjb xjbVar = this.f0;
-        xjbVar.J0.setValue(isDual());
-        xjbVar.J0.setContentDescription(ki6.M0(isDual() ? 2131754882 : 2131754883, null));
-        xjbVar.e0(xjbVar.B());
+    @Override // ijf
+    public final View d(int i) {
+        byte b = this.a;
+        Context context = this.b;
+        xjb xjbVar = this.c;
+        switch (b) {
+        }
+        return new sjb(xjbVar, context);
+    }
+
+    @Override // ijf
+    public final int e() {
+        switch (this.a) {
+            case 0:
+                return 2;
+            default:
+                return 1;
+        }
+    }
+
+    @Override // ijf
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    return 0;
+                }
+                return this.c.F1;
+            default:
+                return 5;
+        }
     }
 }

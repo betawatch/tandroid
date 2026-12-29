@@ -1,53 +1,27 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextPaint;
-import android.text.style.URLSpan;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public class h3f extends URLSpan {
-    public final boolean a;
-    public final she b;
-    public TLObject c;
-    public String d;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final /* synthetic */ class h3f implements d66, c66 {
+    public final /* synthetic */ x3f a;
+    public final /* synthetic */ TL_stories.StoryItem b;
+    public final /* synthetic */ v3f c;
 
-    public h3f(String str, she sheVar) {
-        super(str != null ? str.replace((char) 8238, ' ') : str);
-        this.a = false;
-        this.b = sheVar;
+    public /* synthetic */ h3f(x3f x3fVar, TL_stories.StoryItem storyItem, v3f v3fVar) {
+        this.a = x3fVar;
+        this.b = storyItem;
+        this.c = v3fVar;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public void onClick(View view) {
-        String url = getURL();
-        if (!url.startsWith("@")) {
-            e21.u(view.getContext(), url);
-        } else {
-            e21.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
-        }
+    @Override // d66
+    public final void a(String str) {
+        nm.h3(new p1b(this.a, this.b, str, this.c, (byte) 20));
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public void updateDrawState(TextPaint textPaint) {
-        int i = textPaint.linkColor;
-        int color = textPaint.getColor();
-        super.updateDrawState(textPaint);
-        she sheVar = this.b;
-        if (sheVar != null) {
-            sheVar.a(textPaint);
-        }
-        textPaint.setUnderlineText(i == color && !this.a);
-    }
-
-    public h3f(String str, int i) {
-        this(str, (she) null);
-        this.a = true;
-    }
-
-    public h3f(String str) {
-        this(str, (she) null);
+    @Override // c66
+    public final void l(Exception exc) {
+        nm.h3(new bfb((Object) this.a, (Object) this.b, (Object) this.c, (byte) 22));
     }
 }

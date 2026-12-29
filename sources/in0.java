@@ -12,9 +12,9 @@ import j$.util.Objects;
 import java.util.Arrays;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes2.dex */
-public class in0 extends s55 implements tie {
+public class in0 extends t55 implements rle {
     private static Path l0 = new Path();
     public int H;
     public int I;
@@ -24,8 +24,8 @@ public class in0 extends s55 implements tie {
     public float N;
     public int O;
     public int P;
-    public p65 S;
-    public p65 T;
+    public q65 S;
+    public q65 T;
     public boolean U;
     public final hn0 V;
     public cn0 W;
@@ -35,43 +35,43 @@ public class in0 extends s55 implements tie {
     public float a0;
     public boolean b0;
     public int c0;
-    public fsg d0;
+    public zvg d0;
     public boolean e0;
-    public final u65 f;
-    public u65 f0;
+    public final v65 f;
+    public v65 f0;
     public boolean g0;
-    public final u65 h;
+    public final v65 h;
     public final fn0 h0;
     public dn0 i0;
     public en0 j0;
     public gn0 k0;
-    public final u65 n;
-    public u65 r;
+    public final v65 n;
+    public v65 r;
     public an0 w;
     public int x;
     public int y;
     public boolean s = true;
     public float M = -1.0f;
-    public int Q = cke.b;
-    public final s65 R = new s65();
+    public int Q = ane.b;
+    public final t65 R = new t65();
 
-    public in0(u65 u65Var, u65 u65Var2, u65 u65Var3) {
+    public in0(v65 v65Var, v65 v65Var2, v65 v65Var3) {
         hn0 hn0Var = new hn0();
         this.V = hn0Var;
         this.a0 = 1.0f;
-        this.c0 = c65.I;
+        this.c0 = d65.I;
         this.e0 = true;
         this.h0 = new fn0(this);
-        this.f = u65Var;
-        this.h = u65Var2;
-        this.n = u65Var3;
-        t65 t65Var = this.b;
-        if (!t65Var.a) {
-            u65Var = u65Var3;
-        } else if (!this.b0 || !t65Var.b || Build.VERSION.SDK_INT < 33) {
-            u65Var = u65Var2;
+        this.f = v65Var;
+        this.h = v65Var2;
+        this.n = v65Var3;
+        u65 u65Var = this.b;
+        if (!u65Var.a) {
+            v65Var = v65Var3;
+        } else if (!this.b0 || !u65Var.b || Build.VERSION.SDK_INT < 33) {
+            v65Var = v65Var2;
         }
-        this.r = u65Var;
+        this.r = v65Var;
         hn0Var.i = nm.O(1.0f);
         hn0Var.j = nm.O(0.6666667f);
         this.Y = nm.O(1.0f);
@@ -79,7 +79,7 @@ public class in0 extends s55 implements tie {
     }
 
     public static void l(Outline outline, Rect rect, float[] fArr) {
-        if (xvh.a(fArr)) {
+        if (pzh.a(fArr)) {
             outline.setRoundRect(rect, Math.min(fArr[0], Math.min(rect.width(), rect.height()) / 2.0f));
             return;
         }
@@ -93,16 +93,16 @@ public class in0 extends s55 implements tie {
         outline.setConvexPath(l0);
     }
 
-    public static u65 w(u65 u65Var) {
-        while (u65Var instanceof e75) {
-            u65Var = ((e75) u65Var).a;
+    public static v65 w(v65 v65Var) {
+        while (v65Var instanceof f75) {
+            v65Var = ((f75) v65Var).a;
         }
-        return u65Var;
+        return v65Var;
     }
 
-    @Override // s55
+    @Override // t55
     public final void a() {
-        fsg p = p();
+        zvg p = p();
         gn0 gn0Var = this.k0;
         if (p != gn0Var || gn0Var == null) {
             return;
@@ -110,37 +110,37 @@ public class in0 extends s55 implements tie {
         gn0Var.e();
     }
 
-    @Override // s55
+    @Override // t55
     public final void b(Rect rect) {
         rect.set(this.V.m);
     }
 
-    @Override // s55
+    @Override // t55
     public final int c() {
         return this.O;
     }
 
-    @Override // s55
+    @Override // t55
     public final int d() {
         return this.P;
     }
 
     @Override // android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
-        u65 u65Var;
-        int i = cke.b;
+        v65 v65Var;
+        int i = ane.b;
         if (this.Q != i) {
             this.Q = i;
             try {
                 updateColors();
             } catch (Exception e) {
-                tg4.g(e, true);
+                ug4.g(e, true);
             }
         }
-        int i2 = c65.I;
+        int i2 = d65.I;
         if (this.c0 != i2) {
             this.c0 = i2;
-            t65 f = c65.f();
+            u65 f = d65.f();
             if (!Objects.equals(this.b, f)) {
                 this.b = f;
                 g(f);
@@ -150,23 +150,23 @@ public class in0 extends s55 implements tie {
         if (hn0Var.m.isEmpty()) {
             return;
         }
-        fsg p = p();
-        u65 u65Var2 = this.r;
+        zvg p = p();
+        v65 v65Var2 = this.r;
         if (p == this.k0 && !canvas.isHardwareAccelerated()) {
-            u65 w = w(w(this.r));
-            if (Build.VERSION.SDK_INT >= 29 && (w instanceof d75) && (u65Var = ((d75) w).a) != null) {
-                w = w(u65Var);
+            v65 w = w(w(this.r));
+            if (Build.VERSION.SDK_INT >= 29 && (w instanceof e75) && (v65Var = ((e75) w).a) != null) {
+                w = w(v65Var);
             }
-            u65Var2 = w;
-            p = k(u65Var2);
+            v65Var2 = w;
+            p = k(v65Var2);
         }
-        p.b(canvas, u65Var2);
+        p.b(canvas, v65Var2);
         float f2 = this.c / 255.0f;
         Rect rect = hn0Var.m;
         boolean e2 = hn0Var.e();
-        s65 s65Var = this.R;
+        t65 t65Var = this.R;
         if (!e2) {
-            s65Var.a(canvas, rect.left, rect.top, rect.right, rect.bottom, hn0Var.b, n(), f2);
+            t65Var.a(canvas, rect.left, rect.top, rect.right, rect.bottom, hn0Var.b, n(), f2);
             return;
         }
         Path path = hn0Var.k;
@@ -175,43 +175,43 @@ public class in0 extends s55 implements tie {
         float f4 = rect.top;
         float f5 = rect.right;
         float f6 = rect.bottom;
-        p65 n = n();
-        s65Var.getClass();
+        q65 n = n();
+        t65Var.getClass();
         float f7 = f6 - f4;
         if (f5 - f3 < 1.0f || f7 < 1.0f || f2 <= 0.0f) {
             return;
         }
         if (n.a()) {
-            s65Var.d(canvas, 2, path, j, f3, f4, f5, f6, n, n.f, f2);
+            t65Var.d(canvas, 2, path, j, f3, f4, f5, f6, n, n.f, f2);
         }
         if (n.a > 0.05f) {
             int i3 = n.b;
             if ((i3 >>> 24) != 0) {
-                s65Var.d(canvas, 0, path, j, f3, f4, f5, f6, n, i3, f2);
+                t65Var.d(canvas, 0, path, j, f3, f4, f5, f6, n, i3, f2);
             }
         }
         if (n.c > 0.05f) {
             int i4 = n.d;
             if ((i4 >>> 24) != 0) {
-                s65Var.d(canvas, 1, path, j, f3, f4, f5, f6, n, i4, f2);
+                t65Var.d(canvas, 1, path, j, f3, f4, f5, f6, n, i4, f2);
             }
         }
         if (n.k > 0.05f) {
             int i5 = n.l;
             if ((i5 >>> 24) != 0) {
-                s65Var.d(canvas, 3, path, j, f3, f4, f5, f6, n, i5, f2);
+                t65Var.d(canvas, 3, path, j, f3, f4, f5, f6, n, i5, f2);
             }
         }
     }
 
-    @Override // s55
+    @Override // t55
     public final boolean e() {
-        fsg p = p();
+        zvg p = p();
         gn0 gn0Var = this.k0;
         return p != gn0Var || gn0Var == null || gn0Var.c();
     }
 
-    @Override // s55
+    @Override // t55
     public final void f(int i) {
         gn0 gn0Var = this.k0;
         if (gn0Var != null) {
@@ -219,8 +219,8 @@ public class in0 extends s55 implements tie {
         }
     }
 
-    @Override // s55
-    public final void g(t65 t65Var) {
+    @Override // t55
+    public final void g(u65 u65Var) {
         this.e0 = true;
         updateColors();
         invalidateSelf();
@@ -254,7 +254,7 @@ public class in0 extends s55 implements tie {
         return hn0Var.e;
     }
 
-    @Override // s55
+    @Override // t55
     public final void h() {
         gn0 gn0Var = this.k0;
         if (gn0Var != null) {
@@ -262,19 +262,19 @@ public class in0 extends s55 implements tie {
         }
     }
 
-    @Override // s55
+    @Override // t55
     public final boolean j() {
-        fsg p = p();
+        zvg p = p();
         gn0 gn0Var = this.k0;
         return p == gn0Var && gn0Var != null;
     }
 
-    public final fsg k(u65 u65Var) {
-        u65 w = w(u65Var);
-        if (Color.alpha(this.y) == 255 || (w instanceof z65)) {
+    public final zvg k(v65 v65Var) {
+        v65 w = w(v65Var);
+        if (Color.alpha(this.y) == 255 || (w instanceof a75)) {
             return this.h0;
         }
-        if (w instanceof y65) {
+        if (w instanceof z65) {
             dn0 dn0Var = this.i0;
             if (dn0Var != null) {
                 return dn0Var;
@@ -296,27 +296,27 @@ public class in0 extends s55 implements tie {
         return this.V.k;
     }
 
-    public final p65 n() {
-        p65 p65Var;
-        p65 p65Var2 = this.S;
-        if (p65Var2 != null) {
-            return p65Var2;
+    public final q65 n() {
+        q65 q65Var;
+        q65 q65Var2 = this.S;
+        if (q65Var2 != null) {
+            return q65Var2;
         }
-        p65 p65Var3 = this.T;
-        if (p65Var3 != null) {
-            return p65Var3;
+        q65 q65Var3 = this.T;
+        if (q65Var3 != null) {
+            return q65Var3;
         }
         boolean z = this.U;
         hn0 hn0Var = this.V;
         if (z) {
             float f = hn0Var.i;
             int i = this.H;
-            p65Var = new p65(0.0f, 0, 0.0f, 0, this.L, this.K, 1.0f, 1.0f, 1.0f, 0.0f, (f + hn0Var.j) / 2.0f, ro2.f(0.5f, i, this.I));
+            q65Var = new q65(0.0f, 0, 0.0f, 0, this.L, this.K, 1.0f, 1.0f, 1.0f, 0.0f, (f + hn0Var.j) / 2.0f, so2.f(0.5f, i, this.I));
         } else {
-            p65Var = new p65(hn0Var.i, this.H, hn0Var.j, this.I, this.L, this.K, 1.0f, 1.0f, 1.0f, 0.0f);
+            q65Var = new q65(hn0Var.i, this.H, hn0Var.j, this.I, this.L, this.K, 1.0f, 1.0f, 1.0f, 0.0f);
         }
-        this.T = p65Var;
-        return p65Var;
+        this.T = q65Var;
+        return q65Var;
     }
 
     public final void o() {
@@ -335,53 +335,53 @@ public class in0 extends s55 implements tie {
         o();
     }
 
-    public final fsg p() {
-        fsg fsgVar;
+    public final zvg p() {
+        zvg zvgVar;
         if (this.e0) {
-            t65 t65Var = this.b;
-            u65 u65Var = !t65Var.a ? this.n : (this.b0 && t65Var.b && Build.VERSION.SDK_INT >= 33) ? this.f : this.h;
-            if (this.r != u65Var) {
-                this.r = u65Var;
+            u65 u65Var = this.b;
+            v65 v65Var = !u65Var.a ? this.n : (this.b0 && u65Var.b && Build.VERSION.SDK_INT >= 33) ? this.f : this.h;
+            if (this.r != v65Var) {
+                this.r = v65Var;
                 gn0 gn0Var = this.k0;
                 if (gn0Var != null) {
                     gn0Var.h = true;
                 }
             }
         }
-        u65 w = w(this.r);
+        v65 w = w(this.r);
         boolean z = Color.alpha(this.y) == 255;
-        fsg fsgVar2 = this.d0;
-        if (fsgVar2 != null && !this.e0 && this.f0 == w && this.g0 == z) {
-            return fsgVar2;
+        zvg zvgVar2 = this.d0;
+        if (zvgVar2 != null && !this.e0 && this.f0 == w && this.g0 == z) {
+            return zvgVar2;
         }
         this.e0 = false;
         this.f0 = w;
         this.g0 = z;
         int i = Build.VERSION.SDK_INT;
-        if (i < 29 || !(this.r instanceof jn0) || (w instanceof z65) || (w instanceof y65)) {
-            fsgVar = k(w);
+        if (i < 29 || !(this.r instanceof jn0) || (w instanceof a75) || (w instanceof z65)) {
+            zvgVar = k(w);
         } else {
             gn0 gn0Var2 = this.k0;
-            fsgVar = gn0Var2;
+            zvgVar = gn0Var2;
             if (gn0Var2 == null) {
                 gn0 gn0Var3 = new gn0(this);
                 gn0Var3.g(this.s);
                 gn0Var3.f(this.c / 255.0f);
                 gn0Var3.d();
                 this.k0 = gn0Var3;
-                fsgVar = gn0Var3;
+                zvgVar = gn0Var3;
             }
         }
         gn0 gn0Var4 = this.k0;
         if (gn0Var4 != null) {
-            gn0Var4.h(fsgVar == gn0Var4 && this.b0 && this.b.b && i >= 33);
+            gn0Var4.h(zvgVar == gn0Var4 && this.b0 && this.b.b && i >= 33);
         }
-        fsg fsgVar3 = this.d0;
-        if (fsgVar3 != fsgVar && fsgVar3 != null) {
-            fsgVar3.a();
+        zvg zvgVar3 = this.d0;
+        if (zvgVar3 != zvgVar && zvgVar3 != null) {
+            zvgVar3.a();
         }
-        this.d0 = fsgVar;
-        return fsgVar;
+        this.d0 = zvgVar;
+        return zvgVar;
     }
 
     public final void q(an0 an0Var) {
@@ -464,17 +464,17 @@ public class in0 extends s55 implements tie {
         o();
     }
 
-    @Override // s55
+    @Override // t55, rle
     public final void updateColors() {
-        this.Q = cke.b;
+        this.Q = ane.b;
         an0 an0Var = this.w;
         if (an0Var != null) {
             if (an0Var instanceof bn0) {
                 ((bn0) an0Var).d();
             }
             this.y = this.w.l();
-            this.x = this.w.M1();
-            this.H = this.w.l0();
+            this.x = this.w.N1();
+            this.H = this.w.k0();
             this.I = this.w.O0();
             this.J = this.w.v1();
             this.K = this.w.D0();
@@ -512,7 +512,7 @@ public class in0 extends s55 implements tie {
         o();
     }
 
-    @Override // tie
+    @Override // rle
     public final void addColorKeys(HashSet hashSet) {
     }
 

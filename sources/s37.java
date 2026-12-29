@@ -1,20 +1,19 @@
 // default package
 
-import android.media.MediaDescription;
-import android.media.session.MediaSession;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public abstract class s37 {
-    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
-        return new MediaSession.QueueItem(mediaDescription, j);
+public final /* synthetic */ class s37 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t37 b;
+
+    public /* synthetic */ s37(t37 t37Var, byte b) {
+        this.a = b;
+        this.b = t37Var;
     }
 
-    public static MediaDescription b(MediaSession.QueueItem queueItem) {
-        return queueItem.getDescription();
-    }
-
-    public static long c(MediaSession.QueueItem queueItem) {
-        return queueItem.getQueueId();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.b();
     }
 }

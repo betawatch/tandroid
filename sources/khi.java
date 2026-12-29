@@ -1,51 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class khi extends g9i {
-    public static final khi r = new khi(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class khi extends wci {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
 
-    public khi(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+    public khi(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // g9i, gbg
-    public final int c(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    @Override // wci
+    public final jhi a(phi phiVar) {
+        return (jhi) this.d.getAndSet(phiVar, jhi.d);
     }
 
-    @Override // gbg
-    public final int g() {
-        return this.n;
+    @Override // wci
+    public final nhi b(phi phiVar) {
+        return (nhi) this.c.getAndSet(phiVar, nhi.c);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        v5i.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    @Override // wci
+    public final void c(nhi nhiVar, nhi nhiVar2) {
+        this.b.lazySet(nhiVar, nhiVar2);
     }
 
-    @Override // gbg
-    public final int h() {
-        return 0;
+    @Override // wci
+    public final void d(nhi nhiVar, Thread thread) {
+        this.a.lazySet(nhiVar, thread);
     }
 
-    @Override // gbg
-    public final Object[] k() {
-        return this.h;
+    @Override // wci
+    public final boolean e(phi phiVar, jhi jhiVar, jhi jhiVar2) {
+        return xci.a(this.d, phiVar, jhiVar, jhiVar2);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // wci
+    public final boolean f(phi phiVar, Object obj, Object obj2) {
+        return xci.a(this.e, phiVar, obj, obj2);
+    }
+
+    @Override // wci
+    public final boolean g(phi phiVar, nhi nhiVar, nhi nhiVar2) {
+        return xci.a(this.c, phiVar, nhiVar, nhiVar2);
     }
 }

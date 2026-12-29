@@ -1,32 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class wjh extends c4 {
-    public static final Parcelable.Creator<wjh> CREATOR = new sjh(13);
-    public final String a;
-    public final String b;
-    public final String c;
+public final class wjh implements s08 {
+    public static final wjh a = new wjh();
 
-    public wjh(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    static {
+        zkg.l(zkg.h(gog.class, zkg.j(zkg.h(gog.class, new bmg(1)), 2)));
     }
 
-    public final String toString() {
-        return h50.k(emb.n("DocumentId[packageName=", this.a, ", corpusName=", this.b, ", uri="), this.c, "]");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = wwh.r(parcel, 20293);
-        wwh.l(parcel, 1, this.a);
-        wwh.l(parcel, 2, this.b);
-        wwh.l(parcel, 3, this.c);
-        wwh.s(parcel, r);
+    @Override // s64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,40 +1,85 @@
 // default package
 
-import java.io.Closeable;
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
 /* loaded from: classes.dex */
-public final class u1a implements aa6, Closeable {
-    public final String a;
-    public final t1a b;
-    public boolean c;
+public final class u1a {
+    public static final Pattern c = Pattern.compile("[0-9]+");
+    public int a;
+    public ArrayList b;
 
-    public u1a(String str, t1a t1aVar) {
-        this.a = str;
-        this.b = t1aVar;
-    }
-
-    public final void a(aq aqVar, v96 v96Var) {
-        aqVar.getClass();
-        v96Var.getClass();
-        if (this.c) {
-            vce.b("Already attached to lifecycleOwner");
-            return;
+    public final String a(String str, String str2, String str3, boolean z) {
+        int length = str.length();
+        int i = this.a;
+        if (length < i) {
+            return null;
         }
-        this.c = true;
-        v96Var.a(this);
-        aqVar.f(this.a, this.b.e);
-    }
-
-    @Override // aa6
-    public final void b(da6 da6Var, t96 t96Var) {
-        if (t96Var == t96.ON_DESTROY) {
-            this.c = false;
-            da6Var.m().b(this);
+        int i2 = 0;
+        Matcher matcher = c.matcher(str.substring(0, i));
+        int parseInt = matcher.find() ? Integer.parseInt(matcher.group(0)) : 0;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            lh8 lh8Var = (lh8) obj;
+            if (parseInt >= lh8Var.a && parseInt <= lh8Var.b && str.length() <= lh8Var.c) {
+                if (z) {
+                    int i4 = lh8Var.d;
+                    if (((i4 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i4 & 1) != 0) || (str2 != null && (i4 & 2) != 0))) {
+                        return lh8Var.a(str, str2, str3);
+                    }
+                } else if (str3 == null) {
+                    if (str2 == null) {
+                        return lh8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null && (lh8Var.d & 2) != 0) {
+                        return lh8Var.a(str, str2, str3);
+                    }
+                } else {
+                    if ((lh8Var.d & 1) != 0) {
+                        return lh8Var.a(str, str2, str3);
+                    }
+                    if (str2 != null) {
+                        return lh8Var.a(str, str2, str3);
+                    }
+                    continue;
+                }
+            }
         }
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+        if (z) {
+            return null;
+        }
+        if (str2 != null) {
+            ArrayList arrayList2 = this.b;
+            int size2 = arrayList2.size();
+            while (i2 < size2) {
+                Object obj2 = arrayList2.get(i2);
+                i2++;
+                lh8 lh8Var2 = (lh8) obj2;
+                if (parseInt >= lh8Var2.a && parseInt <= lh8Var2.b && str.length() <= lh8Var2.c && (str3 == null || (lh8Var2.d & 1) != 0)) {
+                    return lh8Var2.a(str, str2, str3);
+                }
+            }
+            return null;
+        }
+        if (str3 == null) {
+            return null;
+        }
+        ArrayList arrayList3 = this.b;
+        int size3 = arrayList3.size();
+        while (i2 < size3) {
+            Object obj3 = arrayList3.get(i2);
+            i2++;
+            lh8 lh8Var3 = (lh8) obj3;
+            if (parseInt >= lh8Var3.a && parseInt <= lh8Var3.b && str.length() <= lh8Var3.c && (str2 == null || (lh8Var3.d & 2) != 0)) {
+                return lh8Var3.a(str, str2, str3);
+            }
+        }
+        return null;
     }
 }

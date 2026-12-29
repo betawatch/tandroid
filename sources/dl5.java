@@ -1,9 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public interface dl5 {
-    oef c();
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-    fq7 d();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class dl5 implements Executor {
+    public final /* synthetic */ byte a;
+    public final Object b;
+
+    public dl5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new yi9(looper, (byte) 4);
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((yi9) obj).post(runnable);
+                break;
+            case 1:
+                ((ExecutorService) obj).execute(new l2a(runnable, (byte) 0));
+                break;
+            default:
+                ((yi9) obj).post(runnable);
+                break;
+        }
+    }
+
+    public /* synthetic */ dl5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
 }

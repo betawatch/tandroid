@@ -1,178 +1,25 @@
 // default package
 
-import android.graphics.PointF;
-import android.graphics.RectF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.graphics.SurfaceTexture;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class wff implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-    public static final int[] f = new int[2];
-    public static final RectF h = new RectF();
-    public static final float[] n = new float[2];
-    public final View a;
-    public ViewTreeObserver b;
-    public boolean c;
-    public final WeakHashMap d = new WeakHashMap();
-    public final RectF e = new RectF();
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public interface wff {
+    void onError(yff yffVar, Exception exc);
 
-    public wff(View view) {
-        this.a = view;
-        view.addOnAttachStateChangeListener(this);
-        a();
-    }
+    void onRenderedFirstFrame();
 
-    public static boolean b(View view, ViewGroup viewGroup, PointF pointF) {
-        RectF rectF = h;
-        boolean c = c(view, viewGroup, rectF);
-        if (c) {
-            pointF.x = rectF.left;
-            pointF.y = rectF.top;
-        }
-        return c;
-    }
+    void onRenderedFirstFrame(al alVar);
 
-    public static boolean c(View view, View view2, RectF rectF) {
-        float f2 = 0.0f;
-        View view3 = view;
-        float f3 = 0.0f;
-        float f4 = 0.0f;
-        while (view3 != null && view3 != view2) {
-            f3 += view3.getX();
-            f4 += view3.getY();
-            Object parent = view3.getParent();
-            if (!(parent instanceof View)) {
-                break;
-            }
-            view3 = (View) parent;
-            f3 -= view3.getScrollX();
-            f4 -= view3.getScrollY();
-        }
-        if (view3 != view2) {
-            if (view3 != null) {
-                float f5 = 0.0f;
-                while (view2 != view3) {
-                    float x = view2.getX() + f2;
-                    float y = view2.getY() + f5;
-                    Object parent2 = view2.getParent();
-                    if (parent2 instanceof View) {
-                        view2 = (View) parent2;
-                        f5 = y - view2.getScrollY();
-                        f2 = x - view2.getScrollX();
-                    }
-                }
-                float[] fArr = n;
-                fArr[0] = f2;
-                fArr[1] = f5;
-                f3 -= fArr[0];
-                f4 -= fArr[1];
-            }
-            return false;
-        }
-        rectF.set(f3, f4, view.getWidth() + f3, view.getHeight() + f4);
-        return true;
-    }
+    void onSeekFinished(al alVar);
 
-    public final void a() {
-        ViewTreeObserver viewTreeObserver;
-        View view = this.a;
-        if (view.isAttachedToWindow() && (viewTreeObserver = view.getViewTreeObserver()) != null && viewTreeObserver.isAlive()) {
-            this.b = viewTreeObserver;
-            if (this.c) {
-                return;
-            }
-            viewTreeObserver.addOnPreDrawListener(this);
-            this.c = true;
-        }
-    }
+    void onSeekStarted(al alVar);
 
-    public final void d(View view, ViewGroup viewGroup, uff uffVar, boolean z) {
-        vff vffVar = new vff(viewGroup, uffVar);
-        vffVar.d = z;
-        WeakHashMap weakHashMap = this.d;
-        List list = (List) weakHashMap.get(view);
-        if (list == null) {
-            list = new ArrayList(1);
-            weakHashMap.put(view, list);
-        }
-        list.add(vffVar);
-        RectF rectF = this.e;
-        c(view, viewGroup, rectF);
-        vffVar.c.set(rectF);
-        if (!this.c) {
-            a();
-        }
-        if (z) {
-            new wa7(view, this);
-        }
-    }
+    void onStateChanged(boolean z, int i);
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        ViewTreeObserver viewTreeObserver = this.a.getViewTreeObserver();
-        ViewTreeObserver viewTreeObserver2 = this.b;
-        if (viewTreeObserver != viewTreeObserver2) {
-            if (this.c && viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
-                this.b.removeOnPreDrawListener(this);
-            }
-            this.c = false;
-            this.b = null;
-            a();
-        }
-        WeakHashMap weakHashMap = this.d;
-        if (!weakHashMap.isEmpty()) {
-            for (Map.Entry entry : weakHashMap.entrySet()) {
-                View view = (View) entry.getKey();
-                List<vff> list = (List) entry.getValue();
-                if (view != null && list != null) {
-                    for (vff vffVar : list) {
-                        boolean z = vffVar.d;
-                        RectF rectF = vffVar.c;
-                        ViewGroup viewGroup = vffVar.a;
-                        RectF rectF2 = this.e;
-                        if (z) {
-                            int[] iArr = f;
-                            view.getLocationOnScreen(iArr);
-                            rectF2.set(iArr[0], iArr[1], view.getWidth() + r10, view.getHeight() + iArr[1]);
-                            viewGroup.getLocationOnScreen(iArr);
-                            rectF2.offset(-iArr[0], -iArr[1]);
-                        } else if (c(view, viewGroup, rectF2)) {
-                        }
-                        if (!vffVar.e || !rectF2.equals(rectF)) {
-                            rectF.set(rectF2);
-                            vffVar.e = true;
-                            try {
-                                vffVar.b.a(view, new RectF(rectF2));
-                            } catch (Throwable unused) {
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return true;
-    }
+    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        a();
-    }
+    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        ViewTreeObserver viewTreeObserver;
-        if (view == this.a) {
-            if (this.c && (viewTreeObserver = this.b) != null && viewTreeObserver.isAlive()) {
-                this.b.removeOnPreDrawListener(this);
-            }
-            this.c = false;
-            this.b = null;
-        }
-    }
+    void onVideoSizeChanged(int i, int i2, int i3, float f);
 }

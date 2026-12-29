@@ -2,39 +2,39 @@
 
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
 public abstract class cic extends TLObject {
-    public long channel_id;
-    public long chat_id;
-    public long user_id;
+    public boolean big;
+    public int date;
+    public boolean dateIsSeen;
+    public int flags;
+    public boolean my;
+    public ukc peer_id;
+    public TLRPC.Reaction reaction;
+    public boolean unread;
 
-    public static cic a(InputSerializedData inputSerializedData, int i, boolean z) {
-        TLObject uicVar;
+    public static cic TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        TLObject dicVar;
         switch (i) {
-            case -1649296275:
-                uicVar = new uic();
+            case dic.constructor /* -1938180548 */:
+                dicVar = new dic();
                 break;
-            case -1566230754:
-                uicVar = new pic();
+            case TLRPC.TL_messagePeerReaction_layer137.constructor /* -1826077446 */:
+                dicVar = new TLRPC.TL_messagePeerReaction_layer137();
                 break;
-            case -1160714821:
-                uicVar = new sic();
+            case TLRPC.TL_messagePeerReaction_layer154.constructor /* -1319698788 */:
+                dicVar = new TLRPC.TL_messagePeerReaction_layer154();
                 break;
-            case -1109531342:
-                uicVar = new qic();
-                break;
-            case 918946202:
-                uicVar = new ric();
-                break;
-            case 1498486562:
-                uicVar = new tic();
+            case TLRPC.TL_messagePeerReaction_layer144.constructor /* 1370914559 */:
+                dicVar = new TLRPC.TL_messagePeerReaction_layer144();
                 break;
             default:
-                uicVar = null;
+                dicVar = null;
                 break;
         }
-        return (cic) TLObject.TLdeserialize("Peer", uicVar, inputSerializedData, i, z);
+        return (cic) TLObject.TLdeserialize("MessagePeerReaction", dicVar, inputSerializedData, i, z);
     }
 }

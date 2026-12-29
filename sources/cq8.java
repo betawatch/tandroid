@@ -1,196 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.util.SparseBooleanArray;
 
-/* compiled from: r8-map-id-8a87bc017eeed04af95ad51efb3f0d66cc2f812b0060092cdc6c3379da2ffb56 */
-/* loaded from: classes2.dex */
-public final class cq8 implements v44 {
-    public final /* synthetic */ iq8 a;
+/* compiled from: r8-map-id-80f442ce48ae42fabd79fbd0d7a484445be3ed7e1c184def97fcdb339fcba78b */
+/* loaded from: classes.dex */
+public final class cq8 {
+    public static final dp4 b;
+    public static final dp4 c;
+    public final f51 a;
 
-    public cq8(iq8 iq8Var) {
-        this.a = iq8Var;
-    }
-
-    @Override // v44
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // v44
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // v44
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // v44
-    public final int d() {
-        return 0;
-    }
-
-    @Override // v44
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // v44
-    public final boolean g() {
-        return false;
-    }
-
-    @Override // v44
-    public final void h(int i) {
-        boolean z = i != 0;
-        iq8 iq8Var = this.a;
-        iq8Var.F0 = z;
-        iq8Var.e.requestLayout();
-    }
-
-    @Override // v44
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // v44
-    public final boolean j() {
-        EditTextBoldCursor editField = this.a.f0.getEditField();
-        if (editField == null) {
-            return false;
+    static {
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
+            wyh.q(!false);
+            sparseBooleanArray.append(i, true);
         }
-        editField.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
+        wyh.q(!false);
+        b = new dp4(sparseBooleanArray);
+        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
+        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
+            wyh.q(!false);
+            sparseBooleanArray2.append(i2, true);
+        }
+        wyh.q(!false);
+        c = new dp4(sparseBooleanArray2);
     }
 
-    @Override // v44
-    public final void k(String str) {
-        EditTextBoldCursor editField = this.a.f0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = nz3.m(str, editField.getPaint().getFontMetricsInt(), false, null, 0);
-            editField.setText(editField.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            tg4.g(e, true);
+    public cq8(dq8 dq8Var) {
+        f51 f51Var = new f51();
+        this.a = f51Var;
+        f51Var.e(dq8Var.a);
+    }
+
+    public final void a(int i, boolean z) {
+        if (z) {
+            this.a.c(i);
         }
     }
 
-    @Override // v44
-    public final void n() {
-        wie wieVar;
-        iq8 iq8Var = this.a;
-        Activity parentActivity = iq8Var.getParentActivity();
-        wieVar = ((e) iq8Var).resourceProvider;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wieVar, parentActivity);
-        String M0 = ki6.M0(2131751991, null);
-        ze zeVar = alertDialog$Builder.a;
-        zeVar.V = M0;
-        zeVar.X = ki6.M0(2131751992, null);
-        alertDialog$Builder.j(ki6.M0(2131752022, null), new e58(this, (byte) 14));
-        alertDialog$Builder.g(ki6.M0(2131752532, null), null);
-        alertDialog$Builder.o();
+    public final dq8 b() {
+        return new dq8(this.a.h());
     }
 
-    @Override // v44
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // v44
-    public final void v(long j, TLRPC.Document document, String str, boolean z) {
-        iq8 iq8Var = this.a;
-        EditTextBoldCursor editField = iq8Var.f0.getEditField();
-        if (editField == null) {
-            return;
-        }
-        int selectionEnd = editField.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            nn nnVar = document != null ? new nn(document, editField.getPaint().getFontMetricsInt()) : new nn(j, editField.getPaint().getFontMetricsInt());
-            nnVar.cacheType = iq8Var.V.c;
-            spannableString.setSpan(nnVar, 0, spannableString.length(), 33);
-            editField.setText(editField.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editField.setSelection(length, length);
-        } catch (Exception e) {
-            tg4.g(e, true);
-        }
-    }
-
-    @Override // v44
-    public final boolean y() {
-        return this.a.F0;
-    }
-
-    @Override // v44
-    public final void p() {
-    }
-
-    @Override // v44
-    public final void s() {
-    }
-
-    @Override // v44
-    public final void u() {
-    }
-
-    @Override // v44
-    public final void f(g1f g1fVar) {
-    }
-
-    @Override // v44
-    public final void m(rrc rrcVar) {
-    }
-
-    @Override // v44
-    public final void q(int i) {
-    }
-
-    @Override // v44
-    public final void r(ArrayList arrayList) {
-    }
-
-    @Override // v44
-    public final void x(long j) {
-    }
-
-    @Override // v44
-    public final void z(rrc rrcVar) {
-    }
-
-    @Override // v44
-    public final void c(Object obj, Object obj2) {
-    }
-
-    @Override // v44
-    public final void l(TLRPC.StickerSet stickerSet, x7c x7cVar, boolean z) {
-    }
-
-    @Override // v44
-    public final void t(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // v44
-    public final void w(View view, TLRPC.Document document, String str, Object obj, sa7 sa7Var, boolean z, int i) {
+    public cq8() {
+        this.a = new f51();
     }
 }
